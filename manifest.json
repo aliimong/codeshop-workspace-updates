@@ -1,9 +1,9 @@
 {
-  "version": "1.8.17",
+  "version": "1.8.18",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9ac98e2e9eaf5a8bcdc56ba247ce259e34e41609dca8254c02b7c0b9552d990a",
-  "notes": "Smart auto-expand Belum Dibalas (N) lalu langsung scan & eksekusi AI di siklus yang sama, serta panel Log AI di sebelah kanan aktif di semua lapak (per cabang maupun Semua Lapak)",
-  "releasedAt": "27 Nov 2026 19:50 WIB",
+  "sha256": "9cecc2976c281722108ea8718923cfa7b068a53b2ec64634afc6e47eac70b40d",
+  "notes": "Sembunyikan penuh panel list chat bawaan Shopee (webchat-conversation-list-wrapper) di mode Semua Lapak -> Chat agar tidak double & self-healing setelah reload, plus deteksi langsung #tab_unreplied",
+  "releasedAt": "27 Nov 2026 20:42 WIB",
   "installerUrl": ""
 }

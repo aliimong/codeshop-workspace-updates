@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.17</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.18</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1215,7 +1215,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.17</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.18</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1822,7 +1822,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.17</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.18</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -1967,15 +1967,30 @@
     html.cs-unified-mode .aTUNtpcopX { display: none !important; }
     html.cs-unified-mode .HO9qeEMSDE { padding-top: 0 !important; height: 100vh !important; }
     html.cs-unified-mode .SoTBRv6hyV { display: none !important; }
-    html.cs-unified-mode [data-cy="webchat-conversation-body"] { position: relative !important; width: 100% !important; }
-    html.cs-unified-mode [data-cy="webchat-conversation-list-wrapper"] {
-      position: absolute !important; left: 0 !important; top: 0 !important;
-      width: 360px !important; height: 100% !important;
-      opacity: 0 !important; pointer-events: none !important; z-index: 0 !important;
+    html.cs-unified-mode [data-cy="webchat-conversation-body"] {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 100% !important;
     }
+    html.cs-unified-mode [data-cy="webchat-conversation-list-wrapper"] {
+      position: fixed !important;
+      left: -9999px !important;
+      top: 0 !important;
+      width: 320px !important;
+      min-width: 320px !important;
+      height: 100vh !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+    }
+    html.cs-unified-mode [data-cy="webchat-conversation-body"] > :not([data-cy="webchat-conversation-list-wrapper"]),
     html.cs-unified-mode [data-cy="webchat-conversation-detail"] {
-      position: relative !important; z-index: 10 !important;
-      width: 100% !important; flex: 1 1 100% !important; background: #ffffff !important;
+      position: relative !important;
+      z-index: 10 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: 1 1 100% !important;
+      background: #ffffff !important;
     }
   `;
 
@@ -2183,6 +2198,21 @@
         const root = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
         if (!root) return false;
 
+        const tabUnreplied = document.getElementById('tab_unreplied');
+        if (tabUnreplied) {
+          const txt = (tabUnreplied.innerText || '').trim();
+          const m = txt.match(/Belum\\s+Dibalas\\s*\\((\\d+)\\)/i);
+          const count = m ? (parseInt(m[1], 10) || 0) : 0;
+          if (count <= 0) return false;
+          const hasFilterBtn = /\\bFilter\\b/i.test(txt);
+          if (!hasFilterBtn) {
+            const clickTarget = tabUnreplied.querySelector('span, div') || tabUnreplied;
+            clickTarget.click();
+            return true;
+          }
+          return false;
+        }
+
         const candidates = Array.from(root.querySelectorAll('div, span, button'))
           .filter((el) => el.children.length <= 2 && el.offsetWidth > 0);
         const target = candidates.find((el) => /^Belum\\s+Dibalas\\s*\\((\\d+)\\)$/i.test((el.textContent || '').trim()));
@@ -2192,7 +2222,6 @@
         const count = m ? (parseInt(m[1], 10) || 0) : 0;
         if (count <= 0) return false;
 
-        // Cek apakah "Belum Dibalas (N)" sudah terbuka: tombol "Filter" muncul di baris header yang sama
         const row = target.closest('div')?.parentElement || target.parentElement;
         const rowText = (row?.innerText || '');
         const hasFilterBtn = /\\bFilter\\b/i.test(rowText) || target.getAttribute('aria-expanded') === 'true';
@@ -2214,10 +2243,17 @@
     const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
     const onLogin = url.includes('/account/signin') || url.includes('/login');
     const shouldHide = Boolean(enable && !onLogin && !showNativeListInUnified);
-    rec.webview.executeJavaScript(
-      `document.documentElement.classList.toggle('cs-unified-mode', ${shouldHide ? 'true' : 'false'});`,
-      false
-    ).catch(() => {});
+    const safeCss = JSON.stringify(UNIFIED_INJECT_CSS);
+    rec.webview.executeJavaScript(`(() => {
+      let st = document.getElementById('cs-unified-style');
+      if (!st) {
+        st = document.createElement('style');
+        st.id = 'cs-unified-style';
+        st.textContent = ${safeCss};
+        (document.head || document.documentElement).appendChild(st);
+      }
+      document.documentElement.classList.toggle('cs-unified-mode', ${shouldHide ? 'true' : 'false'});
+    })()`, false).catch(() => {});
   }
 
   // Watchdog anti-layar putih: cek 6 detik setelah dom-ready; jika masih kosong (bukan login), reload otomatis (maks 2x)
@@ -7401,7 +7437,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.17', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.18', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
