@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.12</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.13</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1176,7 +1176,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.12</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.13</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1783,7 +1783,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.12</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.13</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5359,7 +5359,7 @@
   const DEFAULT_GEMINI_CFG = {
     CSB: {
       enabled: false,
-      url: 'https://gemini.google.com/app/14d3a8e682011405',
+      url: 'https://gemini.google.com/app/c30851cd1d9903d3',
       whitelist: '*'
     }
   };
@@ -5368,11 +5368,19 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_GEMINI_CFG_KEY) || 'null');
       const merged = saved && typeof saved === 'object' ? { ...DEFAULT_GEMINI_CFG, ...saved } : { ...DEFAULT_GEMINI_CFG };
-      // Migrasi otomatis dari mode trial TechPark81 -> semua pembeli (*)
+      // Migrasi otomatis URL lama (14d3a8e682011405) -> URL baru (c30851cd1d9903d3) untuk semua cabang
+      let migrated = false;
+      Object.keys(merged).forEach((k) => {
+        if (merged[k] && String(merged[k].url || '').includes('14d3a8e682011405')) {
+          merged[k].url = 'https://gemini.google.com/app/c30851cd1d9903d3';
+          migrated = true;
+        }
+      });
       if (merged.CSB && String(merged.CSB.whitelist || '').trim().toLowerCase() === 'techpark81') {
         merged.CSB.whitelist = '*';
-        localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(merged));
+        migrated = true;
       }
+      if (migrated) localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(merged));
       return merged;
     } catch { return { ...DEFAULT_GEMINI_CFG }; }
   })();
@@ -5485,7 +5493,7 @@
     localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(geminiConfigs));
   }
 
-  const DEFAULT_SHARED_GEMINI_URL = 'https://gemini.google.com/app/14d3a8e682011405';
+  const DEFAULT_SHARED_GEMINI_URL = 'https://gemini.google.com/app/c30851cd1d9903d3';
 
   function getGeminiStoreCfg(code) {
     if (!geminiConfigs[code]) {
@@ -5998,13 +6006,27 @@
     const beforeCount = beforeSnap?.count || 0;
     const beforeLastText = beforeSnap?.lastText || '';
 
-    // ===== TAHAP 4: KIRIM PROMPT KE GEMINI =====
+    // ===== TAHAP 4: KIRIM PROMPT KE GEMINI + VERIFIKASI BENAR-BENAR TERKIRIM =====
     const safePrompt = JSON.stringify(reqPrompt);
     const sentToGemini = await gmRec.webview.executeJavaScript(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const isBusy = () => Boolean(document.querySelector('button[aria-label*="Stop"], button[aria-label*="Hentikan"], .stop-icon'));
+      const getRespCount = () => {
+        const nodes = document.querySelectorAll('model-response');
+        return nodes.length ? nodes.length : document.querySelectorAll('message-content').length;
+      };
+
+      // Jika Gemini masih mengetik respon sebelumnya, tunggu maks 10 detik
+      const busyWaitEnd = Date.now() + 10000;
+      while (isBusy() && Date.now() < busyWaitEnd) {
+        await sleep(400);
+      }
+      if (isBusy()) return { ok: false, reason: 'Gemini masih sibuk memproses respon sebelumnya' };
+
       const editor = document.querySelector('rich-textarea .ql-editor[contenteditable="true"], div.ql-editor[contenteditable="true"], [role="textbox"][contenteditable="true"]');
       if (!editor) return { ok: false, reason: 'Input Gemini tidak ditemukan' };
 
+      const startRespCount = getRespCount();
       editor.focus();
       document.execCommand('selectAll', false, null);
       const inserted = document.execCommand('insertText', false, ${safePrompt});
@@ -6014,12 +6036,40 @@
       }
       await sleep(450);
 
-      const sendBtn = document.querySelector('button[aria-label*="Kirim"], button[aria-label*="Send"], button.send-button');
-      if (sendBtn && !sendBtn.disabled) {
-        sendBtn.click();
-        return { ok: true };
+      const triggerSend = () => {
+        const sendBtn = document.querySelector('button[aria-label*="Kirim"], button[aria-label*="Send"], button.send-button');
+        if (sendBtn && !sendBtn.disabled && sendBtn.getAttribute('aria-disabled') !== 'true') {
+          sendBtn.click();
+          return true;
+        }
+        editor.focus();
+        editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+        editor.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+        return false;
+      };
+
+      triggerSend();
+
+      // Verifikasi maksimal 5 detik: input harus kosong ATAU Gemini mulai generate ATAU jumlah respon bertambah
+      let verified = false;
+      let retried = false;
+      const verifyEnd = Date.now() + 5000;
+      while (Date.now() < verifyEnd) {
+        await sleep(300);
+        const editorEmpty = !(editor.innerText || '').trim();
+        if (editorEmpty || isBusy() || getRespCount() > startRespCount) {
+          verified = true;
+          break;
+        }
+        if (!retried && Date.now() > verifyEnd - 2600) {
+          retried = true;
+          triggerSend();
+        }
       }
-      editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+
+      if (!verified) {
+        return { ok: false, reason: 'Verifikasi gagal: prompt tidak terkirim ke Gemini (kotak input masih terisi)' };
+      }
       return { ok: true };
     })()`, false);
 
@@ -7178,7 +7228,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.12', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.13', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
