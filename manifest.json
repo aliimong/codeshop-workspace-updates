@@ -1,9 +1,9 @@
 {
-  "version": "1.8.9",
+  "version": "1.8.10",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "b8185e15c2b805173f2fbe7b65604fa8e3b17bc3c6f23d730ef6f07575ab8838",
-  "notes": "Edit Dashboard radikal: fitur yang dihapus langsung ditutup dari RAM (webview + Gemini), mematikan polling/AI/report/badge/shortcut secara total hingga Restore Default",
-  "releasedAt": "27 Nov 2026 17:30 WIB",
+  "sha256": "0df4d02d986efcf3a99b9659ed9e5470c6876fad504cc209b23c9b6857ad741f",
+  "notes": "Auto-Focus live AI di SEMUA LAPAK -> Chat (dengan toggle ON/OFF) + Panel Log Aktivitas Otomatisasi AI 7-tahap di sisi kanan",
+  "releasedAt": "27 Nov 2026 18:16 WIB",
   "installerUrl": ""
 }

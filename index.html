@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.9</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.10</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -969,6 +969,132 @@
   .up-perf { font-size: 11.6px; color: #475569; line-height: 1.45; white-space: nowrap; }
   .up-actions { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; white-space: nowrap; }
 
+
+  /* ===== v1.8.10: PANEL LOG OTOMATISASI AI (KANAN SEMUA LAPAK -> CHAT) ===== */
+  #unifiedAiLogCol {
+    width: 310px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--border);
+    background: #f8fafc;
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+    z-index: 25;
+  }
+  .ual-head {
+    padding: 9px 11px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .ual-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ual-title {
+    font-size: 12.4px;
+    font-weight: 800;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ual-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+    display: inline-block;
+  }
+  .ual-live-dot.busy {
+    background: #06b6d4;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25);
+  }
+  .ual-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ual-focus-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    border-radius: 6px;
+    padding: 3.5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .ual-focus-btn.on {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+  .ual-mini-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #475569;
+    border-radius: 5px;
+    padding: 2.5px 7px;
+    font-size: 10.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ual-mini-btn:hover { background: #f1f5f9; color: var(--text); }
+  .ual-status-bar {
+    padding: 6px 11px;
+    background: #ecfeff;
+    border-bottom: 1px solid #cffafe;
+    font-size: 11.2px;
+    font-weight: 700;
+    color: #0e7490;
+    display: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+  #unifiedAiLogList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    user-select: text;
+  }
+  .ual-item {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid #94a3b8;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    word-break: break-word;
+  }
+  .ual-item.ok { border-left-color: #16a34a; }
+  .ual-item.warn { border-left-color: #f59e0b; }
+  .ual-item.err { border-left-color: #ef4444; }
+  .ual-item.info { border-left-color: #0284c7; }
+  .ual-time {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 10.4px;
+    font-weight: 700;
+    color: #64748b;
+    margin-right: 5px;
+  }
+
 </style>
 </head>
 <body>
@@ -1017,7 +1143,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.9</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.10</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1056,6 +1182,7 @@
       <button id="btnEditDashboard" class="tool-btn edit-dash" title="Sembunyikan/tampilkan fitur yang Anda perlukan (tersimpan permanen)" onclick="openEditDashboardModal()">✎ Edit Dashboard</button>
       <button id="btnRestoreDashboard" class="tool-btn restore-dash" title="Kembalikan semua fitur dashboard ke pengaturan awal" onclick="restoreDefaultDashboard()">↺ Restore Default</button>
       <button id="btnToggleNativeList" class="tool-btn" style="display:none;" title="Tampilkan/sembunyikan panel daftar chat asli Shopee" onclick="toggleNativeListInUnified()">Panel Asli</button>
+      <button id="btnToggleAiLogPanel" class="tool-btn on" style="display:none;" title="Tampilkan/lipat panel Log Aktivitas AI di kanan" onclick="toggleUnifiedAiLogPanel()">📜 Log AI</button>
       <button id="btnSoundToggle" class="tool-btn on" title="Suara notifikasi chat baru (ON/OFF)" onclick="toggleSound()">🔔 ON</button>
 
       <div id="wvNavGroup" class="tool-group">
@@ -1539,6 +1666,27 @@
       <div id="stageCover"></div>
       <div id="stageOverlay"></div>
     </div>
+
+    <!-- ===== KOLOM KANAN: LOG AKTIVITAS OTOMATISASI AI (SEMUA LAPAK -> CHAT) ===== -->
+    <div id="unifiedAiLogCol">
+      <div class="ual-head">
+        <div class="ual-head-top">
+          <span class="ual-title"><span id="ualLiveDot" class="ual-live-dot"></span>Log Aktivitas AI</span>
+          <div style="display:flex; gap:4px;">
+            <button class="ual-mini-btn" title="Bersihkan log" onclick="clearAiLogs()">Clear</button>
+            <button class="ual-mini-btn" title="Lipat panel log" onclick="toggleUnifiedAiLogPanel()">✕</button>
+          </div>
+        </div>
+        <div class="ual-controls">
+          <button id="btnAiAutoFocus" class="ual-focus-btn on" title="Saat ON, layar SEMUA LAPAK otomatis menampilkan ruang chat yang sedang dibalas AI" onclick="toggleAiAutoFocus()">👁 Auto-Focus AI: ON</button>
+          <span id="ualCountBadge" style="font-size:10.8px; color:#64748b; font-weight:700;">0 log</span>
+        </div>
+      </div>
+      <div id="ualStatusBar" class="ual-status-bar"></div>
+      <div id="unifiedAiLogList">
+        <div style="font-size:11.5px; color:#94a3b8; text-align:center; padding:18px 10px;">Menunggu aktivitas otomatisasi AI...</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1586,7 +1734,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.9</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.10</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -1790,6 +1938,12 @@
   let unifiedActiveChat = null;
   let unifiedChatFilter = 'ALL';
   let showNativeListInUnified = false;
+  let showUnifiedAiLogPanel = (() => {
+    try { return localStorage.getItem('CODESHOP_SHOW_UNIFIED_AI_LOG_V1') !== '0'; } catch { return true; }
+  })();
+  let aiAutoFocusEnabled = (() => {
+    try { return localStorage.getItem('CODESHOP_AI_AUTOFOCUS_V1') !== '0'; } catch { return true; }
+  })();
   let soundEnabled = true;
   let zoomLevel = 1.0;
   let lastTotalUnread = -1;
@@ -2244,6 +2398,8 @@
     const unifiedInboxEl = document.getElementById('unifiedInboxCol');
     const stageOverlay = document.getElementById('stageOverlay');
     const btnNative = document.getElementById('btnToggleNativeList');
+    const btnAiLog = document.getElementById('btnToggleAiLogPanel');
+    const unifiedAiLogEl = document.getElementById('unifiedAiLogCol');
     const navGroup = document.getElementById('wvNavGroup');
     const zoomGroup = document.getElementById('wvZoomGroup');
 
@@ -2278,6 +2434,8 @@
     if (geminiViewEl) geminiViewEl.classList.toggle('active', isGemini);
     unifiedInboxEl.style.display = 'none';
     btnNative.style.display = 'none';
+    if (btnAiLog) btnAiLog.style.display = 'none';
+    if (unifiedAiLogEl) unifiedAiLogEl.style.display = 'none';
     stageOverlay.classList.add('hidden');
 
     if (isStock) {
@@ -2299,6 +2457,13 @@
     } else if (isUnifiedChatActive()) {
       unifiedInboxEl.style.display = 'flex';
       btnNative.style.display = 'inline-flex';
+      if (btnAiLog) {
+        btnAiLog.style.display = 'inline-flex';
+        btnAiLog.classList.toggle('on', showUnifiedAiLogPanel);
+      }
+      if (unifiedAiLogEl) {
+        unifiedAiLogEl.style.display = showUnifiedAiLogPanel ? 'flex' : 'none';
+      }
       if (unifiedActiveChat) {
         targetWebviewKey = `${unifiedActiveChat.store}:CHAT`;
       } else {
@@ -2366,6 +2531,30 @@
     btn.classList.toggle('on', showNativeListInUnified);
     btn.innerText = showNativeListInUnified ? 'Panel Asli: ON' : 'Panel Asli';
     syncAllWebviewClasses();
+  }
+
+  function toggleUnifiedAiLogPanel() {
+    showUnifiedAiLogPanel = !showUnifiedAiLogPanel;
+    try { localStorage.setItem('CODESHOP_SHOW_UNIFIED_AI_LOG_V1', showUnifiedAiLogPanel ? '1' : '0'); } catch (_) {}
+    updateLayoutState();
+  }
+
+  function syncAiAutoFocusUi() {
+    const btn = document.getElementById('btnAiAutoFocus');
+    if (btn) {
+      btn.classList.toggle('on', aiAutoFocusEnabled);
+      btn.innerText = aiAutoFocusEnabled ? '👁 Auto-Focus AI: ON' : '👁 Auto-Focus AI: OFF';
+    }
+  }
+
+  function toggleAiAutoFocus() {
+    aiAutoFocusEnabled = !aiAutoFocusEnabled;
+    try { localStorage.setItem('CODESHOP_AI_AUTOFOCUS_V1', aiAutoFocusEnabled ? '1' : '0'); } catch (_) {}
+    syncAiAutoFocusUi();
+    showToast(aiAutoFocusEnabled
+      ? 'Auto-Focus AI AKTIF: proses balas AI akan tampil live di SEMUA LAPAK.'
+      : 'Auto-Focus AI NONAKTIF: layar tidak akan bergeser saat Anda balas manual.'
+    );
   }
 
   function toggleSound() {
@@ -5230,9 +5419,11 @@
   }
 
   function addAiLog(msg, level = 'info') {
-    const t = new Date().toLocaleTimeString('id-ID', { hour12: false });
+    const now = new Date();
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const t = `${pad2(now.getHours())}.${pad2(now.getMinutes())}.${pad2(now.getSeconds())}`;
     aiLogs.unshift({ t, msg, level });
-    if (aiLogs.length > 80) aiLogs.pop();
+    if (aiLogs.length > 100) aiLogs.pop();
     renderAiSidePanel();
   }
 
@@ -5269,6 +5460,29 @@
       logBox.innerHTML = aiLogs.length
         ? aiLogs.map((l) => `<div class="gm-log-item ${l.level}"><span class="gm-log-time">${esc(l.t)}</span>${esc(l.msg)}</div>`).join('')
         : `<div style="font-size:11.5px; color:#94a3b8; text-align:center; padding:14px;">Menunggu aktivitas AI...</div>`;
+    }
+
+    const uniLogBox = document.getElementById('unifiedAiLogList');
+    if (uniLogBox) {
+      uniLogBox.innerHTML = aiLogs.length
+        ? aiLogs.map((l) => `<div class="ual-item ${l.level}"><span class="ual-time">${esc(l.t)}</span>${esc(l.msg)}</div>`).join('')
+        : `<div style="font-size:11.5px; color:#94a3b8; text-align:center; padding:18px 10px;">Menunggu aktivitas otomatisasi AI...</div>`;
+    }
+
+    const cntEl = document.getElementById('ualCountBadge');
+    if (cntEl) cntEl.innerText = `${aiLogs.length} log`;
+
+    const dotEl = document.getElementById('ualLiveDot');
+    if (dotEl) dotEl.classList.toggle('busy', Boolean(aiGlobalBusy));
+
+    const stEl = document.getElementById('ualStatusBar');
+    if (stEl) {
+      if (aiGlobalBusy && aiCurrentTask) {
+        stEl.style.display = 'block';
+        stEl.innerText = `⚡ Memproses: [${aiCurrentTask.store}] ${aiCurrentTask.buyerName}`;
+      } else {
+        stEl.style.display = 'none';
+      }
     }
   }
 
@@ -5469,7 +5683,17 @@
       return;
     }
 
-    addAiLog(`[${store}] Membuka chat ${buyerName}...`, 'info');
+    const tagLabel = `[${store}] ${buyerName}`;
+    addAiLog(`Membuka Chat : ${tagLabel}`, 'info');
+
+    // Auto-Focus live di SEMUA LAPAK -> Chat jika diaktifkan
+    if (aiAutoFocusEnabled && isUnifiedChatActive()) {
+      unifiedActiveChat = { store, buyerName };
+      applyUnifiedClassToWebview(chatRec, true);
+      updateLayoutState();
+      renderUnifiedChatList(true);
+    }
+
     const safeBuyer = JSON.stringify(buyerName);
 
     // 1. Klik buyer di Shopee Webchat (menggunakan selektor stabil data-cy)
@@ -5540,6 +5764,9 @@
       return;
     }
 
+    const bubbleCount = lastTextParts.length;
+    addAiLog(`Berhasil Menyalin ${bubbleCount} bubble chat & reformat : ${tagLabel}`, 'ok');
+
     const knownKey = getKnownBuyerKey(store, buyerName);
     const hasContext = Boolean(aiKnownBuyers[knownKey]);
 
@@ -5584,7 +5811,7 @@
     const beforeCount = beforeSnap?.count || 0;
     const beforeLastText = beforeSnap?.lastText || '';
 
-    addAiLog(`[${store}] Mengirim ke Gemini (${hasContext ? 'Mode Cepat: LAST_MSG' : 'Pertama kali: Konteks + LAST_MSG'}) untuk ${buyerName}...`, 'info');
+    // Kirim ke Gemini
 
     // 4. Masukkan prompt ke kotak input Gemini & klik Kirim
     const safePrompt = JSON.stringify(reqPrompt);
@@ -5612,9 +5839,12 @@
     })()`, false);
 
     if (!sentToGemini || !sentToGemini.ok) {
-      addAiLog(`[${store}] Gagal mengirim prompt ke Gemini: ${sentToGemini?.reason || 'unknown'}`, 'err');
+      addAiLog(`Gagal SEND {${tagLabel}} ke GEMINI AI: ${sentToGemini?.reason || 'unknown'}`, 'err');
       return;
     }
+
+    addAiLog(`Berhasil SEND {${tagLabel}} ke GEMINI AI`, 'ok');
+    addAiLog(`Menunggu Respon GEMINI AI {${tagLabel}}`, 'info');
 
     // 5. Tunggu balasan Gemini yang mengandung [REPLY:<buyerName>:<STATUS>] ... [/REPLY]
     const deadline = Date.now() + 45000;
@@ -5648,6 +5878,8 @@
       return;
     }
 
+    addAiLog(`GEMINI AI {${tagLabel}} Berhasil Merespon & tercopy`, 'ok');
+
     // Validasi ketat username (anti salah kirim)
     if (parsedReply.user.toLowerCase() !== buyerName.toLowerCase()) {
       addAiLog(`[${store}] BATAL KIRIM: Username tag (${parsedReply.user}) != ${buyerName}.`, 'err');
@@ -5663,9 +5895,11 @@
         buyerMsg: lastTextParts.join(' '),
         aiReply: '(Di-skip oleh AI)'
       });
-      addAiLog(`[${store}] Gemini memilih SKIP untuk ${buyerName}.`, 'warn');
+      addAiLog(`GEMINI AI memilih SKIP untuk ${tagLabel}`, 'warn');
       return;
     }
+
+    addAiLog(`Berhasil Menyalin chat + format GEMINI AI {${tagLabel}}`, 'info');
 
     // 6. Ketik & kirim balasan ke Shopee Webchat
     const safeReplyBody = JSON.stringify(parsedReply.body);
@@ -5713,7 +5947,7 @@
         addAiLog(`[${store}] Terkirim (ESCALATE) ke ${buyerName} — ditandai Perlu Admin.`, 'warn');
         showToast(`⚠️ Eskalasi CS [${store}] ${buyerName} — cek panel AI Gemini!`);
       } else {
-        addAiLog(`[${store}] Balasan terkirim ke ${buyerName}: "${parsedReply.body.slice(0, 70)}"`, 'ok');
+        addAiLog(`Berhasil Mengirimkan Respon GEMINI AI ke ${tagLabel}`, 'ok');
       }
 
       // WAJIB: Refresh webchat Shopee setelah kirim agar current chatroom tertutup
@@ -5828,6 +6062,7 @@
     } finally {
       aiCurrentTask = null;
       aiGlobalBusy = false;
+      renderAiSidePanel();
     }
   }
 
@@ -6660,6 +6895,7 @@
 
   populateGeminiStoreSelect();
   syncGeminiDebounceUi();
+  syncAiAutoFocusUi();
   loadStockCacheFromDisk();
   updateReportBadge();
   checkDaily0745Schedule();
@@ -6678,7 +6914,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.9', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.10', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
