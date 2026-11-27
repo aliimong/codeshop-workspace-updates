@@ -1,9 +1,9 @@
 {
-  "version": "1.8.13",
+  "version": "1.8.14",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "86428ebf3551428d5dc69d09a627744b770ffb2e49eb2525b2abc98dee498e66",
-  "notes": "Verifikasi ketat kirim ke Gemini (tidak akan lapor Berhasil SEND jika kotak input belum kosong/terkirim) & migrasi otomatis URL thread semua cabang ke c30851cd1d9903d3",
-  "releasedAt": "27 Nov 2026 19:08 WIB",
+  "sha256": "55721cd822e30a1d02b52fe4b464f556f847e8c8976f89884ad394549edb1ee6",
+  "notes": "Lewati pesan salam otomatis toko Shopee saat baca chat awal buyer, ekstrak judul produk dari kartu tautan produk buyer, & tombol FORCE STOP AI di kiri bawah",
+  "releasedAt": "27 Nov 2026 19:23 WIB",
   "installerUrl": ""
 }
