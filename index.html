@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.7</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.8</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -934,6 +934,41 @@
   .ex-card-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13.5px; color: var(--text); }
   .ex-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
 
+
+  /* ===== v1.8.8: UNIFIED KELOLA PRODUK (TABEL GABUNGAN SEMUA LAPAK) ===== */
+  .up-table-wrap { flex: 1; min-height: 0; overflow: auto; background: #fff; }
+  table.up-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+  table.up-table thead th {
+    position: sticky; top: 0; z-index: 10; background: #f8fafc; color: #475569;
+    font-weight: 700; font-size: 12px; padding: 9px 12px; text-align: left;
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  table.up-table tbody tr { background: #fff; transition: background 0.08s; }
+  table.up-table tbody tr:hover { background: #fffaf8; }
+  table.up-table tbody td {
+    padding: 11px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top;
+  }
+  .up-store-cell { width: 110px; white-space: nowrap; }
+  .up-store-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px;
+    border-radius: 99px; background: #f1f5f9; border: 1px solid var(--border);
+    font-weight: 800; font-size: 11.2px; color: var(--text);
+  }
+  .up-prod-cell { min-width: 320px; max-width: 460px; }
+  .up-prod-main { display: flex; gap: 10px; align-items: flex-start; }
+  .up-prod-img {
+    width: 54px; height: 54px; object-fit: cover; border-radius: 6px;
+    border: 1px solid var(--border); flex-shrink: 0; background: #f8fafc;
+  }
+  .up-prod-name { font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px; }
+  .up-prod-meta { font-size: 11.4px; color: var(--muted); line-height: 1.4; }
+  .up-prod-meta b { color: #334155; }
+  .up-price { font-weight: 700; color: #0f172a; white-space: nowrap; }
+  .up-stock { font-weight: 700; color: #0f172a; white-space: nowrap; }
+  .up-stock.zero { color: #dc2626; }
+  .up-perf { font-size: 11.6px; color: #475569; line-height: 1.45; white-space: nowrap; }
+  .up-actions { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; white-space: nowrap; }
+
 </style>
 </head>
 <body>
@@ -982,7 +1017,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.7</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.8</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1196,6 +1231,59 @@
       </div>
 
       <div id="unifiedMassShipGrid" class="cards-scroll"></div>
+    </div>
+
+    <!-- ===== OVERLAY 3A: SEMUA KELOLA PRODUK (TABEL GABUNGAN SEMUA LAPAK) ===== -->
+    <div id="unifiedProductsView" class="unified-full-view">
+      <div class="uo-top">
+        <div id="upLoginNotice" class="login-notice-bar"></div>
+        <div class="l1-tabs" id="upTabsBar"></div>
+
+        <div class="shopee-filter-row">
+          <input type="text" id="upSearchInput" class="sf-plain-input" style="width:360px;"
+            placeholder="Cari Nama Produk, SKU Induk, Kode Variasi, ID Produk di semua toko...">
+          <button class="btn-terapkan" onclick="applyUnifiedProductSearch()">Terapkan</button>
+          <button class="btn-reset" onclick="resetUnifiedProductSearch()">Atur Ulang</button>
+
+          <select id="upStoreFilter" class="sf-select" onchange="renderUnifiedProducts(true)">
+            <option value="ALL">Tampilkan: Semua Lapak</option>
+          </select>
+        </div>
+
+        <div class="ord-stats-bar">
+          <div class="ord-stats-left">
+            <span class="ord-total-big" id="upResultTitle">0 Produk Gabungan</span>
+            <div class="stat-pill">Termuat di Layar: <b id="upStatCount">0</b></div>
+            <div class="stat-pill">Toko Online: <b id="upOnlineCount">0</b> / <b id="upTotalStoreCount">0</b></div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="upLocalFilter" class="local-filter-input" placeholder="Filter cepat di layar (SKU/Nama/Toko)..." oninput="renderUnifiedProducts(true)">
+            <button class="btn-terapkan" title="Muat atau refresh Kelola Produk semua cabang" onclick="bootTabForAllStores('PRODUCT', true)">↻ Muat / Refresh Semua Toko</button>
+            <button class="btn-free-ram-inline" onclick="unloadNonChatWebviews()">🧹 Kosongkan RAM</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="up-table-wrap" id="upTableWrap">
+        <table class="up-table">
+          <thead>
+            <tr>
+              <th>Toko</th>
+              <th>Produk</th>
+              <th>Harga</th>
+              <th>Stok</th>
+              <th>Performa</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="unifiedProductsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pager-bar">
+        <span class="pg-info" id="upPagerInfo">Menunggu halaman Produk Saya Shopee...</span>
+        <div class="shopee-pager" id="upPagerBar"></div>
+      </div>
     </div>
 
     <!-- ===== OVERLAY 3B: SEMUA LAPAK (KELOLA PRODUK / PUSAT PROMOSI / PERFORMA TOKO) ===== -->
@@ -1498,7 +1586,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.7</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.8</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -1711,6 +1799,8 @@
   let lastUnifiedReturnsSig = '';
   let lastUnifiedChatsSig = '';
   let lastUnifiedMassShipSig = '';
+  let lastUnifiedProductsSig = '';
+  let desiredProductTab = 'Semua';
 
   // Map `${store}:${tab}` -> { layer, webview, ready, loading, cssInjected, blankRetries, watchdogTimer }
   const views = new Map();
@@ -1782,6 +1872,9 @@
         returnMeta: { caseTabs: [], flowTabs: [], quickFilters: [], summaryTitle: '' },
         returnPage: null,
         returns: [],
+        productMeta: { tabs: [] },
+        productPage: null,
+        products: [],
         massShip: {
           gudang: '',
           instantAlert: '',
@@ -1834,7 +1927,8 @@
   function isUnifiedChatActive()     { return selectedStore === 'ALL' && activeTab === 'CHAT'; }
   function isUnifiedReturnActive()   { return selectedStore === 'ALL' && activeTab === 'RETURN'; }
   function isUnifiedMassShipActive() { return selectedStore === 'ALL' && activeTab === 'MASS_SHIP'; }
-  function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'PRODUCT' || activeTab === 'MARKETING' || activeTab === 'PERFORMANCE'); }
+  function isUnifiedProductActive()  { return selectedStore === 'ALL' && activeTab === 'PRODUCT'; }
+  function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE'); }
 
   function applyUnifiedClassToWebview(rec, enable) {
     if (!rec || !rec.ready) return;
@@ -1921,7 +2015,9 @@
       if (isUnifiedChatActive()) renderUnifiedChatList(false);
       if (isUnifiedReturnActive()) renderUnifiedReturns(false);
       if (isUnifiedMassShipActive()) renderUnifiedMassShip(false);
-      if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      if (isUnifiedProductActive()) renderUnifiedProducts(false);
+      if (isUnifiedProductActive()) renderUnifiedProducts(true);
+    if (isUnifiedExtraActive()) renderUnifiedExtraView();
     };
 
     wv.addEventListener('dom-ready', syncReadyState);
@@ -1998,6 +2094,8 @@
       m.performanceState = 'idle';
       m.orders = [];
       m.returns = [];
+      m.products = [];
+      m.productPage = null;
       m.instantAlert = '';
       m.shopeePage = null;
       m.returnPage = null;
@@ -2019,6 +2117,7 @@
     renderUnifiedOrders(true);
     renderUnifiedReturns(true);
     renderUnifiedMassShip(true);
+    if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
     showToast(closedCount > 0
       ? `Berhasil menutup ${closedCount} halaman non-Chat untuk mengosongkan RAM. Chat & AI tetap aktif!`
@@ -2063,6 +2162,7 @@
     if (isUnifiedChatActive()) renderUnifiedChatList(true);
     if (isUnifiedReturnActive()) renderUnifiedReturns(true);
     if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
+    if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
     if (activeTab === 'STOCK') renderStockAccurate(false);
   }
@@ -2083,6 +2183,7 @@
     if (isUnifiedChatActive()) renderUnifiedChatList(true);
     if (isUnifiedReturnActive()) renderUnifiedReturns(true);
     if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
+    if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
     if (activeTab === 'STOCK') {
       renderStockAccurate(false);
@@ -2123,6 +2224,7 @@
     const unifiedOrdersEl = document.getElementById('unifiedOrdersView');
     const unifiedReturnsEl = document.getElementById('unifiedReturnsView');
     const unifiedMassShipEl = document.getElementById('unifiedMassShipView');
+    const unifiedProductsEl = document.getElementById('unifiedProductsView');
     const unifiedExtraEl = document.getElementById('unifiedExtraView');
     const stockViewEl = document.getElementById('stockAccurateView');
     const geminiViewEl = document.getElementById('geminiEngineView');
@@ -2157,6 +2259,7 @@
     unifiedOrdersEl.style.display = 'none';
     unifiedReturnsEl.style.display = 'none';
     unifiedMassShipEl.style.display = 'none';
+    if (unifiedProductsEl) unifiedProductsEl.style.display = 'none';
     if (unifiedExtraEl) unifiedExtraEl.style.display = 'none';
     stockViewEl.style.display = 'none';
     if (reportViewEl) reportViewEl.style.display = 'none';
@@ -2177,6 +2280,8 @@
       unifiedReturnsEl.style.display = 'flex';
     } else if (isUnifiedMassShipActive()) {
       unifiedMassShipEl.style.display = 'flex';
+    } else if (isUnifiedProductActive()) {
+      if (unifiedProductsEl) unifiedProductsEl.style.display = 'flex';
     } else if (isUnifiedExtraActive()) {
       if (unifiedExtraEl) unifiedExtraEl.style.display = 'flex';
     } else if (isUnifiedChatActive()) {
@@ -2297,6 +2402,7 @@
     renderUnifiedOrders(true);
     renderUnifiedReturns(true);
     renderUnifiedMassShip(true);
+    if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
     renderUnifiedChatList(true);
   }
@@ -2322,6 +2428,11 @@
     if (isUnifiedMassShipActive()) {
       bootTabForAllStores('MASS_SHIP', true);
       showToast('Memuat ulang Pengiriman Massal semua lapak...');
+      return;
+    }
+    if (isUnifiedProductActive()) {
+      bootTabForAllStores('PRODUCT', true);
+      showToast('Memuat ulang Kelola Produk semua lapak...');
       return;
     }
     if (isUnifiedExtraActive()) {
@@ -2350,6 +2461,11 @@
         if (rec) { rec.massShipAutoSwitched = false; rec.webview?.loadURL(URLS.MASS_SHIP); }
       });
       showToast('Kembali ke Buat Dokumen Pengiriman Massal semua lapak...');
+      return;
+    }
+    if (isUnifiedProductActive()) {
+      getOnlineProductStores().forEach((c) => views.get(`${c}:PRODUCT`)?.webview?.loadURL(URLS.PRODUCT));
+      showToast('Kembali ke halaman awal Kelola Produk semua lapak...');
       return;
     }
     if (isUnifiedExtraActive()) {
@@ -2390,6 +2506,7 @@
     fill('uoStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
     fill('urStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
     fill('drStoreFilter', 'Semua Cabang', '');
+    fill('upStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
   }
 
   function extractBadgeCount(label) {
@@ -3972,6 +4089,120 @@
         })()`, false);
 
         if (ms) m.massShip = ms;
+      } else if (tab === 'PRODUCT') {
+        const pdata = await rec.webview.executeJavaScript(`(() => {
+          const clean = (s) => String(s || '').replace(/\\s+/g, ' ').trim();
+          const stripCount = (s) => clean(s).replace(/\\s*\\([\\d.,]+\\)\\s*$/g, '').trim();
+
+          const tabs = [];
+          document.querySelectorAll('.eds-tabs__nav-tab, [role="tab"]').forEach((el) => {
+            const label = clean(el.textContent);
+            const base = stripCount(label);
+            if (!base || base.length > 35) return;
+            if (/^(semua|live|perlu tindakan|sedang ditinjau|belum ditampilkan|habis|diblokir)/i.test(base)) {
+              if (!tabs.some((t) => t.base.toLowerCase() === base.toLowerCase())) {
+                tabs.push({
+                  label, base,
+                  active: el.classList.contains('active') || el.getAttribute('aria-selected') === 'true'
+                });
+              }
+            }
+          });
+
+          const pager = document.querySelector('.eds-pagination, .eds-pager');
+          let productPage = null;
+          if (pager) {
+            const items = Array.from(pager.querySelectorAll('.eds-pager__page')).map((el) => {
+              const text = clean(el.textContent);
+              return { text, active: el.classList.contains('active'), isDot: el.classList.contains('eds-pager__dot') || text === '...' };
+            });
+            const act = items.find((i) => i.active);
+            const nums = items.map((i) => parseInt(i.text, 10)).filter((n) => !isNaN(n));
+            const prevBtn = pager.querySelector('.eds-pager__button-prev');
+            const nextBtn = pager.querySelector('.eds-pager__button-next');
+            productPage = {
+              current: act ? (parseInt(act.text, 10) || 1) : 1,
+              total: nums.length ? Math.max(...nums) : 1,
+              hasPrev: Boolean(prevBtn && !prevBtn.disabled && !prevBtn.classList.contains('eds-button--disabled')),
+              hasNext: Boolean(nextBtn && !nextBtn.disabled && !nextBtn.classList.contains('eds-button--disabled')),
+              items
+            };
+          }
+
+          const products = [];
+          const seenIds = new Set();
+
+          const rows = Array.from(document.querySelectorAll('.product-list-item, .eds-table__row, tr')).filter((r) => {
+            const txt = r.innerText || '';
+            return /ID\\s*Produk\\s*[:\\s]\\s*\\d+/i.test(txt) && r.querySelector('img');
+          });
+
+          rows.forEach((row) => {
+            const fullText = row.innerText || '';
+            const idMatch = fullText.match(/ID\\s*Produk\\s*[:\\s]*([0-9]{6,})/i);
+            const productId = idMatch ? idMatch[1] : '';
+            if (!productId || seenIds.has(productId)) return;
+            seenIds.add(productId);
+
+            const skuMatch = fullText.match(/(?:SKU\\s*Induk|Kode\\s*Variasi)\\s*[:\\s]*([^\\n]+)/i);
+            const parentSku = skuMatch ? clean(skuMatch[1]) : '-';
+
+            const imgEl = row.querySelector('img');
+            const img = imgEl ? (imgEl.getAttribute('src') || '') : '';
+
+            let name = '';
+            const nameLink = row.querySelector('a[href*="/portal/product/"], .product-name, .product-name-wrap');
+            if (nameLink) name = clean(nameLink.textContent);
+            if (!name) {
+              const lines = fullText.split('\\n').map((l) => l.trim()).filter((l) => l.length > 4 && !/^(SKU|ID Produk|Model ID|Rp|Penjualan|Ubah|Iklankan|Lainnya)/i.test(l));
+              name = lines[0] || ('Produk ' + productId);
+            }
+
+            const priceMatches = fullText.match(/Rp[\\d.,]+(?:\\s*-\\s*Rp[\\d.,]+)?/g);
+            const price = priceMatches ? priceMatches[0] : '-';
+
+            const cells = Array.from(row.children || []);
+            let stock = '-';
+            if (cells.length >= 4) {
+              for (let i = 1; i < cells.length; i++) {
+                const ct = clean(cells[i].textContent);
+                if (/^\\d+[.,\\d]*k?(\\s*Habis)?$/i.test(ct) && !ct.includes('Rp')) {
+                  stock = ct;
+                  break;
+                }
+              }
+            }
+
+            const salesMatch = fullText.match(/Penjualan\\s*([\\d.,]+k?)/i);
+            const sales30Match = fullText.match(/Penjualan\\s*30\\s*Hari\\s*Terakhir\\s*([\\d.,]+k?)/i);
+            const views30Match = fullText.match(/Kunjungan\\s*30\\s*Hari\\s*Terakhir\\s*([\\d.,]+k?)/i);
+            const perfLines = [];
+            if (salesMatch) perfLines.push('Penjualan ' + salesMatch[1]);
+            if (sales30Match) perfLines.push('30 Hari: ' + sales30Match[1]);
+            if (views30Match) perfLines.push('Kunjungan: ' + views30Match[1]);
+
+            const editUrl = 'https://seller.shopee.co.id/portal/product/' + productId;
+
+            products.push({
+              productId,
+              name,
+              parentSku,
+              img,
+              price,
+              stock,
+              perf: perfLines.join(' • ') || '-',
+              editUrl
+            });
+          });
+
+          return { tabs, productPage, products };
+        })()`, false);
+
+        if (pdata) {
+          m.productMeta = { tabs: pdata.tabs || [] };
+          m.productPage = pdata.productPage || null;
+          m.products = pdata.products || [];
+        }
       } else if (tab === 'CHAT') {
         const res = await rec.webview.executeJavaScript(`(() => {
           const cells = Array.from(document.querySelectorAll(
@@ -4031,6 +4262,7 @@
     if (isUnifiedReturnActive()) renderUnifiedReturns(false);
     if (isUnifiedMassShipActive()) renderUnifiedMassShip(false);
     if (isUnifiedChatActive()) renderUnifiedChatList(false);
+    if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
   }
 
@@ -6015,6 +6247,246 @@
     showToast('Dashboard berhasil dikembalikan ke pengaturan default!');
   }
 
+
+  /* ===========================================================
+     MODUL 9B: KELOLA PRODUK GABUNGAN (CARI SKU & EDIT SEMUA TOKO)
+     =========================================================== */
+  const DEFAULT_PRODUCT_TABS = ['Semua', 'Live', 'Perlu Tindakan', 'Sedang Ditinjau Shopee', 'Belum Ditampilkan'];
+
+  function getOnlineProductStores() {
+    const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
+    return stores.filter((c) => {
+      if (storeFilter !== 'ALL' && storeFilter !== c) return false;
+      const rec = views.get(`${c}:PRODUCT`);
+      return Boolean(rec && rec.ready && ensureMeta(c).productState === 'loaded');
+    });
+  }
+
+  async function execOnProductStores(jsBuilder, toastMsg) {
+    const targets = getOnlineProductStores();
+    if (targets.length === 0) {
+      showToast('Belum ada toko Kelola Produk yang dimuat. Klik "↻ Muat / Refresh Semua Toko" dulu.');
+      return;
+    }
+    if (toastMsg) showToast(toastMsg);
+    await Promise.all(targets.map((code) => {
+      const rec = views.get(`${code}:PRODUCT`);
+      return rec.webview.executeJavaScript(jsBuilder(code), false).catch(() => {});
+    }));
+    setTimeout(pollAllWebviews, 1000);
+    setTimeout(pollAllWebviews, 2200);
+  }
+
+  function clickUnifiedProductTab(baseName) {
+    desiredProductTab = baseName;
+    renderUnifiedProductControls();
+    const safeName = JSON.stringify(baseName);
+    execOnProductStores(() => `(() => {
+      const tabs = Array.from(document.querySelectorAll('.eds-tabs__nav-tab, [role="tab"]'));
+      const target = tabs.find((el) => (el.textContent || '').replace(/\\s*\\([\\d.,]+\\)\\s*$/g, '').trim().toLowerCase() === String(${safeName}).toLowerCase());
+      if (target) { target.click(); return true; }
+      return false;
+    })()`, `Memindahkan tab "${baseName}" di semua toko...`);
+  }
+
+  function applyUnifiedProductSearch() {
+    const keyword = document.getElementById('upSearchInput').value.trim();
+    const safeKw = JSON.stringify(keyword);
+    execOnProductStores(() => `(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const inp = document.querySelector('input.eds-input__input[placeholder*="Cari Nama Produk"], input.eds-input__input[placeholder*="SKU"], input[placeholder*="Produk"]');
+      if (inp) {
+        inp.focus();
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+        if (setter) setter.call(inp, ${safeKw});
+        else inp.value = ${safeKw};
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+        await sleep(180);
+      }
+      const applyBtn = Array.from(document.querySelectorAll('button'))
+        .find((b) => (b.textContent || '').trim().toLowerCase() === 'terapkan');
+      if (applyBtn) applyBtn.click();
+    })()`, keyword ? `Mencari "${keyword}" di semua toko aktif...` : 'Menerapkan pencarian di semua toko...');
+  }
+
+  function resetUnifiedProductSearch() {
+    document.getElementById('upSearchInput').value = '';
+    document.getElementById('upLocalFilter').value = '';
+    execOnProductStores(() => `(() => {
+      const btn = Array.from(document.querySelectorAll('button'))
+        .find((b) => (b.textContent || '').trim().toLowerCase() === 'atur ulang');
+      if (btn) btn.click();
+    })()`, 'Mereset pencarian produk di semua toko...');
+  }
+
+  function navUnifiedProductPage(payload) {
+    const safePayload = JSON.stringify(payload);
+    execOnProductStores(() => `(() => {
+      const p = ${safePayload};
+      const pager = document.querySelector('.eds-pagination, .eds-pager');
+      if (!pager) return;
+      let btn = null;
+      const pages = Array.from(pager.querySelectorAll('.eds-pager__page'));
+      if (typeof p.itemIndex === 'number' && pages[p.itemIndex]) btn = pages[p.itemIndex];
+      else if (p.page) btn = pages.find((el) => (el.textContent || '').trim() === String(p.page));
+      else if (p.direction) btn = pager.querySelector(p.direction === 'prev' ? '.eds-pager__button-prev' : '.eds-pager__button-next');
+      if (btn && !btn.disabled && !btn.classList.contains('eds-button--disabled')) btn.click();
+    })()`, 'Memindahkan halaman Produk Saya...');
+  }
+
+  document.getElementById('upSearchInput')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') applyUnifiedProductSearch();
+  });
+
+  function renderUnifiedProductControls() {
+    const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
+    const online = getOnlineProductStores();
+
+    document.getElementById('upOnlineCount').innerText = online.length;
+    document.getElementById('upTotalStoreCount').innerText = stores.length;
+
+    const loginStores = stores.filter((c) => ensureMeta(c).productState === 'login');
+    const loginEl = document.getElementById('upLoginNotice');
+    if (loginStores.length) {
+      loginEl.style.display = 'block';
+      loginEl.innerHTML = `Toko Kelola Produk belum login:` +
+        loginStores.map((c) => `<button onclick="selectStore('${c}', 'PRODUCT')">Login ${c}</button>`).join('');
+    } else {
+      loginEl.style.display = 'none';
+    }
+
+    const tabsBar = document.getElementById('upTabsBar');
+    const activeBases = online.map((c) => (ensureMeta(c).productMeta?.tabs || []).find((t) => t.active)?.base).filter(Boolean);
+    const activeTabName = activeBases.length && activeBases.every((x) => x === activeBases[0])
+      ? activeBases[0]
+      : (desiredProductTab || activeBases[0] || 'Semua');
+
+    tabsBar.innerHTML = DEFAULT_PRODUCT_TABS.map((base) => {
+      let sum = 0, hasNum = false;
+      online.forEach((c) => {
+        const found = (ensureMeta(c).productMeta?.tabs || []).find((t) => t.base.toLowerCase() === base.toLowerCase());
+        if (found && /\([\d.,]+\)/.test(found.label)) { hasNum = true; sum += extractBadgeCount(found.label); }
+      });
+      const lbl = hasNum ? `${base} (${sum.toLocaleString('id-ID')})` : base;
+      return `<button class="l1-tab ${activeTabName.toLowerCase() === base.toLowerCase() ? 'active' : ''}" onclick="clickUnifiedProductTab('${esc(base)}')">${esc(lbl)}</button>`;
+    }).join('');
+
+    const pagerInfo = document.getElementById('upPagerInfo');
+    const pagerBar = document.getElementById('upPagerBar');
+    if (online.length === 1) {
+      const code = online[0];
+      const sp = ensureMeta(code).productPage;
+      if (sp && sp.items?.length) {
+        pagerInfo.innerText = `Halaman Produk [${code}]: Hal ${sp.current || 1} dari ${sp.total || 1}`;
+        let html = `<button class="sp-btn" ${sp.hasPrev ? '' : 'disabled'} onclick="navUnifiedProductPage({direction:'prev'})">‹ Prev</button>`;
+        sp.items.forEach((it, idx) => {
+          html += it.isDot
+            ? `<button class="sp-btn dot-btn" onclick="navUnifiedProductPage({itemIndex:${idx}})">...</button>`
+            : `<button class="sp-btn ${it.active ? 'active' : ''}" onclick="navUnifiedProductPage({page:'${esc(it.text)}', itemIndex:${idx}})">${esc(it.text)}</button>`;
+        });
+        html += `<button class="sp-btn" ${sp.hasNext ? '' : 'disabled'} onclick="navUnifiedProductPage({direction:'next'})">Next ›</button>`;
+        pagerBar.innerHTML = html;
+      } else {
+        pagerInfo.innerText = `Halaman Produk [${code}]: 1 / 1`;
+        pagerBar.innerHTML = '';
+      }
+    } else if (online.length > 1) {
+      pagerInfo.innerText = online.map((c) => `${c}: Hal ${ensureMeta(c).productPage?.current || 1}/${ensureMeta(c).productPage?.total || 1}`).join(' • ');
+      const anyPrev = online.some((c) => ensureMeta(c).productPage?.hasPrev);
+      const anyNext = online.some((c) => ensureMeta(c).productPage?.hasNext);
+      pagerBar.innerHTML = `
+        <button class="sp-btn" ${anyPrev ? '' : 'disabled'} onclick="navUnifiedProductPage({direction:'prev'})">‹ Prev Semua</button>
+        <button class="sp-btn" ${anyNext ? '' : 'disabled'} onclick="navUnifiedProductPage({direction:'next'})">Next Semua ›</button>
+      `;
+    } else {
+      pagerInfo.innerText = storeFilter === 'ALL'
+        ? 'Mode Hemat RAM: klik "↻ Muat / Refresh Semua Toko" untuk memuat daftar produk semua cabang.'
+        : `Lapak ${storeFilter} belum dimuat atau perlu login.`;
+      pagerBar.innerHTML = '';
+    }
+  }
+
+  function renderUnifiedProducts(forceRender = false) {
+    renderUnifiedProductControls();
+    const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
+    const q = (document.getElementById('upLocalFilter')?.value || '').trim().toLowerCase();
+
+    let allProducts = [];
+    stores.forEach((code) => {
+      if (storeFilter !== 'ALL' && storeFilter !== code) return;
+      (ensureMeta(code).products || []).forEach((p) => allProducts.push({ ...p, store: code }));
+    });
+
+    if (q) {
+      allProducts = allProducts.filter((p) =>
+        `${p.store} ${p.name} ${p.parentSku} ${p.productId} ${p.price}`.toLowerCase().includes(q)
+      );
+    }
+
+    document.getElementById('upResultTitle').innerText = `${allProducts.length} Produk Gabungan`;
+    document.getElementById('upStatCount').innerText = allProducts.length;
+
+    const sig = JSON.stringify({
+      storeFilter, q,
+      keys: allProducts.map((p) => `${p.store}:${p.productId}:${p.price}:${p.stock}`)
+    });
+    if (!forceRender && sig === lastUnifiedProductsSig) return;
+    lastUnifiedProductsSig = sig;
+
+    const tbody = document.getElementById('unifiedProductsBody');
+    const wrap = document.getElementById('upTableWrap');
+    const prevScroll = wrap ? wrap.scrollTop : 0;
+
+    if (allProducts.length === 0) {
+      const anyBooted = stores.some((c) => views.has(`${c}:PRODUCT`));
+      const msg = getOnlineProductStores().length > 0
+        ? `Tidak ada produk yang tampil pada tab/pencarian ini.`
+        : anyBooted
+          ? `Sedang memuat halaman Produk Saya dari cabang-cabang...<br>Jika ada toko yang perlu login, klik tombol <b>Login</b> di atas.`
+          : `<b>Mode Hemat RAM Aktif</b><br>Klik tombol di bawah untuk memuat daftar <b>Kelola Produk</b> semua cabang, lalu Anda bisa cari SKU &amp; langsung klik <b>Ubah ↗</b> untuk edit di 1 halaman.<div class="od-empty-actions"><button onclick="bootTabForAllStores('PRODUCT', true)">↻ Muat Kelola Produk Semua Toko (${stores.length} Cabang)</button></div>`;
+      tbody.innerHTML = `<tr><td colspan="6"><div class="ui-empty">${msg}</div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = allProducts.map((p) => {
+      const color = getStoreColor(p.store);
+      const logoHtml = STORE_LOGOS[p.store]
+        ? `<img class="st-logo" src="${STORE_LOGOS[p.store]}" alt="${esc(p.store)}">`
+        : `<span class="st-logo-fallback" style="background:${color};">${esc(p.store.slice(0, 2))}</span>`;
+      const isZeroStock = /^0(\D|$)/.test(String(p.stock || '').trim()) || /habis/i.test(String(p.stock || ''));
+
+      return `
+        <tr>
+          <td class="up-store-cell">
+            <span class="up-store-pill">${logoHtml}<span>${esc(p.store)}</span></span>
+          </td>
+          <td class="up-prod-cell">
+            <div class="up-prod-main">
+              ${p.img ? `<img class="up-prod-img" src="${esc(p.img)}" alt="">` : ''}
+              <div>
+                <div class="up-prod-name">${esc(p.name)}</div>
+                <div class="up-prod-meta">SKU Induk: <b>${esc(p.parentSku)}</b></div>
+                <div class="up-prod-meta">ID Produk: ${esc(p.productId)}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="up-price">${esc(p.price)}</span></td>
+          <td><span class="up-stock ${isZeroStock ? 'zero' : ''}">${esc(p.stock)}</span></td>
+          <td><div class="up-perf">${esc(p.perf)}</div></td>
+          <td>
+            <div class="up-actions">
+              <button class="oc-btn-primary" onclick="openNativePopupFromTab('${esc(p.store)}', 'PRODUCT', '${esc(p.editUrl)}')">Ubah ↗</button>
+              <button class="oc-btn-sec" onclick="selectStore('${esc(p.store)}', 'PRODUCT')">Ke Lapak ${esc(p.store)}</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    if (!forceRender && wrap) wrap.scrollTop = prevScroll;
+  }
+
   function renderUnifiedExtraView() {
     if (!isUnifiedExtraActive()) return;
     const tab = activeTab;
@@ -6102,7 +6574,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.7', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.8', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
