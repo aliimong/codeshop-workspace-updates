@@ -1,9 +1,9 @@
 {
-  "version": "1.8.6",
+  "version": "1.8.7",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "a215e39115412f8aab4342d4f276e2125a73615d85557860e7a5436b161c6298",
-  "notes": "Penambahan logo resmi 11 cabang (BB, COS, CSB, CST, CSM, CSJ, CSMDN, CSS, CSSMRND, CSBPN, RMP) di sidebar",
-  "releasedAt": "27 Nov 2026 15:50 WIB",
+  "sha256": "acee3dbf6f4542d0f5ff1eec295f4b6ac4ad9d5aadce3f3a2c4dbbb0d1db1add",
+  "notes": "Tambah menu Kelola Produk, Pusat Promosi & Performa Toko (Semua Lapak & Per Cabang) + fitur Edit Dashboard & Restore Default permanen",
+  "releasedAt": "27 Nov 2026 16:45 WIB",
   "installerUrl": ""
 }
