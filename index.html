@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.14</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.16</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1215,7 +1215,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.14</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.16</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1822,7 +1822,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.14</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.16</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2172,6 +2172,38 @@
   function isUnifiedProductActive()  { return selectedStore === 'ALL' && activeTab === 'PRODUCT'; }
   function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE'); }
 
+  // Auto-buka (expand) bagian "Belum Dibalas (N)" di tab "Chat Hari Ini" jika sedang terlipat
+  function ensureShopeeBelumDibalasExpanded(rec, force = false) {
+    if (!rec || !rec.ready) return;
+    const now = Date.now();
+    if (!force && rec._lastBelumDibalasCheck && (now - rec._lastBelumDibalasCheck < 3500)) return;
+    rec._lastBelumDibalasCheck = now;
+    rec.webview.executeJavaScript(`(() => {
+      const root = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
+      if (!root) return false;
+
+      const candidates = Array.from(root.querySelectorAll('div, span, button'))
+        .filter((el) => el.children.length <= 2 && el.offsetWidth > 0);
+      const target = candidates.find((el) => /^Belum\\s+Dibalas\\s*\\((\\d+)\\)$/i.test((el.textContent || '').trim()));
+      if (!target) return false;
+
+      const m = (target.textContent || '').trim().match(/\\((\\d+)\\)/);
+      const count = m ? (parseInt(m[1], 10) || 0) : 0;
+      if (count <= 0) return false;
+
+      // Saat "Belum Dibalas (N)" sudah terbuka, tombol "Filter" muncul di baris header yang sama
+      const row = target.closest('div')?.parentElement || target.parentElement;
+      const rowText = (row?.innerText || '');
+      const isExpanded = /\\bFilter\\b/i.test(rowText) || target.getAttribute('aria-expanded') === 'true';
+
+      if (!isExpanded) {
+        target.click();
+        return true;
+      }
+      return false;
+    })()`, false).catch(() => {});
+  }
+
   function applyUnifiedClassToWebview(rec, enable) {
     if (!rec || !rec.ready) return;
     const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
@@ -2238,6 +2270,10 @@
           try { await wv.insertCSS(UNIFIED_INJECT_CSS); record.cssInjected = true; } catch (_) {}
         }
         applyUnifiedClassToWebview(record, isUnifiedChatActive());
+        if (!onLogin) {
+          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 900);
+          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 2400);
+        }
       } else if (tab === 'MASS_SHIP' && !onLogin && !record.massShipAutoSwitched && url.includes('mass_shipment_tab=201')) {
         record.massShipAutoSwitched = true;
         setTimeout(() => {
@@ -3729,6 +3765,7 @@
   }
 
   async function switchAllShopeeChatSubtab(tabName) {
+    window._userForcedChatToday = (tabName === 'Chat Hari Ini');
     document.getElementById('uiSubToday').classList.toggle('active', tabName === 'Chat Hari Ini');
     document.getElementById('uiSubAll').classList.toggle('active', tabName === 'Semua Chat');
 
@@ -4078,7 +4115,10 @@
     const onLogin = url.includes('/account/signin') || url.includes('/login');
     setTabState(store, tab, onLogin ? 'login' : 'loaded');
 
-    if (tab === 'CHAT') applyUnifiedClassToWebview(rec, isUnifiedChatActive());
+    if (tab === 'CHAT') {
+      applyUnifiedClassToWebview(rec, isUnifiedChatActive());
+      if (!onLogin) ensureShopeeBelumDibalasExpanded(rec, false);
+    }
     if (onLogin) return false;
 
     try {
@@ -6089,6 +6129,7 @@
         '[REQ]',
         `STORE: ${store}`,
         `USER: ${buyerName}`,
+        'RULE: Jawab singkat, padat, langsung ke inti (maks 1-2 kalimat untuk pertanyaan simpel). Jangan bertele-tele atau menjelaskan hal di luar pertanyaan.',
         'HISTORY:',
         historyLines.length ? historyLines.join('\n') : '(chat baru)',
         'LAST_MSG:',
@@ -6100,6 +6141,7 @@
         '[REQ]',
         `STORE: ${store}`,
         `USER: ${buyerName}`,
+        'RULE: Jawab singkat, padat, langsung ke inti (maks 1-2 kalimat untuk pertanyaan simpel). Jangan bertele-tele atau menjelaskan hal di luar pertanyaan.',
         'LAST_MSG:',
         lastTextParts.join('\n'),
         '[/REQ]'
@@ -6390,7 +6432,9 @@
       while (!chatRec.ready && Date.now() < reloadDeadline) {
         await sleepMs(400);
       }
-      await sleepMs(2600);
+      await sleepMs(1400);
+      ensureShopeeBelumDibalasExpanded(chatRec, true);
+      await sleepMs(1400);
       await pollSingleWebview(`${store}:CHAT`, chatRec);
       renderSidebar();
       if (isUnifiedChatActive()) renderUnifiedChatList(true);
@@ -7346,7 +7390,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.14', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.16', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

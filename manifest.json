@@ -1,9 +1,9 @@
 {
-  "version": "1.8.14",
+  "version": "1.8.16",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "55721cd822e30a1d02b52fe4b464f556f847e8c8976f89884ad394549edb1ee6",
-  "notes": "Lewati pesan salam otomatis toko Shopee saat baca chat awal buyer, ekstrak judul produk dari kartu tautan produk buyer, & tombol FORCE STOP AI di kiri bawah",
-  "releasedAt": "27 Nov 2026 19:23 WIB",
+  "sha256": "9cb9572be2827c68c18ba0cb351d1e3cf45fc5a01a68b991c098748e177410dd",
+  "notes": "Tetap di tab Chat Hari Ini & otomatis buka (expand) bagian Belum Dibalas (N) jika terlipat agar chat baru langsung terlihat & di-scan AI",
+  "releasedAt": "27 Nov 2026 19:40 WIB",
   "installerUrl": ""
 }
