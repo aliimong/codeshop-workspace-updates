@@ -1,9 +1,9 @@
 {
-  "version": "1.8.4",
+  "version": "1.8.5",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "67ecdce2e389779670fbd3a84d8bdbcb5ee2cce5af0be3c166a02007eb78b793",
-  "notes": "Versi awal dari perkembangan umat Imers",
-  "releasedAt": "27 Nov 2026, 15.18 WIB",
+  "sha256": "b4fd620e437ef7b6dcb395f312b7d10b6a71d1acf97a4ca55fce8e2448d1af42",
+  "notes": "Notifikasi update slide-in kanan-ke-kiri dengan tombol close (ingat jika diabaikan) & klik langsung update",
+  "releasedAt": "27 Nov 2026 15:35 WIB",
   "installerUrl": ""
 }
