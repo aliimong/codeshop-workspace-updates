@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.16</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.17</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1215,7 +1215,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.16</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.17</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1822,7 +1822,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.16</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.17</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2172,36 +2172,41 @@
   function isUnifiedProductActive()  { return selectedStore === 'ALL' && activeTab === 'PRODUCT'; }
   function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE'); }
 
-  // Auto-buka (expand) bagian "Belum Dibalas (N)" di tab "Chat Hari Ini" jika sedang terlipat
-  function ensureShopeeBelumDibalasExpanded(rec, force = false) {
-    if (!rec || !rec.ready) return;
+  // Smart Auto-Expand: deteksi "Belum Dibalas (N)" > 0 yang terlipat (misal saat tampilan aktif di "Dibalas"), lalu otomatis buka agar langsung di-scan AI
+  async function ensureShopeeBelumDibalasExpanded(rec, force = false) {
+    if (!rec || !rec.ready) return false;
     const now = Date.now();
-    if (!force && rec._lastBelumDibalasCheck && (now - rec._lastBelumDibalasCheck < 3500)) return;
+    if (!force && rec._lastBelumDibalasCheck && (now - rec._lastBelumDibalasCheck < 2500)) return false;
     rec._lastBelumDibalasCheck = now;
-    rec.webview.executeJavaScript(`(() => {
-      const root = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
-      if (!root) return false;
+    try {
+      const expandedNow = await rec.webview.executeJavaScript(`(() => {
+        const root = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
+        if (!root) return false;
 
-      const candidates = Array.from(root.querySelectorAll('div, span, button'))
-        .filter((el) => el.children.length <= 2 && el.offsetWidth > 0);
-      const target = candidates.find((el) => /^Belum\\s+Dibalas\\s*\\((\\d+)\\)$/i.test((el.textContent || '').trim()));
-      if (!target) return false;
+        const candidates = Array.from(root.querySelectorAll('div, span, button'))
+          .filter((el) => el.children.length <= 2 && el.offsetWidth > 0);
+        const target = candidates.find((el) => /^Belum\\s+Dibalas\\s*\\((\\d+)\\)$/i.test((el.textContent || '').trim()));
+        if (!target) return false;
 
-      const m = (target.textContent || '').trim().match(/\\((\\d+)\\)/);
-      const count = m ? (parseInt(m[1], 10) || 0) : 0;
-      if (count <= 0) return false;
+        const m = (target.textContent || '').trim().match(/\\((\\d+)\\)/);
+        const count = m ? (parseInt(m[1], 10) || 0) : 0;
+        if (count <= 0) return false;
 
-      // Saat "Belum Dibalas (N)" sudah terbuka, tombol "Filter" muncul di baris header yang sama
-      const row = target.closest('div')?.parentElement || target.parentElement;
-      const rowText = (row?.innerText || '');
-      const isExpanded = /\\bFilter\\b/i.test(rowText) || target.getAttribute('aria-expanded') === 'true';
+        // Cek apakah "Belum Dibalas (N)" sudah terbuka: tombol "Filter" muncul di baris header yang sama
+        const row = target.closest('div')?.parentElement || target.parentElement;
+        const rowText = (row?.innerText || '');
+        const hasFilterBtn = /\\bFilter\\b/i.test(rowText) || target.getAttribute('aria-expanded') === 'true';
 
-      if (!isExpanded) {
-        target.click();
-        return true;
-      }
+        if (!hasFilterBtn) {
+          target.click();
+          return true;
+        }
+        return false;
+      })()`, false);
+      return Boolean(expandedNow);
+    } catch (_) {
       return false;
-    })()`, false).catch(() => {});
+    }
   }
 
   function applyUnifiedClassToWebview(rec, enable) {
@@ -2581,13 +2586,6 @@
     } else if (isUnifiedChatActive()) {
       unifiedInboxEl.style.display = 'flex';
       btnNative.style.display = 'inline-flex';
-      if (btnAiLog) {
-        btnAiLog.style.display = 'inline-flex';
-        btnAiLog.classList.toggle('on', showUnifiedAiLogPanel);
-      }
-      if (unifiedAiLogEl) {
-        unifiedAiLogEl.style.display = showUnifiedAiLogPanel ? 'flex' : 'none';
-      }
       if (unifiedActiveChat) {
         targetWebviewKey = `${unifiedActiveChat.store}:CHAT`;
       } else {
@@ -2596,6 +2594,16 @@
       }
     } else {
       targetWebviewKey = `${selectedStore}:${activeTab}`;
+    }
+
+    // Tampilkan tombol & panel Log AI di sebelah kanan pada SEMUA LAPAK -> Chat MAUPUN di lapak mana pun (per cabang)
+    const canShowAiLog = !isLocalTool && isFeatureVisible('GEMINI') && (isUnifiedChatActive() || selectedStore !== 'ALL');
+    if (btnAiLog) {
+      btnAiLog.style.display = canShowAiLog ? 'inline-flex' : 'none';
+      btnAiLog.classList.toggle('on', showUnifiedAiLogPanel);
+    }
+    if (unifiedAiLogEl) {
+      unifiedAiLogEl.style.display = (canShowAiLog && showUnifiedAiLogPanel) ? 'flex' : 'none';
     }
 
     views.forEach((rec, key) => {
@@ -4117,7 +4125,10 @@
 
     if (tab === 'CHAT') {
       applyUnifiedClassToWebview(rec, isUnifiedChatActive());
-      if (!onLogin) ensureShopeeBelumDibalasExpanded(rec, false);
+      if (!onLogin) {
+        const didExpand = await ensureShopeeBelumDibalasExpanded(rec, false);
+        if (didExpand) await sleepMs(450);
+      }
     }
     if (onLogin) return false;
 
@@ -7390,7 +7401,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.16', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.17', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
