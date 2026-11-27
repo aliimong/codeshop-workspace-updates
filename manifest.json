@@ -1,9 +1,9 @@
 {
-  "version": "1.8.10",
+  "version": "1.8.12",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "0df4d02d986efcf3a99b9659ed9e5470c6876fad504cc209b23c9b6857ad741f",
-  "notes": "Auto-Focus live AI di SEMUA LAPAK -> Chat (dengan toggle ON/OFF) + Panel Log Aktivitas Otomatisasi AI 7-tahap di sisi kanan",
-  "releasedAt": "27 Nov 2026 18:16 WIB",
+  "sha256": "808808da411da3c2d5416607f875db15c7f9af632b250d88dd486eb035cf5897",
+  "notes": "Hardening AI Auto-Reply: verifikasi pesan benar-benar terkirim ke Shopee sebelum reload, cek ulang status ON/OFF di tengah proses, anti-bentrok saat admin mengetik manual, & deteksi pesan susulan buyer",
+  "releasedAt": "27 Nov 2026 18:55 WIB",
   "installerUrl": ""
 }
