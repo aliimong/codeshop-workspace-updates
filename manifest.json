@@ -1,9 +1,9 @@
 {
-  "version": "1.8.5",
+  "version": "1.8.6",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "b4fd620e437ef7b6dcb395f312b7d10b6a71d1acf97a4ca55fce8e2448d1af42",
-  "notes": "Notifikasi update slide-in kanan-ke-kiri dengan tombol close (ingat jika diabaikan) & klik langsung update",
-  "releasedAt": "27 Nov 2026 15:35 WIB",
+  "sha256": "a215e39115412f8aab4342d4f276e2125a73615d85557860e7a5436b161c6298",
+  "notes": "Penambahan logo resmi 11 cabang (BB, COS, CSB, CST, CSM, CSJ, CSMDN, CSS, CSSMRND, CSBPN, RMP) di sidebar",
+  "releasedAt": "27 Nov 2026 15:50 WIB",
   "installerUrl": ""
 }
