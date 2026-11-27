@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.8</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.9</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -991,7 +991,7 @@
 
   <div class="sb-divider">
     <span>Lapak Aktif</span>
-    <button class="btn-load-all" title="Muat / Refresh Pesanan, Pengembalian & Pengiriman Massal semua lapak sekaligus" onclick="refreshAllNonChatModules()">Refresh Ops</button>
+    <button id="btnRefreshOpsSidebar" class="btn-load-all" title="Muat / Refresh Pesanan, Pengembalian & Pengiriman Massal semua lapak sekaligus" onclick="refreshAllNonChatModules()">Refresh Ops</button>
   </div>
 
   <div id="storeList"></div>
@@ -1002,7 +1002,7 @@
       <span class="lt-left"><span>📋</span><span>Report Harian</span></span>
       <span id="reportCountBadge" class="lt-badge" style="display:none;">0</span>
     </button>
-    <div class="sb-divider" style="padding-top:4px;">
+    <div id="sbLocalToolsDivider" class="sb-divider" style="padding-top:4px;">
       <span>Alat Lokal</span>
       <span style="font-size:10px; color:#94a3b8; font-weight:600; text-transform:none; letter-spacing:0;">Alt+5</span>
     </div>
@@ -1017,7 +1017,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.8</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.9</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1586,7 +1586,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.8</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.9</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -1601,7 +1601,7 @@
     </div>
     <div class="gh-modal-body" style="max-height:70vh; overflow-y:auto;">
       <div style="font-size:11.8px; color:#475569; line-height:1.45;">
-        Hilangkan centang pada fitur yang tidak Anda perlukan. Pengaturan ini <b>tersimpan permanen</b> meskipun aplikasi di-update ke versi baru, sampai Anda klik <b>Restore Default</b>.
+        Hilangkan centang untuk <b>menghapus total fitur</b> dari tampilan, menutup prosesnya dari RAM, serta mematikan polling &amp; shortcut terkait. Pengaturan ini <b>bertahan selamanya lintas update</b> hingga Anda klik <b>Restore Default</b>.
       </div>
       <div class="ed-section-lbl">Menu Utama (Semua Lapak &amp; Per Cabang)</div>
       <div id="edMainList" class="ed-list"></div>
@@ -1965,7 +1965,7 @@
   }
 
   function createWebview(store, tab) {
-    if (!URLS[tab]) return null;
+    if (!URLS[tab] || !isFeatureVisible(tab)) return null;
     const key = `${store}:${tab}`;
     if (views.has(key)) return views.get(key);
 
@@ -2016,7 +2016,6 @@
       if (isUnifiedReturnActive()) renderUnifiedReturns(false);
       if (isUnifiedMassShipActive()) renderUnifiedMassShip(false);
       if (isUnifiedProductActive()) renderUnifiedProducts(false);
-      if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
     };
 
@@ -2038,6 +2037,7 @@
 
   // Muat 1 jenis tab untuk SEMUA lapak secara bertahap (anti-stuck & tanpa harus klik satu-satu)
   function bootTabForAllStores(tab, forceReload = false) {
+    if (!isFeatureVisible(tab)) return;
     stores.forEach((code, idx) => {
       setTimeout(() => {
         const key = `${code}:${tab}`;
@@ -2067,8 +2067,13 @@
 
   // Muat / Refresh semua modul operasional non-Chat (Pesanan + Pengembalian + Pengiriman Massal) sekaligus
   function refreshAllNonChatModules() {
-    showToast(`Memuat / Refresh Pesanan, Pengembalian & Pengiriman Massal untuk ${stores.length} lapak...`);
-    ['ORDER', 'RETURN', 'MASS_SHIP'].forEach((tab, tIdx) => {
+    const enabledOps = ['ORDER', 'RETURN', 'MASS_SHIP'].filter((t) => isFeatureVisible(t));
+    if (enabledOps.length === 0) {
+      showToast('Semua modul Ops (Pesanan, Pengembalian, Pengiriman Massal) sedang dihapus di Edit Dashboard.');
+      return;
+    }
+    showToast(`Memuat / Refresh ${enabledOps.map((t) => TAB_LABELS[t]).join(', ')} untuk ${stores.length} lapak...`);
+    enabledOps.forEach((tab, tIdx) => {
       setTimeout(() => bootTabForAllStores(tab, true), tIdx * 1200);
     });
   }
@@ -2141,9 +2146,12 @@
   function selectStore(code, preferredTab = null) {
     selectedStore = code;
     if (preferredTab) {
-      activeTab = preferredTab;
+      activeTab = isFeatureVisible(preferredTab) ? preferredTab : getFirstVisibleTab();
     } else if (activeTab === 'STOCK' || activeTab === 'GEMINI' || activeTab === 'REPORT') {
-      activeTab = 'ORDER';
+      activeTab = getFirstVisibleMainTab();
+    }
+    if (!isFeatureVisible(activeTab)) {
+      activeTab = getFirstVisibleTab();
     }
 
     if (activeTab !== 'STOCK' && activeTab !== 'GEMINI' && activeTab !== 'REPORT') {
@@ -2168,6 +2176,10 @@
   }
 
   function switchTab(tab) {
+    if (!isFeatureVisible(tab)) {
+      showToast(`Fitur "${TAB_LABELS[tab] || tab}" sedang dihapus. Aktifkan lagi lewat Edit Dashboard atau Restore Default.`);
+      return;
+    }
     activeTab = tab;
     if (activeTab !== 'STOCK' && activeTab !== 'GEMINI' && activeTab !== 'REPORT') {
       if (selectedStore !== 'ALL') {
@@ -3710,18 +3722,25 @@
     const isLocalMode = activeTab === 'STOCK' || activeTab === 'GEMINI' || activeTab === 'REPORT';
     const GEMINI_STAR_SVG = `<svg viewBox="0 0 24 24"><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z"/></svg>`;
 
+    const showOrd = isFeatureVisible('ORDER');
+    const showRet = isFeatureVisible('RETURN');
+    const showChat = isFeatureVisible('CHAT');
+    const showAi = isFeatureVisible('GEMINI') && showChat;
+
     box.innerHTML = stores.map((code) => {
       const m = ensureMeta(code);
       const aiCfg = getGeminiStoreCfg(code);
-      grandToship += m.toshipCount || 0;
-      grandRet += m.returnPendingCount || 0;
-      grandUnreadConvs += m.unreadChatCount || 0;
-      grandUnreadMsgs += m.unreadMsgCount || 0;
+      if (showOrd) grandToship += m.toshipCount || 0;
+      if (showRet) grandRet += m.returnPendingCount || 0;
+      if (showChat) {
+        grandUnreadConvs += m.unreadChatCount || 0;
+        grandUnreadMsgs += m.unreadMsgCount || 0;
+      }
 
       const isAct = !isLocalMode && selectedStore === code;
       const st = getConsolidatedStoreStatus(m);
       const stLabel = st === 'loaded' ? 'Siap' : (st === 'login' ? 'Perlu Login' : (st === 'loading' ? 'Memuat...' : 'Idle'));
-      const tooltip = `${code} (${stLabel}) — Pesanan: ${m.orderState} | Chat: ${m.chatState} | Retur: ${m.returnState} | Massal: ${m.massShipState}`;
+      const tooltip = `${code} (${stLabel})`;
       const chatTip = `${m.unreadChatCount || 0} chat belum dibaca (${m.unreadMsgCount || 0} pesan)`;
       const aiTip = aiCfg.enabled
         ? `AI Gemini AKTIF untuk ${code} (Target: ${!aiCfg.whitelist || aiCfg.whitelist.trim() === '*' ? 'Semua Belum Dibalas' : aiCfg.whitelist}) — Klik untuk matikan`
@@ -3730,7 +3749,7 @@
       return `
         <div class="store-item ${isAct ? 'active' : ''}" title="${esc(tooltip)}" onclick="selectStore('${code}')">
           <div class="st-left">
-            <button class="st-ai-btn ${aiCfg.enabled ? 'on' : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>
+            ${showAi ? `<button class="st-ai-btn ${aiCfg.enabled ? 'on' : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>` : ''}
             <span class="st-dot-single ${st}"></span>
             ${STORE_LOGOS[code]
               ? `<img class="st-logo" src="${STORE_LOGOS[code]}" alt="${esc(code)}">`
@@ -3738,10 +3757,10 @@
             <span>${code}</span>
           </div>
           <div class="st-badges">
-            ${m.toshipCount > 0 ? `<span class="st-badge ord" title="${m.toshipCount} Pesanan Perlu Dikirim">${m.toshipCount}</span>` : ''}
-            ${m.returnPendingCount > 0 ? `<span class="st-badge ret" title="${m.returnPendingCount} Pengembalian Perlu Dicek">${m.returnPendingCount}</span>` : ''}
-            ${m.unreadChatCount > 0 ? `<span class="st-badge chat" title="${esc(chatTip)}">${m.unreadChatCount}</span>` : ''}
-            <button class="st-gear" title="Pengaturan AI Gemini ${code}" onclick="openGeminiConfigFromSidebar(event, '${code}')">⚙</button>
+            ${showOrd && m.toshipCount > 0 ? `<span class="st-badge ord" title="${m.toshipCount} Pesanan Perlu Dikirim">${m.toshipCount}</span>` : ''}
+            ${showRet && m.returnPendingCount > 0 ? `<span class="st-badge ret" title="${m.returnPendingCount} Pengembalian Perlu Dicek">${m.returnPendingCount}</span>` : ''}
+            ${showChat && m.unreadChatCount > 0 ? `<span class="st-badge chat" title="${esc(chatTip)}">${m.unreadChatCount}</span>` : ''}
+            ${showAi ? `<button class="st-gear" title="Pengaturan AI Gemini ${code}" onclick="openGeminiConfigFromSidebar(event, '${code}')">⚙</button>` : ''}
             <button class="st-del" title="Hapus lapak" onclick="removeStore(event, '${code}')">✕</button>
           </div>
         </div>
@@ -3762,7 +3781,7 @@
     chtB.innerText = grandUnreadConvs;
     chtB.title = `${grandUnreadConvs} chat belum dibaca (${grandUnreadMsgs} pesan)`;
 
-    if (lastTotalUnread !== -1 && (grandUnreadConvs > lastTotalUnread || grandUnreadMsgs > lastTotalUnreadMsgs)) {
+    if (showChat && lastTotalUnread !== -1 && (grandUnreadConvs > lastTotalUnread || grandUnreadMsgs > lastTotalUnreadMsgs)) {
       playBeep();
     }
     lastTotalUnread = grandUnreadConvs;
@@ -3773,6 +3792,7 @@
   async function pollSingleWebview(key, rec) {
     if (!rec || !rec.ready) return false;
     const [store, tab] = key.split(':');
+    if (!isFeatureVisible(tab)) return false;
     const m = ensureMeta(store);
     const nowStr = new Date().toLocaleString('id-ID');
     let historyChanged = false;
@@ -4251,6 +4271,7 @@
     let anyHistChanged = false;
     for (const [key, rec] of views.entries()) {
       const tab = key.split(':')[1];
+      if (!isFeatureVisible(tab)) continue;
       if (tab !== 'CHAT' && activeTab !== tab && (pollTick % 2 !== 0)) continue;
       const changed = await pollSingleWebview(key, rec);
       if (changed) anyHistChanged = true;
@@ -4275,22 +4296,22 @@
       if (stores[idx]) { e.preventDefault(); selectStore(stores[idx]); }
     } else if (e.ctrlKey && e.key === 'Tab') {
       e.preventDefault();
-      const cycle = ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'STOCK'];
-      switchTab(cycle[(cycle.indexOf(activeTab) + 1) % cycle.length]);
+      const cycle = ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'STOCK', 'GEMINI', 'REPORT'].filter((t) => isFeatureVisible(t));
+      if (cycle.length) switchTab(cycle[(cycle.indexOf(activeTab) + 1) % cycle.length]);
     } else if (e.altKey && e.key === '1') {
-      e.preventDefault(); switchTab('ORDER');
+      if (isFeatureVisible('ORDER')) { e.preventDefault(); switchTab('ORDER'); }
     } else if (e.altKey && e.key === '2') {
-      e.preventDefault(); switchTab('CHAT');
+      if (isFeatureVisible('CHAT')) { e.preventDefault(); switchTab('CHAT'); }
     } else if (e.altKey && e.key === '3') {
-      e.preventDefault(); switchTab('RETURN');
+      if (isFeatureVisible('RETURN')) { e.preventDefault(); switchTab('RETURN'); }
     } else if (e.altKey && e.key === '4') {
-      e.preventDefault(); switchTab('MASS_SHIP');
+      if (isFeatureVisible('MASS_SHIP')) { e.preventDefault(); switchTab('MASS_SHIP'); }
     } else if (e.altKey && e.key === '5') {
-      e.preventDefault(); switchTab('STOCK');
+      if (isFeatureVisible('STOCK')) { e.preventDefault(); switchTab('STOCK'); }
     } else if (e.altKey && e.key === '6') {
-      e.preventDefault(); switchTab('GEMINI');
+      if (isFeatureVisible('GEMINI')) { e.preventDefault(); switchTab('GEMINI'); }
     } else if (e.altKey && e.key === '7') {
-      e.preventDefault(); switchTab('REPORT');
+      if (isFeatureVisible('REPORT')) { e.preventDefault(); switchTab('REPORT'); }
     }
   });
 
@@ -5267,6 +5288,7 @@
   }
 
   function ensureGeminiWebview(store) {
+    if (!isFeatureVisible('GEMINI')) return null;
     const cfg = getGeminiStoreCfg(store);
     const targetUrl = (cfg.url || '').trim() || 'https://gemini.google.com/app';
     if (geminiViews.has(store)) {
@@ -5719,6 +5741,7 @@
   }
 
   async function runAiAutoReplyCycle(manualTrigger = false) {
+    if (!isFeatureVisible('GEMINI') || !isFeatureVisible('CHAT')) return;
     // KUNCI KETAT: Jika masih ada 1 chat yang sedang diproses (tunggu Gemini / kirim / refresh), JANGAN pindah ke chat lain!
     if (aiGlobalBusy) {
       if (manualTrigger && aiCurrentTask) {
@@ -6077,6 +6100,7 @@
   }
 
   function checkDaily0745Schedule() {
+    if (!isFeatureVisible('REPORT')) return;
     const now = new Date();
     const todayKey = now.toISOString().slice(0, 10);
     if (aiReportSnapshots[todayKey]) return;
@@ -6159,11 +6183,88 @@
     return found ? found.id : 'ORDER';
   }
 
+  function getFirstVisibleMainTab() {
+    const found = DASHBOARD_FEATURES.find((f) => f.group === 'main' && isFeatureVisible(f.id));
+    return found ? found.id : getFirstVisibleTab();
+  }
+
+  // HAPUS TOTAL (RADIKAL): tutup webview dari RAM, bersihkan data/badge, dan matikan proses fitur yang dihapus
+  function purgeDisabledFeatures() {
+    let purgedWebviews = 0;
+
+    Array.from(views.entries()).forEach(([key, rec]) => {
+      const tab = key.split(':')[1];
+      if (!isFeatureVisible(tab)) {
+        clearTimeout(rec.watchdogTimer);
+        try { rec.layer.remove(); } catch (_) {}
+        views.delete(key);
+        purgedWebviews++;
+      }
+    });
+
+    stores.forEach((code) => {
+      const m = ensureMeta(code);
+      if (!isFeatureVisible('ORDER')) {
+        m.orderState = 'idle'; m.toshipCount = 0; m.orders = []; m.instantAlert = ''; m.shopeePage = null;
+      }
+      if (!isFeatureVisible('CHAT')) {
+        m.chatState = 'idle'; m.unreadChatCount = 0; m.unreadMsgCount = 0; m.chats = [];
+      }
+      if (!isFeatureVisible('RETURN')) {
+        m.returnState = 'idle'; m.returnPendingCount = 0; m.returns = []; m.returnPage = null;
+      }
+      if (!isFeatureVisible('MASS_SHIP')) {
+        m.massShipState = 'idle';
+        m.massShip = { gudang: '', instantAlert: '', reguler: 0, instant: 0, kilat: 0, terlambat: 0, lt24: 0, gt24: 0, paketCount: 0, couriers: [] };
+      }
+      if (!isFeatureVisible('PRODUCT')) {
+        m.productState = 'idle'; m.products = []; m.productPage = null;
+      }
+      if (!isFeatureVisible('MARKETING')) m.marketingState = 'idle';
+      if (!isFeatureVisible('PERFORMANCE')) m.performanceState = 'idle';
+    });
+
+    if (!isFeatureVisible('CHAT')) {
+      unifiedActiveChat = null;
+      Object.keys(aiPendingDebounce).forEach((k) => delete aiPendingDebounce[k]);
+    }
+
+    if (!isFeatureVisible('GEMINI')) {
+      geminiViews.forEach((rec) => {
+        try { rec.layer.remove(); } catch (_) {}
+        purgedWebviews++;
+      });
+      geminiViews.clear();
+      Object.keys(aiPendingDebounce).forEach((k) => delete aiPendingDebounce[k]);
+    }
+
+    if (typeof updateRamButton === 'function') updateRamButton();
+    return purgedWebviews;
+  }
+
   function applyDashboardVisibility() {
+    const purged = purgeDisabledFeatures();
+
     DASHBOARD_FEATURES.forEach((f) => {
       const el = document.getElementById(f.domId);
       if (el) el.style.display = isFeatureVisible(f.id) ? '' : 'none';
     });
+
+    // Sembunyikan kontrol pendukung jika modul induknya dihapus
+    const soundBtn = document.getElementById('btnSoundToggle');
+    if (soundBtn) soundBtn.style.display = isFeatureVisible('CHAT') ? '' : 'none';
+
+    const refOpsBtn = document.getElementById('btnRefreshOpsSidebar');
+    if (refOpsBtn) {
+      const anyOps = isFeatureVisible('ORDER') || isFeatureVisible('RETURN') || isFeatureVisible('MASS_SHIP');
+      refOpsBtn.style.display = anyOps ? '' : 'none';
+    }
+
+    const localDiv = document.getElementById('sbLocalToolsDivider');
+    if (localDiv) {
+      const anyLocal = isFeatureVisible('STOCK') || isFeatureVisible('GEMINI');
+      localDiv.style.display = anyLocal ? '' : 'none';
+    }
 
     const restoreBtn = document.getElementById('btnRestoreDashboard');
     if (restoreBtn) {
@@ -6171,12 +6272,13 @@
       restoreBtn.innerText = hiddenFeatures.size > 0 ? `↺ Restore Default (${hiddenFeatures.size})` : '↺ Restore Default';
     }
 
-    // Jika tab yang sedang dibuka ternyata disembunyikan, otomatis pindah ke tab pertama yang masih aktif
+    // Jika tab yang sedang dibuka ternyata dihapus, otomatis pindah ke tab pertama yang masih aktif
     if (!isFeatureVisible(activeTab)) {
-      const nextTab = getFirstVisibleTab();
-      activeTab = nextTab;
-      if (typeof updateLayoutState === 'function') updateLayoutState();
+      activeTab = getFirstVisibleTab();
     }
+    if (typeof updateLayoutState === 'function') updateLayoutState();
+    if (typeof renderSidebar === 'function') renderSidebar();
+    return purged;
   }
 
   function openEditDashboardModal() {
@@ -6221,16 +6323,16 @@
 
     hiddenFeatures = nextHidden;
     saveDashboardConfig();
-    applyDashboardVisibility();
+    const purgedCount = applyDashboardVisibility();
     closeEditDashboardModal();
 
-    // Pindah otomatis jika tab aktif sekarang tersembunyi
+    // Pindah otomatis ke tab aktif yang valid
     if (selectedStore === 'ALL') selectStore('ALL', activeTab);
     else selectStore(selectedStore, activeTab);
 
     showToast(hiddenFeatures.size > 0
-      ? `Dashboard diperbarui (${hiddenFeatures.size} fitur disembunyikan permanen).`
-      : 'Semua fitur dashboard ditampilkan.'
+      ? `Dashboard diperbarui: ${hiddenFeatures.size} fitur dihapus total${purgedCount > 0 ? ` (${purgedCount} webview ditutup dari RAM)` : ''}.`
+      : 'Semua fitur dashboard aktif.'
     );
   }
 
@@ -6244,7 +6346,9 @@
     saveDashboardConfig();
     applyDashboardVisibility();
     closeEditDashboardModal();
-    showToast('Dashboard berhasil dikembalikan ke pengaturan default!');
+    if (selectedStore === 'ALL') selectStore('ALL', activeTab);
+    else selectStore(selectedStore, activeTab);
+    showToast('Dashboard berhasil dikembalikan ke pengaturan default! Semua fitur aktif kembali.');
   }
 
 
@@ -6574,7 +6678,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.8', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.9', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

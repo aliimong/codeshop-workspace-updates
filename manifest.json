@@ -1,9 +1,9 @@
 {
-  "version": "1.8.8",
+  "version": "1.8.9",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "841b68267a0a7b0ff5e1a240d6fbe90602eaa861d1cb8bb6e42dd3983226eee2",
-  "notes": "Tampilan Kelola Produk Semua Lapak model tabel Shopee gabungan (kolom Toko + Produk + Harga + Stok + Performa + Ubah \u2197) untuk cari SKU & edit lintas toko dalam 1 halaman",
-  "releasedAt": "27 Nov 2026 17:05 WIB",
+  "sha256": "b8185e15c2b805173f2fbe7b65604fa8e3b17bc3c6f23d730ef6f07575ab8838",
+  "notes": "Edit Dashboard radikal: fitur yang dihapus langsung ditutup dari RAM (webview + Gemini), mematikan polling/AI/report/badge/shortcut secara total hingga Restore Default",
+  "releasedAt": "27 Nov 2026 17:30 WIB",
   "installerUrl": ""
 }
