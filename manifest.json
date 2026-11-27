@@ -1,9 +1,9 @@
 {
-  "version": "1.8.18",
+  "version": "1.8.19",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9cecc2976c281722108ea8718923cfa7b068a53b2ec64634afc6e47eac70b40d",
-  "notes": "Sembunyikan penuh panel list chat bawaan Shopee (webchat-conversation-list-wrapper) di mode Semua Lapak -> Chat agar tidak double & self-healing setelah reload, plus deteksi langsung #tab_unreplied",
-  "releasedAt": "27 Nov 2026 20:42 WIB",
+  "sha256": "8fbeb390ddd17a8330846f8ab1666ca8bfae481a97ea84f32c6265c056963a3e",
+  "notes": "Performa & responsivitas AI Gemini: gunakan User-Agent Chromium native Electron, kurangi beban polling Shopee saat di tab Gemini, throttle tab non-Chat, dan tambah tombol + New Chat",
+  "releasedAt": "27 Nov 2026 21:25 WIB",
   "installerUrl": ""
 }
