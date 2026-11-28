@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.20</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.21</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1236,6 +1236,197 @@
   .gm-api-status.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
   .gm-api-status.err { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 
+
+  /* ===== v1.8.21: SIMULATOR CHAT TESTING (COBA ASISTEN AI CHAT) ===== */
+  .gm-sim-col {
+    width: 345px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--border);
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .gm-sim-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+  .gm-sim-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .gm-sim-reset {
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .gm-sim-reset:hover { text-decoration: underline; }
+  .gm-sim-phone {
+    flex: 1;
+    min-height: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .gm-sim-store-head {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+  .gm-sim-store-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .gm-sim-store-sub {
+    font-size: 11px;
+    color: #16a34a;
+    font-weight: 600;
+  }
+  .gm-sim-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gm-sim-bubble {
+    max-width: 86%;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 12.2px;
+    line-height: 1.45;
+    word-break: break-word;
+    white-space: pre-wrap;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+  .gm-sim-bubble.bot {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    color: #0f172a;
+    border-top-left-radius: 3px;
+  }
+  .gm-sim-bubble.user {
+    align-self: flex-end;
+    background: #fff1ee;
+    border: 1px solid #fed7cc;
+    color: #0f172a;
+    border-top-right-radius: 3px;
+  }
+  .gm-sim-meta {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+  .gm-sim-tag {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #fff;
+  }
+  .gm-sim-tag.send { background: #16a34a; }
+  .gm-sim-tag.escalate { background: #f59e0b; color: #111827; }
+  .gm-sim-tag.komplain { background: #dc2626; }
+  .gm-sim-tag.skip { background: #64748b; }
+  .gm-sim-faq {
+    padding: 8px 10px 6px;
+    border-top: 1px solid var(--border-soft);
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+  .gm-sim-faq-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .gm-sim-faq-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+  .gm-sim-faq-chips::-webkit-scrollbar { height: 4px; }
+  .gm-sim-chip {
+    flex-shrink: 0;
+    max-width: 170px;
+    text-align: left;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid #fde8e1;
+    background: #fff7f5;
+    color: #334155;
+    font-size: 11.2px;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .gm-sim-chip:hover { border-color: var(--brand); background: #ffece6; color: #0f172a; }
+  .gm-sim-input-bar {
+    padding: 8px 10px 10px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .gm-sim-input {
+    flex: 1;
+    height: 34px;
+    border: 1px solid #cbd5e1;
+    border-radius: 99px;
+    padding: 0 13px;
+    font-size: 12px;
+    outline: none;
+  }
+  .gm-sim-input:focus { border-color: var(--brand); }
+  .gm-sim-send {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--brand);
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .gm-sim-send:hover { background: #d73b1d; }
+  .gm-sim-send:disabled { opacity: 0.45; cursor: not-allowed; }
+
 </style>
 </head>
 <body>
@@ -1287,7 +1478,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.20</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.21</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1665,9 +1856,14 @@
             <button id="gmToggleBtn" class="gm-btn-toggle" onclick="toggleGeminiFromPanel()">Auto-Reply: OFF</button>
             <button class="sa-btn-sec" onclick="runAiAutoReplyCycle(true)">▶ Scan Sekarang</button>
             <div class="gm-slider-wrap" title="Waktu tunggu sebelum AI membalas chat baru (antisipasi buyer kirim beberapa bubble)">
-              <span>Jeda:</span>
+              <span>Tunggu:</span>
               <input type="range" id="gmDebounceSlider" min="5" max="60" step="5" value="15" oninput="onGeminiDebounceChange(this.value)">
               <span id="gmDebounceVal" class="gm-slider-val">15 dtk</span>
+            </div>
+            <div class="gm-slider-wrap" title="Jarak minimal antar balasan AI (default 60 dtk = 1 menit sekali, anti limit & timeout)">
+              <span>Interval:</span>
+              <input type="range" id="gmCooldownSlider" min="15" max="180" step="15" value="60" oninput="onGeminiCooldownChange(this.value)">
+              <span id="gmCooldownVal" class="gm-slider-val">60 dtk</span>
             </div>
           </div>
           <div class="gm-row">
@@ -1708,11 +1904,11 @@
             <div class="gm-grid-2">
               <div class="gm-field">
                 <label for="gmModelInput">Nama Model Gemini</label>
-                <input type="text" id="gmModelInput" class="gm-input" list="gmModelPresets" placeholder="gemini-2.5-flash">
+                <input type="text" id="gmModelInput" class="gm-input" list="gmModelPresets" placeholder="gemini-3.5-flash-lite">
                 <datalist id="gmModelPresets">
+                  <option value="gemini-3.5-flash-lite"></option>
                   <option value="gemini-2.5-flash"></option>
-                  <option value="gemini-2.5-flash-lite"></option>
-                  <option value="gemini-2.0-flash"></option>
+                  <option value="gemini-3.0-flash"></option>
                 </datalist>
               </div>
               <div class="gm-field">
@@ -1746,6 +1942,38 @@
             </div>
             <textarea id="gmSystemPromptInput" class="gm-textarea" oninput="updateSystemPromptCounter()"
               placeholder="Tempel seluruh panduan CS, SOP, larangan mutlak, gaya bahasa, dan contoh balasan Anda di sini..."></textarea>
+          </div>
+        </div>
+
+        <div class="gm-sim-col">
+          <div class="gm-sim-top">
+            <span class="gm-sim-title">Coba Asisten AI Chat</span>
+            <button class="gm-sim-reset" onclick="resetGeminiSimulator()">↻ Mulai Ulang</button>
+          </div>
+          <div class="gm-sim-phone">
+            <div class="gm-sim-store-head">
+              <div id="gmSimAvatar" class="uc-avatar" style="width:32px; height:32px; background:#111827; font-size:12px;">CS</div>
+              <div>
+                <div id="gmSimStoreName" class="gm-sim-store-name">Beli Barcode Surabaya</div>
+                <div class="gm-sim-store-sub">● Aktif (Simulasi Direct API)</div>
+              </div>
+            </div>
+            <div id="gmSimMessages" class="gm-sim-messages"></div>
+            <div class="gm-sim-faq">
+              <div class="gm-sim-faq-head">
+                <span>✨ Yang sering ditanyakan</span>
+              </div>
+              <div class="gm-sim-faq-chips">
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Kapan Anda mengirim barang?')">Kapan Anda mengirim barang?</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Apakah stok masih tersedia kak?')">Apakah stok masih tersedia kak?</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Bisa terbit faktur pajak PPN kak?')">Bisa terbit faktur pajak PPN?</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Barang yang datang rusak kak, gimana?')">Barang yang datang rusak?</button>
+              </div>
+            </div>
+            <div class="gm-sim-input-bar">
+              <input type="text" id="gmSimInput" class="gm-sim-input" placeholder="Tanya pertanyaan ke Asisten AI Chat" onkeydown="if(event.key==='Enter') sendGeminiSimMessage()">
+              <button id="gmSimSendBtn" class="gm-sim-send" title="Kirim simulasi" onclick="sendGeminiSimMessage()">➤</button>
+            </div>
           </div>
         </div>
 
@@ -1942,7 +2170,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.20</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.21</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5626,7 +5854,7 @@
   const DEFAULT_AI_API_CFG = {
     apiKey: '',
     backupApiKey: '',
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash-lite',
     injectStock: true,
     blacklist: 'shopee, tokopedia, wa, whatsapp, mindi, cancel',
     systemPrompt: [
@@ -5686,6 +5914,164 @@
     aiDebounceSec = num;
     localStorage.setItem(STORAGE_AI_DEBOUNCE_KEY, String(num));
     syncGeminiDebounceUi();
+  }
+
+  const STORAGE_AI_COOLDOWN_KEY = 'CODESHOP_GEMINI_COOLDOWN_SEC_V1';
+  let aiCooldownSec = (() => {
+    const v = parseInt(localStorage.getItem(STORAGE_AI_COOLDOWN_KEY) || '60', 10);
+    return (!isNaN(v) && v >= 15 && v <= 180) ? v : 60;
+  })();
+  let lastAiReplyAt = 0;
+
+  function syncGeminiCooldownUi() {
+    const sl = document.getElementById('gmCooldownSlider');
+    const lbl = document.getElementById('gmCooldownVal');
+    if (sl) sl.value = String(aiCooldownSec);
+    if (lbl) lbl.innerText = `${aiCooldownSec} dtk`;
+  }
+
+  function onGeminiCooldownChange(val) {
+    const num = Math.min(180, Math.max(15, parseInt(val, 10) || 60));
+    aiCooldownSec = num;
+    localStorage.setItem(STORAGE_AI_COOLDOWN_KEY, String(num));
+    syncGeminiCooldownUi();
+  }
+
+  // ===== SIMULATOR CHAT TESTING =====
+  let gmSimHistory = [];
+  let gmSimBusy = false;
+
+  function getSimTimeNow() {
+    return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+
+  function renderGeminiSimulator() {
+    const box = document.getElementById('gmSimMessages');
+    const nameEl = document.getElementById('gmSimStoreName');
+    const avEl = document.getElementById('gmSimAvatar');
+    if (nameEl) nameEl.innerText = `Simulasi Cabang ${gmSelectedStore || 'CSB'}`;
+    if (avEl) {
+      if (STORE_LOGOS[gmSelectedStore]) {
+        avEl.innerHTML = `<img src="${STORE_LOGOS[gmSelectedStore]}" alt="">`;
+      } else {
+        avEl.style.background = getStoreColor(gmSelectedStore || 'CSB');
+        avEl.innerText = (gmSelectedStore || 'CS').slice(0, 2);
+      }
+    }
+    if (!box) return;
+
+    const welcomeHtml = `
+      <div class="gm-sim-bubble bot">
+        <div>Selamat datang! Ada yang bisa saya bantu hari ini?</div>
+        <div class="gm-sim-meta"><span>dikirim oleh Asisten AI Chat</span><span>${getSimTimeNow()}</span></div>
+      </div>`;
+
+    const msgsHtml = gmSimHistory.map((m) => {
+      if (m.role === 'BUYER') {
+        return `
+          <div class="gm-sim-bubble user">
+            <div>${esc(m.text)}</div>
+            <div class="gm-sim-meta"><span>Pembeli (Test)</span><span>${esc(m.time)}</span></div>
+          </div>`;
+      }
+      const stCls = String(m.status || 'SEND').toLowerCase();
+      return `
+        <div class="gm-sim-bubble bot">
+          <div>${esc(m.text)}</div>
+          <div class="gm-sim-meta">
+            <span><span class="gm-sim-tag ${stCls}">${esc(m.status || 'SEND')}</span>${m.ms ? ` • ${m.ms} ms` : ''}${m.filtered ? ' • 🛡️ Revisi Filter' : ''}</span>
+            <span>${esc(m.time)}</span>
+          </div>
+        </div>`;
+    }).join('');
+
+    const typingHtml = gmSimBusy
+      ? `<div class="gm-sim-bubble bot" style="color:#64748b; font-style:italic;">Asisten AI sedang mengetik...</div>`
+      : '';
+
+    box.innerHTML = welcomeHtml + msgsHtml + typingHtml;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function resetGeminiSimulator() {
+    gmSimHistory = [];
+    gmSimBusy = false;
+    renderGeminiSimulator();
+    document.getElementById('gmSimInput')?.focus();
+  }
+
+  function sendSimQuickMsg(text) {
+    const inp = document.getElementById('gmSimInput');
+    if (inp) inp.value = text;
+    sendGeminiSimMessage();
+  }
+
+  async function sendGeminiSimMessage() {
+    if (gmSimBusy) return;
+    const inp = document.getElementById('gmSimInput');
+    const btn = document.getElementById('gmSimSendBtn');
+    const text = (inp?.value || '').trim();
+    if (!text) return;
+
+    // Pastikan setting terbaru di layar langsung tersimpan & dipakai simulasi
+    saveGeminiApiSettings();
+    if (!String(aiApiConfig.apiKey || '').trim()) {
+      showToast('Isi API Key Google AI Studio dulu sebelum simulasi.');
+      return;
+    }
+
+    if (inp) inp.value = '';
+    gmSimHistory.push({ role: 'BUYER', text, time: getSimTimeNow() });
+    gmSimBusy = true;
+    if (btn) btn.disabled = true;
+    renderGeminiSimulator();
+
+    const histLines = gmSimHistory.slice(0, -1).slice(-12).map((m) => `- ${m.role}: ${m.text}`);
+    const stockCtx = buildRelevantStockContext(gmSelectedStore || 'CSB', text);
+    const userPrompt = [
+      `CABANG TOKO: ${gmSelectedStore || 'CSB'}`,
+      `NAMA PEMBELI: buyer_simulasi`,
+      `RIWAYAT CHAT SEBELUMNYA:`,
+      histLines.length ? histLines.join('\n') : '(chat baru)',
+      `PESAN TERAKHIR PEMBELI:`,
+      text,
+      stockCtx
+    ].join('\n');
+
+    try {
+      const t0 = Date.now();
+      let apiRes = await callGeminiDirectApi(userPrompt);
+      let wasFiltered = false;
+      let badWord = findForbiddenWordInReply(apiRes.reply);
+      if (badWord) {
+        wasFiltered = true;
+        const revRes = await callGeminiDirectApi(
+          userPrompt + `\n\nREVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang tanpa kata "${badWord}"!`
+        );
+        if (revRes && revRes.reply) apiRes = revRes;
+      }
+      const ms = Date.now() - t0;
+      gmSimHistory.push({
+        role: 'SELLER',
+        text: apiRes.reply || '(SKIP — tidak dibalas)',
+        status: apiRes.status || 'SEND',
+        ms,
+        filtered: wasFiltered,
+        time: getSimTimeNow()
+      });
+    } catch (err) {
+      gmSimHistory.push({
+        role: 'SELLER',
+        text: '❌ Error API: ' + (err?.message || err),
+        status: 'SKIP',
+        time: getSimTimeNow()
+      });
+    } finally {
+      gmSimBusy = false;
+      if (btn) btn.disabled = false;
+      renderGeminiSimulator();
+      inp?.focus();
+    }
   }
 
   function updateSystemPromptCounter() {
@@ -5943,6 +6329,8 @@
     gmSelectedStore = stores.includes(code) ? code : (stores.includes('CSB') ? 'CSB' : stores[0]);
     populateGeminiStoreSelect();
     syncGeminiDebounceUi();
+    syncGeminiCooldownUi();
+    renderGeminiSimulator();
     const cfg = getGeminiStoreCfg(gmSelectedStore);
 
     const k1 = document.getElementById('gmApiKeyInput');
@@ -5957,7 +6345,7 @@
 
     if (k1) k1.value = aiApiConfig.apiKey || '';
     if (k2) k2.value = aiApiConfig.backupApiKey || '';
-    if (mod) mod.value = aiApiConfig.model || 'gemini-2.5-flash';
+    if (mod) mod.value = aiApiConfig.model || 'gemini-3.5-flash-lite';
     if (wl) wl.value = cfg.whitelist || '*';
     if (wlLbl) wlLbl.innerText = gmSelectedStore;
     if (inj) inj.checked = aiApiConfig.injectStock !== false;
@@ -5968,7 +6356,7 @@
     if (stBadge) {
       const hasKey = Boolean(String(aiApiConfig.apiKey || '').trim());
       stBadge.className = `gm-api-status ${hasKey ? 'ok' : ''}`;
-      stBadge.innerText = hasKey ? `API Siap (${aiApiConfig.model || 'gemini-2.5-flash'})` : 'API Key belum diisi';
+      stBadge.innerText = hasKey ? `API Siap (${aiApiConfig.model || 'gemini-3.5-flash-lite'})` : 'API Key belum diisi';
     }
 
     const tBtn = document.getElementById('gmToggleBtn');
@@ -6071,7 +6459,7 @@
     const keys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
     if (keys.length === 0) throw new Error('API Key belum diisi.');
 
-    const model = String(aiApiConfig.model || 'gemini-2.5-flash').trim().replace(/^models\//i, '');
+    const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
     const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
     const formatInstruction = [
       'WAJIB balas HANYA dalam format JSON valid dengan 2 field:',
@@ -6523,6 +6911,13 @@
       return;
     }
 
+    // Rate-limit: minimal jeda antar balasan AI (default 60 detik = 1 menit sekali, anti limit & timeout)
+    const cooldownMs = aiCooldownSec * 1000;
+    if (!manualTrigger && lastAiReplyAt > 0) {
+      const sinceLast = Date.now() - lastAiReplyAt;
+      if (sinceLast < cooldownMs) return;
+    }
+
     const activeStores = stores.filter((c) => getGeminiStoreCfg(c).enabled);
     if (manualTrigger && activeStores.length === 0) {
       showToast('Belum ada lapak yang mengaktifkan AI Gemini.');
@@ -6593,6 +6988,7 @@
     } catch (err) {
       addAiLog(`❌ Error proses [${chosenStore}] ${chosenBuyer.buyerName}: ${err?.message || err}`, 'err');
     } finally {
+      lastAiReplyAt = Date.now();
       aiCurrentTask = null;
       aiGlobalBusy = false;
       renderAiSidePanel();
@@ -7427,6 +7823,7 @@
 
   populateGeminiStoreSelect();
   syncGeminiDebounceUi();
+  syncGeminiCooldownUi();
   syncAiAutoFocusUi();
   loadStockCacheFromDisk();
   updateReportBadge();
@@ -7446,7 +7843,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.20', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.21', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

@@ -1,9 +1,9 @@
 {
-  "version": "1.8.20",
+  "version": "1.8.21",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "1b843e290f726148e3cafea28493512dcbaaa7120a8e019116b594c2576c0dd8",
-  "notes": "Migrasi ke Direct Gemini API (tanpa webview AI): respon 1-3 detik, JSON Mode terkunci, API Key Cadangan (failover 429), System Prompt lokal 5+ halaman, Hard-Filter kata terlarang, dan auto-inject Stock Accurate",
-  "releasedAt": "28 Nov 2026 09:05 WIB",
+  "sha256": "7d74ae9751f0eab1dcf4c203d8e1a90044f896d05cc174a81bdebc47fccac10a",
+  "notes": "Update default model ke gemini-3.5-flash-lite (fix 404), tambah Interval Balasan 60 detik (1 menit sekali anti-limit), dan tambah Simulator Chat Testing (Coba Asisten AI Chat) di panel AI Gemini",
+  "releasedAt": "28 Nov 2026 09:22 WIB",
   "installerUrl": ""
 }
