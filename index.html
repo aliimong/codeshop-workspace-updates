@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.21</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.22</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1248,6 +1248,9 @@
     min-height: 0;
     padding: 10px 12px;
     gap: 8px;
+    position: relative;
+    z-index: 20;
+    pointer-events: auto;
   }
   .gm-sim-top {
     display: flex;
@@ -1478,7 +1481,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.21</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.22</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1852,7 +1855,8 @@
         <div class="gm-row" style="justify-content:space-between;">
           <div class="gm-row">
             <span class="gm-title">✨ Mesin AI Gemini (Direct API)</span>
-            <select id="gmStoreSelect" class="sf-select" onchange="onGeminiStoreSelectChange()"></select>
+            <span style="font-size:11.5px; color:#64748b; font-weight:700;">Cabang:</span>
+            <select id="gmStoreSelect" class="sf-select" title="Pilih cabang untuk atur ON/OFF Auto-Reply & Whitelist per cabang" onchange="onGeminiStoreSelectChange()"></select>
             <button id="gmToggleBtn" class="gm-btn-toggle" onclick="toggleGeminiFromPanel()">Auto-Reply: OFF</button>
             <button class="sa-btn-sec" onclick="runAiAutoReplyCycle(true)">▶ Scan Sekarang</button>
             <div class="gm-slider-wrap" title="Waktu tunggu sebelum AI membalas chat baru (antisipasi buyer kirim beberapa bubble)">
@@ -1903,13 +1907,15 @@
             </div>
             <div class="gm-grid-2">
               <div class="gm-field">
-                <label for="gmModelInput">Nama Model Gemini</label>
-                <input type="text" id="gmModelInput" class="gm-input" list="gmModelPresets" placeholder="gemini-3.5-flash-lite">
-                <datalist id="gmModelPresets">
-                  <option value="gemini-3.5-flash-lite"></option>
-                  <option value="gemini-2.5-flash"></option>
-                  <option value="gemini-3.0-flash"></option>
-                </datalist>
+                <label for="gmModelSelect">Nama Model Gemini</label>
+                <select id="gmModelSelect" class="sf-select" onchange="onGeminiModelSelectChange()">
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Rekomendasi / Cepat)</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  <option value="gemini-3.0-flash">gemini-3.0-flash</option>
+                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                  <option value="__CUSTOM__">Custom (ketik manual)...</option>
+                </select>
+                <input type="text" id="gmModelInput" class="gm-input" style="display:none; margin-top:4px;" placeholder="Ketik nama model custom...">
               </div>
               <div class="gm-field">
                 <label for="gmWhitelistInput">Whitelist Buyer Cabang (<span id="gmWlStoreLbl">CSB</span>)</label>
@@ -1958,7 +1964,7 @@
                 <div class="gm-sim-store-sub">● Aktif (Simulasi Direct API)</div>
               </div>
             </div>
-            <div id="gmSimMessages" class="gm-sim-messages"></div>
+            <div id="gmSimMessages" class="gm-sim-messages" onclick="document.getElementById('gmSimInput')?.focus()"></div>
             <div class="gm-sim-faq">
               <div class="gm-sim-faq-head">
                 <span>✨ Yang sering ditanyakan</span>
@@ -2170,7 +2176,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.21</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.22</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5876,13 +5882,19 @@
   })();
 
   let aiApiConfig = (() => {
+    let cfg = { ...DEFAULT_AI_API_CFG };
     const fromDisk = loadJsonSafe(aiApiConfigPath, null);
-    if (fromDisk && typeof fromDisk === 'object') return { ...DEFAULT_AI_API_CFG, ...fromDisk };
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_AI_API_CFG_KEY) || 'null');
-      if (saved && typeof saved === 'object') return { ...DEFAULT_AI_API_CFG, ...saved };
-    } catch (_) {}
-    return { ...DEFAULT_AI_API_CFG };
+    if (fromDisk && typeof fromDisk === 'object') cfg = { ...cfg, ...fromDisk };
+    else {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_AI_API_CFG_KEY) || 'null');
+        if (saved && typeof saved === 'object') cfg = { ...cfg, ...saved };
+      } catch (_) {}
+    }
+    if (String(cfg.model || '').trim() === 'gemini-2.5-flash-lite') {
+      cfg.model = 'gemini-3.5-flash-lite';
+    }
+    return cfg;
   })();
 
   function saveAiApiConfig() {
@@ -6014,7 +6026,7 @@
     if (!text) return;
 
     // Pastikan setting terbaru di layar langsung tersimpan & dipakai simulasi
-    saveGeminiApiSettings();
+    syncGeminiApiConfigFromInputs();
     if (!String(aiApiConfig.apiKey || '').trim()) {
       showToast('Isi API Key Google AI Studio dulu sebelum simulasi.');
       return;
@@ -6335,6 +6347,7 @@
 
     const k1 = document.getElementById('gmApiKeyInput');
     const k2 = document.getElementById('gmBackupApiKeyInput');
+    const modSel = document.getElementById('gmModelSelect');
     const mod = document.getElementById('gmModelInput');
     const wl = document.getElementById('gmWhitelistInput');
     const wlLbl = document.getElementById('gmWlStoreLbl');
@@ -6345,7 +6358,19 @@
 
     if (k1) k1.value = aiApiConfig.apiKey || '';
     if (k2) k2.value = aiApiConfig.backupApiKey || '';
-    if (mod) mod.value = aiApiConfig.model || 'gemini-3.5-flash-lite';
+    const curModel = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim();
+    const knownModels = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.0-flash', 'gemini-2.0-flash'];
+    if (modSel) {
+      if (knownModels.includes(curModel)) {
+        modSel.value = curModel;
+        if (mod) { mod.style.display = 'none'; mod.value = curModel; }
+      } else {
+        modSel.value = '__CUSTOM__';
+        if (mod) { mod.style.display = 'block'; mod.value = curModel; }
+      }
+    } else if (mod) {
+      mod.value = curModel;
+    }
     if (wl) wl.value = cfg.whitelist || '*';
     if (wlLbl) wlLbl.innerText = gmSelectedStore;
     if (inj) inj.checked = aiApiConfig.injectStock !== false;
@@ -6407,10 +6432,30 @@
     toggleStoreGemini(null, gmSelectedStore);
   }
 
-  function saveGeminiApiSettings() {
+  function onGeminiModelSelectChange() {
+    const sel = document.getElementById('gmModelSelect');
+    const inp = document.getElementById('gmModelInput');
+    if (!sel || !inp) return;
+    if (sel.value === '__CUSTOM__') {
+      inp.style.display = 'block';
+      inp.focus();
+    } else {
+      inp.style.display = 'none';
+      inp.value = sel.value;
+    }
+  }
+
+  function readSelectedGeminiModel() {
+    const sel = document.getElementById('gmModelSelect');
+    const inp = document.getElementById('gmModelInput');
+    if (sel && sel.value !== '__CUSTOM__') return sel.value;
+    return (inp?.value || '').trim() || 'gemini-3.5-flash-lite';
+  }
+
+  function syncGeminiApiConfigFromInputs() {
     aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim();
     aiApiConfig.backupApiKey = (document.getElementById('gmBackupApiKeyInput')?.value || '').trim();
-    aiApiConfig.model = (document.getElementById('gmModelInput')?.value || '').trim() || 'gemini-2.5-flash';
+    aiApiConfig.model = readSelectedGeminiModel();
     aiApiConfig.injectStock = Boolean(document.getElementById('gmInjectStockCheck')?.checked);
     aiApiConfig.blacklist = (document.getElementById('gmBlacklistInput')?.value || '').trim();
     aiApiConfig.systemPrompt = document.getElementById('gmSystemPromptInput')?.value || '';
@@ -6419,7 +6464,10 @@
     const cfg = getGeminiStoreCfg(gmSelectedStore);
     cfg.whitelist = (document.getElementById('gmWhitelistInput')?.value || '*').trim() || '*';
     saveGeminiConfigs();
+  }
 
+  function saveGeminiApiSettings() {
+    syncGeminiApiConfigFromInputs();
     openGeminiPanelForStore(gmSelectedStore);
     addAiLog(`Pengaturan Direct API & Panduan CS disimpan (Model: ${aiApiConfig.model}).`, 'ok');
     showToast('Pengaturan AI Gemini API berhasil disimpan!');
@@ -7843,7 +7891,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.21', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.22', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
