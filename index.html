@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.23</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.25</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1484,7 +1484,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.23</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.25</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1858,9 +1858,6 @@
         <div class="gm-row" style="justify-content:space-between;">
           <div class="gm-row">
             <span class="gm-title">✨ Mesin AI Gemini (Direct API)</span>
-            <span style="font-size:11.5px; color:#64748b; font-weight:700;">Cabang:</span>
-            <select id="gmStoreSelect" class="sf-select" title="Pilih cabang untuk atur ON/OFF Auto-Reply & Whitelist per cabang" onchange="onGeminiStoreSelectChange()"></select>
-            <button id="gmToggleBtn" class="gm-btn-toggle" onclick="toggleGeminiFromPanel()">Auto-Reply: OFF</button>
             <button class="sa-btn-sec" onclick="runAiAutoReplyCycle(true)">▶ Scan Sekarang</button>
             <div class="gm-slider-wrap" title="Waktu tunggu sebelum AI membalas chat baru (antisipasi buyer kirim beberapa bubble)">
               <span>Tunggu:</span>
@@ -1921,8 +1918,8 @@
                 <input type="text" id="gmModelInput" class="gm-input" style="display:none; margin-top:4px;" placeholder="Ketik nama model custom...">
               </div>
               <div class="gm-field">
-                <label for="gmWhitelistInput">Whitelist Buyer Cabang (<span id="gmWlStoreLbl">CSB</span>)</label>
-                <input type="text" id="gmWhitelistInput" class="gm-input" placeholder="* (Semua pembeli, atau pisahkan koma)">
+                <label for="gmWhitelistInput">Username: (Kosongkan = Semua Pembeli | Isi = Khusus Username Ini Saja)</label>
+                <input type="text" id="gmWhitelistInput" class="gm-input" placeholder="Contoh: techpark81, nowages (pisahkan koma jika lebih dari 1)">
               </div>
             </div>
             <div class="gm-row" style="justify-content:space-between; padding-top:2px;">
@@ -2185,7 +2182,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.23</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.25</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4493,8 +4490,9 @@
       const stLabel = st === 'loaded' ? 'Siap' : (st === 'login' ? 'Perlu Login' : (st === 'loading' ? 'Memuat...' : 'Idle'));
       const tooltip = `${code} (${stLabel})`;
       const chatTip = `${m.unreadChatCount || 0} chat belum dibaca (${m.unreadMsgCount || 0} pesan)`;
+      const targetInfo = (aiApiConfig.targetUsernames || '').trim() ? `Khusus: ${aiApiConfig.targetUsernames.trim()}` : 'Semua Belum Dibalas';
       const aiTip = aiCfg.enabled
-        ? `AI Gemini AKTIF untuk ${code} (Target: ${!aiCfg.whitelist || aiCfg.whitelist.trim() === '*' ? 'Semua Belum Dibalas' : aiCfg.whitelist}) — Klik untuk matikan`
+        ? `AI Gemini AKTIF untuk ${code} (${targetInfo}) — Klik untuk matikan`
         : `AI Gemini NONAKTIF untuk ${code} — Klik untuk aktifkan`;
 
       return `
@@ -5042,7 +5040,7 @@
     if (isUnifiedReturnActive()) renderUnifiedReturns(false);
     if (isUnifiedMassShipActive()) renderUnifiedMassShip(false);
     if (isUnifiedChatActive()) renderUnifiedChatList(false);
-    if (isUnifiedProductActive()) renderUnifiedProducts(true);
+    if (isUnifiedProductActive()) renderUnifiedProducts(false);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
   }
 
@@ -5890,6 +5888,7 @@
     model: 'gemini-3.5-flash-lite',
     injectStock: true,
     useGoogleSearch: true,
+    targetUsernames: '',
     blacklist: 'shopee, tokopedia, wa, whatsapp, mindi, cancel',
     systemPrompt: [
       'Anda adalah admin Customer Service profesional untuk toko Codeshop Indonesia.',
@@ -5962,6 +5961,9 @@
     return (!isNaN(v) && v >= 15 && v <= 180) ? v : 60;
   })();
   let lastAiReplyAt = 0;
+  let aiApiBackoffUntil = 0;
+  let aiConsecutiveApiErrors = 0;
+  let aiStickyRetryKey = '';
 
   function syncGeminiCooldownUi() {
     const sl = document.getElementById('gmCooldownSlider');
@@ -5989,7 +5991,7 @@
     const box = document.getElementById('gmSimMessages');
     const nameEl = document.getElementById('gmSimStoreName');
     const avEl = document.getElementById('gmSimAvatar');
-    if (nameEl) nameEl.innerText = `Simulasi Cabang ${gmSelectedStore || 'CSB'}`;
+    if (nameEl) nameEl.innerText = 'Simulasi Asisten AI Chat';
     if (avEl) {
       if (STORE_LOGOS[gmSelectedStore]) {
         avEl.innerHTML = `<img src="${STORE_LOGOS[gmSelectedStore]}" alt="">`;
@@ -6134,6 +6136,9 @@
     aiPaused = false;
     aiPauseReason = '';
     aiLastFailedTask = null;
+    aiApiBackoffUntil = 0;
+    aiConsecutiveApiErrors = 0;
+    aiStickyRetryKey = '';
 
     if (retryFailed && failed && failed.store && failed.buyerObj) {
       const k = `${failed.store}:${failed.buyerObj.buyerName}`;
@@ -6170,6 +6175,9 @@
     aiLastFailedTask = null;
     aiGlobalBusy = false;
     aiCurrentTask = null;
+    aiApiBackoffUntil = 0;
+    aiConsecutiveApiErrors = 0;
+    aiStickyRetryKey = '';
 
     stores.forEach((code) => {
       const cfg = getGeminiStoreCfg(code);
@@ -6342,13 +6350,7 @@
     }
   }
 
-  function populateGeminiStoreSelect() {
-    const sel = document.getElementById('gmStoreSelect');
-    if (!sel) return;
-    sel.innerHTML = stores.map((c) => `<option value="${c}">${c}</option>`).join('');
-    if (!stores.includes(gmSelectedStore)) gmSelectedStore = stores.includes('CSB') ? 'CSB' : stores[0];
-    sel.value = gmSelectedStore;
-  }
+  function populateGeminiStoreSelect() {}
 
   function openGeminiPanelForStore(code) {
     gmSelectedStore = stores.includes(code) ? code : (stores.includes('CSB') ? 'CSB' : stores[0]);
@@ -6363,7 +6365,6 @@
     const modSel = document.getElementById('gmModelSelect');
     const mod = document.getElementById('gmModelInput');
     const wl = document.getElementById('gmWhitelistInput');
-    const wlLbl = document.getElementById('gmWlStoreLbl');
     const inj = document.getElementById('gmInjectStockCheck');
     const srch = document.getElementById('gmUseSearchCheck');
     const bl = document.getElementById('gmBlacklistInput');
@@ -6385,8 +6386,7 @@
     } else if (mod) {
       mod.value = curModel;
     }
-    if (wl) wl.value = cfg.whitelist || '*';
-    if (wlLbl) wlLbl.innerText = gmSelectedStore;
+    if (wl) wl.value = aiApiConfig.targetUsernames || '';
     if (inj) inj.checked = aiApiConfig.injectStock !== false;
     if (srch) srch.checked = aiApiConfig.useGoogleSearch !== false;
     if (bl) bl.value = aiApiConfig.blacklist || '';
@@ -6399,17 +6399,11 @@
       stBadge.innerText = hasKey ? `API Siap (${aiApiConfig.model || 'gemini-3.5-flash-lite'})` : 'API Key belum diisi';
     }
 
-    const tBtn = document.getElementById('gmToggleBtn');
-    if (tBtn) {
-      tBtn.classList.toggle('on', Boolean(cfg.enabled));
-      tBtn.innerText = cfg.enabled ? `Auto-Reply ${gmSelectedStore}: ON` : `Auto-Reply ${gmSelectedStore}: OFF`;
-    }
+
     renderAiSidePanel();
   }
 
-  function onGeminiStoreSelectChange() {
-    openGeminiPanelForStore(document.getElementById('gmStoreSelect').value);
-  }
+
 
   function openGeminiConfigFromSidebar(e, code) {
     e.stopPropagation();
@@ -6430,7 +6424,7 @@
       if (!cfg.whitelist || !cfg.whitelist.trim()) cfg.whitelist = '*';
       cfg.enabled = true;
       createWebview(code, 'CHAT');
-      const targetLabel = cfg.whitelist.trim() === '*' ? 'Semua Pembeli (Belum Dibalas)' : cfg.whitelist;
+      const targetLabel = (aiApiConfig.targetUsernames || '').trim() ? `Khusus Username: ${aiApiConfig.targetUsernames.trim()}` : 'Semua Pembeli (Belum Dibalas)';
       addAiLog(`[${code}] AI Direct API DIAKTIFKAN (Target: ${targetLabel}).`, 'ok');
       showToast(`AI Gemini API ${code} AKTIF (${targetLabel})`);
     } else {
@@ -6443,9 +6437,7 @@
     if (activeTab === 'GEMINI' && gmSelectedStore === code) openGeminiPanelForStore(code);
   }
 
-  function toggleGeminiFromPanel() {
-    toggleStoreGemini(null, gmSelectedStore);
-  }
+
 
   function onGeminiModelSelectChange() {
     const sel = document.getElementById('gmModelSelect');
@@ -6477,9 +6469,9 @@
     aiApiConfig.systemPrompt = document.getElementById('gmSystemPromptInput')?.value || '';
     saveAiApiConfig();
 
-    const cfg = getGeminiStoreCfg(gmSelectedStore);
-    cfg.whitelist = (document.getElementById('gmWhitelistInput')?.value || '*').trim() || '*';
-    saveGeminiConfigs();
+    const rawUsernames = (document.getElementById('gmWhitelistInput')?.value || '').trim();
+    aiApiConfig.targetUsernames = (rawUsernames === '*') ? '' : rawUsernames;
+    saveAiApiConfig();
   }
 
   function saveGeminiApiSettings() {
@@ -6512,7 +6504,7 @@
           resolve({ statusCode: res.statusCode || 0, raw });
         });
       });
-      req.on('timeout', () => req.destroy(new Error('Koneksi ke Gemini API timeout (30 detik).')));
+      req.on('timeout', () => req.destroy(new Error(`Koneksi ke Gemini API timeout (${Math.round(timeoutMs / 1000)} detik).`)));
       req.on('error', reject);
       req.write(bodyStr);
       req.end();
@@ -6840,15 +6832,29 @@
 
     // TAHAP 3: TEMBAK DIRECT GEMINI API
     addAiLog(`Mengirim ${lastTextParts.length} pesan ${tagLabel} ke Gemini API...`, 'info');
+    lastAiReplyAt = Date.now();
     let apiRes;
     try {
       const t0 = Date.now();
       apiRes = await callGeminiDirectApi(userPrompt);
+      aiConsecutiveApiErrors = 0;
+      aiApiBackoffUntil = 0;
+      aiStickyRetryKey = '';
       addAiLog(`⚡ Gemini API merespon ${tagLabel} dalam ${Date.now() - t0} ms (${apiRes.status})`, 'ok');
     } catch (err) {
-      addAiLog(`❌ Error API ${tagLabel}: ${err?.message || err} — dicatat ke Eskalasi agar antrean tetap jalan.`, 'err');
-      aiProcessedSig[processedKey] = sig;
-      aiEscalations.unshift({ store, buyerName, lastMsg: `[API ERROR] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+      const errTxt = String(err?.message || err || 'unknown');
+      const isPermanentCfgErr = /HTTP\s+(400|401|403|404)/i.test(errTxt) || /API Key belum diisi/i.test(errTxt);
+      if (isPermanentCfgErr) {
+        pauseAiQueue(`Konfigurasi API bermasalah (${errTxt}) saat memproses ${tagLabel}.`, store, buyerObj);
+        return;
+      }
+      // Error sementara (internet putus, timeout, 429, 500/503):
+      // JANGAN tandai selesai & JANGAN pindah ke chat lain — tahan di chat ini dengan backoff 60 -> 120 -> 180 dtk
+      aiConsecutiveApiErrors += 1;
+      const backoffSec = Math.min(180, Math.max(aiCooldownSec, 60) * Math.min(aiConsecutiveApiErrors, 3));
+      aiApiBackoffUntil = Date.now() + backoffSec * 1000;
+      aiStickyRetryKey = processedKey;
+      addAiLog(`⚠️ Koneksi/API gagal di ${tagLabel} (${errTxt}). Menahan antrean & mencoba ulang chat ini dalam ${backoffSec} detik (percobaan #${aiConsecutiveApiErrors}).`, 'err');
       renderAiSidePanel();
       updateGeminiBadge();
       return;
@@ -6996,6 +7002,9 @@
       return;
     }
 
+    // Jika sedang dalam masa tunggu backoff akibat error API/internet, tahan semua antrean (kecuali manualTrigger)
+    if (!manualTrigger && aiApiBackoffUntil > Date.now()) return;
+
     // Rate-limit: minimal jeda antar balasan AI (default 60 detik = 1 menit sekali, anti limit & timeout)
     const cooldownMs = aiCooldownSec * 1000;
     if (!manualTrigger && lastAiReplyAt > 0) {
@@ -7014,10 +7023,11 @@
     let chosenStore = null;
     let chosenBuyer = null;
 
+    const globalUsernames = parseWhitelist(aiApiConfig.targetUsernames);
+    const allowAll = globalUsernames.length === 0 || globalUsernames.includes('*');
+
     for (const store of activeStores) {
-      const cfg = getGeminiStoreCfg(store);
-      const wl = parseWhitelist(cfg.whitelist);
-      const allowAll = wl.length === 0 || wl.includes('*');
+      const wl = globalUsernames;
 
       const m = ensureMeta(store);
       if (m.chatState !== 'loaded') continue;
@@ -7045,7 +7055,10 @@
         }
 
         const elapsed = now - aiPendingDebounce[key].lastChangeAt;
-        if (!chosenBuyer && (manualTrigger || elapsed >= debounceMs)) {
+        if (aiStickyRetryKey && key === aiStickyRetryKey) {
+          chosenStore = store;
+          chosenBuyer = c;
+        } else if (!chosenBuyer && (!aiStickyRetryKey || manualTrigger) && (manualTrigger || elapsed >= debounceMs)) {
           chosenStore = store;
           chosenBuyer = c;
         }
@@ -7057,6 +7070,11 @@
     }
 
     if (!chosenBuyer || !chosenStore) {
+      if (aiStickyRetryKey) {
+        aiStickyRetryKey = '';
+        aiConsecutiveApiErrors = 0;
+        aiApiBackoffUntil = 0;
+      }
       if (manualTrigger) addAiLog('Tidak ada chat bertanda merah baru yang siap dibalas.', 'info');
       return;
     }
@@ -7073,7 +7091,6 @@
     } catch (err) {
       addAiLog(`❌ Error proses [${chosenStore}] ${chosenBuyer.buyerName}: ${err?.message || err}`, 'err');
     } finally {
-      lastAiReplyAt = Date.now();
       aiCurrentTask = null;
       aiGlobalBusy = false;
       renderAiSidePanel();
@@ -7929,7 +7946,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.23', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.25', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

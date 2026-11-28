@@ -1,9 +1,9 @@
 {
-  "version": "1.8.23",
+  "version": "1.8.25",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9e758a929add2e3b7c2c7c2945c5ceaaa952a8dc2ec4dd419e57c2d5aefbb9a8",
-  "notes": "Aktifkan Google Search Grounding (cek produk di internet sebelum jawab, anti ngawur), aktifkan Zoom global 50%-150% untuk semua tab Electron (termasuk AI Gemini di 720p), dan rapikan ukuran bubble chat simulator agar pas isi teks",
-  "releasedAt": "28 Nov 2026 09:46 WIB",
+  "sha256": "9705097e43a021c52e36554af70c07fd49da707d5babb3736d5dd7647e692a52",
+  "notes": "Hapus dropdown Cabang & tombol Auto-Reply duplikat di header AI Gemini (ON/OFF cukup lewat ikon bintang di sidebar kiri), dan ganti Whitelist menjadi input global Username (kosong = semua pembeli, diisi = hanya username tersebut yang dibalas AI)",
+  "releasedAt": "28 Nov 2026 10:08 WIB",
   "installerUrl": ""
 }
