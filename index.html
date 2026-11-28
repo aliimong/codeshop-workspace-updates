@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.19</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.20</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1164,6 +1164,78 @@
     border-color: #991b1b;
   }
 
+
+  /* ===== v1.8.20: DIRECT GEMINI API ENGINE PANEL ===== */
+  .gm-api-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 16px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gm-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .gm-card-title {
+    font-size: 12.6px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .gm-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .gm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .gm-field label {
+    font-size: 11.4px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .gm-textarea {
+    width: 100%;
+    min-height: 240px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12.4px;
+    line-height: 1.5;
+    color: var(--text);
+    outline: none;
+    resize: vertical;
+  }
+  .gm-textarea:focus { border-color: #0284c7; }
+  .gm-api-status {
+    font-size: 11.4px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #ecfeff;
+    color: #0e7490;
+    border: 1px solid #a5f3fc;
+  }
+  .gm-api-status.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  .gm-api-status.err { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
 </style>
 </head>
 <body>
@@ -1215,7 +1287,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.19</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.20</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1583,12 +1655,12 @@
 
 
 
-    <!-- ===== OVERLAY 5: AI GEMINI ENGINE & LOG ===== -->
+    <!-- ===== OVERLAY 5: AI GEMINI DIRECT API ENGINE & LOG ===== -->
     <div id="geminiEngineView">
       <div class="gm-top">
         <div class="gm-row" style="justify-content:space-between;">
           <div class="gm-row">
-            <span class="gm-title">✨ Mesin AI Gemini Auto-Reply</span>
+            <span class="gm-title">✨ Mesin AI Gemini (Direct API)</span>
             <select id="gmStoreSelect" class="sf-select" onchange="onGeminiStoreSelectChange()"></select>
             <button id="gmToggleBtn" class="gm-btn-toggle" onclick="toggleGeminiFromPanel()">Auto-Reply: OFF</button>
             <button class="sa-btn-sec" onclick="runAiAutoReplyCycle(true)">▶ Scan Sekarang</button>
@@ -1601,32 +1673,80 @@
           <div class="gm-row">
             <button class="sa-btn-sec" style="color:#0f766e; border-color:#99f6e4; background:#f0fdfa;" onclick="setAllStoresGemini(true)">✦ Aktifkan Semua Cabang</button>
             <button class="sa-btn-sec" onclick="setAllStoresGemini(false)">Matikan Semua</button>
-            <button class="gm-btn-primary" onclick="openGoogleLoginWindow()">🔑 Login Google</button>
-            <button class="sa-btn-sec" title="Buka halaman chat Gemini baru jika thread lama mulai berat" onclick="openNewGeminiChat()">＋ New Chat</button>
-            <button class="sa-btn-sec" onclick="reloadActiveGeminiWebview()">↻ Reload Gemini</button>
+            <button class="gm-btn-primary" onclick="testGeminiApiConnection()">⚡ Test API</button>
+            <button class="dr-btn-primary" onclick="saveGeminiApiSettings()">💾 Simpan Semua</button>
           </div>
-        </div>
-
-        <div class="gm-row">
-          <span style="font-size:11.8px; font-weight:700; color:#475569;">URL Thread:</span>
-          <input type="text" id="gmUrlInput" class="gm-input" style="flex:1; min-width:260px;" placeholder="https://gemini.google.com/app/...">
-          <span style="font-size:11.8px; font-weight:700; color:#475569;">Whitelist Buyer:</span>
-          <input type="text" id="gmWhitelistInput" class="gm-input" style="width:190px;" placeholder="* (Semua pembeli, atau pisahkan koma)">
-          <button class="gm-btn-primary" onclick="saveGeminiConfigFromPanel()">Simpan &amp; Muat</button>
         </div>
       </div>
 
       <div id="gmPauseBanner" class="ai-pause-banner">
-        <div class="ai-pause-title">⛔ Antrean AI Dijeda Otomatis (Anti-Terbaca Tanpa Terbalas)</div>
+        <div class="ai-pause-title">⛔ Antrean AI Dijeda Otomatis</div>
         <div id="gmPauseReason" class="ai-pause-reason"></div>
         <div class="ai-pause-actions">
           <button class="ai-pause-btn-retry" onclick="resumeAiQueue(true)">↻ Coba Ulang Chat Ini</button>
           <button class="ai-pause-btn-resume" onclick="resumeAiQueue(false)">▶ Lanjutkan Antrean</button>
         </div>
       </div>
+
       <div class="gm-body">
-        <div id="geminiWebviewHost">
-          <div id="gmHostCover"></div>
+        <div class="gm-api-main">
+          <div class="gm-card">
+            <div class="gm-card-title">
+              <span>🔑 Koneksi Google AI Studio (Direct REST API — Tanpa Webview)</span>
+              <span id="gmApiStatusBadge" class="gm-api-status">Siap dikonfigurasi</span>
+            </div>
+            <div class="gm-grid-2">
+              <div class="gm-field">
+                <label for="gmApiKeyInput">API Key Utama (Google AI Studio)</label>
+                <input type="password" id="gmApiKeyInput" class="gm-input" placeholder="Tempel API Key utama Anda di sini...">
+              </div>
+              <div class="gm-field">
+                <label for="gmBackupApiKeyInput">API Key Cadangan / Failover (Opsional — Anti Limit 429)</label>
+                <input type="password" id="gmBackupApiKeyInput" class="gm-input" placeholder="API Key akun Google ke-2 jika Key Utama kena limit...">
+              </div>
+            </div>
+            <div class="gm-grid-2">
+              <div class="gm-field">
+                <label for="gmModelInput">Nama Model Gemini</label>
+                <input type="text" id="gmModelInput" class="gm-input" list="gmModelPresets" placeholder="gemini-2.5-flash">
+                <datalist id="gmModelPresets">
+                  <option value="gemini-2.5-flash"></option>
+                  <option value="gemini-2.5-flash-lite"></option>
+                  <option value="gemini-2.0-flash"></option>
+                </datalist>
+              </div>
+              <div class="gm-field">
+                <label for="gmWhitelistInput">Whitelist Buyer Cabang (<span id="gmWlStoreLbl">CSB</span>)</label>
+                <input type="text" id="gmWhitelistInput" class="gm-input" placeholder="* (Semua pembeli, atau pisahkan koma)">
+              </div>
+            </div>
+            <div class="gm-row" style="justify-content:space-between; padding-top:2px;">
+              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">
+                <input type="checkbox" id="gmInjectStockCheck" checked>
+                <span>Sisipkan otomatis data stok relevan dari Stock Accurate Lokal</span>
+              </label>
+              <span style="font-size:11px; color:#64748b;">Respon 1–3 dtk • Format JSON Terkunci • 0% Captcha</span>
+            </div>
+          </div>
+
+          <div class="gm-card">
+            <div class="gm-card-title">
+              <span>🛡️ Hard-Filter Kata Terlarang (Tahan &amp; Revisi Otomatis Sebelum Kirim)</span>
+            </div>
+            <div class="gm-field">
+              <label for="gmBlacklistInput">Pisahkan dengan koma (jika balasan AI mengandung kata ini, otomatis direvisi / eskalasi)</label>
+              <input type="text" id="gmBlacklistInput" class="gm-input" placeholder="shopee, tokopedia, wa, whatsapp, mindi, cancel">
+            </div>
+          </div>
+
+          <div class="gm-card" style="flex:1;">
+            <div class="gm-card-title">
+              <span>📘 Panduan CS / System Prompt (Tersimpan Lokal — Muat 5+ Halaman)</span>
+              <span id="gmPromptCharCount" style="font-size:11px; color:#64748b; font-weight:600;">0 karakter</span>
+            </div>
+            <textarea id="gmSystemPromptInput" class="gm-textarea" oninput="updateSystemPromptCounter()"
+              placeholder="Tempel seluruh panduan CS, SOP, larangan mutlak, gaya bahasa, dan contoh balasan Anda di sini..."></textarea>
+          </div>
         </div>
 
         <div class="gm-side">
@@ -1652,7 +1772,6 @@
         </div>
       </div>
     </div>
-
 
     <!-- ===== OVERLAY 6: REPORT HARIAN AI (AUTO 07:45 PAGI) ===== -->
     <div id="dailyReportView">
@@ -1823,7 +1942,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.19</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.20</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -1867,6 +1986,7 @@
   let aiReportLogPath = '';
   let aiReportSnapPath = '';
   let dashboardConfigPath = '';
+  let aiApiConfigPath = '';
   try {
     nodeFs = require('fs');
     nodeZlib = require('zlib');
@@ -1887,6 +2007,7 @@
     aiReportLogPath = nodePath.join(baseDataDir, 'ai_daily_reports_log.json');
     aiReportSnapPath = nodePath.join(baseDataDir, 'ai_daily_snapshots.json');
     dashboardConfigPath = nodePath.join(baseDataDir, 'dashboard_config.json');
+    aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
   } catch (_) {}
 
   const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
@@ -5492,51 +5613,66 @@
 
 
   /* ===========================================================
-     MODUL 6: GEMINI AI AUTO-REPLY BRIDGE (PER LAPAK + WHITELIST KETAT)
+     MODUL 6: GEMINI DIRECT API AUTO-REPLY ENGINE (ZERO WEBVIEW)
      =========================================================== */
   const STORAGE_GEMINI_CFG_KEY = 'CODESHOP_GEMINI_AI_CFG_V1';
+  const STORAGE_AI_API_CFG_KEY = 'CODESHOP_GEMINI_API_CONFIG_V1';
+  const STORAGE_AI_DEBOUNCE_KEY = 'CODESHOP_GEMINI_DEBOUNCE_SEC_V1';
+
   const DEFAULT_GEMINI_CFG = {
-    CSB: {
-      enabled: false,
-      url: 'https://gemini.google.com/app/c30851cd1d9903d3',
-      whitelist: '*'
-    }
+    CSB: { enabled: false, whitelist: '*' }
+  };
+
+  const DEFAULT_AI_API_CFG = {
+    apiKey: '',
+    backupApiKey: '',
+    model: 'gemini-2.5-flash',
+    injectStock: true,
+    blacklist: 'shopee, tokopedia, wa, whatsapp, mindi, cancel',
+    systemPrompt: [
+      'Anda adalah admin Customer Service profesional untuk toko Codeshop Indonesia.',
+      'Jawab singkat, ramah, padat, dan langsung ke inti (maksimal 1-3 kalimat untuk pertanyaan simpel).',
+      'LARANGAN MUTLAK:',
+      '- Jangan pernah menyebut nama marketplace (Shopee/Tokopedia), mengajak transaksi di luar aplikasi, atau menyebut alamat toko.',
+      '- Jangan mengaku sebagai bot/AI atau menyebut nama Mindi.',
+      '- Jika buyer komplain barang rusak/salah kirim/retur, gunakan status KOMPLAIN.',
+      '- Jika buyer minta cek pesanan/resi/stok khusus yang tidak ada di data, gunakan status ESCALATE.'
+    ].join('\n')
   };
 
   let geminiConfigs = (() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_GEMINI_CFG_KEY) || 'null');
-      const merged = saved && typeof saved === 'object' ? { ...DEFAULT_GEMINI_CFG, ...saved } : { ...DEFAULT_GEMINI_CFG };
-      // Migrasi otomatis URL lama (14d3a8e682011405) -> URL baru (c30851cd1d9903d3) untuk semua cabang
-      let migrated = false;
-      Object.keys(merged).forEach((k) => {
-        if (merged[k] && String(merged[k].url || '').includes('14d3a8e682011405')) {
-          merged[k].url = 'https://gemini.google.com/app/c30851cd1d9903d3';
-          migrated = true;
-        }
-      });
-      if (merged.CSB && String(merged.CSB.whitelist || '').trim().toLowerCase() === 'techpark81') {
-        merged.CSB.whitelist = '*';
-        migrated = true;
-      }
-      if (migrated) localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(merged));
-      return merged;
+      return saved && typeof saved === 'object' ? { ...DEFAULT_GEMINI_CFG, ...saved } : { ...DEFAULT_GEMINI_CFG };
     } catch { return { ...DEFAULT_GEMINI_CFG }; }
   })();
 
+  let aiApiConfig = (() => {
+    const fromDisk = loadJsonSafe(aiApiConfigPath, null);
+    if (fromDisk && typeof fromDisk === 'object') return { ...DEFAULT_AI_API_CFG, ...fromDisk };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_AI_API_CFG_KEY) || 'null');
+      if (saved && typeof saved === 'object') return { ...DEFAULT_AI_API_CFG, ...saved };
+    } catch (_) {}
+    return { ...DEFAULT_AI_API_CFG };
+  })();
+
+  function saveAiApiConfig() {
+    try { localStorage.setItem(STORAGE_AI_API_CFG_KEY, JSON.stringify(aiApiConfig)); } catch (_) {}
+    if (nodeFs && aiApiConfigPath) {
+      try { nodeFs.writeFileSync(aiApiConfigPath, JSON.stringify(aiApiConfig, null, 2), 'utf8'); } catch (_) {}
+    }
+  }
+
   let gmSelectedStore = 'CSB';
-  const geminiViews = new Map(); // store -> { layer, webview, ready, url }
-  const STORAGE_AI_KNOWN_BUYERS_KEY = 'CODESHOP_GEMINI_KNOWN_BUYERS_V1';
-  const STORAGE_AI_DEBOUNCE_KEY = 'CODESHOP_GEMINI_DEBOUNCE_SEC_V1';
+  const geminiViews = new Map(); // dipertahankan kosong demi kompatibilitas purgeDisabledFeatures()
 
   let aiDebounceSec = (() => {
     const v = parseInt(localStorage.getItem(STORAGE_AI_DEBOUNCE_KEY) || '15', 10);
     return (!isNaN(v) && v >= 5 && v <= 60) ? v : 15;
   })();
 
-  function getAiDebounceMs() {
-    return aiDebounceSec * 1000;
-  }
+  function getAiDebounceMs() { return aiDebounceSec * 1000; }
 
   function syncGeminiDebounceUi() {
     const sl = document.getElementById('gmDebounceSlider');
@@ -5552,44 +5688,31 @@
     syncGeminiDebounceUi();
   }
 
-  let aiKnownBuyers = (() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_AI_KNOWN_BUYERS_KEY) || 'null');
-      return saved && typeof saved === 'object' ? saved : {};
-    } catch { return {}; }
-  })();
-
-  function saveAiKnownBuyers() {
-    try { localStorage.setItem(STORAGE_AI_KNOWN_BUYERS_KEY, JSON.stringify(aiKnownBuyers)); } catch (_) {}
+  function updateSystemPromptCounter() {
+    const ta = document.getElementById('gmSystemPromptInput');
+    const el = document.getElementById('gmPromptCharCount');
+    if (ta && el) {
+      const len = (ta.value || '').length;
+      el.innerText = `${len.toLocaleString('id-ID')} karakter (~${Math.ceil(len / 4).toLocaleString('id-ID')} token)`;
+    }
   }
 
-  function getKnownBuyerKey(store, buyerName) {
-    const url = (getGeminiStoreCfg(store).url || '').trim();
-    return `${store}|${url}|${String(buyerName || '').toLowerCase()}`;
-  }
-
-  // Kunci antrean GLOBAL + Rem Darurat (Auto-Pause jika 1 chat gagal/timeout)
   let aiGlobalBusy = false;
   let aiCurrentTask = null;
   let aiForceStopToken = 0;
   let aiPaused = false;
   let aiPauseReason = '';
-  let aiLastFailedTask = null; // { store, buyerObj }
+  let aiLastFailedTask = null;
   const aiProcessedSig = {};
-  const aiPendingDebounce = {}; // `${store}:${buyerName}` -> { sig, lastChangeAt }
+  const aiPendingDebounce = {};
   let aiLogs = [];
   let aiEscalations = [];
-
-  function normalizeGeminiUrl(url) {
-    const clean = String(url || '').trim().replace(/\/+$/, '');
-    return clean || 'https://gemini.google.com/app';
-  }
 
   function pauseAiQueue(reason, store, buyerObj = null) {
     aiPaused = true;
     aiPauseReason = reason || 'Terjadi kendala saat memproses chat.';
     aiLastFailedTask = (store && buyerObj) ? { store, buyerObj } : null;
-    addAiLog(`⛔ ANTREAN DIJEDA: ${aiPauseReason} (Chat lain tidak disentuh agar aman)`, 'err');
+    addAiLog(`⛔ ANTREAN DIJEDA: ${aiPauseReason}`, 'err');
     showToast(`⛔ AI Dijeda Otomatis: ${aiPauseReason}`);
     renderAiSidePanel();
     updateGeminiBadge();
@@ -5652,7 +5775,6 @@
     if (activeTab === 'GEMINI') openGeminiPanelForStore(gmSelectedStore);
   }
 
-  // Deteksi pesan salam otomatis (Auto-Reply Greeting) bawaan Shopee tiap cabang
   function isShopeeAutoGreeting(text) {
     const t = String(text || '').toLowerCase();
     if (!t || t.length < 35) return false;
@@ -5681,38 +5803,34 @@
     localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(geminiConfigs));
   }
 
-  const DEFAULT_SHARED_GEMINI_URL = 'https://gemini.google.com/app/c30851cd1d9903d3';
-
   function getGeminiStoreCfg(code) {
     if (!geminiConfigs[code]) {
-      geminiConfigs[code] = { enabled: false, url: DEFAULT_SHARED_GEMINI_URL, whitelist: '*' };
+      geminiConfigs[code] = { enabled: false, whitelist: '*' };
     }
-    if (!geminiConfigs[code].url) geminiConfigs[code].url = DEFAULT_SHARED_GEMINI_URL;
     if (!geminiConfigs[code].whitelist) geminiConfigs[code].whitelist = '*';
     return geminiConfigs[code];
   }
 
   function setAllStoresGemini(enable) {
+    if (enable && !String(aiApiConfig.apiKey || '').trim()) {
+      showToast('Isi API Key Google AI Studio terlebih dahulu!');
+      switchTab('GEMINI');
+      return;
+    }
     stores.forEach((code) => {
       const cfg = getGeminiStoreCfg(code);
       cfg.enabled = Boolean(enable);
-      if (enable) {
-        createWebview(code, 'CHAT');
-        ensureGeminiWebview(code);
-      }
+      if (enable) createWebview(code, 'CHAT');
     });
     saveGeminiConfigs();
     renderSidebar();
     if (activeTab === 'GEMINI') openGeminiPanelForStore(gmSelectedStore);
-    addAiLog(enable ? `AI Auto-Reply DIAKTIFKAN untuk SEMUA ${stores.length} cabang.` : 'AI Auto-Reply DIMATIKAN untuk semua cabang.', enable ? 'ok' : 'warn');
-    showToast(enable ? `AI Gemini AKTIF untuk semua ${stores.length} cabang!` : 'AI Gemini dimatikan untuk semua cabang.');
+    addAiLog(enable ? `AI Direct API DIAKTIFKAN untuk SEMUA ${stores.length} cabang.` : 'AI Direct API DIMATIKAN untuk semua cabang.', enable ? 'ok' : 'warn');
+    showToast(enable ? `AI Gemini API AKTIF untuk semua ${stores.length} cabang!` : 'AI Gemini dimatikan untuk semua cabang.');
   }
 
   function parseWhitelist(str) {
-    return String(str || '')
-      .split(',')
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean);
+    return String(str || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   }
 
   function addAiLog(msg, level = 'info') {
@@ -5724,16 +5842,8 @@
     renderAiSidePanel();
   }
 
-  function clearAiLogs() {
-    aiLogs = [];
-    renderAiSidePanel();
-  }
-
-  function clearAiEscalations() {
-    aiEscalations = [];
-    renderAiSidePanel();
-    updateGeminiBadge();
-  }
+  function clearAiLogs() { aiLogs = []; renderAiSidePanel(); }
+  function clearAiEscalations() { aiEscalations = []; renderAiSidePanel(); updateGeminiBadge(); }
 
   function renderAiSidePanel() {
     const escBox = document.getElementById('gmEscalationList');
@@ -5789,7 +5899,7 @@
     if (stEl) {
       if (!aiPaused && aiGlobalBusy && aiCurrentTask) {
         stEl.style.display = 'block';
-        stEl.innerText = `⚡ Memproses: [${aiCurrentTask.store}] ${aiCurrentTask.buyerName}`;
+        stEl.innerText = `⚡ Memproses API: [${aiCurrentTask.store}] ${aiCurrentTask.buyerName}`;
       } else {
         stEl.style.display = 'none';
       }
@@ -5821,38 +5931,6 @@
     }
   }
 
-  function ensureGeminiWebview(store) {
-    if (!isFeatureVisible('GEMINI')) return null;
-    const cfg = getGeminiStoreCfg(store);
-    const urlKey = normalizeGeminiUrl(cfg.url);
-    // 1 URL Thread = 1 Webview bersama (mencegah bentrok DOM & hemat RAM saat banyak cabang aktif)
-    if (geminiViews.has(urlKey)) {
-      return geminiViews.get(urlKey);
-    }
-
-    const layer = document.createElement('div');
-    layer.className = 'gm-wv-layer';
-    layer.dataset.urlKey = urlKey;
-
-    const wv = document.createElement('webview');
-    wv.setAttribute('partition', 'persist:gemini_shared');
-    wv.setAttribute('useragent', NATIVE_CHROME_UA);
-    wv.setAttribute('allowpopups', '');
-    wv.setAttribute('webpreferences', 'backgroundThrottling=no, contextIsolation=yes');
-    wv.src = urlKey;
-
-    const rec = { layer, webview: wv, ready: false, url: urlKey };
-    wv.addEventListener('dom-ready', () => {
-      rec.ready = true;
-      addAiLog(`Mesin Gemini siap (${urlKey.slice(-12)}).`, 'ok');
-    });
-
-    layer.appendChild(wv);
-    document.getElementById('geminiWebviewHost').appendChild(layer);
-    geminiViews.set(urlKey, rec);
-    return rec;
-  }
-
   function populateGeminiStoreSelect() {
     const sel = document.getElementById('gmStoreSelect');
     if (!sel) return;
@@ -5864,27 +5942,45 @@
   function openGeminiPanelForStore(code) {
     gmSelectedStore = stores.includes(code) ? code : (stores.includes('CSB') ? 'CSB' : stores[0]);
     populateGeminiStoreSelect();
-  syncGeminiDebounceUi();
+    syncGeminiDebounceUi();
     const cfg = getGeminiStoreCfg(gmSelectedStore);
 
-    document.getElementById('gmUrlInput').value = cfg.url || '';
-    document.getElementById('gmWhitelistInput').value = cfg.whitelist || '';
+    const k1 = document.getElementById('gmApiKeyInput');
+    const k2 = document.getElementById('gmBackupApiKeyInput');
+    const mod = document.getElementById('gmModelInput');
+    const wl = document.getElementById('gmWhitelistInput');
+    const wlLbl = document.getElementById('gmWlStoreLbl');
+    const inj = document.getElementById('gmInjectStockCheck');
+    const bl = document.getElementById('gmBlacklistInput');
+    const sp = document.getElementById('gmSystemPromptInput');
+    const stBadge = document.getElementById('gmApiStatusBadge');
+
+    if (k1) k1.value = aiApiConfig.apiKey || '';
+    if (k2) k2.value = aiApiConfig.backupApiKey || '';
+    if (mod) mod.value = aiApiConfig.model || 'gemini-2.5-flash';
+    if (wl) wl.value = cfg.whitelist || '*';
+    if (wlLbl) wlLbl.innerText = gmSelectedStore;
+    if (inj) inj.checked = aiApiConfig.injectStock !== false;
+    if (bl) bl.value = aiApiConfig.blacklist || '';
+    if (sp) sp.value = aiApiConfig.systemPrompt || '';
+    updateSystemPromptCounter();
+
+    if (stBadge) {
+      const hasKey = Boolean(String(aiApiConfig.apiKey || '').trim());
+      stBadge.className = `gm-api-status ${hasKey ? 'ok' : ''}`;
+      stBadge.innerText = hasKey ? `API Siap (${aiApiConfig.model || 'gemini-2.5-flash'})` : 'API Key belum diisi';
+    }
 
     const tBtn = document.getElementById('gmToggleBtn');
-    tBtn.classList.toggle('on', Boolean(cfg.enabled));
-    tBtn.innerText = cfg.enabled ? `Auto-Reply ${gmSelectedStore}: ON` : `Auto-Reply ${gmSelectedStore}: OFF`;
-
-    const activeUrlKey = normalizeGeminiUrl(cfg.url);
-    ensureGeminiWebview(gmSelectedStore);
-    geminiViews.forEach((rec, uKey) => {
-      rec.layer.classList.toggle('active', uKey === activeUrlKey);
-    });
+    if (tBtn) {
+      tBtn.classList.toggle('on', Boolean(cfg.enabled));
+      tBtn.innerText = cfg.enabled ? `Auto-Reply ${gmSelectedStore}: ON` : `Auto-Reply ${gmSelectedStore}: OFF`;
+    }
     renderAiSidePanel();
   }
 
   function onGeminiStoreSelectChange() {
-    const val = document.getElementById('gmStoreSelect').value;
-    openGeminiPanelForStore(val);
+    openGeminiPanelForStore(document.getElementById('gmStoreSelect').value);
   }
 
   function openGeminiConfigFromSidebar(e, code) {
@@ -5897,24 +5993,21 @@
     if (e) e.stopPropagation();
     const cfg = getGeminiStoreCfg(code);
     if (!cfg.enabled) {
-      if (!cfg.url || !cfg.url.trim()) {
-        showToast(`Atur URL Gemini untuk ${code} terlebih dahulu.`);
+      if (!String(aiApiConfig.apiKey || '').trim()) {
+        showToast(`Isi API Key Google AI Studio di menu AI Gemini terlebih dahulu.`);
         gmSelectedStore = code;
         switchTab('GEMINI');
         return;
       }
-      if (!cfg.whitelist || !cfg.whitelist.trim()) {
-        cfg.whitelist = '*';
-      }
+      if (!cfg.whitelist || !cfg.whitelist.trim()) cfg.whitelist = '*';
       cfg.enabled = true;
       createWebview(code, 'CHAT');
-      ensureGeminiWebview(code);
       const targetLabel = cfg.whitelist.trim() === '*' ? 'Semua Pembeli (Belum Dibalas)' : cfg.whitelist;
-      addAiLog(`[${code}] AI Auto-Reply DIAKTIFKAN (Target: ${targetLabel}).`, 'ok');
-      showToast(`AI Gemini ${code} AKTIF (${targetLabel})`);
+      addAiLog(`[${code}] AI Direct API DIAKTIFKAN (Target: ${targetLabel}).`, 'ok');
+      showToast(`AI Gemini API ${code} AKTIF (${targetLabel})`);
     } else {
       cfg.enabled = false;
-      addAiLog(`[${code}] AI Auto-Reply DIMATIKAN.`, 'warn');
+      addAiLog(`[${code}] AI Direct API DIMATIKAN.`, 'warn');
       showToast(`AI Gemini ${code} DIMATIKAN.`);
     }
     saveGeminiConfigs();
@@ -5926,56 +6019,197 @@
     toggleStoreGemini(null, gmSelectedStore);
   }
 
-  function saveGeminiConfigFromPanel() {
+  function saveGeminiApiSettings() {
+    aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim();
+    aiApiConfig.backupApiKey = (document.getElementById('gmBackupApiKeyInput')?.value || '').trim();
+    aiApiConfig.model = (document.getElementById('gmModelInput')?.value || '').trim() || 'gemini-2.5-flash';
+    aiApiConfig.injectStock = Boolean(document.getElementById('gmInjectStockCheck')?.checked);
+    aiApiConfig.blacklist = (document.getElementById('gmBlacklistInput')?.value || '').trim();
+    aiApiConfig.systemPrompt = document.getElementById('gmSystemPromptInput')?.value || '';
+    saveAiApiConfig();
+
     const cfg = getGeminiStoreCfg(gmSelectedStore);
-    cfg.url = document.getElementById('gmUrlInput').value.trim();
-    cfg.whitelist = document.getElementById('gmWhitelistInput').value.trim();
+    cfg.whitelist = (document.getElementById('gmWhitelistInput')?.value || '*').trim() || '*';
     saveGeminiConfigs();
 
-    if (cfg.url) {
-      const activeUrlKey = normalizeGeminiUrl(cfg.url);
-      ensureGeminiWebview(gmSelectedStore);
-      geminiViews.forEach((rec, uKey) => {
-        rec.layer.classList.toggle('active', uKey === activeUrlKey);
-      });
-    }
-    addAiLog(`[${gmSelectedStore}] Konfigurasi disimpan (Whitelist: ${cfg.whitelist || 'kosong'}).`, 'ok');
-    showToast(`Konfigurasi AI ${gmSelectedStore} disimpan.`);
+    openGeminiPanelForStore(gmSelectedStore);
+    addAiLog(`Pengaturan Direct API & Panduan CS disimpan (Model: ${aiApiConfig.model}).`, 'ok');
+    showToast('Pengaturan AI Gemini API berhasil disimpan!');
     renderSidebar();
   }
 
-  function reloadActiveGeminiWebview() {
-    const cfg = getGeminiStoreCfg(gmSelectedStore);
-    const rec = geminiViews.get(normalizeGeminiUrl(cfg.url));
-    if (rec && rec.ready) rec.webview.reload();
-  }
-
-  function openNewGeminiChat() {
-    const cfg = getGeminiStoreCfg(gmSelectedStore);
-    const rec = geminiViews.get(normalizeGeminiUrl(cfg.url));
-    if (rec && rec.ready) {
-      rec.webview.loadURL('https://gemini.google.com/app');
-      showToast('Membuka chat Gemini baru (DOM lebih ringan)...');
-    }
-  }
-
-  function openGoogleLoginWindow() {
-    if (!ipcRenderer) {
-      showToast('IPC Electron tidak tersedia.');
-      return;
-    }
-    addAiLog('Membuka jendela Login Google khusus...', 'info');
-    ipcRenderer.send('open-google-login');
-  }
-
-  if (ipcRenderer) {
-    ipcRenderer.on('google-login-done', () => {
-      addAiLog('Login Google berhasil! Memuat ulang Gemini...', 'ok');
-      showToast('Login Google berhasil! Memuat ulang Gemini...');
-      geminiViews.forEach((rec) => {
-        if (rec && rec.ready) rec.webview.loadURL(rec.url);
+  function httpsPostJsonClient(urlStr, payloadObj, timeoutMs = 30000) {
+    return new Promise((resolve, reject) => {
+      const nodeHttps = require('https');
+      const bodyStr = JSON.stringify(payloadObj);
+      const u = new URL(urlStr);
+      const req = nodeHttps.request({
+        hostname: u.hostname,
+        path: u.pathname + u.search,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(bodyStr)
+        },
+        timeout: timeoutMs
+      }, (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => {
+          const raw = Buffer.concat(chunks).toString('utf8');
+          resolve({ statusCode: res.statusCode || 0, raw });
+        });
       });
+      req.on('timeout', () => req.destroy(new Error('Koneksi ke Gemini API timeout (30 detik).')));
+      req.on('error', reject);
+      req.write(bodyStr);
+      req.end();
     });
+  }
+
+  async function callGeminiDirectApi(userContentText, overrideSystemPrompt = null) {
+    const keys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
+    if (keys.length === 0) throw new Error('API Key belum diisi.');
+
+    const model = String(aiApiConfig.model || 'gemini-2.5-flash').trim().replace(/^models\//i, '');
+    const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
+    const formatInstruction = [
+      'WAJIB balas HANYA dalam format JSON valid dengan 2 field:',
+      '{"status": "SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP", "reply": "teks balasan untuk pembeli"}',
+      '- SEND: pertanyaan bisa dijawab langsung.',
+      '- ESCALATE: butuh bantuan admin/cek pesanan/resi/harga khusus, tetap tulis kalimat pengantar sopan di reply.',
+      '- KOMPLAIN: pembeli komplain barang rusak/salah kirim/retur.',
+      '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).'
+    ].join('\n');
+
+    const payload = {
+      system_instruction: {
+        parts: [{ text: (sysPrompt ? sysPrompt + '\n\n' : '') + formatInstruction }]
+      },
+      contents: [
+        { role: 'user', parts: [{ text: userContentText }] }
+      ],
+      generationConfig: {
+        temperature: 0.3,
+        responseMimeType: 'application/json'
+      }
+    };
+
+    let lastErr = null;
+    for (let kIdx = 0; kIdx < keys.length; kIdx++) {
+      const apiKey = keys[kIdx];
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const res = await httpsPostJsonClient(endpoint, payload, 35000);
+        if (res.statusCode === 200) {
+          const parsed = JSON.parse(res.raw);
+          const textOut = parsed?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (!textOut) throw new Error('Respon Gemini API kosong.');
+          const cleanJson = textOut.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          const obj = JSON.parse(cleanJson);
+          return {
+            status: String(obj.status || 'SEND').toUpperCase(),
+            reply: String(obj.reply || '').trim(),
+            usedBackup: kIdx > 0
+          };
+        }
+
+        let errMsg = `HTTP ${res.statusCode}`;
+        try {
+          const errObj = JSON.parse(res.raw);
+          if (errObj?.error?.message) errMsg += `: ${errObj.error.message}`;
+        } catch (_) {}
+        lastErr = new Error(errMsg);
+
+        if (res.statusCode === 429 || res.statusCode === 503) {
+          if (kIdx + 1 < keys.length) {
+            addAiLog(`⚠️ API Key Utama kena ${res.statusCode}, otomatis pindah ke Key Cadangan...`, 'warn');
+            break; // lanjut ke key cadangan
+          }
+          if (attempt === 0) {
+            addAiLog(`⚠️ Kena limit ${res.statusCode}, menunggu 6 detik sebelum coba ulang...`, 'warn');
+            await sleepMs(6000);
+            continue;
+          }
+        }
+        break;
+      }
+    }
+    throw lastErr || new Error('Gagal menghubungi Gemini API.');
+  }
+
+  async function testGeminiApiConnection() {
+    saveGeminiApiSettings();
+    const stBadge = document.getElementById('gmApiStatusBadge');
+    if (stBadge) {
+      stBadge.className = 'gm-api-status';
+      stBadge.innerText = 'Menguji koneksi API...';
+    }
+    try {
+      const t0 = Date.now();
+      const res = await callGeminiDirectApi('Pembeli bertanya: "Halo kak, barang ini ready?"');
+      const ms = Date.now() - t0;
+      if (stBadge) {
+        stBadge.className = 'gm-api-status ok';
+        stBadge.innerText = `Terhubung! (${ms} ms)`;
+      }
+      addAiLog(`✅ Test API sukses (${ms} ms) — Status: ${res.status} | "${res.reply.slice(0, 80)}"`, 'ok');
+      showToast(`API Gemini terhubung (${ms} ms)!`);
+    } catch (err) {
+      if (stBadge) {
+        stBadge.className = 'gm-api-status err';
+        stBadge.innerText = 'Gagal terhubung';
+      }
+      addAiLog(`❌ Test API gagal: ${err?.message || err}`, 'err');
+      alert('Test Koneksi Gemini API Gagal:\n' + (err?.message || err));
+    }
+  }
+
+  // Mini-RAG: cari 5 SKU paling relevan dari Stock Accurate Lokal untuk disisipkan ke konteks API
+  function buildRelevantStockContext(store, buyerText) {
+    if (!aiApiConfig.injectStock || !saState.items || !saState.items.length) return '';
+    const qDim = saNormalizeDim(buyerText);
+    const tokens = qDim.split(/\s+/)
+      .map((t) => t.replace(/[^a-z0-9]+/g, ''))
+      .filter((t) => t.length >= 3 && !/^(kak|kakak|min|gan|halo|ready|stok|ada|beli|mau|tanya|yang|ini|itu|untuk|bisa|tidak|gak|nggak|harga|berapa|kirim|hari)$/i.test(t));
+    if (!tokens.length) return '';
+
+    const scored = [];
+    for (let i = 0; i < saState.items.length; i++) {
+      const it = saState.items[i];
+      let hits = 0;
+      for (let j = 0; j < tokens.length; j++) {
+        if (it._norm.includes(tokens[j]) || it._compact.includes(tokens[j])) hits++;
+      }
+      if (hits > 0) scored.push({ it, hits });
+    }
+    if (!scored.length) return '';
+    scored.sort((a, b) => b.hits - a.hits || b.it.total - a.it.total);
+    const top = scored.slice(0, 5).map(({ it }) => {
+      const whSummary = saState.warehouses
+        .filter((w) => Number(it.qtys[w] || 0) > 0)
+        .map((w) => `${saWhShort(w)}:${it.qtys[w]}`)
+        .join(', ');
+      return `- ${it.baseSku} | ${it.name} | Total: ${it.total}${whSummary ? ` (${whSummary})` : ' (Kosong)'}`;
+    });
+    return `\nDATA STOK ACCURATE RELEVAN (Cabang ${store}):\n${top.join('\n')}`;
+  }
+
+  function findForbiddenWordInReply(replyText) {
+    const words = String(aiApiConfig.blacklist || '')
+      .split(',')
+      .map((w) => w.trim().toLowerCase())
+      .filter(Boolean);
+    if (!words.length) return null;
+    const low = String(replyText || '').toLowerCase();
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i');
+      if (re.test(low)) return w;
+    }
+    return null;
   }
 
   function isNonTextPreview(txt) {
@@ -5996,16 +6230,18 @@
     const sig = `${buyerObj.buyerName}|${buyerObj.unreadNum}|${buyerObj.lastMsg}|${buyerObj.time}`;
     const processedKey = `${store}:${buyerName}`;
     const chatRec = views.get(`${store}:CHAT`);
-    const gmRec = ensureGeminiWebview(store);
 
-    // ===== PRE-FLIGHT SAFETY CHECK (SEBELUM KLIK CHAT SHOPEE AGAR TIDAK TERBACA SIA-SIA) =====
     if (isAborted()) return;
     if (!chatRec || !chatRec.ready) {
       addAiLog(`[${store}] Webchat belum siap, menunggu siklus berikutnya.`, 'warn');
       return;
     }
+    if (!String(aiApiConfig.apiKey || '').trim()) {
+      pauseAiQueue(`API Key Google AI Studio belum diisi!`, store, buyerObj);
+      return;
+    }
 
-    // ANTI-BENTROK BALAS MANUAL: jika admin sedang mengetik di textarea cabang ini, tunda dulu (jangan bajak layar)
+    // ANTI-BENTROK BALAS MANUAL
     try {
       const hasManualDraft = await chatRec.webview.executeJavaScript(`(() => {
         const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
@@ -6017,57 +6253,8 @@
       }
     } catch (_) {}
 
-    if (!gmRec) {
-      pauseAiQueue(`Mesin AI Gemini tidak aktif untuk ${tagLabel}.`, store, buyerObj);
-      return;
-    }
-
-    // Tunggu maks 8 detik jika halaman Gemini baru saja dibuka
-    if (!gmRec.ready) {
-      addAiLog(`Menunggu halaman Gemini selesai dimuat untuk ${tagLabel}...`, 'info');
-      const gmWaitEnd = Date.now() + 8000;
-      while (!gmRec.ready && Date.now() < gmWaitEnd) {
-        if (isAborted()) return;
-        await sleepMs(400);
-      }
-      if (!gmRec.ready) {
-        pauseAiQueue(`Halaman Gemini belum siap untuk ${tagLabel}. Cek koneksi / menu AI Gemini.`, store, buyerObj);
-        return;
-      }
-    }
-
-    // Pastikan Gemini sudah login Google sebelum menyentuh chat Shopee
-    const gmUrl = (() => { try { return gmRec.webview.getURL() || ''; } catch { return ''; } })();
-    if (gmUrl.includes('accounts.google.com')) {
-      pauseAiQueue(`Gemini belum login Google! Klik "🔑 Login Google" di menu AI Gemini lalu Coba Ulang.`, store, buyerObj);
-      return;
-    }
-
-    // Pastikan kotak input Gemini benar-benar siap menerima prompt
-    let gmEditorReady = false;
-    const edDeadline = Date.now() + 5000;
-    while (Date.now() < edDeadline) {
-      if (isAborted()) return;
-      try {
-        gmEditorReady = await gmRec.webview.executeJavaScript(
-          `Boolean(document.querySelector('rich-textarea .ql-editor[contenteditable="true"], div.ql-editor[contenteditable="true"], [role="textbox"][contenteditable="true"]'))`,
-          false
-        );
-      } catch (_) {}
-      if (gmEditorReady) break;
-      await sleepMs(400);
-    }
-    if (!gmEditorReady) {
-      pauseAiQueue(`Kotak input Gemini tidak ditemukan untuk ${tagLabel}. Pastikan halaman thread Gemini terbuka penuh.`, store, buyerObj);
-      return;
-    }
-
-    if (isAborted()) return;
-
-    // ===== TAHAP 1: BUKA CHAT SHOPEE =====
+    // TAHAP 1: BUKA CHAT SHOPEE
     addAiLog(`Membuka Chat : ${tagLabel}`, 'info');
-
-    // Auto-Focus live di SEMUA LAPAK -> Chat jika diaktifkan
     if (aiAutoFocusEnabled && isUnifiedChatActive()) {
       unifiedActiveChat = { store, buyerName };
       applyUnifiedClassToWebview(chatRec, true);
@@ -6094,16 +6281,13 @@
       return;
     }
 
-    // ===== TAHAP 2: TUNGGU KONTAINER CHAT SHOPEE BENAR-BENAR TERMUAT (MAKS 6 DETIK) =====
+    // TAHAP 2: BACA RIWAYAT CHAT SHOPEE
     let scraped = null;
     const scrapeDeadline = Date.now() + 6000;
     await sleepMs(900);
 
     while (Date.now() < scrapeDeadline) {
-      if (isAborted()) {
-        addAiLog(`⛔ Proses ${tagLabel} dibatalkan karena AI ${store} dimatikan.`, 'warn');
-        return;
-      }
+      if (isAborted()) return;
       scraped = await chatRec.webview.executeJavaScript(`(() => {
         const container = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
         if (!container) return { ok: false, reason: 'Container chat belum muncul' };
@@ -6112,33 +6296,22 @@
         if (nodes.length === 0) return { ok: false, reason: 'Bubble pesan belum termuat' };
 
         const totalBuyerReceives = container.querySelectorAll('[data-cy="webchat-message-receive"]').length;
-        const sliced = nodes.slice(-18);
+        const sliced = nodes.slice(-16);
         const msgs = [];
         for (const el of sliced) {
           const role = el.getAttribute('data-cy') === 'webchat-message-send' ? 'SELLER' : 'BUYER';
           const hasMedia = Boolean(el.querySelector('img:not([class*="emoji"]), video'));
           const preEl = el.querySelector('pre');
           const rawInner = (el.innerText || '').trim();
-          let text = '';
-          if (preEl) {
-            text = (preEl.textContent || '').trim();
-          } else {
-            text = rawInner.replace(/\\b\\d{1,2}:\\d{2}\\b\\s*$/g, '').replace(/\\s+/g, ' ').trim();
-          }
+          let text = preEl ? (preEl.textContent || '').trim() : rawInner.replace(/\\b\\d{1,2}:\\d{2}\\b\\s*$/g, '').replace(/\\s+/g, ' ').trim();
           const isProductCard = /^Produk\\b/i.test(text) && (/Rp[\\d.,]+/.test(text) || rawInner.split('\\n').length >= 2);
           let isTextOnly = Boolean(text) && !(hasMedia && !preEl);
           if (isProductCard) {
-            const lines = rawInner
-              .split('\\n')
-              .map((l) => l.trim())
+            const lines = rawInner.split('\\n').map((l) => l.trim())
               .filter((l) => l && !/^Produk$/i.test(l) && !/^\\d{1,2}:\\d{2}$/.test(l) && !/^Rp[\\d.,\\s-]+$/i.test(l) && !/^\\d+\\s*Hari$/i.test(l) && !/^Pre-?Order$/i.test(l));
             const prodTitle = lines.join(' ').replace(/\\s+/g, ' ').trim();
-            if (prodTitle) {
-              text = '[Produk: ' + prodTitle + ']';
-              isTextOnly = true;
-            } else {
-              isTextOnly = false;
-            }
+            if (prodTitle) { text = '[Produk: ' + prodTitle + ']'; isTextOnly = true; }
+            else isTextOnly = false;
           }
           msgs.push({ role, text, isTextOnly });
         }
@@ -6150,28 +6323,21 @@
     }
 
     if (!scraped || !scraped.ok || !scraped.msgs.length) {
-      pauseAiQueue(`Gagal membaca isi chat ${tagLabel} (${scraped?.reason || 'timeout 6 detik'}).`, store, buyerObj);
+      addAiLog(`⚠️ Gagal membaca chat ${tagLabel} (${scraped?.reason || 'timeout'}), dilewati ke Eskalasi.`, 'warn');
+      aiProcessedSig[processedKey] = sig;
+      aiEscalations.unshift({ store, buyerName, lastMsg: '[GAGAL BACA CHAT] ' + buyerObj.lastMsg, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+      renderAiSidePanel();
       return;
     }
 
     const initialBuyerReceiveCount = scraped.totalBuyerReceives || 0;
-
-    // Pisahkan burst pesan terakhir dari BUYER vs HISTORY sebelumnya
-    // Lewati pesan salam otomatis (auto-reply greeting) bawaan Shopee agar chat awal buyer tetap terbaca!
     const msgs = scraped.msgs;
     const trailingBuyer = [];
     let splitIdx = msgs.length - 1;
-    let skippedAutoGreeting = 0;
-    while (splitIdx >= 0 && msgs[splitIdx].role === 'SELLER' && isShopeeAutoGreeting(msgs[splitIdx].text)) {
-      skippedAutoGreeting++;
-      splitIdx--;
-    }
+    while (splitIdx >= 0 && msgs[splitIdx].role === 'SELLER' && isShopeeAutoGreeting(msgs[splitIdx].text)) splitIdx--;
     while (splitIdx >= 0 && msgs[splitIdx].role === 'BUYER') {
       trailingBuyer.unshift(msgs[splitIdx]);
       splitIdx--;
-    }
-    if (skippedAutoGreeting > 0 && trailingBuyer.length > 0) {
-      addAiLog(`[${store}] Melewati ${skippedAutoGreeting} pesan otomatis toko untuk membaca chat awal ${buyerName}.`, 'info');
     }
 
     const lastTextParts = trailingBuyer.filter((m) => m.isTextOnly).map((m) => m.text);
@@ -6181,222 +6347,76 @@
       return;
     }
 
-    const bubbleCount = lastTextParts.length;
-    addAiLog(`Berhasil Menyalin ${bubbleCount} bubble chat & reformat : ${tagLabel}`, 'ok');
+    const historyLines = msgs.slice(0, splitIdx + 1)
+      .filter((m) => m.text && !(m.role === 'SELLER' && isShopeeAutoGreeting(m.text)))
+      .slice(-12)
+      .map((m) => `- ${m.role}: ${m.text.slice(0, 220)}`);
 
-    const knownKey = getKnownBuyerKey(store, buyerName);
-    const hasContext = Boolean(aiKnownBuyers[knownKey]);
+    const stockCtx = buildRelevantStockContext(store, lastTextParts.join(' '));
+    const userPrompt = [
+      `CABANG TOKO: ${store}`,
+      `NAMA PEMBELI: ${buyerName}`,
+      `RIWAYAT CHAT SEBELUMNYA:`,
+      historyLines.length ? historyLines.join('\n') : '(chat baru)',
+      `PESAN TERAKHIR PEMBELI:`,
+      lastTextParts.join('\n'),
+      stockCtx
+    ].join('\n');
 
-    let reqPrompt = '';
-    if (!hasContext) {
-      const historyLines = msgs.slice(0, splitIdx + 1)
-        .filter((m) => m.text && !(m.role === 'SELLER' && isShopeeAutoGreeting(m.text)))
-        .slice(-14)
-        .map((m) => `- ${m.role}: ${m.text.slice(0, 220)}`);
+    if (isAborted()) return;
 
-      reqPrompt = [
-        '[REQ]',
-        `STORE: ${store}`,
-        `USER: ${buyerName}`,
-        'RULE: Jawab singkat, padat, langsung ke inti (maks 1-2 kalimat untuk pertanyaan simpel). Jangan bertele-tele atau menjelaskan hal di luar pertanyaan.',
-        'HISTORY:',
-        historyLines.length ? historyLines.join('\n') : '(chat baru)',
-        'LAST_MSG:',
-        lastTextParts.join('\n'),
-        '[/REQ]'
-      ].join('\n');
-    } else {
-      reqPrompt = [
-        '[REQ]',
-        `STORE: ${store}`,
-        `USER: ${buyerName}`,
-        'RULE: Jawab singkat, padat, langsung ke inti (maks 1-2 kalimat untuk pertanyaan simpel). Jangan bertele-tele atau menjelaskan hal di luar pertanyaan.',
-        'LAST_MSG:',
-        lastTextParts.join('\n'),
-        '[/REQ]'
-      ].join('\n');
-    }
-
-    // Cek ulang status AI sebelum mengirim ke Gemini
-    if (isAborted()) {
-      addAiLog(`⛔ Proses ${tagLabel} dibatalkan karena AI ${store} dimatikan.`, 'warn');
+    // TAHAP 3: TEMBAK DIRECT GEMINI API
+    addAiLog(`Mengirim ${lastTextParts.length} pesan ${tagLabel} ke Gemini API...`, 'info');
+    let apiRes;
+    try {
+      const t0 = Date.now();
+      apiRes = await callGeminiDirectApi(userPrompt);
+      addAiLog(`⚡ Gemini API merespon ${tagLabel} dalam ${Date.now() - t0} ms (${apiRes.status})`, 'ok');
+    } catch (err) {
+      addAiLog(`❌ Error API ${tagLabel}: ${err?.message || err} — dicatat ke Eskalasi agar antrean tetap jalan.`, 'err');
+      aiProcessedSig[processedKey] = sig;
+      aiEscalations.unshift({ store, buyerName, lastMsg: `[API ERROR] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+      renderAiSidePanel();
+      updateGeminiBadge();
       return;
     }
 
-    // ===== TAHAP 3: CATAT SNAPSHOT GEMINI SEBELUM KIRIM =====
-    const beforeSnap = await gmRec.webview.executeJavaScript(`(() => {
-      const nodes = Array.from(document.querySelectorAll('model-response'));
-      const list = nodes.length ? nodes : Array.from(document.querySelectorAll('message-content'));
-      return {
-        count: list.length,
-        lastText: list.length ? (list[list.length - 1]?.innerText || '').trim() : ''
-      };
-    })()`, false);
-    const beforeCount = beforeSnap?.count || 0;
-    const beforeLastText = beforeSnap?.lastText || '';
+    if (isAborted()) return;
 
-    // ===== TAHAP 4: KIRIM PROMPT KE GEMINI + VERIFIKASI BENAR-BENAR TERKIRIM =====
-    const safePrompt = JSON.stringify(reqPrompt);
-    const sentToGemini = await gmRec.webview.executeJavaScript(`(async () => {
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      const isBusy = () => Boolean(document.querySelector('button[aria-label*="Stop"], button[aria-label*="Hentikan"], .stop-icon'));
-      const getRespCount = () => {
-        const nodes = document.querySelectorAll('model-response');
-        return nodes.length ? nodes.length : document.querySelectorAll('message-content').length;
-      };
-
-      // Jika Gemini masih mengetik respon sebelumnya, tunggu maks 10 detik
-      const busyWaitEnd = Date.now() + 10000;
-      while (isBusy() && Date.now() < busyWaitEnd) {
-        await sleep(400);
-      }
-      if (isBusy()) return { ok: false, reason: 'Gemini masih sibuk memproses respon sebelumnya' };
-
-      const editor = document.querySelector('rich-textarea .ql-editor[contenteditable="true"], div.ql-editor[contenteditable="true"], [role="textbox"][contenteditable="true"]');
-      if (!editor) return { ok: false, reason: 'Input Gemini tidak ditemukan' };
-
-      const startRespCount = getRespCount();
-      editor.focus();
-      document.execCommand('selectAll', false, null);
-      const inserted = document.execCommand('insertText', false, ${safePrompt});
-      if (!inserted || !(editor.innerText || '').trim()) {
-        editor.innerText = ${safePrompt};
-        editor.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: ${safePrompt} }));
-      }
-      await sleep(450);
-
-      const triggerSend = () => {
-        const sendBtn = document.querySelector('button[aria-label*="Kirim"], button[aria-label*="Send"], button.send-button');
-        if (sendBtn && !sendBtn.disabled && sendBtn.getAttribute('aria-disabled') !== 'true') {
-          sendBtn.click();
-          return true;
-        }
-        editor.focus();
-        editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-        editor.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-        return false;
-      };
-
-      triggerSend();
-
-      // Verifikasi maksimal 5 detik: input harus kosong ATAU Gemini mulai generate ATAU jumlah respon bertambah
-      let verified = false;
-      let retried = false;
-      const verifyEnd = Date.now() + 5000;
-      while (Date.now() < verifyEnd) {
-        await sleep(300);
-        const editorEmpty = !(editor.innerText || '').trim();
-        if (editorEmpty || isBusy() || getRespCount() > startRespCount) {
-          verified = true;
-          break;
-        }
-        if (!retried && Date.now() > verifyEnd - 2600) {
-          retried = true;
-          triggerSend();
-        }
-      }
-
-      if (!verified) {
-        return { ok: false, reason: 'Verifikasi gagal: prompt tidak terkirim ke Gemini (kotak input masih terisi)' };
-      }
-      return { ok: true };
-    })()`, false);
-
-    if (!sentToGemini || !sentToGemini.ok) {
-      pauseAiQueue(`Gagal SEND {${tagLabel}} ke GEMINI AI: ${sentToGemini?.reason || 'unknown'}`, store, buyerObj);
+    if (apiRes.status === 'SKIP' || !apiRes.reply) {
+      aiProcessedSig[processedKey] = sig;
+      recordAiDailyReportEntry({ store, buyerName, avatar: buyerObj.avatar || '', rawStatus: 'SKIP', buyerMsg: lastTextParts.join(' '), aiReply: '(Di-skip oleh AI)' });
+      addAiLog(`Gemini API memilih SKIP untuk ${tagLabel}`, 'warn');
       return;
     }
 
-    addAiLog(`Berhasil SEND {${tagLabel}} ke GEMINI AI`, 'ok');
-    addAiLog(`Menunggu Respon GEMINI AI {${tagLabel}}`, 'info');
-
-    // ===== TAHAP 5: TUNGGU RESPON GEMINI (55 DETIK + EXTRA 15 DETIK JIKA MASIH MENGETIK) =====
-    let deadline = Date.now() + 55000;
-    const maxHardDeadline = Date.now() + 70000;
-    let parsedReply = null;
-    let lastDiagText = '';
-    let lastDiagCount = beforeCount;
-
-    while (Date.now() < deadline) {
-      await sleepMs(1200);
-      if (isAborted()) {
-        addAiLog(`⛔ Pengiriman ${tagLabel} dibatalkan karena AI ${store} dimatikan saat menunggu Gemini.`, 'warn');
+    // TAHAP 4: HARD-FILTER BLACKLIST KATA TERLARANG (REVISI 1X JIKA BOCOR)
+    let badWord = findForbiddenWordInReply(apiRes.reply);
+    if (badWord) {
+      addAiLog(`🛡️ Hard-Filter menahan kata terlarang "${badWord}" di ${tagLabel}, meminta revisi 1x...`, 'warn');
+      try {
+        const revRes = await callGeminiDirectApi(
+          userPrompt + `\n\nREVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang balasan tanpa menggunakan kata "${badWord}" sama sekali!`
+        );
+        if (revRes && revRes.reply) {
+          apiRes = revRes;
+          badWord = findForbiddenWordInReply(apiRes.reply);
+        }
+      } catch (_) {}
+      if (badWord) {
+        aiProcessedSig[processedKey] = sig;
+        aiEscalations.unshift({ store, buyerName, lastMsg: `[DITAHAN FILTER: "${badWord}"] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+        addAiLog(`⛔ Balasan ${tagLabel} masih mengandung "${badWord}", batal kirim & masuk Eskalasi.`, 'err');
+        renderAiSidePanel();
+        updateGeminiBadge();
         return;
       }
-      const gmCheck = await gmRec.webview.executeJavaScript(`(() => {
-        const nodes = Array.from(document.querySelectorAll('model-response'));
-        const list = nodes.length ? nodes : Array.from(document.querySelectorAll('message-content'));
-        const isGenerating = Boolean(document.querySelector('button[aria-label*="Stop"], button[aria-label*="Hentikan"], .stop-icon'));
-        const lastText = list.length ? (list[list.length - 1]?.innerText || '').trim() : '';
-        return {
-          count: list.length,
-          ready: list.length > ${beforeCount},
-          isGenerating,
-          text: lastText
-        };
-      })()`, false);
-
-      if (gmCheck) {
-        lastDiagCount = gmCheck.count || 0;
-        if (gmCheck.ready && gmCheck.text && gmCheck.text !== beforeLastText) {
-          lastDiagText = gmCheck.text;
-          const m = gmCheck.text.match(/\[REPLY:([^:\]]+):(SEND|ESCALATE|KOMPLAIN|SKIP)\]\s*([\s\S]*?)\s*\[\/REPLY\]/i);
-          if (m) {
-            parsedReply = {
-              user: m[1].trim(),
-              status: m[2].toUpperCase(),
-              body: m[3].trim()
-            };
-            break;
-          }
-        }
-        // Jika Gemini masih aktif mengetik mendekati batas waktu, beri tambahan waktu hingga maxHardDeadline
-        if (gmCheck.isGenerating && deadline - Date.now() < 5000 && deadline < maxHardDeadline) {
-          deadline = Math.min(maxHardDeadline, deadline + 5000);
-        }
-      }
     }
 
-    if (!parsedReply) {
-      const diag = lastDiagText
-        ? `Gemini membalas tanpa tag [REPLY:...]: "${lastDiagText.replace(/\s+/g, ' ').slice(0, 110)}"`
-        : `Gemini tidak merespon (jumlah respon tetap ${lastDiagCount}). Cek tab AI Gemini.`;
-      pauseAiQueue(`Timeout ${tagLabel} — ${diag}`, store, buyerObj);
-      return;
-    }
+    if (isAborted()) return;
 
-    addAiLog(`GEMINI AI {${tagLabel}} Berhasil Merespon & tercopy`, 'ok');
-
-    // Validasi ketat username (anti salah kirim)
-    if (parsedReply.user.toLowerCase() !== buyerName.toLowerCase()) {
-      pauseAiQueue(`BATAL KIRIM ${tagLabel}: Username tag Gemini (${parsedReply.user}) != ${buyerName}.`, store, buyerObj);
-      return;
-    }
-
-    if (parsedReply.status === 'SKIP' || !parsedReply.body) {
-      aiProcessedSig[processedKey] = sig;
-      recordAiDailyReportEntry({
-        store,
-        buyerName,
-        avatar: buyerObj.avatar || '',
-        rawStatus: 'SKIP',
-        buyerMsg: lastTextParts.join(' '),
-        aiReply: '(Di-skip oleh AI)'
-      });
-      addAiLog(`GEMINI AI memilih SKIP untuk ${tagLabel}`, 'warn');
-      return;
-    }
-
-    // Cek ulang status AI tepat sebelum mengetik & mengirim ke Shopee
-    if (isAborted()) {
-      addAiLog(`⛔ Pengiriman ke Shopee untuk ${tagLabel} dibatalkan karena AI ${store} dimatikan.`, 'warn');
-      return;
-    }
-
-    addAiLog(`Berhasil Menyalin chat + format GEMINI AI {${tagLabel}}`, 'info');
-
-    // ===== TAHAP 6: KETIK, KIRIM & VERIFIKASI BENAR-BENAR TERKIRIM KE SHOPEE WEBCHAT =====
-    const safeReplyBody = JSON.stringify(parsedReply.body);
+    // TAHAP 5: KIRIM KE SHOPEE WEBCHAT
+    const safeReplyBody = JSON.stringify(apiRes.reply);
     const sentShopee = await chatRec.webview.executeJavaScript(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
@@ -6419,10 +6439,8 @@
         ta.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
         ta.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
       };
-
       fireEnter();
 
-      // Verifikasi maksimal 3.5 detik: textarea harus kosong ATAU bubble terkirim bertambah
       let verified = false;
       let triedFallbackBtn = false;
       const verifyEnd = Date.now() + 3500;
@@ -6430,10 +6448,7 @@
         await sleep(250);
         const nowSendCount = container ? container.querySelectorAll('[data-cy="webchat-message-send"]').length : 0;
         const taEmpty = !(ta.value || '').trim();
-        if (taEmpty || nowSendCount > beforeSendCount) {
-          verified = true;
-          break;
-        }
+        if (taEmpty || nowSendCount > beforeSendCount) { verified = true; break; }
         if (!triedFallbackBtn && Date.now() > verifyEnd - 2200) {
           triedFallbackBtn = true;
           const inputWrap = ta.closest('[data-cy="webchat-conversation-detail-input"]') || ta.parentElement?.parentElement;
@@ -6442,54 +6457,38 @@
           else fireEnter();
         }
       }
-
-      if (!verified) {
-        return { ok: false, reason: 'Verifikasi gagal: pesan tidak terkirim (textarea masih terisi & bubble belum muncul)' };
-      }
+      if (!verified) return { ok: false, reason: 'Verifikasi gagal: pesan tidak terkirim ke Shopee' };
       return { ok: true, currentBuyerReceives };
     })()`, false);
 
     if (sentShopee && sentShopee.ok) {
       aiProcessedSig[processedKey] = sig;
-      if (!aiKnownBuyers[knownKey]) {
-        aiKnownBuyers[knownKey] = Date.now();
-        saveAiKnownBuyers();
-      }
       const reportType = recordAiDailyReportEntry({
         store,
         buyerName,
         avatar: buyerObj.avatar || '',
-        rawStatus: parsedReply.status,
+        rawStatus: apiRes.status,
         buyerMsg: lastTextParts.join(' '),
-        aiReply: parsedReply.body
+        aiReply: apiRes.reply
       });
 
       const hasFollowUp = initialBuyerReceiveCount > 0 && (sentShopee.currentBuyerReceives || 0) > initialBuyerReceiveCount;
-
-      if (parsedReply.status === 'ESCALATE' || parsedReply.status === 'KOMPLAIN' || reportType === 'KOMPLAIN' || hasFollowUp) {
+      if (apiRes.status === 'ESCALATE' || apiRes.status === 'KOMPLAIN' || reportType === 'KOMPLAIN' || hasFollowUp) {
         const notePrefix = hasFollowUp ? '[ADA PESAN SUSULAN] ' : '';
         aiEscalations.unshift({
-          store,
-          buyerName,
+          store, buyerName,
           lastMsg: notePrefix + lastTextParts.join(' '),
           time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false })
         });
         renderAiSidePanel();
         updateGeminiBadge();
-        if (hasFollowUp) {
-          addAiLog(`⚠️ ${tagLabel} mengirim pesan susulan saat AI menunggu Gemini — ditandai di Eskalasi agar dicek admin.`, 'warn');
-          showToast(`⚠️ Pesan susulan [${store}] ${buyerName} — cek Eskalasi AI!`);
-        } else {
-          addAiLog(`[${store}] Terkirim (ESCALATE) ke ${buyerName} — ditandai Perlu Admin.`, 'warn');
-          showToast(`⚠️ Eskalasi CS [${store}] ${buyerName} — cek panel AI Gemini!`);
-        }
+        addAiLog(`[${store}] Terkirim (${apiRes.status}) ke ${buyerName} — ditandai Perlu Admin.`, 'warn');
       } else {
-        addAiLog(`Berhasil Mengirimkan Respon GEMINI AI ke ${tagLabel}`, 'ok');
+        addAiLog(`✅ Berhasil Mengirimkan Balasan AI ke ${tagLabel}`, 'ok');
       }
 
-      // WAJIB: Refresh webchat Shopee setelah kirim agar current chatroom tertutup
-      await sleepMs(1600);
-      addAiLog(`[${store}] Refresh webchat Shopee agar chatroom tertutup & reset notif merah...`, 'info');
+      // Refresh webchat Shopee agar chatroom tertutup & notif merah reset
+      await sleepMs(1400);
       if (unifiedActiveChat && unifiedActiveChat.store === store) {
         unifiedActiveChat = null;
         if (isUnifiedChatActive()) updateLayoutState();
@@ -6498,36 +6497,29 @@
       try { chatRec.webview.reload(); } catch (_) {}
 
       const reloadDeadline = Date.now() + 14000;
-      while (!chatRec.ready && Date.now() < reloadDeadline) {
-        await sleepMs(400);
-      }
-      await sleepMs(1400);
-      ensureShopeeBelumDibalasExpanded(chatRec, true);
-      await sleepMs(1400);
+      while (!chatRec.ready && Date.now() < reloadDeadline) await sleepMs(400);
+      await sleepMs(1200);
+      await ensureShopeeBelumDibalasExpanded(chatRec, true);
+      await sleepMs(1000);
       await pollSingleWebview(`${store}:CHAT`, chatRec);
       renderSidebar();
       if (isUnifiedChatActive()) renderUnifiedChatList(true);
     } else {
-      pauseAiQueue(`Gagal mengirim balasan ke Shopee untuk ${tagLabel}: ${sentShopee?.reason || 'unknown'}`, store, buyerObj);
+      addAiLog(`❌ Gagal kirim ke Shopee ${tagLabel}: ${sentShopee?.reason || 'unknown'}`, 'err');
+      aiProcessedSig[processedKey] = sig;
+      aiEscalations.unshift({ store, buyerName, lastMsg: `[GAGAL KIRIM] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+      renderAiSidePanel();
     }
   }
 
   async function runAiAutoReplyCycle(manualTrigger = false) {
     if (!isFeatureVisible('GEMINI') || !isFeatureVisible('CHAT')) return;
-
-    // REM DARURAT: Jika sedang dijeda karena timeout/gagal, JANGAN sentuh chat lain!
     if (aiPaused) {
-      if (manualTrigger) {
-        showToast('Antrean AI sedang dijeda. Klik "Coba Ulang" atau "Lanjutkan" di panel Log AI.');
-      }
+      if (manualTrigger) showToast('Antrean AI sedang dijeda. Klik "Lanjutkan" di panel Log AI.');
       return;
     }
-
-    // KUNCI KETAT: Jika masih ada 1 chat yang sedang diproses, JANGAN pindah ke chat lain!
     if (aiGlobalBusy) {
-      if (manualTrigger && aiCurrentTask) {
-        showToast(`Sedang menyelesaikan chat ${aiCurrentTask.buyerName} (${aiCurrentTask.store})...`);
-      }
+      if (manualTrigger && aiCurrentTask) showToast(`Sedang menyelesaikan chat ${aiCurrentTask.buyerName} (${aiCurrentTask.store})...`);
       return;
     }
 
@@ -6580,16 +6572,12 @@
       }
 
       Object.keys(aiPendingDebounce).forEach((k) => {
-        if (k.startsWith(`${store}:`) && !activeKeys.has(k)) {
-          delete aiPendingDebounce[k];
-        }
+        if (k.startsWith(`${store}:`) && !activeKeys.has(k)) delete aiPendingDebounce[k];
       });
     }
 
     if (!chosenBuyer || !chosenStore) {
-      if (manualTrigger) {
-        addAiLog('Tidak ada chat bertanda merah baru yang siap dibalas.', 'info');
-      }
+      if (manualTrigger) addAiLog('Tidak ada chat bertanda merah baru yang siap dibalas.', 'info');
       return;
     }
 
@@ -6603,14 +6591,13 @@
     try {
       await processOneBuyerWithGemini(chosenStore, chosenBuyer);
     } catch (err) {
-      pauseAiQueue(`Error proses [${chosenStore}] ${chosenBuyer.buyerName}: ${err?.message || err}`, chosenStore, chosenBuyer);
+      addAiLog(`❌ Error proses [${chosenStore}] ${chosenBuyer.buyerName}: ${err?.message || err}`, 'err');
     } finally {
       aiCurrentTask = null;
       aiGlobalBusy = false;
       renderAiSidePanel();
     }
   }
-
 
   /* ===========================================================
      MODUL 7: REPORT HARIAN AI (AUTO-REKAP 07:45 PAGI)
@@ -7459,7 +7446,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.19', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.20', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
