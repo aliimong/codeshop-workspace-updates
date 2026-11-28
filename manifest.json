@@ -1,9 +1,9 @@
 {
-  "version": "1.8.22",
+  "version": "1.8.23",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "e374b5598504ae7dd31c699d7381a4f5c669e73630457896dc003ced3b94a687",
-  "notes": "Fix dropdown Nama Model Gemini jadi <select> asli (gemini-3.5-flash-lite), perbaiki interaksi & fokus Simulator Chat Testing, dan perjelas label Cabang di toolbar AI Gemini",
-  "releasedAt": "28 Nov 2026 09:27 WIB",
+  "sha256": "9e758a929add2e3b7c2c7c2945c5ceaaa952a8dc2ec4dd419e57c2d5aefbb9a8",
+  "notes": "Aktifkan Google Search Grounding (cek produk di internet sebelum jawab, anti ngawur), aktifkan Zoom global 50%-150% untuk semua tab Electron (termasuk AI Gemini di 720p), dan rapikan ukuran bubble chat simulator agar pas isi teks",
+  "releasedAt": "28 Nov 2026 09:46 WIB",
   "installerUrl": ""
 }
