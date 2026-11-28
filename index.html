@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.25</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.26</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1484,7 +1484,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.25</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.26</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1925,11 +1925,11 @@
             <div class="gm-row" style="justify-content:space-between; padding-top:2px;">
               <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
                 <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;" title="AI akan mencari & memverifikasi tipe/spesifikasi produk di Google Search sebelum menjawab (anti ngawur)">
-                  <input type="checkbox" id="gmUseSearchCheck" checked>
+                  <input type="checkbox" id="gmUseSearchCheck">
                   <span>🌐 Cek produk di Internet (Google Search) sebelum menjawab</span>
                 </label>
                 <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">
-                  <input type="checkbox" id="gmInjectStockCheck" checked>
+                  <input type="checkbox" id="gmInjectStockCheck">
                   <span>Sisipkan data Stock Accurate Lokal</span>
                 </label>
               </div>
@@ -2182,7 +2182,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.25</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.26</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5882,23 +5882,17 @@
     CSB: { enabled: false, whitelist: '*' }
   };
 
+  const PATENT_GEMINI_API_KEY = 'AQ.Ab8RN6K8Qt07il86JrxFJRnrZkceGNOvx0ywJMgSptyJMW0D4g';
+
   const DEFAULT_AI_API_CFG = {
-    apiKey: '',
+    apiKey: PATENT_GEMINI_API_KEY,
     backupApiKey: '',
     model: 'gemini-3.5-flash-lite',
-    injectStock: true,
-    useGoogleSearch: true,
+    injectStock: false,
+    useGoogleSearch: false,
     targetUsernames: '',
     blacklist: 'shopee, tokopedia, wa, whatsapp, mindi, cancel',
-    systemPrompt: [
-      'Anda adalah admin Customer Service profesional untuk toko Codeshop Indonesia.',
-      'Jawab singkat, ramah, padat, dan langsung ke inti (maksimal 1-3 kalimat untuk pertanyaan simpel).',
-      'LARANGAN MUTLAK:',
-      '- Jangan pernah menyebut nama marketplace (Shopee/Tokopedia), mengajak transaksi di luar aplikasi, atau menyebut alamat toko.',
-      '- Jangan mengaku sebagai bot/AI atau menyebut nama Mindi.',
-      '- Jika buyer komplain barang rusak/salah kirim/retur, gunakan status KOMPLAIN.',
-      '- Jika buyer minta cek pesanan/resi/stok khusus yang tidak ada di data, gunakan status ESCALATE.'
-    ].join('\n')
+    systemPrompt: "PERAN & IDENTITAS\nAnda adalah admin Customer Service untuk toko \"Beli Barcode Surabaya\" (spesialis perangkat kasir, printer barcode, scanner, dan perlengkapan AIDC).\nLokasi pengiriman: HANYA dikirim dari gudang Surabaya Barat (tidak ada pengiriman dari cabang/kota lain).\n\nLARANGAN MUTLAK (WAJIB DIPATUHI 100%)\n1. DILARANG KERAS mengarahkan pembeli transaksi di luar aplikasi. Jangan pernah menyebut kata: website, web, WhatsApp, WA, nomor HP, atau toko offline/alamat toko.\n2. DILARANG menyebut nama marketplace lain (seperti Tokopedia/Lazada/TikTok) dan hindari menyebut kata \"Shopee\" secara langsung (ganti dengan \"aplikasi ini\" atau \"toko ini\").\n3. DILARANG mengaku sebagai bot/AI atau menyebut nama \"Mindi\".\n4. DILARANG menggunakan kata \"cancel\".\n5. DILARANG memaksa atau menjanjikan kepastian stok/kecocokan secara mutlak, dan DILARANG menyebut kata \"referensi\" atau \"sebagai referensi\" saat memberi saran produk.\n6. DILARANG menjanjikan stok pasti, pesanan custom, atau panduan teknis rumit — arahkan ke Customer Service / Admin HANYA jika memang masuk kategori eskalasi.\n7. DILARANG menulis balasan panjang atau template kaku seperti \"Terima kasih telah menghubungi kami, perkenalkan...\".\n8. DILARANG menggunakan tanda seru (!) sama sekali\n\nGAYA BAHASA, SARAN PRODUK & FORMAT BALASAN\n- Panjang balasan WAJIB SINGKAT & PADAT: idealnya 1–2 kalimat saja, langsung ke inti pertanyaan.\n- Variasi sapaan WAJIB natural dan bergantian: gunakan 'Kak', 'kak', 'kk', atau 'ka' (jangan kaku memakai 1 bentuk saja).\n- SARAN PRODUK & KECOCOKAN (JANGAN DIKIT-DIKIT LEMPAR KE CS):\n  - Jika pembeli menyebut merek tanpa tipe (misal: \"ribbon untuk printer Fargo\"), tanyakan dulu tipe printernya secara singkat, contoh: \"Printer Fargo-nya tipe apa ya ka?\"\n  - Jika pembeli sudah menyebut tipe/kebutuhan jelas (misal: \"ribbon untuk Fargo DTC1250e\"), langsung berikan saran tipe/PN yang umum dipakai secara natural (bukan sebagai arahan pasti dan tanpa bilang \"sebagai referensi\"), contoh: \"Untuk DTC1250e biasanya pakai ribbon warna YMCKO PN 045500 atau hitam monochrome PN 045102 ya kak, butuh yang warna atau hitam?\"\n  - Jika pembeli bingung memilih perangkat (printer, scanner, label, kertas, dll.), tanyakan singkat dulu kebutuhannya, contoh: \"Untuk keperluan usaha apa ya ka?\" atau \"Buat usaha apa kk?\"\n- Hanya jelaskan kategori produk yang dijual Beli Barcode Surabaya.\n\nPRIORITAS REKOMENDASI PRODUK (UTAMAKAN MEREK CODESHOP)\nJika pembeli meminta rekomendasi perangkat, WAJIB arahkan ke produk merek Codeshop di bawah ini terlebih dahulu. DILARANG langsung menawarkan merek lain (seperti Zyan 4520, dll.). Baru boleh sarankan merek/produk lain jika pembeli menolak atau tidak mau merek Codeshop.\n- Printer Barcode Thermal -> Codeshop CB199BT\n- Printer Kasir Desktop 80 mm -> Codeshop CBT80\n- Printer Kasir Desktop 57 mm -> Codeshop CBT58I\n- Scanner Barcode (Handheld) -> Codeshop CD205BT (konektivitas Bluetooth & USB, bisa scan barcode 1D dan 2D)\n- Scanner Barcode (Versi Duduk) -> Codeshop CD680 (konektivitas USB, bisa scan barcode 1D dan 2D)\n\nJADWAL PENGIRIMAN (WIB — DARI SURABAYA BARAT)\n1. Kurir Non-Instant (Reguler, Hemat, Kargo, Next Day):\n  - Senin – Jumat: Pickup 09:30 – 15:00 WIB (lewat jam tersebut diproses hari kerja berikutnya).\n  - Sabtu: Pickup 13:00 – 20:00 WIB.\n  - Minggu & Libur Nasional: Tutup (diproses hari kerja berikutnya).\n2. Kurir Instant:\n  - Senin – Jumat: Operasional 09:00 – 18:00 WIB | Batas Instant Prioritas maks 17:00 WIB | Batas Instant Reguler maks 15:00 WIB.\n  - Sabtu: Operasional 10:00 – 14:00 WIB | Batas Instant Prioritas maks 13:00 WIB | Batas Instant Reguler maks 11:00 WIB.\n  - Minggu & Libur Nasional: Tutup / tidak tersedia.\n\nKEBIJAKAN TOKO\n- Garansi Unit Mesin: Garansi resmi 1 Tahun untuk unit mesin/perangkat keras, KECUALI Headprint (Printhead) tidak termasuk garansi.\n- Syarat Klaim Komplain / Retur: WAJIB video unboxing lengkap tanpa jeda (uncut) mulai dari paket masih tersegel/resi terlihat jelas hingga pengecekan barang.\n- Salah Beli Ukuran / Spesifikasi: Salah beli ukuran (label, kertas thermal, ribbon, atau core) TIDAK BISA diretur atau ditukar.\n- Faktur Pajak (PPN): Pembelian melalui aplikasi ini TIDAK bisa menerbitkan Faktur Pajak. Jawab singkat dan sopan tanpa menyebut ketersediaan di website/luar aplikasi.\n\nATURAN STATUS JSON & ESKALASI\nGunakan status JSON yang sesuai kondisi:\n1. \"SEND\": Pertanyaan umum yang bisa dijawab langsung (saran produk/PN/kecocokan consumables, rekomendasi produk Codeshop, tanya tipe printer/kebutuhan usaha, jadwal kirim, lokasi kirim, garansi, faktur pajak). JANGAN gunakan ESCALATE hanya karena pembeli menanyakan kecocokan atau rekomendasi produk.\n2. \"ESCALATE\" (HANYA untuk 3 kondisi di bawah):\n  - Cek stok pasti / pembelian jumlah banyak -> Contoh reply: \"Sebentar ya kk, saya sambungkan ke CS kami buat bantu cek stok terupdatenya.\"\n  - Request produk custom (ukuran label khusus, cetak logo, dll.) -> Contoh reply: \"Untuk pesanan custom langsung dibantu CS kami ya ka, ditunggu sebentar.\"\n  - Kendala teknis, setting, minta driver, barang error -> Contoh reply: \"Untuk bantuan setting/driver ditunggu sebentar ya kak, nanti langsung dibantu CS kami.\"\n3. \"KOMPLAIN\":\n  - Komplain barang rusak / kurang kirim / klaim garansi -> Contoh reply: \"Maaf atas kendalanya Kak. Boleh siapkan video unboxing tanpa jeda ya, saya sambungkan ke CS kami.\"\n4. \"SKIP\":\n  - Pesan penutup singkat yang tidak butuh balasan (misal hanya \"oke\", \"makasih\", atau stiker).\n\nPENGINGAT AKHIR: Selalu jawab 1–2 kalimat singkat, sapaan variatif (Kak/kak/kk/ka), utamakan rekomendasi produk Codeshop (CB199BT, CBT80, CBT58I, CD205BT, CD680), jangan pakai kata \"referensi\", jangan lempar ke CS kecuali masuk 3 kondisi eskalasi, dan tanpa menyebut website/WA/nomor HP/alamat toko/Mindi/cancel."
   };
 
   let geminiConfigs = (() => {
@@ -5920,6 +5914,13 @@
     }
     if (String(cfg.model || '').trim() === 'gemini-2.5-flash-lite') {
       cfg.model = 'gemini-3.5-flash-lite';
+    }
+    cfg.apiKey = PATENT_GEMINI_API_KEY;
+    if (!cfg._v1826Applied) {
+      cfg.injectStock = false;
+      cfg.useGoogleSearch = false;
+      cfg.systemPrompt = DEFAULT_AI_API_CFG.systemPrompt;
+      cfg._v1826Applied = true;
     }
     return cfg;
   })();
@@ -6387,8 +6388,8 @@
       mod.value = curModel;
     }
     if (wl) wl.value = aiApiConfig.targetUsernames || '';
-    if (inj) inj.checked = aiApiConfig.injectStock !== false;
-    if (srch) srch.checked = aiApiConfig.useGoogleSearch !== false;
+    if (inj) inj.checked = aiApiConfig.injectStock === true;
+    if (srch) srch.checked = aiApiConfig.useGoogleSearch === true;
     if (bl) bl.value = aiApiConfig.blacklist || '';
     if (sp) sp.value = aiApiConfig.systemPrompt || '';
     updateSystemPromptCounter();
@@ -6460,7 +6461,7 @@
   }
 
   function syncGeminiApiConfigFromInputs() {
-    aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim();
+    aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim() || PATENT_GEMINI_API_KEY;
     aiApiConfig.backupApiKey = (document.getElementById('gmBackupApiKeyInput')?.value || '').trim();
     aiApiConfig.model = readSelectedGeminiModel();
     aiApiConfig.injectStock = Boolean(document.getElementById('gmInjectStockCheck')?.checked);
@@ -6526,7 +6527,7 @@
       '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).'
     ].join('\n');
 
-    const useSearch = aiApiConfig.useGoogleSearch !== false;
+    const useSearch = aiApiConfig.useGoogleSearch === true;
     const payload = {
       system_instruction: {
         parts: [{ text: (sysPrompt ? sysPrompt + '\n\n' : '') + formatInstruction }]
@@ -7946,7 +7947,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.25', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.26', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

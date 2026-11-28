@@ -1,9 +1,9 @@
 {
-  "version": "1.8.25",
+  "version": "1.8.26",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9705097e43a021c52e36554af70c07fd49da707d5babb3736d5dd7647e692a52",
-  "notes": "Hapus dropdown Cabang & tombol Auto-Reply duplikat di header AI Gemini (ON/OFF cukup lewat ikon bintang di sidebar kiri), dan ganti Whitelist menjadi input global Username (kosong = semua pembeli, diisi = hanya username tersebut yang dibalas AI)",
-  "releasedAt": "28 Nov 2026 10:08 WIB",
+  "sha256": "7df975c439febfb4bc4538d7435e04106d211fdd12285a0598e05cfd170f5b7f",
+  "notes": "Set default Panduan CS (Beli Barcode Surabaya + prioritas Codeshop + larangan tanda seru), defaultkan uncheck Google Search & Stock Accurate Lokal, dan patenkan API Key Gemini",
+  "releasedAt": "28 Nov 2026 13:30 WIB",
   "installerUrl": ""
 }
