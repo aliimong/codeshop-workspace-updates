@@ -1,9 +1,9 @@
 {
-  "version": "2.9.2",
+  "version": "2.9.3",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "708a8f47ea8a6e5347fe785bf0a575d95299877b0f95a4edb2f3c708124ce4e8",
-  "notes": "v2.9.2: Dukungan multi-platform Shopee + Tokopedia/TikTok Shop (seller-id.tokopedia.com) berpasangan per cabang di sidebar dengan logo Shopee & Tokopedia, filter platform sidebar, default OFF untuk lapak Tokped/TT baru (hemat RAM), sesi login terpisah, dan Tambah Lapak multi-platform \u2014 tanpa merombak layout v2.9.1.",
-  "releasedAt": "01 Des 2026 16:17 WIB",
+  "sha256": "bf2264cc317120e2d1cc9d3272033b4048eefb8d97e6f3022cd9694736230ad5",
+  "notes": "v2.9.3: Perbaikan logo Shopee & Tokopedia di sidebar (resolusi 64x64 HD, transparan bersih tanpa lingkaran putih, warna & posisi Shopee/Tokopedia sudah benar dan tidak tertukar, ukuran lebih proporsional & tajam).",
+  "releasedAt": "01 Des 2026 16:24 WIB",
   "installerUrl": ""
 }
