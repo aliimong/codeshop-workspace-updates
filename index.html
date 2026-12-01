@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.28</title>
+<title>Codeshop Multi-Lapak Workspace v1.9.1</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -22,7 +22,7 @@
 
   /* ===== SIDEBAR KIRI ===== */
   #sidebar {
-    width: 224px; background: var(--panel); border-right: 1px solid var(--border);
+    width: 248px; background: var(--panel); border-right: 1px solid var(--border);
     padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
   }
   .sb-header { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 6px; }
@@ -657,6 +657,30 @@
     padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .dr-btn-primary:hover { background: #c2410c; border-color: #c2410c; }
+  .dr-custom-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 7px 11px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #9a3412;
+    font-weight: 600;
+  }
+  .dr-custom-bar.show { display: flex; }
+  .dr-custom-bar input[type="datetime-local"] {
+    border: 1px solid #fdba74;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #0f172a;
+    background: #fff;
+    outline: none;
+  }
+  .dr-custom-bar input[type="datetime-local"]:focus { border-color: #c2410c; }
   .dr-summary-grid {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
   }
@@ -1530,7 +1554,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.28</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.9.1</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1945,7 +1969,7 @@
           <div class="gm-card">
             <div class="gm-card-title">
               <span>🔑 Koneksi Google AI Studio (Direct REST API — Tanpa Webview)</span>
-              <span id="gmApiStatusBadge" class="gm-api-status">Siap dikonfigurasi</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span id="gmApiUsageBadge" class="gm-api-status" title="Jumlah request Gemini API hari ini">Hari ini: 0 req</span><span id="gmApiStatusBadge" class="gm-api-status">Siap dikonfigurasi</span></span>
             </div>
             <div class="gm-grid-2">
               <div class="gm-field">
@@ -2074,10 +2098,11 @@
             <span id="drSchedStatus" class="dr-sched-badge">Auto-Rekap 07:45 WIB: Aktif</span>
           </div>
           <div class="dr-actions">
-            <select id="drPeriodSelect" class="sf-select" onchange="renderDailyReport()">
+            <select id="drPeriodSelect" class="sf-select" onchange="onDrPeriodChange()">
               <option value="SHIFT_0745">Siklus 07:45 (Kemarin 07:45 – Hari Ini)</option>
               <option value="TODAY">Hari Ini (00:00 – Sekarang)</option>
               <option value="YESTERDAY">Kemarin (Seharian)</option>
+              <option value="CUSTOM">📅 Rentang Manual (Tanggal &amp; Jam)</option>
               <option value="ALL">Semua Riwayat Terekam</option>
             </select>
             <select id="drStoreFilter" class="sf-select" onchange="renderDailyReport()">
@@ -2093,6 +2118,15 @@
             <button class="dr-btn-primary" onclick="generateDailyReportSnapshot(true)">↻ Buat Rangkuman</button>
             <button class="sa-btn-sec" onclick="copyDailyReportText()">📋 Salin Teks</button>
           </div>
+        </div>
+
+        <div id="drCustomRangeBar" class="dr-custom-bar">
+          <span>Dari:</span>
+          <input type="datetime-local" id="drStartInput">
+          <span>Sampai:</span>
+          <input type="datetime-local" id="drEndInput">
+          <button class="dr-btn-primary" onclick="renderDailyReport()">🔍 Tarik Report</button>
+          <span style="font-size:11px; font-weight:500; color:#9a3412;">Menampilkan seluruh chat yang sudah terbalas AI pada rentang waktu ini</span>
         </div>
 
         <div class="dr-summary-grid">
@@ -2239,7 +2273,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.28</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.9.1</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2715,6 +2749,7 @@
     if (inactiveStores.has(code)) {
       inactiveStores.delete(code);
       saveInactiveStores();
+      populateStoreFilterDropdowns();
       if (isFeatureVisible('CHAT')) createWebview(code, 'CHAT');
       renderSidebar();
       if (isUnifiedOrderActive()) renderUnifiedOrders(true);
@@ -2727,6 +2762,7 @@
     } else {
       inactiveStores.add(code);
       saveInactiveStores();
+      populateStoreFilterDropdowns();
 
       // Matikan semua webview milik toko ini agar hemat RAM & tidak di-polling
       ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE'].forEach((tab) => {
@@ -3550,18 +3586,19 @@
   function wvZoomReset() { zoomLevel = 1.0; wvZoom(0); }
 
   function populateStoreFilterDropdowns() {
-    const fill = (id, allLabel, itemPrefix) => {
+    const activeList = getActiveStores();
+    const fill = (id, allLabel, itemPrefix, list = activeList) => {
       const sel = document.getElementById(id);
       if (!sel) return;
       const cur = sel.value || 'ALL';
       sel.innerHTML = `<option value="ALL">${allLabel}</option>` +
-        stores.map((c) => `<option value="${c}">${itemPrefix}${c}</option>`).join('');
-      if (stores.includes(cur)) sel.value = cur;
+        list.map((c) => `<option value="${c}">${itemPrefix}${c}</option>`).join('');
+      if (list.includes(cur)) sel.value = cur;
     };
     fill('uiStoreFilter', 'Semua Lapak', '');
     fill('uoStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
     fill('urStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
-    fill('drStoreFilter', 'Semua Cabang', '');
+    fill('drStoreFilter', 'Semua Cabang', '', stores);
     fill('upStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
   }
 
@@ -3575,7 +3612,7 @@
      =========================================================== */
   function getOnlineOrderStores() {
     const storeFilter = document.getElementById('uoStoreFilter')?.value || 'ALL';
-    return stores.filter((c) => {
+    return getActiveStores().filter((c) => {
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:ORDER`);
       return Boolean(rec && rec.ready && ensureMeta(c).orderState === 'loaded');
@@ -3909,7 +3946,7 @@
      =========================================================== */
   function getOnlineReturnStores() {
     const storeFilter = document.getElementById('urStoreFilter')?.value || 'ALL';
-    return stores.filter((c) => {
+    return getActiveStores().filter((c) => {
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:RETURN`);
       return Boolean(rec && rec.ready && ensureMeta(c).returnState === 'loaded');
@@ -4330,7 +4367,7 @@
       instBanner.style.display = 'none';
     }
 
-    let list = stores.map((code) => ({ code, meta: ensureMeta(code) }));
+    let list = getActiveStores().map((code) => ({ code, meta: ensureMeta(code) }));
     if (q) {
       list = list.filter(({ code, meta }) => {
         const hay = [
@@ -4598,7 +4635,7 @@
   }
 
   function dismissUiLoginNotice() {
-    const loginStores = stores.filter((c) => ensureMeta(c).chatState === 'login');
+    const loginStores = getActiveStores().filter((c) => ensureMeta(c).chatState === 'login');
     uiLoginDismissedSig = loginStores.join(',');
     const el = document.getElementById('uiLoginNotice');
     if (el) el.style.display = 'none';
@@ -4613,7 +4650,8 @@
     let onlineCount = 0;
     const loginStores = [];
 
-    stores.forEach((code) => {
+    const activeChatStores = getActiveStores();
+    activeChatStores.forEach((code) => {
       const m = ensureMeta(code);
       if (m.chatState === 'loaded') onlineCount++;
       else if (m.chatState === 'login') loginStores.push(code);
@@ -4679,7 +4717,7 @@
           </div>
           <div class="co-metric-card">
             <div class="co-m-lbl">Lapak Chat Online</div>
-            <div class="co-m-val green">${onlineCount} / ${stores.length}</div>
+            <div class="co-m-val green">${onlineCount} / ${activeChatStores.length}</div>
           </div>
           <div class="co-metric-card">
             <div class="co-m-lbl">Perlu Login</div>
@@ -4702,7 +4740,7 @@
     const q = document.getElementById('unifiedSearch').value.trim().toLowerCase();
     const storeFilter = document.getElementById('uiStoreFilter').value || 'ALL';
 
-    const loginStores = stores.filter((c) => ensureMeta(c).chatState === 'login');
+    const loginStores = getActiveStores().filter((c) => ensureMeta(c).chatState === 'login');
     const loginSig = loginStores.join(',');
     const loginNotice = document.getElementById('uiLoginNotice');
     if (loginStores.length && loginSig !== uiLoginDismissedSig) {
@@ -4891,7 +4929,7 @@
 
     if (tab === 'CHAT') {
       applyUnifiedClassToWebview(rec, isUnifiedChatActive());
-      if (!onLogin) {
+      if (!onLogin && unifiedChatFilter !== 'REPLIED') {
         const didExpand = await ensureShopeeBelumDibalasExpanded(rec, false);
         if (didExpand) await sleepMs(450);
       }
@@ -6416,6 +6454,8 @@
         if (revRes && revRes.reply) apiRes = revRes;
       }
       const ms = Date.now() - t0;
+      recordAiApiUsage(ms);
+      if (apiRes && apiRes.reply) apiRes.reply = sanitizeAiReply(apiRes.reply);
       gmSimHistory.push({
         role: 'SELLER',
         text: apiRes.reply || '(SKIP — tidak dibalas)',
@@ -6738,7 +6778,7 @@
       stBadge.innerText = hasKey ? `API Siap (${aiApiConfig.model || 'gemini-3.5-flash-lite'})` : 'API Key belum diisi';
     }
 
-
+    updateAiUsageBadge();
     renderAiSidePanel();
   }
 
@@ -7004,6 +7044,63 @@
     return `\nDATA STOK ACCURATE RELEVAN (Cabang ${store}):\n${top.join('\n')}`;
   }
 
+  // v1.9.1: Auto-Sanitizer balasan AI (hapus tanda seru ! & markdown ** / * / `) + Statistik API Harian + Native Notification
+  const STORAGE_AI_USAGE_KEY = 'CODESHOP_AI_API_USAGE_V1';
+  let aiDailyUsage = (() => {
+    const today = new Date().toISOString().slice(0, 10);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_AI_USAGE_KEY) || 'null');
+      if (saved && saved.date === today) return saved;
+    } catch (_) {}
+    return { date: today, count: 0, totalMs: 0 };
+  })();
+
+  function recordAiApiUsage(ms) {
+    const today = new Date().toISOString().slice(0, 10);
+    if (aiDailyUsage.date !== today) aiDailyUsage = { date: today, count: 0, totalMs: 0 };
+    aiDailyUsage.count += 1;
+    aiDailyUsage.totalMs += Math.max(0, Number(ms) || 0);
+    try { localStorage.setItem(STORAGE_AI_USAGE_KEY, JSON.stringify(aiDailyUsage)); } catch (_) {}
+    updateAiUsageBadge();
+  }
+
+  function updateAiUsageBadge() {
+    const el = document.getElementById('gmApiUsageBadge');
+    if (!el) return;
+    const avg = aiDailyUsage.count > 0 ? Math.round(aiDailyUsage.totalMs / aiDailyUsage.count) : 0;
+    el.innerText = avg > 0
+      ? `Hari ini: ${aiDailyUsage.count} req (${(avg / 1000).toFixed(1)} dtk)`
+      : `Hari ini: ${aiDailyUsage.count} req`;
+  }
+
+  function sanitizeAiReply(text) {
+    let s = String(text || '').trim();
+    if (!s) return '';
+    // Hapus format markdown yang tidak dirender Shopee Webchat
+    s = s.replace(/\*\*([^*]+)\*\*/g, '$1')
+         .replace(/__([^_]+)__/g, '$1')
+         .replace(/(^|\s)\*([^\s*][^*]*?)\*(?=\s|[.,?]|$)/g, '$1$2')
+         .replace(/`([^`]+)`/g, '$1');
+    // Hapus tanda seru (!) sesuai larangan mutlak SOP
+    s = s.replace(/!+/g, '.');
+    s = s.replace(/\?\./g, '?').replace(/\.\./g, '.').replace(/,\./g, '.');
+    s = s.replace(/[ \t]{2,}/g, ' ').trim();
+    return s;
+  }
+
+  function notifyAdminDesktop(title, body) {
+    try {
+      if (typeof Notification === 'undefined') return;
+      if (Notification.permission === 'granted') {
+        new Notification(title, { body });
+      } else if (Notification.permission !== 'denied') {
+        Notification.requestPermission().then((perm) => {
+          if (perm === 'granted') new Notification(title, { body });
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   function findForbiddenWordInReply(replyText) {
     const words = String(aiApiConfig.blacklist || '')
       .split(',')
@@ -7180,10 +7277,13 @@
     try {
       const t0 = Date.now();
       apiRes = await callGeminiDirectApi(userPrompt);
+      const elapsedApiMs = Date.now() - t0;
+      recordAiApiUsage(elapsedApiMs);
+      if (apiRes && apiRes.reply) apiRes.reply = sanitizeAiReply(apiRes.reply);
       aiConsecutiveApiErrors = 0;
       aiApiBackoffUntil = 0;
       aiStickyRetryKey = '';
-      addAiLog(`⚡ Gemini API merespon ${tagLabel} dalam ${Date.now() - t0} ms (${apiRes.status})`, 'ok');
+      addAiLog(`⚡ Gemini API merespon ${tagLabel} dalam ${elapsedApiMs} ms (${apiRes.status})`, 'ok');
     } catch (err) {
       const errTxt = String(err?.message || err || 'unknown');
       const isPermanentCfgErr = /HTTP\s+(400|401|403|404)/i.test(errTxt) || /API Key belum diisi/i.test(errTxt);
@@ -7221,6 +7321,7 @@
           userPrompt + `\n\nREVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang balasan tanpa menggunakan kata "${badWord}" sama sekali!`
         );
         if (revRes && revRes.reply) {
+          revRes.reply = sanitizeAiReply(revRes.reply);
           apiRes = revRes;
           badWord = findForbiddenWordInReply(apiRes.reply);
         }
@@ -7305,6 +7406,7 @@
         renderAiSidePanel();
         updateGeminiBadge();
         addAiLog(`[${store}] Terkirim (${apiRes.status}) ke ${buyerName} — ditandai Perlu Admin.`, 'warn');
+        notifyAdminDesktop(`${apiRes.status === 'KOMPLAIN' || reportType === 'KOMPLAIN' ? '🚨 KOMPLAIN' : '⚠️ ESKALASI'} [${store}] ${buyerName}`, lastTextParts.join(' ').slice(0, 140));
       } else {
         addAiLog(`✅ Berhasil Mengirimkan Balasan AI ke ${tagLabel}`, 'ok');
       }
@@ -7534,6 +7636,33 @@
     return { startMs: start.getTime(), endMs: end.getTime() };
   }
 
+  function toLocalDatetimeInputVal(d) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function ensureCustomDrDefaults() {
+    const sEl = document.getElementById('drStartInput');
+    const eEl = document.getElementById('drEndInput');
+    if (!sEl || !eEl) return;
+    if (!sEl.value) {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      sEl.value = toLocalDatetimeInputVal(start);
+    }
+    if (!eEl.value) {
+      eEl.value = toLocalDatetimeInputVal(new Date());
+    }
+  }
+
+  function onDrPeriodChange() {
+    const period = document.getElementById('drPeriodSelect')?.value || 'SHIFT_0745';
+    const bar = document.getElementById('drCustomRangeBar');
+    if (bar) bar.classList.toggle('show', period === 'CUSTOM');
+    if (period === 'CUSTOM') ensureCustomDrDefaults();
+    renderDailyReport();
+  }
+
   function getFilteredReportItems(forcePeriod = null) {
     const period = forcePeriod || document.getElementById('drPeriodSelect')?.value || 'SHIFT_0745';
     const storeF = document.getElementById('drStoreFilter')?.value || 'ALL';
@@ -7544,12 +7673,28 @@
     const startYesterday = new Date(startToday); startYesterday.setDate(startYesterday.getDate() - 1);
     const shiftWin = getShift0745Window(now);
 
+    let customStartMs = 0;
+    let customEndMs = Infinity;
+    if (period === 'CUSTOM') {
+      const sVal = document.getElementById('drStartInput')?.value;
+      const eVal = document.getElementById('drEndInput')?.value;
+      if (sVal) {
+        const parsedS = new Date(sVal).getTime();
+        if (!isNaN(parsedS)) customStartMs = parsedS;
+      }
+      if (eVal) {
+        const parsedE = new Date(eVal).getTime();
+        if (!isNaN(parsedE)) customEndMs = parsedE + 59999; // inklusif sampai detik ke-59 menit tsb
+      }
+    }
+
     return aiReportLogs.filter((it) => {
       if (storeF !== 'ALL' && it.store !== storeF) return false;
       if (typeF !== 'ALL' && it.type !== typeF) return false;
       if (period === 'SHIFT_0745') return it.ts >= shiftWin.startMs && it.ts <= shiftWin.endMs;
       if (period === 'TODAY') return it.ts >= startToday.getTime();
       if (period === 'YESTERDAY') return it.ts >= startYesterday.getTime() && it.ts < startToday.getTime();
+      if (period === 'CUSTOM') return it.ts >= customStartMs && it.ts <= customEndMs;
       return true;
     });
   }
@@ -7568,9 +7713,16 @@
       byStore[it.store][it.type] = (byStore[it.store][it.type] || 0) + 1;
     });
 
+    const curPeriod = document.getElementById('drPeriodSelect')?.value || 'SHIFT_0745';
+    let periodNote = '';
+    if (curPeriod === 'CUSTOM') {
+      const sVal = (document.getElementById('drStartInput')?.value || '').replace('T', ' ');
+      const eVal = (document.getElementById('drEndInput')?.value || '').replace('T', ' ');
+      periodNote = `Rentang: ${sVal || '-'} s/d ${eVal || '-'} WIB`;
+    }
     const lines = [];
-    lines.push(`RANGKUMAN HARIAN CHAT AI (07:45 WIB)`);
-    lines.push(`Tanggal: ${dateLabel} (Dibuat: ${timeLabel} WIB)`);
+    lines.push(curPeriod === 'CUSTOM' ? `REPORT CHAT AI (RENTANG MANUAL)` : `RANGKUMAN HARIAN CHAT AI (07:45 WIB)`);
+    lines.push(periodNote || `Tanggal: ${dateLabel} (Dibuat: ${timeLabel} WIB)`);
     lines.push(`========================================`);
 
     if (items.length === 0) {
@@ -7668,7 +7820,7 @@
                 <div class="dr-info-top">
                   <span class="uc-store-tag" style="background:${color};">${esc(it.store)}</span>
                   <span class="dr-buyer">${esc(it.buyerName)}</span>
-                  <span class="dr-time">${esc(it.timeStr)}</span>
+                  <span class="dr-time">${esc(it.dateKey ? it.dateKey + " " : "")}${esc(it.timeStr)}</span>
                 </div>
                 <div class="dr-detail">${esc(it.shortDetail || '(tanpa teks)')}</div>
                 ${it.aiReply ? `<div class="dr-reply-preview">AI: ${esc(it.aiReply)}</div>` : ''}
@@ -7967,7 +8119,7 @@
 
   function getOnlineProductStores() {
     const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
-    return stores.filter((c) => {
+    return getActiveStores().filter((c) => {
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:PRODUCT`);
       return Boolean(rec && rec.ready && ensureMeta(c).productState === 'loaded');
@@ -8056,7 +8208,7 @@
     const online = getOnlineProductStores();
 
     document.getElementById('upOnlineCount').innerText = online.length;
-    document.getElementById('upTotalStoreCount').innerText = stores.length;
+    document.getElementById('upTotalStoreCount').innerText = getActiveStores().length;
 
     const loginStores = stores.filter((c) => ensureMeta(c).productState === 'login');
     const loginEl = document.getElementById('upLoginNotice');
@@ -8211,9 +8363,10 @@
     const subEl = document.getElementById('uxSubtitle');
     if (subEl) subEl.innerHTML = `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk langsung masuk ke halaman asli Shopee cabang tersebut.`;
 
+    const activeList = getActiveStores();
     let readyCount = 0;
     const loginStores = [];
-    stores.forEach((c) => {
+    activeList.forEach((c) => {
       const st = getTabState(c, tab);
       if (st === 'loaded') readyCount++;
       else if (st === 'login') loginStores.push(c);
@@ -8222,7 +8375,7 @@
     const readyEl = document.getElementById('uxReadyCount');
     const totEl = document.getElementById('uxTotalCount');
     if (readyEl) readyEl.innerText = readyCount;
-    if (totEl) totEl.innerText = stores.length;
+    if (totEl) totEl.innerText = activeList.length;
 
     const loginEl = document.getElementById('uxLoginNotice');
     if (loginEl) {
@@ -8235,7 +8388,7 @@
       }
     }
 
-    const filtered = q ? stores.filter((c) => c.toLowerCase().includes(q)) : stores;
+    const filtered = q ? activeList.filter((c) => c.toLowerCase().includes(q)) : activeList;
     const grid = document.getElementById('unifiedExtraGrid');
     if (!grid) return;
 
@@ -8289,7 +8442,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.28', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.9.1', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
