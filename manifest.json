@@ -1,9 +1,9 @@
 {
-  "version": "2.9.6",
+  "version": "2.9.7",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "838cfe84da83542511f5d2e3f1fc6a72e0ec6ca99fab41718de8cb920a463ee0",
-  "notes": "v2.9.6: Upgrade Mode Self-Test (Ctrl+Shift+S+T) menjadi Deep Interactive \u2014 otomatis mengklik & memverifikasi respon puluhan tombol/filter/tab/slider/modal di setiap halaman, menampilkan tab khusus 'Hasil Klik Tombol' (RESPON vs TDK RESPON), menggunakan tepat 1 sampel Shopee + 1 sampel Tokopedia/TikTok (prioritas yang sudah login seperti BOS) lengkap dengan cuplikan teks & iframe, serta merapikan cek Mini-RAG.",
-  "releasedAt": "02 Des 2026 01:58 WIB",
+  "sha256": "f794fe43c0388a00d4af265f0c3baee84f09295138b400e6a828fb57baa84e93",
+  "notes": "v2.9.7: Upgrade total Self-Diagnosis (Ctrl+Shift+S+T) menjadi sistem skor kuantitatif 0-100 (Grade A-F) + Profiler Bottleneck berbasis data W3C (Navigation/Resource/Paint/Tracker/DOM/Heap/Event-Loop Lag) untuk semua 7 tab pada 1 sampel Shopee & 1 sampel Tokopedia/TikTok, menutup seluruh celah uji kontrol (termasuk switch toko, bintang AI, shortcut Alt+1..7, Disk R/W, GitHub API, Stock P+C, dan perbaikan 3 false positive).",
+  "releasedAt": "02 Des 2026 02:20 WIB",
   "installerUrl": ""
 }
