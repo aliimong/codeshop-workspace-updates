@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.26</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.27</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1484,7 +1484,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.26</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.27</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1587,6 +1587,12 @@
 
           <select id="uoStoreFilter" class="sf-select" onchange="renderUnifiedOrders(true)">
             <option value="ALL">Tampilkan: Semua Lapak</option>
+          </select>
+
+          <select id="uoSortSelect" class="sf-select" onchange="renderUnifiedOrders(true)" title="Urutkan pesanan gabungan">
+            <option value="NEWEST">Urut: Terbaru Masuk</option>
+            <option value="OLDEST">Urut: Terlama Masuk</option>
+            <option value="STORE">Urut: Per Cabang</option>
           </select>
         </div>
 
@@ -2084,9 +2090,14 @@
       <div class="ui-top">
         <input type="text" id="unifiedSearch" class="ui-search" placeholder="Cari pembeli, pesan, atau kode lapak..." oninput="renderUnifiedChatList(true)">
         <div class="ui-filters">
-          <button id="chipAll" class="ui-chip active" onclick="setUnifiedChatFilter('ALL')">Semua</button>
-          <button id="chipUnread" class="ui-chip" onclick="setUnifiedChatFilter('UNREAD')">Belum Dibaca (<span id="chipUnreadNum">0</span>)</button>
-          <select id="uiStoreFilter" class="ui-chip" style="padding:3px 6px;" onchange="renderUnifiedChatList(true)">
+          <select id="uiChatStatusFilter" class="ui-chip active" style="padding:3.5px 7px;" onchange="setUnifiedChatFilter(this.value)">
+            <option value="ALL">Semua Chat</option>
+            <option value="UNREAD">Belum Dibaca (Merah)</option>
+            <option value="UNREPLIED">Belum Dibalas</option>
+            <option value="REPLIED">Sudah Dibalas</option>
+          </select>
+          <button id="chipUnread" class="ui-chip" onclick="setUnifiedChatFilter(unifiedChatFilter === 'UNREAD' ? 'ALL' : 'UNREAD')">🔴 <span id="chipUnreadNum">0</span></button>
+          <select id="uiStoreFilter" class="ui-chip" style="padding:3.5px 6px;" onchange="renderUnifiedChatList(true)">
             <option value="ALL">Semua Lapak</option>
           </select>
         </div>
@@ -2182,7 +2193,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.26</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.27</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2337,6 +2348,156 @@
     GEMINI: 'AI Gemini',
     REPORT: 'Report Harian'
   };
+
+  // v1.8.27: Mode Ringan (CSS Stripping) agar halaman Shopee lebih enteng & responsif
+  const LITE_MODE_CSS = `
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    video, .banner-carousel, .ads-banner, .shopee-seller-ad-banner {
+      display: none !important;
+    }
+  `;
+
+  // v1.8.27: Built-in Copy Data Penjualan (ex-Tampermonkey) untuk halaman Rincian Pesanan Shopee
+  function injectShopeeCopyInvoiceScript(webview) {
+    if (!webview) return;
+    webview.executeJavaScript(`(() => {
+      if (!/\/portal\/sale\/order\/\\d+/i.test(window.location.href)) {
+        const oldBtn = document.getElementById('tm-shopee-copy-button');
+        if (oldBtn) oldBtn.remove();
+        return;
+      }
+      if (window.__csCopyInvoiceBound) {
+        if (!document.getElementById('tm-shopee-copy-button')) window.__csCreateCopyBtn?.();
+        return;
+      }
+      window.__csCopyInvoiceBound = true;
+
+      const getText = (selector, context = document) => {
+        const el = context.querySelector(selector);
+        return el ? el.innerText.trim() : null;
+      };
+
+      const copyToClip = async (text) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          return true;
+        }
+      };
+
+      const getProductDetails = () => {
+        const productData = [];
+        const productRows = document.querySelectorAll('div.product-list-item');
+        if (productRows.length === 0) return '';
+        productRows.forEach((row) => {
+          let sku = 'SKU?';
+          let qty = '?';
+          const skuElement = Array.from(row.querySelectorAll('div, span, p')).find((el) => el.innerText.trim().startsWith('Kode Variasi:'));
+          if (skuElement) sku = skuElement.innerText.replace('Kode Variasi:', '').trim();
+          const qtyElement = row.querySelector('.qty');
+          if (qtyElement) qty = qtyElement.innerText.trim();
+          productData.push(sku);
+          productData.push(qty);
+        });
+        return productData.join('%');
+      };
+
+      const copyData = async () => {
+        const button = document.getElementById('tm-shopee-copy-button');
+        if (button) {
+          button.textContent = 'Memproses...';
+          button.classList.remove('success-state', 'error-state');
+        }
+        try {
+          const invoiceId = getText('div[data-testid="odp-label-order-id"] > div.body');
+          const currentUrl = window.location.href;
+          const platform = 'Shopee';
+          const lapak = '';
+          const shippingType = getText('.log-info-header span.carrier');
+          const buyerUsername = getText('div.user-view-item div.username');
+          const combinedContact = getText('div.buyer-contact-information > div');
+          let recipientName = null;
+          let phone = null;
+          if (combinedContact && combinedContact.includes(',')) {
+            const parts = combinedContact.split(',');
+            recipientName = parts[0]?.trim();
+            phone = parts[1]?.trim();
+          }
+          let fullAddress = getText('div.ship-address');
+          if (fullAddress) fullAddress = fullAddress.replace(/(\\r\\n|\\n|\\r)/gm, ' ').replace(/\\s+/g, ' ');
+          const earnings = getText('div[type="FinalAmount"] div.amount');
+          const warehouseName = '%';
+          const productsInfo = getProductDetails();
+
+          const mainData = [
+            invoiceId, currentUrl, platform, lapak, shippingType,
+            buyerUsername, recipientName, phone, fullAddress, earnings,
+            warehouseName
+          ];
+          const mainOutput = mainData.map((item, idx) => (idx === 3 ? item : (item || 'N/A'))).join('%');
+          let output = '100%' + mainOutput;
+          if (productsInfo) output += '%' + productsInfo;
+
+          await copyToClip(output);
+          if (button) {
+            button.textContent = 'Berhasil Disalin!';
+            button.classList.add('success-state');
+          }
+        } catch (e) {
+          if (button) {
+            button.textContent = 'Gagal';
+            button.classList.add('error-state');
+          }
+        }
+        setTimeout(() => {
+          const btn = document.getElementById('tm-shopee-copy-button');
+          if (btn) {
+            btn.textContent = 'Copy Data Penjualan';
+            btn.classList.remove('success-state', 'error-state');
+          }
+        }, 3500);
+      };
+
+      if (!document.getElementById('tm-shopee-copy-style')) {
+        const st = document.createElement('style');
+        st.id = 'tm-shopee-copy-style';
+        st.textContent = '#tm-shopee-copy-button{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.16);}#tm-shopee-copy-button:hover{background:#f8fafc;}#tm-shopee-copy-button.success-state{background:#d4edda!important;color:#155724!important;border-color:#c3e6cb!important;}#tm-shopee-copy-button.error-state{background:#f8d7da!important;color:#721c24!important;border-color:#f5c6cb!important;}';
+        (document.head || document.documentElement).appendChild(st);
+      }
+
+      window.__csCreateCopyBtn = () => {
+        if (document.getElementById('tm-shopee-copy-button')) return;
+        const btn = document.createElement('button');
+        btn.id = 'tm-shopee-copy-button';
+        btn.textContent = 'Copy Data Penjualan';
+        btn.addEventListener('click', copyData);
+        document.body.appendChild(btn);
+      };
+
+      document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey && event.altKey && event.code === 'KeyC') {
+          event.preventDefault();
+          copyData();
+        }
+      });
+
+      window.__csCreateCopyBtn();
+    })()`, false).catch(() => {});
+  }
 
   const UNIFIED_INJECT_CSS = `
     html.cs-unified-mode .aTUNtpcopX { display: none !important; }
@@ -2675,7 +2836,7 @@
     wv.setAttribute('partition', `persist:shopee_${store}`);
     wv.setAttribute('useragent', CHROME_UA);
     wv.setAttribute('allowpopups', '');
-    wv.setAttribute('webpreferences', tab === 'CHAT' ? 'backgroundThrottling=no, contextIsolation=yes' : 'contextIsolation=yes');
+    wv.setAttribute('webpreferences', (tab === 'CHAT' || tab === 'ORDER') ? 'backgroundThrottling=no, contextIsolation=yes' : 'contextIsolation=yes');
     wv.src = URLS[tab];
 
     const record = { layer, webview: wv, ready: false, cssInjected: false, blankRetries: 0, watchdogTimer: null, massShipAutoSwitched: false };
@@ -2684,8 +2845,15 @@
       record.ready = true;
       try { wv.setZoomFactor(zoomLevel); } catch (_) {}
 
+      if (!record.liteCssInjected) {
+        try { await wv.insertCSS(LITE_MODE_CSS); record.liteCssInjected = true; } catch (_) {}
+      }
+
       const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
       const onLogin = url.includes('/account/signin') || url.includes('/login');
+      if (tab === 'ORDER' && !onLogin) {
+        injectShopeeCopyInvoiceScript(wv);
+      }
 
       if (tab === 'CHAT') {
         if (!record.cssInjected) {
@@ -3288,7 +3456,13 @@
   async function execOnOrderStores(jsBuilder, toastMsg) {
     const targets = getOnlineOrderStores();
     if (targets.length === 0) {
-      showToast('Belum ada lapak Pesanan yang login. Klik lapak di sidebar kiri dulu.');
+      const anyBooted = stores.some((c) => views.has(`${c}:ORDER`));
+      if (!anyBooted) {
+        bootTabForAllStores('ORDER', false);
+        showToast('Memuat halaman Pesanan semua lapak... Silakan tunggu beberapa detik.');
+      } else {
+        showToast('Menunggu lapak Pesanan selesai dimuat / login.');
+      }
       return;
     }
     if (toastMsg) showToast(toastMsg);
@@ -3538,12 +3712,19 @@
       ].join(' ').toLowerCase().includes(q));
     }
 
+    const sortMode = document.getElementById('uoSortSelect')?.value || 'NEWEST';
+    if (sortMode === 'NEWEST') {
+      allOrders.sort((a, b) => String(b.orderSn || '').localeCompare(String(a.orderSn || '')));
+    } else if (sortMode === 'OLDEST') {
+      allOrders.sort((a, b) => String(a.orderSn || '').localeCompare(String(b.orderSn || '')));
+    }
+
     const totalVal = allOrders.reduce((acc, o) => acc + (Number(o.totalPriceNum) || 0), 0);
     document.getElementById('uoResultTitle').innerText = `${allOrders.length} Pesanan Gabungan`;
     document.getElementById('uoStatCount').innerText = allOrders.length;
     document.getElementById('uoStatValue').innerText = formatRp(totalVal);
 
-    const sig = JSON.stringify({ storeFilter, q, keys: allOrders.map((o) => `${o.store}:${o.orderSn}:${o.status}:${o.statusTag}:${o.trackingNumber}`) });
+    const sig = JSON.stringify({ storeFilter, q, sortMode, keys: allOrders.map((o) => `${o.store}:${o.orderSn}:${o.status}:${o.statusTag}:${o.trackingNumber}`) });
     if (!forceRender && sig === lastUnifiedOrdersSig) return;
     lastUnifiedOrdersSig = sig;
 
@@ -4191,11 +4372,35 @@
   /* ===========================================================
      MODUL 4: SEMUA CHAT (HYBRID UNIFIED INBOX + WEBCHAT ASLI)
      =========================================================== */
-  function setUnifiedChatFilter(mode) {
+  async function setUnifiedChatFilter(mode) {
     unifiedChatFilter = mode;
-    document.getElementById('chipAll').classList.toggle('active', mode === 'ALL');
-    document.getElementById('chipUnread').classList.toggle('active', mode === 'UNREAD');
+    const sel = document.getElementById('uiChatStatusFilter');
+    if (sel && sel.value !== mode) sel.value = mode;
+    document.getElementById('chipUnread')?.classList.toggle('active', mode === 'UNREAD');
+
+    // Sinkronkan filter ke Webchat asli Shopee semua lapak (Belum Dibalas / Dibalas / Semua)
+    const targetSection = mode === 'REPLIED' ? 'Dibalas' : (mode === 'UNREPLIED' ? 'Belum Dibalas' : (mode === 'UNREAD' ? 'Belum Dibaca' : 'Semua'));
+    const safeSec = JSON.stringify(targetSection);
+    for (const [key, rec] of views.entries()) {
+      if (!key.endsWith(':CHAT') || !rec.ready) continue;
+      rec.webview.executeJavaScript(`(() => {
+        const root = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
+        if (!root) return;
+        const sec = String(${safeSec});
+        if (sec === 'Belum Dibalas') {
+          const el = document.getElementById('tab_unreplied') || Array.from(root.querySelectorAll('div, span, button')).find((n) => n.children.length <= 2 && /^Belum\\s+Dibalas/i.test((n.textContent || '').trim()));
+          if (el) (el.querySelector('span, div') || el).click();
+        } else if (sec === 'Dibalas') {
+          const el = Array.from(root.querySelectorAll('div, span, button')).find((n) => n.children.length <= 2 && /^(Sudah\\s+)?Dibalas(\\s*\\(\\d+\\))?$/i.test((n.textContent || '').trim()));
+          if (el) el.click();
+        }
+      })()`, false).catch(() => {});
+    }
+
     renderUnifiedChatList(true);
+    if (mode === 'REPLIED' || mode === 'UNREPLIED') {
+      setTimeout(pollAllWebviews, 700);
+    }
   }
 
   async function switchAllShopeeChatSubtab(tabName) {
@@ -5882,10 +6087,8 @@
     CSB: { enabled: false, whitelist: '*' }
   };
 
-  const PATENT_GEMINI_API_KEY = 'AQ.Ab8RN6K8Qt07il86JrxFJRnrZkceGNOvx0ywJMgSptyJMW0D4g';
-
   const DEFAULT_AI_API_CFG = {
-    apiKey: PATENT_GEMINI_API_KEY,
+    apiKey: '',
     backupApiKey: '',
     model: 'gemini-3.5-flash-lite',
     injectStock: false,
@@ -5915,7 +6118,7 @@
     if (String(cfg.model || '').trim() === 'gemini-2.5-flash-lite') {
       cfg.model = 'gemini-3.5-flash-lite';
     }
-    cfg.apiKey = PATENT_GEMINI_API_KEY;
+    if (cfg.apiKey === 'AQ.Ab8RN6K8Qt07il86JrxFJRnrZkceGNOvx0ywJMgSptyJMW0D4g') cfg.apiKey = '';
     if (!cfg._v1826Applied) {
       cfg.injectStock = false;
       cfg.useGoogleSearch = false;
@@ -6461,7 +6664,7 @@
   }
 
   function syncGeminiApiConfigFromInputs() {
-    aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim() || PATENT_GEMINI_API_KEY;
+    aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim();
     aiApiConfig.backupApiKey = (document.getElementById('gmBackupApiKeyInput')?.value || '').trim();
     aiApiConfig.model = readSelectedGeminiModel();
     aiApiConfig.injectStock = Boolean(document.getElementById('gmInjectStockCheck')?.checked);
@@ -7947,7 +8150,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.26', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.27', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

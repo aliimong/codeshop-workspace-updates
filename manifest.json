@@ -1,9 +1,9 @@
 {
-  "version": "1.8.26",
+  "version": "1.8.27",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "7df975c439febfb4bc4538d7435e04106d211fdd12285a0598e05cfd170f5b7f",
-  "notes": "Set default Panduan CS (Beli Barcode Surabaya + prioritas Codeshop + larangan tanda seru), defaultkan uncheck Google Search & Stock Accurate Lokal, dan patenkan API Key Gemini",
-  "releasedAt": "28 Nov 2026 13:30 WIB",
+  "sha256": "4a89dd10cd18e1d59bdfc03d21fa373d0e94606cdc5b092e62fe4b58b171ca66",
+  "notes": "Hapus hardcode API Key (input manual lokal), Mode Ringan CSS Stripping di webview Shopee, built-in Copy Data Penjualan (ex-Tampermonkey) di Rincian Pesanan, dropdown filter Chat (Semua/Belum Dibaca/Belum Dibalas/Sudah Dibalas), serta urutkan Pesanan Gabungan berdasarkan waktu pesanan masuk",
+  "releasedAt": "01 Des 2026 10:55 WIB",
   "installerUrl": ""
 }
