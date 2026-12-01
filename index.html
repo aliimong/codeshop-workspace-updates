@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.8.27</title>
+<title>Codeshop Multi-Lapak Workspace v1.8.28</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -881,6 +881,52 @@
     letter-spacing: -0.2px;
   }
 
+  /* ===== v1.8.28: SWITCH ON/OFF TOKO (AKTIF / INAKTIF) ===== */
+  .st-power-switch {
+    position: relative;
+    width: 28px;
+    height: 15px;
+    border-radius: 99px;
+    border: none;
+    padding: 0;
+    background: #cbd5e1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+  }
+  .st-power-switch.on {
+    background: #22c55e;
+  }
+  .st-power-switch::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    transition: transform 0.16s ease;
+  }
+  .st-power-switch.on::after {
+    transform: translateX(13px);
+  }
+  .store-item.inactive {
+    opacity: 0.62;
+  }
+  .store-item.inactive .st-logo,
+  .store-item.inactive .st-logo-fallback {
+    filter: grayscale(100%);
+    opacity: 0.65;
+  }
+  .store-item.inactive .st-dot-single {
+    background: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
 
   /* ===== v1.8.7: EXTRA TABS & EDIT DASHBOARD ===== */
   .top-tabs {
@@ -1484,7 +1530,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.27</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.8.28</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2193,7 +2239,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.27</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.8.28</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2644,6 +2690,85 @@
     } catch (_) {}
   }
 
+  const STORAGE_INACTIVE_STORES_KEY = 'CODESHOP_INACTIVE_STORES_V1';
+  let inactiveStores = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_INACTIVE_STORES_KEY) || '[]');
+      return new Set(Array.isArray(saved) ? saved : []);
+    } catch { return new Set(); }
+  })();
+
+  function saveInactiveStores() {
+    try { localStorage.setItem(STORAGE_INACTIVE_STORES_KEY, JSON.stringify(Array.from(inactiveStores))); } catch (_) {}
+  }
+
+  function isStoreActive(code) {
+    return !inactiveStores.has(code);
+  }
+
+  function getActiveStores() {
+    return stores.filter((c) => isStoreActive(c));
+  }
+
+  function toggleStoreActive(e, code) {
+    if (e) e.stopPropagation();
+    if (inactiveStores.has(code)) {
+      inactiveStores.delete(code);
+      saveInactiveStores();
+      if (isFeatureVisible('CHAT')) createWebview(code, 'CHAT');
+      renderSidebar();
+      if (isUnifiedOrderActive()) renderUnifiedOrders(true);
+      if (isUnifiedChatActive()) renderUnifiedChatList(true);
+      if (isUnifiedReturnActive()) renderUnifiedReturns(true);
+      if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
+      if (isUnifiedProductActive()) renderUnifiedProducts(true);
+      if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      showToast(`Toko ${code} DIAKTIFKAN kembali.`);
+    } else {
+      inactiveStores.add(code);
+      saveInactiveStores();
+
+      // Matikan semua webview milik toko ini agar hemat RAM & tidak di-polling
+      ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE'].forEach((tab) => {
+        const key = `${code}:${tab}`;
+        const rec = views.get(key);
+        if (rec) {
+          clearTimeout(rec.watchdogTimer);
+          try { rec.layer.remove(); } catch (_) {}
+          views.delete(key);
+        }
+      });
+
+      // Reset metadata & matikan AI untuk toko inaktif
+      const m = ensureMeta(code);
+      m.orderState = 'idle'; m.chatState = 'idle'; m.returnState = 'idle';
+      m.massShipState = 'idle'; m.productState = 'idle'; m.marketingState = 'idle'; m.performanceState = 'idle';
+      m.toshipCount = 0; m.unreadChatCount = 0; m.unreadMsgCount = 0; m.returnPendingCount = 0;
+      m.orders = []; m.chats = []; m.returns = []; m.products = []; m.instantAlert = '';
+      if (typeof getGeminiStoreCfg === 'function') {
+        const aiCfg = getGeminiStoreCfg(code);
+        if (aiCfg.enabled) {
+          aiCfg.enabled = false;
+          saveGeminiConfigs();
+        }
+      }
+
+      if (selectedStore === code) selectedStore = 'ALL';
+      if (unifiedActiveChat && unifiedActiveChat.store === code) unifiedActiveChat = null;
+
+      updateRamButton();
+      updateLayoutState();
+      renderSidebar();
+      if (isUnifiedOrderActive()) renderUnifiedOrders(true);
+      if (isUnifiedChatActive()) renderUnifiedChatList(true);
+      if (isUnifiedReturnActive()) renderUnifiedReturns(true);
+      if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
+      if (isUnifiedProductActive()) renderUnifiedProducts(true);
+      if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      showToast(`Toko ${code} DINONAKTIFKAN (inaktif & dibersihkan dari RAM).`);
+    }
+  }
+
   function saveStores() {
     localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(stores));
   }
@@ -2822,7 +2947,7 @@
   }
 
   function createWebview(store, tab) {
-    if (!URLS[tab] || !isFeatureVisible(tab)) return null;
+    if (!URLS[tab] || !isFeatureVisible(tab) || !isStoreActive(store)) return null;
     const key = `${store}:${tab}`;
     if (views.has(key)) return views.get(key);
 
@@ -2906,7 +3031,7 @@
   // Muat 1 jenis tab untuk SEMUA lapak secara bertahap (anti-stuck & tanpa harus klik satu-satu)
   function bootTabForAllStores(tab, forceReload = false) {
     if (!isFeatureVisible(tab)) return;
-    stores.forEach((code, idx) => {
+    getActiveStores().forEach((code, idx) => {
       setTimeout(() => {
         const key = `${code}:${tab}`;
         const existing = views.get(key);
@@ -3012,6 +3137,10 @@
   }
 
   function selectStore(code, preferredTab = null) {
+    if (code !== 'ALL' && !isStoreActive(code)) {
+      showToast(`Toko ${code} sedang NONAKTIF. Geser switch ke kanan (hijau) untuk mengaktifkan.`);
+      return;
+    }
     selectedStore = code;
     if (preferredTab) {
       activeTab = isFeatureVisible(preferredTab) ? preferredTab : getFirstVisibleTab();
@@ -4690,20 +4819,25 @@
         grandUnreadMsgs += m.unreadMsgCount || 0;
       }
 
-      const isAct = !isLocalMode && selectedStore === code;
-      const st = getConsolidatedStoreStatus(m);
-      const stLabel = st === 'loaded' ? 'Siap' : (st === 'login' ? 'Perlu Login' : (st === 'loading' ? 'Memuat...' : 'Idle'));
+      const storeOn = isStoreActive(code);
+      const isAct = storeOn && !isLocalMode && selectedStore === code;
+      const st = storeOn ? getConsolidatedStoreStatus(m) : 'idle';
+      const stLabel = !storeOn ? 'Inaktif' : (st === 'loaded' ? 'Siap' : (st === 'login' ? 'Perlu Login' : (st === 'loading' ? 'Memuat...' : 'Idle')));
       const tooltip = `${code} (${stLabel})`;
       const chatTip = `${m.unreadChatCount || 0} chat belum dibaca (${m.unreadMsgCount || 0} pesan)`;
       const targetInfo = (aiApiConfig.targetUsernames || '').trim() ? `Khusus: ${aiApiConfig.targetUsernames.trim()}` : 'Semua Belum Dibalas';
-      const aiTip = aiCfg.enabled
-        ? `AI Gemini AKTIF untuk ${code} (${targetInfo}) — Klik untuk matikan`
-        : `AI Gemini NONAKTIF untuk ${code} — Klik untuk aktifkan`;
+      const aiTip = !storeOn
+        ? `Toko ${code} sedang Inaktif`
+        : (aiCfg.enabled
+            ? `AI Gemini AKTIF untuk ${code} (${targetInfo}) — Klik untuk matikan`
+            : `AI Gemini NONAKTIF untuk ${code} — Klik untuk aktifkan`);
+      const powerTip = storeOn ? `Toko ${code} AKTIF — Klik untuk nonaktifkan` : `Toko ${code} INAKTIF — Klik untuk aktifkan`;
 
       return `
-        <div class="store-item ${isAct ? 'active' : ''}" title="${esc(tooltip)}" onclick="selectStore('${code}')">
+        <div class="store-item ${isAct ? 'active' : ''} ${storeOn ? '' : 'inactive'}" title="${esc(tooltip)}" onclick="selectStore('${code}')">
           <div class="st-left">
-            ${showAi ? `<button class="st-ai-btn ${aiCfg.enabled ? 'on' : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>` : ''}
+            ${showAi ? `<button class="st-ai-btn ${storeOn && aiCfg.enabled ? 'on' : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>` : ''}
+            <button type="button" class="st-power-switch ${storeOn ? 'on' : ''}" title="${esc(powerTip)}" onclick="toggleStoreActive(event, '${code}')"></button>
             <span class="st-dot-single ${st}"></span>
             ${STORE_LOGOS[code]
               ? `<img class="st-logo" src="${STORE_LOGOS[code]}" alt="${esc(code)}">`
@@ -6442,6 +6576,7 @@
     }
     stores.forEach((code) => {
       const cfg = getGeminiStoreCfg(code);
+      if (enable && !isStoreActive(code)) { cfg.enabled = false; return; }
       cfg.enabled = Boolean(enable);
       if (enable) createWebview(code, 'CHAT');
     });
@@ -6617,6 +6752,10 @@
 
   function toggleStoreGemini(e, code) {
     if (e) e.stopPropagation();
+    if (!isStoreActive(code)) {
+      showToast(`Aktifkan dulu toko ${code} (switch hijau) sebelum menyalakan AI.`);
+      return;
+    }
     const cfg = getGeminiStoreCfg(code);
     if (!cfg.enabled) {
       if (!String(aiApiConfig.apiKey || '').trim()) {
@@ -8150,7 +8289,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.27', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.8.28', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

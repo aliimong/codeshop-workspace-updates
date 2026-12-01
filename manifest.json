@@ -1,9 +1,9 @@
 {
-  "version": "1.8.27",
+  "version": "1.8.28",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4a89dd10cd18e1d59bdfc03d21fa373d0e94606cdc5b092e62fe4b58b171ca66",
-  "notes": "Hapus hardcode API Key (input manual lokal), Mode Ringan CSS Stripping di webview Shopee, built-in Copy Data Penjualan (ex-Tampermonkey) di Rincian Pesanan, dropdown filter Chat (Semua/Belum Dibaca/Belum Dibalas/Sudah Dibalas), serta urutkan Pesanan Gabungan berdasarkan waktu pesanan masuk",
-  "releasedAt": "01 Des 2026 10:55 WIB",
+  "sha256": "1455e6708d444458551b7f37e05312fe84a840a3d4b230ece2feea929a91eeb3",
+  "notes": "Tambah switch ON/OFF (hijau/abu-abu) di sebelah kanan tombol AI untuk mengaktifkan/menonaktifkan toko secara individual beserta efek logo abu-abu & pembersihan RAM otomatis",
+  "releasedAt": "01 Des 2026 12:10 WIB",
   "installerUrl": ""
 }
