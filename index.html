@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.1</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.2</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -22,9 +22,37 @@
 
   /* ===== SIDEBAR KIRI ===== */
   #sidebar {
-    width: 248px; background: var(--panel); border-right: 1px solid var(--border);
-    padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+    width: 266px; background: var(--panel); border-right: 1px solid var(--border);
+    padding: 14px 11px 12px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
   }
+  .sb-plat-filter {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    background: #f1f5f9; padding: 2.5px; border-radius: 7px;
+  }
+  .sb-pf-btn {
+    border: none; background: transparent; color: #64748b;
+    font-size: 10.6px; font-weight: 700; padding: 4px 2px; border-radius: 5px;
+    cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  }
+  .sb-pf-btn:hover { color: var(--text); }
+  .sb-pf-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,0.1); }
+  .st-plat-icon {
+    width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; display: inline-block;
+  }
+  .uc-plat-icon {
+    width: 13px; height: 13px; object-fit: contain; flex-shrink: 0; vertical-align: -2px; margin-right: 3px;
+  }
+  .tt-quick-bar {
+    display: none; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 7px;
+    padding: 5.5px 10px; font-size: 11.8px; color: #166534;
+  }
+  .tt-quick-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2.5px 8px; border-radius: 99px; border: 1px solid #86efac;
+    background: #fff; color: #15803d; font-size: 11.2px; font-weight: 700; cursor: pointer;
+  }
+  .tt-quick-chip:hover { background: #16a34a; color: #fff; border-color: #16a34a; }
   .sb-header { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 6px; }
   .sb-title { font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
   .btn-add-store {
@@ -945,12 +973,15 @@
     transform: translateX(13px);
   }
   .store-item.inactive {
-    opacity: 0.62;
+    opacity: 0.68;
   }
   .store-item.inactive .st-logo,
   .store-item.inactive .st-logo-fallback {
-    filter: grayscale(100%);
-    opacity: 0.65;
+    filter: grayscale(70%);
+    opacity: 0.72;
+  }
+  .store-item.inactive .st-plat-icon {
+    opacity: 0.82;
   }
   .store-item.inactive .st-dot-single {
     background: #cbd5e1 !important;
@@ -1534,6 +1565,12 @@
     <button id="btnRefreshOpsSidebar" class="btn-load-all" title="Muat / Refresh Pesanan, Pengembalian & Pengiriman Massal semua lapak sekaligus" onclick="refreshAllNonChatModules()">Refresh Ops</button>
   </div>
 
+  <div class="sb-plat-filter" title="Filter tampilan daftar lapak di sidebar">
+    <button id="sbPfAll" class="sb-pf-btn active" onclick="setSidebarPlatformFilter('ALL')">Semua</button>
+    <button id="sbPfShopee" class="sb-pf-btn" onclick="setSidebarPlatformFilter('SHOPEE')">Shopee</button>
+    <button id="sbPfTiktok" class="sb-pf-btn" onclick="setSidebarPlatformFilter('TIKTOK')">Tokped/TT</button>
+  </div>
+
   <div id="storeList"></div>
 
   <!-- Seksi Alat Lokal (Terpisah dari tab marketplace atas) -->
@@ -1560,7 +1597,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.1</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.2</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1621,6 +1658,7 @@
     <div id="unifiedOrdersView" class="unified-full-view">
       <div class="uo-top">
         <div id="uoLoginNotice" class="login-notice-bar"></div>
+        <div id="uoTiktokQuickBar" class="tt-quick-bar"></div>
 
         <div id="uoInstantBanner">
           <span id="uoInstantText"></span>
@@ -1699,6 +1737,7 @@
     <div id="unifiedReturnsView" class="unified-full-view">
       <div class="uo-top">
         <div id="urLoginNotice" class="login-notice-bar"></div>
+        <div id="urTiktokQuickBar" class="tt-quick-bar"></div>
         <div class="l1-tabs" id="urCaseTabsBar"></div>
         <div class="flow-tabs" id="urFlowTabsBar"></div>
         <div class="subfilters-wrap" id="urQuickFiltersWrap" style="display:none;"></div>
@@ -1787,6 +1826,7 @@
     <div id="unifiedProductsView" class="unified-full-view">
       <div class="uo-top">
         <div id="upLoginNotice" class="login-notice-bar"></div>
+        <div id="upTiktokQuickBar" class="tt-quick-bar"></div>
         <div class="l1-tabs" id="upTabsBar"></div>
 
         <div class="shopee-filter-row">
@@ -2298,7 +2338,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.1</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.2</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2340,7 +2380,15 @@
       <div class="gh-field">
         <label for="addStoreCodeInput">Kode Lapak (huruf/angka tanpa spasi)</label>
         <input type="text" id="addStoreCodeInput" placeholder="contoh: MDN, MKS, SMG, CI" onkeydown="if(event.key==='Enter') submitAddStoreModal()">
-        <span class="gh-hint">Sesi login Shopee lapak baru tersimpan terpisah secara otomatis.</span>
+      </div>
+      <div class="gh-field">
+        <label for="addStorePlatformSelect">Platform Marketplace</label>
+        <select id="addStorePlatformSelect" class="sf-select" style="width:100%;">
+          <option value="BOTH">Keduanya (Shopee + Tokopedia/TikTok Shop)</option>
+          <option value="SHOPEE">Shopee Saja</option>
+          <option value="TIKTOK">Tokopedia / TikTok Shop Saja</option>
+        </select>
+        <span class="gh-hint">Sesi login Shopee &amp; Tokopedia/TikTok Shop tersimpan terpisah per cabang secara otomatis.</span>
       </div>
     </div>
     <div class="gh-modal-foot">
@@ -2478,6 +2526,81 @@
     MARKETING: 'https://seller.shopee.co.id/portal/marketing',
     PERFORMANCE: 'https://seller.shopee.co.id/datacenter/overview?ADTAG=sidebar'
   };
+
+
+  // ===== v2.9.2: MULTI-PLATFORM (SHOPEE + TOKOPEDIA / TIKTOK SHOP) =====
+  const PLATFORM_LOGOS = {
+    SHOPEE: "data:image/png;base64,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",
+    TIKTOK: "data:image/png;base64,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"
+  };
+
+  const TIKTOK_URLS = {
+    ORDER: 'https://seller-id.tokopedia.com/order',
+    CHAT: 'https://seller-id.tokopedia.com/chat',
+    RETURN: 'https://seller-id.tokopedia.com/order/return',
+    MASS_SHIP: 'https://seller-id.tokopedia.com/order/shipping',
+    PRODUCT: 'https://seller-id.tokopedia.com/product/manage',
+    MARKETING: 'https://seller-id.tokopedia.com/promotion',
+    PERFORMANCE: 'https://seller-id.tokopedia.com/compass/data-overview'
+  };
+
+  function isTikTokStore(code) {
+    return String(code || '').startsWith('TK_');
+  }
+
+  function getStorePlatform(code) {
+    return isTikTokStore(code) ? 'TIKTOK' : 'SHOPEE';
+  }
+
+  function getStoreBaseCode(code) {
+    return String(code || '').replace(/^TK_/i, '');
+  }
+
+  function getStoreDisplayCode(code) {
+    return getStoreBaseCode(code);
+  }
+
+  function getStoreLabel(code) {
+    return isTikTokStore(code) ? `${getStoreBaseCode(code)} (TT)` : String(code || '');
+  }
+
+  function getStorePlatformName(code) {
+    return isTikTokStore(code) ? 'Tokopedia / TikTok Shop' : 'Shopee';
+  }
+
+  function getStoreLogo(code) {
+    return STORE_LOGOS[getStoreBaseCode(code)] || '';
+  }
+
+  function getPlatformLogo(code) {
+    return isTikTokStore(code) ? PLATFORM_LOGOS.TIKTOK : PLATFORM_LOGOS.SHOPEE;
+  }
+
+  function getStoreUrl(code, tab) {
+    return isTikTokStore(code) ? (TIKTOK_URLS[tab] || '') : (URLS[tab] || '');
+  }
+
+  function getStorePartition(code) {
+    return isTikTokStore(code) ? `persist:tiktok_${getStoreBaseCode(code)}` : `persist:shopee_${code}`;
+  }
+
+  function isLoginUrl(url, platform = 'SHOPEE') {
+    const u = String(url || '').toLowerCase();
+    if (!u) return false;
+    if (platform === 'TIKTOK') {
+      return u.includes('/account/login') || u.includes('/login') || u.includes('/signin') || u.includes('/passport');
+    }
+    return u.includes('/account/signin') || u.includes('/login');
+  }
+
+  let sidebarPlatformFilter = 'ALL';
+  function setSidebarPlatformFilter(mode) {
+    sidebarPlatformFilter = mode || 'ALL';
+    document.getElementById('sbPfAll')?.classList.toggle('active', sidebarPlatformFilter === 'ALL');
+    document.getElementById('sbPfShopee')?.classList.toggle('active', sidebarPlatformFilter === 'SHOPEE');
+    document.getElementById('sbPfTiktok')?.classList.toggle('active', sidebarPlatformFilter === 'TIKTOK');
+    renderSidebar();
+  }
 
   const TAB_LABELS = {
     ORDER: 'Pesanan',
@@ -2682,19 +2805,51 @@
     return fallback;
   }
 
+  const STORAGE_TIKTOK_MIGRATED_KEY = 'CODESHOP_TIKTOK_PAIRED_MIGRATED_V292';
+  let _newlyMigratedTikTokStores = [];
   let stores = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_STORES_KEY) || 'null');
-      if (Array.isArray(saved) && saved.length) {
-        let changed = false;
+      let saved = JSON.parse(localStorage.getItem(STORAGE_STORES_KEY) || 'null');
+      if (!Array.isArray(saved) || !saved.length) {
+        saved = [...DEFAULT_STORES];
+      } else {
         DEFAULT_STORES.forEach((st) => {
-          if (!saved.includes(st)) { saved.push(st); changed = true; }
+          if (!saved.includes(st)) saved.push(st);
         });
-        if (changed) localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(saved));
-        return saved;
       }
-      return [...DEFAULT_STORES];
-    } catch { return [...DEFAULT_STORES]; }
+
+      // Migrasi 1x untuk v2.9.2: pasangkan setiap cabang Shopee dengan lapak Tokopedia/TikTok (TK_*) tepat di bawahnya
+      if (!localStorage.getItem(STORAGE_TIKTOK_MIGRATED_KEY)) {
+        const paired = [];
+        const seen = new Set();
+        saved.forEach((code) => {
+          if (seen.has(code)) return;
+          seen.add(code);
+          paired.push(code);
+          if (!code.startsWith('TK_')) {
+            const tkCode = `TK_${code}`;
+            if (!seen.has(tkCode)) {
+              seen.add(tkCode);
+              paired.push(tkCode);
+              if (!saved.includes(tkCode)) _newlyMigratedTikTokStores.push(tkCode);
+            }
+          }
+        });
+        saved = paired;
+        localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(saved));
+        localStorage.setItem(STORAGE_TIKTOK_MIGRATED_KEY, '1');
+      }
+      return saved;
+    } catch {
+      const fallback = [];
+      DEFAULT_STORES.forEach((st) => {
+        fallback.push(st);
+        const tk = `TK_${st}`;
+        fallback.push(tk);
+        _newlyMigratedTikTokStores.push(tk);
+      });
+      return fallback;
+    }
   })();
 
   let orderHistory = loadJsonSafe(orderHistoryPath, {});
@@ -2789,10 +2944,16 @@
 
   const STORAGE_INACTIVE_STORES_KEY = 'CODESHOP_INACTIVE_STORES_V1';
   let inactiveStores = (() => {
+    let set = new Set();
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_INACTIVE_STORES_KEY) || '[]');
-      return new Set(Array.isArray(saved) ? saved : []);
-    } catch { return new Set(); }
+      if (Array.isArray(saved)) set = new Set(saved);
+    } catch (_) {}
+    if (_newlyMigratedTikTokStores.length > 0) {
+      _newlyMigratedTikTokStores.forEach((tk) => set.add(tk));
+      try { localStorage.setItem(STORAGE_INACTIVE_STORES_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+    }
+    return set;
   })();
 
   function saveInactiveStores() {
@@ -2939,9 +3100,10 @@
   }
 
   function getStoreColor(code) {
-    if (STORE_COLORS[code]) return STORE_COLORS[code];
+    const base = getStoreBaseCode(code);
+    if (STORE_COLORS[base]) return STORE_COLORS[base];
     let hash = 0;
-    for (let i = 0; i < code.length; i++) hash = code.charCodeAt(i) + ((hash << 5) - hash);
+    for (let i = 0; i < base.length; i++) hash = base.charCodeAt(i) + ((hash << 5) - hash);
     const palette = ['#0f766e', '#b45309', '#be123c', '#1d4ed8', '#6d28d9', '#374151'];
     return palette[Math.abs(hash) % palette.length];
   }
@@ -3005,9 +3167,9 @@
   }
 
   function applyUnifiedClassToWebview(rec, enable) {
-    if (!rec || !rec.ready) return;
+    if (!rec || !rec.ready || rec.platform === 'TIKTOK') return;
     const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
-    const onLogin = url.includes('/account/signin') || url.includes('/login');
+    const onLogin = isLoginUrl(url, 'SHOPEE');
     const shouldHide = Boolean(enable && !onLogin && !showNativeListInUnified);
     const safeCss = JSON.stringify(UNIFIED_INJECT_CSS);
     rec.webview.executeJavaScript(`(() => {
@@ -3028,7 +3190,7 @@
     record.watchdogTimer = setTimeout(async () => {
       if (!record.ready || record.blankRetries >= 2) return;
       const url = (() => { try { return record.webview.getURL() || ''; } catch { return ''; } })();
-      if (!url || url.includes('/account/signin') || url.includes('/login')) return;
+      if (!url || isLoginUrl(url, record.platform || 'SHOPEE')) return;
 
       try {
         const textLen = await record.webview.executeJavaScript(
@@ -3046,10 +3208,12 @@
   }
 
   function createWebview(store, tab) {
-    if (!URLS[tab] || !isFeatureVisible(tab) || !isStoreActive(store)) return null;
+    const targetUrl = getStoreUrl(store, tab);
+    if (!targetUrl || !isFeatureVisible(tab) || !isStoreActive(store)) return null;
     const key = `${store}:${tab}`;
     if (views.has(key)) return views.get(key);
 
+    const platform = getStorePlatform(store);
     setTabState(store, tab, 'loading');
 
     const layer = document.createElement('div');
@@ -3057,13 +3221,13 @@
     layer.dataset.key = key;
 
     const wv = document.createElement('webview');
-    wv.setAttribute('partition', `persist:shopee_${store}`);
+    wv.setAttribute('partition', getStorePartition(store));
     wv.setAttribute('useragent', CHROME_UA);
     wv.setAttribute('allowpopups', '');
     wv.setAttribute('webpreferences', (tab === 'CHAT' || tab === 'ORDER') ? 'backgroundThrottling=no, contextIsolation=yes' : 'contextIsolation=yes');
-    wv.src = URLS[tab];
+    wv.src = targetUrl;
 
-    const record = { layer, webview: wv, ready: false, cssInjected: false, blankRetries: 0, watchdogTimer: null, massShipAutoSwitched: false };
+    const record = { layer, webview: wv, platform, ready: false, cssInjected: false, blankRetries: 0, watchdogTimer: null, massShipAutoSwitched: false };
 
     const syncReadyState = async () => {
       record.ready = true;
@@ -3074,29 +3238,32 @@
       }
 
       const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
-      const onLogin = url.includes('/account/signin') || url.includes('/login');
-      if (tab === 'ORDER' && !onLogin) {
-        injectShopeeCopyInvoiceScript(wv);
-      }
+      const onLogin = isLoginUrl(url, platform);
 
-      if (tab === 'CHAT') {
-        if (!record.cssInjected) {
-          try { await wv.insertCSS(UNIFIED_INJECT_CSS); record.cssInjected = true; } catch (_) {}
+      if (platform === 'SHOPEE') {
+        if (tab === 'ORDER' && !onLogin) {
+          injectShopeeCopyInvoiceScript(wv);
         }
-        applyUnifiedClassToWebview(record, isUnifiedChatActive());
-        if (!onLogin) {
-          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 900);
-          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 2400);
+
+        if (tab === 'CHAT') {
+          if (!record.cssInjected) {
+            try { await wv.insertCSS(UNIFIED_INJECT_CSS); record.cssInjected = true; } catch (_) {}
+          }
+          applyUnifiedClassToWebview(record, isUnifiedChatActive());
+          if (!onLogin) {
+            setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 900);
+            setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 2400);
+          }
+        } else if (tab === 'MASS_SHIP' && !onLogin && !record.massShipAutoSwitched && url.includes('mass_shipment_tab=201')) {
+          record.massShipAutoSwitched = true;
+          setTimeout(() => {
+            wv.executeJavaScript(`(() => {
+              const el = Array.from(document.querySelectorAll('.eds-tabs__nav-tab, [role="tab"], a, div, span'))
+                .find((n) => n.children.length <= 1 && (n.textContent || '').trim() === 'Buat Dokumen');
+              if (el) el.click();
+            })()`, false).catch(() => {});
+          }, 700);
         }
-      } else if (tab === 'MASS_SHIP' && !onLogin && !record.massShipAutoSwitched && url.includes('mass_shipment_tab=201')) {
-        record.massShipAutoSwitched = true;
-        setTimeout(() => {
-          wv.executeJavaScript(`(() => {
-            const el = Array.from(document.querySelectorAll('.eds-tabs__nav-tab, [role="tab"], a, div, span'))
-              .find((n) => n.children.length <= 1 && (n.textContent || '').trim() === 'Buat Dokumen');
-            if (el) el.click();
-          })()`, false).catch(() => {});
-        }, 700);
       }
 
       setTabState(store, tab, onLogin ? 'login' : 'loaded');
@@ -3541,25 +3708,26 @@
 
   function submitAddStoreModal() {
     const inp = document.getElementById('addStoreCodeInput');
+    const platSel = document.getElementById('addStorePlatformSelect');
+    const plat = platSel ? platSel.value : 'BOTH';
     const raw = (inp?.value || '').trim();
-    const code = raw.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-    if (!code) {
+    const baseCode = raw.toUpperCase().replace(/^TK_/i, '').replace(/[^A-Z0-9_-]/g, '');
+    if (!baseCode) {
       showToast('Masukkan kode lapak yang valid (huruf/angka).');
       inp?.focus();
       return;
     }
     closeAddStoreModal();
-    if (!stores.includes(code)) {
-      stores.push(code);
-      saveStores();
-    }
-    if (inactiveStores.has(code)) {
-      inactiveStores.delete(code);
-      saveInactiveStores();
-    }
+    const toAdd = plat === 'SHOPEE' ? [baseCode] : (plat === 'TIKTOK' ? [`TK_${baseCode}`] : [baseCode, `TK_${baseCode}`]);
+    toAdd.forEach((c) => {
+      if (!stores.includes(c)) stores.push(c);
+      if (inactiveStores.has(c)) inactiveStores.delete(c);
+    });
+    saveStores();
+    saveInactiveStores();
     populateStoreFilterDropdowns();
-    selectStore(code, activeTab === 'STOCK' || activeTab === 'GEMINI' || activeTab === 'REPORT' ? 'CHAT' : activeTab);
-    showToast(`Lapak "${code}" berhasil ditambahkan.`);
+    selectStore(toAdd[0], activeTab === 'STOCK' || activeTab === 'GEMINI' || activeTab === 'REPORT' ? 'CHAT' : activeTab);
+    showToast(`Lapak "${toAdd.map(getStoreLabel).join(' & ')}" berhasil ditambahkan.`);
   }
 
   function removeStore(e, code) {
@@ -3568,7 +3736,7 @@
       showToast('Minimal harus tersisa 1 lapak.');
       return;
     }
-    openConfirmModal('Hapus Lapak', `Hapus lapak "${code}" dari daftar sidebar?`, 'Hapus Lapak', () => {
+    openConfirmModal('Hapus Lapak', `Hapus lapak "${getStoreLabel(code)}" (${getStorePlatformName(code)}) dari daftar sidebar?`, 'Hapus Lapak', () => {
       executeRemoveStore(code);
     });
   }
@@ -3656,29 +3824,31 @@
     if (isUnifiedMassShipActive()) {
       stores.forEach((c) => {
         const rec = views.get(`${c}:MASS_SHIP`);
-        if (rec) { rec.massShipAutoSwitched = false; rec.webview?.loadURL(URLS.MASS_SHIP); }
+        if (rec) { rec.massShipAutoSwitched = false; rec.webview?.loadURL(getStoreUrl(c, 'MASS_SHIP')); }
       });
       showToast('Kembali ke Buat Dokumen Pengiriman Massal semua lapak...');
       return;
     }
     if (isUnifiedProductActive()) {
-      getOnlineProductStores().forEach((c) => views.get(`${c}:PRODUCT`)?.webview?.loadURL(URLS.PRODUCT));
+      getOnlineProductStores().forEach((c) => views.get(`${c}:PRODUCT`)?.webview?.loadURL(getStoreUrl(c, 'PRODUCT')));
       showToast('Kembali ke halaman awal Kelola Produk semua lapak...');
       return;
     }
     if (isUnifiedExtraActive()) {
       stores.forEach((c) => {
         const rec = views.get(`${c}:${activeTab}`);
-        if (rec) rec.webview?.loadURL(URLS[activeTab]);
+        if (rec) rec.webview?.loadURL(getStoreUrl(c, activeTab));
       });
       showToast(`Kembali ke halaman awal ${TAB_LABELS[activeTab] || activeTab} semua lapak...`);
       return;
     }
     const wv = getActiveWebview();
-    if (wv && URLS[activeTab]) {
-      const rec = views.get(`${selectedStore}:${activeTab}`);
+    const targetStore = selectedStore !== 'ALL' ? selectedStore : (unifiedActiveChat?.store || '');
+    const homeUrl = targetStore ? getStoreUrl(targetStore, activeTab) : URLS[activeTab];
+    if (wv && homeUrl) {
+      const rec = views.get(`${targetStore}:${activeTab}`);
       if (rec && activeTab === 'MASS_SHIP') rec.massShipAutoSwitched = false;
-      wv.loadURL(URLS[activeTab]);
+      wv.loadURL(homeUrl);
     }
   }
   function applyAppZoom() {
@@ -3707,7 +3877,7 @@
       if (!sel) return;
       const cur = sel.value || 'ALL';
       sel.innerHTML = `<option value="ALL">${allLabel}</option>` +
-        list.map((c) => `<option value="${c}">${itemPrefix}${c}</option>`).join('');
+        list.map((c) => `<option value="${c}">${itemPrefix}${getStoreLabel(c)}</option>`).join('');
       if (list.includes(cur)) sel.value = cur;
     };
     fill('uiStoreFilter', 'Semua Lapak', '');
@@ -3725,9 +3895,20 @@
   /* ===========================================================
      MODUL 1: SEMUA PESANAN
      =========================================================== */
+  function renderTiktokQuickBar(elId, tab) {
+    const bar = document.getElementById(elId);
+    if (!bar) return;
+    const activeTk = getActiveStores().filter((c) => isTikTokStore(c));
+    if (!activeTk.length) { bar.style.display = 'none'; return; }
+    bar.style.display = 'flex';
+    bar.innerHTML = `<img class="st-plat-icon" src="${PLATFORM_LOGOS.TIKTOK}" alt="TT"><b>Tokopedia/TikTok Aktif:</b>` +
+      activeTk.map((c) => `<button class="tt-quick-chip" onclick="selectStore('${esc(c)}', '${esc(tab)}')">${esc(getStoreDisplayCode(c))} ↗</button>`).join('');
+  }
+
   function getOnlineOrderStores() {
     const storeFilter = document.getElementById('uoStoreFilter')?.value || 'ALL';
     return getActiveStores().filter((c) => {
+      if (isTikTokStore(c)) return false;
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:ORDER`);
       return Boolean(rec && rec.ready && ensureMeta(c).orderState === 'loaded');
@@ -3893,6 +4074,7 @@
   });
 
   function renderUnifiedOrderControls() {
+    renderTiktokQuickBar('uoTiktokQuickBar', 'ORDER');
     const storeFilter = document.getElementById('uoStoreFilter').value || 'ALL';
     const online = getOnlineOrderStores();
 
@@ -4069,6 +4251,7 @@
   function getOnlineReturnStores() {
     const storeFilter = document.getElementById('urStoreFilter')?.value || 'ALL';
     return getActiveStores().filter((c) => {
+      if (isTikTokStore(c)) return false;
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:RETURN`);
       return Boolean(rec && rec.ready && ensureMeta(c).returnState === 'loaded');
@@ -4200,6 +4383,7 @@
   });
 
   function renderUnifiedReturnControls() {
+    renderTiktokQuickBar('urTiktokQuickBar', 'RETURN');
     const storeFilter = document.getElementById('urStoreFilter').value || 'ALL';
     const online = getOnlineReturnStores();
 
@@ -4537,11 +4721,12 @@
         <div class="ms-card ${hasUrgent ? 'has-urgent' : ''}">
           <div class="ms-head">
             <div class="ms-head-left">
-              <span class="store-tag" style="background:${color}; margin:0;">${esc(code)}</span>
+              <img class="st-plat-icon" src="${getPlatformLogo(code)}" alt="">
+              <span class="store-tag" style="background:${color}; margin:0;">${esc(getStoreLabel(code))}</span>
               ${ms.gudang ? `<span class="ms-gudang">Gudang: ${esc(ms.gudang)}</span>` : ''}
               ${statusPill}
             </div>
-            <button class="oc-btn-primary" onclick="selectStore('${esc(code)}', 'MASS_SHIP')">Buka Massal ${esc(code)} ↗</button>
+            <button class="oc-btn-primary" onclick="selectStore('${esc(code)}', 'MASS_SHIP')">Buka Massal ${esc(getStoreLabel(code))} ↗</button>
           </div>
 
           <div class="ms-metrics">
@@ -4670,7 +4855,7 @@
     const targetSection = mode === 'REPLIED' ? 'Dibalas' : (mode === 'UNREPLIED' ? 'Belum Dibalas' : (mode === 'UNREAD' ? 'Belum Dibaca' : 'Semua'));
     const safeSec = JSON.stringify(targetSection);
     for (const [key, rec] of views.entries()) {
-      if (!key.endsWith(':CHAT') || !rec.ready) continue;
+      if (!key.endsWith(':CHAT') || !rec.ready || rec.platform === 'TIKTOK') continue;
       rec.webview.executeJavaScript(`(async () => {
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const root = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
@@ -4719,7 +4904,7 @@
 
     const safeName = JSON.stringify(tabName);
     for (const [key, rec] of views.entries()) {
-      if (!key.endsWith(':CHAT') || !rec.ready) continue;
+      if (!key.endsWith(':CHAT') || !rec.ready || rec.platform === 'TIKTOK') continue;
       rec.webview.executeJavaScript(`(() => {
         const list = document.querySelector('[data-cy="webchat-conversation-list"]');
         if (!list) return;
@@ -4745,6 +4930,23 @@
 
     const safeBuyer = JSON.stringify(buyerName);
     try {
+      if (isTikTokStore(store)) {
+        await rec.webview.executeJavaScript(`(() => {
+          const target = String(${safeBuyer}).trim().toLowerCase();
+          const items = Array.from(document.querySelectorAll('[class*="conversation"], [class*="session-item"], [class*="chat-item"], [role="listitem"]'))
+            .filter((el) => el.offsetWidth > 0 && el.offsetHeight >= 40 && el.offsetHeight <= 130);
+          for (const el of items) {
+            const firstLine = ((el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean)[0] || '').toLowerCase();
+            if (firstLine === target || firstLine.includes(target)) {
+              el.click();
+              return true;
+            }
+          }
+          return false;
+        })()`, false);
+        setTimeout(pollAllWebviews, 900);
+        return;
+      }
       const ok = await rec.webview.executeJavaScript(`(() => {
         const cells = document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]');
         for (const cell of cells) {
@@ -4759,7 +4961,7 @@
       })()`, false);
 
       if (!ok) {
-        showToast(`Pembeli "${buyerName}" bergeser di [${store}]. Klik "Panel Asli" untuk mencarinya.`);
+        showToast(`Pembeli "${buyerName}" bergeser di [${getStoreLabel(store)}]. Klik "Panel Asli" untuk mencarinya.`);
       } else {
         setTimeout(pollAllWebviews, 800);
       }
@@ -4819,7 +5021,8 @@
               <div class="uc-avatar" style="width:36px; height:36px;">${avatarHtml}</div>
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; align-items:center; gap:6px;">
-                  <span class="uc-store-tag" style="background:${color};">${esc(c.store)}</span>
+                  <img class="uc-plat-icon" src="${getPlatformLogo(c.store)}" alt="">
+                  <span class="uc-store-tag" style="background:${color};">${esc(getStoreDisplayCode(c.store))}</span>
                   <span style="font-size:13px; font-weight:700; color:#0f172a;">${esc(c.buyerName)}</span>
                   <span style="font-size:11px; color:#94a3b8;">${esc(c.time)}</span>
                   <span class="uc-unread">${esc(c.unreadText || c.unreadNum)}</span>
@@ -4834,7 +5037,7 @@
           <div style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:4px;">Tidak ada antrean chat belum dibaca</div>
           Pilih pembeli di daftar sebelah kiri untuk membuka percakapan asli Shopee.${
             loginStores.length
-              ? `<div style="margin-top:12px;">Lapak belum login: ${loginStores.map((c) => `<button class="ui-ln-btn" style="margin:0 3px; padding:4px 9px; font-size:11.5px;" onclick="selectStore('${c}', 'CHAT')">Login ${c}</button>`).join('')}</div>`
+              ? `<div style="margin-top:12px;">Lapak belum login: ${loginStores.map((c) => `<button class="ui-ln-btn" style="margin:0 3px; padding:4px 9px; font-size:11.5px;" onclick="selectStore('${c}', 'CHAT')">Login ${esc(getStoreLabel(c))}</button>`).join('')}</div>`
               : ''
           }
         </div>`;
@@ -4871,7 +5074,7 @@
         <div class="co-queue-box">
           <div class="co-queue-head">
             <span>Prioritas Balas (${topUnread.length}${unreadItems.length > topUnread.length ? ' dari ' + unreadItems.length : ''})</span>
-            ${loginStores.length ? `<span style="font-weight:500; color:#b45309;">Belum login: ${loginStores.map((c) => `<button class="ui-ln-btn" style="margin-left:3px;" onclick="selectStore('${c}', 'CHAT')">${c}</button>`).join('')}</span>` : ''}
+            ${loginStores.length ? `<span style="font-weight:500; color:#b45309;">Belum login: ${loginStores.map((c) => `<button class="ui-ln-btn" style="margin-left:3px;" onclick="selectStore('${c}', 'CHAT')">${esc(getStoreLabel(c))}</button>`).join('')}</span>` : ''}
           </div>
           ${queueHtml}
         </div>
@@ -4889,7 +5092,7 @@
     if (loginStores.length && loginSig !== uiLoginDismissedSig) {
       loginNotice.style.display = 'flex';
       loginNotice.innerHTML = `<div class="ui-ln-items"><span>Login:</span>` +
-        loginStores.map((c) => `<button class="ui-ln-btn" onclick="selectStore('${c}', 'CHAT')">${c}</button>`).join('') +
+        loginStores.map((c) => `<button class="ui-ln-btn" onclick="selectStore('${c}', 'CHAT')">${esc(getStoreLabel(c))}</button>`).join('') +
         `</div><button class="ui-ln-close" title="Sembunyikan sementara" onclick="dismissUiLoginNotice()">✕</button>`;
     } else {
       loginNotice.style.display = 'none';
@@ -4945,7 +5148,8 @@
           <div class="uc-body">
             <div class="uc-row1">
               <div class="uc-name-wrap">
-                <span class="uc-store-tag" style="background:${color};">${esc(c.store)}</span>
+                <img class="uc-plat-icon" src="${getPlatformLogo(c.store)}" alt="">
+                <span class="uc-store-tag" style="background:${color};">${esc(getStoreDisplayCode(c.store))}</span>
                 <span class="uc-name">${esc(c.buyerName)}</span>
               </div>
               <span class="uc-time">${esc(c.time)}</span>
@@ -5003,29 +5207,44 @@
     const showChat = isFeatureVisible('CHAT');
     const showAi = isFeatureVisible('GEMINI') && showChat;
 
-    box.innerHTML = stores.map((code) => {
+    stores.forEach((code) => {
       const m = ensureMeta(code);
-      const aiCfg = getGeminiStoreCfg(code);
       if (showOrd) grandToship += m.toshipCount || 0;
       if (showRet) grandRet += m.returnPendingCount || 0;
       if (showChat) {
         grandUnreadConvs += m.unreadChatCount || 0;
         grandUnreadMsgs += m.unreadMsgCount || 0;
       }
+    });
+
+    const visibleStores = stores.filter((code) => {
+      if (sidebarPlatformFilter === 'SHOPEE') return !isTikTokStore(code);
+      if (sidebarPlatformFilter === 'TIKTOK') return isTikTokStore(code);
+      return true;
+    });
+
+    box.innerHTML = visibleStores.map((code) => {
+      const m = ensureMeta(code);
+      const aiCfg = getGeminiStoreCfg(code);
+      const platName = getStorePlatformName(code);
+      const dispCode = getStoreDisplayCode(code);
+      const storeLabel = getStoreLabel(code);
+      const branchLogo = getStoreLogo(code);
+      const platLogo = getPlatformLogo(code);
 
       const storeOn = isStoreActive(code);
       const isAct = storeOn && !isLocalMode && selectedStore === code;
       const st = storeOn ? getConsolidatedStoreStatus(m) : 'idle';
       const stLabel = !storeOn ? 'Inaktif' : (st === 'loaded' ? 'Siap' : (st === 'login' ? 'Perlu Login' : (st === 'loading' ? 'Memuat...' : 'Idle')));
-      const tooltip = `${code} (${stLabel})`;
+      const tooltip = `${dispCode} • ${platName} (${stLabel})`;
       const chatTip = `${m.unreadChatCount || 0} chat belum dibaca (${m.unreadMsgCount || 0} pesan)`;
       const targetInfo = (aiApiConfig.targetUsernames || '').trim() ? `Khusus: ${aiApiConfig.targetUsernames.trim()}` : 'Semua Belum Dibalas';
       const aiTip = !storeOn
-        ? `Toko ${code} sedang Inaktif`
+        ? `Toko ${storeLabel} sedang Inaktif`
         : (aiCfg.enabled
-            ? `AI Gemini AKTIF untuk ${code} (${targetInfo}) — Klik untuk matikan`
-            : `AI Gemini NONAKTIF untuk ${code} — Klik untuk aktifkan`);
-      const powerTip = storeOn ? `Toko ${code} AKTIF — Klik untuk nonaktifkan` : `Toko ${code} INAKTIF — Klik untuk aktifkan`;
+            ? `AI Gemini AKTIF untuk ${storeLabel} (${targetInfo}) — Klik untuk matikan`
+            : `AI Gemini NONAKTIF untuk ${storeLabel} — Klik untuk aktifkan`);
+      const powerTip = storeOn ? `${storeLabel} (${platName}) AKTIF — Klik untuk nonaktifkan` : `${storeLabel} (${platName}) INAKTIF — Klik untuk aktifkan`;
 
       return `
         <div class="store-item ${isAct ? 'active' : ''} ${storeOn ? '' : 'inactive'}" title="${esc(tooltip)}" onclick="selectStore('${code}')">
@@ -5033,16 +5252,17 @@
             ${showAi ? `<button class="st-ai-btn ${storeOn && aiCfg.enabled ? 'on' : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>` : ''}
             <button type="button" class="st-power-switch ${storeOn ? 'on' : ''}" title="${esc(powerTip)}" onclick="toggleStoreActive(event, '${code}')"></button>
             <span class="st-dot-single ${st}"></span>
-            ${STORE_LOGOS[code]
-              ? `<img class="st-logo" src="${STORE_LOGOS[code]}" alt="${esc(code)}">`
-              : `<span class="st-logo-fallback" style="background:${getStoreColor(code)};">${esc(code.slice(0, 2))}</span>`}
-            <span class="st-code-lbl">${code}</span>
+            <img class="st-plat-icon" src="${platLogo}" alt="${esc(platName)}" title="${esc(platName)}">
+            ${branchLogo
+              ? `<img class="st-logo" src="${branchLogo}" alt="${esc(dispCode)}">`
+              : `<span class="st-logo-fallback" style="background:${getStoreColor(code)};">${esc(dispCode.slice(0, 2))}</span>`}
+            <span class="st-code-lbl">${esc(dispCode)}</span>
           </div>
           <div class="st-badges">
             ${showOrd && m.toshipCount > 0 ? `<span class="st-badge ord" title="${m.toshipCount} Pesanan Perlu Dikirim">${m.toshipCount}</span>` : ''}
             ${showRet && m.returnPendingCount > 0 ? `<span class="st-badge ret" title="${m.returnPendingCount} Pengembalian Perlu Dicek">${m.returnPendingCount}</span>` : ''}
             ${showChat && m.unreadChatCount > 0 ? `<span class="st-badge chat" title="${esc(chatTip)}">${m.unreadChatCount}</span>` : ''}
-            ${showAi ? `<button class="st-gear" title="Pengaturan AI Gemini ${code}" onclick="openGeminiConfigFromSidebar(event, '${code}')">⚙</button>` : ''}
+            ${showAi ? `<button class="st-gear" title="Pengaturan AI Gemini ${esc(storeLabel)}" onclick="openGeminiConfigFromSidebar(event, '${code}')">⚙</button>` : ''}
             <button class="st-del" title="Hapus lapak" onclick="removeStore(event, '${code}')">✕</button>
           </div>
         </div>
@@ -5076,12 +5296,67 @@
     const [store, tab] = key.split(':');
     if (!isFeatureVisible(tab)) return false;
     const m = ensureMeta(store);
+    const platform = getStorePlatform(store);
     const nowStr = new Date().toLocaleString('id-ID');
     let historyChanged = false;
 
     const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
-    const onLogin = url.includes('/account/signin') || url.includes('/login');
+    const onLogin = isLoginUrl(url, platform);
     setTabState(store, tab, onLogin ? 'login' : 'loaded');
+
+    if (platform === 'TIKTOK') {
+      if (onLogin) return false;
+      if (tab === 'CHAT') {
+        try {
+          const ttRes = await rec.webview.executeJavaScript(`(() => {
+            const seen = new Set();
+            const chats = [];
+            let unreadTotal = 0;
+            const listRoot = document.querySelector('[class*="conversation-list"], [class*="session-list"], [class*="chat-list"], aside') || document.body;
+            const candidates = Array.from(listRoot.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
+              .filter((el) => {
+                const r = el.getBoundingClientRect();
+                return r.width >= 150 && r.width <= 460 && r.height >= 44 && r.height <= 125;
+              });
+            for (const cell of candidates) {
+              const lines = (cell.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean);
+              if (lines.length < 1) continue;
+              const badgeEl = cell.querySelector('[class*="badge"], [class*="unread"], [class*="count"], sup');
+              const badgeTxt = (badgeEl?.textContent || '').trim();
+              let unreadNum = 0, unreadText = '';
+              if (/^\\d+\\+?$/.test(badgeTxt) && parseInt(badgeTxt, 10) > 0) {
+                unreadNum = parseInt(badgeTxt, 10) || 1;
+                unreadText = badgeTxt;
+                unreadTotal += unreadNum;
+              }
+              const cleanLines = lines.filter((l) => l !== badgeTxt);
+              const buyerName = (cleanLines[0] || '').slice(0, 60);
+              if (!buyerName || seen.has(buyerName)) continue;
+              seen.add(buyerName);
+              let time = '';
+              let lastMsg = '';
+              for (let i = 1; i < cleanLines.length; i++) {
+                if (!time && (/^\\d{1,2}:\\d{2}$/.test(cleanLines[i]) || /^\\d{1,2}\\/\\d{1,2}/.test(cleanLines[i]) || /kemarin|yesterday/i.test(cleanLines[i]))) {
+                  time = cleanLines[i];
+                } else if (!lastMsg) {
+                  lastMsg = cleanLines[i];
+                }
+              }
+              const avatar = cell.querySelector('img')?.getAttribute('src') || '';
+              chats.push({ buyerName, avatar, lastMsg: lastMsg || '(Chat Tokopedia/TikTok)', time, unreadNum, unreadText });
+              if (chats.length >= 40) break;
+            }
+            return { chats, unreadTotal };
+          })()`, false);
+          if (ttRes && Array.isArray(ttRes.chats)) {
+            m.chats = ttRes.chats;
+            m.unreadChatCount = ttRes.chats.filter((c) => c.unreadNum > 0).length;
+            m.unreadMsgCount = ttRes.unreadTotal || 0;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
 
     if (tab === 'CHAT') {
       applyUnifiedClassToWebview(rec, isUnifiedChatActive());
@@ -6527,11 +6802,12 @@
     const avEl = document.getElementById('gmSimAvatar');
     if (nameEl) nameEl.innerText = 'Simulasi Asisten AI Chat';
     if (avEl) {
-      if (STORE_LOGOS[gmSelectedStore]) {
-        avEl.innerHTML = `<img src="${STORE_LOGOS[gmSelectedStore]}" alt="">`;
+      const simLogo = getStoreLogo(gmSelectedStore);
+      if (simLogo) {
+        avEl.innerHTML = `<img src="${simLogo}" alt="">`;
       } else {
         avEl.style.background = getStoreColor(gmSelectedStore || 'CSB');
-        avEl.innerText = (gmSelectedStore || 'CS').slice(0, 2);
+        avEl.innerText = getStoreDisplayCode(gmSelectedStore || 'CS').slice(0, 2);
       }
     }
     if (!box) return;
@@ -7481,7 +7757,8 @@
     const runToken = aiForceStopToken;
     const isAborted = () => (runToken !== aiForceStopToken) || !getGeminiStoreCfg(store).enabled || aiPaused;
     const buyerName = buyerObj.buyerName;
-    const tagLabel = `[${store}] ${buyerName}`;
+    const platform = getStorePlatform(store);
+    const tagLabel = `[${getStoreLabel(store)}] ${buyerName}`;
     const sig = `${buyerObj.buyerName}|${buyerObj.unreadNum}|${buyerObj.lastMsg}|${buyerObj.time}`;
     const processedKey = `${store}:${buyerName}`;
     const chatRec = views.get(`${store}:CHAT`);
@@ -7518,18 +7795,29 @@
     }
 
     const safeBuyer = JSON.stringify(buyerName);
-    const clicked = await chatRec.webview.executeJavaScript(`(() => {
-      const cells = document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]');
-      for (const cell of cells) {
-        const nameEl = cell.querySelector('[data-cy="webchat-conversation-cell-name"]');
-        const name = (nameEl?.getAttribute('title') || nameEl?.textContent || '').trim();
-        if (name === ${safeBuyer}) {
-          cell.click();
-          return true;
-        }
-      }
-      return false;
-    })()`, false);
+    const clicked = platform === 'TIKTOK'
+      ? await chatRec.webview.executeJavaScript(`(() => {
+          const target = String(${safeBuyer}).trim().toLowerCase();
+          const items = Array.from(document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
+            .filter((el) => { const r = el.getBoundingClientRect(); return r.width >= 150 && r.width <= 460 && r.height >= 44 && r.height <= 125; });
+          for (const el of items) {
+            const firstLine = ((el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean)[0] || '').toLowerCase();
+            if (firstLine === target || firstLine.includes(target)) { el.click(); return true; }
+          }
+          return false;
+        })()`, false)
+      : await chatRec.webview.executeJavaScript(`(() => {
+          const cells = document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]');
+          for (const cell of cells) {
+            const nameEl = cell.querySelector('[data-cy="webchat-conversation-cell-name"]');
+            const name = (nameEl?.getAttribute('title') || nameEl?.textContent || '').trim();
+            if (name === ${safeBuyer}) {
+              cell.click();
+              return true;
+            }
+          }
+          return false;
+        })()`, false);
 
     if (!clicked) {
       addAiLog(`[${store}] Buyer ${buyerName} sudah bergeser dari daftar chat.`, 'warn');
@@ -7543,6 +7831,37 @@
 
     while (Date.now() < scrapeDeadline) {
       if (isAborted()) return;
+      if (platform === 'TIKTOK') {
+        scraped = await chatRec.webview.executeJavaScript(`(() => {
+          const msgArea = document.querySelector('[class*="message-list"], [class*="chat-content"], [class*="im-message"], main');
+          if (!msgArea) return { ok: false, reason: 'Area chat Tokopedia/TikTok belum muncul' };
+          const areaRect = msgArea.getBoundingClientRect();
+          const midX = areaRect.left + areaRect.width * 0.5;
+          const bubbles = Array.from(msgArea.querySelectorAll('[class*="message-item"], [class*="msg-item"], [class*="bubble"], [class*="chat-message"]'))
+            .filter((el) => el.offsetWidth > 20 && el.offsetHeight > 14 && (el.innerText || '').trim().length > 0 && !el.querySelector('[class*="message-item"]'));
+          const sliced = bubbles.slice(-24);
+          const msgs = [];
+          const linkedProducts = [];
+          for (const el of sliced) {
+            const r = el.getBoundingClientRect();
+            const cls = String(el.className || '').toLowerCase();
+            const isSelf = cls.includes('self') || cls.includes('right') || cls.includes('mine') || cls.includes('seller') || (r.left + r.width * 0.5 > midX + 35);
+            const role = isSelf ? 'SELLER' : 'BUYER';
+            const raw = (el.innerText || '').trim();
+            const text = raw.replace(/\\s+/g, ' ').trim();
+            if (/Rp\\s*[\\d.,]+/i.test(raw) && raw.split('\\n').length >= 2) {
+              const title = raw.split('\\n').map((s) => s.trim()).filter((s) => s.length >= 4 && !/^Rp/i.test(s))[0];
+              if (title && !linkedProducts.includes(title)) linkedProducts.push(title.slice(0, 140));
+            }
+            if (text) msgs.push({ role, text, isTextOnly: true });
+          }
+          if (!msgs.length) return { ok: false, reason: 'Bubble pesan Tokopedia/TikTok belum terbaca' };
+          return { ok: true, msgs, totalBuyerReceives: msgs.filter((m) => m.role === 'BUYER').length, linkedProducts: linkedProducts.slice(-5) };
+        })()`, false);
+        if (scraped && scraped.ok && scraped.msgs.length > 0) break;
+        await sleepMs(450);
+        continue;
+      }
       scraped = await chatRec.webview.executeJavaScript(`(() => {
         const container = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
         if (!container) return { ok: false, reason: 'Container chat belum muncul' };
@@ -7671,7 +7990,7 @@
     }
 
     const userPrompt = [
-      `CABANG TOKO: ${store}`,
+      `CABANG TOKO: ${getStoreDisplayCode(store)} (Platform: ${getStorePlatformName(store)})`,
       `NAMA PEMBELI: ${buyerName}`,
       `PRODUK YANG SEDANG DITAUTKAN / DITANYAKAN PEMBELI:`,
       linkedProducts.length ? linkedProducts.map((p) => `- ${p}`).join('\n') : '(tidak ada kartu produk tertaut)',
@@ -7753,9 +8072,33 @@
 
     if (isAborted()) return;
 
-    // TAHAP 5: KIRIM KE SHOPEE WEBCHAT
+    // TAHAP 5: KIRIM BALASAN KE WEBCHAT (SHOPEE / TOKOPEDIA-TIKTOK)
     const safeReplyBody = JSON.stringify(apiRes.reply);
-    const sentShopee = await chatRec.webview.executeJavaScript(`(async () => {
+    const sentShopee = platform === 'TIKTOK'
+      ? await chatRec.webview.executeJavaScript(`(async () => {
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const inp = document.querySelector('textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]');
+          if (!inp) return { ok: false, reason: 'Kolom input chat Tokopedia/TikTok tidak ditemukan' };
+          inp.focus();
+          if (inp.tagName === 'TEXTAREA') {
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+            if (setter) setter.call(inp, ${safeReplyBody});
+            else inp.value = ${safeReplyBody};
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          } else {
+            document.execCommand('selectAll', false, null);
+            document.execCommand('insertText', false, ${safeReplyBody});
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          await sleep(250);
+          inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+          await sleep(300);
+          const sendBtn = Array.from(document.querySelectorAll('button')).find((b) => /^(kirim|send)$/i.test((b.innerText || '').trim()) && !b.disabled);
+          if (sendBtn) sendBtn.click();
+          await sleep(500);
+          return { ok: true, mode: 'tiktok' };
+        })()`, false)
+      : await chatRec.webview.executeJavaScript(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
       if (!ta) return { ok: false, reason: 'Textarea Shopee tidak ditemukan' };
@@ -8535,6 +8878,7 @@
   function getOnlineProductStores() {
     const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
     return getActiveStores().filter((c) => {
+      if (isTikTokStore(c)) return false;
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:PRODUCT`);
       return Boolean(rec && rec.ready && ensureMeta(c).productState === 'loaded');
@@ -8619,6 +8963,7 @@
   });
 
   function renderUnifiedProductControls() {
+    renderTiktokQuickBar('upTiktokQuickBar', 'PRODUCT');
     const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
     const online = getOnlineProductStores();
 
@@ -8810,9 +9155,10 @@
     grid.innerHTML = `<div class="ex-grid">` + filtered.map((code) => {
       const st = getTabState(code, tab);
       const color = getStoreColor(code);
-      const logoHtml = STORE_LOGOS[code]
-        ? `<img class="st-logo" src="${STORE_LOGOS[code]}" alt="${esc(code)}">`
-        : `<span class="st-logo-fallback" style="background:${color};">${esc(code.slice(0, 2))}</span>`;
+      const bLogo = getStoreLogo(code);
+      const logoHtml = `<img class="st-plat-icon" src="${getPlatformLogo(code)}" alt="">` + (bLogo
+        ? `<img class="st-logo" src="${bLogo}" alt="${esc(getStoreDisplayCode(code))}">`
+        : `<span class="st-logo-fallback" style="background:${color};">${esc(getStoreDisplayCode(code).slice(0, 2))}</span>`);
 
       let pill = '<span class="log-pill gray">Belum Dimuat</span>';
       if (st === 'loaded') pill = '<span class="log-pill ok">Siap</span>';
@@ -8857,7 +9203,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.1', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.2', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 

@@ -1,9 +1,9 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "7bc7e2282627e1dcb5c81567143dd23eb3f2ace6ec56231e604341c0a50085a6",
-  "notes": "v2.9.1 (Revert stabil dari v2.9.0 + fitur v1.9.2): Kembali ke tampilan 12 lapak Shopee stabil, Built-in Database Spesifikasi 198 Produk (Mini-RAG), baca full history chat + produk tertaut customer, dan perbaikan modal Tambah/Hapus Lapak",
-  "releasedAt": "01 Des 2026 15:55 WIB",
+  "sha256": "708a8f47ea8a6e5347fe785bf0a575d95299877b0f95a4edb2f3c708124ce4e8",
+  "notes": "v2.9.2: Dukungan multi-platform Shopee + Tokopedia/TikTok Shop (seller-id.tokopedia.com) berpasangan per cabang di sidebar dengan logo Shopee & Tokopedia, filter platform sidebar, default OFF untuk lapak Tokped/TT baru (hemat RAM), sesi login terpisah, dan Tambah Lapak multi-platform \u2014 tanpa merombak layout v2.9.1.",
+  "releasedAt": "01 Des 2026 16:17 WIB",
   "installerUrl": ""
 }
