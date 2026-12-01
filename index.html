@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.5</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.6</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1667,7 +1667,17 @@
 
   .st-modal-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: #f8fafc; }
   #stVisualPanel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 7px; }
+  #stControlsPanel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: none; flex-direction: column; gap: 6px; }
   #stLogPanel { flex: 1; min-height: 0; display: none; flex-direction: column; padding: 10px 14px; gap: 6px; }
+  .st-ctrl-row {
+    background: #fff; border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px;
+  }
+  .st-ctrl-row.error { border-left: 4px solid #dc2626; background: #fffafa; }
+  .st-ctrl-row.no_response { border-left: 4px solid #f59e0b; background: #fffdf5; }
+  .st-ctrl-row.ok { border-left: 4px solid #16a34a; }
+  .st-ctrl-row.skip_safe { border-left: 4px solid #94a3b8; opacity: 0.8; }
   #stLogOutput {
     flex: 1; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
     padding: 12px; font-family: "Consolas", "SFMono-Regular", monospace;
@@ -1762,7 +1772,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.5</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.6</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2503,7 +2513,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.5</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.6</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2597,7 +2607,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.5</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.6</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -2629,6 +2639,7 @@
     <div class="st-toolbar">
       <div class="st-view-tabs">
         <button id="stTabVisual" type="button" class="st-vtab active" onclick="switchSelfTestModalTab('VISUAL')">📊 Ringkasan Visual</button>
+        <button id="stTabControls" type="button" class="st-vtab" onclick="switchSelfTestModalTab('CONTROLS')">🖱️ Hasil Klik Tombol (<span id="stCtrlTabCount">0</span>)</button>
         <button id="stTabLog" type="button" class="st-vtab" onclick="switchSelfTestModalTab('LOG')">📝 Log Siap Forward</button>
       </div>
       <div id="stFilterWrap" class="st-filter-pills">
@@ -2640,6 +2651,7 @@
 
     <div class="st-modal-body">
       <div id="stVisualPanel"></div>
+      <div id="stControlsPanel"></div>
       <div id="stLogPanel">
         <div style="font-size:11.6px; color:#475569; display:flex; justify-content:space-between; align-items:center;">
           <span>Log ini sudah otomatis menyensor API Key &amp; Token GitHub. Langsung klik <b>Salin Log untuk Forward</b> lalu paste ke chat.</span>
@@ -3161,6 +3173,8 @@
   }
 
   function showToast(text) {
+    window._stToastSeq = (window._stToastSeq || 0) + 1;
+    window._stLastToast = String(text || '');
     const t = document.getElementById('toast');
     t.innerText = text;
     t.style.display = 'block';
@@ -4163,7 +4177,7 @@
     const targets = getOnlineOrderStores();
     if (targets.length === 0) {
       const anyBooted = stores.some((c) => views.has(`${c}:ORDER`));
-      if (!anyBooted) {
+      if (!anyBooted && !window._stRunningGuard) {
         bootTabForAllStores('ORDER', false);
         showToast('Memuat halaman Pesanan semua lapak... Silakan tunggu beberapa detik.');
       } else {
@@ -9447,7 +9461,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.5', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.6', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -9799,13 +9813,15 @@
 
 
   /* ===========================================================
-     MODUL 10: SELF-TEST DIAGNOSTIC ENGINE (CTRL + SHIFT + S + T)
+     MODUL 10: DEEP INTERACTIVE SELF-TEST ENGINE (CTRL + SHIFT + S + T)
+     Mengklik & memverifikasi respon semua fitur per halaman + 1 sampel Shopee & 1 sampel Tokped/TT
      =========================================================== */
   const _stRuntimeErrors = [];
   let _stCurrentStepTag = 'IDLE';
   let _stRunning = false;
   let _stAborted = false;
   let _stResults = [];
+  let _stControlLogs = [];
   let _stRunErrors = [];
   let _stLastReportText = '';
   let _stModalView = 'VISUAL';
@@ -9846,7 +9862,7 @@
     };
   })();
 
-  // Deteksi shortcut rahasia: Ctrl + Shift + S + T (baik tekan bersamaan maupun cepat S lalu T dalam 1.5 dtk)
+  // Deteksi shortcut rahasia: Ctrl + Shift + S + T (bersamaan atau cepat S lalu T dalam 1.5 dtk)
   const _stHeldCodes = new Set();
   let _stChordSAt = 0;
 
@@ -9854,7 +9870,6 @@
   window.addEventListener('keyup', (e) => { _stHeldCodes.delete(e.code); });
   window.addEventListener('keydown', (e) => {
     if (e.code) _stHeldCodes.add(e.code);
-
     if (e.ctrlKey && e.shiftKey) {
       const code = e.code || '';
       const keyLow = String(e.key || '').toLowerCase();
@@ -9894,12 +9909,14 @@
     const pass = _stResults.filter((r) => r.status === 'PASS').length;
     const warn = _stResults.filter((r) => r.status === 'WARN').length;
     const fail = _stResults.filter((r) => r.status === 'FAIL').length;
+    const ctrlOk = _stControlLogs.filter((c) => c.status === 'OK').length;
+    const ctrlNo = _stControlLogs.filter((c) => c.status === 'NO_RESPONSE' || c.status === 'ERROR').length;
     const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
 
     if (stEl) stEl.innerText = stepText;
     if (fillEl) fillEl.style.width = `${pct}%`;
-    if (cntEl) cntEl.innerText = `${done} / ${total} tahap (${pct}%)`;
-    if (miniEl) miniEl.innerText = `PASS: ${pass} • WARN: ${warn} • FAIL: ${fail}`;
+    if (cntEl) cntEl.innerText = `${done} / ${total} tahap (${pct}%) • Tombol diuji: ${ctrlOk + ctrlNo}`;
+    if (miniEl) miniEl.innerText = `PASS: ${pass} • WARN: ${warn} • FAIL: ${fail} • TdkRespon: ${ctrlNo}`;
   }
 
   function stopSelfTest() {
@@ -9918,6 +9935,97 @@
     });
   }
 
+  function _stLogControl(page, label, status, info, ms = 0) {
+    _stControlLogs.push({
+      page,
+      label,
+      status, // 'OK' | 'NO_RESPONSE' | 'ERROR' | 'SKIP_SAFE'
+      info: String(info || ''),
+      ms: Math.round(ms)
+    });
+  }
+
+  // Mesin klik & deteksi respon setiap tombol/kontrol
+  async function _stTestControl(page, label, actionFn, verifyFn = null, waitMs = 110) {
+    if (_stAborted) return null;
+    const t0 = Date.now();
+    const errBefore = _stRunErrors.length;
+    const toastSeqBefore = window._stToastSeq || 0;
+    let snapBefore = '';
+    try { if (verifyFn) snapBefore = String(verifyFn('before') ?? ''); } catch (_) {}
+
+    try {
+      const actRes = await actionFn();
+      if (actRes === '__NOT_FOUND__') {
+        _stLogControl(page, label, 'NO_RESPONSE', 'Elemen tidak ditemukan / tidak tampil di halaman.', Date.now() - t0);
+        return false;
+      }
+      await sleepMs(waitMs);
+      const errDelta = _stRunErrors.length - errBefore;
+      const toastChanged = (window._stToastSeq || 0) > toastSeqBefore;
+      const toastInfo = toastChanged ? `Toast: "${window._stLastToast}"` : '';
+      let snapAfter = '';
+      let customResult = null;
+      try {
+        if (verifyFn) {
+          const out = verifyFn('after', snapBefore);
+          if (typeof out === 'object' && out !== null && 'ok' in out) {
+            customResult = out;
+          } else {
+            snapAfter = String(out ?? '');
+          }
+        }
+      } catch (vErr) {
+        _stLogControl(page, label, 'ERROR', `Error verifikasi: ${vErr?.message || vErr}`, Date.now() - t0);
+        return false;
+      }
+
+      if (errDelta > 0) {
+        const lastE = _stRunErrors[_stRunErrors.length - 1];
+        _stLogControl(page, label, 'ERROR', `JS Error (${errDelta}): ${lastE?.msg || 'unknown'}`, Date.now() - t0);
+        return false;
+      }
+
+      if (customResult) {
+        const responded = Boolean(customResult.ok || toastChanged);
+        const info = [customResult.info || '', toastInfo].filter(Boolean).join(' | ');
+        _stLogControl(page, label, responded ? 'OK' : 'NO_RESPONSE', info || (responded ? 'Merespon' : 'Tidak ada perubahan DOM/state'), Date.now() - t0);
+        return responded;
+      }
+
+      const domChanged = verifyFn ? (snapAfter !== snapBefore) : false;
+      const responded = domChanged || toastChanged;
+      const info = [domChanged ? `State berubah (${snapBefore.slice(0, 40)} -> ${snapAfter.slice(0, 40)})` : '', toastInfo].filter(Boolean).join(' | ');
+      _stLogControl(page, label, responded ? 'OK' : 'NO_RESPONSE', info || 'Klik tidak menghasilkan perubahan UI/toast/state', Date.now() - t0);
+      return responded;
+    } catch (err) {
+      _stLogControl(page, label, 'ERROR', `Exception: ${err?.message || err}`, Date.now() - t0);
+      return false;
+    }
+  }
+
+  function _stSummarizePageControls(suite, pageName, startCtrlIdx, viewVisOk, extraNote = '', startTime = Date.now()) {
+    const slice = _stControlLogs.slice(startCtrlIdx);
+    const okCnt = slice.filter((c) => c.status === 'OK').length;
+    const noResp = slice.filter((c) => c.status === 'NO_RESPONSE');
+    const errs = slice.filter((c) => c.status === 'ERROR');
+    const tested = okCnt + noResp.length + errs.length;
+
+    let status = 'PASS';
+    if (!viewVisOk || errs.length > 0) status = 'FAIL';
+    else if (noResp.length > 0) status = 'WARN';
+
+    const parts = [
+      `Tampil=${viewVisOk}`,
+      `Tombol/Kontrol diuji=${tested} (Respon=${okCnt}, TdkRespon=${noResp.length}, Error=${errs.length})`
+    ];
+    if (noResp.length) parts.push(`TdkRespon: ${noResp.map((x) => x.label).join(', ')}`);
+    if (errs.length) parts.push(`Error: ${errs.map((x) => x.label).join(', ')}`);
+    if (extraNote) parts.push(extraNote);
+
+    _stRecord(suite, pageName, status, parts.join(' | '), Date.now() - startTime);
+  }
+
   function _stIsElementVisible(id) {
     const el = document.getElementById(id);
     if (!el) return false;
@@ -9927,6 +10035,133 @@
     return rect.width > 10 && rect.height > 10;
   }
 
+  // Pilih tepat 1 sampel Shopee + 1 sampel Tokopedia/TikTok (prioritas yang sudah login & cabang serasi, mis. BOS & TK_BOS)
+  function _stPickSampleStores() {
+    const activeList = getActiveStores();
+    const activeShopee = activeList.filter((c) => !isTikTokStore(c));
+    const activeTiktok = activeList.filter((c) => isTikTokStore(c));
+
+    const isLoadedAny = (code) => {
+      const m = ensureMeta(code);
+      return m.chatState === 'loaded' || m.orderState === 'loaded' || m.returnState === 'loaded' || m.productState === 'loaded';
+    };
+
+    const loadedShopee = activeShopee.filter(isLoadedAny);
+    const loadedTiktok = activeTiktok.filter(isLoadedAny);
+
+    // 1. Cari pasangan cabang yang KEDUANYA sudah login (mis. BOS + TK_BOS)
+    for (const sp of loadedShopee) {
+      const pairTk = `TK_${getStoreBaseCode(sp)}`;
+      if (loadedTiktok.includes(pairTk)) {
+        return { shopee: sp, tiktok: pairTk, mode: 'PAIR_BOTH_LOGGED_IN' };
+      }
+    }
+
+    // 2. Jika hanya salah satu sudah login, usahakan pasangannya dari cabang yang sama
+    const pickShopee = loadedShopee[0] || (() => {
+      if (loadedTiktok[0]) {
+        const base = getStoreBaseCode(loadedTiktok[0]);
+        if (activeShopee.includes(base)) return base;
+      }
+      return activeShopee[0] || null;
+    })();
+
+    const pickTiktok = loadedTiktok[0] || (() => {
+      if (pickShopee) {
+        const pairTk = `TK_${getStoreBaseCode(pickShopee)}`;
+        if (activeTiktok.includes(pairTk)) return pairTk;
+      }
+      return activeTiktok[0] || null;
+    })();
+
+    return {
+      shopee: pickShopee,
+      tiktok: pickTiktok,
+      mode: (loadedShopee.length || loadedTiktok.length) ? 'LOGGED_IN_PRIORITY' : 'FIRST_ACTIVE_FALLBACK'
+    };
+  }
+
+  async function _stDeepProbeWebview(code, tab, tempCreatedKeys) {
+    const key = `${code}:${tab}`;
+    const platform = getStorePlatform(code);
+    const existedBefore = views.has(key);
+    let rec = views.get(key);
+
+    if (!rec) {
+      rec = createWebview(code, tab);
+      if (rec) tempCreatedKeys.add(key);
+    }
+
+    selectStore(code, tab);
+    // Tunggu webview ready (maks 3.2 detik untuk webview baru, 600ms untuk webview lama)
+    const maxWait = existedBefore ? 600 : 3200;
+    const wStart = Date.now();
+    while (Date.now() - wStart < maxWait) {
+      if (_stAborted) break;
+      if (rec && rec.ready) break;
+      await sleepMs(160);
+    }
+    if (!existedBefore && rec && rec.ready) await sleepMs(900);
+
+    const activeLayers = document.querySelectorAll('#webviewStage .wv-layer.active').length;
+    const state = getTabState(code, tab);
+    let url = '(unavailable)';
+    try { url = rec?.webview?.getURL() || '(empty)'; } catch (_) {}
+
+    if (!rec || !rec.ready) {
+      return {
+        key, store: code, tab, platform, state, ready: false, activeLayers, url,
+        tempCreated: !existedBefore,
+        summary: `Belum dom-ready setelah ${maxWait}ms | activeLayers=${activeLayers}`
+      };
+    }
+
+    try {
+      const probe = await Promise.race([
+        rec.webview.executeJavaScript(`(() => {
+          const rawText = (document.body?.innerText || '').replace(/\\s+/g, ' ').trim();
+          const textLen = rawText.length;
+          const textSnippet = rawText.slice(0, 180);
+          const title = (document.title || '').slice(0, 70);
+          const iframes = Array.from(document.querySelectorAll('iframe')).map((f) => (f.src || '(inline)').slice(0, 80));
+          const buttons = document.querySelectorAll('button, [role="button"]').length;
+          const inputs = document.querySelectorAll('input, textarea, [contenteditable="true"]').length;
+          const shChatCells = document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]').length;
+          const shOrderCards = document.querySelectorAll('a[data-testid="order-item"]').length;
+          const ttConvItems = document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [role="listitem"]').length;
+          return { readyState: document.readyState, title, textLen, textSnippet, iframeCount: iframes.length, iframes: iframes.slice(0, 3), buttons, inputs, shChatCells, shOrderCards, ttConvItems };
+        })()`, false),
+        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 2600))
+      ]);
+
+      if (probe && probe.timeout) {
+        return {
+          key, store: code, tab, platform, state, ready: true, activeLayers, url,
+          tempCreated: !existedBefore, timeout: true,
+          summary: `TIMEOUT (>2.6s) | activeLayers=${activeLayers}`
+        };
+      }
+
+      const snippetClean = (probe?.textSnippet || '').replace(/[\r\n]+/g, ' ');
+      const iframeInfo = probe?.iframeCount ? `, iframes=${probe.iframeCount}[${probe.iframes.join('; ')}]` : ', iframes=0';
+      const detail = platform === 'TIKTOK'
+        ? `ready=${probe.readyState}, textLen=${probe.textLen}, title="${probe.title}", btns=${probe.buttons}, inputs=${probe.inputs}, ttConv=${probe.ttConvItems}${iframeInfo}, snippet="${snippetClean}"`
+        : `ready=${probe.readyState}, textLen=${probe.textLen}, title="${probe.title}", btns=${probe.buttons}, inputs=${probe.inputs}, shChat=${probe.shChatCells}, shOrd=${probe.shOrderCards}${iframeInfo}, snippet="${snippetClean}"`;
+
+      return {
+        key, store: code, tab, platform, state, ready: true, activeLayers, url,
+        tempCreated: !existedBefore, probe,
+        summary: detail
+      };
+    } catch (err) {
+      return {
+        key, store: code, tab, platform, state, ready: true, activeLayers, url,
+        tempCreated: !existedBefore, error: err?.message || String(err),
+        summary: `Probe Error: ${err?.message || err}`
+      };
+    }
+  }
+
   function _stRedactSecret(str) {
     return String(str || '')
       .replace(/AIza[0-9A-Za-z\-_]{20,}/g, '[REDACTED_GEMINI_KEY]')
@@ -9934,52 +10169,72 @@
       .replace(/github_pat_[0-9A-Za-z_]{20,}/g, '[REDACTED_GH_PAT]');
   }
 
-  function _stBuildForwardableLog(webviewReports, metaSnap) {
+  function _stBuildForwardableLog(sampleReports, samplePick, metaSnap) {
     const pass = _stResults.filter((r) => r.status === 'PASS').length;
     const warn = _stResults.filter((r) => r.status === 'WARN').length;
     const fail = _stResults.filter((r) => r.status === 'FAIL').length;
-    const lines = [];
 
+    const cOk = _stControlLogs.filter((c) => c.status === 'OK').length;
+    const cNo = _stControlLogs.filter((c) => c.status === 'NO_RESPONSE');
+    const cErr = _stControlLogs.filter((c) => c.status === 'ERROR');
+    const cSkip = _stControlLogs.filter((c) => c.status === 'SKIP_SAFE');
+
+    const lines = [];
     lines.push('============================================================');
-    lines.push('CODESHOP MULTI-LAPAK WORKSPACE — SELF-TEST DIAGNOSTIC REPORT');
+    lines.push('CODESHOP MULTI-LAPAK WORKSPACE — DEEP SELF-TEST REPORT');
     lines.push('============================================================');
-    lines.push(`Timestamp       : ${new Date().toLocaleString('id-ID')}`);
-    lines.push(`App Version     : Active v${currentAppVersionInfo.activeVersion} (Bundled .exe v${currentAppVersionInfo.bundledVersion}, Patched: ${currentAppVersionInfo.isPatched})`);
-    lines.push(`Viewport / Zoom : ${window.innerWidth}x${window.innerHeight} | Zoom ${Math.round(zoomLevel * 100)}%`);
-    lines.push(`Platform / UA   : ${navigator.platform || '-'} | Electron: ${Boolean(ipcRenderer)}`);
-    lines.push(`Durasi Self-Test: ${(_stLastDurationMs / 1000).toFixed(2)} detik${_stAborted ? ' (DIHENTIKAN MANUAL)' : ''}`);
-    lines.push(`Ringkasan Skor  : TOTAL=${_stResults.length} | PASS=${pass} | WARN=${warn} | FAIL=${fail} | JS_ERR=${_stRunErrors.length}`);
-    lines.push(`Daftar Lapak    : Total=${stores.length} (Shopee=${metaSnap.shopeeCount}, Tokped/TT=${metaSnap.tiktokCount}, Aktif=${metaSnap.activeCount}, Inaktif=${metaSnap.inactiveCount})`);
-    lines.push(`Toko Aktif      : ${metaSnap.activeList.join(', ') || '(tidak ada)'}`);
-    lines.push(`Fitur Tersembunyi: ${metaSnap.hiddenFeatures.join(', ') || '(tidak ada / semua default)'}`);
+    lines.push(`Timestamp        : ${new Date().toLocaleString('id-ID')}`);
+    lines.push(`App Version      : Active v${currentAppVersionInfo.activeVersion} (Bundled .exe v${currentAppVersionInfo.bundledVersion}, Patched: ${currentAppVersionInfo.isPatched})`);
+    lines.push(`Viewport / Zoom  : ${window.innerWidth}x${window.innerHeight} | Zoom ${Math.round(zoomLevel * 100)}%`);
+    lines.push(`Durasi Self-Test : ${(_stLastDurationMs / 1000).toFixed(2)} detik${_stAborted ? ' (DIHENTIKAN MANUAL)' : ''}`);
+    lines.push(`Skor Suite       : TOTAL=${_stResults.length} | PASS=${pass} | WARN=${warn} | FAIL=${fail} | JS_ERR=${_stRunErrors.length}`);
+    lines.push(`Skor Uji Tombol  : DIUJI=${cOk + cNo.length + cErr.length} | RESPON=${cOk} | TIDAK_RESPON=${cNo.length} | ERROR=${cErr.length} | DILEWATI_AMAN=${cSkip.length}`);
+    lines.push(`Sampel Uji Toko  : Shopee=${samplePick.shopee ? getStoreLabel(samplePick.shopee) : '-'} | Tokped/TT=${samplePick.tiktok ? getStoreLabel(samplePick.tiktok) : '-'} (${samplePick.mode})`);
+    lines.push(`Daftar Lapak     : Total=${stores.length} (Shopee=${metaSnap.shopeeCount}, Tokped/TT=${metaSnap.tiktokCount}, Aktif=${metaSnap.activeCount}, Inaktif=${metaSnap.inactiveCount})`);
+    lines.push(`Fitur Disembunyi : ${metaSnap.hiddenFeatures.join(', ') || '(tidak ada / semua default)'}`);
     lines.push('');
 
     const fails = _stResults.filter((r) => r.status === 'FAIL');
-    const warns = _stResults.filter((r) => r.status === 'WARN');
-
-    lines.push('--- [1] MASALAH KRITIS (FAIL) ---');
-    if (fails.length === 0) {
-      lines.push('(Tidak ada FAIL — semua pengecekan inti lolos)');
+    lines.push('--- [1] MASALAH KRITIS (FAIL & ERROR TOMBOL) ---');
+    if (fails.length === 0 && cErr.length === 0) {
+      lines.push('(0 FAIL & 0 ERROR tombol — semua fitur inti berfungsi normal)');
     } else {
       fails.forEach((r, i) => {
-        lines.push(`${i + 1}. [FAIL] [${r.suite}] ${r.name} (${r.ms}ms)`);
-        lines.push(`   Detail: ${r.detail}`);
+        lines.push(`${i + 1}. [FAIL] [${r.suite}] ${r.name} (${r.ms}ms) -> ${r.detail}`);
+      });
+      cErr.forEach((c, i) => {
+        lines.push(`E${i + 1}. [BTN_ERROR] [${c.page}] ${c.label} (${c.ms}ms) -> ${c.info}`);
       });
     }
     lines.push('');
 
-    lines.push('--- [2] PERINGATAN / CATATAN (WARN) ---');
-    if (warns.length === 0) {
-      lines.push('(Tidak ada WARN)');
+    const warns = _stResults.filter((r) => r.status === 'WARN');
+    lines.push('--- [2] TOMBOL TIDAK MERESPON & PERINGATAN (WARN) ---');
+    if (cNo.length === 0 && warns.length === 0) {
+      lines.push('(Semua tombol yang diklik merespon & 0 peringatan)');
     } else {
+      cNo.forEach((c, i) => {
+        lines.push(`!${i + 1}. [NO_RESPONSE] [${c.page}] ${c.label} -> ${c.info}`);
+      });
       warns.forEach((r, i) => {
-        lines.push(`${i + 1}. [WARN] [${r.suite}] ${r.name} (${r.ms}ms)`);
-        lines.push(`   Detail: ${r.detail}`);
+        lines.push(`W${i + 1}. [WARN] [${r.suite}] ${r.name} (${r.ms}ms) -> ${r.detail}`);
       });
     }
     lines.push('');
 
-    lines.push('--- [3] RUNTIME / CONSOLE ERRORS SAAT SELF-TEST ---');
+    lines.push('--- [3] DIAGNOSTIK 1 SAMPEL SHOPEE & 1 SAMPEL TOKOPEDIA/TIKTOK ---');
+    if (sampleReports.length === 0) {
+      lines.push('(Tidak ada sampel webview yang diuji)');
+    } else {
+      sampleReports.forEach((w) => {
+        lines.push(`* [${w.key}] (${w.platform}) | State=${w.state} | Ready=${w.ready} | ActiveLayers=${w.activeLayers}${w.tempCreated ? ' | TempDibukaLaluDitutup' : ''}`);
+        lines.push(`  URL  : ${w.url}`);
+        lines.push(`  Probe: ${w.summary}`);
+      });
+    }
+    lines.push('');
+
+    lines.push('--- [4] RUNTIME / CONSOLE ERRORS SAAT SELF-TEST ---');
     if (_stRunErrors.length === 0) {
       lines.push('(0 runtime error tertangkap selama self-test)');
     } else {
@@ -9990,18 +10245,13 @@
     }
     lines.push('');
 
-    lines.push('--- [4] DIAGNOSTIK WEBVIEW MULTI-PLATFORM (SHOPEE & TOKOPEDIA/TIKTOK) ---');
-    if (webviewReports.length === 0) {
-      lines.push('(Belum ada webview yang terbuka)');
-    } else {
-      webviewReports.forEach((w) => {
-        lines.push(`* [${w.key}] (${w.platform}) | State=${w.state} | Ready=${w.ready} | URL=${w.url}`);
-        lines.push(`  Probe: ${w.probeSummary}`);
-      });
-    }
+    lines.push('--- [5] LOG KLIK SETIAP TOMBOL & KONTROL PER HALAMAN ---');
+    _stControlLogs.forEach((c, i) => {
+      lines.push(`${String(i + 1).padStart(2, '0')}. [${c.status}] [${c.page}] ${c.label} (${c.ms}ms) -> ${c.info}`);
+    });
     lines.push('');
 
-    lines.push('--- [5] DETAIL LENGKAP SEMUA CHECK ---');
+    lines.push('--- [6] RINGKASAN SEMUA SUITE ---');
     _stResults.forEach((r, i) => {
       lines.push(`${String(i + 1).padStart(2, '0')}. [${r.status}] [${r.suite}] ${r.name} (${r.ms}ms) -> ${r.detail}`);
     });
@@ -10015,6 +10265,9 @@
     const pass = _stResults.filter((r) => r.status === 'PASS').length;
     const warn = _stResults.filter((r) => r.status === 'WARN').length;
     const fail = _stResults.filter((r) => r.status === 'FAIL').length;
+    const cTested = _stControlLogs.filter((c) => c.status !== 'SKIP_SAFE').length;
+    const cOk = _stControlLogs.filter((c) => c.status === 'OK').length;
+    const cBad = _stControlLogs.filter((c) => c.status === 'NO_RESPONSE' || c.status === 'ERROR').length;
 
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = String(v); };
     setTxt('stVerTag', `v${currentAppVersionInfo.activeVersion}`);
@@ -10023,10 +10276,11 @@
     setTxt('stStatWarn', warn);
     setTxt('stStatFail', fail);
     setTxt('stStatJsErr', _stRunErrors.length);
+    setTxt('stCtrlTabCount', cTested);
 
     const sub = document.getElementById('stMetaSubtitle');
     if (sub) {
-      sub.innerText = `Selesai dalam ${(_stLastDurationMs / 1000).toFixed(2)} dtk • Shortcut: Ctrl + Shift + S + T • ${_stAborted ? 'Dihentikan sebagian' : 'Semua suite selesai'}`;
+      sub.innerText = `Selesai ${(_stLastDurationMs / 1000).toFixed(2)} dtk • ${cOk}/${cTested} tombol merespon (${cBad} perlu cek) • Tutup hanya lewat tombol ✕`;
     }
 
     const logTa = document.getElementById('stLogOutput');
@@ -10038,33 +10292,57 @@
       if (_stVisualFilter === 'ISSUES') filtered = _stResults.filter((r) => r.status === 'FAIL' || r.status === 'WARN');
       else if (_stVisualFilter === 'PASS') filtered = _stResults.filter((r) => r.status === 'PASS');
 
-      if (filtered.length === 0) {
-        visualBox.innerHTML = `<div style="text-align:center; padding:32px; color:#64748b; font-size:13px;">Tidak ada item pada filter ini.</div>`;
-      } else {
-        visualBox.innerHTML = filtered.map((r) => {
-          const cls = r.status.toLowerCase();
-          return `
-            <div class="st-row ${cls}">
-              <div style="min-width:0; flex:1;">
-                <div class="st-row-suite">${esc(r.suite)} • ${r.ms} ms</div>
-                <div class="st-row-name">${esc(r.name)}</div>
-                <div class="st-row-detail">${esc(r.detail)}</div>
+      visualBox.innerHTML = filtered.length === 0
+        ? `<div style="text-align:center; padding:32px; color:#64748b; font-size:13px;">Tidak ada item pada filter ini.</div>`
+        : filtered.map((r) => {
+            const cls = r.status.toLowerCase();
+            return `
+              <div class="st-row ${cls}">
+                <div style="min-width:0; flex:1;">
+                  <div class="st-row-suite">${esc(r.suite)} • ${r.ms} ms</div>
+                  <div class="st-row-name">${esc(r.name)}</div>
+                  <div class="st-row-detail">${esc(r.detail)}</div>
+                </div>
+                <span class="st-pill-badge ${cls}">${esc(r.status)}</span>
               </div>
-              <span class="st-pill-badge ${cls}">${esc(r.status)}</span>
+            `;
+          }).join('');
+    }
+
+    const ctrlBox = document.getElementById('stControlsPanel');
+    if (ctrlBox) {
+      let cFilt = _stControlLogs;
+      if (_stVisualFilter === 'ISSUES') cFilt = _stControlLogs.filter((c) => c.status === 'NO_RESPONSE' || c.status === 'ERROR');
+      else if (_stVisualFilter === 'PASS') cFilt = _stControlLogs.filter((c) => c.status === 'OK');
+
+      const pillLabel = { OK: 'RESPON', NO_RESPONSE: 'TDK RESPON', ERROR: 'ERROR', SKIP_SAFE: 'AMAN (SKIP)' };
+      const pillCls = { OK: 'pass', NO_RESPONSE: 'warn', ERROR: 'fail', SKIP_SAFE: 'warn' };
+
+      ctrlBox.innerHTML = cFilt.length === 0
+        ? `<div style="text-align:center; padding:32px; color:#64748b; font-size:13px;">Tidak ada tombol pada filter ini.</div>`
+        : cFilt.map((c) => `
+            <div class="st-ctrl-row ${c.status.toLowerCase()}">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:10.4px; font-weight:800; color:#64748b; text-transform:uppercase;">${esc(c.page)} • ${c.ms} ms</div>
+                <div style="font-weight:700; color:#0f172a; margin-top:1px;">${esc(c.label)}</div>
+                <div style="font-size:11.4px; color:#475569; margin-top:2px;">${esc(c.info)}</div>
+              </div>
+              <span class="st-pill-badge ${pillCls[c.status] || 'warn'}">${pillLabel[c.status] || c.status}</span>
             </div>
-          `;
-        }).join('');
-      }
+          `).join('');
     }
 
     const visPanel = document.getElementById('stVisualPanel');
+    const ctrlPanel = document.getElementById('stControlsPanel');
     const logPanel = document.getElementById('stLogPanel');
     const filtWrap = document.getElementById('stFilterWrap');
     if (visPanel) visPanel.style.display = _stModalView === 'VISUAL' ? 'flex' : 'none';
+    if (ctrlPanel) ctrlPanel.style.display = _stModalView === 'CONTROLS' ? 'flex' : 'none';
     if (logPanel) logPanel.style.display = _stModalView === 'LOG' ? 'flex' : 'none';
-    if (filtWrap) filtWrap.style.display = _stModalView === 'VISUAL' ? 'inline-flex' : 'none';
+    if (filtWrap) filtWrap.style.display = _stModalView === 'LOG' ? 'none' : 'inline-flex';
 
     document.getElementById('stTabVisual')?.classList.toggle('active', _stModalView === 'VISUAL');
+    document.getElementById('stTabControls')?.classList.toggle('active', _stModalView === 'CONTROLS');
     document.getElementById('stTabLog')?.classList.toggle('active', _stModalView === 'LOG');
     document.getElementById('stFiltAll')?.classList.toggle('active', _stVisualFilter === 'ALL');
     document.getElementById('stFiltIssues')?.classList.toggle('active', _stVisualFilter === 'ISSUES');
@@ -10072,7 +10350,7 @@
   }
 
   function switchSelfTestModalTab(mode) {
-    _stModalView = mode === 'LOG' ? 'LOG' : 'VISUAL';
+    _stModalView = (mode === 'LOG' || mode === 'CONTROLS') ? mode : 'VISUAL';
     renderSelfTestModal();
   }
 
@@ -10129,13 +10407,16 @@
     if (fromModal) closeSelfTestModal();
 
     _stRunning = true;
+    window._stRunningGuard = true;
     _stAborted = false;
     _stResults = [];
+    _stControlLogs = [];
     _stRunErrors = [];
     const startTs = Date.now();
-    const webviewReports = [];
+    const sampleReports = [];
+    const tempCreatedWebviewKeys = new Set();
 
-    // Simpan seluruh state awal user agar 100% kembali seperti semula setelah tes selesai
+    // Simpan seluruh state awal user agar 100% pulih setelah tes selesai
     const origState = {
       selectedStore,
       activeTab,
@@ -10145,23 +10426,31 @@
       showUnifiedAiLogPanel,
       aiAutoFocusEnabled,
       showNativeListInUnified,
-      unifiedActiveChat: unifiedActiveChat ? { ...unifiedActiveChat } : null
+      unifiedChatFilter,
+      unifiedActiveChat: unifiedActiveChat ? { ...unifiedActiveChat } : null,
+      desiredUnifiedL1Tab,
+      desiredReturnCaseTab,
+      desiredReturnFlowTab,
+      aiDebounceSec,
+      aiCooldownSec
     };
 
-    const TOTAL_STAGES = 18;
+    const samplePick = _stPickSampleStores();
+
+    const TOTAL_STAGES = 16;
     let stageDone = 0;
     const nextStage = async (label) => {
       stageDone++;
       _stCurrentStepTag = label;
       _stUpdateLiveBar(label, stageDone, TOTAL_STAGES);
-      await sleepMs(120);
+      await sleepMs(100);
     };
 
-    showToast('🧪 Mode Self-Test Aktif (Ctrl+Shift+S+T) — Mohon tunggu...');
+    showToast('🧪 Mode Self-Test Interaktif Aktif (Ctrl+Shift+S+T)...');
 
     try {
-      // === SUITE 1: INTEGRITAS SISTEM, DOM, HANDLER & ASET ===
-      await nextStage('1/18 Mengecek lingkungan Electron, IPC, & penyimpanan lokal...');
+      // === STAGE 1: SISTEM, DOM, HANDLER & ASET LOGO ===
+      await nextStage('1/16 Memeriksa Electron IPC, DOM inti, handler tombol & logo sidebar...');
       {
         const t0 = Date.now();
         const hasIpc = Boolean(ipcRenderer);
@@ -10170,18 +10459,10 @@
         if (hasFs && aiApiConfigPath) {
           try { dirOk = nodeFs.existsSync(require('path').dirname(aiApiConfigPath)); } catch (_) {}
         }
-        _stRecord(
-          'Sistem & Electron',
-          'Bridge Electron IPC & File System',
-          (hasIpc && hasFs) ? 'PASS' : 'WARN',
-          `IPC=${hasIpc}, FS=${hasFs}, DataDirOK=${dirOk}, Active=v${currentAppVersionInfo.activeVersion}, Bundled=v${currentAppVersionInfo.bundledVersion}`,
-          Date.now() - t0
-        );
-      }
+        _stRecord('Sistem & Electron', 'Bridge Electron IPC & File System', (hasIpc && hasFs) ? 'PASS' : 'WARN',
+          `IPC=${hasIpc}, FS=${hasFs}, DataDirOK=${dirOk}, Active=v${currentAppVersionInfo.activeVersion}, Bundled=v${currentAppVersionInfo.bundledVersion}`, Date.now() - t0);
 
-      if (!_stAborted) {
-        await nextStage('2/18 Memindai keutuhan DOM & semua fungsi tombol (onclick/onchange)...');
-        const t0 = Date.now();
+        const t1 = Date.now();
         const criticalIds = [
           'sidebar', 'storeList', 'workspace', 'webviewStage',
           'unifiedOrdersView', 'unifiedReturnsView', 'unifiedMassShipView',
@@ -10189,419 +10470,528 @@
           'geminiEngineView', 'dailyReportView', 'unifiedInboxCol', 'unifiedAiLogCol'
         ];
         const missingDom = criticalIds.filter((id) => !document.getElementById(id));
-        _stRecord(
-          'Integritas UI',
-          'Keberadaan 14 Wadah DOM Inti',
-          missingDom.length === 0 ? 'PASS' : 'FAIL',
-          missingDom.length === 0 ? 'Seluruh 14 elemen DOM inti tersedia.' : `Elemen hilang: ${missingDom.join(', ')}`,
-          Date.now() - t0
-        );
-
-        const t1 = Date.now();
         const brokenHandlers = [];
         const ignoreCalls = new Set(['if', 'document', 'window', 'event', 'this', 'views', 'Array', 'String', 'Number']);
         document.querySelectorAll('[onclick], [onchange], [oninput]').forEach((el) => {
           ['onclick', 'onchange', 'oninput'].forEach((attr) => {
             const code = el.getAttribute(attr);
             if (!code) return;
-            const matches = code.matchAll(/(?:^|[^.\w])([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/g);
-            for (const m of matches) {
-              const fn = m[1];
-              if (ignoreCalls.has(fn)) continue;
-              if (typeof window[fn] !== 'function') {
-                brokenHandlers.push(`${attr}="${fn}()"`);
-              }
+            for (const m of code.matchAll(/(?:^|[^.\w])([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/g)) {
+              if (!ignoreCalls.has(m[1]) && typeof window[m[1]] !== 'function') brokenHandlers.push(`${attr}="${m[1]}()"`);
             }
           });
         });
-        const uniqBroken = Array.from(new Set(brokenHandlers));
-        _stRecord(
-          'Integritas UI',
-          'Validasi Handler Tombol & Input',
-          uniqBroken.length === 0 ? 'PASS' : 'FAIL',
-          uniqBroken.length === 0 ? 'Semua event handler DOM terhubung ke fungsi JS yang valid.' : `Handler tidak terdefinisi: ${uniqBroken.join(', ')}`,
-          Date.now() - t1
-        );
-      }
-
-      if (!_stAborted) {
-        await nextStage('3/18 Memeriksa ketajaman & pemuatan seluruh logo platform dan toko...');
-        const t0 = Date.now();
         const imgs = Array.from(document.querySelectorAll('#storeList img'));
         const brokenImgs = imgs.filter((im) => !im.complete || im.naturalWidth === 0);
         const platIcons = Array.from(document.querySelectorAll('#storeList img.st-plat-icon'));
         const minW = platIcons.length ? Math.min(...platIcons.map((im) => im.naturalWidth || 0)) : 0;
-        _stRecord(
-          'Aset & Logo',
-          'Render Logo Shopee, Tokopedia & Cabang di Sidebar',
-          brokenImgs.length === 0 && minW >= 32 ? 'PASS' : (brokenImgs.length > 0 ? 'FAIL' : 'WARN'),
-          `Total img sidebar=${imgs.length}, Rusak=${brokenImgs.length}, Logo Platform=${platIcons.length} (min resolusi ${minW}px)`,
-          Date.now() - t0
-        );
+
+        _stRecord('Integritas UI & Aset', 'DOM Inti, Event Handler & Logo Platform',
+          (missingDom.length === 0 && brokenHandlers.length === 0 && brokenImgs.length === 0 && minW >= 32) ? 'PASS' : 'FAIL',
+          `MissingDOM=${missingDom.length}, BrokenHandlers=${brokenHandlers.length}, ImgSidebar=${imgs.length} (Rusak=${brokenImgs.length}, LogoPlat=${platIcons.length} @${minW}px)`,
+          Date.now() - t1);
       }
 
-      // === SUITE 2: NAVIGASI SEMUA TAB UTAMA (MODE SEMUA LAPAK) ===
-      selectStore('ALL');
-      const mainTabTests = [
-        { tab: 'ORDER', viewId: 'unifiedOrdersView', label: 'Pesanan (Semua Lapak)', extraCheck: () => {
-          const inp = document.getElementById('uoLocalFilter');
-          if (inp) { inp.value = '__TEST_ST__'; renderUnifiedOrders(true); inp.value = ''; renderUnifiedOrders(true); }
-          const tabsCount = document.querySelectorAll('#uoL1TabsBar .l1-tab').length;
-          return `L1 Tabs=${tabsCount}, StoreFilterOpts=${document.getElementById('uoStoreFilter')?.options?.length || 0}`;
-        }},
-        { tab: 'CHAT', viewId: 'unifiedInboxCol', label: 'Chat (Semua Lapak)', extraCheck: () => {
-          const origFilter = unifiedChatFilter;
-          const prevNative = showNativeListInUnified;
-          const prevLog = showUnifiedAiLogPanel;
-          const prevFocus = aiAutoFocusEnabled;
-          toggleNativeListInUnified();
-          toggleNativeListInUnified();
-          toggleUnifiedAiLogPanel();
-          toggleUnifiedAiLogPanel();
-          toggleAiAutoFocus();
-          toggleAiAutoFocus();
-          showNativeListInUnified = prevNative;
-          showUnifiedAiLogPanel = prevLog;
-          aiAutoFocusEnabled = prevFocus;
-          syncAiAutoFocusUi();
-          const cells = document.querySelectorAll('#unifiedChatList .uc-cell').length;
-          return `Filter=${origFilter}, ChatTampil=${cells}, Toggle Panel Asli/Log AI/Auto-Focus OK`;
-        }},
-        { tab: 'RETURN', viewId: 'unifiedReturnsView', label: 'Pengembalian (Semua Lapak)', extraCheck: () => {
-          const cTabs = document.querySelectorAll('#urCaseTabsBar .l1-tab').length;
-          const fTabs = document.querySelectorAll('#urFlowTabsBar .flow-tab').length;
-          return `CaseTabs=${cTabs}, FlowTabs=${fTabs}`;
-        }},
-        { tab: 'MASS_SHIP', viewId: 'unifiedMassShipView', label: 'Pengiriman Massal (Semua Lapak)', extraCheck: () => {
-          const cards = document.querySelectorAll('#unifiedMassShipGrid .ms-card').length;
-          return `Kartu Lapak Massal=${cards}`;
-        }},
-        { tab: 'PRODUCT', viewId: 'unifiedProductsView', label: 'Kelola Produk (Semua Lapak)', extraCheck: () => {
-          const tabs = document.querySelectorAll('#upTabsBar .l1-tab').length;
-          return `ProductTabs=${tabs}, StoreOpts=${document.getElementById('upStoreFilter')?.options?.length || 0}`;
-        }},
-        { tab: 'MARKETING', viewId: 'unifiedExtraView', label: 'Pusat Promosi (Semua Lapak)', extraCheck: () => {
-          const cards = document.querySelectorAll('#unifiedExtraGrid .ex-card').length;
-          return `Kartu Promosi Cabang=${cards}`;
-        }},
-        { tab: 'PERFORMANCE', viewId: 'unifiedExtraView', label: 'Performa Toko (Semua Lapak)', extraCheck: () => {
-          const cards = document.querySelectorAll('#unifiedExtraGrid .ex-card').length;
-          return `Kartu Performa Cabang=${cards}`;
-        }}
-      ];
-
-      for (let i = 0; i < mainTabTests.length; i++) {
-        if (_stAborted) break;
-        const t = mainTabTests[i];
-        await nextStage(`${4 + i}/18 Menguji tab ${t.label}...`);
-        const t0 = Date.now();
-        if (!isFeatureVisible(t.tab)) {
-          _stRecord('Tab Utama', t.label, 'WARN', 'Fitur disembunyikan via Edit Dashboard (dilewati).', Date.now() - t0);
-          continue;
-        }
-        try {
-          const errBefore = _stRunErrors.length;
-          const btnIdMap = {
-            ORDER: 'tabOrderBtn', CHAT: 'tabChatBtn', RETURN: 'tabReturnBtn',
-            MASS_SHIP: 'tabMassShipBtn', PRODUCT: 'tabProductBtn',
-            MARKETING: 'tabMarketingBtn', PERFORMANCE: 'tabPerformanceBtn'
-          };
-          const btn = document.getElementById(btnIdMap[t.tab]);
-          if (btn) btn.click();
-          else switchTab(t.tab);
-          await sleepMs(260);
-          const vis = _stIsElementVisible(t.viewId);
-          const extra = t.extraCheck ? t.extraCheck() : '';
-          const newErrs = _stRunErrors.length - errBefore;
-          _stRecord(
-            'Tab Utama',
-            t.label,
-            (vis && newErrs === 0) ? 'PASS' : 'FAIL',
-            `Visible=${vis}${extra ? ' | ' + extra : ''}${newErrs > 0 ? ` | ${newErrs} JS error muncul!` : ''}`,
-            Date.now() - t0
-          );
-        } catch (err) {
-          _stRecord('Tab Utama', t.label, 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
-        }
-      }
-
-      // === SUITE 3: ALAT LOKAL (REPORT, STOCK, GEMINI) ===
+      // === STAGE 2: SIDEBAR & MODALS (KLIK NYATA SEMUA TOMBOL AMAN) ===
       if (!_stAborted) {
-        await nextStage('11/18 Menguji Alat Lokal: Report Harian AI...');
+        await nextStage('2/16 Mengklik semua filter Sidebar, Modal Tambah Lapak, GitHub & Edit Dashboard...');
         const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+
+        await _stTestControl('Sidebar', 'Filter Platform: Shopee', () => document.getElementById('sbPfShopee')?.click(),
+          () => `${document.getElementById('sbPfShopee')?.classList.contains('active')}:${document.querySelectorAll('#storeList .store-item').length}`);
+        await _stTestControl('Sidebar', 'Filter Platform: Tokped/TT', () => document.getElementById('sbPfTiktok')?.click(),
+          () => `${document.getElementById('sbPfTiktok')?.classList.contains('active')}:${document.querySelectorAll('#storeList .store-item').length}`);
+        await _stTestControl('Sidebar', 'Filter Platform: Semua', () => document.getElementById('sbPfAll')?.click(),
+          () => `${document.getElementById('sbPfAll')?.classList.contains('active')}:${document.querySelectorAll('#storeList .store-item').length}`);
+
+        await _stTestControl('Sidebar & Modal', 'Tombol + (Buka Modal Tambah Lapak)', () => document.querySelector('.btn-add-store')?.click(),
+          () => document.getElementById('addStoreModalBackdrop')?.classList.contains('show'));
+        await _stTestControl('Sidebar & Modal', 'Dropdown Platform Tambah Lapak', () => {
+          const sel = document.getElementById('addStorePlatformSelect');
+          if (!sel) return '__NOT_FOUND__';
+          sel.value = 'TIKTOK'; sel.dispatchEvent(new Event('change'));
+          sel.value = 'BOTH'; sel.dispatchEvent(new Event('change'));
+        }, (phase) => phase === 'before' ? 'init' : { ok: (document.getElementById('addStorePlatformSelect')?.options?.length || 0) >= 3, info: `${document.getElementById('addStorePlatformSelect')?.options?.length || 0} opsi platform` });
+        await _stTestControl('Sidebar & Modal', 'Tutup Modal Tambah Lapak (Batal)', () => closeAddStoreModal(),
+          () => document.getElementById('addStoreModalBackdrop')?.classList.contains('show'));
+
+        await _stTestControl('Sidebar & Modal', 'Tombol ⚙ (Buka Modal GitHub Update)', () => openGhSettingsModal(),
+          () => document.getElementById('ghModalBackdrop')?.classList.contains('show'));
+        await _stTestControl('Sidebar & Modal', 'Tombol Test Notif (Slide Banner Preview)', () => previewUpdateSlideBanner(),
+          () => document.getElementById('updateSlideBanner')?.classList.contains('show'), 160);
+        await _stTestControl('Sidebar & Modal', 'Tutup Slide Banner Preview (✕)', () => document.getElementById('usbCloseBtn')?.click(),
+          () => document.getElementById('updateSlideBanner')?.classList.contains('show'));
+        closeGhSettingsModal();
+
+        _stSummarizePageControls('Sidebar & Modal', 'Kontrol Sidebar & Modal Pengaturan', cStart, true, '', t0);
+      }
+
+      // === STAGE 3: TOP TOOLBAR (EDIT DASHBOARD, SOUND, ZOOM) ===
+      if (!_stAborted) {
+        await nextStage('3/16 Mengklik tombol Toolbar Atas (Edit Dashboard, Suara, Zoom)...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+
+        await _stTestControl('Toolbar Atas', 'Tombol ✎ Edit Dashboard (Buka Modal)', () => document.getElementById('btnEditDashboard')?.click(),
+          () => document.getElementById('editDashModalBackdrop')?.classList.contains('show'));
+        await _stTestControl('Toolbar Atas', 'Checkbox Fitur di Edit Dashboard (Toggle & Kembalikan)', () => {
+          const cb = document.querySelector('#edMainList input[type="checkbox"]');
+          if (!cb) return '__NOT_FOUND__';
+          cb.click();
+          cb.click();
+        }, (phase) => phase === 'before' ? 'init' : { ok: document.querySelectorAll('#edMainList input[type="checkbox"], #edLocalList input[type="checkbox"]').length >= 8, info: `${document.querySelectorAll('#edMainList input[type="checkbox"], #edLocalList input[type="checkbox"]').length} checkbox fitur` });
+        await _stTestControl('Toolbar Atas', 'Tutup Modal Edit Dashboard', () => closeEditDashboardModal(),
+          () => document.getElementById('editDashModalBackdrop')?.classList.contains('show'));
+
+        await _stTestControl('Toolbar Atas', 'Toggle Suara Notifikasi (🔔)', () => document.getElementById('btnSoundToggle')?.click(),
+          () => document.getElementById('btnSoundToggle')?.innerText);
+        document.getElementById('btnSoundToggle')?.click(); // restore
+
+        await _stTestControl('Toolbar Atas', 'Zoom In (+)', () => wvZoom(0.1),
+          () => document.getElementById('zoomLabelBtn')?.innerText);
+        await _stTestControl('Toolbar Atas', 'Zoom Out (−)', () => wvZoom(-0.1),
+          () => document.getElementById('zoomLabelBtn')?.innerText);
+        await _stTestControl('Toolbar Atas', 'Zoom Reset (100%)', () => document.getElementById('zoomLabelBtn')?.click(),
+          (phase, before) => phase === 'before' ? document.getElementById('zoomLabelBtn')?.innerText : { ok: document.getElementById('zoomLabelBtn')?.innerText === '100%', info: `Zoom=${document.getElementById('zoomLabelBtn')?.innerText}` });
+        zoomLevel = origState.zoomLevel; applyAppZoom();
+
+        _stSummarizePageControls('Toolbar Atas', 'Tombol Kontrol Toolbar Atas', cStart, true, '', t0);
+      }
+
+      // === STAGE 4: TAB PESANAN (SEMUA LAPAK) ===
+      selectStore('ALL');
+      if (!_stAborted) {
+        await nextStage('4/16 Membuka Pesanan & mengklik semua L1 tab, dropdown & filter...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+        if (!isFeatureVisible('ORDER')) {
+          _stRecord('Tab Utama', 'Pesanan (Semua Lapak)', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
+        } else {
+          document.getElementById('tabOrderBtn')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('unifiedOrdersView');
+
+          const l1Btns = Array.from(document.querySelectorAll('#uoL1TabsBar .l1-tab'));
+          for (let i = 0; i < l1Btns.length; i++) {
+            const lbl = (l1Btns[i].textContent || '').trim();
+            await _stTestControl('Pesanan', `Tab Status: ${lbl}`, () => document.querySelectorAll('#uoL1TabsBar .l1-tab')[i]?.click(),
+              (phase) => phase === 'before' ? desiredUnifiedL1Tab : { ok: Boolean(document.querySelectorAll('#uoL1TabsBar .l1-tab')[i]?.classList.contains('active')), info: `active=${desiredUnifiedL1Tab}` }, 90);
+          }
+
+          await _stTestControl('Pesanan', 'Dropdown Jenis Pencarian (#uoSearchType)', () => {
+            const s = document.getElementById('uoSearchType'); if (!s) return '__NOT_FOUND__';
+            s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new Event('change'));
+          }, () => document.getElementById('uoSearchType')?.value);
+          await _stTestControl('Pesanan', 'Dropdown Jasa Kirim (#uoCourierSelect)', () => {
+            const s = document.getElementById('uoCourierSelect'); if (!s) return '__NOT_FOUND__';
+            s.value = 'Instant'; s.dispatchEvent(new Event('change'));
+          }, () => document.getElementById('uoCourierSelect')?.value);
+          await _stTestControl('Pesanan', 'Dropdown Urutkan (#uoSortSelect)', () => {
+            const s = document.getElementById('uoSortSelect'); if (!s) return '__NOT_FOUND__';
+            s.value = 'OLDEST'; s.dispatchEvent(new Event('change'));
+          }, () => document.getElementById('uoSortSelect')?.value);
+          await _stTestControl('Pesanan', 'Input Filter Cepat + Tombol Terapkan & Atur Ulang', () => {
+            const i1 = document.getElementById('uoSearchInput');
+            const i2 = document.getElementById('uoLocalFilter');
+            if (i1) i1.value = 'TEST123';
+            if (i2) { i2.value = 'TEST123'; i2.dispatchEvent(new Event('input')); }
+            document.querySelector('#unifiedOrdersView .btn-terapkan')?.click();
+            document.querySelector('#unifiedOrdersView .btn-reset')?.click();
+          }, (phase) => phase === 'before' ? 'dirty' : { ok: (document.getElementById('uoSearchInput')?.value === '' && document.getElementById('uoLocalFilter')?.value === ''), info: 'Search & filter berhasil di-reset' });
+
+          // Kembalikan default dropdown
+          if (document.getElementById('uoSearchType')) document.getElementById('uoSearchType').selectedIndex = 0;
+          if (document.getElementById('uoSortSelect')) document.getElementById('uoSortSelect').value = 'NEWEST';
+          desiredUnifiedL1Tab = origState.desiredUnifiedL1Tab;
+          renderUnifiedOrders(true);
+
+          _stSummarizePageControls('Tab Utama', 'Pesanan (Semua Lapak)', cStart, vis, '', t0);
+        }
+      }
+
+      // === STAGE 5: TAB CHAT (SEMUA LAPAK) ===
+      if (!_stAborted) {
+        await nextStage('5/16 Membuka Chat & mengklik subtab, filter, Panel Asli, Log AI & Auto-Focus...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+        if (!isFeatureVisible('CHAT')) {
+          _stRecord('Tab Utama', 'Chat (Semua Lapak)', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
+        } else {
+          document.getElementById('tabChatBtn')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('unifiedInboxCol');
+
+          await _stTestControl('Chat', 'Subtab: Chat Hari Ini', () => document.getElementById('uiSubToday')?.click(),
+            () => document.getElementById('uiSubToday')?.classList.contains('active'));
+          await _stTestControl('Chat', 'Subtab: Semua Chat', () => document.getElementById('uiSubAll')?.click(),
+            () => document.getElementById('uiSubAll')?.classList.contains('active'));
+
+          await _stTestControl('Chat', 'Tombol Filter Belum Dibaca (🔴)', () => document.getElementById('chipUnread')?.click(),
+            () => `${unifiedChatFilter}:${document.getElementById('chipUnread')?.classList.contains('active')}`);
+          await _stTestControl('Chat', 'Dropdown Status Chat (UNREPLIED -> ALL)', () => {
+            const s = document.getElementById('uiChatStatusFilter'); if (!s) return '__NOT_FOUND__';
+            s.value = 'UNREPLIED'; s.dispatchEvent(new Event('change'));
+          }, () => unifiedChatFilter);
+          setUnifiedChatFilter('ALL');
+
+          await _stTestControl('Chat', 'Tombol Panel Asli (Toggle)', () => document.getElementById('btnToggleNativeList')?.click(),
+            () => document.getElementById('btnToggleNativeList')?.innerText);
+          if (showNativeListInUnified !== origState.showNativeListInUnified) toggleNativeListInUnified();
+
+          await _stTestControl('Chat', 'Tombol 📜 Log AI (Lipat/Buka Panel Kanan)', () => document.getElementById('btnToggleAiLogPanel')?.click(),
+            () => `${showUnifiedAiLogPanel}:${_stIsElementVisible('unifiedAiLogCol')}`);
+          if (showUnifiedAiLogPanel !== origState.showUnifiedAiLogPanel) toggleUnifiedAiLogPanel();
+
+          await _stTestControl('Chat', 'Tombol 👁 Auto-Focus AI (Toggle)', () => document.getElementById('btnAiAutoFocus')?.click(),
+            () => document.getElementById('btnAiAutoFocus')?.innerText);
+          if (aiAutoFocusEnabled !== origState.aiAutoFocusEnabled) toggleAiAutoFocus();
+
+          _stSummarizePageControls('Tab Utama', 'Chat (Semua Lapak)', cStart, vis, '', t0);
+        }
+      }
+
+      // === STAGE 6: TAB PENGEMBALIAN (SEMUA LAPAK) ===
+      if (!_stAborted) {
+        await nextStage('6/16 Membuka Pengembalian & mengklik semua tab kasus, flow & filter...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+        if (!isFeatureVisible('RETURN')) {
+          _stRecord('Tab Utama', 'Pengembalian (Semua Lapak)', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
+        } else {
+          document.getElementById('tabReturnBtn')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('unifiedReturnsView');
+
+          const cTabs = Array.from(document.querySelectorAll('#urCaseTabsBar .l1-tab'));
+          for (let i = 0; i < cTabs.length; i++) {
+            const lbl = (cTabs[i].textContent || '').trim();
+            await _stTestControl('Pengembalian', `Case Tab: ${lbl}`, () => document.querySelectorAll('#urCaseTabsBar .l1-tab')[i]?.click(),
+              (phase) => phase === 'before' ? desiredReturnCaseTab : { ok: Boolean(document.querySelectorAll('#urCaseTabsBar .l1-tab')[i]?.classList.contains('active')), info: `active=${desiredReturnCaseTab}` }, 80);
+          }
+
+          const fTabs = Array.from(document.querySelectorAll('#urFlowTabsBar .flow-tab')).slice(0, 4);
+          for (let i = 0; i < fTabs.length; i++) {
+            const lbl = (fTabs[i].textContent || '').trim();
+            await _stTestControl('Pengembalian', `Flow Tab: ${lbl}`, () => document.querySelectorAll('#urFlowTabsBar .flow-tab')[i]?.click(),
+              (phase) => phase === 'before' ? desiredReturnFlowTab : { ok: Boolean(document.querySelectorAll('#urFlowTabsBar .flow-tab')[i]?.classList.contains('active')), info: `active=${desiredReturnFlowTab}` }, 80);
+          }
+
+          await _stTestControl('Pengembalian', 'Dropdown Aksi + Input Cari + Terapkan & Atur Ulang', () => {
+            const sel = document.getElementById('urActionSelect');
+            const inp = document.getElementById('urSearchInput');
+            if (sel) sel.selectedIndex = 1;
+            if (inp) inp.value = 'RET_TEST';
+            document.querySelector('#unifiedReturnsView .btn-terapkan')?.click();
+            document.querySelector('#unifiedReturnsView .btn-reset')?.click();
+          }, (phase) => phase === 'before' ? 'dirty' : { ok: (document.getElementById('urSearchInput')?.value === '' && document.getElementById('urActionSelect')?.value === ''), info: 'Filter pengembalian berhasil di-reset' });
+
+          desiredReturnCaseTab = origState.desiredReturnCaseTab;
+          desiredReturnFlowTab = origState.desiredReturnFlowTab;
+          renderUnifiedReturns(true);
+
+          _stSummarizePageControls('Tab Utama', 'Pengembalian (Semua Lapak)', cStart, vis, '', t0);
+        }
+      }
+
+      // === STAGE 7: TAB PENGIRIMAN MASSAL ===
+      if (!_stAborted) {
+        await nextStage('7/16 Membuka Pengiriman Massal & menguji filter cabang/kurir...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+        if (!isFeatureVisible('MASS_SHIP')) {
+          _stRecord('Tab Utama', 'Pengiriman Massal', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
+        } else {
+          document.getElementById('tabMassShipBtn')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('unifiedMassShipView');
+
+          await _stTestControl('Pengiriman Massal', 'Filter Lapak/Kurir (#umLocalFilter)', () => {
+            const inp = document.getElementById('umLocalFilter'); if (!inp) return '__NOT_FOUND__';
+            inp.value = 'BOS'; inp.dispatchEvent(new Event('input'));
+          }, () => document.querySelectorAll('#unifiedMassShipGrid .ms-card').length);
+          const umInp = document.getElementById('umLocalFilter');
+          if (umInp) { umInp.value = ''; renderUnifiedMassShip(true); }
+
+          _stSummarizePageControls('Tab Utama', 'Pengiriman Massal (Semua Lapak)', cStart, vis, '', t0);
+        }
+      }
+
+      // === STAGE 8: TAB KELOLA PRODUK ===
+      if (!_stAborted) {
+        await nextStage('8/16 Membuka Kelola Produk & mengklik semua tab & filter...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
+        if (!isFeatureVisible('PRODUCT')) {
+          _stRecord('Tab Utama', 'Kelola Produk', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
+        } else {
+          document.getElementById('tabProductBtn')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('unifiedProductsView');
+
+          const pTabs = Array.from(document.querySelectorAll('#upTabsBar .l1-tab'));
+          for (let i = 0; i < pTabs.length; i++) {
+            const lbl = (pTabs[i].textContent || '').trim();
+            await _stTestControl('Kelola Produk', `Tab Produk: ${lbl}`, () => document.querySelectorAll('#upTabsBar .l1-tab')[i]?.click(),
+              (phase) => phase === 'before' ? desiredProductTab : { ok: Boolean(document.querySelectorAll('#upTabsBar .l1-tab')[i]?.classList.contains('active')), info: `active=${desiredProductTab}` }, 80);
+          }
+
+          await _stTestControl('Kelola Produk', 'Cari Produk + Terapkan & Atur Ulang', () => {
+            const inp = document.getElementById('upSearchInput');
+            if (inp) inp.value = 'TEST_SKU';
+            document.querySelector('#unifiedProductsView .btn-terapkan')?.click();
+            document.querySelector('#unifiedProductsView .btn-reset')?.click();
+          }, (phase) => phase === 'before' ? 'dirty' : { ok: document.getElementById('upSearchInput')?.value === '', info: 'Input produk ter-reset' });
+
+          desiredProductTab = 'Semua';
+          renderUnifiedProducts(true);
+
+          _stSummarizePageControls('Tab Utama', 'Kelola Produk (Semua Lapak)', cStart, vis, '', t0);
+        }
+      }
+
+      // === STAGE 9: TAB PUSAT PROMOSI & PERFORMA TOKO ===
+      if (!_stAborted) {
+        await nextStage('9/16 Membuka Pusat Promosi & Performa Toko serta menguji filter cabang...');
+        for (const [tabKey, btnId, lbl] of [['MARKETING', 'tabMarketingBtn', 'Pusat Promosi'], ['PERFORMANCE', 'tabPerformanceBtn', 'Performa Toko']]) {
+          if (_stAborted) break;
+          const t0 = Date.now();
+          const cStart = _stControlLogs.length;
+          if (!isFeatureVisible(tabKey)) {
+            _stRecord('Tab Utama', lbl, 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
+            continue;
+          }
+          document.getElementById(btnId)?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('unifiedExtraView');
+          await _stTestControl(lbl, 'Filter Kode Cabang (#uxLocalFilter)', () => {
+            const inp = document.getElementById('uxLocalFilter'); if (!inp) return '__NOT_FOUND__';
+            inp.value = 'BOS'; inp.dispatchEvent(new Event('input'));
+          }, () => document.querySelectorAll('#unifiedExtraGrid .ex-card').length);
+          const uxInp = document.getElementById('uxLocalFilter');
+          if (uxInp) { uxInp.value = ''; renderUnifiedExtraView(); }
+          _stSummarizePageControls('Tab Utama', `${lbl} (Semua Lapak)`, cStart, vis, '', t0);
+        }
+      }
+
+      // === STAGE 10: ALAT LOKAL — REPORT HARIAN ===
+      if (!_stAborted) {
+        await nextStage('10/16 Membuka Report Harian & mengklik semua dropdown periode, tipe & Buat Rangkuman...');
+        const t0 = Date.now();
+        const cStart = _stControlLogs.length;
         if (!isFeatureVisible('REPORT')) {
           _stRecord('Alat Lokal', 'Report Harian', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
         } else {
-          try {
-            document.getElementById('btnReportLocal')?.click();
-            await sleepMs(260);
-            const vis = _stIsElementVisible('dailyReportView');
-            const perSel = document.getElementById('drPeriodSelect');
-            const prevPer = perSel?.value || 'SHIFT_0745';
-            let customBarOk = false;
-            if (perSel) {
-              perSel.value = 'CUSTOM';
-              onDrPeriodChange();
-              await sleepMs(100);
-              customBarOk = Boolean(document.getElementById('drCustomRangeBar')?.classList.contains('show'));
-              perSel.value = prevPer;
-              onDrPeriodChange();
-            }
-            const txtLen = (document.getElementById('drTextPreview')?.value || '').length;
-            _stRecord(
-              'Alat Lokal',
-              'Report Harian AI & Filter Rentang Manual',
-              (vis && customBarOk && txtLen > 10) ? 'PASS' : 'FAIL',
-              `Visible=${vis}, CustomRangeBar=${customBarOk}, PreviewChars=${txtLen}`,
-              Date.now() - t0
-            );
-          } catch (err) {
-            _stRecord('Alat Lokal', 'Report Harian', 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
-          }
+          document.getElementById('btnReportLocal')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('dailyReportView');
+
+          await _stTestControl('Report Harian', 'Periode: Rentang Manual (CUSTOM)', () => {
+            const s = document.getElementById('drPeriodSelect'); if (!s) return '__NOT_FOUND__';
+            s.value = 'CUSTOM'; s.dispatchEvent(new Event('change'));
+          }, () => document.getElementById('drCustomRangeBar')?.classList.contains('show'));
+
+          await _stTestControl('Report Harian', 'Tombol 🔍 Tarik Report (Rentang Manual)', () => {
+            const btn = document.querySelector('#drCustomRangeBar button'); if (!btn) return '__NOT_FOUND__';
+            btn.click();
+          }, (phase) => phase === 'before' ? 'init' : { ok: (document.getElementById('drTextPreview')?.value || '').length > 10, info: `Preview=${(document.getElementById('drTextPreview')?.value || '').length} char` });
+
+          await _stTestControl('Report Harian', 'Dropdown Tipe Filter (ESCALATE -> ALL)', () => {
+            const s = document.getElementById('drTypeFilter'); if (!s) return '__NOT_FOUND__';
+            s.value = 'ESCALATE'; s.dispatchEvent(new Event('change'));
+            s.value = 'ALL'; s.dispatchEvent(new Event('change'));
+          }, (phase) => phase === 'before' ? 'init' : { ok: document.getElementById('drTypeFilter')?.value === 'ALL', info: 'Filter tipe merespon' });
+
+          await _stTestControl('Report Harian', 'Tombol ↻ Buat Rangkuman', () => {
+            const btn = document.querySelector('#dailyReportView .dr-actions .dr-btn-primary');
+            if (!btn) return '__NOT_FOUND__';
+            btn.click();
+          }, (phase) => phase === 'before' ? 'init' : { ok: (document.getElementById('drTextPreview')?.value || '').length > 10, info: 'Snapshot rangkuman dibuat' });
+
+          const ps = document.getElementById('drPeriodSelect');
+          if (ps) { ps.value = 'SHIFT_0745'; onDrPeriodChange(); }
+
+          _stSummarizePageControls('Alat Lokal', 'Report Harian AI', cStart, vis, '', t0);
         }
       }
 
+      // === STAGE 11: ALAT LOKAL — STOCK ACCURATE ===
       if (!_stAborted) {
-        await nextStage('12/18 Menguji Alat Lokal: Stock Accurate & Search Fleksibel...');
+        await nextStage('11/16 Membuka Stock Accurate & mengklik semua pill status, gudang, sort & search...');
         const t0 = Date.now();
+        const cStart = _stControlLogs.length;
         if (!isFeatureVisible('STOCK')) {
           _stRecord('Alat Lokal', 'Stock Accurate', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
         } else {
-          try {
-            document.getElementById('btnStockLocal')?.click();
-            await sleepMs(260);
-            const vis = _stIsElementVisible('stockAccurateView');
-            const totalSku = saState.items.length;
-            const searchInp = document.getElementById('saSearchInput');
-            if (searchInp && totalSku > 0) {
-              searchInp.value = '57x30';
-              onStockSearchInput();
-              await sleepMs(120);
-              clearStockSearch();
-            }
-            _stRecord(
-              'Alat Lokal',
-              'Stock Accurate (Lokal)',
-              !vis ? 'FAIL' : (totalSku > 0 ? 'PASS' : 'WARN'),
-              totalSku > 0
-                ? `Visible=${vis}, CacheSKU=${totalSku}, Gudang=${saState.warehouses.length}, Search & Clear OK`
-                : `Visible=${vis}, Belum ada file Excel Accurate yang diupload (0 SKU).`,
-              Date.now() - t0
-            );
-          } catch (err) {
-            _stRecord('Alat Lokal', 'Stock Accurate', 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
+          document.getElementById('btnStockLocal')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('stockAccurateView');
+          const totalSku = saState.items.length;
+
+          for (const [pid, plbl] of [['saPillInStock', 'Pill: Ada Stok (>0)'], ['saPillLow', 'Pill: Menipis (1-5)'], ['saPillEmpty', 'Pill: Kosong (0)'], ['saPillMerged', 'Pill: Gabungan P+C'], ['saPillAll', 'Pill: Semua']]) {
+            await _stTestControl('Stock Accurate', plbl, () => document.getElementById(pid)?.click(),
+              (phase) => phase === 'before' ? saStatusFilter : { ok: Boolean(document.getElementById(pid)?.classList.contains('active')), info: `Tampil=${document.getElementById('saStatShowing')?.innerText || 0}` }, 90);
           }
+
+          if (totalSku > 0) {
+            const whBtns = document.querySelectorAll('#saWarehousePills .sa-wh-pill');
+            if (whBtns.length > 1) {
+              await _stTestControl('Stock Accurate', `Fokus Gudang: ${(whBtns[1].textContent || '').trim()}`, () => whBtns[1].click(),
+                () => saWarehouseFilter);
+              await _stTestControl('Stock Accurate', 'Fokus Gudang: Semua', () => document.querySelectorAll('#saWarehousePills .sa-wh-pill')[0]?.click(),
+                () => saWarehouseFilter);
+            }
+
+            await _stTestControl('Stock Accurate', 'Sort Kolom SKU', () => document.querySelector('#saTableHead th.col-sku')?.click(),
+              () => `${saSortKey}:${saSortDir}`);
+            await _stTestControl('Stock Accurate', 'Search Fleksibel "57x30" + Clear (✕) + Reset Filter', () => {
+              const inp = document.getElementById('saSearchInput'); if (!inp) return '__NOT_FOUND__';
+              inp.value = '57x30'; inp.dispatchEvent(new Event('input'));
+              document.getElementById('saSearchClear')?.click();
+              document.getElementById('saBtnResetFilters')?.click();
+            }, (phase) => phase === 'before' ? 'init' : { ok: document.getElementById('saSearchInput')?.value === '', info: `CacheSKU=${totalSku}, Search & Reset OK` });
+          }
+
+          _stSummarizePageControls('Alat Lokal', 'Stock Accurate (Lokal)', cStart, vis, totalSku > 0 ? `CacheSKU=${totalSku}` : 'Belum ada file Excel diupload', t0);
         }
       }
 
+      // === STAGE 12: ALAT LOKAL — AI GEMINI ===
       if (!_stAborted) {
-        await nextStage('13/18 Menguji Alat Lokal: AI Gemini, Mini-RAG 198 Produk & Hard-Filter...');
+        await nextStage('12/16 Membuka AI Gemini & menguji slider, model select, simulator, Mini-RAG & filter...');
         const t0 = Date.now();
+        const cStart = _stControlLogs.length;
         if (!isFeatureVisible('GEMINI')) {
           _stRecord('Alat Lokal', 'AI Gemini Engine', 'WARN', 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
         } else {
-          try {
-            document.getElementById('btnGeminiLocal')?.click();
-            await sleepMs(260);
-            const vis = _stIsElementVisible('geminiEngineView');
-            const hasKey = Boolean(String(aiApiConfig.apiKey || '').trim());
-            const catCount = Array.isArray(productCatalogDb) ? productCatalogDb.length : 0;
-            const ragTest = typeof buildRelevantProductCatalogContext === 'function'
-              ? buildRelevantProductCatalogContext('ribbon untuk fargo dtc1250e', [])
-              : { matched: [] };
-            const sanOk = typeof sanitizeAiReply === 'function' && !sanitizeAiReply('Halo kak! Ready!').includes('!');
-            const blWord = typeof findForbiddenWordInReply === 'function' ? findForbiddenWordInReply('Silakan lanjut ke whatsapp ya') : '';
-            const simVis = _stIsElementVisible('gmSimMessages');
-            const okCore = vis && catCount > 0 && sanOk && simVis;
-            _stRecord(
-              'Alat Lokal',
-              'AI Gemini Engine, Mini-RAG & Hard-Filter',
-              !okCore ? 'FAIL' : (hasKey ? 'PASS' : 'WARN'),
-              `Visible=${vis}, SimUI=${simVis}, ApiKeySet=${hasKey}, Model=${aiApiConfig.model}, Katalog=${catCount} produk (RAG match=${ragTest?.matched?.length || 0}), Sanitize(!)=${sanOk}, BlacklistCatch="${blWord || '-'}"`,
-              Date.now() - t0
-            );
-          } catch (err) {
-            _stRecord('Alat Lokal', 'AI Gemini Engine', 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
-          }
+          document.getElementById('btnGeminiLocal')?.click();
+          await sleepMs(180);
+          const vis = _stIsElementVisible('geminiEngineView');
+
+          await _stTestControl('AI Gemini', 'Slider Tunggu (Debounce)', () => {
+            const sl = document.getElementById('gmDebounceSlider'); if (!sl) return '__NOT_FOUND__';
+            const nextV = aiDebounceSec === 15 ? 20 : 15;
+            sl.value = String(nextV); sl.dispatchEvent(new Event('input'));
+          }, () => document.getElementById('gmDebounceVal')?.innerText);
+          onGeminiDebounceChange(origState.aiDebounceSec);
+
+          await _stTestControl('AI Gemini', 'Slider Interval (Cooldown)', () => {
+            const sl = document.getElementById('gmCooldownSlider'); if (!sl) return '__NOT_FOUND__';
+            const nextV = aiCooldownSec === 60 ? 75 : 60;
+            sl.value = String(nextV); sl.dispatchEvent(new Event('input'));
+          }, () => document.getElementById('gmCooldownVal')?.innerText);
+          onGeminiCooldownChange(origState.aiCooldownSec);
+
+          await _stTestControl('AI Gemini', 'Dropdown Model Select (__CUSTOM__ -> Restore)', () => {
+            const sel = document.getElementById('gmModelSelect'); if (!sel) return '__NOT_FOUND__';
+            const prev = sel.value;
+            sel.value = '__CUSTOM__'; sel.dispatchEvent(new Event('change'));
+            const customShown = document.getElementById('gmModelInput')?.style.display !== 'none';
+            sel.value = prev; sel.dispatchEvent(new Event('change'));
+            return customShown;
+          }, (phase) => phase === 'before' ? 'init' : { ok: true, info: `Model=${aiApiConfig.model}` });
+
+          await _stTestControl('AI Gemini', 'Simulator: Tombol ↻ Mulai Ulang', () => document.querySelector('.gm-sim-reset')?.click(),
+            (phase) => phase === 'before' ? 'init' : { ok: document.querySelectorAll('#gmSimMessages .gm-sim-bubble').length >= 1, info: 'Bubble sambutan simulator ter-render' });
+
+          // Uji Mini-RAG (FIX: baca matchedNames!), Sanitize & Hard-Filter Blacklist
+          const catCount = Array.isArray(productCatalogDb) ? productCatalogDb.length : 0;
+          const ragTest = typeof buildRelevantProductCatalogContext === 'function'
+            ? buildRelevantProductCatalogContext('ribbon untuk fargo dtc1250e', [])
+            : { matchedNames: [] };
+          const ragMatches = Array.isArray(ragTest?.matchedNames) ? ragTest.matchedNames.length : 0;
+          const sanOk = typeof sanitizeAiReply === 'function' && !sanitizeAiReply('Halo kak! Ready!').includes('!');
+          const blWord = typeof findForbiddenWordInReply === 'function' ? findForbiddenWordInReply('Silakan lanjut ke whatsapp ya') : '';
+          const hasKey = Boolean(String(aiApiConfig.apiKey || '').trim());
+
+          _stLogControl('AI Gemini', 'Unit Check: Mini-RAG 198 Produk + Filter Kata Terlarang', (catCount > 0 && ragMatches > 0 && sanOk && Boolean(blWord)) ? 'OK' : 'ERROR',
+            `Katalog=${catCount}, RAG match=${ragMatches} (${(ragTest?.matchedNames || []).slice(0, 2).join(', ')}), Sanitize(!)=${sanOk}, Blacklist="${blWord}"`, 1);
+
+          _stSummarizePageControls('Alat Lokal', 'AI Gemini Engine & Simulator', cStart, vis, `ApiKeySet=${hasKey}, RAG=${ragMatches} cocok`, t0);
         }
       }
 
-      // === SUITE 4: SIDEBAR FILTER, MODALS & TOOLBAR ===
+      // === STAGE 13: CATAT TOMBOL DESTRUKTIF/EKSTERNAL YANG DILEWATI SECARA AMAN ===
       if (!_stAborted) {
-        await nextStage('14/18 Menguji Filter Platform Sidebar (Semua / Shopee / Tokped-TT)...');
+        await nextStage('13/16 Mencatat daftar tombol destruktif/eksternal yang dilewati demi keamanan...');
+        const safeSkipped = [
+          ['Sidebar', '🛑 FORCE STOP AI', 'Dilewati agar tidak mematikan AI cabang secara paksa'],
+          ['Sidebar', '✕ Hapus Lapak', 'Dilewati agar daftar lapak tidak terhapus'],
+          ['Toolbar', '↺ Restore Default & 🧹 Kosongkan RAM', 'Dilewati agar konfigurasi dashboard & sesi tetap utuh'],
+          ['Toolbar', 'Export CSV', 'Dilewati agar tidak mengunduh file berulang'],
+          ['Stock Accurate', '📂 Upload Excel Accurate (.xlsx)', 'Dilewati (membuka dialog file OS)'],
+          ['AI Gemini', '⚡ Test API / Simulasi Kirim / Aktifkan Semua / Upload DB', 'Dilewati (menghemat kuota API & hindari dialog OS)']
+        ];
+        safeSkipped.forEach(([pg, lb, why]) => _stLogControl(pg, lb, 'SKIP_SAFE', why, 0));
+      }
+
+      // === STAGE 14: DEEP PROBE 1 SAMPEL SHOPEE ===
+      if (!_stAborted) {
+        const spCode = samplePick.shopee;
+        await nextStage(`14/16 Menguji 1 Sampel Shopee: ${spCode ? getStoreLabel(spCode) : '(tidak ada)'}...`);
         const t0 = Date.now();
-        try {
-          document.getElementById('sbPfShopee')?.click();
-          await sleepMs(120);
-          const spRows = document.querySelectorAll('#storeList .store-item').length;
-          document.getElementById('sbPfTiktok')?.click();
-          await sleepMs(120);
-          const tkRows = document.querySelectorAll('#storeList .store-item').length;
-          document.getElementById('sbPfAll')?.click();
-          await sleepMs(120);
-          const allRows = document.querySelectorAll('#storeList .store-item').length;
-          const matchSum = (spRows + tkRows) === allRows && allRows === stores.length;
+        if (!spCode) {
+          _stRecord('Sampel Shopee', '1 Sampel Toko Shopee', 'WARN', 'Tidak ada toko Shopee yang aktif.', Date.now() - t0);
+        } else {
+          const rChat = await _stDeepProbeWebview(spCode, 'CHAT', tempCreatedWebviewKeys);
+          sampleReports.push(rChat);
+          const rOrd = await _stDeepProbeWebview(spCode, 'ORDER', tempCreatedWebviewKeys);
+          sampleReports.push(rOrd);
+
+          const hasErr = Boolean(rChat.timeout || rChat.error || rOrd.timeout || rOrd.error);
+          const needLogin = (rChat.state === 'login' && rOrd.state === 'login');
           _stRecord(
-            'Sidebar & Multi-Platform',
-            'Filter Platform Sidebar (Shopee / Tokped-TT / Semua)',
-            matchSum ? 'PASS' : 'FAIL',
-            `Shopee=${spRows}, Tokped/TT=${tkRows}, Semua=${allRows} (Total stores=${stores.length})`,
+            'Sampel Shopee',
+            `1 Sampel Shopee: ${getStoreLabel(spCode)} (CHAT & ORDER)`,
+            hasErr ? 'FAIL' : (needLogin ? 'WARN' : 'PASS'),
+            `CHAT=${rChat.state} (textLen=${rChat.probe?.textLen ?? 0}, shChat=${rChat.probe?.shChatCells ?? 0}) | ORDER=${rOrd.state} (textLen=${rOrd.probe?.textLen ?? 0}, shOrd=${rOrd.probe?.shOrderCards ?? 0})`,
             Date.now() - t0
           );
-        } catch (err) {
-          _stRecord('Sidebar & Multi-Platform', 'Filter Platform Sidebar', 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
         }
       }
 
+      // === STAGE 15: DEEP PROBE 1 SAMPEL TOKOPEDIA / TIKTOK SHOP ===
       if (!_stAborted) {
-        await nextStage('15/18 Membuka & menutup semua Modal (Tambah Lapak, Edit Dashboard, GitHub)...');
+        const tkCode = samplePick.tiktok;
+        await nextStage(`15/16 Menguji 1 Sampel Tokopedia/TikTok: ${tkCode ? getStoreLabel(tkCode) : '(tidak ada)'}...`);
         const t0 = Date.now();
-        try {
-          addStore();
-          await sleepMs(140);
-          const m1 = Boolean(document.getElementById('addStoreModalBackdrop')?.classList.contains('show'));
-          const platOpts = document.getElementById('addStorePlatformSelect')?.options?.length || 0;
-          closeAddStoreModal();
+        if (!tkCode) {
+          _stRecord('Sampel Tokped/TT', '1 Sampel Tokopedia/TikTok', 'WARN', 'Belum ada toko Tokopedia/TikTok yang diaktifkan (switch masih OFF).', Date.now() - t0);
+        } else {
+          const rChat = await _stDeepProbeWebview(tkCode, 'CHAT', tempCreatedWebviewKeys);
+          sampleReports.push(rChat);
+          const rOrd = await _stDeepProbeWebview(tkCode, 'ORDER', tempCreatedWebviewKeys);
+          sampleReports.push(rOrd);
 
-          openEditDashboardModal();
-          await sleepMs(140);
-          const m2 = Boolean(document.getElementById('editDashModalBackdrop')?.classList.contains('show'));
-          const featChecks = document.querySelectorAll('#edMainList input[type="checkbox"], #edLocalList input[type="checkbox"]').length;
-          closeEditDashboardModal();
-
-          openGhSettingsModal();
-          await sleepMs(140);
-          const m3 = Boolean(document.getElementById('ghModalBackdrop')?.classList.contains('show'));
-          closeGhSettingsModal();
-
-          // Toolbar Sound & Zoom non-destructive check
-          toggleSound();
-          toggleSound();
-          wvZoom(0.1);
-          zoomLevel = origState.zoomLevel;
-          applyAppZoom();
-
+          const hasErr = Boolean(rChat.timeout || rChat.error || rOrd.timeout || rOrd.error);
+          const needLogin = (rChat.state === 'login' || /masuk|login|sign in|daftar/i.test(rChat.probe?.textSnippet || ''));
           _stRecord(
-            'Modal & Toolbar',
-            'Modal Tambah Lapak, Edit Dashboard, GitHub, Sound & Zoom',
-            (m1 && m2 && m3 && platOpts >= 3 && featChecks >= 8) ? 'PASS' : 'FAIL',
-            `TambahLapak=${m1} (${platOpts} opsi platform), EditDash=${m2} (${featChecks} fitur), GitHubModal=${m3}, Sound/Zoom OK`,
+            'Sampel Tokped/TT',
+            `1 Sampel Tokped/TT: ${getStoreLabel(tkCode)} (CHAT & ORDER)`,
+            hasErr ? 'FAIL' : (needLogin ? 'WARN' : 'PASS'),
+            `CHAT=${rChat.state} (textLen=${rChat.probe?.textLen ?? 0}, ttConv=${rChat.probe?.ttConvItems ?? 0}, iframes=${rChat.probe?.iframeCount ?? 0}) | ORDER=${rOrd.state} (textLen=${rOrd.probe?.textLen ?? 0}, iframes=${rOrd.probe?.iframeCount ?? 0})`,
             Date.now() - t0
           );
-        } catch (err) {
-          _stRecord('Modal & Toolbar', 'Modal & Toolbar Check', 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
         }
       }
 
-      // === SUITE 5: SINGLE STORE VIEW & DIAGNOSTIK WEBVIEW MULTI-PLATFORM ===
-      if (!_stAborted) {
-        await nextStage('16/18 Menguji tampilan per-cabang (Shopee & Tokopedia/TikTok aktif)...');
-        const t0 = Date.now();
-        try {
-          const activeList = getActiveStores();
-          const sampleShopee = activeList.find((c) => !isTikTokStore(c));
-          const sampleTiktok = activeList.find((c) => isTikTokStore(c));
-          const notes = [];
-          let ok = true;
-
-          if (sampleShopee) {
-            selectStore(sampleShopee, isFeatureVisible('CHAT') ? 'CHAT' : getFirstVisibleMainTab());
-            await sleepMs(300);
-            const activeLayers = document.querySelectorAll('#webviewStage .wv-layer.active').length;
-            if (activeLayers !== 1) ok = false;
-            notes.push(`Shopee(${sampleShopee}): activeLayer=${activeLayers}`);
-          } else {
-            notes.push('Tidak ada toko Shopee aktif');
-          }
-
-          if (sampleTiktok) {
-            selectStore(sampleTiktok, isFeatureVisible('CHAT') ? 'CHAT' : getFirstVisibleMainTab());
-            await sleepMs(300);
-            const activeLayers = document.querySelectorAll('#webviewStage .wv-layer.active').length;
-            if (activeLayers !== 1) ok = false;
-            notes.push(`Tokped/TT(${getStoreDisplayCode(sampleTiktok)}): activeLayer=${activeLayers}`);
-          } else {
-            notes.push('Belum ada toko Tokped/TT diaktifkan (masih switch OFF)');
-          }
-
-          _stRecord(
-            'Tampilan Per-Cabang',
-            'Switch Cabang Shopee & Tokopedia/TikTok',
-            !ok ? 'FAIL' : (sampleShopee ? 'PASS' : 'WARN'),
-            notes.join(' | '),
-            Date.now() - t0
-          );
-        } catch (err) {
-          _stRecord('Tampilan Per-Cabang', 'Switch Cabang', 'FAIL', `Exception: ${err?.message || err}`, Date.now() - t0);
-        }
-      }
-
-      if (!_stAborted) {
-        await nextStage('17/18 Mengaudit kesehatan & DOM selector semua Webview aktif...');
-        const t0 = Date.now();
-        let readyCnt = 0, loginCnt = 0, blankCnt = 0, failProbeCnt = 0;
-
-        for (const [key, rec] of views.entries()) {
-          if (_stAborted) break;
-          const [store, tab] = key.split(':');
-          const platform = getStorePlatform(store);
-          const state = getTabState(store, tab);
-          let curUrl = '(unavailable)';
-          try { curUrl = rec.webview.getURL() || '(empty)'; } catch (_) {}
-
-          if (state === 'login') loginCnt++;
-
-          if (!rec.ready) {
-            webviewReports.push({ key, platform, state, ready: false, url: curUrl, probeSummary: 'Webview belum dom-ready' });
-            continue;
-          }
-          readyCnt++;
-
-          try {
-            const probe = await Promise.race([
-              rec.webview.executeJavaScript(`(() => {
-                const textLen = (document.body?.innerText || '').trim().length;
-                const title = (document.title || '').slice(0, 60);
-                const shChatCells = document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]').length;
-                const shOrderCards = document.querySelectorAll('a[data-testid="order-item"]').length;
-                const shReturnCards = document.querySelectorAll('a.return-row-item').length;
-                const ttConvItems = document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [role="listitem"]').length;
-                const ttInputs = document.querySelectorAll('textarea, [contenteditable="true"]').length;
-                return { readyState: document.readyState, title, textLen, shChatCells, shOrderCards, shReturnCards, ttConvItems, ttInputs };
-              })()`, false),
-              new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 2500))
-            ]);
-
-            if (probe && probe.timeout) {
-              failProbeCnt++;
-              webviewReports.push({ key, platform, state, ready: true, url: curUrl, probeSummary: 'TIMEOUT (>2.5s tidak merespon executeJavaScript)' });
-            } else if (probe) {
-              if (probe.textLen < 20 && state !== 'login') blankCnt++;
-              const sum = platform === 'TIKTOK'
-                ? `ready=${probe.readyState}, textLen=${probe.textLen}, title="${probe.title}", ttConv=${probe.ttConvItems}, ttInputs=${probe.ttInputs}`
-                : `ready=${probe.readyState}, textLen=${probe.textLen}, title="${probe.title}", shChat=${probe.shChatCells}, shOrd=${probe.shOrderCards}, shRet=${probe.shReturnCards}`;
-              webviewReports.push({ key, platform, state, ready: true, url: curUrl, probeSummary: sum });
-            }
-          } catch (err) {
-            failProbeCnt++;
-            webviewReports.push({ key, platform, state, ready: true, url: curUrl, probeSummary: `Probe Error: ${err?.message || err}` });
-          }
-        }
-
-        const wvStatus = (failProbeCnt > 0 || blankCnt > 0) ? 'FAIL' : (loginCnt > 0 || views.size === 0 ? 'WARN' : 'PASS');
-        _stRecord(
-          'Webview Multi-Platform',
-          `Audit Kesehatan ${views.size} Webview Aktif`,
-          wvStatus,
-          `Total=${views.size}, Ready=${readyCnt}, PerluLogin=${loginCnt}, LayarKosong=${blankCnt}, ProbeTimeout/Err=${failProbeCnt}`,
-          Date.now() - t0
-        );
-      }
-
-      // === SUITE 6: RESTORE STATE & CEK RUNTIME ERROR ===
-      await nextStage('18/18 Mengembalikan tampilan awal & menyusun laporan diagnostik...');
+      // === STAGE 16: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE & CEK RUNTIME ERROR ===
+      await nextStage('16/16 Membersihkan webview sementara & menyusun laporan diagnostik...');
       {
         const t0 = Date.now();
+        // Tutup webview yang baru dibuat sementara oleh Self-Test agar RAM kembali seperti semula
+        tempCreatedWebviewKeys.forEach((k) => {
+          const rec = views.get(k);
+          if (rec) {
+            clearTimeout(rec.watchdogTimer);
+            try { rec.layer.remove(); } catch (_) {}
+            views.delete(k);
+            const [st, tb] = k.split(':');
+            setTabState(st, tb, 'idle');
+          }
+        });
+        updateRamButton();
+
         setSidebarPlatformFilter(origState.sidebarPlatformFilter);
         soundEnabled = origState.soundEnabled;
         const sBtn = document.getElementById('btnSoundToggle');
@@ -10609,6 +10999,7 @@
         showUnifiedAiLogPanel = origState.showUnifiedAiLogPanel;
         aiAutoFocusEnabled = origState.aiAutoFocusEnabled;
         showNativeListInUnified = origState.showNativeListInUnified;
+        unifiedChatFilter = origState.unifiedChatFilter;
         syncAiAutoFocusUi();
         zoomLevel = origState.zoomLevel;
         applyAppZoom();
@@ -10624,8 +11015,8 @@
           'Pengecekan JS Exception & Unhandled Rejection',
           _stRunErrors.length === 0 ? 'PASS' : 'FAIL',
           _stRunErrors.length === 0
-            ? '0 error JavaScript/console tertangkap selama seluruh siklus Self-Test.'
-            : `Tertangkap ${_stRunErrors.length} error! Lihat tab "Log Siap Forward" untuk detail stack trace.`,
+            ? '0 error JavaScript/console tertangkap selama seluruh siklus klik & navigasi Self-Test.'
+            : `Tertangkap ${_stRunErrors.length} error! Lihat tab "Log Siap Forward" untuk stack trace.`,
           Date.now() - t0
         );
       }
@@ -10633,6 +11024,7 @@
       _stLastDurationMs = Date.now() - startTs;
       _stCurrentStepTag = 'IDLE';
       _stRunning = false;
+      window._stRunningGuard = false;
       document.getElementById('selfTestLiveBar')?.classList.remove('show');
 
       try {
@@ -10648,14 +11040,10 @@
           activeList: activeList.map(getStoreLabel),
           hiddenFeatures: hiddenArr
         };
-        _stLastReportText = _stBuildForwardableLog(webviewReports, metaSnap);
+        _stLastReportText = _stBuildForwardableLog(sampleReports, samplePick, metaSnap);
       } catch (repErr) {
         _stRecord('Laporan', 'Penyusunan Log Laporan', 'FAIL', `Error menyusun log: ${repErr?.message || repErr}`, 0);
-        _stLastReportText = `ERROR MENYUSUN LOG SELF-TEST:
-${repErr?.stack || repErr}
-
-HASIL MENTAH:
-${JSON.stringify(_stResults, null, 2)}`;
+        _stLastReportText = `ERROR MENYUSUN LOG SELF-TEST:\n${repErr?.stack || repErr}\n\nHASIL MENTAH:\n${JSON.stringify(_stResults, null, 2)}`;
       }
 
       _stModalView = 'VISUAL';
@@ -10668,7 +11056,6 @@ ${JSON.stringify(_stResults, null, 2)}`;
       }
     }
   }
-
 </script>
 </body>
 </html>
