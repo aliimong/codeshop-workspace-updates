@@ -1,9 +1,9 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "d1bf3f51f1441e646e345def09a6cc877e9a2f53bc6289c22e6d9f566cded295",
-  "notes": "v2.9.4: Mode Self-Test Diagnostik rahasia (Ctrl + Shift + S + T) yang otomatis membuka & menguji seluruh tab, alat lokal, filter platform, modal, aset logo, serta audit kesehatan & DOM webview Shopee + Tokopedia/TikTok secara aman (non-destruktif), lengkap dengan tampilan laporan visual dan log siap salin/simpan untuk di-forward perbaikan.",
-  "releasedAt": "02 Des 2026 01:35 WIB",
+  "sha256": "95a69edb147a373c588e665ee12f0c7145a49e643eb00b4a5b8ef2265351a10d",
+  "notes": "v2.9.5: Perbaikan bug ReferenceError (dashboardVisibility) yang membuat pop-up Laporan Self-Test tidak muncul setelah tes selesai, serta mengunci pop-up laporan agar tidak auto-close (hanya bisa ditutup lewat tombol X di pojok kanan atas).",
+  "releasedAt": "02 Des 2026 01:42 WIB",
   "installerUrl": ""
 }

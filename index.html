@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.4</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.5</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1762,7 +1762,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.4</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.5</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2503,7 +2503,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.4</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.5</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2593,14 +2593,14 @@
   </div>
 </div>
 
-<div id="selfTestModalBackdrop" onclick="if(event.target===this) closeSelfTestModal()">
+<div id="selfTestModalBackdrop">
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.4</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.5</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
-      <button type="button" class="sa-btn-sec" style="padding:4px 10px; font-size:12px;" onclick="closeSelfTestModal()">✕ Tutup</button>
+      <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
     </div>
 
     <div class="st-metrics-bar">
@@ -2653,7 +2653,6 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="sa-btn-sec" onclick="downloadSelfTestLogFile()">💾 Simpan File Log (.txt)</button>
         <button type="button" class="gm-btn-primary" onclick="copySelfTestLog()">📋 Salin Log untuk Forward</button>
-        <button type="button" class="dr-btn-primary" onclick="closeSelfTestModal()">Selesai</button>
       </div>
     </div>
   </div>
@@ -9448,7 +9447,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.4', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.5', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -9856,11 +9855,6 @@
   window.addEventListener('keydown', (e) => {
     if (e.code) _stHeldCodes.add(e.code);
 
-    if (e.key === 'Escape' && document.getElementById('selfTestModalBackdrop')?.classList.contains('show')) {
-      closeSelfTestModal();
-      return;
-    }
-
     if (e.ctrlKey && e.shiftKey) {
       const code = e.code || '';
       const keyLow = String(e.key || '').toLowerCase();
@@ -10088,7 +10082,11 @@
   }
 
   function closeSelfTestModal() {
-    document.getElementById('selfTestModalBackdrop')?.classList.remove('show');
+    const backdrop = document.getElementById('selfTestModalBackdrop');
+    if (backdrop) {
+      backdrop.classList.remove('show');
+      backdrop.style.display = '';
+    }
   }
 
   async function copySelfTestLog() {
@@ -10637,21 +10635,37 @@
       _stRunning = false;
       document.getElementById('selfTestLiveBar')?.classList.remove('show');
 
-      const activeList = getActiveStores();
-      const metaSnap = {
-        shopeeCount: stores.filter((c) => !isTikTokStore(c)).length,
-        tiktokCount: stores.filter((c) => isTikTokStore(c)).length,
-        activeCount: activeList.length,
-        inactiveCount: stores.length - activeList.length,
-        activeList: activeList.map(getStoreLabel),
-        hiddenFeatures: Object.entries(dashboardVisibility || {}).filter(([, v]) => v === false).map(([k]) => k)
-      };
+      try {
+        const activeList = getActiveStores();
+        const hiddenArr = (typeof hiddenFeatures !== 'undefined' && hiddenFeatures)
+          ? Array.from(hiddenFeatures)
+          : [];
+        const metaSnap = {
+          shopeeCount: stores.filter((c) => !isTikTokStore(c)).length,
+          tiktokCount: stores.filter((c) => isTikTokStore(c)).length,
+          activeCount: activeList.length,
+          inactiveCount: stores.length - activeList.length,
+          activeList: activeList.map(getStoreLabel),
+          hiddenFeatures: hiddenArr
+        };
+        _stLastReportText = _stBuildForwardableLog(webviewReports, metaSnap);
+      } catch (repErr) {
+        _stRecord('Laporan', 'Penyusunan Log Laporan', 'FAIL', `Error menyusun log: ${repErr?.message || repErr}`, 0);
+        _stLastReportText = `ERROR MENYUSUN LOG SELF-TEST:
+${repErr?.stack || repErr}
 
-      _stLastReportText = _stBuildForwardableLog(webviewReports, metaSnap);
+HASIL MENTAH:
+${JSON.stringify(_stResults, null, 2)}`;
+      }
+
       _stModalView = 'VISUAL';
       _stVisualFilter = _stResults.some((r) => r.status === 'FAIL') ? 'ISSUES' : 'ALL';
-      renderSelfTestModal();
-      document.getElementById('selfTestModalBackdrop')?.classList.add('show');
+      try { renderSelfTestModal(); } catch (_) {}
+      const backdrop = document.getElementById('selfTestModalBackdrop');
+      if (backdrop) {
+        backdrop.classList.add('show');
+        backdrop.style.display = 'flex';
+      }
     }
   }
 
