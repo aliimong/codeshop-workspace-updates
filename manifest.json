@@ -1,9 +1,9 @@
 {
-  "version": "2.9.3",
+  "version": "2.9.4",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "bf2264cc317120e2d1cc9d3272033b4048eefb8d97e6f3022cd9694736230ad5",
-  "notes": "v2.9.3: Perbaikan logo Shopee & Tokopedia di sidebar (resolusi 64x64 HD, transparan bersih tanpa lingkaran putih, warna & posisi Shopee/Tokopedia sudah benar dan tidak tertukar, ukuran lebih proporsional & tajam).",
-  "releasedAt": "01 Des 2026 16:24 WIB",
+  "sha256": "d1bf3f51f1441e646e345def09a6cc877e9a2f53bc6289c22e6d9f566cded295",
+  "notes": "v2.9.4: Mode Self-Test Diagnostik rahasia (Ctrl + Shift + S + T) yang otomatis membuka & menguji seluruh tab, alat lokal, filter platform, modal, aset logo, serta audit kesehatan & DOM webview Shopee + Tokopedia/TikTok secara aman (non-destruktif), lengkap dengan tampilan laporan visual dan log siap salin/simpan untuk di-forward perbaikan.",
+  "releasedAt": "02 Des 2026 01:35 WIB",
   "installerUrl": ""
 }
