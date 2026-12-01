@@ -1,9 +1,9 @@
 {
-  "version": "1.9.1",
+  "version": "1.9.2",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "108f7038b8524d166448d8c356fb6ac3cc253c125abfd99edc7057349256ced3",
-  "notes": "v1.9.1 Gemini Direct API: Tarik Report manual berdasarkan rentang tanggal & jam, Auto-Sanitizer balasan AI (hapus tanda seru & markdown), notifikasi desktop Windows untuk Eskalasi/Komplain, counter kuota API harian, perbaikan konflik filter Sudah Dibalas, exclude toko inaktif di semua tampilan gabungan, dan pelebaran sidebar",
-  "releasedAt": "01 Des 2026 12:30 WIB",
+  "sha256": "42e9aca89724c08deb857576cdfe4738bbe45d413e50fc058cf2c3bdd7bea12c",
+  "notes": "v1.9.2 Database Katalog 198 Produk Built-in (Mini-RAG + Upload .xlsx/.csv/.json + Test Search), pembacaan riwayat chat Shopee menyeluruh (hingga 28 pesan) beserta ekstraksi otomatis produk & pesanan yang ditautkan pembeli (terbaru diutamakan), serta simulasi produk ditautkan di Simulator Chat AI",
+  "releasedAt": "01 Des 2026 14:25 WIB",
   "installerUrl": ""
 }

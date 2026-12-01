@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v1.9.1</title>
+<title>Codeshop Multi-Lapak Workspace v1.9.2</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1354,6 +1354,48 @@
     flex-direction: column;
     overflow: hidden;
   }
+  .gm-cat-preview {
+    margin-top: 6px;
+    max-height: 155px;
+    overflow-y: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 7px;
+    background: #f8fafc;
+    padding: 6px 8px;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11.2px;
+  }
+  .gm-cat-preview.show { display: flex; }
+  .gm-cat-hit {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 3px solid #0f766e;
+    border-radius: 5px;
+    padding: 5px 7px;
+    line-height: 1.35;
+  }
+  .gm-sim-link-bar {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    background: #fffbeb;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .gm-sim-link-input {
+    flex: 1;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11.2px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  .gm-sim-link-input:focus { border-color: #f59e0b; }
   .gm-sim-store-head {
     padding: 10px 12px;
     border-bottom: 1px solid var(--border-soft);
@@ -1554,7 +1596,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.9.1</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v1.9.2</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2015,6 +2057,28 @@
 
           <div class="gm-card">
             <div class="gm-card-title">
+              <span>📚 Database Katalog Produk (Mini-RAG — Akurat Tanpa Internet)</span>
+              <span id="gmCatalogStatusBadge" class="gm-api-status ok">198 Produk (Bawaan)</span>
+            </div>
+            <div class="gm-row" style="justify-content:space-between;">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">
+                <input type="checkbox" id="gmInjectCatalogCheck" checked onchange="syncGeminiApiConfigFromInputs()">
+                <span>Otomatis sisipkan 5 produk paling relevan (dari riwayat chat &amp; produk ditautkan)</span>
+              </label>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <input type="file" id="gmCatalogFileInput" accept=".xlsx,.csv,.json" style="display:none;" onchange="handleProductCatalogUpload(event)">
+                <button class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="document.getElementById('gmCatalogFileInput').click()">📂 Upload DB (.xlsx/.csv/.json)</button>
+                <button class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="resetDefaultProductCatalog()">↺ Reset 198 Bawaan</button>
+              </div>
+            </div>
+            <div class="gm-row">
+              <input type="text" id="gmCatalogTestInput" class="gm-input" style="flex:1;" placeholder="Test pencarian Mini-RAG: mis. ribbon fargo dtc1250id, scanner duduk, label 100x150..." oninput="onCatalogTestSearch()">
+            </div>
+            <div id="gmCatalogTestResults" class="gm-cat-preview"></div>
+          </div>
+
+          <div class="gm-card">
+            <div class="gm-card-title">
               <span>🛡️ Hard-Filter Kata Terlarang (Tahan &amp; Revisi Otomatis Sebelum Kirim)</span>
             </div>
             <div class="gm-field">
@@ -2045,6 +2109,10 @@
                 <div id="gmSimStoreName" class="gm-sim-store-name">Beli Barcode Surabaya</div>
                 <div class="gm-sim-store-sub">● Aktif (Simulasi Direct API)</div>
               </div>
+            </div>
+            <div class="gm-sim-link-bar" title="Simulasikan produk yang ditautkan pembeli di Shopee Chat">
+              <span style="font-size:11px; font-weight:700; color:#b45309;">🔗</span>
+              <input type="text" id="gmSimLinkedProduct" class="gm-sim-link-input" placeholder="Produk ditautkan pembeli (opsional), mis. FARGO DTC1250id">
             </div>
             <div id="gmSimMessages" class="gm-sim-messages" onclick="document.getElementById('gmSimInput')?.focus()"></div>
             <div class="gm-sim-faq">
@@ -2273,7 +2341,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.9.1</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 1.9.2</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2319,6 +2387,7 @@
   let aiReportSnapPath = '';
   let dashboardConfigPath = '';
   let aiApiConfigPath = '';
+  let productCatalogPath = '';
   try {
     nodeFs = require('fs');
     nodeZlib = require('zlib');
@@ -2342,6 +2411,7 @@
     aiReportSnapPath = nodePath.join(baseDataDir, 'ai_daily_snapshots.json');
     dashboardConfigPath = nodePath.join(baseDataDir, 'dashboard_config.json');
     aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
+    productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_cache.json');
   } catch (_) {}
 
   const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
@@ -6264,6 +6334,7 @@
     backupApiKey: '',
     model: 'gemini-3.5-flash-lite',
     injectStock: false,
+    injectCatalog: true,
     useGoogleSearch: false,
     targetUsernames: '',
     blacklist: 'shopee, tokopedia, wa, whatsapp, mindi, cancel',
@@ -6385,7 +6456,7 @@
         return `<div class="gm-sim-bubble user"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span>Pembeli (Test)</span><span>${esc(m.time)}</span></div></div>`;
       }
       const stCls = String(m.status || 'SEND').toLowerCase();
-      return `<div class="gm-sim-bubble bot"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span><span class="gm-sim-tag ${stCls}">${esc(m.status || 'SEND')}</span>${m.ms ? ` • ${m.ms} ms` : ''}${m.filtered ? ' • 🛡️ Revisi Filter' : ''}</span><span>${esc(m.time)}</span></div></div>`;
+      return `<div class="gm-sim-bubble bot"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span><span class="gm-sim-tag ${stCls}">${esc(m.status || 'SEND')}</span>${m.ms ? ` • ${m.ms} ms` : ''}${m.dbHits ? ` • 📚 ${m.dbHits} DB` : ''}${m.filtered ? ' • 🛡️ Revisi Filter' : ''}</span><span>${esc(m.time)}</span></div></div>`;
     }).join('');
 
     const typingHtml = gmSimBusy
@@ -6429,17 +6500,23 @@
     if (btn) btn.disabled = true;
     renderGeminiSimulator();
 
-    const histLines = gmSimHistory.slice(0, -1).slice(-12).map((m) => `- ${m.role}: ${m.text}`);
-    const stockCtx = buildRelevantStockContext(gmSelectedStore || 'CSB', text);
+    const linkedRaw = (document.getElementById('gmSimLinkedProduct')?.value || '').trim();
+    const linkedArr = linkedRaw ? [linkedRaw] : [];
+    const histLines = gmSimHistory.slice(0, -1).slice(-18).map((m) => `- ${m.role}: ${m.text}`);
+    const catRes = buildRelevantCatalogContext(text, linkedArr, histLines);
+    const stockCtx = buildRelevantStockContext(gmSelectedStore || 'CSB', [linkedRaw, text].filter(Boolean).join(' '));
     const userPrompt = [
       `CABANG TOKO: ${gmSelectedStore || 'CSB'}`,
       `NAMA PEMBELI: buyer_simulasi`,
-      `RIWAYAT CHAT SEBELUMNYA:`,
+      `PRODUK YANG SEDANG DITAUTKAN / DITANYAKAN PEMBELI:`,
+      linkedArr.length ? linkedArr.map((p) => `- ${p}`).join('\n') : '(tidak ada kartu produk ditautkan)',
+      `RIWAYAT PERCAKAPAN SEBELUMNYA (BACA MENYELURUH SEBELUM MENJAWAB):`,
       histLines.length ? histLines.join('\n') : '(chat baru)',
-      `PESAN TERAKHIR PEMBELI:`,
+      `PESAN TERBARU PEMBELI YANG HARUS DIBALAS:`,
       text,
+      catRes.text,
       stockCtx
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     try {
       const t0 = Date.now();
@@ -6461,6 +6538,7 @@
         text: apiRes.reply || '(SKIP — tidak dibalas)',
         status: apiRes.status || 'SEND',
         ms,
+        dbHits: catRes.count,
         filtered: wasFiltered,
         time: getSimTimeNow()
       });
@@ -6767,6 +6845,9 @@
     }
     if (wl) wl.value = aiApiConfig.targetUsernames || '';
     if (inj) inj.checked = aiApiConfig.injectStock === true;
+    const catChk = document.getElementById('gmInjectCatalogCheck');
+    if (catChk) catChk.checked = aiApiConfig.injectCatalog !== false;
+    updateCatalogStatusBadge();
     if (srch) srch.checked = aiApiConfig.useGoogleSearch === true;
     if (bl) bl.value = aiApiConfig.blacklist || '';
     if (sp) sp.value = aiApiConfig.systemPrompt || '';
@@ -6847,6 +6928,8 @@
     aiApiConfig.backupApiKey = (document.getElementById('gmBackupApiKeyInput')?.value || '').trim();
     aiApiConfig.model = readSelectedGeminiModel();
     aiApiConfig.injectStock = Boolean(document.getElementById('gmInjectStockCheck')?.checked);
+    const catChkEl = document.getElementById('gmInjectCatalogCheck');
+    if (catChkEl) aiApiConfig.injectCatalog = Boolean(catChkEl.checked);
     aiApiConfig.useGoogleSearch = Boolean(document.getElementById('gmUseSearchCheck')?.checked);
     aiApiConfig.blacklist = (document.getElementById('gmBlacklistInput')?.value || '').trim();
     aiApiConfig.systemPrompt = document.getElementById('gmSystemPromptInput')?.value || '';
@@ -6901,10 +6984,15 @@
     const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
     const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
     const formatInstruction = [
+      'ATURAN PEMAHAMAN KONTEKS (WAJIB):',
+      '- WAJIB baca seluruh RIWAYAT PERCAKAPAN SEBELUMNYA dan PRODUK YANG SEDANG DITAUTKAN terlebih dahulu sebelum menyusun balasan agar jawaban nyambung dan menyeluruh.',
+      '- Jangan menanyakan ulang tipe/produk jika sudah disebutkan di produk yang ditautkan atau di riwayat chat sebelumnya.',
+      '- Gunakan DATABASE PRODUK RELEVAN (jika tersedia) sebagai sumber spesifikasi, ukuran, dan kompatibilitas yang akurat; jangan mengarang part number/spesifikasi.',
+      '',
       'WAJIB balas HANYA dalam format JSON valid dengan 2 field:',
       '{"status": "SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP", "reply": "teks balasan untuk pembeli"}',
       '- SEND: pertanyaan bisa dijawab langsung.',
-      '- ESCALATE: butuh bantuan admin/cek pesanan/resi/harga khusus, tetap tulis kalimat pengantar sopan di reply.',
+      '- ESCALATE: butuh bantuan admin/cek stok pasti/order custom/setting teknis, tetap tulis kalimat pengantar sopan di reply.',
       '- KOMPLAIN: pembeli komplain barang rusak/salah kirim/retur.',
       '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).'
     ].join('\n');
@@ -7014,6 +7102,330 @@
     }
   }
 
+  // ===== v1.9.2: DATABASE KATALOG PRODUK LOKAL (198 PRODUK BAWAAN + MINI-RAG) =====
+  const STORAGE_PRODUCT_CATALOG_KEY = 'CODESHOP_PRODUCT_CATALOG_V1';
+  const DEFAULT_PRODUCT_CATALOG = [{"n":"RIBBON ID CARD COLOR YMCKO FARGO DTC1250E (45500)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 045500 / 45500, full color + resin hitam + lapisan pelindung overlay, termasuk cleaning roller","u":"Kapasitas cetak 250 images (sisi)","c":"Kompatibel: Fargo DTC1000, DTC1250e, DTC1000Me (TIDAK cocok untuk DTC1250id)","r":"Cek tipe printer pembeli: jika DTC1250id arahkan ke PN 70207."},{"n":"LABEL SEMICOAT 33 X 15 3LN (10.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 33 x 15 mm, 3 Line (kolom per baris), isi 10.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 10.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"ID CARD PRINTER FARGO DTC1250e","k":"ID Card Printer","m":"Fargo (HID)","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 1 sisi (Single Side), resolusi 300 dpi, cetak full color & monochrome, desain ringkas","u":"Interface USB (opsional Ethernet); kapasitas hopper input 100 kartu, output 30 kartu","c":"Kartu PVC CR-80 / CR-79 (ketebalan 9-40 mil); Ribbon YMCKO PN 45500 (250 img), Black PN 45102 (1000 img); Cleaning Kit PN 86177","r":"Cocok untuk kartu karyawan, member, pelajar. BEDA ribbon dengan seri DTC1250id!"},{"n":"BARCODE PRINTER ZEBRA ZD230","k":"Barcode Printer","m":"Zebra","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 6 ips (152 mm/s), maks lebar cetak 104 mm, memori lebih besar dari ZD220","u":"Interface USB (tersedia opsi LAN/BT sesuai varian)","c":"Label Semicoat, Thermal, Yupo; Support Ribbon 300 m (core 1\", 110x300 F/O) & 74 m (core 0,5\")","r":"Upgrade dari ZD220: cetak lebih cepat & muat ribbon panjang 300 meter lebih hemat."},{"n":"RIBBON ID CARD COLOR YMCKO HITI CS-200E","k":"Ribbon ID Card","m":"HiTi","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Ribbon warna original HiTi + RFID chip & cleaning roller, hasil warna cerah & tajam","u":"Kapasitas cetak 400 images (sisi)","c":"Kompatibel: HiTi CS-200e & CS-220e","r":"Kapasitas 400 sisi (200 kartu jika cetak warna bolak-balik)."},{"n":"BARCODE PRINTER ZEBRA ZD220","k":"Barcode Printer","m":"Zebra","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 4 ips (102 mm/s), maks lebar cetak 104 mm, konstruksi dinding ganda kokoh","u":"Interface USB","c":"Label Semicoat, Thermal, Yupo (core 1\"); Ribbon core 0,5\" panjang 74 m (110x74 F/O Double Core)","r":"Cocok retail, gudang ringan, farmasi. Hanya muat ribbon 74 m (tidak muat 300 m)."},{"n":"BLANK CARD FARGO ULTRACARD 30 MIL CARD CR-80 (81754)","k":"Blank Card PVC","m":"Fargo (HID)","t":"Kartu PVC Polos Putih Glossy (UltraCard Original)","s":"Part Number 81754, ukuran standar CR-80 (85,6 x 54 mm), ketebalan 30 mil (0,76 mm), permukaan super halus ramah headprint","u":"Isi 500 pcs per box (cek kemasan jual per pack/box)","c":"Kompatibel: Semua printer ID Card (Fargo, Zebra, HiTi, Evolis, IDP Smart, Datacard, Magicard)","r":"Kualitas premium original Fargo, meminimalkan risiko headprint tergores."},{"n":"LABEL THERMAL 100 X 150 1LN (500 PCS) KK ECO","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 150 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Varian ECO (ekonomis)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Ukuran standar A6 resi pengiriman marketplace (Shopee/ekspedisi). Pastikan printer lebar 4 inch (mis. CB-199 BT, ZD220/ZD230, TE200). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"PAPER NCR 2 PLY 75 X 60","k":"Kertas Struk NCR","m":"Standar / Polos","t":"Kertas Struk NCR Carbonless 2 Ply (2 Rangkap)","s":"Lebar 75 mm x Diameter 60 mm, 2 Ply (2 Rangkap) (otomatis tembus salinan tanpa kertas karbon terpisah)","u":"Ukuran 75 x 60 mm, 2 Ply (2 Rangkap) (1 Roll)","c":"WAJIB pakai Printer Dot Matrix 76 mm (Epson TM-U220B/D, TM-U220IIB/IID + pita ERC-38). TIDAK bisa untuk printer thermal!","r":"Cocok untuk nota rangkap (asli untuk pembeli, copy untuk kasir/dapur/arsip)."},{"n":"RIBBON BARCODE WAX TIGER 110 X 300 F/O","k":"Ribbon Barcode","m":"Tiger","t":"Ribbon Wax (Standard)","s":"Lebar 110 mm x Panjang 300 meter, Face Out (F/O), Core 1 inch (25,4 mm)","u":"1 Roll (300 meter)","c":"Cocok untuk Label Semicoat / HVS; Printer desktop/industrial core 1\" (TSC TE200/TTP-244/PE200, Zebra ZD230/ZT231, Argox CP-2140, Kassen S4211)","r":"Paling ekonomis untuk label kertas semicoat. TIDAK cocok untuk Zebra ZD220 (karena ZD220 max 74 m)."},{"n":"PAPER THERMAL CODESHOP 57 X 30 CORELESS ECO","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 57 mm x Diameter 30 mm, hasil cetak hitam tajam tanpa pita/tinta; Coreless (tanpa tabung core, isi kertas lebih panjang); Varian ECO (ekonomis)","u":"Ukuran 57 x 30 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 58 mm (Codeshop CBT-58I, Kassen MT-200VL, mesin EDC bank, Kassen XA-02 Pro, Clover Jet-100)","r":"Cocok untuk struk kasir kecil, mesin EDC, & printer bluetooth mobile 58 mm. (Salah beli ukuran tidak dapat ditukar)"},{"n":"ID CARD PRINTER HITI CS200e","k":"ID Card Printer","m":"HiTi","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 1 sisi (Single Side), resolusi 300 dpi, bisa di-upgrade ke dual side dengan modul flipper","u":"Interface USB; hopper input 100 kartu, output 50 kartu","c":"Kartu PVC CR-80 (ketebalan 10-40 mil); Ribbon Color YMCKO HiTi CS-200e (400 images)","r":"Pilihan ekonomis dengan kapasitas ribbon warna 400 sisi per roll."},{"n":"RIBBON BARCODE WAX TIGER 110 X 74 F/O DOUBLE CORE","k":"Ribbon Barcode","m":"Tiger","t":"Ribbon Wax (Double Core / Core 0,5\")","s":"Lebar 110 mm x Panjang 74 meter, Face Out (F/O), Core 0,5 inch (12,7 mm) dengan takik/notch (Double Core)","u":"1 Roll (74 meter)","c":"Cocok untuk Label Semicoat; Printer desktop mini core 0,5\" (Zebra ZD220, GK420t, GT800, TSC TE200)","r":"Khusus printer desktop kecil yang hanya muat ribbon 74 meter core 0,5\"."},{"n":"PAPER THERMAL OTANI 80 X 80 BLACK CORE 19 (48 METER)","k":"Kertas Struk Thermal","m":"Otani","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 80 mm x Diameter 80 mm, hasil cetak hitam tajam tanpa pita/tinta; Core hitam diameter 19 mm, panjang ±48 meter","u":"Ukuran 80 x 80 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 80 mm (Codeshop CBT-80, Epson TM-T82X, Epson TM-M30III, Kassen MT-300VL untuk diameter ≤50 mm)","r":"Cocok untuk struk kasir minimarket, restoran, & antrean (pastikan diameter roll muat di printer). (Salah beli ukuran tidak dapat ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO ZEBRA ZC100 ZC300 200 IMAGES (800300-250)","k":"Ribbon ID Card","m":"Zebra","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 800300-250 / 800300-250AP, cartridge drop-in original Zebra","u":"Kapasitas cetak 200 images (sisi)","c":"Kompatibel: Zebra ZC100 & ZC300","r":"Pastikan region/PN sesuai dengan printer Zebra ZC series pembeli."},{"n":"RIBBON ID CARD COLOR SMART-51 / SMART-31 SERIES (659366)","k":"Ribbon ID Card","m":"IDP Smart","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 659366, full color + hitam + overlay, termasuk cleaning roller","u":"Kapasitas cetak 250 images (sisi)","c":"Kompatibel: IDP SMART-31 (31S/31D) & SMART-51 (51S/51D/51L)","r":"TIDAK cocok untuk seri lama SMART-30 / SMART-50 (beda part number)."},{"n":"RIBBON ID CARD COLOR YMCKO FARGO DTC1250ID (70207)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 070207 / 70207, full color + resin hitam + overlay, khusus seri DTC1250id","u":"Kapasitas cetak 250 images (sisi)","c":"Kompatibel: KHUSUS Fargo DTC1250id (TIDAK bisa untuk DTC1250e standar)","r":"Pastikan pembeli cek stiker/label tipe di bodi printer (DTC1250id vs DTC1250e)."},{"n":"RIBBON BARCODE WAX RESSIN TIGER 110 X 300 F/O","k":"Ribbon Barcode","m":"Tiger","t":"Ribbon Wax-Resin (Tahan Gesek & Lembap)","s":"Lebar 110 mm x Panjang 300 meter, Face Out (F/O), Core 1 inch (25,4 mm), lebih tahan gores dibanding Wax biasa","u":"1 Roll (300 meter)","c":"Cocok untuk Label Semicoat (hasil lebih awet) & Label Yupo; Printer core 1\" (TSC TE200/TTP-244, Zebra ZD230/ZT231, Argox)","r":"Disarankan jika label sering bergesekan, masuk chiller/kulkas, atau bahan Yupo."},{"n":"LABEL THERMAL 33 X 15 3LN (10.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 33 x 15 mm, 3 Line (kolom per baris), isi 10.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 10.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO FARGO DTC4500E (45200)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 045200 / 45200, full color + hitam + overlay, termasuk cleaning roller","u":"Kapasitas cetak 500 images (sisi)","c":"Kompatibel: Fargo DTC4500 & DTC4500e","r":"Kapasitas besar 500 cetak, cocok untuk cetak ID card volume tinggi."},{"n":"CARTRIDGE EPSON ERC-38 BLACK","k":"Consumables Printer Kasir","m":"Epson","t":"Cartridge Pita Dot Matrix (Hitam)","s":"Pita tinta warna hitam untuk printer dot matrix kasir, hasil cetak tajam & tidak merusak jarum head","u":"1 pcs cartridge pita siap pasang","c":"Kompatibel: Epson TM-U220 (A/B/D), TM-U220II (B/D), TM-U200, TM-U300, TM-U375","r":"Stok wajib untuk pengguna printer kasir dot matrix Epson seri TM-U220."},{"n":"LABEL THERMAL 60 X 40 1LN (500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 60 x 40 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 50 X 20 2LN (5.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 50 x 20 mm, 2 Line (kolom per baris), isi 5.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 5.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"PAPER NCR 3 PLY 75 X 60","k":"Kertas Struk NCR","m":"Standar / Polos","t":"Kertas Struk NCR Carbonless 3 Ply (3 Rangkap)","s":"Lebar 75 mm x Diameter 60 mm, 3 Ply (3 Rangkap) (otomatis tembus salinan tanpa kertas karbon terpisah)","u":"Ukuran 75 x 60 mm, 3 Ply (3 Rangkap) (1 Roll)","c":"WAJIB pakai Printer Dot Matrix 76 mm (Epson TM-U220B/D, TM-U220IIB/IID + pita ERC-38). TIDAK bisa untuk printer thermal!","r":"Cocok untuk nota rangkap (asli untuk pembeli, copy untuk kasir/dapur/arsip)."},{"n":"THERMAL PRINTER CODESHOP CBT-80","k":"Printer Kasir Thermal","m":"Codeshop","t":"Direct Thermal Desktop 80 mm (Auto-Cutter)","s":"Lebar kertas 80 mm, dilengkapi Auto-Cutter (potong otomatis), kecepatan cetak tinggi (~200-260 mm/s), tanpa tinta/pita","u":"Interface USB + Bluetooth (cek varian USB/LAN/BT) + port RJ11 Cash Drawer","c":"Kertas Struk Thermal 80x80, 80x50, 80x40 mm","r":"PRIORITAS REKOMENDASI UTAMA CODESHOP untuk printer kasir desktop 80 mm."},{"n":"PAPER HVS 75 X 60","k":"Kertas Struk HVS","m":"Standar / Polos","t":"Kertas Struk HVS 1 Ply (Polos Non-Thermal)","s":"Lebar 75 mm x Diameter 60 mm, 1 lapis (HVS), butuh pita tinta (tidak bisa dicetak panas)","u":"Ukuran 75 x 60 mm, 1 Ply (1 Roll)","c":"WAJIB pakai Printer Dot Matrix 76 mm (Epson TM-U220B/D, TM-U220IIB/IID + pita ERC-38). TIDAK bisa untuk printer thermal!","r":"Cocok untuk struk dapur/kasir dot matrix 1 rangkap yang tahan panas & tidak mudah pudar."},{"n":"LABEL THERMAL 70 X 50 1LN (400 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 70 x 50 mm, 1 Line (kolom per baris), isi 400 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 400 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 70 X 50 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 70 x 50 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 40 X 30 1LN (1.000 PCS) KK GAP","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 40 x 30 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Memiliki Gap (celah) antar label","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"ID CARD PRINTER FARGO DTC1250id","k":"ID Card Printer","m":"Fargo (HID)","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 1 sisi (Single Side), resolusi 300 dpi, varian khusus seri ID (Indonesia)","u":"Interface USB; kapasitas hopper input 100 kartu, output 30 kartu","c":"Kartu PVC CR-80; WAJIB pakai Ribbon khusus DTC1250id: Color YMCKO PN 70207 & Black PN 70206 (TIDAK kompatibel dengan 45500/45102)","r":"PENTING CS: Pastikan pembeli tidak salah beli ribbon 45500, harus seri 70207 / 70206."},{"n":"BARCODE PRINTER CODESHOP CB-199 BT","k":"Barcode Printer","m":"Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Resolusi 203 dpi, kecepatan cetak hingga 152 mm/s, maks lebar cetak 104-108 mm (support resi 100x150 mm), auto-kalibrasi","u":"Interface USB + Bluetooth (bisa cetak dari PC Windows & HP Android/iOS)","c":"Label Thermal (gap / continuous / fanfold) lebar 20-110 mm, TIDAK perlu ribbon","r":"PRIORITAS REKOMENDASI UTAMA CODESHOP untuk printer barcode & resi marketplace."},{"n":"LABEL THERMAL 100 X 50 1LN (500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 50 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"SCANNER BARCODE ZEBRA DS2278 USB","k":"Scanner Barcode","m":"Zebra","t":"Handheld Wireless 1D & 2D (Area Imager)","s":"Versi wireless dari DS2208, baca 1D & 2D pada kertas & layar HP, baterai tahan hingga 14 jam kerja","u":"Interface Bluetooth + Cradle/Dock USB (untuk pairing & charging)","c":"Kompatibel: PC Windows, Mac, tablet/HP Bluetooth","r":"Cocok untuk scan barang besar/berat di luar jangkauan kabel kasir atau gudang."},{"n":"LABEL SEMICOAT 32 X 18 BLACKMARK KK FULL MARK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 32 x 18 mm, 1 Line (kolom per baris); Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa; Fitur: Sensor Blackmark (garis hitam di belakang) Full Mark","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Ukuran label kecil dengan sensor Blackmark (pastikan printer mendukung sensor blackmark). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR ENTRUST 500 IMAGES (525100-004-S100)","k":"Ribbon ID Card","m":"Entrust (Datacard)","t":"Ribbon Color YMCKT (5 Panel + Topcoat)","s":"Part Number 525100-004-S100, full color + hitam + topcoat pelindung, termasuk cleaning card & sleeve","u":"Kapasitas cetak 500 images (sisi)","c":"Kompatibel: Entrust Sigma DS1, DS2, DS3 (pastikan kecocokan kode region S100)","r":"Kapasitas besar 500 cetak untuk printer Entrust Sigma Series."},{"n":"LABEL SEMICOAT 50 X 30 2LN (2.500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 50 x 30 mm, 2 Line (kolom per baris), isi 2.500 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 2.500 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 50 X 40 1LN (450 PCS) CORE 1.5\"","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 50 x 40 mm, 1 Line (kolom per baris), isi 450 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1,5 inch (khusus timbangan digital label seperti Digi SM-100); Isi 450 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Khusus untuk timbangan digital cetak label (seperti Digi SM-100 N+). Salah beli core tidak bisa ditukar. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 50 X 30 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 50 x 30 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 33 X 15 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 33 x 15 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD BLACK FARGO STANDART DTC1000 (45102)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Monochrome Black (K - Resin Hitam)","s":"Part Number 045102 / 45102, cetak teks/barcode/logo warna hitam tajam, termasuk cleaning roller","u":"Kapasitas cetak 1.000 images (sisi)","c":"Kompatibel: Fargo DTC1000, DTC1250e (TIDAK cocok untuk DTC1250id)","r":"Untuk cetak teks/nomor/barcode hitam saja pada kartu yang sudah pre-printed."},{"n":"SCANNER BARCODE CODESHOP CD-205 BT","k":"Scanner Barcode","m":"Codeshop","t":"Handheld Wireless 1D & 2D (Area Imager)","s":"Bisa scan barcode 1D & 2D (QR Code) pada kertas maupun layar HP/monitor, baterai isi ulang","u":"Interface Bluetooth + USB (kabel / dongle wireless)","c":"Kompatibel: PC Windows, Mac, Android, iOS","r":"PRIORITAS REKOMENDASI UTAMA CODESHOP untuk scanner barcode handheld."},{"n":"ID CARD PRINTER FARGO DTC1500 DUAL SIDE","k":"ID Card Printer","m":"Fargo (HID)","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 2 sisi otomatis (Dual Side), resolusi 300 dpi, fitur keamanan Custom Watermark built-in","u":"Interface USB + Ethernet (LAN); hopper input 100 kartu, output 100 kartu","c":"Kartu PVC CR-80; Ribbon kapasitas besar 500 images: YMCKO PN 45610 (1 sisi) & YMCKOK PN 45611 (2 sisi: warna depan + hitam belakang)","r":"Cocok cetak volume menengah-tinggi (instansi, kampus, perusahaan besar)."},{"n":"BARCODE PRINTER SATO CG408T","k":"Barcode Printer","m":"Sato","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 4 ips (100 mm/s), maks lebar cetak 104 mm, bodi casing antimikroba","u":"Interface USB (+ opsi RS232/LAN sesuai varian)","c":"Label Semicoat, Thermal, Yupo; Ribbon lebar 110 mm x 100 m / 74 m (core 0,5\")","r":"Sangat populer untuk rumah sakit, laboratorium, farmasi, & retail."},{"n":"ID CARD PRINTER ZEBRA ZC300 SINGLE SIDE","k":"ID Card Printer","m":"Zebra","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 1 sisi (Single Side), resolusi 300 dpi, layar LCD warna interaktif, auto-adjust ketebalan kartu","u":"Interface USB + Ethernet (LAN); hopper input 100 kartu, output 100 kartu","c":"Kartu PVC CR-80 (10-40 mil); Ribbon YMCKO PN 800300-250 (200 img) / 800300-350 (300 img)","r":"Desain modern & ramping, sangat mudah ganti ribbon (sistem cartridge drop-in)."},{"n":"PAPER THERMAL CODESHOP 80 X 50","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 80 mm x Diameter 50 mm, hasil cetak hitam tajam tanpa pita/tinta","u":"Ukuran 80 x 50 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 80 mm (Codeshop CBT-80, Epson TM-T82X, Epson TM-M30III, Kassen MT-300VL untuk diameter ≤50 mm)","r":"Cocok untuk struk kasir minimarket, restoran, & antrean (pastikan diameter roll muat di printer). (Salah beli ukuran tidak dapat ditukar)"},{"n":"THERMAL PRINTER EPSON TM-T82X-442 ETHERNET","k":"Printer Kasir Thermal","m":"Epson","t":"Direct Thermal Desktop 80 mm (Auto-Cutter)","s":"Lebar kertas 80 mm, Auto-Cutter, kecepatan hingga 200 mm/s, khusus koneksi jaringan kabel","u":"Interface Ethernet / LAN (kode 442) + port RJ11 Cash Drawer","c":"Kertas Struk Thermal 80x80, 80x50, 80x40 mm","r":"Sangat cocok untuk printer dapur (kitchen printer) atau kasir jaringan LAN."},{"n":"SCANNER BARCODE CODESHOP CD-680","k":"Scanner Barcode","m":"Codeshop","t":"Desktop / Omnidirectional (Duduk) 1D & 2D","s":"Scanner duduk hands-free (auto-sense), bisa scan barcode 1D & 2D (QR Code) di kertas & layar HP","u":"Interface USB Plug & Play","c":"Kompatibel: PC Windows, Mac, Linux, mesin POS","r":"PRIORITAS REKOMENDASI UTAMA CODESHOP untuk scanner barcode versi duduk."},{"n":"LABEL SEMICOAT 52 X 25 2LN (5.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 52 x 25 mm, 2 Line (kolom per baris), isi 5.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 5.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 100 X 50 1LN (1.000 PCS) KK GAP PORPORASI","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 100 x 50 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa; Fitur: Memiliki Gap (celah) antar label, Ada Porporasi (garis sobek mudah di antara label)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 40 X 20 2LN (5.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 40 x 20 mm, 2 Line (kolom per baris), isi 5.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 5.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"SCANNER BARCODE HONEYWELL HF680","k":"Scanner Barcode","m":"Honeywell","t":"Desktop / Omnidirectional (Duduk) 1D & 2D","s":"Scanner duduk 2D Area Imager, baca barcode 1D & 2D (QR Code) di kertas & layar HP dengan lampu LED nyaman di mata","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Cocok untuk minimarket, kafe, farmasi, & klinik."},{"n":"LABEL SEMICOAT 33 X 15 2LN (5.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 33 x 15 mm, 2 Line (kolom per baris), isi 5.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 5.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO FARGO DTC1500 500 IMAGES (45610)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 045610 / 45610, full color 1 sisi + overlay, termasuk cleaning roller","u":"Kapasitas cetak 500 images (sisi)","c":"Kompatibel: Fargo DTC1500 (Single Side & Dual Side)","r":"Jika cetak bolak-balik (warna depan + hitam belakang), lebih hemat pakai YMCKOK PN 45611."},{"n":"LABEL THERMAL 100 X 150 1LN (300 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 150 mm, 1 Line (kolom per baris), isi 300 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 300 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Ukuran standar A6 resi pengiriman marketplace (Shopee/ekspedisi). Pastikan printer lebar 4 inch (mis. CB-199 BT, ZD220/ZD230, TE200). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO EVOLLIS 5 PANEL 200 IMAGES (R5F002S30)","k":"Ribbon ID Card","m":"Evolis","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number R5F002S30 (region APAC/S30), full color + overlay","u":"Kapasitas cetak 200 images (sisi)","c":"Kompatibel: Evolis Zenius, Primacy (Gen 1), Elypso","r":"Cek tipe printer: ini untuk Zenius/Primacy Gen 1, BEDA dengan Primacy 2."},{"n":"THERMAL PRINTER EPSON TM-M30III USB+LAN+WIFI+BT","k":"Printer Kasir Thermal","m":"Epson","t":"Direct Thermal Compact 80 mm (Auto-Cutter)","s":"Desain kubus ultra-compact modern, kecepatan hingga 300 mm/s, auto-cutter, support isi kertas dari atas/depan, USB-C PD","u":"Interface super lengkap: USB + Ethernet (LAN) + WiFi + Bluetooth + port RJ11 Cash Drawer","c":"Kertas Struk Thermal 80x80, 80x50, 80x40 mm","r":"Cocok untuk kafe, butik, restoran modern dengan tablet iPad/Android POS."},{"n":"ID CARD PRINTER IDP SMART-51S","k":"ID Card Printer","m":"IDP","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 1 sisi (Single Side), resolusi 300 dpi, kecepatan cetak tinggi (hingga ~212 kartu/jam YMCKO)","u":"Interface USB (opsional Ethernet); hopper input 100 kartu (up to 200 buka cover), output 40 kartu","c":"Kartu PVC CR-80; Ribbon Color YMCKO PN 659366 (250 img) & Black PN 659383 (1200 img)","r":"Bisa di-upgrade ke dual side (modul flipper). Cocok untuk cetak cepat harian."},{"n":"SCANNER BARCODE HONEYWELL MOBILE COMPUTER SCANPAL EDA52 ANDROID WIFI","k":"Mobile Computer (PDA)","m":"Honeywell","t":"Mobile Computer Android + Scanner 1D/2D","s":"OS Android, layar sentuh 5,5\" Gorilla Glass, scan engine Honeywell S0703 (1D/2D), rating tahan air/debu IP67, kamera 13 MP","u":"Konektivitas WiFi + Bluetooth + NFC + USB-C (varian WiFi-only, tanpa slot SIM seluler)","c":"Cocok integrasi aplikasi gudang/WMS, ERP, Accurate, & stok opname","r":"Tangguh untuk operasional gudang, retail, & logistik."},{"n":"LABEL SEMICOAT 40 X 30 2LN (2.500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 40 x 30 mm, 2 Line (kolom per baris), isi 2.500 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 2.500 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 100 X 150 1LN (500 PCS) KK GAP","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 100 x 150 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa; Fitur: Memiliki Gap (celah) antar label","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Ukuran standar A6 resi pengiriman marketplace (Shopee/ekspedisi). Pastikan printer lebar 4 inch (mis. CB-199 BT, ZD220/ZD230, TE200). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"TIMBANGAN DIGITAL DIGI SM-100 N+","k":"Timbangan Digital Label","m":"Digi","t":"Timbangan Printing Scale (Cetak Label Barcode)","s":"Timbangan digital komersial dengan printer label thermal built-in (cetak berat, harga/kg, total, barcode), kapasitas standar 15 kg / 30 kg (cek varian)","u":"Interface Ethernet (LAN) & RS232; memori PLU besar","c":"Menggunakan Label Thermal Continous atau Gap ukuran 40x45 / 50x40 / 60x40 Core 1,5\" (khusus core timbangan Digi)","r":"Cocok untuk supermarket, toko buah, daging, ikan, & bakery."},{"n":"SCANNER BARCODE HONEYWELL MS7120 ORBIT","k":"Scanner Barcode","m":"Honeywell","t":"Desktop Omnidirectional 1D Laser (20 Garis)","s":"Scanner duduk ikonik, HANYA baca barcode 1D (garis batang) pada kertas dari berbagai sudut (TIDAK bisa 2D/QR & layar HP)","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Kepala scanner dapat dimiringkan 30 derajat. Jika butuh 2D/QR arahkan ke CD-680 atau HF680."},{"n":"PAPER THERMAL CODESHOP 80 X 80","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 80 mm x Diameter 80 mm, hasil cetak hitam tajam tanpa pita/tinta","u":"Ukuran 80 x 80 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 80 mm (Codeshop CBT-80, Epson TM-T82X, Epson TM-M30III, Kassen MT-300VL untuk diameter ≤50 mm)","r":"Cocok untuk struk kasir minimarket, restoran, & antrean (pastikan diameter roll muat di printer). (Salah beli ukuran tidak dapat ditukar)"},{"n":"SCANNER BARCODE SEUIC Q9","k":"Mobile Computer (PDA)","m":"Seuic","t":"Mobile Computer Android Industrial + Scanner 1D/2D","s":"OS Android industrial, layar sentuh 4\" + keypad fisik (seri AUTOID Q9), scanner 1D/2D cepat, baterai besar 5200 mAh, IP67","u":"Konektivitas WiFi + Bluetooth + 4G LTE","c":"Cocok untuk gudang berat, manufaktur, & logistik","r":"Desain ergonomis dengan keypad fisik dan daya tahan baterai panjang."},{"n":"LABEL SEMICOAT 33 X 19 3LN (5.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 33 x 19 mm, 3 Line (kolom per baris), isi 5.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 5.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"PAPER THERMAL CODESHOP 57 X 40","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 57 mm x Diameter 40 mm, hasil cetak hitam tajam tanpa pita/tinta","u":"Ukuran 57 x 40 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 58 mm (Codeshop CBT-58I, Kassen MT-200VL, mesin EDC bank, Kassen XA-02 Pro, Clover Jet-100)","r":"Cocok untuk struk kasir kecil, mesin EDC, & printer bluetooth mobile 58 mm. (Salah beli ukuran tidak dapat ditukar)"},{"n":"SCANNER BARCODE ZEBRA LS2208 USB","k":"Scanner Barcode","m":"Zebra","t":"Handheld Kabel 1D Laser (Single Line)","s":"HANYA baca barcode 1D (garis batang) pada kertas/kemasan (TIDAK bisa QR/2D & TIDAK bisa layar HP), sangat tangguh & cepat","u":"Interface USB kabel (umumnya sudah termasuk stand/dudukan, cek kelengkapan)","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Scanner 1D paling legendaris. Jika butuh baca QR/layar HP arahkan ke CD-205 BT atau DS2208."},{"n":"THERMAL PRINTER EPSON TM-T82X-441 USB","k":"Printer Kasir Thermal","m":"Epson","t":"Direct Thermal Desktop 80 mm (Auto-Cutter)","s":"Lebar kertas 80 mm, Auto-Cutter awet, kecepatan cetak hingga 200 mm/s, adaptor power built-in","u":"Interface USB (kode 441) + port RJ11 Cash Drawer","c":"Kertas Struk Thermal 80x80, 80x50, 80x40 mm","r":"Standar industri kasir retail/restoran yang sangat tangguh & bergaransi resmi."},{"n":"LABEL SEMICOAT 80 X 50 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 80 x 50 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 32 X 18 BLACKMARK KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 32 x 18 mm, 1 Line (kolom per baris); Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa; Fitur: Sensor Blackmark (garis hitam di belakang)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Ukuran label kecil dengan sensor Blackmark (pastikan printer mendukung sensor blackmark). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"BARCODE PRINTER KASSEN DT 640 BLACK","k":"Barcode Printer","m":"Kassen","t":"Direct Thermal (Tanpa Ribbon)","s":"Resolusi 203 dpi, kecepatan cetak hingga 152 mm/s, maks lebar cetak 104-108 mm (support resi 100x150 mm)","u":"Interface USB (+ varian Bluetooth sesuai unit)","c":"Label Thermal (roll internal / fanfold lipat) lebar hingga 108 mm, tanpa ribbon","r":"Cocok untuk cetak resi pengiriman marketplace & label gudang."},{"n":"LABEL THERMAL 33 X 15 2LN (2.000 PCS) KK GAP 2mm","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 33 x 15 mm, 2 Line (kolom per baris), isi 2.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Gap 2 mm antar baris","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 2.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 100 X 120 1LN (500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 120 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label pengiriman besar, label karton/dus gudang, & ekspedisi (wajib printer lebar 4 inch). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"THERMAL PRINTER CODESHOP CBT-58I","k":"Printer Kasir Thermal","m":"Codeshop","t":"Direct Thermal Desktop 58 mm (Manual Tear)","s":"Lebar kertas 57/58 mm, tanpa auto-cutter (sobek manual), ringkas & hemat biaya, tanpa tinta/pita","u":"Interface USB + Bluetooth + port RJ11 Cash Drawer","c":"Kertas Struk Thermal 57x30, 57x40, 57x47 mm","r":"PRIORITAS REKOMENDASI UTAMA CODESHOP untuk printer kasir desktop 57/58 mm."},{"n":"LABEL SEMICOAT 33 X 25 3LN (5.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 33 x 25 mm, 3 Line (kolom per baris), isi 5.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 5.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"MESIN PENGHITUNG UANG KASSEN MC-40","k":"Mesin Penghitung Uang","m":"Kassen","t":"Money Counter Desktop (Hitung Lembar + Deteksi Lengkap)","s":"Hitung lembar cepat, sensor deteksi uang palsu UV + MG + IR, fitur Batch, Add, & Auto-Start","u":"Kecepatan ~1.000 lembar/menit; dilengkapi layar eksternal","c":"Cocok untuk Rupiah (IDR) & mata uang kertas standar","r":"Stabil untuk pemakaian harian di toko grosir, SPBU, & minimarket."},{"n":"LABEL SEMICOAT 70 X 40 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 70 x 40 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 50 X 30 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 50 x 30 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 30 X 20 1LN (800 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 30 x 20 mm, 1 Line (kolom per baris), isi 800 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 800 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 50 X 25 1LN (800 PCS) KK GAP 2mm","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 50 x 25 mm, 1 Line (kolom per baris), isi 800 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Gap 2 mm antar baris","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 800 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON BARCODE WAX CODESHOP 110 X 300 F/O","k":"Ribbon Barcode","m":"Codeshop","t":"Ribbon Wax (Standard)","s":"Lebar 110 mm x Panjang 300 meter, Face Out (F/O), Core 1 inch (25,4 mm)","u":"1 Roll (300 meter)","c":"Cocok untuk Label Semicoat; Printer barcode core 1\" (TSC TE200/TTP-244, Zebra ZD230/ZT231, Argox, Kassen S4211)","r":"Hasil cetak hitam pekat dan ekonomis untuk pemakaian label semicoat."},{"n":"SOFTWARE RETAIL IPOS 5 PROFESIONAL","k":"Software Kasir & Akuntansi","m":"InspirasiBiz (iPOS)","t":"Software POS Retail, Grosir & Akuntansi (PC Windows)","s":"Fitur lengkap: kasir POS, stok multi-gudang, pembelian, penjualan, hutang-piutang, akuntansi hingga laporan laba-rugi & neraca","u":"Lisensi Original (aktivasi serial number untuk PC Windows, bukan langganan bulanan)","c":"Kompatibel dengan semua printer kasir (CBT-80/TM-T82X), printer barcode (CB-199 BT/TE200), scanner (CD-205 BT/CD-680), & cash drawer","r":"Sangat populer untuk minimarket, toko bangunan, apotek, & toko grosir."},{"n":"ID CARD PRINTER IDP SMART-31S","k":"ID Card Printer","m":"IDP","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 1 sisi (Single Side), resolusi 300 dpi, seri entry-level ekonomis & compact","u":"Interface USB; hopper input 80 kartu, output 25 kartu","c":"Kartu PVC CR-80; Ribbon Color YMCKO PN 659366 (250 img) & Black PN 659383 (1200 img)","r":"Cocok untuk kebutuhan cetak ID card rutin skala kecil-menengah dengan budget hemat."},{"n":"SCANNER BARCODE DATALOGIC QW-2520","k":"Scanner Barcode","m":"Datalogic","t":"Handheld Kabel 1D & 2D (Area Imager)","s":"Seri QuickScan QW2520, baca 1D & 2D pada kertas & layar HP, fitur paten Green Spot (sinar hijau tanda sukses scan)","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Ringan, presisi, & sangat nyaman untuk penggunaan kasir seharian."},{"n":"RIBBON BARCODE WAX RESSIN TIGER 110 X 74 F/O","k":"Ribbon Barcode","m":"Tiger","t":"Ribbon Wax-Resin (Core 0,5\")","s":"Lebar 110 mm x Panjang 74 meter, Face Out (F/O), Core 0,5 inch (12,7 mm), tahan gesek & lembap","u":"1 Roll (74 meter)","c":"Cocok untuk Label Semicoat & Yupo; Printer desktop core 0,5\" (Zebra ZD220, GK420t, Sato CG408T)","r":"Versi pendek 74 m untuk printer desktop core 0,5\"."},{"n":"LABEL THERMAL 50 X 20 1LN (1.000 PCS) KK GAP 2mm","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 50 x 20 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Gap 2 mm antar baris","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"BARCODE PRINTER TSC TTP-244 PRO","k":"Barcode Printer","m":"TSC","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 5 ips (127 mm/s), maks lebar cetak 108 mm, dual-motor tangguh","u":"Interface USB + Serial RS232","c":"Label Semicoat, Thermal, Yupo; Ribbon 300 m (core 1\", 110x300 F/O)","r":"Printer legendaris TSC yang bandel, awet, dan suku cadang melimpah."},{"n":"RIBBON ID CARD COLOR YMCK FARGO HDP5000 FAR-84051","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Retransfer Color YMCK (4 Panel)","s":"Part Number 084051 / 84051, ribbon warna retransfer (WAJIB dipakai bersama HDP Film 84053)","u":"Kapasitas cetak 500 images (sisi)","c":"Kompatibel: Fargo HDP5000 (Single Side & Dual Side)","r":"Catatan: Sistem retransfer HDP5000 membutuhkan 2 roll (Color Ribbon + HDP Transfer Film)."},{"n":"PAPER THERMAL CODESHOP 57 X 30 CORELESS ECOW","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 57 mm x Diameter 30 mm, hasil cetak hitam tajam tanpa pita/tinta; Coreless (tanpa tabung core, isi kertas lebih panjang); Varian ECOW (ekonomis)","u":"Ukuran 57 x 30 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 58 mm (Codeshop CBT-58I, Kassen MT-200VL, mesin EDC bank, Kassen XA-02 Pro, Clover Jet-100)","r":"Cocok untuk struk kasir kecil, mesin EDC, & printer bluetooth mobile 58 mm. (Salah beli ukuran tidak dapat ditukar)"},{"n":"FINGER PRINT FINGERSPOT REVO W-230N","k":"Mesin Absensi","m":"Fingerspot","t":"Mesin Absensi Sidik Jari + Kartu + PIN (WiFi)","s":"Absensi karyawan dengan sidik jari, kartu RFID, & PIN; support koneksi WiFi tanpa tarik kabel LAN","u":"Interface WiFi + LAN + USB Flashdisk","c":"Kompatibel dengan aplikasi absensi Fingerspot (Desktop & Cloud/Fingerspot.io)","r":"Praktis untuk kantor, toko, & cabang tanpa instalasi kabel jaringan rumit."},{"n":"CASH DRAWER CODESHOP CK-335 B","k":"Cash Drawer","m":"Codeshop","t":"Laci Uang Besi Ringkas (Compact)","s":"Material metal kokoh warna hitam, ukuran compact (~33,5 x 36,8 x 8 cm), 4 penjepit uang kertas + 5 sekat koin","u":"Konektor RJ11 (otomatis terbuka saat struk dicetak) + 3 posisi kunci manual","c":"Kompatibel: Semua printer kasir dengan port RJ11 (Codeshop CBT-80/CBT-58I, Epson TM-T82X/TM-U220/TM-M30III)","r":"Hemat tempat di meja kasir kecil (kafe, konter, UMKM)."},{"n":"MESIN PENGHITUNG UANG TISSOR T1100C","k":"Mesin Penghitung Uang","m":"Tissor","t":"Money Counter Heavy-Duty (Deteksi UV/MG/IR)","s":"Konstruksi kokoh untuk pemakaian intensif, deteksi uang palsu UV, MG, IR, fitur Add, Batch & auto-start","u":"Kecepatan ~1.000 lembar/menit; dilengkapi external display","c":"Cocok untuk Rupiah (IDR) & mata uang kertas standar","r":"Merek spesialis mesin hitung uang yang terkenal bandel."},{"n":"ECR CLOVER JET-100 SERIES","k":"Mesin Kasir (ECR)","m":"Clover","t":"Electronic Cash Register (Standalone All-in-One)","s":"Mesin kasir mandiri tanpa perlu komputer/software terpisah, printer struk thermal 58 mm built-in, layar operator & customer, sudah termasuk laci uang","u":"Standalone (opsional koneksi USB/RS232 sesuai sub-varian)","c":"Menggunakan Kertas Struk Thermal lebar 57/58 mm (mis. 57x40 / 57x47)","r":"Cocok untuk toko/kantin yang ingin kasir simpel, langsung pakai tanpa ribet install komputer."},{"n":"LABEL THERMAL 60 X 30 1LN (500 PCS) KK GAP 2mm","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 60 x 30 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Gap 2 mm antar baris","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"CLEANING KIT FARGO DTC1000, DTC1250e (86177)","k":"Consumables ID Card","m":"Fargo (HID)","t":"Printer Cleaning Kit (Perawatan Headprint & Roller)","s":"Part Number 086177 / 86177, berisi cleaning swab printhead, cleaning cards & adhesive cards","u":"1 Kit untuk beberapa kali siklus pembersihan berkala","c":"Kompatibel: Fargo DTC1000, DTC1250e, DTC1250id, DTC4000, DTC4250e, DTC4500e","r":"Disarankan membersihkan printer setiap ganti 1-2 roll ribbon agar headprint awet."},{"n":"THERMAL PRINTER EPSON TM-M30III USB+WIFI+LAN","k":"Printer Kasir Thermal","m":"Epson","t":"Direct Thermal Compact 80 mm (Auto-Cutter)","s":"Desain kubus ultra-compact modern, kecepatan hingga 300 mm/s, auto-cutter, tanpa Bluetooth (fokus USB/WiFi/LAN)","u":"Interface USB + WiFi + Ethernet (LAN) + port RJ11 Cash Drawer","c":"Kertas Struk Thermal 80x80, 80x50, 80x40 mm","r":"Cocok untuk POS berbasis jaringan WiFi/LAN & komputer kasir."},{"n":"LABEL THERMAL 60 X 40 1LN (500 PCS) CORE 1.5\"","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 60 x 40 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1,5 inch (khusus timbangan digital label seperti Digi SM-100); Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Khusus untuk timbangan digital cetak label (seperti Digi SM-100 N+). Salah beli core tidak bisa ditukar. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL CONTINOUS 74mm X 30 M GAP 2mm","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Lebar 74 mm x Panjang 30 meter (Continuous / tanpa potongan per lembar); Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Gap 2 mm antar baris","u":"Core standar printer barcode (cek diameter core 1\" / 3\" sesuai kapasitas); Panjang 30 meter","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Label gulungan menerus (bisa atur panjang potong bebas), cocok untuk timbangan label atau printer barcode. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"SCANNER BARCODE ZEBRA DS2208","k":"Scanner Barcode","m":"Zebra","t":"Handheld Kabel 1D & 2D (Area Imager)","s":"Baca barcode 1D & 2D (QR Code) pada kertas & layar HP, penerus seri LS2208, pre-configured siap pakai","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Tangguh untuk kasir retail, apotek, & gudang yang sudah memakai QR/e-wallet."},{"n":"LABEL SEMICOAT 100 X 100 1LN (500 PCS) KK PORPORASI","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 100 x 100 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa; Fitur: Ada Porporasi (garis sobek mudah di antara label)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label pengiriman besar, label karton/dus gudang, & ekspedisi (wajib printer lebar 4 inch). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON BARCODE RESSIN TIGER 110 X 300 F/O","k":"Ribbon Barcode","m":"Tiger","t":"Ribbon Full Resin (Anti Air, Kimia, Panas & Gores Ekstrem)","s":"Lebar 110 mm x Panjang 300 meter, Face Out (F/O), Core 1 inch (25,4 mm), ketahanan cetak tertinggi","u":"1 Roll (300 meter)","c":"Khusus untuk Label Sintetis: Yupo, Silvermatte, PVC, Satin/Taffeta; Printer core 1\" (TSC, Zebra ZD230/ZT231, Argox)","r":"Wajib pakai Full Resin jika label terkena alkohol, bahan kimia, freezer ekstrem, atau outdoor."},{"n":"LABEL THERMAL 70 X 50 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 70 x 50 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"BARCODE PRINTER ZEBRA ZD421 300 DPI","k":"Barcode Printer","m":"Zebra","t":"Thermal Transfer / Direct Thermal (Resolusi Tinggi 300 DPI)","s":"Resolusi tinggi 300 dpi (cetak teks/barcode mikro sangat tajam), kecepatan 4 ips, maks lebar cetak 108 mm, 5 ikon status LED","u":"Interface USB + USB Host (+ opsi BT/LAN/WiFi modular)","c":"Label Semicoat, Thermal, Yupo/Silvermatte; Ribbon 300 m / 74 m (atau cartridge sesuai varian ZD421t/ZD421c)","r":"Ideal untuk label komponen elektronik, perhiasan, farmasi, dan barcode ukuran sangat kecil."},{"n":"LABEL THERMAL 80 X 100 1LN (500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 80 x 100 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 60 X 30 1LN (1.500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 60 x 30 mm, 1 Line (kolom per baris), isi 1.500 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.500 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO EVOLIS (R5FP00308)","k":"Ribbon ID Card","m":"Evolis","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number R5FP00308, full color + overlay untuk seri Evolis","u":"Kapasitas cetak 300 images (sisi)","c":"Kompatibel: Evolis Primacy / Primacy 2 (cek kecocokan PN/region pada printer)","r":"Pastikan pembeli mencocokkan Part Number R5FP00308 dengan ribbon sebelumnya."},{"n":"MESIN PENGHITUNG UANG KASSEN MC-30","k":"Mesin Penghitung Uang","m":"Kassen","t":"Money Counter Desktop (Hitung Lembar + Deteksi Palsu)","s":"Hitung lembar otomatis, deteksi uang palsu UV (Ultraviolet) & MG (Magnetik), layar LED + external display","u":"Kecepatan ~1.000 lembar/menit; fitur Batch & Add","c":"Cocok untuk Rupiah (IDR) & mata uang kertas standar","r":"Cocok untuk kasir toko, kantor, & koperasi."},{"n":"BARCODE PRINTER KASSEN S4211","k":"Barcode Printer","m":"Kassen","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, maks lebar cetak 104-108 mm, kecepatan hingga ~127-152 mm/s","u":"Interface USB","c":"Label Semicoat, Thermal, Yupo; Support Ribbon 300 m (core 1\", 110x300 F/O)","r":"Printer barcode dual mode ekonomis untuk cetak label tahan lama pakai ribbon."},{"n":"ALL IN ONE POS SMART HANDHELD KASSEN XA-02 PRO","k":"POS Handheld All-in-One","m":"Kassen","t":"Smart POS Android + Printer 58 mm + Scanner 2D","s":"OS Android layar sentuh, printer struk thermal 58 mm built-in, scanner barcode 1D/2D & NFC terintegrasi, baterai isi ulang","u":"Konektivitas WiFi + 4G LTE + Bluetooth + NFC","c":"Menggunakan Kertas Struk Thermal 57x30 / 57x40 Coreless; support aplikasi kasir Android (Moka, Majoo, Qasir, dll.)","r":"Semua jadi satu di genggaman, ideal untuk cafe, food court, & penjualan keliling."},{"n":"LABEL THERMAL 76 X 100 1LN (100 PCS) CORELESS","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 76 x 100 mm, 1 Line (kolom per baris), isi 100 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Coreless (tanpa tabung core) — cocok printer mobile portable; Isi 100 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Khusus untuk printer thermal mobile portable 80 mm (mis. Kassen MT-300VL). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"BARCODE PRINTER KASSEN DT-369","k":"Barcode Printer","m":"Kassen","t":"Direct Thermal 3-Inch (Tanpa Ribbon)","s":"Resolusi 203 dpi, maks lebar cetak ~76-80 mm (3 inch), bisa cetak label thermal & kertas struk 80 mm","u":"Interface USB (+ opsi Bluetooth sesuai varian)","c":"Label Thermal lebar maks 80 mm (mis. 70x50, 60x40, 50x30) & kertas thermal 80 mm (TIDAK muat resi 100x150!)","r":"Cocok untuk F&B (label cup minuman), retail, & kasir. Tidak bisa untuk resi A6 100x150."},{"n":"DOT MATRIX PRINTER EPSON TM-U220D USB BLACK","k":"Printer Kasir Dot Matrix","m":"Epson","t":"Impact Dot Matrix 76 mm (Manual Tear)","s":"Cetak pita tinta (tahan lama), tanpa auto-cutter (sobek manual), support kertas rangkap","u":"Interface USB + port RJ11 Cash Drawer","c":"Kertas NCR 2 Ply / 3 Ply 75x60 atau HVS 75x60; Pita Cartridge Epson ERC-38","r":"Versi lebih ekonomis dari TM-U220B (tanpa pisau potong otomatis)."},{"n":"LABEL THERMAL CONTINOUS 53mm X 30 M","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Lebar 53 mm x Panjang 30 meter (Continuous / tanpa potongan per lembar); Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core standar printer barcode (cek diameter core 1\" / 3\" sesuai kapasitas); Panjang 30 meter","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Label gulungan menerus (bisa atur panjang potong bebas), cocok untuk timbangan label atau printer barcode. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO ZEBRA ZXP3 (800033-840)","k":"Ribbon ID Card","m":"Zebra","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 800033-840, ribbon Load-N-Go cartridge original Zebra","u":"Kapasitas cetak 200 images (sisi)","c":"Kompatibel: Zebra ZXP Series 3","r":"Varian 200 images untuk Zebra ZXP3."},{"n":"RIBBON BARCODE RESSIN TIGER 110 X 74 F/O","k":"Ribbon Barcode","m":"Tiger","t":"Ribbon Full Resin (Core 0,5\" - Anti Air & Kimia)","s":"Lebar 110 mm x Panjang 74 meter, Face Out (F/O), Core 0,5 inch (12,7 mm), ketahanan cetak tertinggi","u":"1 Roll (74 meter)","c":"Khusus untuk Label Yupo, Silvermatte, PVC; Printer desktop core 0,5\" (Zebra ZD220, GK420t)","r":"Versi pendek 74 m Full Resin untuk printer desktop kecil."},{"n":"LABEL THERMAL 100 X 100 1LN (500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 100 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label pengiriman besar, label karton/dus gudang, & ekspedisi (wajib printer lebar 4 inch). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL YUPO 100 X 50 1LN (500 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Yupo Sintetis (Anti Air & Anti Sobek - Wajib Ribbon)","s":"Ukuran 100 x 50 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Bahan plastik sintetis tahan air, tidak mudah sobek, cocok produk dingin/freezer/kosmetik","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 500 pcs/roll","c":"WAJIB pakai Ribbon Barcode Wax-Resin atau Full Resin pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"CASH DRAWER CODESHOP CK-415 B","k":"Cash Drawer","m":"Codeshop","t":"Laci Uang Besi Besar (Standard Heavy-Duty)","s":"Material metal kokoh warna hitam, ukuran besar (~41 x 42 x 10 cm), 5 penjepit uang kertas + 8 sekat koin (tray bisa dilepas)","u":"Konektor RJ11 (buka otomatis via printer kasir) + kunci manual","c":"Kompatibel: Semua printer kasir dengan port RJ11 (Codeshop CBT-80/CBT-58I, Epson TM-T82X/TM-U220)","r":"Muat banyak uang tunai, cocok untuk minimarket, restoran, & apotek."},{"n":"SCANNER BARCODE MOBILE COMPUTER IDATA 70","k":"Mobile Computer (PDA)","m":"iData","t":"Mobile Computer Android + Scanner 1D/2D","s":"OS Android, layar sentuh full-screen ~5,5\", scanner 1D/2D terintegrasi, tahan debu/air IP65/IP67, baterai berkapasitas besar","u":"Konektivitas WiFi + Bluetooth + 4G LTE + GPS","c":"Mendukung aplikasi WMS, ekspedisi, & stok opname berbasis Android","r":"Cocok untuk kurir lapangan, logistik, & gudang."},{"n":"RIBBON ID CARD COLOR YMCKK FARGO HDP5000 (84052)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Retransfer Color YMCKK (5 Panel Dual Side)","s":"Part Number 084052 / 84052, warna sisi depan + hitam sisi belakang (WAJIB pakai HDP Film)","u":"Kapasitas cetak 500 kartu bolak-balik","c":"Kompatibel: Fargo HDP5000 Dual Side","r":"Khusus HDP5000 cetak 2 sisi (warna depan, teks hitam belakang)."},{"n":"BARCODE PRINTER TSC TE200 203DPI","k":"Barcode Printer","m":"TSC","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 6 ips (152 mm/s), maks lebar cetak 108 mm","u":"Interface USB","c":"Label Semicoat, Thermal, Yupo; Support Ribbon 300 m (core 1\", 110x300 F/O) & 74-110 m (core 0,5\")","r":"Best-seller kelas desktop: cepat, fleksibel (bisa ribbon 300 m & 74 m), harga terjangkau."},{"n":"CASH DRAWER POSIFLEX CR-4100 G2","k":"Cash Drawer","m":"Posiflex","t":"Laci Uang Heavy-Duty Komersial (Premium)","s":"Konstruksi baja heavy-duty (~42,8 x 46 x 10 cm), 5 sekat uang kertas + 9 sekat koin, mekanisme rel sangat halus & awet","u":"Konektor RJ11 (CR-4100 series) + kunci 3 posisi","c":"Kompatibel: Printer kasir RJ11 (Epson, Codeshop, dll.)","r":"Dirancang untuk kasir transaksi sangat tinggi (supermarket, department store, F&B ramai)."},{"n":"LABEL THERMAL 100 X 50 1LN (1.000 PCS) KK GAP","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 50 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Memiliki Gap (celah) antar label","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"SCANNER BARCODE HONEYWELL HH490 2D","k":"Scanner Barcode","m":"Honeywell","t":"Handheld Kabel 1D & 2D (Area Imager)","s":"Baca barcode 1D & 2D (QR Code) termasuk barcode pudar/rusak & layar HP, kelas komersial ekonomis","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Andal untuk kasir retail, logistik, & kantor."},{"n":"LABEL THERMAL 76 X 50 1LN (200 PCS) CORELESS","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 76 x 50 mm, 1 Line (kolom per baris), isi 200 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Coreless (tanpa tabung core) — cocok printer mobile portable; Isi 200 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Khusus untuk printer thermal mobile portable 80 mm (mis. Kassen MT-300VL). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 100 X 150 1LN (375 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 100 x 150 mm, 1 Line (kolom per baris), isi 375 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 375 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Ukuran standar A6 resi pengiriman marketplace (Shopee/ekspedisi). Pastikan printer lebar 4 inch (mis. CB-199 BT, ZD220/ZD230, TE200). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO EVOLIS PRIMACY 2 318 300 IMAGES (N5F208P03180)","k":"Ribbon ID Card","m":"Evolis","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number N5F208P03180 (kode 318), full color + overlay khusus Primacy 2","u":"Kapasitas cetak 300 images (sisi)","c":"Kompatibel: Evolis Primacy 2 (khusus firmware/region 318)","r":"PENTING CS: Primacy 2 sensitif kode region (318 vs 208), wajib cocokkan PN ribbon lama."},{"n":"RIBBON BARCODE WAX RESSIN CODESHOP 110 X 300 F/O","k":"Ribbon Barcode","m":"Codeshop","t":"Ribbon Wax-Resin (Tahan Gesek & Lembap)","s":"Lebar 110 mm x Panjang 300 meter, Face Out (F/O), Core 1 inch (25,4 mm)","u":"1 Roll (300 meter)","c":"Cocok untuk Label Semicoat & Yupo; Printer core 1\" (TSC, Zebra ZD230/ZT231, Argox, Kassen S4211)","r":"Keseimbangan terbaik antara ketahanan cetak dan harga."},{"n":"BLANK CARD PCARD BC30","k":"Blank Card PVC","m":"PCard","t":"Kartu PVC Polos Putih Glossy","s":"Ukuran standar CR-80 (85,6 x 54 mm), ketebalan 30 mil (0,76 mm), seukuran kartu ATM/KTP","u":"Isi 250 pcs / 500 pcs sesuai varian pack","c":"Kompatibel: Semua printer ID Card (Direct-to-Card & Retransfer)","r":"Pilihan kartu PVC ekonomis berkualitas baik untuk cetak ID card harian."},{"n":"RIBBON ID CARD COLOR YMCKOK FARGO DTC1500 500 IMAGES (45611)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Color YMCKOK (6 Panel Dual Side)","s":"Part Number 045611 / 45611, cetak full color + overlay sisi depan & hitam resin sisi belakang","u":"Kapasitas cetak 500 kartu (bolak-balik warna depan + hitam belakang)","c":"Kompatibel: Fargo DTC1500 Dual Side","r":"Khusus untuk cetak 2 sisi (depan warna, belakang teks/ketentuan warna hitam)."},{"n":"LABEL SATO PUTIH POLOS","k":"Label Harga (Price Labeller)","m":"Sato","t":"Label Price Labeller Putih Polos","s":"Label harga warna putih polos untuk alat tembak harga (hand labeller) Sato, perekat kuat","u":"1 Roll label harga (standar seri Sato PB-1 / 216, cek ukuran mesin labeller)","c":"Kompatibel: Alat tembak harga / Price Labeller Sato (bukan untuk printer barcode komputer)","r":"Khusus untuk menempelkan harga/tanggal kedaluwarsa secara manual pakai hand labeller."},{"n":"PAPER THERMAL CODESHOP 57 X 47","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 57 mm x Diameter 47 mm, hasil cetak hitam tajam tanpa pita/tinta","u":"Ukuran 57 x 47 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 58 mm (Codeshop CBT-58I, Kassen MT-200VL, mesin EDC bank, Kassen XA-02 Pro, Clover Jet-100)","r":"Cocok untuk struk kasir kecil, mesin EDC, & printer bluetooth mobile 58 mm. (Salah beli ukuran tidak dapat ditukar)"},{"n":"RIBBON BARCODE WAX RESSIN ZEBRA 110 X 300 F/O ORI","k":"Ribbon Barcode","m":"Zebra (Original)","t":"Ribbon Wax-Resin Original Zebra","s":"Lebar 110 mm x Panjang 300 meter, Face Out (F/O), Core 1 inch (25,4 mm), kualitas original pabrikan Zebra","u":"1 Roll (300 meter)","c":"Cocok untuk Label Semicoat & Yupo/sintetis; Printer Zebra ZD230, ZT231, ZT411 & printer core 1\" lainnya","r":"Pilihan terbaik untuk menjaga keawetan printhead Zebra dan ketajaman cetak maksimal."},{"n":"RIBBON ID CARD COLOR YMCKT DATACARD 250 IMAGES SP25+ SP35+ SD260 SD360 (534000-002)","k":"Ribbon ID Card","m":"Datacard (Entrust)","t":"Ribbon Color YMCKT (5 Panel + Topcoat)","s":"Part Number 534000-002, full color + topcoat pelindung, termasuk cleaning card & adhesive sleeve","u":"Kapasitas cetak 250 images (sisi)","c":"Kompatibel: Datacard SP25+, SP35+, SP55+, SP75+, SD260, SD360, SD460","r":"Varian 250 cetak untuk seri Datacard SP Plus & SD."},{"n":"DOT MATRIX PRINTER EPSON TM-U220IIB USB","k":"Printer Kasir Dot Matrix","m":"Epson","t":"Impact Dot Matrix 76 mm Gen II (Auto-Cutter)","s":"Generasi terbaru TM-U220II tipe B (Auto-Cutter), keandalan ditingkatkan, support kertas rangkap","u":"Interface USB + port RJ11 Cash Drawer","c":"Kertas NCR 2 Ply / 3 Ply 75x60 atau HVS 75x60; Pita Cartridge Epson ERC-38","r":"Penerus resmi TM-U220B USB untuk kebutuhan kasir & dapur."},{"n":"SCANNER BARCODE SCANLOGIC CS-3290 2D","k":"Scanner Barcode","m":"Scanlogic","t":"Handheld Kabel 1D & 2D (Area Imager)","s":"Baca barcode 1D & 2D (QR Code) pada kertas & layar HP, plug and play","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Alternatif ekonomis untuk kebutuhan scan 2D di toko & gudang."},{"n":"TABLET XIAOMI REDMI PAD 2","k":"Tablet POS","m":"Xiaomi (Redmi)","t":"Tablet Android Layar Besar untuk Aplikasi Kasir","s":"Tablet Android layar luas & jernih, baterai awet untuk operasional kasir seharian, performa lancar untuk aplikasi POS","u":"Konektivitas WiFi + Bluetooth + USB-C","c":"Ideal dipasangkan dengan printer kasir Bluetooth (Codeshop CBT-80 / CBT-58I) & scanner Bluetooth (CD-205 BT)","r":"Cocok untuk perangkat layar kasir berbasis aplikasi Android (Moka, Majoo, Olsera, Qasir, dll.)."},{"n":"PAPER THERMAL CODESHOP 80 X 40","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 80 mm x Diameter 40 mm, hasil cetak hitam tajam tanpa pita/tinta","u":"Ukuran 80 x 40 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 80 mm (Codeshop CBT-80, Epson TM-T82X, Epson TM-M30III, Kassen MT-300VL untuk diameter ≤50 mm)","r":"Cocok untuk struk kasir minimarket, restoran, & antrean (pastikan diameter roll muat di printer). (Salah beli ukuran tidak dapat ditukar)"},{"n":"SCANNER BARCODE ZEBRA TC-21","k":"Mobile Computer (PDA)","m":"Zebra","t":"Mobile Computer Android + Scanner 1D/2D","s":"OS Android, layar sentuh 5\" HD, scanner 1D/2D terintegrasi, tahan air/debu IP67, baterai removable","u":"Konektivitas WiFi + Bluetooth + NFC (varian WiFi-only; versi seluler adalah TC26)","c":"Cocok untuk aplikasi stok opname, WMS, & manajemen toko berbasis Android","r":"PDA kelas enterprise ekonomis dari Zebra untuk area ber-WiFi."},{"n":"LABEL THERMAL 40 X 30 1LN (800 PCS) KK GAP","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 40 x 30 mm, 1 Line (kolom per baris), isi 800 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Memiliki Gap (celah) antar label","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 800 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"SCANNER BARCODE ZEBRA TC-22","k":"Mobile Computer (PDA)","m":"Zebra","t":"Mobile Computer Android + Scanner 1D/2D","s":"Generasi terbaru penerus TC21: layar lebih besar 6\" FHD+, prosesor Qualcomm lebih cepat, scanner 1D/2D, tahan banting IP68/IP65","u":"Konektivitas WiFi 6 + Bluetooth 5.2 + NFC (varian WiFi-only; versi 5G/SIM adalah TC27)","c":"Cocok untuk aplikasi WMS, stok opname modern, & retail skala menengah-besar","r":"Performa lebih kencang & layar lebih lega dibanding TC-21."},{"n":"BLANK CARD 250 PCS","k":"Blank Card PVC","m":"Generic / Standar","t":"Kartu PVC Polos Putih Glossy","s":"Ukuran standar CR-80 (85,6 x 54 mm), ketebalan 30 mil (0,76 mm)","u":"Isi 250 pcs per box/pack","c":"Kompatibel: Semua printer ID Card standar CR-80","r":"Cocok untuk kartu member, kartu pelajar, kartu karyawan."},{"n":"RIBBON ID CARD COLOR DATACARD CD 168 (535700-001-R092)","k":"Ribbon ID Card","m":"Datacard (Entrust)","t":"Ribbon Color YMCKT (Khusus CD168 / Region R092)","s":"Part Number 535700-001-R092, full color + topcoat khusus seri CD168","u":"Kapasitas cetak ~250 images (cek kemasan)","c":"Kompatibel: Datacard CD168 / CD168-series (region R092)","r":"Pastikan kode printer & part number ribbon lama pembeli cocok dengan 535700-001-R092."},{"n":"BARCODE PRINTER ARGOX CP-2140 WHITE","k":"Barcode Printer","m":"Argox","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 4 ips (102 mm/s), maks lebar cetak 104 mm, loading media mudah","u":"Interface USB + Serial RS232 + Parallel","c":"Label Semicoat, Thermal, Yupo; Ribbon 300 m (core 1\", 110x300 F/O atau F/I sesuai setting)","r":"Printer desktop serbaguna dengan konektivitas legacy lengkap."},{"n":"MESIN PENGHITUNG UANG KASSEN MC-50C","k":"Mesin Penghitung Uang","m":"Kassen","t":"Money Counter (Deteksi Lengkap + Hitung Value/Denominasi)","s":"Deteksi uang palsu UV + MG + IR + DD, mendukung penghitungan nominal/value (seri C), layar LCD informatif","u":"Kecepatan ~1.000 lembar/menit; fitur Add, Batch, & laporan pecahan","c":"Cocok untuk Rupiah (IDR) - untuk kebutuhan hitung campur multi-mata uang konfirmasi ke CS","r":"Membantu rekap setoran kasir lebih cepat & minim salah hitung."},{"n":"LABEL THERMAL 100 X 150 1LN (2.000 PCS)","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 150 mm, 1 Line (kolom per baris), isi 2.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core standar printer barcode (cek diameter core 1\" / 3\" sesuai kapasitas); Isi 2.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Ukuran standar A6 resi pengiriman marketplace (Shopee/ekspedisi). Pastikan printer lebar 4 inch (mis. CB-199 BT, ZD220/ZD230, TE200). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"RIBBON BARCODE WAX CODESHOP 110 X 74 F/O DOUBLE CORE","k":"Ribbon Barcode","m":"Codeshop","t":"Ribbon Wax (Double Core / Core 0,5\")","s":"Lebar 110 mm x Panjang 74 meter, Face Out (F/O), Core 0,5 inch (12,7 mm) Double Core","u":"1 Roll (74 meter)","c":"Cocok untuk Label Semicoat; Printer Zebra ZD220, GK420t, GC420t, TSC TE200","r":"Praktis untuk printer Zebra ZD220 / desktop core kecil."},{"n":"DOT MATRIX PRINTER EPSON TM-U220B USB BLACK","k":"Printer Kasir Dot Matrix","m":"Epson","t":"Impact Dot Matrix 76 mm (Auto-Cutter)","s":"Cetak dengan pita tinta (hasil awet tidak mudah pudar), Auto-Cutter, support kertas rangkap (carbonless/NCR)","u":"Interface USB + port RJ11 Cash Drawer","c":"Kertas NCR 2 Ply / 3 Ply 75x60 atau HVS 75x60; Pita Cartridge Epson ERC-38","r":"Cocok untuk dapur panas (kertas thermal bisa menghitam), bengkel, & nota rangkap."},{"n":"RIBBON ID CARD COLOR YMCKO EVOLIS PRIMACY 2 300 IMAGES (N5F208P02080)","k":"Ribbon ID Card","m":"Evolis","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number N5F208P02080 (kode 208), full color + overlay khusus Primacy 2","u":"Kapasitas cetak 300 images (sisi)","c":"Kompatibel: Evolis Primacy 2 (khusus firmware/region 208)","r":"PENTING CS: Wajib cocokkan kode PN N5F208P02080 dengan ribbon bawaan printer pembeli."},{"n":"SCANNER BARCODE HONEYWELL 1472g VOYAGER","k":"Scanner Barcode","m":"Honeywell","t":"Handheld Wireless 1D & 2D (Area Imager)","s":"Scanner wireless tangguh, baca 1D & 2D termasuk barcode buruk/terlipat & layar HP, jarak Bluetooth hingga ~30 m","u":"Interface Bluetooth + Base/Cradle USB","c":"Kompatibel: PC Windows, Mac, perangkat Bluetooth","r":"Cocok untuk kasir & gudang yang butuh daya tahan jatuh dan jangkauan wireless luas."},{"n":"LABEL SATO KUNING POLOS","k":"Label Harga (Price Labeller)","m":"Sato","t":"Label Price Labeller Kuning Polos","s":"Label harga warna kuning polos untuk alat tembak harga (hand labeller) Sato, perekat kuat","u":"1 Roll label harga (standar seri Sato PB-1 / 216, cek ukuran mesin labeller)","c":"Kompatibel: Alat tembak harga / Price Labeller Sato (bukan untuk printer barcode komputer)","r":"Khusus untuk menempelkan harga/tanggal kedaluwarsa secara manual pakai hand labeller."},{"n":"MESIN PENGHITUNG UANG KASSEN MC 60C","k":"Mesin Penghitung Uang","m":"Kassen","t":"Money Counter Kelas Menengah-Atas (Deteksi & Value)","s":"Sensor deteksi uang palsu lengkap (UV, MG, IR, DD), mendukung penghitungan nominal/denominasi, layar LCD + external display","u":"Kecepatan ~1.000 lembar/menit; hopper & stacker lapang","c":"Cocok untuk Rupiah (IDR) & kebutuhan setoran volume besar","r":"Cocok untuk kantor cabang, grosir besar, & koperasi."},{"n":"DOT MATRIX PRINTER EPSON TM-U220IIB ETHERNET","k":"Printer Kasir Dot Matrix","m":"Epson","t":"Impact Dot Matrix 76 mm Gen II (Auto-Cutter)","s":"Generasi terbaru TM-U220II tipe B (Auto-Cutter), khusus koneksi kabel jaringan LAN","u":"Interface Ethernet (LAN) + port RJ11 Cash Drawer","c":"Kertas NCR 2 Ply / 3 Ply 75x60 atau HVS 75x60; Pita Cartridge Epson ERC-38","r":"Ideal untuk printer dapur restoran yang terhubung via kabel LAN jarak jauh."},{"n":"BARCODE PRINTER ZEBRA ZT231 203 DPI USB + LAN","k":"Barcode Printer","m":"Zebra","t":"Industrial Printer - Thermal Transfer & Direct Thermal","s":"Rangka metal industrial, layar sentuh warna 4,3\", resolusi 203 dpi, kecepatan tinggi hingga 12 ips (305 mm/s), maks lebar cetak 104 mm","u":"Interface USB + Ethernet (LAN) + Serial RS232","c":"Label roll besar (core 1\"-3\") Semicoat/Thermal/Yupo; Ribbon panjang 300 m hingga 450 m (core 1\" F/O)","r":"Untuk kebutuhan cetak intensif 24 jam di pabrik, manufaktur, & gudang distribusi besar."},{"n":"SCANNER BARCODE MOBILE COMPUTER IDATA K1s","k":"Mobile Computer (PDA)","m":"iData","t":"Mobile Computer Android Keypad + Scanner 1D/2D","s":"OS Android dengan keypad fisik numerik + layar sentuh 4\", scanner 1D/2D, baterai tahan lama, tahan banting IP65","u":"Konektivitas WiFi + Bluetooth + 4G LTE","c":"Sangat nyaman untuk input angka/qty cepat saat stok opname di gudang","r":"Keunggulan: ada tombol fisik (keypad) sehingga mudah dipakai walau memakai sarung tangan."},{"n":"DOT MATRIX PRINTER EPSON TM-U220IID USB","k":"Printer Kasir Dot Matrix","m":"Epson","t":"Impact Dot Matrix 76 mm Gen II (Manual Tear)","s":"Generasi terbaru TM-U220II tipe D (tanpa auto-cutter), support kertas rangkap","u":"Interface USB + port RJ11 Cash Drawer","c":"Kertas NCR 2 Ply / 3 Ply 75x60 atau HVS 75x60; Pita Cartridge Epson ERC-38","r":"Penerus resmi TM-U220D USB dengan harga lebih hemat."},{"n":"SCANNER BARCODE HONEYWELL 1250g VOYAGER","k":"Scanner Barcode","m":"Honeywell","t":"Handheld Kabel 1D Laser (Extended Depth of Field)","s":"HANYA baca barcode 1D pada kertas, keunggulan jarak baca lebih panjang hingga ~44 cm untuk barcode 13 mil","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Cocok untuk retail & gudang yang sering scan barang di rak/keranjang agak jauh."},{"n":"SCANNER BARCODE CODESHOP CD-9512","k":"Scanner Barcode","m":"Codeshop","t":"Handheld Kabel 1D & 2D (Area Imager)","s":"Bisa scan barcode 1D & 2D (QR Code) pada kertas & layar HP, respons cepat & ergonomis","u":"Interface USB kabel Plug & Play","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Pilihan scanner kabel 2D ekonomis untuk meja kasir & gudang."},{"n":"FINGER PRINT FINGERSPOT REVO W 202BNC","k":"Mesin Absensi","m":"Fingerspot","t":"Mesin Absensi Sidik Jari + Kartu + Battery Backup","s":"Absensi sidik jari, kartu, & PIN; dilengkapi Baterai Cadangan Internal (tetap nyala saat listrik padam)","u":"Interface WiFi + LAN + USB Flashdisk","c":"Kompatibel dengan aplikasi absensi Fingerspot","r":"Sangat cocok untuk lokasi yang membutuhkan backup daya saat mati lampu."},{"n":"RIBBON ID CARD COLOR YMCKO MAGICARD (MGC-YY300YMCKO-100)","k":"Ribbon ID Card","m":"Magicard","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number YY300YMCKO / MGC-YY300YMCKO-100, full color + overlay","u":"Kapasitas cetak 300 images (sisi)","c":"Kompatibel: Magicard 300 (Single Side & Dual Side)","r":"Khusus untuk printer ID Card Magicard seri 300."},{"n":"SCANNER BARCODE JANZ DS1001 2D","k":"Scanner Barcode","m":"Janz","t":"Scanner 1D & 2D (Area Imager)","s":"Bisa baca barcode 1D & 2D (QR Code) pada kertas maupun layar HP/monitor","u":"Interface USB Plug & Play","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Cocok untuk meja kasir retail & F&B."},{"n":"BARCODE PRINTER TSC TE300 DPI","k":"Barcode Printer","m":"TSC","t":"Thermal Transfer & Direct Thermal (Resolusi Tinggi 300 DPI)","s":"Resolusi 300 dpi (tajam untuk font kecil & QR padat), kecepatan 5 ips, maks lebar cetak 105,7 mm","u":"Interface USB","c":"Label Semicoat, Thermal, Yupo; Ribbon 300 m (110x300 F/O) & 74 m","r":"Ideal untuk label perhiasan, obat/farmasi, label baju/care label, dan komponen kecil."},{"n":"RIBBON ID CARD COLOR ENTRUST 250 IMAGES (525100-001-S100)","k":"Ribbon ID Card","m":"Entrust (Datacard)","t":"Ribbon Color YMCKT (5 Panel + Topcoat)","s":"Part Number 525100-001-S100, full color + topcoat, termasuk cleaning card & sleeve","u":"Kapasitas cetak 250 images (sisi)","c":"Kompatibel: Entrust Sigma DS1, DS2, DS3 (kode region S100)","r":"Varian standar 250 cetak untuk printer Entrust Sigma Series."},{"n":"MESIN PENGHITUNG UANG KRONOZ MC-505+","k":"Mesin Penghitung Uang","m":"Kronoz","t":"Money Counter Desktop (UV + MG)","s":"Hitung lembar otomatis dengan sensor UV & MG, fitur Batch, Add, & layar indikator jelas","u":"Kecepatan ~1.000 lembar/menit; termasuk external display","c":"Cocok untuk Rupiah (IDR) & mata uang kertas standar","r":"Pilihan ekonomis untuk kasir retail & kantor."},{"n":"PAPER THERMAL CODESHOP 57 X 30 CORELESS","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 57 mm x Diameter 30 mm, hasil cetak hitam tajam tanpa pita/tinta; Coreless (tanpa tabung core, isi kertas lebih panjang)","u":"Ukuran 57 x 30 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 58 mm (Codeshop CBT-58I, Kassen MT-200VL, mesin EDC bank, Kassen XA-02 Pro, Clover Jet-100)","r":"Cocok untuk struk kasir kecil, mesin EDC, & printer bluetooth mobile 58 mm. (Salah beli ukuran tidak dapat ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKO ZEBRA ZXP3 280 IMAGES (800033-340)","k":"Ribbon ID Card","m":"Zebra","t":"Ribbon Color YMCKO (5 Panel + Overlay)","s":"Part Number 800033-340, ribbon Load-N-Go high capacity original Zebra","u":"Kapasitas cetak 280 images (sisi)","c":"Kompatibel: Zebra ZXP Series 3","r":"Varian kapasitas lebih besar (280 images) untuk Zebra ZXP3."},{"n":"RIBBON ID CARD BLACK SMART (659383)","k":"Ribbon ID Card","m":"IDP Smart","t":"Ribbon Monochrome Black (K - Resin Hitam)","s":"Part Number 659383, cetak hitam monochrome tajam + cleaning roller","u":"Kapasitas cetak 1.200 images (sisi)","c":"Kompatibel: IDP SMART-31 & SMART-51 Series","r":"Cocok untuk cetak teks, barcode, dan data personalisasi warna hitam."},{"n":"SCANNER BARCODE KASSEN RS-720 BLACK","k":"Scanner Barcode","m":"Kassen","t":"Desktop / Omnidirectional (Duduk) 1D & 2D","s":"Scanner duduk auto-sense, baca 1D & 2D (QR Code) pada kertas & layar HP/QRIS","u":"Interface USB kabel","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Praktis diletakkan di meja kasir tanpa perlu dipegang."},{"n":"PAPER THERMAL OTANI 80 X 50 BLACK CORE 13","k":"Kertas Struk Thermal","m":"Otani","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 80 mm x Diameter 50 mm, hasil cetak hitam tajam tanpa pita/tinta; Core hitam diameter 13 mm","u":"Ukuran 80 x 50 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 80 mm (Codeshop CBT-80, Epson TM-T82X, Epson TM-M30III, Kassen MT-300VL untuk diameter ≤50 mm)","r":"Cocok untuk struk kasir minimarket, restoran, & antrean (pastikan diameter roll muat di printer). (Salah beli ukuran tidak dapat ditukar)"},{"n":"DOT MATRIX PRINTER EPSON TM-U295 RS232","k":"Printer Slip Dot Matrix","m":"Epson","t":"Impact Dot Matrix Slip Printer (Cetak Formulir/Validasi)","s":"Khusus cetak lembaran slip/nota/cek/formulir rangkap (1 asli + 2 salinan), bukan untuk kertas roll struk","u":"Interface Serial RS232","c":"Kertas slip/formulir lembaran; Pita Cartridge Epson ERC-27","r":"Banyak dipakai di bank, koperasi, hotel, & klinik untuk validasi nota/kwitansi."},{"n":"RIBBON ID CARD BLACK FARGO STANDART DTC1250ID (70206)","k":"Ribbon ID Card","m":"Fargo (HID)","t":"Ribbon Monochrome Black (K - Resin Hitam)","s":"Part Number 070206 / 70206, cetak hitam monochrome khusus seri ID","u":"Kapasitas cetak 1.000 images (sisi)","c":"Kompatibel: KHUSUS Fargo DTC1250id","r":"Untuk cetak teks/barcode hitam pada printer Fargo DTC1250id."},{"n":"LABEL THERMAL 100 X 150 1LN (250 PCS) KK ECO","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 100 x 150 mm, 1 Line (kolom per baris), isi 250 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Varian ECO (ekonomis)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 250 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Ukuran standar A6 resi pengiriman marketplace (Shopee/ekspedisi). Pastikan printer lebar 4 inch (mis. CB-199 BT, ZD220/ZD230, TE200). (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"PAPER THERMAL CODESHOP 57 X 40 CORELESS","k":"Kertas Struk Thermal","m":"Codeshop","t":"Kertas Struk Direct Thermal (Tanpa Tinta/Pita)","s":"Lebar 57 mm x Diameter 40 mm, hasil cetak hitam tajam tanpa pita/tinta; Coreless (tanpa tabung core, isi kertas lebih panjang)","u":"Ukuran 57 x 40 mm (1 Roll)","c":"Kompatibel: Printer kasir thermal 58 mm (Codeshop CBT-58I, Kassen MT-200VL, mesin EDC bank, Kassen XA-02 Pro, Clover Jet-100)","r":"Cocok untuk struk kasir kecil, mesin EDC, & printer bluetooth mobile 58 mm. (Salah beli ukuran tidak dapat ditukar)"},{"n":"RIBBON ID CARD COLOR YMCKT DATACARD 500 IMAGES SP35+, SD260, SD260L, SD360 (534000-003)","k":"Ribbon ID Card","m":"Datacard (Entrust)","t":"Ribbon Color YMCKT (5 Panel + Topcoat)","s":"Part Number 534000-003, full color + topcoat, termasuk cleaning card & adhesive sleeve","u":"Kapasitas cetak 500 images (sisi)","c":"Kompatibel: Datacard SP35+, SP55+, SP75+, SD260, SD260L, SD360, SD460","r":"Varian 500 cetak lebih hemat biaya per kartu (TIDAK untuk SP25+)."},{"n":"BARCODE PRINTER KASSEN E-460","k":"Barcode Printer","m":"Kassen","t":"Direct Thermal Compact (Tanpa Ribbon)","s":"Desain minimalis tanpa boks roll (pakai holder/fanfold luar), 203 dpi, maks lebar cetak 108 mm (support resi 100x150 mm)","u":"Interface USB + Bluetooth","c":"Label Thermal fanfold/lipat atau roll dengan external holder lebar 20-110 mm","r":"Sangat hemat tempat di meja packing online shop."},{"n":"SCANNER BARCODE KASSEN KS-606 2D BT","k":"Scanner Barcode","m":"Kassen","t":"Handheld Wireless 1D & 2D (Area Imager)","s":"Baca 1D & 2D pada kertas & layar HP, baterai isi ulang, mendukung mode simpan memori (inventory mode)","u":"Interface Bluetooth + USB Dongle 2.4GHz / Kabel","c":"Kompatibel: PC Windows, Android, iOS","r":"Fleksibel untuk kasir & stok opname gudang."},{"n":"LABEL SEMICOAT 80 X 30 1LN (1.000 PCS) KK PORPORASI","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 80 x 30 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa; Fitur: Ada Porporasi (garis sobek mudah di antara label)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL 40 X 45 1LN (500 PCS) CORE 1.5\"","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 40 x 45 mm, 1 Line (kolom per baris), isi 500 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1,5 inch (khusus timbangan digital label seperti Digi SM-100); Isi 500 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Khusus untuk timbangan digital cetak label (seperti Digi SM-100 N+). Salah beli core tidak bisa ditukar. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL YUPO 33 X 15 3LN (10.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Yupo Sintetis (Anti Air & Anti Sobek - Wajib Ribbon)","s":"Ukuran 33 x 15 mm, 3 Line (kolom per baris), isi 10.000 pcs/roll; Bahan plastik sintetis tahan air, tidak mudah sobek, cocok produk dingin/freezer/kosmetik","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 10.000 pcs/roll","c":"WAJIB pakai Ribbon Barcode Wax-Resin atau Full Resin pada printer Thermal Transfer","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"MESIN PENGHITUNG UANG CASH TEK ST-6230","k":"Mesin Penghitung Uang","m":"Cash Tek","t":"Money Counter Desktop (UV + MG)","s":"Hitung lembar cepat dengan deteksi uang palsu UV & MG, fitur Batch, Add & auto-reset","u":"Kecepatan ~1.000 lembar/menit","c":"Cocok untuk Rupiah (IDR) & mata uang kertas standar","r":"Cocok untuk toko, kantor administrasi, & agen bank."},{"n":"SCANNER BARCODE NEWLAND NLS MT67","k":"Mobile Computer (PDA)","m":"Newland","t":"Mobile Computer Android Keypad + Scanner 1D/2D","s":"Seri Sei/MT67: OS Android, layar sentuh 4\" + keypad fisik numerik, scanner 1D/2D megapixel Newland, baterai 4800 mAh, IP65","u":"Konektivitas WiFi + Bluetooth + 4G LTE + GPS","c":"Cocok untuk aplikasi gudang, stok opname, & distribusi","r":"Pilihan PDA keypad dengan performa baca barcode 2D sangat responsif."},{"n":"BARCODE PRINTER TSC TDP225 WHITE","k":"Barcode Printer","m":"TSC","t":"Direct Thermal 2-Inch (Tanpa Ribbon)","s":"Ukuran super ringkas 2 inch, resolusi 203 dpi, kecepatan 5 ips (127 mm/s), maks lebar cetak 54 mm","u":"Interface USB (+ opsi Ethernet/Serial sesuai varian)","c":"Khusus Label Thermal lebar kecil (maks ~54-60 mm) & gelang pasien thermal; TIDAK pakai ribbon","r":"Sangat cocok untuk label etiket obat apotek, gelang pasien RS, & label harga kecil."},{"n":"BLANK CARD RFID MIFARE (13,56 MHZ) ECO EL-MF1A-CNF","k":"Blank Card RFID","m":"Eco / Mifare Compatible","t":"Kartu RFID Contactless Mifare 1K (13,56 MHz)","s":"Frekuensi 13,56 MHz (ISO 14443A), ukuran CR-80 ketebalan ~30 mil (0,8 mm), bisa dicetak di printer ID card","u":"Bisa baca/tulis (Read/Write) sesuai reader Mifare 13,56 MHz","c":"Kompatibel: Mesin absensi/akses pintu Mifare 13,56 MHz & printer ID Card (TIDAK cocok untuk reader Proximity 125 kHz!)","r":"PENTING CS: Pastikan frekuensi mesin pembeli 13,56 MHz (Mifare), bukan 125 kHz (Proximity)."},{"n":"LABEL SEMICOAT 104 X 75 1LN (700 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 104 x 75 mm, 1 Line (kolom per baris), isi 700 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 700 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL SEMICOAT 55 X 30 1LN (1.250 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Semicoat (Wajib Pakai Ribbon)","s":"Ukuran 55 x 30 mm, 1 Line (kolom per baris), isi 1.250 pcs/roll; Permukaan semi-glossy, hasil cetak tajam & lebih awet dibanding thermal biasa","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.250 pcs/roll","c":"WAJIB pakai Ribbon Barcode (Wax atau Wax-Resin) pada printer Thermal Transfer","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"THERMAL PRINTER MOBILE KASSEN MT-200VL BT","k":"Printer Mobile Portable","m":"Kassen","t":"Direct Thermal Mobile 58 mm (Struk & Label)","s":"Printer saku/portable baterai isi ulang, dual mode cetak struk & label thermal, lebar kertas 58 mm","u":"Interface Bluetooth + USB (Android, iOS & Windows)","c":"Kertas Thermal 57x30 / 57x40 Coreless & Label Thermal coreless lebar maks 58 mm","r":"Cocok untuk sales kanvas, kurir, parkir, PPOB, & kasir mobile."},{"n":"LABEL THERMAL 50 X 20 1LN (1.000 PCS) KK","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 50 x 20 mm, 1 Line (kolom per baris), isi 1.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 1.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label produk retail, kemasan makanan/minuman, etiket apotek, & barcode barang. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"THERMAL PRINTER MOBILE KASSEN MT-300VL BT","k":"Printer Mobile Portable","m":"Kassen","t":"Direct Thermal Mobile 80 mm (Struk & Label)","s":"Printer portable baterai isi ulang, dual mode cetak struk & label thermal, lebar kertas hingga 80 mm","u":"Interface Bluetooth + USB (Android, iOS & Windows)","c":"Kertas Thermal 80x40 / 80x50 & Label Thermal Coreless 76x50 / 76x100 mm","r":"Cocok untuk cetak struk lebar 80 mm & label thermal 76 mm secara mobile."},{"n":"BARCODE PRINTER TSC TE210 (USB+LAN)","k":"Barcode Printer","m":"TSC","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 6 ips (152 mm/s), maks lebar cetak 108 mm, memori lebih besar dari TE200","u":"Interface USB + Ethernet (LAN) + Serial RS232 + USB Host","c":"Label Semicoat, Thermal, Yupo; Ribbon 300 m (110x300 F/O) & 74 m","r":"Cocok untuk pemakaian bersama lewat jaringan LAN di gudang atau kantor."},{"n":"PAPER NCR 2 PLY 75 X 65","k":"Kertas Struk NCR","m":"Standar / Polos","t":"Kertas Struk NCR Carbonless 2 Ply (2 Rangkap)","s":"Lebar 75 mm x Diameter 65 mm, 2 Ply (2 Rangkap) (otomatis tembus salinan tanpa kertas karbon terpisah)","u":"Ukuran 75 x 65 mm, 2 Ply (2 Rangkap) (1 Roll)","c":"WAJIB pakai Printer Dot Matrix 76 mm (Epson TM-U220B/D, TM-U220IIB/IID + pita ERC-38). TIDAK bisa untuk printer thermal!","r":"Cocok untuk nota rangkap (asli untuk pembeli, copy untuk kasir/dapur/arsip)."},{"n":"MESIN PENGHITUNG UANG KASSEN MC-20","k":"Mesin Penghitung Uang","m":"Kassen","t":"Money Counter Portable / Ringkas (Hitung Lembar)","s":"Menghitung jumlah lembar uang secara cepat, ukuran ringkas & mudah dipindah, deteksi UV (cek sub-varian)","u":"Kecepatan hitung tinggi; fitur dasar hitung lembar & Add","c":"Cocok untuk mata uang Rupiah (IDR) kertas","r":"Pilihan paling hemat untuk toko/UMKM dengan kebutuhan hitung lembar cepat."},{"n":"SCANNER BARCODE KASSEN RF-2800","k":"Scanner Barcode","m":"Kassen","t":"Handheld Wireless 1D / 2D (RF 2.4GHz)","s":"Scanner barcode tanpa kabel dengan dongle USB wireless, mendukung mode scan real-time & simpan memori","u":"Interface Wireless 2.4GHz (USB Dongle) + Kabel USB","c":"Kompatibel: PC Windows, Mac","r":"Cocok untuk gudang dan toko yang butuh gerak bebas tanpa kabel."},{"n":"BARCODE PRINTER TSC PE200","k":"Barcode Printer","m":"TSC","t":"Thermal Transfer & Direct Thermal (Dual Mode)","s":"Resolusi 203 dpi, kecepatan 6 ips (152 mm/s), maks lebar cetak 108 mm","u":"Interface USB","c":"Label Semicoat, Thermal, Yupo; Ribbon 300 m (core 1\", 110x300 F/O)","r":"Seri desktop ekonomis TSC dengan performa stabil untuk retail & logistik."},{"n":"SCANNER BARCODE CODESHOP CD-9599","k":"Scanner Barcode","m":"Codeshop","t":"Desktop / Omnidirectional (Duduk) 1D & 2D","s":"Scanner meja bidang baca lebar, baca 1D & 2D (QR Code) di kertas & layar HP secara otomatis tanpa tekan tombol","u":"Interface USB Plug & Play","c":"Kompatibel: PC Windows, Mac, sistem POS","r":"Cocok untuk kasir minimarket, apotek, dan toko dengan antrean padat."},{"n":"LABEL THERMAL 78 X 100 1LN (300 PCS) KK GAP","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 78 x 100 mm, 1 Line (kolom per baris), isi 300 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Memiliki Gap (celah) antar label","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 300 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Cocok untuk label kemasan, label rak gudang, label logistik, & identitas produk. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"LABEL THERMAL CONTINOUS 100mm X 45 M","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Lebar 100 mm x Panjang 45 meter (Continuous / tanpa potongan per lembar); Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama)","u":"Core standar printer barcode (cek diameter core 1\" / 3\" sesuai kapasitas); Panjang 45 meter","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Label gulungan menerus (bisa atur panjang potong bebas), cocok untuk timbangan label atau printer barcode. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"},{"n":"ID CARD PRINTER HITI CS200e DUAL SIDE FLIPPER","k":"ID Card Printer","m":"HiTi","t":"Direct-to-Card (Dye-Sublimation / Resin Thermal Transfer)","s":"Cetak 2 sisi otomatis (sudah termasuk modul Dual Side Flipper), resolusi 300 dpi","u":"Interface USB; hopper input 100 kartu, output 50 kartu","c":"Kartu PVC CR-80; Ribbon Color YMCKO HiTi CS-200e (400 sisi / 200 kartu bolak-balik warna)","r":"Praktis untuk cetak ID card bolak-balik otomatis tanpa balik kartu manual."},{"n":"LABEL THERMAL 33 X 15 3LN (10.000 PCS) KK GAP 2mm","k":"Label Barcode","m":"Standar / Codeshop","t":"Direct Thermal (Tanpa Ribbon)","s":"Ukuran 33 x 15 mm, 3 Line (kolom per baris), isi 10.000 pcs/roll; Praktis & ekonomis; hasil cetak tahan gores ringan (sensitif panas tinggi/gesekan lama); Fitur: Gap 2 mm antar baris","u":"Core 1 inch (KK / Core Kecil) — standar printer barcode desktop; Isi 10.000 pcs/roll","c":"TIDAK memerlukan ribbon (cetak langsung panas pada printer Direct Thermal maupun Thermal Transfer)","r":"Sangat populer untuk label harga, barcode produk retail, & perhiasan/aksesoris ukuran kecil. (Catatan: Salah beli ukuran/bahan/core tidak dapat diretur/ditukar)"}];
+
+  let productCatalogState = {
+    sourceName: 'Bawaan (198 Produk)',
+    items: []
+  };
+
+  function normalizeCatalogToken(str) {
+    let s = String(str || '').toLowerCase().replace(/\u00a0/g, ' ');
+    let prev = null;
+    while (prev !== s) {
+      prev = s;
+      s = s.replace(/(\d+)\s*[x×*]\s*(\d+)/g, '$1x$2');
+    }
+    return s;
+  }
+
+  function buildCatalogItemIndex(raw) {
+    const item = {
+      n: String(raw.n || raw.nama_produk || raw['Nama Produk'] || '').trim(),
+      k: String(raw.k || raw.kategori || raw['Kategori'] || '').trim(),
+      m: String(raw.m || raw.merek || raw['Merek'] || '').trim(),
+      t: String(raw.t || raw.tipe_bahan || raw['Tipe / Metode / Bahan'] || '').trim(),
+      s: String(raw.s || raw.spesifikasi_utama || raw['Spesifikasi Utama'] || '').trim(),
+      u: String(raw.u || raw.konektivitas_ukuran || raw['Konektivitas / Ukuran / Kapasitas'] || '').trim(),
+      c: String(raw.c || raw.kompatibilitas || raw['Kompatibilitas / Consumables Cocok'] || '').trim(),
+      r: String(raw.r || raw.catatan_cs || raw['Cocok Untuk / Catatan CS'] || '').trim()
+    };
+    const nameDim = normalizeCatalogToken(item.n);
+    const fullDim = normalizeCatalogToken([item.n, item.k, item.m, item.t, item.s, item.u, item.c, item.r].join(' '));
+    const compatDim = normalizeCatalogToken(item.c);
+    item._nameNorm = nameDim.replace(/[^a-z0-9]+/g, ' ').trim();
+    item._nameCompact = nameDim.replace(/[^a-z0-9]+/g, '');
+    item._compatNorm = compatDim.replace(/[^a-z0-9]+/g, ' ').trim();
+    item._compatCompact = compatDim.replace(/[^a-z0-9]+/g, '');
+    item._fullNorm = fullDim.replace(/[^a-z0-9]+/g, ' ').trim();
+    item._fullCompact = fullDim.replace(/[^a-z0-9]+/g, '');
+    return item;
+  }
+
+  function initProductCatalog() {
+    let loaded = loadJsonSafe(productCatalogPath, null);
+    if (!loaded || !Array.isArray(loaded.items) || !loaded.items.length) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_PRODUCT_CATALOG_KEY) || 'null');
+        if (saved && Array.isArray(saved.items) && saved.items.length) loaded = saved;
+      } catch (_) {}
+    }
+    if (loaded && Array.isArray(loaded.items) && loaded.items.length) {
+      productCatalogState = {
+        sourceName: loaded.sourceName || 'Custom',
+        items: loaded.items.map(buildCatalogItemIndex).filter((x) => x.n)
+      };
+    } else {
+      productCatalogState = {
+        sourceName: 'Bawaan',
+        items: DEFAULT_PRODUCT_CATALOG.map(buildCatalogItemIndex)
+      };
+    }
+    updateCatalogStatusBadge();
+  }
+
+  function saveProductCatalogToDisk() {
+    const clean = {
+      sourceName: productCatalogState.sourceName,
+      updatedAt: new Date().toISOString(),
+      items: productCatalogState.items.map(({ n, k, m, t, s, u, c, r }) => ({ n, k, m, t, s, u, c, r }))
+    };
+    try { localStorage.setItem(STORAGE_PRODUCT_CATALOG_KEY, JSON.stringify(clean)); } catch (_) {}
+    if (nodeFs && productCatalogPath) {
+      try { nodeFs.writeFileSync(productCatalogPath, JSON.stringify(clean), 'utf8'); } catch (_) {}
+    }
+    updateCatalogStatusBadge();
+  }
+
+  function updateCatalogStatusBadge() {
+    const el = document.getElementById('gmCatalogStatusBadge');
+    if (!el) return;
+    const cnt = productCatalogState.items.length;
+    el.className = `gm-api-status ${cnt > 0 ? 'ok' : ''}`;
+    el.innerText = `${cnt} Produk (${productCatalogState.sourceName || 'Bawaan'})`;
+  }
+
+  function resetDefaultProductCatalog() {
+    productCatalogState = {
+      sourceName: 'Bawaan',
+      items: DEFAULT_PRODUCT_CATALOG.map(buildCatalogItemIndex)
+    };
+    try { localStorage.removeItem(STORAGE_PRODUCT_CATALOG_KEY); } catch (_) {}
+    if (nodeFs && productCatalogPath) {
+      try { if (nodeFs.existsSync(productCatalogPath)) nodeFs.unlinkSync(productCatalogPath); } catch (_) {}
+    }
+    updateCatalogStatusBadge();
+    onCatalogTestSearch();
+    showToast('Database Produk dikembalikan ke 198 produk bawaan.');
+  }
+
+  async function handleProductCatalogUpload(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const lower = (file.name || '').toLowerCase();
+      let parsedList = [];
+      if (lower.endsWith('.json')) {
+        const obj = JSON.parse(await file.text());
+        const arr = Array.isArray(obj) ? obj : (Array.isArray(obj?.products) ? obj.products : (Array.isArray(obj?.items) ? obj.items : []));
+        parsedList = arr.map(buildCatalogItemIndex).filter((x) => x.n);
+      } else if (lower.endsWith('.xlsx') || lower.endsWith('.csv')) {
+        let matrix;
+        if (lower.endsWith('.xlsx')) {
+          const ab = await file.arrayBuffer();
+          matrix = parseXlsxToMatrix(Buffer.from(ab));
+        } else {
+          matrix = parseCsvToMatrix(await file.text());
+        }
+        if (!matrix || matrix.length < 2) throw new Error('File kosong atau baris header tidak ditemukan.');
+        const headerRow = matrix[0];
+        const colMap = {};
+        for (let c = 1; c <= headerRow.maxCol; c++) {
+          const h = String(headerRow.cellMap[c] || '').trim().toLowerCase();
+          if (/nama\s*produk|nama\s*barang|product/.test(h)) colMap.n = c;
+          else if (/kategori|category/.test(h)) colMap.k = c;
+          else if (/merek|brand/.test(h)) colMap.m = c;
+          else if (/tipe|metode|bahan/.test(h)) colMap.t = c;
+          else if (/spesifikasi|spec/.test(h)) colMap.s = c;
+          else if (/konektivitas|ukuran|kapasitas/.test(h)) colMap.u = c;
+          else if (/kompatibilitas|consumable|cocok/.test(h) && !colMap.c) colMap.c = c;
+          else if (/catatan|note|rekomendasi/.test(h)) colMap.r = c;
+        }
+        if (!colMap.n) colMap.n = 2;
+        for (let i = 1; i < matrix.length; i++) {
+          const cm = matrix[i].cellMap;
+          const nVal = String(cm[colMap.n] ?? '').trim();
+          if (!nVal) continue;
+          parsedList.push(buildCatalogItemIndex({
+            n: nVal,
+            k: colMap.k ? cm[colMap.k] : '',
+            m: colMap.m ? cm[colMap.m] : '',
+            t: colMap.t ? cm[colMap.t] : '',
+            s: colMap.s ? cm[colMap.s] : '',
+            u: colMap.u ? cm[colMap.u] : '',
+            c: colMap.c ? cm[colMap.c] : '',
+            r: colMap.r ? cm[colMap.r] : ''
+          }));
+        }
+      } else {
+        throw new Error('Gunakan file .xlsx, .csv, atau .json.');
+      }
+      if (!parsedList.length) throw new Error('Tidak ada baris produk yang berhasil dibaca.');
+      productCatalogState = { sourceName: file.name, items: parsedList };
+      saveProductCatalogToDisk();
+      onCatalogTestSearch();
+      showToast(`Berhasil muat ${parsedList.length} produk ke Database Mini-RAG (${file.name}).`);
+    } catch (err) {
+      alert('Gagal membaca file Database Produk:\n' + (err?.message || err));
+    }
+  }
+
+  const CATALOG_STOPWORDS = new Set([
+    'kak', 'kakak', 'ka', 'kk', 'min', 'admin', 'gan', 'sis', 'pak', 'bu', 'bos', 'mas', 'mbak',
+    'halo', 'hallo', 'hai', 'selamat', 'pagi', 'siang', 'sore', 'malam', 'permisi',
+    'mau', 'tanya', 'nanya', 'dong', 'nih', 'sih', 'yang', 'yg', 'ini', 'itu', 'di', 'ke', 'dari',
+    'untuk', 'buat', 'bisa', 'dapat', 'ada', 'ready', 'stok', 'stock', 'berapa', 'harga', 'hrg',
+    'nya', 'ga', 'gak', 'nggak', 'tidak', 'tdk', 'enggak', 'ya', 'yah', 'iya', 'oke', 'ok', 'makasih', 'terima', 'kasih',
+    'sama', 'dengan', 'dgn', 'atau', 'dan', 'kalau', 'kalo', 'kl', 'apa', 'apakah', 'mana', 'gimana', 'bagaimana', 'beli', 'order', 'pesan', 'kirim', 'toko'
+  ]);
+
+  function extractCatalogTokens(text) {
+    const dim = normalizeCatalogToken(text);
+    const raw = dim.split(/[^a-z0-9]+/).filter((t) => t.length >= 2 && !CATALOG_STOPWORDS.has(t));
+    // Juga gabungkan pasangan huruf+angka yang terpisah spasi/strip seperti "cb 199" -> "cb199", "cd 205" -> "cd205", "dtc 1250e" -> "dtc1250e"
+    const mergedPairs = [];
+    for (let i = 0; i < raw.length - 1; i++) {
+      if (/^[a-z]{1,4}$/.test(raw[i]) && /^\d+[a-z0-9]*$/.test(raw[i + 1])) {
+        mergedPairs.push(raw[i] + raw[i + 1]);
+      }
+    }
+    return Array.from(new Set([...raw, ...mergedPairs]));
+  }
+
+  function searchProductCatalog(latestText, linkedProducts = [], historyLines = [], maxResults = 5) {
+    if (!productCatalogState.items || !productCatalogState.items.length) return [];
+
+    const linkedPool = (linkedProducts || []).join(' ');
+    const histPool = (historyLines || []).slice(-6).join(' ');
+    const combinedRaw = [linkedPool, latestText, histPool].filter(Boolean).join(' ');
+    const combinedLow = normalizeCatalogToken(combinedRaw);
+
+    const linkedTokens = extractCatalogTokens(linkedPool);
+    const latestTokens = extractCatalogTokens(latestText);
+    const histTokens = extractCatalogTokens(histPool);
+
+    if (!linkedTokens.length && !latestTokens.length && !histTokens.length) return [];
+
+    const latestLow = normalizeCatalogToken(latestText);
+    const wantsNoRibbon = /(tanpa|ga|gak|nggak|tidak|tdk)\s+(pake|pakai|perlu|butuh)\s+ribbon|direct\s*thermal/i.test(latestLow);
+    const wantsRibbon = !wantsNoRibbon && /\b(ribbon|tinta|pita|ymcko|ymck|ymckt|monochrome|wax|resin|ressin)\b/i.test(combinedLow);
+    const wantsLabel = /\b(label|stiker|sticker|semicoat|yupo|resi|coreless|blackmark)\b/i.test(latestLow);
+    const wantsPaper = /\b(kertas|paper|struk|ncr|hvs|ply|rangkap|57x|80x)\b/i.test(latestLow);
+    const wantsRecommend = /\b(rekomendasi|saran|cocok|bagus|usaha|kasir|minimarket|toko|cafe|kafe|apotek|gudang|olshop|online)\b/i.test(combinedLow);
+    const wantsScanner = /\b(scanner|scan|barcode\s*scanner|duduk|handheld|omni|2d|qr)\b/i.test(combinedLow);
+    const wantsPrinterKasir = /\b(printer\s*kasir|struk|nota|58\s*mm|57\s*mm|80\s*mm|thermal\s*printer)\b/i.test(combinedLow);
+    const wantsPrinterBarcode = /\b(printer\s*barcode|printer\s*resi|printer\s*label|cetak\s*resi|cetak\s*label)\b/i.test(combinedLow);
+
+    // Kumpulkan model spesifik (mengandung angka, mis. dtc1250id, zd220, te200, 45500, 100x150, cb199, u220)
+    const modelTokens = Array.from(new Set([...linkedTokens, ...latestTokens, ...histTokens]))
+      .filter((t) => /\d/.test(t) && t.length >= 3);
+
+    const scored = [];
+    for (let i = 0; i < productCatalogState.items.length; i++) {
+      const it = productCatalogState.items[i];
+      let score = 0;
+
+      // 1. Token dari Produk Ditautkan (bobot tinggi)
+      for (const tk of linkedTokens) {
+        const isModel = /\d/.test(tk);
+        if (it._nameCompact.includes(tk)) score += isModel ? 45 : 16;
+        else if (it._compatCompact.includes(tk)) score += isModel ? 38 : 12;
+        else if (it._fullCompact.includes(tk)) score += isModel ? 18 : 5;
+      }
+
+      // 2. Token dari Pesan Terbaru Pembeli (bobot tertinggi)
+      for (const tk of latestTokens) {
+        if (wantsNoRibbon && tk === 'ribbon') continue;
+        const isModel = /\d/.test(tk);
+        if (it._nameCompact.includes(tk)) score += isModel ? 55 : 18;
+        else if (it._compatCompact.includes(tk)) score += isModel ? 42 : 14;
+        else if (it._fullCompact.includes(tk)) score += isModel ? 22 : 6;
+      }
+
+      // 3. Token dari Riwayat Chat Sebelumnya (konteks lanjutan)
+      for (const tk of histTokens) {
+        const isModel = /\d/.test(tk);
+        if (it._nameCompact.includes(tk)) score += isModel ? 24 : 8;
+        else if (it._compatCompact.includes(tk)) score += isModel ? 20 : 6;
+        else if (it._fullCompact.includes(tk)) score += isModel ? 10 : 3;
+      }
+
+      // 4. Boost silang: pembeli tanya ribbon/label/kertas untuk printer tertentu di linked/history/pertanyaan
+      if (wantsRibbon && /ribbon|cartridge|consumables/i.test(it.k)) {
+        score += 36;
+        for (const mt of modelTokens) {
+          if (it._nameCompact.includes(mt) || it._compatCompact.includes(mt)) score += 40;
+        }
+      }
+      if (wantsLabel && /label/i.test(it.k)) {
+        score += 48;
+        if (wantsNoRibbon) {
+          if (/direct\s*thermal/i.test(it.t)) score += 45;
+          if (/semicoat|yupo/i.test(it.t)) score -= 35;
+        }
+      }
+      if (wantsPaper && /kertas/i.test(it.k)) {
+        score += 55;
+        for (const mt of modelTokens) {
+          if (it._nameCompact.includes(mt) || it._compatCompact.includes(mt)) score += 40;
+        }
+        if (/dot\s*matrix|rangkap|ncr|u220/i.test(combinedLow) && /ncr|hvs/i.test(it.k)) score += 45;
+      }
+
+      // 5. Boost prioritas flagship Codeshop saat pembeli minta rekomendasi
+      if (wantsRecommend && /codeshop/i.test(it.m)) {
+        if (wantsPrinterBarcode && /cb199/i.test(it._nameCompact)) score += 45;
+        if (wantsPrinterKasir && (/cbt80|cbt58/i.test(it._nameCompact))) score += 45;
+        if (wantsScanner && (/cd205|cd680/i.test(it._nameCompact))) score += 45;
+      }
+
+      // Penalti kuat jika model exact berbeda huruf akhiran kritis (dtc1250id vs dtc1250e)
+      if (combinedLow.includes('1250id') && it._nameCompact.includes('1250e') && !it._nameCompact.includes('1250id')) score -= 60;
+      if (combinedLow.includes('1250e') && it._nameCompact.includes('1250id') && !it._nameCompact.includes('1250e')) score -= 60;
+
+      if (score >= 12) scored.push({ it, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, maxResults).map((x) => x.it);
+  }
+
+  function buildRelevantCatalogContext(latestText, linkedProducts = [], historyLines = []) {
+    if (aiApiConfig.injectCatalog === false) return { text: '', count: 0 };
+    const hits = searchProductCatalog(latestText, linkedProducts, historyLines, 5);
+    if (!hits.length) return { text: '', count: 0 };
+    const formatted = hits.map((p, idx) => [
+      `${idx + 1}. ${p.n} [${p.k} | ${p.m}]`,
+      `   - Tipe/Bahan: ${p.t}`,
+      `   - Spek: ${p.s}`,
+      `   - Konektivitas/Ukuran: ${p.u}`,
+      `   - Kompatibilitas: ${p.c}`,
+      `   - Catatan CS: ${p.r}`
+    ].join('\n')).join('\n');
+    return {
+      count: hits.length,
+      text: `\nDATABASE PRODUK RELEVAN (ACUAN SPESIFIKASI & KOMPATIBILITAS — JANGAN MENGARANG DI LUAR DATA INI):\n${formatted}`
+    };
+  }
+
+  function onCatalogTestSearch() {
+    const inp = document.getElementById('gmCatalogTestInput');
+    const box = document.getElementById('gmCatalogTestResults');
+    if (!inp || !box) return;
+    const q = (inp.value || '').trim();
+    if (!q) {
+      box.classList.remove('show');
+      box.innerHTML = '';
+      return;
+    }
+    const hits = searchProductCatalog(q, [], [], 5);
+    box.classList.add('show');
+    if (!hits.length) {
+      box.innerHTML = `<div style="color:#64748b; padding:4px;">Tidak ada produk yang cocok untuk "${esc(q)}".</div>`;
+      return;
+    }
+    box.innerHTML = hits.map((p, idx) => `
+      <div class="gm-cat-hit">
+        <div><b>${idx + 1}. ${esc(p.n)}</b> <span style="color:#0f766e; font-size:10.5px;">(${esc(p.k)})</span></div>
+        <div style="color:#475569;">${esc(p.s)}</div>
+        <div style="color:#64748b; font-size:10.5px;">Kompatibel: ${esc(p.c)}</div>
+      </div>
+    `).join('');
+  }
+
   // Mini-RAG: cari 5 SKU paling relevan dari Stock Accurate Lokal untuk disisipkan ke konteks API
   function buildRelevantStockContext(store, buyerText) {
     if (!aiApiConfig.injectStock || !saState.items || !saState.items.length) return '';
@@ -7120,7 +7532,7 @@
   function isNonTextPreview(txt) {
     const s = String(txt || '').trim();
     if (!s) return true;
-    return /^\[(gambar|foto|image|video|stiker|sticker|produk|product|pesanan|order|lampiran|file|suara|audio|voucher)\]$/i.test(s);
+    return /^\[(gambar|foto|image|video|stiker|sticker|lampiran|file|suara|audio|voucher)\]$/i.test(s);
   }
 
   function sleepMs(ms) {
@@ -7186,9 +7598,9 @@
       return;
     }
 
-    // TAHAP 2: BACA RIWAYAT CHAT SHOPEE
+    // TAHAP 2: BACA RIWAYAT CHAT SHOPEE + PRODUK & PESANAN YANG DITAUTKAN
     let scraped = null;
-    const scrapeDeadline = Date.now() + 6000;
+    const scrapeDeadline = Date.now() + 6500;
     await sleepMs(900);
 
     while (Date.now() < scrapeDeadline) {
@@ -7201,26 +7613,83 @@
         if (nodes.length === 0) return { ok: false, reason: 'Bubble pesan belum termuat' };
 
         const totalBuyerReceives = container.querySelectorAll('[data-cy="webchat-message-receive"]').length;
-        const sliced = nodes.slice(-16);
+        const sliced = nodes.slice(-28);
         const msgs = [];
+        const linkedProducts = [];
+        const linkedOrders = [];
+        const addUnique = (arr, val) => {
+          const clean = String(val || '').replace(/\\s+/g, ' ').trim();
+          if (!clean || clean.length < 3) return;
+          const idx = arr.findIndex((x) => x.toLowerCase() === clean.toLowerCase());
+          if (idx !== -1) arr.splice(idx, 1);
+          arr.unshift(clean);
+        };
+
+        const extractCardLines = (rawText) => {
+          return String(rawText || '').split('\\n').map((l) => l.trim()).filter((l) =>
+            l &&
+            !/^(Produk|Product|Pesanan|Order|Sedang menanyakan produk ini|Pembeli menanyakan produk ini|Menanyakan produk ini|Lihat Produk|Kirim Tautan|Kirim|Terkirim|Dibaca|Pre-?Order|Stok\\s*\\d*|Terjual.*)$/i.test(l) &&
+            !/^\\d{1,2}:\\d{2}$/.test(l) &&
+            !/^\\d+\\s*Hari$/i.test(l)
+          );
+        };
+
         for (const el of sliced) {
           const role = el.getAttribute('data-cy') === 'webchat-message-send' ? 'SELLER' : 'BUYER';
           const hasMedia = Boolean(el.querySelector('img:not([class*="emoji"]), video'));
           const preEl = el.querySelector('pre');
           const rawInner = (el.innerText || '').trim();
           let text = preEl ? (preEl.textContent || '').trim() : rawInner.replace(/\\b\\d{1,2}:\\d{2}\\b\\s*$/g, '').replace(/\\s+/g, ' ').trim();
-          const isProductCard = /^Produk\\b/i.test(text) && (/Rp[\\d.,]+/.test(text) || rawInner.split('\\n').length >= 2);
+
+          const prodAnchor = el.querySelector('a[href*="/product/"], a[href*="shopee.co.id/product"], [data-cy*="product"]');
+          const orderAnchor = el.querySelector('a[href*="/sale/order"], [data-cy*="order"]');
+          const hasPrice = /Rp\\s*[\\d.,]+/i.test(rawInner);
+          const isOrderCard = Boolean(orderAnchor) || (/No\\.\\s*Pesanan|ID\\s*Pesanan|Pesanan\\s*\\d{6,}/i.test(rawInner) && rawInner.split('\\n').length >= 2);
+          const isProductCard = !isOrderCard && (
+            Boolean(prodAnchor) ||
+            (/^(Produk|Sedang menanyakan|Pembeli menanyakan)/i.test(text) && (hasPrice || rawInner.split('\\n').length >= 2)) ||
+            (hasMedia && !preEl && hasPrice && rawInner.length >= 12)
+          );
+
           let isTextOnly = Boolean(text) && !(hasMedia && !preEl);
-          if (isProductCard) {
-            const lines = rawInner.split('\\n').map((l) => l.trim())
-              .filter((l) => l && !/^Produk$/i.test(l) && !/^\\d{1,2}:\\d{2}$/.test(l) && !/^Rp[\\d.,\\s-]+$/i.test(l) && !/^\\d+\\s*Hari$/i.test(l) && !/^Pre-?Order$/i.test(l));
-            const prodTitle = lines.join(' ').replace(/\\s+/g, ' ').trim();
-            if (prodTitle) { text = '[Produk: ' + prodTitle + ']'; isTextOnly = true; }
-            else isTextOnly = false;
+          if (isOrderCard) {
+            const lines = extractCardLines(rawInner);
+            const ordSummary = lines.slice(0, 4).join(' | ').slice(0, 220);
+            if (ordSummary) {
+              text = '[Pesanan Ditautkan: ' + ordSummary + ']';
+              isTextOnly = true;
+              addUnique(linkedOrders, ordSummary);
+            }
+          } else if (isProductCard) {
+            const lines = extractCardLines(rawInner);
+            const priceLine = lines.find((l) => /^Rp\\s*[\\d.,\\s-]+$/i.test(l)) || '';
+            const titleLines = lines.filter((l) => !/^Rp\\s*[\\d.,\\s-]+$/i.test(l));
+            const prodTitle = titleLines.join(' ').replace(/\\s+/g, ' ').trim().slice(0, 180);
+            if (prodTitle) {
+              const labelStr = priceLine ? (prodTitle + ' (' + priceLine + ')') : prodTitle;
+              text = '[Produk Ditautkan: ' + labelStr + ']';
+              isTextOnly = true;
+              addUnique(linkedProducts, labelStr);
+            } else {
+              isTextOnly = false;
+            }
           }
-          msgs.push({ role, text, isTextOnly });
+          msgs.push({ role, text, isTextOnly, isProductCard, isOrderCard });
         }
-        return { ok: true, msgs, totalBuyerReceives };
+
+        // Cek juga konteks produk yang sedang ditautkan/dilihat di luar bubble chat (mis. banner atas / panel kanan Shopee Webchat)
+        const detailRoot = document.querySelector('[data-cy="webchat-conversation-detail"]') || document.querySelector('[data-cy="webchat-conversation-body"]');
+        if (detailRoot) {
+          const extCards = Array.from(detailRoot.querySelectorAll('a[href*="/product/"], [data-cy*="product-card"], [data-cy*="source-product"], [class*="product-card"], [class*="source-card"]'))
+            .filter((node) => !container.contains(node) && (node.offsetWidth > 0 || node.offsetHeight > 0));
+          for (const card of extCards.slice(0, 4)) {
+            const lines = extractCardLines(card.innerText || card.getAttribute('title') || '');
+            const titleOnly = lines.filter((l) => !/^Rp\\s*[\\d.,\\s-]+$/i.test(l)).join(' ').trim().slice(0, 180);
+            if (titleOnly && titleOnly.length >= 6) addUnique(linkedProducts, titleOnly);
+          }
+        }
+
+        return { ok: true, msgs, totalBuyerReceives, linkedProducts, linkedOrders };
       })()`, false);
 
       if (scraped && scraped.ok && scraped.msgs.length > 0) break;
@@ -7237,6 +7706,9 @@
 
     const initialBuyerReceiveCount = scraped.totalBuyerReceives || 0;
     const msgs = scraped.msgs;
+    const linkedProducts = Array.isArray(scraped.linkedProducts) ? scraped.linkedProducts : [];
+    const linkedOrders = Array.isArray(scraped.linkedOrders) ? scraped.linkedOrders : [];
+
     const trailingBuyer = [];
     let splitIdx = msgs.length - 1;
     while (splitIdx >= 0 && msgs[splitIdx].role === 'SELLER' && isShopeeAutoGreeting(msgs[splitIdx].text)) splitIdx--;
@@ -7254,19 +7726,28 @@
 
     const historyLines = msgs.slice(0, splitIdx + 1)
       .filter((m) => m.text && !(m.role === 'SELLER' && isShopeeAutoGreeting(m.text)))
-      .slice(-12)
-      .map((m) => `- ${m.role}: ${m.text.slice(0, 220)}`);
+      .slice(-18)
+      .map((m) => `- ${m.role}: ${m.text.slice(0, 260)}`);
 
-    const stockCtx = buildRelevantStockContext(store, lastTextParts.join(' '));
+    const latestJoined = lastTextParts.join('\n');
+    const catRes = buildRelevantCatalogContext(latestJoined, linkedProducts, historyLines);
+    const stockCtx = buildRelevantStockContext(store, [linkedProducts.join(' '), latestJoined].filter(Boolean).join(' '));
+
+    addAiLog(`📖 Konteks ${tagLabel}: ${historyLines.length} riwayat | ${linkedProducts.length} produk ditautkan | ${catRes.count} produk DB`, 'info');
+
     const userPrompt = [
       `CABANG TOKO: ${store}`,
       `NAMA PEMBELI: ${buyerName}`,
-      `RIWAYAT CHAT SEBELUMNYA:`,
+      `PRODUK YANG SEDANG DITAUTKAN / DITANYAKAN PEMBELI:`,
+      linkedProducts.length ? linkedProducts.slice(0, 4).map((p, idx) => `- ${idx === 0 ? '[Terbaru] ' : ''}${p}`).join('\n') : '(tidak ada kartu produk ditautkan)',
+      linkedOrders.length ? `PESANAN YANG DITAUTKAN:\n${linkedOrders.map((o) => `- ${o}`).join('\n')}` : '',
+      `RIWAYAT PERCAKAPAN SEBELUMNYA (BACA MENYELURUH SEBELUM MENJAWAB):`,
       historyLines.length ? historyLines.join('\n') : '(chat baru)',
-      `PESAN TERAKHIR PEMBELI:`,
-      lastTextParts.join('\n'),
+      `PESAN TERBARU PEMBELI YANG HARUS DIBALAS:`,
+      latestJoined,
+      catRes.text,
       stockCtx
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     if (isAborted()) return;
 
@@ -8425,6 +8906,7 @@
   syncGeminiCooldownUi();
   syncAiAutoFocusUi();
   loadStockCacheFromDisk();
+  initProductCatalog();
   updateReportBadge();
   checkDaily0745Schedule();
   setInterval(checkDaily0745Schedule, 30000);
@@ -8442,7 +8924,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.9.1', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '1.9.2', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
