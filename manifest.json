@@ -1,9 +1,9 @@
 {
-  "version": "2.9.9",
+  "version": "2.9.10",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4561915c8a5178debff7fd0ebf31126eac72a9acbba31436031f133294223dbb",
-  "notes": "v2.9.9: (1) Built-in Script Copy Data Penjualan Shopee v1.10 (@match seller.shopee.co.id/portal/sale/order*) & TikTok/Tokopedia Ultimate Hybrid Engine v25.11.3 (@match seller-id.tokopedia.com/order/detail* & seller-*.tiktok.com/order/detail*) lengkap dengan validasi Campaign multi-baris, auto-expand detail, Ctrl+Alt+C & Modal Rincian Pesanan In-App; (2) Parser daftar chat Tokopedia/TikTok berbasis .p-avatar untuk SEMUA LAPAK -> Chat; (3) Perbaikan Self-Test SPA wait & pembersihan RAM per-tab agar hasil skor Shopee & Tokped/TT 100% akurat tanpa timeout palsu.",
-  "releasedAt": "02 Des 2026 12:00 WIB",
+  "sha256": "6a0ab6da093d9cdf7e36ce7c0e389715343955509f5662bfccb0162302995750",
+  "notes": "v2.9.10: (1) Perbaikan total tandai 'Belum Dibaca' (bulat merah tanpa angka, anti-loop) pada chat Shopee yang di-SKIP/tidak dibalas menggunakan React Fiber hover + unhide list sementara + native Electron click + matcher class obfuscated; (2) Auto-refresh webchat setelah AI selesai membaca/SKIP/non-teks/error (sama seperti setelah membalas) + auto-scroll ke pesan paling bawah sebelum membaca; (3) Memori tab terakhir per lapak (jika terakhir buka Chat lalu pindah ke lapak/menu lain dan kembali, tetap di Chat, tidak loncat ke Pesanan).",
+  "releasedAt": "02 Des 2026 12:10 WIB",
   "installerUrl": ""
 }

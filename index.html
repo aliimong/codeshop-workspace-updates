@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.9</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.10</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1899,7 +1899,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.9</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.10</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2655,7 +2655,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.9</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.10</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2749,7 +2749,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.9</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.10</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4058,6 +4058,22 @@
   // State utama
   let selectedStore = 'ALL'; // 'ALL' atau kode lapak
   let activeTab = 'ORDER';   // 'ORDER' | 'CHAT' | 'RETURN' | 'MASS_SHIP'
+  const MAIN_STORE_TABS = new Set(['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE']);
+  const STORAGE_LAST_TAB_BY_STORE_KEY = 'CODESHOP_LAST_TAB_BY_STORE_V1';
+  let lastTabByStore = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_LAST_TAB_BY_STORE_KEY) || '{}');
+      return saved && typeof saved === 'object' ? saved : {};
+    } catch { return {}; }
+  })();
+  let lastGlobalMainTab = 'ORDER';
+
+  function rememberStoreTab(storeCode, tabName) {
+    if (!storeCode || !MAIN_STORE_TABS.has(tabName)) return;
+    lastTabByStore[storeCode] = tabName;
+    lastGlobalMainTab = tabName;
+    try { localStorage.setItem(STORAGE_LAST_TAB_BY_STORE_KEY, JSON.stringify(lastTabByStore)); } catch (_) {}
+  }
   let desiredUnifiedL1Tab = '';
   let desiredReturnCaseTab = '';
   let desiredReturnFlowTab = '';
@@ -4637,14 +4653,29 @@
       showToast(`Toko ${code} sedang NONAKTIF. Geser switch ke kanan (hijau) untuk mengaktifkan.`);
       return;
     }
+    // Simpan tab terakhir lapak sebelumnya sebelum berpindah
+    if (MAIN_STORE_TABS.has(activeTab)) {
+      rememberStoreTab(selectedStore, activeTab);
+    }
+
     selectedStore = code;
     if (preferredTab) {
       activeTab = isFeatureVisible(preferredTab) ? preferredTab : getFirstVisibleTab();
-    } else if (activeTab === 'STOCK' || activeTab === 'GEMINI' || activeTab === 'REPORT') {
-      activeTab = getFirstVisibleMainTab();
+    } else {
+      const remembered = lastTabByStore[code];
+      if (remembered && MAIN_STORE_TABS.has(remembered) && isFeatureVisible(remembered)) {
+        activeTab = remembered;
+      } else if (!MAIN_STORE_TABS.has(activeTab)) {
+        activeTab = (MAIN_STORE_TABS.has(lastGlobalMainTab) && isFeatureVisible(lastGlobalMainTab))
+          ? lastGlobalMainTab
+          : getFirstVisibleMainTab();
+      }
     }
     if (!isFeatureVisible(activeTab)) {
       activeTab = getFirstVisibleTab();
+    }
+    if (MAIN_STORE_TABS.has(activeTab)) {
+      rememberStoreTab(selectedStore, activeTab);
     }
 
     if (activeTab !== 'STOCK' && activeTab !== 'GEMINI' && activeTab !== 'REPORT') {
@@ -4673,7 +4704,13 @@
       showToast(`Fitur "${TAB_LABELS[tab] || tab}" sedang dihapus. Aktifkan lagi lewat Edit Dashboard atau Restore Default.`);
       return;
     }
+    if (MAIN_STORE_TABS.has(activeTab)) {
+      rememberStoreTab(selectedStore, activeTab);
+    }
     activeTab = tab;
+    if (MAIN_STORE_TABS.has(activeTab)) {
+      rememberStoreTab(selectedStore, activeTab);
+    }
     if (activeTab !== 'STOCK' && activeTab !== 'GEMINI' && activeTab !== 'REPORT') {
       if (selectedStore !== 'ALL') {
         createWebview(selectedStore, activeTab);
@@ -9090,14 +9127,64 @@
     return new Promise((r) => setTimeout(r, ms));
   }
 
-  // v2.9.8: Tandai chat Shopee sebagai "Belum Dibaca" (bulat merah TANPA angka) via dropdown (v) pada cell chat
-  // Sehingga admin langsung tahu chat belum dibalas & AI tidak looping (karena bulat merah tanpa angka punya unreadNum=0)
+  // v2.9.10: Refresh webchat setelah AI selesai membaca / SKIP / membalas agar chatroom tertutup,
+  // badge merah / status "Belum Dibaca" sinkron sempurna, dan chat susulan tetap terbaca!
+  async function refreshChatWebviewAfterAiAction(store, chatRec, waitBeforeReloadMs = 1400) {
+    if (!chatRec || !chatRec.webview) return;
+    await sleepMs(waitBeforeReloadMs);
+    if (unifiedActiveChat && unifiedActiveChat.store === store) {
+      unifiedActiveChat = null;
+      if (isUnifiedChatActive()) updateLayoutState();
+    }
+    chatRec.ready = false;
+    try { chatRec.webview.reload(); } catch (_) {}
+
+    const reloadDeadline = Date.now() + 14000;
+    while (!chatRec.ready && Date.now() < reloadDeadline) await sleepMs(400);
+    await sleepMs(1200);
+    if (!isTikTokStore(store)) {
+      await ensureShopeeBelumDibalasExpanded(chatRec, true);
+      await sleepMs(900);
+    }
+    await pollSingleWebview(`${store}:CHAT`, chatRec);
+    renderSidebar();
+    if (isUnifiedChatActive()) renderUnifiedChatList(true);
+  }
+
+  // v2.9.10: Tandai chat Shopee sebagai "Belum Dibaca" (bulat merah TANPA angka) via dropdown (v) pada cell chat
+  // Multi-layer: unhide cs-unified-mode sementara + React Fiber hover + Native Electron mouseMove + matcher class obfuscated + native click fallback
   async function markShopeeChatAsUnread(chatRec, buyerName, store) {
     if (!chatRec || !chatRec.ready || isTikTokStore(store)) return false;
     const safeBuyer = JSON.stringify(buyerName);
+    const isLayerVisible = Boolean(chatRec.layer && chatRec.layer.classList.contains('active'));
+
+    const sendNativeMove = async (x, y) => {
+      if (!isLayerVisible || typeof chatRec.webview.sendInputEvent !== 'function') return;
+      try {
+        chatRec.webview.sendInputEvent({ type: 'mouseMove', x: Math.round(x), y: Math.round(y) });
+      } catch (_) {}
+    };
+    const sendNativeClick = async (x, y, button = 'left') => {
+      if (!isLayerVisible || typeof chatRec.webview.sendInputEvent !== 'function') return;
+      try {
+        const ix = Math.round(x), iy = Math.round(y);
+        chatRec.webview.sendInputEvent({ type: 'mouseMove', x: ix, y: iy });
+        await sleepMs(70);
+        chatRec.webview.sendInputEvent({ type: 'mouseDown', x: ix, y: iy, button, clickCount: 1 });
+        await sleepMs(45);
+        chatRec.webview.sendInputEvent({ type: 'mouseUp', x: ix, y: iy, button, clickCount: 1 });
+      } catch (_) {}
+    };
+
+    let wasUnifiedHidden = false;
     try {
-      const ok = await chatRec.webview.executeJavaScript(`(async () => {
+      const prep = await chatRec.webview.executeJavaScript(`(async () => {
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const hadUnified = document.documentElement.classList.contains('cs-unified-mode');
+        if (hadUnified) {
+          document.documentElement.classList.remove('cs-unified-mode');
+          await sleep(160);
+        }
         const cells = Array.from(document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]'));
         let targetCell = null;
         for (const cell of cells) {
@@ -9105,51 +9192,259 @@
           const name = (nameEl?.getAttribute('title') || nameEl?.textContent || '').trim();
           if (name === ${safeBuyer}) { targetCell = cell; break; }
         }
-        if (!targetCell) return false;
+        if (!targetCell) return { found: false, hadUnified };
+        targetCell.scrollIntoView({ block: 'center' });
+        await sleep(100);
+        const r = targetCell.getBoundingClientRect();
+        return { found: true, hadUnified, cx: r.left + r.width * 0.5, cy: r.top + r.height * 0.5, rx: r.right - 20, ry: r.top + r.height * 0.7 };
+      })()`, false);
 
-        targetCell.scrollIntoView({ block: 'nearest' });
-        targetCell.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
-        targetCell.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
-        await sleep(180);
+      wasUnifiedHidden = Boolean(prep && prep.hadUnified);
+      if (!prep || !prep.found) {
+        addAiLog(`⚠️ [${getStoreLabel(store)}] Tidak menemukan baris chat ${buyerName} untuk ditandai Belum Dibaca.`, 'warn');
+        return false;
+      }
 
-        const cellRect = targetCell.getBoundingClientRect();
-        let arrowBtn = targetCell.querySelector('[data-cy*="dropdown"], [data-cy*="more"], [data-cy*="action"], [class*="dropdown"], [class*="arrow"], [class*="chevron"]');
-        if (!arrowBtn || arrowBtn.offsetWidth === 0) {
-          const rightIcons = Array.from(targetCell.querySelectorAll('svg, i, button, span, div'))
+      await sendNativeMove(prep.cx, prep.cy);
+      await sleepMs(120);
+      await sendNativeMove(prep.rx, prep.ry);
+      await sleepMs(120);
+
+      const attempt1 = await chatRec.webview.executeJavaScript(`(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        const invokeReactHover = (el) => {
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width * 0.5;
+          const cy = r.top + r.height * 0.5;
+          ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'mousemove'].forEach((evName) => {
+            try {
+              el.dispatchEvent(new MouseEvent(evName, {
+                bubbles: evName !== 'mouseenter' && evName !== 'pointerenter',
+                cancelable: true,
+                clientX: cx, clientY: cy,
+                relatedTarget: document.body
+              }));
+            } catch (_) {}
+          });
+          try {
+            const pKey = Object.keys(el).find((k) => k.startsWith('__reactProps$') || k.startsWith('__reactEventHandlers$'));
+            const props = pKey ? el[pKey] : null;
+            if (props) {
+              const fakeEv = { target: el, currentTarget: el, bubbles: true, persist() {}, preventDefault() {}, stopPropagation() {}, nativeEvent: { clientX: cx, clientY: cy } };
+              if (typeof props.onMouseEnter === 'function') props.onMouseEnter(fakeEv);
+              if (typeof props.onMouseOver === 'function') props.onMouseOver(fakeEv);
+              if (typeof props.onPointerEnter === 'function') props.onPointerEnter(fakeEv);
+              if (typeof props.onMouseMove === 'function') props.onMouseMove(fakeEv);
+            }
+          } catch (_) {}
+        };
+
+        const fireClick = (el) => {
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width * 0.5;
+          const cy = r.top + r.height * 0.5;
+          ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((evName) => {
+            try {
+              el.dispatchEvent(new MouseEvent(evName, { bubbles: true, cancelable: true, clientX: cx, clientY: cy }));
+            } catch (_) {}
+          });
+          try {
+            const pKey = Object.keys(el).find((k) => k.startsWith('__reactProps$') || k.startsWith('__reactEventHandlers$'));
+            const props = pKey ? el[pKey] : null;
+            if (props && typeof props.onClick === 'function') {
+              props.onClick({ target: el, currentTarget: el, bubbles: true, persist() {}, preventDefault() {}, stopPropagation() {} });
+            }
+          } catch (_) {}
+        };
+
+        const findUnreadMenuItem = () => {
+          const UNREAD_RE = /^(Belum\\s*Dibaca|Tandai\\s*(?:sebagai\\s*)?Belum\\s*Dibaca|Mark\\s*as\\s*Unread)$/i;
+          const MENU_SIBLING_RE = /(Pin\\s*Obrolan|Sematkan|Matikan|Hapus\\s*Obrolan|Mute|Delete|Unpin)/i;
+          const all = Array.from(document.querySelectorAll('div, span, li, button, p, a'))
             .filter((el) => {
               const r = el.getBoundingClientRect();
-              return r.width >= 8 && r.width <= 34 && r.height >= 8 && r.height <= 34
-                && r.left >= cellRect.left + cellRect.width * 0.72
-                && r.top >= cellRect.top + cellRect.height * 0.35;
-            })
-            .sort((a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().left);
-          arrowBtn = rightIcons[0] || null;
-        }
-        if (!arrowBtn) return false;
+              return r.width > 20 && r.height > 12 && el.children.length <= 2 && UNREAD_RE.test((el.textContent || '').trim());
+            });
+          if (!all.length) return null;
+          const inMenu = all.find((el) => {
+            let p = el.parentElement;
+            for (let i = 0; i < 4 && p && p !== document.body; i++) {
+              if (MENU_SIBLING_RE.test(p.innerText || '')) return true;
+              p = p.parentElement;
+            }
+            return false;
+          });
+          return inMenu || all[all.length - 1];
+        };
 
-        const clickEl = arrowBtn.closest('button, [role="button"], div, span') || arrowBtn;
-        clickEl.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-        clickEl.click();
-        await sleep(280);
-
-        const menuCandidates = Array.from(document.querySelectorAll('li, [role="menuitem"], [class*="dropdown"] div, [class*="popover"] div, [class*="menu"] div, span'))
-          .filter((el) => el.offsetWidth > 0 && el.offsetHeight > 0 && el.children.length <= 2);
-        const unreadOpt = menuCandidates.find((el) => /^(Belum\\s*Dibaca|Tandai\\s*Belum\\s*Dibaca|Mark\\s*as\\s*Unread)$/i.test((el.textContent || '').trim()));
-        if (!unreadOpt) {
-          document.body.click();
+        const waitAndClickUnread = async (maxMs = 800) => {
+          const end = Date.now() + maxMs;
+          while (Date.now() < end) {
+            const item = findUnreadMenuItem();
+            if (item) {
+              const clickTarget = item.closest('li, [role="menuitem"], button') || item.parentElement || item;
+              fireClick(item);
+              if (clickTarget !== item) fireClick(clickTarget);
+              await sleep(250);
+              return true;
+            }
+            await sleep(110);
+          }
           return false;
+        };
+
+        const cells = Array.from(document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]'));
+        let targetCell = null;
+        for (const cell of cells) {
+          const nameEl = cell.querySelector('[data-cy="webchat-conversation-cell-name"]');
+          const name = (nameEl?.getAttribute('title') || nameEl?.textContent || '').trim();
+          if (name === ${safeBuyer}) { targetCell = cell; break; }
         }
-        const optTarget = unreadOpt.closest('li, [role="menuitem"], div') || unreadOpt;
-        optTarget.click();
-        await sleep(220);
-        return true;
+        if (!targetCell) return { ok: false, reason: 'cell_not_found' };
+
+        let cur = targetCell;
+        const hoverChain = [];
+        for (let i = 0; i < 4 && cur && cur !== document.body; i++) {
+          hoverChain.push(cur);
+          cur = cur.parentElement;
+        }
+        hoverChain.reverse().forEach(invokeReactHover);
+        Array.from(targetCell.children).forEach(invokeReactHover);
+        await sleep(240);
+
+        const cellRect = targetCell.getBoundingClientRect();
+        let rowScope = targetCell;
+        if (targetCell.parentElement) {
+          const pr = targetCell.parentElement.getBoundingClientRect();
+          if (pr.height > 0 && pr.height <= 130 && pr.width <= cellRect.width + 80) {
+            rowScope = targetCell.parentElement;
+          }
+        }
+
+        const candidates = [];
+        const addCand = (el, prio) => {
+          if (!el || candidates.some((c) => c.el === el)) return;
+          const r = el.getBoundingClientRect();
+          if (r.width >= 6 && r.width <= 44 && r.height >= 6 && r.height <= 44) {
+            candidates.push({ el, prio, x: r.left + r.width * 0.5, y: r.top + r.height * 0.5, r });
+          }
+        };
+
+        rowScope.querySelectorAll('[data-cy*="dropdown"], [data-cy*="more"], [data-cy*="action"], [data-cy*="menu"], [aria-haspopup]').forEach((el) => addCand(el, 1));
+
+        rowScope.querySelectorAll('svg, i, button, [role="button"]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.left >= cellRect.left + cellRect.width * 0.62 && r.top >= cellRect.top + cellRect.height * 0.28) {
+            addCand(el, 2);
+          }
+        });
+
+        rowScope.querySelectorAll('span, div').forEach((el) => {
+          if (el.children.length > 2) return;
+          const txt = (el.textContent || '').trim();
+          if (txt.length > 0) return;
+          const r = el.getBoundingClientRect();
+          if (r.width >= 10 && r.width <= 38 && r.height >= 10 && r.height <= 38
+              && r.left >= cellRect.left + cellRect.width * 0.72
+              && r.top >= cellRect.top + cellRect.height * 0.35) {
+            addCand(el, 3);
+          }
+        });
+
+        candidates.sort((a, b) => (a.prio - b.prio) || (b.x - a.x));
+
+        const triedCoords = [];
+        for (const cand of candidates.slice(0, 5)) {
+          const wrapper = cand.el.closest('button, [role="button"], i, span, div') || cand.el;
+          fireClick(cand.el);
+          if (wrapper !== cand.el) fireClick(wrapper);
+          triedCoords.push({ x: cand.x, y: cand.y });
+          if (await waitAndClickUnread(650)) {
+            return { ok: true, method: 'cell_chevron_dom' };
+          }
+        }
+
+        try {
+          targetCell.dispatchEvent(new MouseEvent('contextmenu', {
+            bubbles: true, cancelable: true,
+            clientX: cellRect.left + cellRect.width * 0.5,
+            clientY: cellRect.top + cellRect.height * 0.5,
+            button: 2
+          }));
+          if (await waitAndClickUnread(500)) {
+            return { ok: true, method: 'cell_contextmenu' };
+          }
+        } catch (_) {}
+
+        const detailHeader = document.querySelector('[data-cy="webchat-conversation-detail"]');
+        if (detailHeader) {
+          const headArea = detailHeader.firstElementChild || detailHeader;
+          const headRect = headArea.getBoundingClientRect();
+          const headArrows = Array.from(headArea.querySelectorAll('svg, i, button, [role="button"]'))
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width >= 6 && r.width <= 36 && r.height >= 6 && r.height <= 36
+                && r.top <= headRect.top + 65 && r.left >= headRect.left + 40 && r.left <= headRect.left + 320;
+            });
+          for (const ha of headArrows.slice(0, 3)) {
+            fireClick(ha);
+            if (ha.parentElement) fireClick(ha.parentElement);
+            if (await waitAndClickUnread(550)) {
+              return { ok: true, method: 'header_dropdown' };
+            }
+          }
+        }
+
+        return {
+          ok: false,
+          reason: candidates.length ? 'menu_not_opened_via_dom' : 'chevron_not_found',
+          firstArrow: triedCoords[0] || { x: cellRect.right - 22, y: cellRect.top + cellRect.height * 0.7 },
+          cellRightSvgCount: candidates.length
+        };
       })()`, false);
-      if (ok) {
-        addAiLog(`🔴 [${getStoreLabel(store)}] ${buyerName} ditandai "Belum Dibaca" (bulat merah tanpa angka — anti-loop).`, 'info');
+
+      if (attempt1 && attempt1.ok) {
+        addAiLog(`🔴 [${getStoreLabel(store)}] ${buyerName} ditandai "Belum Dibaca" (${attempt1.method} — anti-loop).`, 'ok');
+        return true;
       }
-      return Boolean(ok);
-    } catch (_) {
+
+      if (isLayerVisible && attempt1 && attempt1.firstArrow) {
+        await sendNativeClick(attempt1.firstArrow.x, attempt1.firstArrow.y, 'left');
+        await sleepMs(380);
+        const nativeMenuRes = await chatRec.webview.executeJavaScript(`(() => {
+          const UNREAD_RE = /^(Belum\\s*Dibaca|Tandai\\s*(?:sebagai\\s*)?Belum\\s*Dibaca|Mark\\s*as\\s*Unread)$/i;
+          const all = Array.from(document.querySelectorAll('div, span, li, button, p, a'))
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 20 && r.height > 12 && el.children.length <= 2 && UNREAD_RE.test((el.textContent || '').trim());
+            });
+          if (!all.length) return null;
+          const el = all[all.length - 1];
+          const r = el.getBoundingClientRect();
+          el.click();
+          return { clicked: true, x: r.left + r.width * 0.5, y: r.top + r.height * 0.5 };
+        })()`, false);
+
+        if (nativeMenuRes && nativeMenuRes.clicked) {
+          await sendNativeClick(nativeMenuRes.x, nativeMenuRes.y, 'left');
+          await sleepMs(260);
+          addAiLog(`🔴 [${getStoreLabel(store)}] ${buyerName} ditandai "Belum Dibaca" (native_click — anti-loop).`, 'ok');
+          return true;
+        }
+      }
+
+      addAiLog(`⚠️ [${getStoreLabel(store)}] Gagal otomatis klik "Belum Dibaca" untuk ${buyerName} (${attempt1?.reason || 'unknown'}, cand=${attempt1?.cellRightSvgCount ?? 0}).`, 'warn');
       return false;
+    } catch (err) {
+      addAiLog(`⚠️ [${getStoreLabel(store)}] Error markShopeeChatAsUnread ${buyerName}: ${err?.message || err}`, 'warn');
+      return false;
+    } finally {
+      if (wasUnifiedHidden) {
+        try { applyUnifiedClassToWebview(chatRec, isUnifiedChatActive()); } catch (_) {}
+      }
     }
   }
 
@@ -9238,7 +9533,7 @@
     // TAHAP 2: BACA RIWAYAT CHAT LENGKAP & PRODUK YANG DITAUTKAN PEMBELI
     let scraped = null;
     const scrapeDeadline = Date.now() + 7500;
-    await sleepMs(950);
+    await sleepMs(1000);
 
     while (Date.now() < scrapeDeadline) {
       if (isAborted()) return;
@@ -9246,6 +9541,7 @@
         scraped = await chatRec.webview.executeJavaScript(`(() => {
           const msgArea = document.querySelector('[class*="message-list"], [class*="chat-content"], [class*="im-message"], main');
           if (!msgArea) return { ok: false, reason: 'Area chat Tokopedia/TikTok belum muncul' };
+          try { msgArea.scrollTop = msgArea.scrollHeight; } catch (_) {}
           const areaRect = msgArea.getBoundingClientRect();
           const midX = areaRect.left + areaRect.width * 0.5;
           const bubbles = Array.from(msgArea.querySelectorAll('[class*="message-item"], [class*="msg-item"], [class*="bubble"], [class*="chat-message"]'))
@@ -9276,6 +9572,12 @@
       scraped = await chatRec.webview.executeJavaScript(`(() => {
         const container = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
         if (!container) return { ok: false, reason: 'Container chat belum muncul' };
+
+        try {
+          container.scrollTop = container.scrollHeight;
+          const scroller = container.querySelector('[style*="overflow"]') || container.parentElement;
+          if (scroller) scroller.scrollTop = scroller.scrollHeight;
+        } catch (_) {}
 
         const nodes = Array.from(container.querySelectorAll('[data-cy="webchat-message-receive"], [data-cy="webchat-message-send"]'));
         if (nodes.length === 0) return { ok: false, reason: 'Bubble pesan belum termuat' };
@@ -9360,7 +9662,7 @@
     }
 
     if (!scraped || !scraped.ok || !scraped.msgs.length) {
-      addAiLog(`⚠️ Gagal membaca chat ${tagLabel} (${scraped?.reason || 'timeout'}), ditandai Belum Dibaca & masuk Report.`, 'warn');
+      addAiLog(`⚠️ Gagal membaca chat ${tagLabel} (${scraped?.reason || 'timeout'}), ditandai Belum Dibaca & refresh.`, 'warn');
       aiProcessedSig[processedKey] = sig;
       await markShopeeChatAsUnread(chatRec, buyerName, store);
       recordAiDailyReportEntry({
@@ -9372,6 +9674,7 @@
       });
       aiEscalations.unshift({ store, buyerName, lastMsg: '[GAGAL BACA CHAT] ' + buyerObj.lastMsg, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
       renderAiSidePanel();
+      await refreshChatWebviewAfterAiAction(store, chatRec, 1100);
       return;
     }
 
@@ -9395,7 +9698,8 @@
         aiReply: '',
         summary: `Chat dibuka AI, pesan terakhir sudah dibalas oleh Admin/Toko sebelumnya.`
       });
-      addAiLog(`[${store}] Pesan terakhir ${buyerName} sudah dari Toko/Admin, di-skip.`, 'info');
+      addAiLog(`[${store}] Pesan terakhir ${buyerName} sudah dari Toko/Admin, di-skip & refresh.`, 'info');
+      await refreshChatWebviewAfterAiAction(store, chatRec, 900);
       return;
     }
 
@@ -9410,7 +9714,8 @@
         aiReply: '',
         summary: `Pembeli mengirim pesan non-teks (gambar/stiker/video). Dilewati AI & ditandai Belum Dibaca.`
       });
-      addAiLog(`[${store}] Pesan terakhir ${buyerName} non-teks, ditandai Belum Dibaca & masuk Report.`, 'warn');
+      addAiLog(`[${store}] Pesan terakhir ${buyerName} non-teks, ditandai Belum Dibaca & refresh.`, 'warn');
+      await refreshChatWebviewAfterAiAction(store, chatRec, 1200);
       return;
     }
 
@@ -9471,6 +9776,7 @@
         aiReply: '',
         summary: `Gagal proses Gemini API (${errTxt.slice(0, 90)}). Ditandai Belum Dibaca untuk dicek Admin.`
       });
+      await refreshChatWebviewAfterAiAction(store, chatRec, 1100);
       if (isPermanentCfgErr) {
         pauseAiQueue(`Konfigurasi API bermasalah (${errTxt}) saat memproses ${tagLabel}.`, store, buyerObj);
         return;
@@ -9497,7 +9803,8 @@
         aiReply: '',
         summary: apiRes.summary || `Pembeli mengirim pesan singkat/penutup: "${lastTextParts.join(' ').slice(0, 110)}" (di-skip AI).`
       });
-      addAiLog(`Gemini API memilih SKIP untuk ${tagLabel} — ditandai Belum Dibaca & masuk Report realtime.`, 'warn');
+      addAiLog(`Gemini API memilih SKIP untuk ${tagLabel} — ditandai Belum Dibaca, masuk Report & refresh webchat.`, 'warn');
+      await refreshChatWebviewAfterAiAction(store, chatRec, 1200);
       return;
     }
 
@@ -9526,9 +9833,10 @@
           summary: (apiRes.summary ? `${apiRes.summary} ` : '') + `[Dibatalkan Hard-Filter kata "${badWord}", ditandai Belum Dibaca]`
         });
         aiEscalations.unshift({ store, buyerName, lastMsg: `[DITAHAN FILTER: "${badWord}"] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
-        addAiLog(`⛔ Balasan ${tagLabel} masih mengandung "${badWord}", batal kirim, ditandai Belum Dibaca & masuk Report.`, 'err');
+        addAiLog(`⛔ Balasan ${tagLabel} masih mengandung "${badWord}", batal kirim, ditandai Belum Dibaca & refresh.`, 'err');
         renderAiSidePanel();
         updateGeminiBadge();
+        await refreshChatWebviewAfterAiAction(store, chatRec, 1200);
         return;
       }
     }
@@ -9634,25 +9942,9 @@
         addAiLog(`✅ Berhasil Mengirimkan Balasan AI ke ${tagLabel}`, 'ok');
       }
 
-      // Refresh webchat Shopee agar chatroom tertutup & notif merah reset
-      await sleepMs(1400);
-      if (unifiedActiveChat && unifiedActiveChat.store === store) {
-        unifiedActiveChat = null;
-        if (isUnifiedChatActive()) updateLayoutState();
-      }
-      chatRec.ready = false;
-      try { chatRec.webview.reload(); } catch (_) {}
-
-      const reloadDeadline = Date.now() + 14000;
-      while (!chatRec.ready && Date.now() < reloadDeadline) await sleepMs(400);
-      await sleepMs(1200);
-      await ensureShopeeBelumDibalasExpanded(chatRec, true);
-      await sleepMs(1000);
-      await pollSingleWebview(`${store}:CHAT`, chatRec);
-      renderSidebar();
-      if (isUnifiedChatActive()) renderUnifiedChatList(true);
+      await refreshChatWebviewAfterAiAction(store, chatRec, 1400);
     } else {
-      addAiLog(`❌ Gagal kirim ke ${tagLabel}: ${sentShopee?.reason || 'unknown'} — ditandai Belum Dibaca.`, 'err');
+      addAiLog(`❌ Gagal kirim ke ${tagLabel}: ${sentShopee?.reason || 'unknown'} — ditandai Belum Dibaca & refresh.`, 'err');
       aiProcessedSig[processedKey] = sig;
       await markShopeeChatAsUnread(chatRec, buyerName, store);
       recordAiDailyReportEntry({
@@ -9664,6 +9956,7 @@
       });
       aiEscalations.unshift({ store, buyerName, lastMsg: `[GAGAL KIRIM] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
       renderAiSidePanel();
+      await refreshChatWebviewAfterAiAction(store, chatRec, 1200);
     }
   }
 
@@ -10835,7 +11128,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.9', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.10', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -12350,6 +12643,8 @@
       unifiedActiveChat: unifiedActiveChat ? { ...unifiedActiveChat } : null,
       desiredUnifiedL1Tab, desiredReturnCaseTab, desiredReturnFlowTab, desiredProductTab,
       aiDebounceSec, aiCooldownSec,
+      lastTabByStoreBackup: { ...lastTabByStore },
+      lastGlobalMainTabBackup: lastGlobalMainTab,
       aiLogsBackup: [...aiLogs],
       aiEscalationsBackup: [...aiEscalations]
     };
@@ -12371,7 +12666,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.9)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.10)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -12530,6 +12825,13 @@
               info: hasApiKey ? `enabled: ${origEn} -> ${getGeminiStoreCfg(sampleAiStore).enabled}` : 'Redirect ke pengaturan API Key'
             }, 90);
           if (getGeminiStoreCfg(sampleAiStore).enabled !== origEn) toggleStoreGemini(null, sampleAiStore);
+
+          await _stTestControl('Sidebar', 'Ingat Tab Terakhir per Lapak (Chat -> Report -> Kembali tetap Chat)', () => {
+            selectStore(sampleAiStore, 'CHAT');
+            switchTab('REPORT');
+            selectStore(sampleAiStore);
+            return { st: selectedStore, tb: activeTab };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.st === sampleAiStore && res.tb === 'CHAT'), info: `store=${res?.st}, activeTab=${res?.tb}` });
 
           await _stTestControl('Sidebar', `Tombol Gear AI Cabang (${getStoreLabel(sampleAiStore)})`, () => openGeminiConfigFromSidebar({ stopPropagation() {} }, sampleAiStore),
             (phase) => phase === 'before' ? activeTab : { ok: activeTab === 'GEMINI' && _stIsElementVisible('geminiEngineView'), info: `activeTab=${activeTab}, gmStore=${gmSelectedStore}` }, 90);
@@ -13181,6 +13483,9 @@
       });
       updateRamButton();
 
+      lastTabByStore = { ...origState.lastTabByStoreBackup };
+      lastGlobalMainTab = origState.lastGlobalMainTabBackup;
+      try { localStorage.setItem(STORAGE_LAST_TAB_BY_STORE_KEY, JSON.stringify(lastTabByStore)); } catch (_) {}
       aiLogs = [...origState.aiLogsBackup];
       aiEscalations = [...origState.aiEscalationsBackup];
       renderAiSidePanel();
