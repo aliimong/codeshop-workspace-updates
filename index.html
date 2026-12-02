@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.8</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.9</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1632,6 +1632,77 @@
     padding: 18px;
   }
   #selfTestModalBackdrop.show { display: flex; }
+
+  /* ===== v2.9.9: IN-APP ORDER DETAIL MODAL (AUTO-INJECT COPY DATA SHOPEE & TIKTOK) ===== */
+  #orderDetailModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9800;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #orderDetailModalBackdrop.show { display: flex; }
+  .od-modal {
+    width: 96vw;
+    max-width: 1320px;
+    height: 92vh;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .od-modal-head {
+    padding: 9px 14px;
+    background: #0f172a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .od-modal-title {
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .od-modal-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .od-modal-btn {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .od-modal-btn:hover { background: #334155; }
+  .od-modal-btn.close { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .od-modal-btn.close:hover { background: #b91c1c; }
+  #odModalWebviewHost {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background: #f8fafc;
+  }
+  #odModalWebviewHost webview {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
   .st-modal {
     width: 100%;
     max-width: 960px;
@@ -1828,7 +1899,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.8</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.9</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2584,7 +2655,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.8</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.9</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2678,7 +2749,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.8</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.9</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -2740,6 +2811,22 @@
         <button type="button" class="gm-btn-primary" onclick="copySelfTestLog()">📋 Salin Log untuk Forward</button>
       </div>
     </div>
+  </div>
+</div>
+
+<div id="orderDetailModalBackdrop" onclick="if(event.target===this) closeOrderDetailModal()">
+  <div class="od-modal">
+    <div class="od-modal-head">
+      <div class="od-modal-title">
+        <span id="odModalStoreBadge" class="store-tag" style="margin:0;">STORE</span>
+        <span id="odModalTitleText">Rincian Pesanan (Copy Data Penjualan Aktif • Ctrl+Alt+C)</span>
+      </div>
+      <div class="od-modal-actions">
+        <button type="button" class="od-modal-btn" onclick="reloadOrderDetailModal()" title="Muat ulang halaman detail">↻ Reload</button>
+        <button type="button" class="od-modal-btn close" onclick="closeOrderDetailModal()">✕ Tutup</button>
+      </div>
+    </div>
+    <div id="odModalWebviewHost"></div>
   </div>
 </div>
 
@@ -3103,31 +3190,58 @@
     })()`, false).catch(() => {});
   }
 
-  // v1.8.27: Built-in Copy Data Penjualan (ex-Tampermonkey) untuk halaman Rincian Pesanan Shopee
+  // v2.9.9: Helper URL matcher sesuai @match UserScript Shopee & Tokopedia/TikTok
+  function isShopeeOrderDetailUrl(url) {
+    const u = String(url || '');
+    return /^https:\/\/seller\.shopee\.co\.id\/portal\/sale\/order(?:\/[^/?#]+|\?[^#]*order_id=)/i.test(u);
+  }
+
+  function isTikTokOrderDetailUrl(url) {
+    const u = String(url || '');
+    return /^https:\/\/seller-[^/]+\.(?:tokopedia|tiktok)\.com\/order\/detail/i.test(u);
+  }
+
+  function writeTextToHostClipboard(text) {
+    const val = String(text || '');
+    if (!val) return false;
+    try {
+      const electronMod = require('electron');
+      if (electronMod && electronMod.clipboard) {
+        electronMod.clipboard.writeText(val);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      navigator.clipboard.writeText(val);
+      return true;
+    } catch (_) {}
+    return false;
+  }
+
+  // v2.9.9: Built-in UserScript 1 — Shopee - Copy Invoice & Data (v1.10)
+  // @match https://seller.shopee.co.id/portal/sale/order*
   function injectShopeeCopyInvoiceScript(webview) {
     if (!webview) return;
     webview.executeJavaScript(`(() => {
-      if (!/\/portal\/sale\/order\/\\d+/i.test(window.location.href)) {
+      const href = String(window.location.href || '');
+      const isMatchBase = /^https:\\/\\/seller\\.shopee\\.co\\.id\\/portal\\/sale\\/order/i.test(href);
+      const isDetailUrl = /^https:\\/\\/seller\\.shopee\\.co\\.id\\/portal\\/sale\\/order(?:\\/[^/?#]+|\\?[^#]*order_id=)/i.test(href);
+      const hasOrderIdDom = Boolean(document.querySelector('div[data-testid="odp-label-order-id"]'));
+      if (!isMatchBase || (!isDetailUrl && !hasOrderIdDom)) {
         const oldBtn = document.getElementById('tm-shopee-copy-button');
         if (oldBtn) oldBtn.remove();
         return;
       }
-      if (window.__csCopyInvoiceBound) {
-        if (!document.getElementById('tm-shopee-copy-button')) window.__csCreateCopyBtn?.();
-        return;
-      }
-      window.__csCopyInvoiceBound = true;
 
       const getText = (selector, context = document) => {
-        const el = context.querySelector(selector);
-        return el ? el.innerText.trim() : null;
+        const element = context.querySelector(selector);
+        return element ? element.innerText.trim() : null;
       };
 
       const copyToClip = async (text) => {
+        try { console.info('__CS_CLIPBOARD_COPY__' + JSON.stringify({ text, platform: 'Shopee' })); } catch (_) {}
+        try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
         try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (_) {
           const ta = document.createElement('textarea');
           ta.value = text;
           ta.style.position = 'fixed';
@@ -3137,7 +3251,7 @@
           document.execCommand('copy');
           ta.remove();
           return true;
-        }
+        } catch (_) { return false; }
       };
 
       const getProductDetails = () => {
@@ -3158,7 +3272,7 @@
       };
 
       const copyData = async () => {
-        const button = document.getElementById('tm-shopee-copy-button');
+        const button = document.querySelector('#tm-shopee-copy-button');
         if (button) {
           button.textContent = 'Memproses...';
           button.classList.remove('success-state', 'error-state');
@@ -3170,6 +3284,7 @@
           const lapak = '';
           const shippingType = getText('.log-info-header span.carrier');
           const buyerUsername = getText('div.user-view-item div.username');
+
           const combinedContact = getText('div.buyer-contact-information > div');
           let recipientName = null;
           let phone = null;
@@ -3178,8 +3293,12 @@
             recipientName = parts[0]?.trim();
             phone = parts[1]?.trim();
           }
+
           let fullAddress = getText('div.ship-address');
-          if (fullAddress) fullAddress = fullAddress.replace(/(\\r\\n|\\n|\\r)/gm, ' ').replace(/\\s+/g, ' ');
+          if (fullAddress) {
+            fullAddress = fullAddress.replace(/(\\r\\n|\\n|\\r)/gm, ' ').replace(/\\s+/g, ' ');
+          }
+
           const earnings = getText('div[type="FinalAmount"] div.amount');
           const warehouseName = '%';
           const productsInfo = getProductDetails();
@@ -3189,55 +3308,650 @@
             buyerUsername, recipientName, phone, fullAddress, earnings,
             warehouseName
           ];
-          const mainOutput = mainData.map((item, idx) => (idx === 3 ? item : (item || 'N/A'))).join('%');
+          const mainOutput = mainData.map((item, index) => (index === 3 ? item : (item || 'N/A'))).join('%');
           let output = '100%' + mainOutput;
           if (productsInfo) output += '%' + productsInfo;
 
           await copyToClip(output);
           if (button) {
-            button.textContent = 'Berhasil Disalin!';
+            button.textContent = 'Berhasil';
             button.classList.add('success-state');
           }
         } catch (e) {
+          console.error('Gagal menyalin data Shopee:', e);
+          try { console.info('__CS_TOAST__' + JSON.stringify({ msg: '❌ Gagal menyalin data Shopee: ' + (e?.message || 'unknown') })); } catch (_) {}
           if (button) {
             button.textContent = 'Gagal';
             button.classList.add('error-state');
           }
         }
         setTimeout(() => {
-          const btn = document.getElementById('tm-shopee-copy-button');
+          const btn = document.querySelector('#tm-shopee-copy-button');
           if (btn) {
             btn.textContent = 'Copy Data Penjualan';
             btn.classList.remove('success-state', 'error-state');
           }
-        }, 3500);
+        }, 4000);
       };
 
       if (!document.getElementById('tm-shopee-copy-style')) {
         const st = document.createElement('style');
         st.id = 'tm-shopee-copy-style';
-        st.textContent = '#tm-shopee-copy-button{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.16);}#tm-shopee-copy-button:hover{background:#f8fafc;}#tm-shopee-copy-button.success-state{background:#d4edda!important;color:#155724!important;border-color:#c3e6cb!important;}#tm-shopee-copy-button.error-state{background:#f8d7da!important;color:#721c24!important;border-color:#f5c6cb!important;}';
+        st.textContent = '#tm-shopee-copy-button{position:fixed;top:15px;left:50%;transform:translateX(-50%);z-index:99999;background-color:#ffffff;color:#333333;border:1px solid #dddddd;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.15);transition:all 0.2s ease;}#tm-shopee-copy-button:hover{transform:translateX(-50%) scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,0.2);}#tm-shopee-copy-button.success-state{background-color:#d4edda!important;color:#155724!important;border-color:#c3e6cb!important;}#tm-shopee-copy-button.error-state{background-color:#f8d7da!important;color:#721c24!important;border-color:#f5c6cb!important;}';
         (document.head || document.documentElement).appendChild(st);
       }
 
-      window.__csCreateCopyBtn = () => {
-        if (document.getElementById('tm-shopee-copy-button')) return;
+      if (!document.getElementById('tm-shopee-copy-button')) {
         const btn = document.createElement('button');
         btn.id = 'tm-shopee-copy-button';
         btn.textContent = 'Copy Data Penjualan';
         btn.addEventListener('click', copyData);
         document.body.appendChild(btn);
+      }
+
+      if (!window.__csShopeeCopyKeyBound) {
+        window.__csShopeeCopyKeyBound = true;
+        document.addEventListener('keydown', (event) => {
+          if (event.ctrlKey && event.altKey && event.code === 'KeyC') {
+            if (document.getElementById('tm-shopee-copy-button')) {
+              event.preventDefault();
+              document.getElementById('tm-shopee-copy-button').click();
+            }
+          }
+        });
+      }
+    })()`, false).catch(() => {});
+  }
+
+  // v2.9.9: Built-in UserScript 2 — TikTok/Tokopedia - The Ultimate Hybrid Engine (v25.11.3)
+  // @match https://seller-id.tokopedia.com/order/detail*
+  // @match https://seller-*.tiktok.com/order/detail*
+  function injectTikTokCopyInvoiceScript(webview) {
+    if (!webview) return;
+    webview.executeJavaScript(`(() => {
+      const href = String(window.location.href || '');
+      const isMatch = /^https:\\/\\/seller-[^/]+\\.(?:tokopedia|tiktok)\\.com\\/order\\/detail/i.test(href);
+      if (!isMatch) {
+        const oldBox = document.getElementById('tm-hybrid-container');
+        if (oldBox) oldBox.remove();
+        return;
+      }
+
+      if (window.__csTiktokHybridHref === href && document.getElementById('tm-hybrid-container')) {
+        return;
+      }
+      window.__csTiktokHybridHref = href;
+      const oldBox = document.getElementById('tm-hybrid-container');
+      if (oldBox) oldBox.remove();
+
+      const STRATEGIES = {
+        platform: { label: 'Dipesan di' },
+        shippingOption: { label: 'Opsi pengiriman' },
+        warehouseName: { label: 'Nama gudang' },
+        buyerUsername: { label: 'Nama pengguna' },
+        productCard: '.sc-eSdRwT.cJaxqt, .sc-cTkwdZ.ewoonJ, .sc-brSOsn.hmdQnT, .sc-eWhHU.rwuKx',
+        showMoreProductsButton: '.sc-cTkwdZ.cTfdes'
       };
 
-      document.addEventListener('keydown', (event) => {
-        if (event.ctrlKey && event.altKey && event.code === 'KeyC') {
-          event.preventDefault();
-          copyData();
+      let isCampaignValidOverride = false;
+      let overrideArmedAt = 0;
+
+      const copyToClip = async (text) => {
+        try { console.info('__CS_CLIPBOARD_COPY__' + JSON.stringify({ text, platform: 'TikTok/Tokopedia' })); } catch (_) {}
+        try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          return true;
+        } catch (_) { return false; }
+      };
+
+      const sendToast = (msg) => {
+        try { console.info('__CS_TOAST__' + JSON.stringify({ msg })); } catch (_) {}
+      };
+
+      function findData(strategy) {
+        let result = null;
+        if (strategy.label) {
+          try {
+            const allElements = Array.from(document.querySelectorAll('div, p, span'));
+            const labelElement = allElements.find((el) => el.innerText?.trim() === strategy.label);
+            if (labelElement) {
+              const container = labelElement.closest('.flex-col, .justify-between');
+              if (container) {
+                const valueElement = Array.from(container.querySelectorAll('div, span')).find((el) => el.innerText?.trim() && el.innerText.trim() !== strategy.label);
+                if (valueElement) result = valueElement.innerText.trim();
+              }
+            }
+          } catch (e) {}
+        }
+        return result;
+      }
+
+      function getEarnings() {
+        try {
+          const labels = Array.from(document.querySelectorAll('span, div')).filter((el) =>
+            el.innerText && (el.innerText.includes('Perkiraan penghasilan') || el.innerText.includes('Penghasilan Anda'))
+          );
+          for (const label of labels) {
+            const row = label.closest('.flex.justify-between') || label.closest('.card-gToD6O, ._card_15clc_177');
+            if (row) {
+              const rpSpan = Array.from(row.querySelectorAll('span')).find((el) => el.innerText && el.innerText.trim().startsWith('Rp'));
+              if (rpSpan) return rpSpan.innerText.trim();
+            }
+          }
+        } catch (e) {}
+        return 'N/A';
+      }
+
+      function getTotalQty() {
+        try {
+          let total = 0;
+          const qtyElements = Array.from(document.querySelectorAll('div')).filter((el) =>
+            el.innerText && el.innerText.includes(' x ') && el.innerText.trim().startsWith('Rp') &&
+            (el.children.length === 0 || (el.className && String(el.className).includes('jKxJvg')))
+          );
+          qtyElements.forEach((el) => {
+            const parts = el.innerText.split('x');
+            const q = parseInt(parts[parts.length - 1].trim(), 10);
+            if (!isNaN(q)) total += q;
+          });
+          if (total > 0) return total;
+        } catch (e) {}
+        try {
+          const match = (document.body?.innerText || '').match(/(\\d+)\\s*produk tercakup/i);
+          if (match && match[1]) {
+            const q = parseInt(match[1], 10);
+            if (!isNaN(q) && q > 0) return q;
+          }
+        } catch (e) {}
+        return 1;
+      }
+
+      function getProductDetails() {
+        const productData = [];
+        const productRows = document.querySelectorAll(STRATEGIES.productCard);
+        if (productRows.length > 0) {
+          Array.from(productRows).slice(0, 4).forEach((row) => {
+            let sku = null, qty = null;
+            const skuEl = Array.from(row.querySelectorAll('*')).find((el) =>
+              el.innerText && el.innerText.includes('SKU Penjual') &&
+              (!el.children.length || String(el.className || '').includes('text-p4-regular'))
+            );
+            if (skuEl) sku = skuEl.innerText.replace(/SKU Penjual\\s*[:]?\\s*/i, '').trim();
+
+            const qtyEl = Array.from(row.querySelectorAll('*')).find((el) =>
+              el.innerText && el.innerText.includes(' x ') && el.innerText.trim().startsWith('Rp') &&
+              (!el.children.length || String(el.className || '').includes('jKxJvg'))
+            );
+            if (qtyEl) {
+              const parts = qtyEl.innerText.split('x');
+              qty = parts[parts.length - 1].trim();
+            }
+            if (sku && qty) productData.push(sku, qty);
+          });
+          if (productData.length > 0) return productData;
+        }
+
+        const skuElements = Array.from(document.querySelectorAll('div')).filter((el) =>
+          el.innerText && el.innerText.includes('SKU Penjual') &&
+          (el.children.length === 0 || (el.className && String(el.className).includes('text-p4-regular')))
+        );
+        const qtyElements = Array.from(document.querySelectorAll('div')).filter((el) =>
+          el.innerText && el.innerText.includes(' x ') && el.innerText.trim().startsWith('Rp') &&
+          (el.children.length === 0 || (el.className && String(el.className).includes('jKxJvg')))
+        );
+        const maxItems = Math.min(skuElements.length, qtyElements.length, 4);
+        for (let i = 0; i < maxItems; i++) {
+          const sku = skuElements[i].innerText.replace(/SKU Penjual\\s*[:]?\\s*/i, '').trim();
+          const qty = qtyElements[i].innerText.split('x').pop().trim();
+          if (sku && qty) productData.push(sku, qty);
+        }
+        return productData;
+      }
+
+      async function tungguDanAmbilDataSensitif(timeout = 5000) {
+        const waktuMulai = Date.now();
+        while (Date.now() - waktuMulai < timeout) {
+          const labelElement = Array.from(document.querySelectorAll('div')).find((d) => d.innerText.trim() === 'Alamat pengiriman');
+          if (labelElement) {
+            const valueContainer = labelElement.nextElementSibling;
+            if (valueContainer) {
+              const nameDiv = valueContainer.querySelector('div:nth-of-type(1) > div');
+              const phoneDiv = Array.from(valueContainer.querySelectorAll('div')).find((d) => d.innerText.trim().startsWith('(+62)'));
+              if (nameDiv && phoneDiv) {
+                const nama = nameDiv.innerText.trim();
+                const telepon = phoneDiv.innerText.trim();
+                let addressBlock = valueContainer.querySelector('div.sc-gYhigD, div.sc-frfUUU, div.sc-eywEdf');
+                if (!addressBlock) {
+                  const directChildren = Array.from(valueContainer.children).filter((el) => el.tagName === 'DIV');
+                  if (directChildren.length >= 3) addressBlock = directChildren[2];
+                }
+                let alamat = 'N/A';
+                if (addressBlock) {
+                  const alamatParts = Array.from(addressBlock.querySelectorAll('div')).map((d) => d.innerText.trim()).filter(Boolean);
+                  alamat = alamatParts.length > 0 ? alamatParts.join(', ') : addressBlock.innerText.trim().replace(/\\n/g, ', ');
+                }
+                return { nama, telepon, alamat };
+              }
+            }
+          }
+          await new Promise((r) => setTimeout(r, 200));
+        }
+        return { nama: 'N/A', telepon: 'N/A', alamat: 'N/A' };
+      }
+
+      async function ensureDetailExpanded() {
+        const start = Date.now();
+        while (Date.now() - start < 6000) {
+          const diskonSudahAda = Array.from(document.querySelectorAll('div, span')).some(
+            (el) => el.textContent && el.textContent.trim() === 'Diskon produk dari penjual'
+          );
+          if (diskonSudahAda) return;
+
+          const toggleBtn = Array.from(
+            document.querySelectorAll('div.flex.justify-end div.cursor-pointer.flex.items-center, div.cursor-pointer.flex.items-center')
+          ).find((el) => el.querySelector('svg.arco-icon-down'));
+
+          if (toggleBtn) {
+            const rotateSpan = toggleBtn.querySelector('span.transition');
+            const isExpanded = (toggleBtn.innerText && toggleBtn.innerText.includes('Sembunyikan detail')) ||
+                               (rotateSpan && rotateSpan.style.transform && rotateSpan.style.transform.includes('180deg'));
+            if (!isExpanded) {
+              toggleBtn.click();
+              await new Promise((r) => setTimeout(r, 500));
+            } else {
+              await new Promise((r) => setTimeout(r, 300));
+              return;
+            }
+          } else {
+            await new Promise((r) => setTimeout(r, 250));
+          }
+        }
+      }
+
+      function triggerQuestionMarkTooltip(svgIcon) {
+        if (!svgIcon) return;
+        const targets = [svgIcon.querySelector('path'), svgIcon, svgIcon.parentElement].filter(Boolean);
+        targets.forEach((target) => {
+          target.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, cancelable: true }));
+          target.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true, cancelable: true }));
+          target.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true, relatedTarget: document.body }));
+          target.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true, cancelable: true, relatedTarget: document.body }));
+        });
+        try {
+          [svgIcon, svgIcon.parentElement].forEach((el) => {
+            if (!el) return;
+            const key = Object.keys(el).find((k) => k.startsWith('__reactProps$') || k.startsWith('__reactEventHandlers$'));
+            if (key && el[key] && typeof el[key].onMouseEnter === 'function') {
+              el[key].onMouseEnter({ target: el, currentTarget: el, bubbles: true, persist() {}, preventDefault() {}, stopPropagation() {} });
+            }
+          });
+        } catch (_) {}
+      }
+
+      function parseCampaignFromTooltipText(tooltipText) {
+        let campaignNominal = 0;
+        let hasCampaign = false;
+        const entryRegex = /([\\s\\S]+?):\\s*-?Rp\\s*([\\d.]+)/gi;
+        let match;
+        while ((match = entryRegex.exec(tooltipText)) !== null) {
+          const description = match[1].trim();
+          const nominal = parseInt(match[2].replace(/\\./g, ''), 10);
+          if (description.toLowerCase().includes('campaign')) {
+            hasCampaign = true;
+            if (!isNaN(nominal)) campaignNominal += nominal;
+          }
+        }
+        return { hasCampaign, campaignNominal };
+      }
+
+      async function checkCampaignValidation() {
+        if (isCampaignValidOverride) {
+          return { isValid: true, message: 'Harga Cocok (Manual Overridden)' };
+        }
+        try {
+          await ensureDetailExpanded();
+          const allSpans = Array.from(document.querySelectorAll('span, div'));
+          const diskonLabel = allSpans.find((el) => el.children.length === 0 && el.textContent && el.textContent.trim() === 'Diskon produk dari penjual') ||
+                              allSpans.find((el) => el.innerText && el.innerText.trim() === 'Diskon produk dari penjual');
+          if (!diskonLabel) return { isValid: true, message: 'Harga Cocok' };
+
+          const container = diskonLabel.closest('.flex.justify-between') || diskonLabel.parentElement;
+          if (!container) return { isValid: true, message: 'Harga Cocok' };
+
+          const valSpan = Array.from(container.querySelectorAll('div, span')).find(
+            (el) => el !== diskonLabel && el.innerText && /^-?Rp\\s*[\\d.]+$/.test(el.innerText.trim())
+          );
+          if (!valSpan) return { isValid: true, message: 'Harga Cocok' };
+
+          const rawValText = valSpan.innerText.trim();
+          const totalDiskonPenjual = parseInt(rawValText.replace(/[^\\d]/g, ''), 10) || 0;
+          if (totalDiskonPenjual === 0) return { isValid: true, message: 'Harga Cocok' };
+
+          const totalQty = getTotalQty();
+          const svgIcon = container.querySelector('svg.arco-icon-question_circle');
+          let tooltipText = '';
+
+          if (svgIcon) {
+            for (let attempt = 0; attempt < 8; attempt++) {
+              triggerQuestionMarkTooltip(svgIcon);
+              await new Promise((r) => setTimeout(r, 200));
+              const tooltips = Array.from(document.querySelectorAll('.p-tooltip-content-inner, [role="tooltip"]'));
+              const validTooltip = tooltips.reverse().find((el) => el.innerText && el.innerText.includes('Rp'));
+              if (validTooltip) {
+                tooltipText = validTooltip.innerText.trim();
+                break;
+              }
+            }
+            svgIcon.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }));
+          }
+
+          let campaignNominal = 0;
+          let hasCampaign = false;
+          if (tooltipText) {
+            const parsed = parseCampaignFromTooltipText(tooltipText);
+            hasCampaign = parsed.hasCampaign;
+            campaignNominal = parsed.campaignNominal;
+          } else if (totalDiskonPenjual > 100) {
+            hasCampaign = true;
+            campaignNominal = totalDiskonPenjual - 100;
+          }
+
+          if (!hasCampaign || campaignNominal === 0) {
+            return { isValid: true, message: 'Harga Cocok' };
+          }
+          const costPerItem = campaignNominal / totalQty;
+          const roundedCost = Math.round(costPerItem);
+          if (costPerItem <= 100) {
+            return { isValid: true, message: 'Harga Cocok (Campaign Rp' + campaignNominal + ' / ' + totalQty + ' = Rp' + roundedCost + '/item)' };
+          }
+          return { isValid: false, message: 'Campaign Rp' + campaignNominal + ' / ' + totalQty + ' pcs = Rp' + roundedCost + '/item (> Rp100)' };
+        } catch (e) {
+          return { isValid: true, message: 'Harga Cocok' };
+        }
+      }
+
+      async function copyData() {
+        const validation = await checkCampaignValidation();
+        if (!validation.isValid && !isCampaignValidOverride) {
+          sendToast('❌ Gagal Menyalin: Harga Campaign tidak valid (' + validation.message + '). Klik kotak status kuning untuk buka kunci manual.');
+          return;
+        }
+        const button = document.querySelector('#tm-hybrid-button');
+        if (button) {
+          button.textContent = 'Memproses...';
+          button.classList.remove('success-state', 'error-state');
+        }
+        try {
+          const showMoreButton = document.querySelector(STRATEGIES.showMoreProductsButton);
+          if (showMoreButton && showMoreButton.offsetParent !== null) {
+            showMoreButton.click();
+            await new Promise((r) => setTimeout(r, 500));
+          }
+          const currentUrl = window.location.href;
+          const urlParams = new URLSearchParams(window.location.search);
+          const invoiceId = urlParams.get('order_no') || findData({ label: 'No. Pesanan' });
+
+          let platform = findData(STRATEGIES.platform);
+          if (platform === 'TikTok Shop by Tokopedia') platform = 'TikTok';
+          const shippingType = findData(STRATEGIES.shippingOption);
+          const warehouseName = findData(STRATEGIES.warehouseName);
+          const buyerUsername = findData(STRATEGIES.buyerUsername);
+          const earnings = getEarnings();
+
+          const dataSensitif = await tungguDanAmbilDataSensitif();
+          const recipientName = dataSensitif.nama;
+          const phone = dataSensitif.telepon;
+          const fullAddress = dataSensitif.alamat;
+
+          const productsInfoArray = getProductDetails();
+          const part1 = [invoiceId, currentUrl, platform].map((item) => item || 'N/A');
+          const part2 = [shippingType, buyerUsername, recipientName, phone, fullAddress, earnings, warehouseName].map((item) => item || 'N/A');
+          const productPart = productsInfoArray.length > 0 ? productsInfoArray.join('%') : '';
+
+          let output = '100%' + part1.join('%') + '%%' + part2.join('%');
+          if (productPart) output += '%' + productPart;
+
+          await copyToClip(output);
+          if (button) {
+            button.textContent = 'Berhasil';
+            button.classList.add('success-state');
+          }
+        } catch (e) {
+          sendToast('❌ Gagal menyalin data TikTok/Tokopedia: ' + (e?.message || 'unknown'));
+          if (button) {
+            button.textContent = 'Gagal';
+            button.classList.add('error-state');
+          }
+        }
+        setTimeout(() => {
+          const btn = document.querySelector('#tm-hybrid-button');
+          if (btn) {
+            btn.textContent = 'Copy Data Penjualan';
+            btn.classList.remove('success-state', 'error-state');
+          }
+          updateUIState();
+        }, 3000);
+      }
+
+      async function updateUIState() {
+        const btn = document.querySelector('#tm-hybrid-button');
+        const statusBox = document.querySelector('#tm-status-box');
+        if (!btn || !statusBox) return;
+
+        btn.setAttribute('disabled', 'true');
+        btn.classList.add('disabled-state');
+        statusBox.textContent = 'Memeriksa harga campaign...';
+        statusBox.className = 'checking-state';
+
+        const validation = await checkCampaignValidation();
+        if (validation.isValid) {
+          btn.removeAttribute('disabled');
+          btn.classList.remove('disabled-state');
+          statusBox.textContent = '✅ ' + validation.message;
+          statusBox.className = 'success-box';
+        } else {
+          btn.setAttribute('disabled', 'true');
+          btn.classList.add('disabled-state');
+          statusBox.textContent = '⚠️ Pastikan Harga Campaign Sesuai (' + validation.message + ')';
+          statusBox.className = 'warning-box';
+        }
+      }
+
+      if (!document.getElementById('tm-hybrid-style')) {
+        const st = document.createElement('style');
+        st.id = 'tm-hybrid-style';
+        st.textContent = '#tm-hybrid-container{position:fixed;top:15px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;align-items:center;gap:6px;}#tm-hybrid-button{background-color:#ffffff;color:#333333;border:1px solid #dddddd;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.15);transition:all 0.2s ease;width:100%;}#tm-hybrid-button:hover:not(:disabled){transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,0.2);}#tm-hybrid-button.disabled-state{background-color:#e0e0e0!important;color:#888888!important;border-color:#cccccc!important;cursor:not-allowed!important;box-shadow:none!important;}#tm-hybrid-button.success-state{background-color:#d4edda!important;color:#155724!important;border-color:#c3e6cb!important;}#tm-hybrid-button.error-state{background-color:#f8d7da!important;color:#721c24!important;border-color:#f5c6cb!important;}#tm-status-box{font-size:11px;font-weight:600;padding:4px 12px;border-radius:6px;cursor:pointer;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);transition:all 0.2s;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}#tm-status-box.success-box{background-color:#d4edda;color:#155724;border:1px solid #c3e6cb;}#tm-status-box.warning-box{background-color:#fff3cd;color:#856404;border:1px solid #ffeeba;}#tm-status-box.checking-state{background-color:#e2e3e5;color:#383d41;border:1px solid #d6d8db;}';
+        (document.head || document.documentElement).appendChild(st);
+      }
+
+      const container = document.createElement('div');
+      container.id = 'tm-hybrid-container';
+      const btn = document.createElement('button');
+      btn.id = 'tm-hybrid-button';
+      btn.textContent = 'Copy Data Penjualan';
+      btn.setAttribute('disabled', 'true');
+      btn.classList.add('disabled-state');
+      btn.addEventListener('click', copyData);
+
+      const statusBox = document.createElement('div');
+      statusBox.id = 'tm-status-box';
+      statusBox.textContent = 'Memeriksa...';
+      statusBox.className = 'checking-state';
+      statusBox.addEventListener('click', async () => {
+        const validation = await checkCampaignValidation();
+        if (!validation.isValid && !isCampaignValidOverride) {
+          const now = Date.now();
+          if (now - overrideArmedAt < 5000) {
+            isCampaignValidOverride = true;
+            btn.removeAttribute('disabled');
+            btn.classList.remove('disabled-state');
+            statusBox.textContent = '✅ Harga Cocok (Manual Overridden)';
+            statusBox.className = 'success-box';
+            sendToast('🔓 Tombol Copy Data Penjualan TikTok/Tokopedia berhasil dibuka manual.');
+          } else {
+            overrideArmedAt = now;
+            statusBox.textContent = '🔓 Klik sekali lagi dalam 5 dtk untuk buka kunci manual (' + validation.message + ')';
+          }
         }
       });
 
-      window.__csCreateCopyBtn();
+      container.appendChild(btn);
+      container.appendChild(statusBox);
+      document.body.appendChild(container);
+      window.__csTiktokCopyTrigger = copyData;
+
+      if (!window.__csTiktokCopyKeyBound) {
+        window.__csTiktokCopyKeyBound = true;
+        document.addEventListener('keydown', (event) => {
+          if (event.ctrlKey && event.altKey && event.code === 'KeyC') {
+            if (typeof window.__csTiktokCopyTrigger === 'function' && document.getElementById('tm-hybrid-button')) {
+              event.preventDefault();
+              window.__csTiktokCopyTrigger();
+            }
+          }
+        });
+      }
+
+      setTimeout(updateUIState, 1500);
     })()`, false).catch(() => {});
+  }
+
+  // v2.9.9: Tangkap klik/window.open menuju halaman detail pesanan Shopee/TTS agar dibuka di Modal In-App (tombol Copy Data PASTI muncul!)
+  function injectOrderDetailPopupBridge(webview, store, platform) {
+    if (!webview) return;
+    const isTT = platform === 'TIKTOK';
+    const safeStore = JSON.stringify(store);
+    webview.executeJavaScript(`(() => {
+      if (window.__csOrderBridgeInstalled) return;
+      window.__csOrderBridgeInstalled = true;
+      const STORE = ${safeStore};
+      const isOrderDetail = (raw) => {
+        try {
+          const full = new URL(String(raw || ''), window.location.href).href;
+          return ${isTT
+            ? '/^https:\\/\\/seller-[^/]+\\.(?:tokopedia|tiktok)\\.com\\/order\\/detail/i.test(full)'
+            : '/^https:\\/\\/seller\\.shopee\\.co\\.id\\/portal\\/sale\\/order(?:\\/[^/?#]+|\\?[^#]*order_id=)/i.test(full)'};
+        } catch { return false; }
+      };
+
+      const origOpen = window.open;
+      if (typeof origOpen === 'function') {
+        window.open = function(url, target, features) {
+          if (url && isOrderDetail(url)) {
+            const full = new URL(String(url), window.location.href).href;
+            console.info('__CS_OPEN_ORDER_DETAIL__' + JSON.stringify({ store: STORE, url: full }));
+            return null;
+          }
+          return origOpen.apply(this, arguments);
+        };
+      }
+
+      document.addEventListener('click', (ev) => {
+        const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        const tgt = (a.getAttribute('target') || '').toLowerCase();
+        if ((tgt === '_blank' || ev.ctrlKey || ev.metaKey) && isOrderDetail(href)) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const full = new URL(href, window.location.href).href;
+          console.info('__CS_OPEN_ORDER_DETAIL__' + JSON.stringify({ store: STORE, url: full }));
+        }
+      }, true);
+    })()`, false).catch(() => {});
+  }
+
+  // v2.9.9: In-App Order Detail Modal Manager
+  let _odModalWebview = null;
+  function openOrderDetailModal(store, targetUrl) {
+    const backdrop = document.getElementById('orderDetailModalBackdrop');
+    const host = document.getElementById('odModalWebviewHost');
+    const badge = document.getElementById('odModalStoreBadge');
+    const titleEl = document.getElementById('odModalTitleText');
+    if (!backdrop || !host || !targetUrl) return;
+
+    const platform = getStorePlatform(store);
+    if (badge) {
+      badge.innerText = getStoreLabel(store);
+      badge.style.background = getStoreColor(store);
+    }
+    if (titleEl) {
+      titleEl.innerText = platform === 'TIKTOK'
+        ? 'Rincian Pesanan Tokopedia/TikTok • Hybrid Copy Engine v25.11.3 (Ctrl+Alt+C)'
+        : 'Rincian Pesanan Shopee • Copy Invoice & Data v1.10 (Ctrl+Alt+C)';
+    }
+
+    host.innerHTML = '';
+    const wv = document.createElement('webview');
+    wv.setAttribute('partition', getStorePartition(store));
+    wv.setAttribute('useragent', CHROME_UA);
+    wv.setAttribute('allowpopups', '');
+    wv.setAttribute('webpreferences', 'contextIsolation=yes');
+    wv.src = targetUrl;
+
+    const onReady = async () => {
+      try { wv.setZoomFactor(zoomLevel); } catch (_) {}
+      try { await wv.insertCSS(LITE_MODE_CSS); } catch (_) {}
+      injectSafeTelemetryShield(wv, platform);
+      applyNotificationKillSwitchToWebview({ webview: wv, ready: true });
+      if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
+      else injectShopeeCopyInvoiceScript(wv);
+    };
+
+    wv.addEventListener('dom-ready', onReady);
+    wv.addEventListener('did-finish-load', onReady);
+    wv.addEventListener('did-navigate', onReady);
+    wv.addEventListener('did-navigate-in-page', onReady);
+    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
+
+    host.appendChild(wv);
+    _odModalWebview = wv;
+    backdrop.classList.add('show');
+  }
+
+  function reloadOrderDetailModal() {
+    if (_odModalWebview) {
+      try { _odModalWebview.reload(); } catch (_) {}
+    }
+  }
+
+  function closeOrderDetailModal() {
+    const backdrop = document.getElementById('orderDetailModalBackdrop');
+    const host = document.getElementById('odModalWebviewHost');
+    if (backdrop) backdrop.classList.remove('show');
+    if (host) host.innerHTML = '';
+    _odModalWebview = null;
+  }
+
+  function handleWebviewBridgeConsole(msg, fallbackStore) {
+    const s = String(msg || '');
+    if (s.startsWith('__CS_CLIPBOARD_COPY__')) {
+      try {
+        const data = JSON.parse(s.slice('__CS_CLIPBOARD_COPY__'.length));
+        if (data && data.text) {
+          writeTextToHostClipboard(data.text);
+          showToast(`✅ Data pesanan ${data.platform || ''} berhasil disalin!`);
+        }
+      } catch (_) {}
+    } else if (s.startsWith('__CS_TOAST__')) {
+      try {
+        const data = JSON.parse(s.slice('__CS_TOAST__'.length));
+        if (data && data.msg) showToast(data.msg);
+      } catch (_) {}
+    } else if (s.startsWith('__CS_OPEN_ORDER_DETAIL__')) {
+      try {
+        const data = JSON.parse(s.slice('__CS_OPEN_ORDER_DETAIL__'.length));
+        if (data && data.url) openOrderDetailModal(data.store || fallbackStore, data.url);
+      } catch (_) {}
+    }
   }
 
   const UNIFIED_INJECT_CSS = `
@@ -3752,10 +4466,13 @@
       const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
       const onLogin = isLoginUrl(url, platform);
 
+      if (!onLogin) {
+        injectOrderDetailPopupBridge(wv, store, platform);
+        if (platform === 'SHOPEE') injectShopeeCopyInvoiceScript(wv);
+        else if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
+      }
+
       if (platform === 'SHOPEE') {
-        if (tab === 'ORDER' && !onLogin) {
-          injectShopeeCopyInvoiceScript(wv);
-        }
 
         if (tab === 'CHAT') {
           if (!record.cssInjected) {
@@ -3797,6 +4514,7 @@
     });
     wv.addEventListener('did-navigate', syncReadyState);
     wv.addEventListener('did-navigate-in-page', syncReadyState);
+    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
 
     layer.appendChild(wv);
     document.getElementById('webviewStage').appendChild(layer);
@@ -4572,6 +5290,10 @@
   }
 
   function openNativePopupFromTab(store, tab, targetUrl) {
+    if (targetUrl && (isShopeeOrderDetailUrl(targetUrl) || isTikTokOrderDetailUrl(targetUrl))) {
+      openOrderDetailModal(store, targetUrl);
+      return;
+    }
     const rec = views.get(`${store}:${tab}`);
     if (!rec || !rec.ready || !targetUrl) {
       selectStore(store, tab);
@@ -5473,9 +6195,23 @@
       if (isTikTokStore(store)) {
         await rec.webview.executeJavaScript(`(() => {
           const target = String(${safeBuyer}).trim().toLowerCase();
-          const items = Array.from(document.querySelectorAll('[class*="conversation"], [class*="session-item"], [class*="chat-item"], [role="listitem"]'))
-            .filter((el) => el.offsetWidth > 0 && el.offsetHeight >= 40 && el.offsetHeight <= 130);
-          for (const el of items) {
+          const rowSet = new Set();
+          Array.from(document.querySelectorAll('[class*="conversation"], [class*="session-item"], [class*="chat-item"], [role="listitem"]'))
+            .forEach((el) => {
+              const r = el.getBoundingClientRect();
+              if (r.width >= 150 && r.width <= 480 && r.height >= 40 && r.height <= 130) rowSet.add(el);
+            });
+          Array.from(document.querySelectorAll('.p-avatar, [class*="p-avatar"]')).forEach((av) => {
+            const r0 = av.getBoundingClientRect();
+            if (r0.left > 520 || r0.width < 24 || r0.width > 68) return;
+            let p = av.parentElement;
+            for (let step = 0; step < 5 && p && p !== document.body; step++) {
+              const r = p.getBoundingClientRect();
+              if (r.width >= 180 && r.width <= 480 && r.height >= 46 && r.height <= 130) rowSet.add(p);
+              p = p.parentElement;
+            }
+          });
+          for (const el of rowSet) {
             const firstLine = ((el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean)[0] || '').toLowerCase();
             if (firstLine === target || firstLine.includes(target)) {
               el.click();
@@ -5875,11 +6611,38 @@
             const chats = [];
             let unreadTotal = 0;
             const listRoot = document.querySelector('[class*="conversation-list"], [class*="session-list"], [class*="chat-list"], aside') || document.body;
-            const candidates = Array.from(listRoot.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
-              .filter((el) => {
+            const cellSet = new Set();
+            Array.from(listRoot.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
+              .forEach((el) => {
                 const r = el.getBoundingClientRect();
-                return r.width >= 150 && r.width <= 460 && r.height >= 44 && r.height <= 125;
+                if (r.width >= 150 && r.width <= 480 && r.height >= 44 && r.height <= 130) cellSet.add(el);
               });
+
+            // v2.9.9: Fallback deteksi berbasis .p-avatar (Arco/Pulse UI Tokopedia/TikTok dengan class ter-obfuscate)
+            if (cellSet.size === 0) {
+              const avatars = Array.from(document.querySelectorAll('.p-avatar, [class*="p-avatar"]'))
+                .filter((av) => {
+                  const r = av.getBoundingClientRect();
+                  return r.width >= 24 && r.width <= 68 && r.height >= 24 && r.height <= 68 && r.left >= 0 && r.left <= 520;
+                });
+              for (const av of avatars) {
+                let p = av.parentElement;
+                let best = null;
+                for (let step = 0; step < 5 && p && p !== document.body; step++) {
+                  const r = p.getBoundingClientRect();
+                  if (r.width >= 180 && r.width <= 480 && r.height >= 46 && r.height <= 130) {
+                    const txt = (p.innerText || '').trim();
+                    if (txt.length >= 2 && !/Persentase respons|Tingkat kepuasan|Waktu respons/i.test(txt)) {
+                      best = p;
+                    }
+                  }
+                  p = p.parentElement;
+                }
+                if (best) cellSet.add(best);
+              }
+            }
+
+            const candidates = Array.from(cellSet).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
             for (const cell of candidates) {
               const lines = (cell.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean);
               if (lines.length < 1) continue;
@@ -8435,9 +9198,20 @@
     const clicked = platform === 'TIKTOK'
       ? await chatRec.webview.executeJavaScript(`(() => {
           const target = String(${safeBuyer}).trim().toLowerCase();
-          const items = Array.from(document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
-            .filter((el) => { const r = el.getBoundingClientRect(); return r.width >= 150 && r.width <= 460 && r.height >= 44 && r.height <= 125; });
-          for (const el of items) {
+          const rowSet = new Set();
+          Array.from(document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
+            .forEach((el) => { const r = el.getBoundingClientRect(); if (r.width >= 150 && r.width <= 480 && r.height >= 44 && r.height <= 130) rowSet.add(el); });
+          Array.from(document.querySelectorAll('.p-avatar, [class*="p-avatar"]')).forEach((av) => {
+            const r0 = av.getBoundingClientRect();
+            if (r0.left > 520 || r0.width < 24 || r0.width > 68) return;
+            let p = av.parentElement;
+            for (let step = 0; step < 5 && p && p !== document.body; step++) {
+              const r = p.getBoundingClientRect();
+              if (r.width >= 180 && r.width <= 480 && r.height >= 46 && r.height <= 130) rowSet.add(p);
+              p = p.parentElement;
+            }
+          });
+          for (const el of rowSet) {
             const firstLine = ((el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean)[0] || '').toLowerCase();
             if (firstLine === target || firstLine.includes(target)) { el.click(); return true; }
           }
@@ -10061,7 +10835,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.8', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.9', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -10750,8 +11524,19 @@
       await sleepMs(150);
     }
     if (!existedBefore && rec && rec.ready && !_stAborted) {
-      // Beri waktu singkat untuk SPA hydration & API fetch awal
-      await sleepMs(1000);
+      // v2.9.9: Tunggu React SPA selesai hydration (textLen >= 40) agar Shopee/TikTok tidak kena penalti palsu snippet=""
+      const spaWaitLimit = platform === 'TIKTOK' ? 3500 : 2500;
+      const spaStart = Date.now();
+      while (Date.now() - spaStart < spaWaitLimit && !_stAborted) {
+        try {
+          const tLen = await Promise.race([
+            rec.webview.executeJavaScript(`(document.body?.innerText || '').trim().length`, false),
+            new Promise((r) => setTimeout(() => r(0), 600))
+          ]);
+          if (typeof tLen === 'number' && tLen >= 40) break;
+        } catch (_) {}
+        await sleepMs(250);
+      }
     }
     const wallLoadMs = Math.round(performance.now() - tWallStart);
     const activeLayers = document.querySelectorAll('#webviewStage .wv-layer.active').length;
@@ -10885,7 +11670,13 @@
           const shInput = document.querySelectorAll('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]').length;
           const shMsgBox = document.querySelectorAll('[data-cy="webchat-conversation-detail"]').length;
 
-          const ttConvItems = document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [role="listitem"]').length;
+          let ttConvItems = document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [role="listitem"]').length;
+          if (ttConvItems === 0) {
+            ttConvItems = Array.from(document.querySelectorAll('.p-avatar, [class*="p-avatar"]')).filter((av) => {
+              const r = av.getBoundingClientRect();
+              return r.width >= 24 && r.width <= 68 && r.left >= 0 && r.left <= 520;
+            }).length;
+          }
           const ttMsgArea = document.querySelectorAll('[class*="message-list"], [class*="chat-content"], [class*="im-message"]').length;
           const ttInputs = document.querySelectorAll('textarea, [contenteditable="true"], input[type="text"]').length;
 
@@ -10924,7 +11715,7 @@
             selectors: { shChatCells, shOrderCards, shRetCards, shInput, shMsgBox, ttConvItems, ttMsgArea, ttInputs, ttDiscovery }
           };
         })()`, false),
-        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 4000))
+        new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 6000))
       ]);
 
       if (probe && probe.timeout) {
@@ -11580,7 +12371,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.7)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.9)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -11693,13 +12484,16 @@
         const brokenImgs = imgs.filter((im) => !im.complete || im.naturalWidth === 0);
         const platIcons = Array.from(document.querySelectorAll('#storeList img.st-plat-icon'));
         const minW = platIcons.length ? Math.min(...platIcons.map((im) => im.naturalWidth || 0)) : 0;
-        const copyInvoiceReady = typeof injectShopeeCopyInvoiceScript === 'function';
+        const copyShopeeReady = typeof injectShopeeCopyInvoiceScript === 'function';
+        const copyTiktokReady = typeof injectTikTokCopyInvoiceScript === 'function';
+        const odModalReady = typeof openOrderDetailModal === 'function' && Boolean(document.getElementById('orderDetailModalBackdrop'));
+        const copyInvoiceReady = copyShopeeReady && copyTiktokReady && odModalReady;
 
         let sc = 100 - missingDom.length * 15 - brokenHandlers.length * 15 - brokenImgs.length * 10 - (minW < 32 ? 15 : 0) - (copyInvoiceReady ? 0 : 10);
         sc = _stClamp(sc);
-        _stRecord('Integritas UI & Aset', 'DOM Inti, Event Handler, Copy Invoice & Logo Sidebar',
+        _stRecord('Integritas UI & Aset', 'DOM Inti, Event Handler, Copy Invoice (Shopee+TTS) & Logo Sidebar',
           sc >= 95 ? 'PASS' : (sc >= 70 ? 'WARN' : 'FAIL'), sc,
-          `DOM=${criticalIds.length - missingDom.length}/${criticalIds.length} | BrokenHandlers=${brokenHandlers.length} | Img=${imgs.length - brokenImgs.length}/${imgs.length} (LogoPlat=${platIcons.length} @${minW}px) | CopyInvoiceFn=${copyInvoiceReady}`,
+          `DOM=${criticalIds.length - missingDom.length}/${criticalIds.length} | BrokenHandlers=${brokenHandlers.length} | Img=${imgs.length - brokenImgs.length}/${imgs.length} (LogoPlat=${platIcons.length} @${minW}px) | CopyShopee=${copyShopeeReady} | CopyTTS=${copyTiktokReady} | DetailModal=${odModalReady}`,
           Date.now() - t0);
       }
 
@@ -12295,6 +13089,17 @@
             const r = await _stDeepProbeWebview(spCode, tb, tempCreatedWebviewKeys);
             sampleReports.push(r);
             spTabsResults.push(r);
+            if (r.tempCreated && tb !== 'CHAT') {
+              const tKey = `${spCode}:${tb}`;
+              const tRec = views.get(tKey);
+              if (tRec) {
+                clearTimeout(tRec.watchdogTimer);
+                try { tRec.layer.remove(); } catch (_) {}
+                views.delete(tKey);
+                tempCreatedWebviewKeys.delete(tKey);
+                setTabState(spCode, tb, 'idle');
+              }
+            }
           }
 
           // Uji tombol navigasi toolbar webview (wvBack, wvReload, wvHome) pada 1 tab sampel Shopee
@@ -12336,6 +13141,18 @@
             const r = await _stDeepProbeWebview(tkCode, tb, tempCreatedWebviewKeys);
             sampleReports.push(r);
             tkTabsResults.push(r);
+            if (r.tempCreated && tb !== 'CHAT') {
+              const tKey = `${tkCode}:${tb}`;
+              const tRec = views.get(tKey);
+              if (tRec) {
+                clearTimeout(tRec.watchdogTimer);
+                try { tRec.layer.remove(); } catch (_) {}
+                views.delete(tKey);
+                tempCreatedWebviewKeys.delete(tKey);
+                setTabState(tkCode, tb, 'idle');
+              }
+              await sleepMs(250);
+            }
           }
 
           const tkAvgScore = _stAvg(tkTabsResults.map((x) => x.tabScore || 0));

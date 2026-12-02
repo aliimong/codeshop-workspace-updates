@@ -1,9 +1,9 @@
 {
-  "version": "2.9.8",
+  "version": "2.9.9",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f5ea47a412ca24dfd6499d97e37f08666e64d65869a722a5fdfc7b5c70403a93",
-  "notes": "v2.9.8: (1) Safe Telemetry/APM Shield untuk meringankan Tokopedia/TikTok + deteksi sesi expired Mandarin; (2) Report Harian AI realtime (Dibaca AI vs Dibaca & Dibalas AI dengan rangkuman AI, tombol Hapus/Discard permanen, filter Tanggal, Jam, Toko dinamis, & Tipe, plus fix timezone WIB 07:45); (3) Auto-tandai 'Belum Dibaca' (bulat merah tanpa angka, anti-loop) saat AI membaca tanpa membalas + fix bug pesan teks ter-skip; (4) Unified Chat Shopee + Tokopedia/TikTok tetap di dalam SEMUA LAPAK; (5) Strong Notification & Audio Kill-Switch paksa nonaktif di app & semua webview.",
-  "releasedAt": "02 Des 2026 11:25 WIB",
+  "sha256": "4561915c8a5178debff7fd0ebf31126eac72a9acbba31436031f133294223dbb",
+  "notes": "v2.9.9: (1) Built-in Script Copy Data Penjualan Shopee v1.10 (@match seller.shopee.co.id/portal/sale/order*) & TikTok/Tokopedia Ultimate Hybrid Engine v25.11.3 (@match seller-id.tokopedia.com/order/detail* & seller-*.tiktok.com/order/detail*) lengkap dengan validasi Campaign multi-baris, auto-expand detail, Ctrl+Alt+C & Modal Rincian Pesanan In-App; (2) Parser daftar chat Tokopedia/TikTok berbasis .p-avatar untuk SEMUA LAPAK -> Chat; (3) Perbaikan Self-Test SPA wait & pembersihan RAM per-tab agar hasil skor Shopee & Tokped/TT 100% akurat tanpa timeout palsu.",
+  "releasedAt": "02 Des 2026 12:00 WIB",
   "installerUrl": ""
 }
