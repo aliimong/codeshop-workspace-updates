@@ -1,9 +1,9 @@
 {
-  "version": "2.9.7",
+  "version": "2.9.8",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f794fe43c0388a00d4af265f0c3baee84f09295138b400e6a828fb57baa84e93",
-  "notes": "v2.9.7: Upgrade total Self-Diagnosis (Ctrl+Shift+S+T) menjadi sistem skor kuantitatif 0-100 (Grade A-F) + Profiler Bottleneck berbasis data W3C (Navigation/Resource/Paint/Tracker/DOM/Heap/Event-Loop Lag) untuk semua 7 tab pada 1 sampel Shopee & 1 sampel Tokopedia/TikTok, menutup seluruh celah uji kontrol (termasuk switch toko, bintang AI, shortcut Alt+1..7, Disk R/W, GitHub API, Stock P+C, dan perbaikan 3 false positive).",
-  "releasedAt": "02 Des 2026 02:20 WIB",
+  "sha256": "f5ea47a412ca24dfd6499d97e37f08666e64d65869a722a5fdfc7b5c70403a93",
+  "notes": "v2.9.8: (1) Safe Telemetry/APM Shield untuk meringankan Tokopedia/TikTok + deteksi sesi expired Mandarin; (2) Report Harian AI realtime (Dibaca AI vs Dibaca & Dibalas AI dengan rangkuman AI, tombol Hapus/Discard permanen, filter Tanggal, Jam, Toko dinamis, & Tipe, plus fix timezone WIB 07:45); (3) Auto-tandai 'Belum Dibaca' (bulat merah tanpa angka, anti-loop) saat AI membaca tanpa membalas + fix bug pesan teks ter-skip; (4) Unified Chat Shopee + Tokopedia/TikTok tetap di dalam SEMUA LAPAK; (5) Strong Notification & Audio Kill-Switch paksa nonaktif di app & semua webview.",
+  "releasedAt": "02 Des 2026 11:25 WIB",
   "installerUrl": ""
 }

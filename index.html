@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.7</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.8</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -711,7 +711,46 @@
     background: #fff;
     outline: none;
   }
-  .dr-custom-bar input[type="datetime-local"]:focus { border-color: #c2410c; }
+  .dr-custom-bar input[type="datetime-local"]:focus,
+  .dr-custom-bar input[type="date"]:focus,
+  .dr-custom-bar input[type="time"]:focus { border-color: #c2410c; }
+  .dr-custom-bar input[type="date"],
+  .dr-custom-bar input[type="time"] {
+    border: 1px solid #fdba74; border-radius: 6px; padding: 3.5px 7px;
+    font-size: 11.8px; color: #0f172a; background: #fff; outline: none;
+  }
+  .dr-row-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .dr-del-btn {
+    border: 1px solid #fecaca; background: #fff5f5; color: #dc2626;
+    border-radius: 6px; padding: 4px 8px; font-size: 11.2px; font-weight: 700;
+    cursor: pointer; transition: all 0.12s;
+  }
+  .dr-del-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .dr-cat-badge {
+    font-size: 9.8px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.25px;
+  }
+  .dr-cat-badge.replied { background: #dcfce7; color: #166534; }
+  .dr-cat-badge.read_only { background: #fef3c7; color: #92400e; }
+  .dr-type-pill.non_teks, .dr-type-pill.gagal_baca, .dr-type-pill.error_api,
+  .dr-type-pill.ditahan_filter, .dr-type-pill.gagal_kirim, .dr-type-pill.dibaca {
+    background: #475569; color: #ffffff;
+  }
+  .ui-plat-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    background: #f1f5f9; padding: 2px; border-radius: 7px;
+  }
+  .ui-pf-btn {
+    border: none; background: transparent; color: #64748b;
+    font-size: 10.6px; font-weight: 700; padding: 3.5px 2px; border-radius: 5px;
+    cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  }
+  .ui-pf-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,0.1); }
+  #uiTiktokQuickBar {
+    display: none; align-items: center; gap: 4px; flex-wrap: wrap;
+    background: #f0fdf4; border-bottom: 1px solid #bbf7d0;
+    padding: 5px 10px; font-size: 10.8px; color: #166534; flex-shrink: 0;
+  }
   .dr-summary-grid {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
   }
@@ -1789,7 +1828,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.7</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.8</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -1829,7 +1868,7 @@
       <button id="btnRestoreDashboard" class="tool-btn restore-dash" title="Kembalikan semua fitur dashboard ke pengaturan awal" onclick="restoreDefaultDashboard()">↺ Restore Default</button>
       <button id="btnToggleNativeList" class="tool-btn" style="display:none;" title="Tampilkan/sembunyikan panel daftar chat asli Shopee" onclick="toggleNativeListInUnified()">Panel Asli</button>
       <button id="btnToggleAiLogPanel" class="tool-btn on" style="display:none;" title="Tampilkan/lipat panel Log Aktivitas AI di kanan" onclick="toggleUnifiedAiLogPanel()">📜 Log AI</button>
-      <button id="btnSoundToggle" class="tool-btn on" title="Suara notifikasi chat baru (ON/OFF)" onclick="toggleSound()">🔔 ON</button>
+      <button id="btnSoundToggle" class="tool-btn on" title="Matikan / Nyalakan paksa SEMUA notifikasi pop-up OS &amp; suara (App + Shopee + TikTok)" onclick="toggleSound()">🔔 Notif: ON</button>
 
       <div id="wvNavGroup" class="tool-group">
         <button class="tg-btn" title="Kembali" onclick="wvBack()">←</button>
@@ -2346,49 +2385,58 @@
       </div>
     </div>
 
-    <!-- ===== OVERLAY 6: REPORT HARIAN AI (AUTO 07:45 PAGI) ===== -->
+    <!-- ===== OVERLAY 6: REPORT HARIAN AI (REALTIME + AUTO-REKAP 07:45 WIB) ===== -->
     <div id="dailyReportView">
       <div class="dr-top">
         <div class="dr-head">
           <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-            <span class="dr-title">📋 Report Harian AI</span>
+            <span class="dr-title">📋 Report Harian AI (Realtime)</span>
             <span id="drSchedStatus" class="dr-sched-badge">Auto-Rekap 07:45 WIB: Aktif</span>
           </div>
           <div class="dr-actions">
-            <select id="drPeriodSelect" class="sf-select" onchange="onDrPeriodChange()">
-              <option value="SHIFT_0745">Siklus 07:45 (Kemarin 07:45 – Hari Ini)</option>
-              <option value="TODAY">Hari Ini (00:00 – Sekarang)</option>
-              <option value="YESTERDAY">Kemarin (Seharian)</option>
-              <option value="CUSTOM">📅 Rentang Manual (Tanggal &amp; Jam)</option>
+            <select id="drPeriodSelect" class="sf-select" onchange="onDrPeriodChange()" title="Preset cepat rentang tanggal">
               <option value="ALL">Semua Riwayat Terekam</option>
+              <option value="TODAY">Hari Ini</option>
+              <option value="SHIFT_0745">Siklus 07:45 (Kemarin 07:45 – Hari Ini)</option>
+              <option value="YESTERDAY">Kemarin</option>
+              <option value="CUSTOM">📅 Rentang Manual (Tanggal &amp; Jam)</option>
             </select>
-            <select id="drStoreFilter" class="sf-select" onchange="renderDailyReport()">
-              <option value="ALL">Semua Cabang</option>
+            <select id="drStoreFilter" class="sf-select" onchange="renderDailyReport()" title="Hanya menampilkan toko yang sudah dibaca/dibalas AI">
+              <option value="ALL">Semua Toko (0)</option>
             </select>
-            <select id="drTypeFilter" class="sf-select" onchange="renderDailyReport()">
+            <select id="drTypeFilter" class="sf-select" onchange="renderDailyReport()" title="Filter tipe status / kategori AI">
               <option value="ALL">Semua Tipe</option>
+              <option value="CAT_REPLIED">Dibaca &amp; Dibalas AI (Semua)</option>
+              <option value="CAT_READ_ONLY">Dibaca AI Saja (Semua)</option>
+              <option value="SEND">Send</option>
               <option value="ESCALATE">Escalate</option>
               <option value="KOMPLAIN">Komplain</option>
-              <option value="SEND">Send</option>
               <option value="SKIP">Skip</option>
+              <option value="NON_TEKS">Non-Teks</option>
+              <option value="ERROR">Gagal / Error / Filter</option>
             </select>
             <button class="dr-btn-primary" onclick="generateDailyReportSnapshot(true)">↻ Buat Rangkuman</button>
             <button class="sa-btn-sec" onclick="copyDailyReportText()">📋 Salin Teks</button>
+            <button class="dr-del-btn" onclick="clearFilteredDailyReports()" title="Hapus permanen semua item yang sedang tampil di filter">🗑️ Hapus Terfilter</button>
           </div>
         </div>
 
-        <div id="drCustomRangeBar" class="dr-custom-bar">
-          <span>Dari:</span>
-          <input type="datetime-local" id="drStartInput">
-          <span>Sampai:</span>
-          <input type="datetime-local" id="drEndInput">
+        <div id="drCustomRangeBar" class="dr-custom-bar show">
+          <span>📅 Tanggal:</span>
+          <input type="date" id="drStartDate" onchange="onDrManualDateTimeInput()">
+          <span>s/d</span>
+          <input type="date" id="drEndDate" onchange="onDrManualDateTimeInput()">
+          <span style="margin-left:6px;">🕒 Jam:</span>
+          <input type="time" id="drStartTime" value="00:00" onchange="onDrManualDateTimeInput()">
+          <span>s/d</span>
+          <input type="time" id="drEndTime" value="23:59" onchange="onDrManualDateTimeInput()">
           <button class="dr-btn-primary" onclick="renderDailyReport()">🔍 Tarik Report</button>
-          <span style="font-size:11px; font-weight:500; color:#9a3412;">Menampilkan seluruh chat yang sudah terbalas AI pada rentang waktu ini</span>
+          <button class="sa-btn-sec" onclick="resetDailyReportFilters()">Reset Filter</button>
         </div>
 
         <div class="dr-summary-grid">
           <div class="dr-stat-card">
-            <div class="dr-stat-lbl">Total Chat Dibalas AI</div>
+            <div class="dr-stat-lbl">Total Terekam (Realtime)</div>
             <div class="dr-stat-val" id="drStatTotal">0</div>
           </div>
           <div class="dr-stat-card send">
@@ -2404,7 +2452,7 @@
             <div class="dr-stat-val" id="drStatKomplain">0</div>
           </div>
           <div class="dr-stat-card skip">
-            <div class="dr-stat-lbl">Skip / Lainnya</div>
+            <div class="dr-stat-lbl">Dibaca Saja (Skip/Lain)</div>
             <div class="dr-stat-val" id="drStatSkip">0</div>
           </div>
         </div>
@@ -2426,6 +2474,11 @@
     <div id="unifiedInboxCol">
       <div class="ui-top">
         <input type="text" id="unifiedSearch" class="ui-search" placeholder="Cari pembeli, pesan, atau kode lapak..." oninput="renderUnifiedChatList(true)">
+        <div class="ui-plat-row" title="Filter platform di daftar SEMUA LAPAK -> Chat">
+          <button id="uiPfAll" class="ui-pf-btn active" onclick="setUnifiedChatPlatformFilter('ALL')">Semua</button>
+          <button id="uiPfShopee" class="ui-pf-btn" onclick="setUnifiedChatPlatformFilter('SHOPEE')">Shopee</button>
+          <button id="uiPfTiktok" class="ui-pf-btn" onclick="setUnifiedChatPlatformFilter('TIKTOK')">Tokped/TT</button>
+        </div>
         <div class="ui-filters">
           <select id="uiChatStatusFilter" class="ui-chip active" style="padding:3.5px 7px;" onchange="setUnifiedChatFilter(this.value)">
             <option value="ALL">Semua Chat</option>
@@ -2445,6 +2498,7 @@
         <div class="ui-subtab active" id="uiSubAll" onclick="switchAllShopeeChatSubtab('Semua Chat')">Semua Chat</div>
       </div>
 
+      <div id="uiTiktokQuickBar"></div>
       <div id="uiLoginNotice"></div>
       <div id="unifiedChatList"></div>
     </div>
@@ -2530,7 +2584,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.7</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.8</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2624,7 +2678,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.7</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.8</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -2890,7 +2944,7 @@
     REPORT: 'Report Harian'
   };
 
-  // v1.8.27: Mode Ringan (CSS Stripping) agar halaman Shopee lebih enteng & responsif
+  // v2.9.8: Mode Ringan (CSS Stripping) aman untuk Shopee & Tokopedia/TikTok
   const LITE_MODE_CSS = `
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
@@ -2898,10 +2952,156 @@
       transition-duration: 0.001ms !important;
       scroll-behavior: auto !important;
     }
-    video, .banner-carousel, .ads-banner, .shopee-seller-ad-banner {
+    video, .banner-carousel, .ads-banner, .shopee-seller-ad-banner,
+    [class*="live-banner"], [class*="promo-banner"], [class*="marketing-popup"] {
       display: none !important;
     }
   `;
+
+  // v2.9.8: Safe Telemetry/APM Neutralizer — HANYA menetralkan domain beacon/monitor murni
+  // TIDAK menyentuh domain login, captcha, ucenter_web, verification, chat, atau order!
+  function injectSafeTelemetryShield(webview, platform) {
+    if (!webview) return;
+    const blockedHosts = platform === 'TIKTOK'
+      ? ['mon-va.byteoversea.com', 'mon.tiktokv.com', 'sgali-mcs.byteoversea.com', 'maliva-mcs.byteoversea.com', 'starling-oversea.byteoversea.com', 'vmweb-sg.byteoversea.com', 'mcs-sg.tiktokv.com', 'log-va.tiktokv.com']
+      : ['www.googletagmanager.com', 'connect.facebook.net'];
+    const blockedSubstrings = platform === 'TIKTOK'
+      ? ['/monitor_browser/collect/', '/monitor_web/settings/']
+      : ['www.google.com/ccm/collect', 'www.facebook.com/tr/'];
+    const safeHosts = JSON.stringify(blockedHosts);
+    const safeSubs = JSON.stringify(blockedSubstrings);
+
+    webview.executeJavaScript(`(() => {
+      if (window.__csTelemetryShieldInstalled) return;
+      window.__csTelemetryShieldInstalled = true;
+      const BLOCK_HOSTS = ${safeHosts};
+      const BLOCK_SUBS = ${safeSubs};
+
+      const isBlockedUrl = (raw) => {
+        try {
+          const s = String(raw || '');
+          if (!s) return false;
+          for (let i = 0; i < BLOCK_SUBS.length; i++) {
+            if (s.includes(BLOCK_SUBS[i])) return true;
+          }
+          const u = new URL(s, window.location.href);
+          const h = (u.hostname || '').toLowerCase();
+          return BLOCK_HOSTS.includes(h);
+        } catch { return false; }
+      };
+
+      if (navigator && typeof navigator.sendBeacon === 'function') {
+        const origBeacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function(url, data) {
+          if (isBlockedUrl(url)) return true;
+          return origBeacon(url, data);
+        };
+      }
+
+      if (typeof window.fetch === 'function') {
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function(input, init) {
+          const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+          if (isBlockedUrl(url)) {
+            return Promise.resolve(new Response('', { status: 204, statusText: 'No Content' }));
+          }
+          return origFetch(input, init);
+        };
+      }
+
+      if (window.XMLHttpRequest && window.XMLHttpRequest.prototype) {
+        const origOpen = XMLHttpRequest.prototype.open;
+        const origSend = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.open = function(method, url) {
+          this.__csBlockedTelem = isBlockedUrl(url);
+          if (this.__csBlockedTelem) return;
+          return origOpen.apply(this, arguments);
+        };
+        XMLHttpRequest.prototype.send = function() {
+          if (this.__csBlockedTelem) {
+            const self = this;
+            try {
+              Object.defineProperty(self, 'readyState', { value: 4, configurable: true });
+              Object.defineProperty(self, 'status', { value: 204, configurable: true });
+              Object.defineProperty(self, 'responseText', { value: '', configurable: true });
+              Object.defineProperty(self, 'response', { value: '', configurable: true });
+            } catch (_) {}
+            setTimeout(() => {
+              try { if (typeof self.onreadystatechange === 'function') self.onreadystatechange(); } catch (_) {}
+              try { if (typeof self.onload === 'function') self.onload(); } catch (_) {}
+              try { self.dispatchEvent(new Event('readystatechange')); } catch (_) {}
+              try { self.dispatchEvent(new Event('load')); } catch (_) {}
+              try { self.dispatchEvent(new Event('loadend')); } catch (_) {}
+            }, 0);
+            return;
+          }
+          return origSend.apply(this, arguments);
+        };
+      }
+    })()`, false).catch(() => {});
+  }
+
+  // v2.9.8: Strong Notification & Audio Kill-Switch di dalam Webview (paksa blokir OS pop-up & audio)
+  function applyNotificationKillSwitchToWebview(rec) {
+    if (!rec || !rec.webview) return;
+    const blocked = !soundEnabled;
+    try { rec.webview.setAudioMuted(blocked); } catch (_) {}
+    if (!rec.ready) return;
+    rec.webview.executeJavaScript(`(() => {
+      window.__csNotifBlocked = ${blocked ? 'true' : 'false'};
+      if (!window.__csNotifGuardInstalled) {
+        window.__csNotifGuardInstalled = true;
+        const OrigNotif = window.Notification;
+        if (OrigNotif) {
+          const GuardedNotif = function(title, opts) {
+            if (window.__csNotifBlocked) {
+              return { close() {}, addEventListener() {}, removeEventListener() {} };
+            }
+            return new OrigNotif(title, opts);
+          };
+          GuardedNotif.prototype = OrigNotif.prototype;
+          Object.defineProperty(GuardedNotif, 'permission', {
+            get() { return window.__csNotifBlocked ? 'denied' : OrigNotif.permission; },
+            configurable: true
+          });
+          GuardedNotif.requestPermission = function(cb) {
+            if (window.__csNotifBlocked) {
+              if (typeof cb === 'function') cb('denied');
+              return Promise.resolve('denied');
+            }
+            return OrigNotif.requestPermission ? OrigNotif.requestPermission(cb) : Promise.resolve('denied');
+          };
+          try {
+            Object.defineProperty(window, 'Notification', { value: GuardedNotif, writable: true, configurable: true });
+          } catch (_) {
+            try { window.Notification = GuardedNotif; } catch (_) {}
+          }
+        }
+        if (window.ServiceWorkerRegistration && ServiceWorkerRegistration.prototype && ServiceWorkerRegistration.prototype.showNotification) {
+          const origShow = ServiceWorkerRegistration.prototype.showNotification;
+          ServiceWorkerRegistration.prototype.showNotification = function() {
+            if (window.__csNotifBlocked) return Promise.resolve();
+            return origShow.apply(this, arguments);
+          };
+        }
+        if (window.HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play) {
+          const origPlay = HTMLMediaElement.prototype.play;
+          HTMLMediaElement.prototype.play = function() {
+            if (window.__csNotifBlocked) {
+              try { this.muted = true; this.pause(); } catch (_) {}
+              return Promise.resolve();
+            }
+            return origPlay.apply(this, arguments);
+          };
+        }
+      }
+      if (window.__csNotifBlocked) {
+        document.querySelectorAll('audio, video').forEach((m) => {
+          try { m.muted = true; m.pause(); } catch (_) {}
+        });
+      }
+    })()`, false).catch(() => {});
+  }
 
   // v1.8.27: Built-in Copy Data Penjualan (ex-Tampermonkey) untuk halaman Rincian Pesanan Shopee
   function injectShopeeCopyInvoiceScript(webview) {
@@ -3156,7 +3356,40 @@
   let aiAutoFocusEnabled = (() => {
     try { return localStorage.getItem('CODESHOP_AI_AUTOFOCUS_V1') !== '0'; } catch { return true; }
   })();
-  let soundEnabled = true;
+  const STORAGE_NOTIF_KEY = 'CODESHOP_NOTIF_ENABLED_V1';
+  let soundEnabled = (() => {
+    try { return localStorage.getItem(STORAGE_NOTIF_KEY) !== '0'; } catch { return true; }
+  })();
+  let unifiedChatPlatformFilter = 'ALL';
+  const _origRendererNotification = typeof window.Notification !== 'undefined' ? window.Notification : null;
+
+  function applyNotificationKillSwitchToRenderer() {
+    if (_origRendererNotification) {
+      const Guarded = function(title, opts) {
+        if (!soundEnabled) return { close() {}, addEventListener() {}, removeEventListener() {} };
+        return new _origRendererNotification(title, opts);
+      };
+      Guarded.prototype = _origRendererNotification.prototype;
+      Object.defineProperty(Guarded, 'permission', {
+        get() { return !soundEnabled ? 'denied' : _origRendererNotification.permission; },
+        configurable: true
+      });
+      Guarded.requestPermission = function(cb) {
+        if (!soundEnabled) {
+          if (typeof cb === 'function') cb('denied');
+          return Promise.resolve('denied');
+        }
+        return _origRendererNotification.requestPermission ? _origRendererNotification.requestPermission(cb) : Promise.resolve('denied');
+      };
+      try { Object.defineProperty(window, 'Notification', { value: Guarded, writable: true, configurable: true }); } catch (_) {}
+    }
+    const btn = document.getElementById('btnSoundToggle');
+    if (btn) {
+      btn.classList.toggle('on', soundEnabled);
+      btn.innerText = soundEnabled ? '🔔 Notif: ON' : '🔕 Notif: OFF';
+    }
+    views.forEach((rec) => applyNotificationKillSwitchToWebview(rec));
+  }
   const STORAGE_ZOOM_KEY = 'CODESHOP_APP_ZOOM_V1';
   let zoomLevel = (() => {
     try {
@@ -3513,6 +3746,8 @@
       if (!record.liteCssInjected) {
         try { await wv.insertCSS(LITE_MODE_CSS); record.liteCssInjected = true; } catch (_) {}
       }
+      injectSafeTelemetryShield(wv, platform);
+      applyNotificationKillSwitchToWebview(record);
 
       const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
       const onLogin = isLoginUrl(url, platform);
@@ -3948,9 +4183,11 @@
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
-    const btn = document.getElementById('btnSoundToggle');
-    btn.classList.toggle('on', soundEnabled);
-    btn.innerText = soundEnabled ? '🔔 ON' : '🔕 OFF';
+    try { localStorage.setItem(STORAGE_NOTIF_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
+    applyNotificationKillSwitchToRenderer();
+    showToast(soundEnabled
+      ? '🔔 Notifikasi & suara diaktifkan kembali.'
+      : '🔕 Notifikasi & suara DIPAKSA NONAKTIF untuk semua lapak (Shopee + TikTok).');
   }
 
   let _confirmModalCallback = null;
@@ -4160,7 +4397,7 @@
     fill('uiStoreFilter', 'Semua Lapak', '');
     fill('uoStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
     fill('urStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
-    fill('drStoreFilter', 'Semua Cabang', '', stores);
+    if (typeof populateDailyReportStoreFilter === 'function') populateDailyReportStoreFilter();
     fill('upStoreFilter', 'Tampilkan: Semua Lapak', 'Hanya ');
   }
 
@@ -5193,17 +5430,43 @@
     setTimeout(pollAllWebviews, 650);
   }
 
+  function setUnifiedChatPlatformFilter(mode) {
+    unifiedChatPlatformFilter = mode || 'ALL';
+    document.getElementById('uiPfAll')?.classList.toggle('active', unifiedChatPlatformFilter === 'ALL');
+    document.getElementById('uiPfShopee')?.classList.toggle('active', unifiedChatPlatformFilter === 'SHOPEE');
+    document.getElementById('uiPfTiktok')?.classList.toggle('active', unifiedChatPlatformFilter === 'TIKTOK');
+    renderUnifiedChatList(true);
+  }
+
+  // Buka chatroom asli (Shopee / Tokopedia-TikTok) langsung di dalam SEMUA LAPAK -> Chat tanpa pindah ke menu lapak
+  function openUnifiedStoreChatRoom(store) {
+    if (!isStoreActive(store)) {
+      showToast(`Toko ${getStoreLabel(store)} sedang nonaktif.`);
+      return;
+    }
+    const rec = createWebview(store, 'CHAT');
+    selectedStore = 'ALL';
+    activeTab = 'CHAT';
+    unifiedActiveChat = { store, buyerName: '' };
+    if (rec) applyUnifiedClassToWebview(rec, true);
+    updateLayoutState();
+    renderUnifiedChatList(true);
+  }
+
   async function openUnifiedBuyer(store, buyerName) {
     const rec = createWebview(store, 'CHAT');
-    unifiedActiveChat = { store, buyerName };
-    applyUnifiedClassToWebview(rec, true);
+    selectedStore = 'ALL';
+    activeTab = 'CHAT';
+    unifiedActiveChat = { store, buyerName: buyerName || '' };
+    if (rec) applyUnifiedClassToWebview(rec, true);
     updateLayoutState();
     renderUnifiedChatList(true);
 
-    if (!rec.ready) {
-      showToast(`Menunggu Webchat [${store}] selesai dimuat...`);
+    if (!rec || !rec.ready) {
+      showToast(`Menunggu Webchat [${getStoreLabel(store)}] selesai dimuat...`);
       return;
     }
+    if (!buyerName) return;
 
     const safeBuyer = JSON.stringify(buyerName);
     try {
@@ -5375,9 +5638,27 @@
       loginNotice.style.display = 'none';
     }
 
+    const uiTkBar = document.getElementById('uiTiktokQuickBar');
+    if (uiTkBar) {
+      const activeTk = getActiveStores().filter((c) => isTikTokStore(c));
+      if (activeTk.length > 0 && unifiedChatPlatformFilter !== 'SHOPEE') {
+        uiTkBar.style.display = 'flex';
+        uiTkBar.innerHTML = `<img class="uc-plat-icon" src="${PLATFORM_LOGOS.TIKTOK}" alt="TT"><b>Chat TTS:</b>` +
+          activeTk.map((c) => {
+            const isCur = unifiedActiveChat && unifiedActiveChat.store === c;
+            const st = ensureMeta(c).chatState;
+            return `<button class="tt-quick-chip" style="${isCur ? 'background:#16a34a;color:#fff;border-color:#16a34a;' : ''}" title="Buka chatroom asli ${esc(getStoreLabel(c))} tetap di dalam SEMUA LAPAK" onclick="openUnifiedStoreChatRoom('${esc(c)}')">${esc(getStoreDisplayCode(c))}${st === 'login' ? ' ⚠' : ''}</button>`;
+          }).join('');
+      } else {
+        uiTkBar.style.display = 'none';
+      }
+    }
+
     let merged = [];
     stores.forEach((code) => {
       if (storeFilter !== 'ALL' && storeFilter !== code) return;
+      if (unifiedChatPlatformFilter === 'SHOPEE' && isTikTokStore(code)) return;
+      if (unifiedChatPlatformFilter === 'TIKTOK' && !isTikTokStore(code)) return;
       (ensureMeta(code).chats || []).forEach((c) => merged.push({ ...c, store: code }));
     });
 
@@ -5394,7 +5675,7 @@
       return parseTimeRank(b.time) - parseTimeRank(a.time);
     });
 
-    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedActiveChat, merged });
+    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedActiveChat, merged });
     if (!forceRender && sig === lastUnifiedChatsSig) {
       if (isUnifiedChatActive() && !unifiedActiveChat) renderChatStageOverview();
       return;
@@ -5586,6 +5867,10 @@
       if (tab === 'CHAT') {
         try {
           const ttRes = await rec.webview.executeJavaScript(`(() => {
+            const bodyTxt = (document.body?.innerText || '').trim();
+            if (bodyTxt.length < 220 && /(登录过期|请重新登录|session expired|please log in again|masuk ke akun|scan qr)/i.test(bodyTxt)) {
+              return { expiredLogin: true, chats: [], unreadTotal: 0 };
+            }
             const seen = new Set();
             const chats = [];
             let unreadTotal = 0;
@@ -5625,6 +5910,13 @@
             }
             return { chats, unreadTotal };
           })()`, false);
+          if (ttRes && ttRes.expiredLogin) {
+            setTabState(store, tab, 'login');
+            m.chats = [];
+            m.unreadChatCount = 0;
+            m.unreadMsgCount = 0;
+            return false;
+          }
           if (ttRes && Array.isArray(ttRes.chats)) {
             m.chats = ttRes.chats;
             m.unreadChatCount = ttRes.chats.filter((c) => c.unreadNum > 0).length;
@@ -7620,12 +7912,13 @@
     const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
     const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
     const formatInstruction = [
-      'WAJIB balas HANYA dalam format JSON valid dengan 2 field:',
-      '{"status": "SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP", "reply": "teks balasan untuk pembeli"}',
+      'WAJIB balas HANYA dalam format JSON valid dengan 3 field:',
+      '{"status": "SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP", "reply": "teks balasan untuk pembeli", "summary": "rangkuman singkat 1 kalimat isi/inti percakapan pembeli"}',
       '- SEND: pertanyaan bisa dijawab langsung.',
       '- ESCALATE: butuh bantuan admin/cek pesanan/resi/harga khusus, tetap tulis kalimat pengantar sopan di reply.',
       '- KOMPLAIN: pembeli komplain barang rusak/salah kirim/retur.',
-      '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).'
+      '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).',
+      '- summary WAJIB diisi ringkas (Bahasa Indonesia, maks 140 karakter) merangkum apa yang ditanyakan/dibahas pembeli.'
     ].join('\n');
 
     const useSearch = aiApiConfig.useGoogleSearch === true;
@@ -7672,12 +7965,14 @@
             return {
               status: String(obj.status || 'SEND').toUpperCase(),
               reply: String(obj.reply || '').trim(),
+              summary: String(obj.summary || '').trim(),
               usedBackup: kIdx > 0
             };
           }
           return {
             status: 'SEND',
             reply: cleanStr,
+            summary: '',
             usedBackup: kIdx > 0
           };
         }
@@ -7993,6 +8288,7 @@
   }
 
   function notifyAdminDesktop(title, body) {
+    if (!soundEnabled) return;
     try {
       if (typeof Notification === 'undefined') return;
       if (Notification.permission === 'granted') {
@@ -8031,6 +8327,69 @@
     return new Promise((r) => setTimeout(r, ms));
   }
 
+  // v2.9.8: Tandai chat Shopee sebagai "Belum Dibaca" (bulat merah TANPA angka) via dropdown (v) pada cell chat
+  // Sehingga admin langsung tahu chat belum dibalas & AI tidak looping (karena bulat merah tanpa angka punya unreadNum=0)
+  async function markShopeeChatAsUnread(chatRec, buyerName, store) {
+    if (!chatRec || !chatRec.ready || isTikTokStore(store)) return false;
+    const safeBuyer = JSON.stringify(buyerName);
+    try {
+      const ok = await chatRec.webview.executeJavaScript(`(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const cells = Array.from(document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]'));
+        let targetCell = null;
+        for (const cell of cells) {
+          const nameEl = cell.querySelector('[data-cy="webchat-conversation-cell-name"]');
+          const name = (nameEl?.getAttribute('title') || nameEl?.textContent || '').trim();
+          if (name === ${safeBuyer}) { targetCell = cell; break; }
+        }
+        if (!targetCell) return false;
+
+        targetCell.scrollIntoView({ block: 'nearest' });
+        targetCell.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+        targetCell.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+        await sleep(180);
+
+        const cellRect = targetCell.getBoundingClientRect();
+        let arrowBtn = targetCell.querySelector('[data-cy*="dropdown"], [data-cy*="more"], [data-cy*="action"], [class*="dropdown"], [class*="arrow"], [class*="chevron"]');
+        if (!arrowBtn || arrowBtn.offsetWidth === 0) {
+          const rightIcons = Array.from(targetCell.querySelectorAll('svg, i, button, span, div'))
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width >= 8 && r.width <= 34 && r.height >= 8 && r.height <= 34
+                && r.left >= cellRect.left + cellRect.width * 0.72
+                && r.top >= cellRect.top + cellRect.height * 0.35;
+            })
+            .sort((a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().left);
+          arrowBtn = rightIcons[0] || null;
+        }
+        if (!arrowBtn) return false;
+
+        const clickEl = arrowBtn.closest('button, [role="button"], div, span') || arrowBtn;
+        clickEl.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        clickEl.click();
+        await sleep(280);
+
+        const menuCandidates = Array.from(document.querySelectorAll('li, [role="menuitem"], [class*="dropdown"] div, [class*="popover"] div, [class*="menu"] div, span'))
+          .filter((el) => el.offsetWidth > 0 && el.offsetHeight > 0 && el.children.length <= 2);
+        const unreadOpt = menuCandidates.find((el) => /^(Belum\\s*Dibaca|Tandai\\s*Belum\\s*Dibaca|Mark\\s*as\\s*Unread)$/i.test((el.textContent || '').trim()));
+        if (!unreadOpt) {
+          document.body.click();
+          return false;
+        }
+        const optTarget = unreadOpt.closest('li, [role="menuitem"], div') || unreadOpt;
+        optTarget.click();
+        await sleep(220);
+        return true;
+      })()`, false);
+      if (ok) {
+        addAiLog(`🔴 [${getStoreLabel(store)}] ${buyerName} ditandai "Belum Dibaca" (bulat merah tanpa angka — anti-loop).`, 'info');
+      }
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
   async function processOneBuyerWithGemini(store, buyerObj) {
     const runToken = aiForceStopToken;
     const isAborted = () => (runToken !== aiForceStopToken) || !getGeminiStoreCfg(store).enabled || aiPaused;
@@ -8063,7 +8422,7 @@
       }
     } catch (_) {}
 
-    // TAHAP 1: BUKA CHAT SHOPEE
+    // TAHAP 1: BUKA CHAT
     addAiLog(`Membuka Chat : ${tagLabel}`, 'info');
     if (aiAutoFocusEnabled && isUnifiedChatActive()) {
       unifiedActiveChat = { store, buyerName };
@@ -8102,9 +8461,9 @@
       return;
     }
 
-    // TAHAP 2: BACA RIWAYAT CHAT LENGKAP & PRODUK YANG DITAUTKAN PEMBELI (v1.9.2)
+    // TAHAP 2: BACA RIWAYAT CHAT LENGKAP & PRODUK YANG DITAUTKAN PEMBELI
     let scraped = null;
-    const scrapeDeadline = Date.now() + 6500;
+    const scrapeDeadline = Date.now() + 7500;
     await sleepMs(950);
 
     while (Date.now() < scrapeDeadline) {
@@ -8171,7 +8530,9 @@
           const hasMedia = Boolean(el.querySelector('img:not([class*="emoji"]), video'));
           const preEl = el.querySelector('pre');
           const rawInner = (el.innerText || '').trim();
-          let text = preEl ? (preEl.textContent || '').trim() : rawInner.replace(/\\b\\d{1,2}:\\d{2}\\b\\s*$/g, '').replace(/\\s+/g, ' ').trim();
+          let text = preEl
+            ? (preEl.textContent || '').trim()
+            : rawInner.replace(/\\b\\d{1,2}:\\d{2}\\b\\s*$/g, '').replace(/\\s+/g, ' ').trim();
 
           const prodAnchor = el.querySelector('a[href*="/product/"], a[href*="-i."], [data-cy*="product"], [class*="product-card"], [class*="productCard"]');
           const hasPrice = /Rp\\s*[\\d.,]+/i.test(rawInner);
@@ -8182,7 +8543,8 @@
             || (hasMedia && !preEl && hasPrice && rawInner.length >= 12)
           );
 
-          let isTextOnly = Boolean(text) && !(hasMedia && !preEl);
+          const meaningfulText = text.replace(/^\\d{1,2}:\\d{2}$/g, '').trim();
+          let isTextOnly = Boolean(meaningfulText.length >= 1) && !(hasMedia && !preEl && meaningfulText.length < 2);
           if (isProductCard) {
             const lines = cleanTitleLines(rawInner);
             const prodTitle = lines.slice(0, 2).join(' - ').replace(/\\s+/g, ' ').trim();
@@ -8204,7 +8566,6 @@
           msgs.push({ role, text, isTextOnly });
         }
 
-        // Scan produk yang sedang dilihat / ditautkan di header chat atau panel konteks chatroom
         const detailRoot = document.querySelector('[data-cy="webchat-conversation-detail"]') || document.body;
         if (detailRoot) {
           const extraCards = detailRoot.querySelectorAll('[data-cy*="product-card"], [data-cy*="source-product"], [class*="product-banner"], [class*="ProductCard"], [class*="productCard"], a[href*="/product/"]');
@@ -8225,8 +8586,16 @@
     }
 
     if (!scraped || !scraped.ok || !scraped.msgs.length) {
-      addAiLog(`⚠️ Gagal membaca chat ${tagLabel} (${scraped?.reason || 'timeout'}), dilewati ke Eskalasi.`, 'warn');
+      addAiLog(`⚠️ Gagal membaca chat ${tagLabel} (${scraped?.reason || 'timeout'}), ditandai Belum Dibaca & masuk Report.`, 'warn');
       aiProcessedSig[processedKey] = sig;
+      await markShopeeChatAsUnread(chatRec, buyerName, store);
+      recordAiDailyReportEntry({
+        store, buyerName, avatar: buyerObj.avatar || '',
+        rawStatus: 'GAGAL_BACA', category: 'READ_ONLY',
+        buyerMsg: buyerObj.lastMsg || '',
+        aiReply: '',
+        summary: `Chat dibuka AI namun gagal terbaca (${scraped?.reason || 'timeout'}). Ditandai Belum Dibaca untuk dicek Admin.`
+      });
       aiEscalations.unshift({ store, buyerName, lastMsg: '[GAGAL BACA CHAT] ' + buyerObj.lastMsg, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
       renderAiSidePanel();
       return;
@@ -8243,10 +8612,31 @@
       splitIdx--;
     }
 
+    if (trailingBuyer.length === 0) {
+      aiProcessedSig[processedKey] = sig;
+      recordAiDailyReportEntry({
+        store, buyerName, avatar: buyerObj.avatar || '',
+        rawStatus: 'SKIP', category: 'READ_ONLY',
+        buyerMsg: buyerObj.lastMsg || '',
+        aiReply: '',
+        summary: `Chat dibuka AI, pesan terakhir sudah dibalas oleh Admin/Toko sebelumnya.`
+      });
+      addAiLog(`[${store}] Pesan terakhir ${buyerName} sudah dari Toko/Admin, di-skip.`, 'info');
+      return;
+    }
+
     const lastTextParts = trailingBuyer.filter((m) => m.isTextOnly).map((m) => m.text);
     if (lastTextParts.length === 0) {
       aiProcessedSig[processedKey] = sig;
-      addAiLog(`[${store}] Pesan terakhir ${buyerName} non-teks, di-skip.`, 'warn');
+      await markShopeeChatAsUnread(chatRec, buyerName, store);
+      recordAiDailyReportEntry({
+        store, buyerName, avatar: buyerObj.avatar || '',
+        rawStatus: 'NON_TEKS', category: 'READ_ONLY',
+        buyerMsg: buyerObj.lastMsg || '[Media / Gambar / Stiker]',
+        aiReply: '',
+        summary: `Pembeli mengirim pesan non-teks (gambar/stiker/video). Dilewati AI & ditandai Belum Dibaca.`
+      });
+      addAiLog(`[${store}] Pesan terakhir ${buyerName} non-teks, ditandai Belum Dibaca & masuk Report.`, 'warn');
       return;
     }
 
@@ -8298,18 +8688,24 @@
       addAiLog(`⚡ Gemini API merespon ${tagLabel} dalam ${elapsedApiMs} ms (${apiRes.status})`, 'ok');
     } catch (err) {
       const errTxt = String(err?.message || err || 'unknown');
-      const isPermanentCfgErr = /HTTP\s+(400|401|403|404)/i.test(errTxt) || /API Key belum diisi/i.test(errTxt);
+      const isPermanentCfgErr = /HTTP\s+(400|401|403|404)\b/i.test(errTxt) || /API Key belum diisi/i.test(errTxt);
+      await markShopeeChatAsUnread(chatRec, buyerName, store);
+      recordAiDailyReportEntry({
+        store, buyerName, avatar: buyerObj.avatar || '',
+        rawStatus: 'ERROR_API', category: 'READ_ONLY',
+        buyerMsg: lastTextParts.join(' '),
+        aiReply: '',
+        summary: `Gagal proses Gemini API (${errTxt.slice(0, 90)}). Ditandai Belum Dibaca untuk dicek Admin.`
+      });
       if (isPermanentCfgErr) {
         pauseAiQueue(`Konfigurasi API bermasalah (${errTxt}) saat memproses ${tagLabel}.`, store, buyerObj);
         return;
       }
-      // Error sementara (internet putus, timeout, 429, 500/503):
-      // JANGAN tandai selesai & JANGAN pindah ke chat lain — tahan di chat ini dengan backoff 60 -> 120 -> 180 dtk
       aiConsecutiveApiErrors += 1;
       const backoffSec = Math.min(180, Math.max(aiCooldownSec, 60) * Math.min(aiConsecutiveApiErrors, 3));
       aiApiBackoffUntil = Date.now() + backoffSec * 1000;
       aiStickyRetryKey = processedKey;
-      addAiLog(`⚠️ Koneksi/API gagal di ${tagLabel} (${errTxt}). Menahan antrean & mencoba ulang chat ini dalam ${backoffSec} detik (percobaan #${aiConsecutiveApiErrors}).`, 'err');
+      addAiLog(`⚠️ Koneksi/API gagal di ${tagLabel} (${errTxt}). Ditandai Belum Dibaca & tahan antrean ${backoffSec} detik (#${aiConsecutiveApiErrors}).`, 'err');
       renderAiSidePanel();
       updateGeminiBadge();
       return;
@@ -8319,8 +8715,15 @@
 
     if (apiRes.status === 'SKIP' || !apiRes.reply) {
       aiProcessedSig[processedKey] = sig;
-      recordAiDailyReportEntry({ store, buyerName, avatar: buyerObj.avatar || '', rawStatus: 'SKIP', buyerMsg: lastTextParts.join(' '), aiReply: '(Di-skip oleh AI)' });
-      addAiLog(`Gemini API memilih SKIP untuk ${tagLabel}`, 'warn');
+      await markShopeeChatAsUnread(chatRec, buyerName, store);
+      recordAiDailyReportEntry({
+        store, buyerName, avatar: buyerObj.avatar || '',
+        rawStatus: 'SKIP', category: 'READ_ONLY',
+        buyerMsg: lastTextParts.join(' '),
+        aiReply: '',
+        summary: apiRes.summary || `Pembeli mengirim pesan singkat/penutup: "${lastTextParts.join(' ').slice(0, 110)}" (di-skip AI).`
+      });
+      addAiLog(`Gemini API memilih SKIP untuk ${tagLabel} — ditandai Belum Dibaca & masuk Report realtime.`, 'warn');
       return;
     }
 
@@ -8340,8 +8743,16 @@
       } catch (_) {}
       if (badWord) {
         aiProcessedSig[processedKey] = sig;
+        await markShopeeChatAsUnread(chatRec, buyerName, store);
+        recordAiDailyReportEntry({
+          store, buyerName, avatar: buyerObj.avatar || '',
+          rawStatus: 'DITAHAN_FILTER', category: 'READ_ONLY',
+          buyerMsg: lastTextParts.join(' '),
+          aiReply: '',
+          summary: (apiRes.summary ? `${apiRes.summary} ` : '') + `[Dibatalkan Hard-Filter kata "${badWord}", ditandai Belum Dibaca]`
+        });
         aiEscalations.unshift({ store, buyerName, lastMsg: `[DITAHAN FILTER: "${badWord}"] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
-        addAiLog(`⛔ Balasan ${tagLabel} masih mengandung "${badWord}", batal kirim & masuk Eskalasi.`, 'err');
+        addAiLog(`⛔ Balasan ${tagLabel} masih mengandung "${badWord}", batal kirim, ditandai Belum Dibaca & masuk Report.`, 'err');
         renderAiSidePanel();
         updateGeminiBadge();
         return;
@@ -8427,8 +8838,10 @@
         buyerName,
         avatar: buyerObj.avatar || '',
         rawStatus: apiRes.status,
+        category: 'REPLIED',
         buyerMsg: lastTextParts.join(' '),
-        aiReply: apiRes.reply
+        aiReply: apiRes.reply,
+        summary: apiRes.summary || ''
       });
 
       const hasFollowUp = initialBuyerReceiveCount > 0 && (sentShopee.currentBuyerReceives || 0) > initialBuyerReceiveCount;
@@ -8465,8 +8878,16 @@
       renderSidebar();
       if (isUnifiedChatActive()) renderUnifiedChatList(true);
     } else {
-      addAiLog(`❌ Gagal kirim ke Shopee ${tagLabel}: ${sentShopee?.reason || 'unknown'}`, 'err');
+      addAiLog(`❌ Gagal kirim ke ${tagLabel}: ${sentShopee?.reason || 'unknown'} — ditandai Belum Dibaca.`, 'err');
       aiProcessedSig[processedKey] = sig;
+      await markShopeeChatAsUnread(chatRec, buyerName, store);
+      recordAiDailyReportEntry({
+        store, buyerName, avatar: buyerObj.avatar || '',
+        rawStatus: 'GAGAL_KIRIM', category: 'READ_ONLY',
+        buyerMsg: lastTextParts.join(' '),
+        aiReply: '',
+        summary: (apiRes.summary ? `${apiRes.summary} ` : '') + `[Gagal kirim balasan: ${sentShopee?.reason || 'unknown'}, ditandai Belum Dibaca]`
+      });
       aiEscalations.unshift({ store, buyerName, lastMsg: `[GAGAL KIRIM] ${lastTextParts.join(' ')}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
       renderAiSidePanel();
     }
@@ -8580,18 +9001,43 @@
   }
 
   /* ===========================================================
-     MODUL 7: REPORT HARIAN AI (AUTO-REKAP 07:45 PAGI)
+     MODUL 7: REPORT HARIAN AI (REALTIME LOG + FORMAT RINGKAS + DISCARD + FILTER A/B/C/D)
      =========================================================== */
   const STORAGE_AI_REPORT_LOG_KEY = 'CODESHOP_AI_DAILY_REPORT_LOG_V1';
   const STORAGE_AI_REPORT_SNAP_KEY = 'CODESHOP_AI_DAILY_REPORT_SNAP_V1';
 
+  function getLocalDateKey(d = new Date()) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function getLocalTimeHMS(d = new Date()) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
   let aiReportLogs = (() => {
     const fromDisk = loadJsonSafe(aiReportLogPath, null);
-    if (Array.isArray(fromDisk)) return fromDisk;
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_AI_REPORT_LOG_KEY) || 'null');
-      return Array.isArray(saved) ? saved : [];
-    } catch { return []; }
+    let arr = Array.isArray(fromDisk) ? fromDisk : null;
+    if (!arr) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_AI_REPORT_LOG_KEY) || 'null');
+        arr = Array.isArray(saved) ? saved : [];
+      } catch { arr = []; }
+    }
+    return arr.map((it) => {
+      const d = it.ts ? new Date(it.ts) : new Date();
+      const t = String(it.type || 'SEND').toUpperCase();
+      const cat = it.category || (['SEND', 'ESCALATE', 'KOMPLAIN'].includes(t) && it.aiReply && !/di-skip/i.test(it.aiReply) ? 'REPLIED' : 'READ_ONLY');
+      return {
+        ...it,
+        dateKey: it.dateKey || getLocalDateKey(d),
+        timeStr: (it.timeStr && it.timeStr.length >= 8) ? it.timeStr : getLocalTimeHMS(d),
+        category: cat,
+        type: t,
+        summary: it.summary || it.shortDetail || it.buyerMsg || ''
+      };
+    });
   })();
 
   let aiReportSnapshots = (() => {
@@ -8604,10 +9050,12 @@
   })();
 
   function saveAiReportLogs() {
-    try { localStorage.setItem(STORAGE_AI_REPORT_LOG_KEY, JSON.stringify(aiReportLogs.slice(0, 1000))); } catch (_) {}
+    const trimmed = aiReportLogs.slice(0, 1500);
+    try { localStorage.setItem(STORAGE_AI_REPORT_LOG_KEY, JSON.stringify(trimmed)); } catch (_) {}
     if (nodeFs && aiReportLogPath) {
-      try { nodeFs.writeFileSync(aiReportLogPath, JSON.stringify(aiReportLogs.slice(0, 1000), null, 2), 'utf8'); } catch (_) {}
+      try { nodeFs.writeFileSync(aiReportLogPath, JSON.stringify(trimmed, null, 2), 'utf8'); } catch (_) {}
     }
+    populateDailyReportStoreFilter();
     updateReportBadge();
   }
 
@@ -8620,48 +9068,122 @@
 
   function classifyReportType(rawStatus, buyerMsg, aiReply) {
     const st = String(rawStatus || 'SEND').toUpperCase();
+    if (['NON_TEKS', 'GAGAL_BACA', 'ERROR_API', 'DITAHAN_FILTER', 'GAGAL_KIRIM', 'SKIP', 'DIBACA'].includes(st)) {
+      return st;
+    }
     if (st === 'KOMPLAIN') return 'KOMPLAIN';
     const textPool = `${buyerMsg || ''} ${aiReply || ''}`.toLowerCase();
     const komplainRe = /(komplain|rusak|cacat|pecah|patah|mati|error|tidak berfungsi|nggak berfungsi|ga berfungsi|gak nyala|tidak nyala|salah kirim|barang kurang|kurang kirim|retur|pengembalian|refund|kendala|bermasalah|tidak sesuai)/i;
     if (komplainRe.test(textPool)) return 'KOMPLAIN';
     if (st === 'ESCALATE') return 'ESCALATE';
-    if (st === 'SKIP') return 'SKIP';
     return 'SEND';
   }
 
   function formatReportTypeLabel(type) {
-    if (type === 'ESCALATE') return 'Escalate';
-    if (type === 'KOMPLAIN') return 'Komplain';
-    if (type === 'SKIP') return 'Skip';
+    const t = String(type || 'SEND').toUpperCase();
+    if (t === 'ESCALATE') return 'Escalate';
+    if (t === 'KOMPLAIN') return 'Komplain';
+    if (t === 'SKIP') return 'SKIP';
+    if (t === 'NON_TEKS') return 'Non-Teks';
+    if (t === 'GAGAL_BACA') return 'Gagal Baca';
+    if (t === 'ERROR_API') return 'Error API';
+    if (t === 'DITAHAN_FILTER') return 'Ditahan Filter';
+    if (t === 'GAGAL_KIRIM') return 'Gagal Kirim';
+    if (t === 'DIBACA') return 'Dibaca';
     return 'Send';
   }
 
-  function recordAiDailyReportEntry({ store, buyerName, avatar, rawStatus, buyerMsg, aiReply }) {
+  // Filter C: Dropdown toko HANYA berisi toko yang sudah pernah dibaca/dibalas AI
+  function populateDailyReportStoreFilter() {
+    const sel = document.getElementById('drStoreFilter');
+    if (!sel) return;
+    const prevVal = sel.value || 'ALL';
+    const counts = {};
+    aiReportLogs.forEach((it) => {
+      if (!it.store) return;
+      counts[it.store] = (counts[it.store] || 0) + 1;
+    });
+    const usedStores = Object.keys(counts).sort();
+    sel.innerHTML = `<option value="ALL">Semua Toko (${usedStores.length})</option>` +
+      usedStores.map((code) => `<option value="${esc(code)}">${esc(getStoreLabel(code))} (${counts[code]})</option>`).join('');
+    if (prevVal !== 'ALL' && usedStores.includes(prevVal)) sel.value = prevVal;
+    else sel.value = 'ALL';
+  }
+
+  function recordAiDailyReportEntry({ store, buyerName, avatar, rawStatus, category, buyerMsg, aiReply, summary }) {
     const now = new Date();
     const type = classifyReportType(rawStatus, buyerMsg, aiReply);
     const cleanBuyer = String(buyerMsg || '').replace(/\s+/g, ' ').trim();
     const cleanReply = String(aiReply || '').replace(/\s+/g, ' ').trim();
-    const shortDetail = cleanBuyer.length > 130 ? (cleanBuyer.slice(0, 127) + '...') : cleanBuyer;
+    const cleanSummary = String(summary || '').replace(/\s+/g, ' ').trim();
+    const shortDetail = cleanSummary || (cleanBuyer.length > 140 ? (cleanBuyer.slice(0, 137) + '...') : cleanBuyer) || '(tanpa detail)';
+    const finalCat = category || (['SEND', 'ESCALATE', 'KOMPLAIN'].includes(type) && cleanReply ? 'REPLIED' : 'READ_ONLY');
+
+    if (type === 'ERROR_API' && aiReportLogs.length > 0) {
+      const existing = aiReportLogs.find((x) => x.store === store && x.buyerName === buyerName && x.type === 'ERROR_API' && (now.getTime() - x.ts) < 180000);
+      if (existing) {
+        existing.ts = now.getTime();
+        existing.dateKey = getLocalDateKey(now);
+        existing.timeStr = getLocalTimeHMS(now);
+        existing.summary = shortDetail;
+        existing.shortDetail = shortDetail;
+        saveAiReportLogs();
+        if (activeTab === 'REPORT') renderDailyReport();
+        return type;
+      }
+    }
 
     const entry = {
       id: `${now.getTime()}_${Math.random().toString(36).slice(2, 7)}`,
       ts: now.getTime(),
-      dateKey: now.toISOString().slice(0, 10),
-      timeStr: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }),
+      dateKey: getLocalDateKey(now),
+      timeStr: getLocalTimeHMS(now),
       store,
       buyerName,
       avatar: avatar || '',
+      category: finalCat,
       type,
       buyerMsg: cleanBuyer,
+      summary: shortDetail,
       shortDetail,
       aiReply: cleanReply
     };
 
     aiReportLogs.unshift(entry);
-    if (aiReportLogs.length > 1000) aiReportLogs.length = 1000;
+    if (aiReportLogs.length > 1500) aiReportLogs.length = 1500;
     saveAiReportLogs();
     if (activeTab === 'REPORT') renderDailyReport();
     return type;
+  }
+
+  function deleteDailyReportEntry(e, entryId) {
+    if (e) e.stopPropagation();
+    const idx = aiReportLogs.findIndex((it) => it.id === entryId);
+    if (idx === -1) return;
+    const removed = aiReportLogs.splice(idx, 1)[0];
+    saveAiReportLogs();
+    renderDailyReport();
+    showToast(`Report [${getStoreLabel(removed.store)}] ${removed.buyerName} dihapus permanen.`);
+  }
+
+  function clearFilteredDailyReports() {
+    const items = getFilteredReportItems();
+    if (items.length === 0) {
+      showToast('Tidak ada item report yang tampil untuk dihapus.');
+      return;
+    }
+    openConfirmModal(
+      'Hapus Permanen Report AI',
+      `Hapus permanen ${items.length} data report yang sedang tampil pada filter ini? Data yang dihapus tidak bisa dikembalikan.`,
+      `Ya, Hapus (${items.length})`,
+      () => {
+        const idSet = new Set(items.map((x) => x.id));
+        aiReportLogs = aiReportLogs.filter((x) => !idSet.has(x.id));
+        saveAiReportLogs();
+        renderDailyReport();
+        showToast(`${items.length} data report berhasil dihapus permanen.`);
+      }
+    );
   }
 
   function getShift0745Window(refDate = new Date()) {
@@ -8673,180 +9195,228 @@
     return { startMs: start.getTime(), endMs: end.getTime() };
   }
 
-  function toLocalDatetimeInputVal(d) {
-    const pad = (n) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  function onDrManualDateTimeInput() {
+    const pSel = document.getElementById('drPeriodSelect');
+    if (pSel) pSel.value = 'CUSTOM';
+    renderDailyReport();
   }
 
-  function ensureCustomDrDefaults() {
-    const sEl = document.getElementById('drStartInput');
-    const eEl = document.getElementById('drEndInput');
-    if (!sEl || !eEl) return;
-    if (!sEl.value) {
-      const start = new Date();
-      start.setHours(0, 0, 0, 0);
-      sEl.value = toLocalDatetimeInputVal(start);
-    }
-    if (!eEl.value) {
-      eEl.value = toLocalDatetimeInputVal(new Date());
-    }
+  function resetDailyReportFilters() {
+    const pSel = document.getElementById('drPeriodSelect');
+    const sDate = document.getElementById('drStartDate');
+    const eDate = document.getElementById('drEndDate');
+    const sTime = document.getElementById('drStartTime');
+    const eTime = document.getElementById('drEndTime');
+    const stSel = document.getElementById('drStoreFilter');
+    const tpSel = document.getElementById('drTypeFilter');
+    if (pSel) pSel.value = 'ALL';
+    if (sDate) sDate.value = '';
+    if (eDate) eDate.value = '';
+    if (sTime) sTime.value = '00:00';
+    if (eTime) eTime.value = '23:59';
+    if (stSel) stSel.value = 'ALL';
+    if (tpSel) tpSel.value = 'ALL';
+    renderDailyReport();
   }
 
   function onDrPeriodChange() {
-    const period = document.getElementById('drPeriodSelect')?.value || 'SHIFT_0745';
-    const bar = document.getElementById('drCustomRangeBar');
-    if (bar) bar.classList.toggle('show', period === 'CUSTOM');
-    if (period === 'CUSTOM') ensureCustomDrDefaults();
+    const period = document.getElementById('drPeriodSelect')?.value || 'ALL';
+    const sDate = document.getElementById('drStartDate');
+    const eDate = document.getElementById('drEndDate');
+    const sTime = document.getElementById('drStartTime');
+    const eTime = document.getElementById('drEndTime');
+    const now = new Date();
+    const todayStr = getLocalDateKey(now);
+    const yest = new Date(now); yest.setDate(yest.getDate() - 1);
+    const yestStr = getLocalDateKey(yest);
+
+    if (period === 'ALL') {
+      if (sDate) sDate.value = '';
+      if (eDate) eDate.value = '';
+      if (sTime) sTime.value = '00:00';
+      if (eTime) eTime.value = '23:59';
+    } else if (period === 'TODAY') {
+      if (sDate) sDate.value = todayStr;
+      if (eDate) eDate.value = todayStr;
+      if (sTime) sTime.value = '00:00';
+      if (eTime) eTime.value = '23:59';
+    } else if (period === 'YESTERDAY') {
+      if (sDate) sDate.value = yestStr;
+      if (eDate) eDate.value = yestStr;
+      if (sTime) sTime.value = '00:00';
+      if (eTime) eTime.value = '23:59';
+    } else if (period === 'SHIFT_0745') {
+      if (sDate) sDate.value = yestStr;
+      if (eDate) eDate.value = todayStr;
+      if (sTime) sTime.value = '07:45';
+      if (eTime) eTime.value = '23:59';
+    } else if (period === 'CUSTOM') {
+      if (sDate && !sDate.value) sDate.value = todayStr;
+      if (eDate && !eDate.value) eDate.value = todayStr;
+    }
     renderDailyReport();
   }
 
   function getFilteredReportItems(forcePeriod = null) {
-    const period = forcePeriod || document.getElementById('drPeriodSelect')?.value || 'SHIFT_0745';
+    const period = forcePeriod || document.getElementById('drPeriodSelect')?.value || 'ALL';
     const storeF = document.getElementById('drStoreFilter')?.value || 'ALL';
     const typeF = document.getElementById('drTypeFilter')?.value || 'ALL';
+    const sDate = document.getElementById('drStartDate')?.value || '';
+    const eDate = document.getElementById('drEndDate')?.value || '';
+    const sTime = document.getElementById('drStartTime')?.value || '00:00';
+    const eTime = document.getElementById('drEndTime')?.value || '23:59';
 
     const now = new Date();
     const startToday = new Date(now); startToday.setHours(0, 0, 0, 0);
     const startYesterday = new Date(startToday); startYesterday.setDate(startYesterday.getDate() - 1);
     const shiftWin = getShift0745Window(now);
 
-    let customStartMs = 0;
-    let customEndMs = Infinity;
-    if (period === 'CUSTOM') {
-      const sVal = document.getElementById('drStartInput')?.value;
-      const eVal = document.getElementById('drEndInput')?.value;
-      if (sVal) {
-        const parsedS = new Date(sVal).getTime();
-        if (!isNaN(parsedS)) customStartMs = parsedS;
-      }
-      if (eVal) {
-        const parsedE = new Date(eVal).getTime();
-        if (!isNaN(parsedE)) customEndMs = parsedE + 59999; // inklusif sampai detik ke-59 menit tsb
-      }
-    }
+    const parseHM = (hmStr, defMin) => {
+      const m = String(hmStr || '').match(/^(\d{1,2}):(\d{2})/);
+      return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : defMin;
+    };
+    const startMinOfDay = parseHM(sTime, 0);
+    const endMinOfDay = parseHM(eTime, 1439);
 
     return aiReportLogs.filter((it) => {
       if (storeF !== 'ALL' && it.store !== storeF) return false;
-      if (typeF !== 'ALL' && it.type !== typeF) return false;
+
+      if (typeF === 'CAT_REPLIED' && it.category !== 'REPLIED') return false;
+      else if (typeF === 'CAT_READ_ONLY' && it.category !== 'READ_ONLY') return false;
+      else if (typeF === 'ERROR' && !['GAGAL_BACA', 'ERROR_API', 'DITAHAN_FILTER', 'GAGAL_KIRIM'].includes(it.type)) return false;
+      else if (!['ALL', 'CAT_REPLIED', 'CAT_READ_ONLY', 'ERROR'].includes(typeF) && it.type !== typeF) return false;
+
+      if (forcePeriod === 'SHIFT_0745') return it.ts >= shiftWin.startMs && it.ts <= shiftWin.endMs;
       if (period === 'SHIFT_0745') return it.ts >= shiftWin.startMs && it.ts <= shiftWin.endMs;
       if (period === 'TODAY') return it.ts >= startToday.getTime();
       if (period === 'YESTERDAY') return it.ts >= startYesterday.getTime() && it.ts < startToday.getTime();
-      if (period === 'CUSTOM') return it.ts >= customStartMs && it.ts <= customEndMs;
+
+      if (period === 'CUSTOM') {
+        const itDate = it.dateKey || getLocalDateKey(new Date(it.ts));
+        if (sDate && itDate < sDate) return false;
+        if (eDate && itDate > eDate) return false;
+
+        if (sDate && eDate && sDate !== eDate) {
+          const minTs = new Date(`${sDate}T${sTime || '00:00'}:00`).getTime();
+          const maxTs = new Date(`${eDate}T${eTime || '23:59'}:59`).getTime();
+          if (!isNaN(minTs) && it.ts < minTs) return false;
+          if (!isNaN(maxTs) && it.ts > maxTs) return false;
+        } else {
+          const dt = new Date(it.ts);
+          const curMin = dt.getHours() * 60 + dt.getMinutes();
+          if (startMinOfDay <= endMinOfDay) {
+            if (curMin < startMinOfDay || curMin > endMinOfDay) return false;
+          } else {
+            if (curMin < startMinOfDay && curMin > endMinOfDay) return false;
+          }
+        }
+        return true;
+      }
       return true;
     });
   }
 
-  function buildDailyReportText(items, titleDateStr = null) {
-    const now = new Date();
-    const dateLabel = titleDateStr || now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-    const timeLabel = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
+  function buildDailyReportText(items) {
+    const readOnly = items.filter((it) => it.category === 'READ_ONLY');
+    const replied = items.filter((it) => it.category !== 'READ_ONLY');
 
-    const counts = { SEND: 0, ESCALATE: 0, KOMPLAIN: 0, SKIP: 0 };
-    const byStore = {};
-    items.forEach((it) => {
-      counts[it.type] = (counts[it.type] || 0) + 1;
-      if (!byStore[it.store]) byStore[it.store] = { total: 0, SEND: 0, ESCALATE: 0, KOMPLAIN: 0, SKIP: 0 };
-      byStore[it.store].total += 1;
-      byStore[it.store][it.type] = (byStore[it.store][it.type] || 0) + 1;
-    });
-
-    const curPeriod = document.getElementById('drPeriodSelect')?.value || 'SHIFT_0745';
-    let periodNote = '';
-    if (curPeriod === 'CUSTOM') {
-      const sVal = (document.getElementById('drStartInput')?.value || '').replace('T', ' ');
-      const eVal = (document.getElementById('drEndInput')?.value || '').replace('T', ' ');
-      periodNote = `Rentang: ${sVal || '-'} s/d ${eVal || '-'} WIB`;
-    }
     const lines = [];
-    lines.push(curPeriod === 'CUSTOM' ? `REPORT CHAT AI (RENTANG MANUAL)` : `RANGKUMAN HARIAN CHAT AI (07:45 WIB)`);
-    lines.push(periodNote || `Tanggal: ${dateLabel} (Dibuat: ${timeLabel} WIB)`);
-    lines.push(`========================================`);
-
     if (items.length === 0) {
-      lines.push(`Belum ada chat yang dibalas AI pada periode ini.`);
+      const now = new Date();
+      lines.push(`REPORT CHAT AI REALTIME`);
+      lines.push(`Tanggal: ${now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} (${getLocalTimeHMS(now)} WIB)`);
+      lines.push(`========================================`);
+      lines.push(`Belum ada chat yang dibaca atau dibalas AI pada filter ini.`);
+      return lines.join('\n');
+    }
+
+    const fmtEntry = (it) => {
+      const storeDisp = getStoreLabel(it.store);
+      const typeLbl = formatReportTypeLabel(it.type);
+      const sumText = it.summary || it.shortDetail || it.buyerMsg || '(tanpa rangkuman)';
+      return `[${storeDisp}] ${it.buyerName} [${typeLbl}] [${it.timeStr}]\n${sumText}`;
+    };
+
+    lines.push(`Dibaca AI:`);
+    if (readOnly.length === 0) {
+      lines.push(`(tidak ada)`);
     } else {
-      items.forEach((it, idx) => {
-        const typeLbl = formatReportTypeLabel(it.type);
-        lines.push(`${idx + 1}. ${it.buyerName} [${it.store}] – ${typeLbl} (${it.timeStr})`);
-        lines.push(`   ${it.shortDetail || '(tanpa detail)'}`);
-        if (it.aiReply && it.type !== 'SKIP') {
-          const rShort = it.aiReply.length > 100 ? (it.aiReply.slice(0, 97) + '...') : it.aiReply;
-          lines.push(`   ↳ AI: ${rShort}`);
-        }
+      readOnly.forEach((it, i) => {
+        if (i > 0) lines.push('');
+        lines.push(fmtEntry(it));
       });
     }
 
-    lines.push(``);
+    lines.push('');
+    lines.push(`Dibaca & Dibalas AI:`);
+    if (replied.length === 0) {
+      lines.push(`(tidak ada)`);
+    } else {
+      replied.forEach((it, i) => {
+        if (i > 0) lines.push('');
+        lines.push(fmtEntry(it));
+      });
+    }
+
+    const cSend = items.filter((x) => x.type === 'SEND').length;
+    const cEsc = items.filter((x) => x.type === 'ESCALATE').length;
+    const cKomp = items.filter((x) => x.type === 'KOMPLAIN').length;
+    const cSkip = readOnly.length;
+
+    lines.push('');
     lines.push(`========================================`);
-    lines.push(`RANGKUMAN TOTAL`);
-    lines.push(`• Total Chat Dibalas AI : ${items.length}`);
-    lines.push(`• Send (Terjawab)       : ${counts.SEND}`);
-    lines.push(`• Escalate (Perlu Admin): ${counts.ESCALATE}`);
-    lines.push(`• Komplain              : ${counts.KOMPLAIN}`);
-    lines.push(`• Skip / Lainnya        : ${counts.SKIP}`);
-
-    const storeKeys = Object.keys(byStore).sort();
-    if (storeKeys.length > 0) {
-      lines.push(``);
-      lines.push(`RINCIAN PER CABANG:`);
-      storeKeys.forEach((st) => {
-        const s = byStore[st];
-        lines.push(`• ${st}: ${s.total} chat (Send: ${s.SEND}, Escalate: ${s.ESCALATE}, Komplain: ${s.KOMPLAIN}${s.SKIP ? `, Skip: ${s.SKIP}` : ''})`);
-      });
-    }
-
-    const needFollowUp = items.filter((it) => it.type === 'ESCALATE' || it.type === 'KOMPLAIN');
-    if (needFollowUp.length > 0) {
-      lines.push(``);
-      lines.push(`PRIORITAS TINDAK LANJUT ADMIN (${needFollowUp.length}):`);
-      needFollowUp.forEach((it, i) => {
-        lines.push(`${i + 1}. [${it.store}] ${it.buyerName} (${formatReportTypeLabel(it.type)}) – ${it.shortDetail}`);
-      });
-    }
-
+    lines.push(`TOTAL: ${items.length} chat | Dibaca Saja: ${cSkip} | Dibalas AI: ${replied.length} (Send: ${cSend}, Escalate: ${cEsc}, Komplain: ${cKomp})`);
     return lines.join('\n');
   }
 
   function updateReportBadge() {
     const badge = document.getElementById('reportCountBadge');
     if (!badge) return;
-    const shiftItems = getFilteredReportItems('SHIFT_0745');
-    if (shiftItems.length > 0) {
+    const cnt = aiReportLogs.length;
+    if (cnt > 0) {
       badge.style.display = 'inline-block';
-      badge.innerText = shiftItems.length;
+      badge.innerText = cnt;
     } else {
       badge.style.display = 'none';
     }
   }
 
   function renderDailyReport() {
+    populateDailyReportStoreFilter();
     const items = getFilteredReportItems();
-    const counts = { SEND: 0, ESCALATE: 0, KOMPLAIN: 0, SKIP: 0 };
-    items.forEach((it) => { counts[it.type] = (counts[it.type] || 0) + 1; });
+    const counts = { SEND: 0, ESCALATE: 0, KOMPLAIN: 0, READ_ONLY: 0 };
+    items.forEach((it) => {
+      if (it.category === 'READ_ONLY') counts.READ_ONLY++;
+      else if (it.type === 'SEND') counts.SEND++;
+      else if (it.type === 'ESCALATE') counts.ESCALATE++;
+      else if (it.type === 'KOMPLAIN') counts.KOMPLAIN++;
+    });
 
     document.getElementById('drStatTotal').innerText = items.length;
     document.getElementById('drStatSend').innerText = counts.SEND;
     document.getElementById('drStatEscalate').innerText = counts.ESCALATE;
     document.getElementById('drStatKomplain').innerText = counts.KOMPLAIN;
-    document.getElementById('drStatSkip').innerText = counts.SKIP;
+    document.getElementById('drStatSkip').innerText = counts.READ_ONLY;
 
-    const todayKey = new Date().toISOString().slice(0, 10);
+    const todayKey = getLocalDateKey();
     const snap = aiReportSnapshots[todayKey];
     const schedEl = document.getElementById('drSchedStatus');
     if (schedEl) {
       schedEl.innerText = snap
-        ? `Rekap 07:45 Hari Ini Tersimpan (${snap.createdAt})`
+        ? `Rekap 07:45 Hari Ini Tersimpan (${snap.createdAt} • ${snap.total} chat)`
         : `Auto-Rekap 07:45 WIB: Aktif`;
     }
 
     const listBox = document.getElementById('drRowsList');
     if (items.length === 0) {
-      listBox.innerHTML = `<div class="ui-empty">Belum ada chat yang dibalas AI pada periode &amp; filter ini.<br>Setiap balasan AI otomatis tercatat di sini dan dirangkum setiap jam <b>07:45 WIB</b>.</div>`;
+      listBox.innerHTML = `<div class="ui-empty">Belum ada chat yang dibaca atau dibalas AI pada filter ini.<br>Setiap chat yang dibuka/dibaca maupun dibalas AI otomatis tersimpan <b>realtime</b> di sini.</div>`;
     } else {
       listBox.innerHTML = items.map((it, idx) => {
         const color = getStoreColor(it.store);
         const typeCls = String(it.type || 'SEND').toLowerCase();
         const typeLbl = formatReportTypeLabel(it.type);
+        const catCls = it.category === 'READ_ONLY' ? 'read_only' : 'replied';
+        const catLbl = it.category === 'READ_ONLY' ? 'Dibaca AI' : 'Dibaca & Dibalas';
         const avatarHtml = it.avatar ? `<img src="${esc(it.avatar)}" alt="">` : esc((it.buyerName || '?').charAt(0).toUpperCase());
         return `
           <div class="dr-row" data-open-store="${esc(it.store)}" data-open-buyer="${esc(it.buyerName)}" data-switch-chat="1">
@@ -8855,15 +9425,19 @@
               <div class="uc-avatar" style="width:36px; height:36px;">${avatarHtml}</div>
               <div class="dr-info">
                 <div class="dr-info-top">
-                  <span class="uc-store-tag" style="background:${color};">${esc(it.store)}</span>
+                  <span class="uc-store-tag" style="background:${color};">${esc(getStoreLabel(it.store))}</span>
                   <span class="dr-buyer">${esc(it.buyerName)}</span>
-                  <span class="dr-time">${esc(it.dateKey ? it.dateKey + " " : "")}${esc(it.timeStr)}</span>
+                  <span class="dr-cat-badge ${catCls}">${catLbl}</span>
+                  <span class="dr-time">${esc(it.dateKey || '')} ${esc(it.timeStr)}</span>
                 </div>
-                <div class="dr-detail">${esc(it.shortDetail || '(tanpa teks)')}</div>
-                ${it.aiReply ? `<div class="dr-reply-preview">AI: ${esc(it.aiReply)}</div>` : ''}
+                <div class="dr-detail">${esc(it.summary || it.shortDetail || '(tanpa rangkuman)')}</div>
+                ${it.aiReply ? `<div class="dr-reply-preview">Balasan AI: ${esc(it.aiReply)}</div>` : ''}
               </div>
             </div>
-            <span class="dr-type-pill ${typeCls}">${esc(typeLbl)}</span>
+            <div class="dr-row-right">
+              <span class="dr-type-pill ${typeCls}">${esc(typeLbl)}</span>
+              <button type="button" class="dr-del-btn" title="Hapus / Discard selamanya" onclick="deleteDailyReportEntry(event, '${esc(it.id)}')">🗑️ Hapus</button>
+            </div>
           </div>
         `;
       }).join('');
@@ -8876,13 +9450,13 @@
 
   function generateDailyReportSnapshot(manual = false) {
     const now = new Date();
-    const todayKey = now.toISOString().slice(0, 10);
+    const todayKey = getLocalDateKey(now);
     const items = getFilteredReportItems('SHIFT_0745');
     const text = buildDailyReportText(items);
 
     aiReportSnapshots[todayKey] = {
       dateKey: todayKey,
-      createdAt: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }),
+      createdAt: getLocalTimeHMS(now),
       total: items.length,
       text
     };
@@ -8899,7 +9473,7 @@
   function checkDaily0745Schedule() {
     if (!isFeatureVisible('REPORT')) return;
     const now = new Date();
-    const todayKey = now.toISOString().slice(0, 10);
+    const todayKey = getLocalDateKey(now);
     if (aiReportSnapshots[todayKey]) return;
     const mins = now.getHours() * 60 + now.getMinutes();
     if (mins >= 7 * 60 + 45) {
@@ -8924,10 +9498,15 @@
       return;
     }
     const rows = [
-      ['No', 'Tanggal', 'Jam', 'Cabang', 'Nama Pembeli', 'Tipe', 'Detail Pesan Pembeli', 'Balasan AI']
+      ['No', 'Tanggal', 'Jam', 'Kategori', 'Cabang', 'Nama Pembeli', 'Tipe', 'Rangkuman AI', 'Pesan Pembeli', 'Balasan AI']
     ];
     items.forEach((it, idx) => {
-      rows.push([idx + 1, it.dateKey, it.timeStr, it.store, it.buyerName, formatReportTypeLabel(it.type), it.buyerMsg, it.aiReply]);
+      rows.push([
+        idx + 1, it.dateKey, it.timeStr,
+        it.category === 'READ_ONLY' ? 'Dibaca AI' : 'Dibaca & Dibalas AI',
+        getStoreLabel(it.store), it.buyerName, formatReportTypeLabel(it.type),
+        it.summary || it.shortDetail, it.buyerMsg, it.aiReply
+      ]);
     });
     downloadCsvRows(rows, `Report_Harian_AI_${dateTag}.csv`);
     showToast(`Export CSV Report Harian (${items.length} chat) dimulai.`);
@@ -9482,7 +10061,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.7', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.8', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -9824,6 +10403,9 @@
     });
   }
 
+  applyNotificationKillSwitchToRenderer();
+  populateDailyReportStoreFilter();
+  updateReportBadge();
   syncAppVersionUi();
 
   // Untuk laptop yg masih pakai .exe v1.8.3 / v1.8.4, aktifkan pengecekan berkala di renderer agar notif slide-in tetap muncul real-time
@@ -10150,9 +10732,10 @@
 
     selectStore(code, tab);
 
-    // Tunggu dom-ready + did-finish-load (hingga 7.5 dtk untuk tab baru agar telemetry SPA & TikTok lengkap)
-    const maxWait = existedBefore ? 500 : 7500;
+    // Tunggu dom-ready + did-finish-load (untuk TikTok, fast-ready 1.8 dtk pasca dom-ready agar tidak tersandera beacon)
+    const maxWait = existedBefore ? 500 : 6500;
     let finishedLoad = existedBefore && Boolean(rec?.ready);
+    let readyAt = (rec && rec.ready) ? Date.now() : 0;
     const onFinish = () => { finishedLoad = true; };
     if (!finishedLoad && rec?.webview) {
       try { rec.webview.addEventListener('did-finish-load', onFinish, { once: true }); } catch (_) {}
@@ -10161,7 +10744,9 @@
     const waitStart = Date.now();
     while (Date.now() - waitStart < maxWait) {
       if (_stAborted) break;
+      if (rec && rec.ready && !readyAt) readyAt = Date.now();
       if (rec && rec.ready && finishedLoad) break;
+      if (platform === 'TIKTOK' && readyAt && (Date.now() - readyAt >= 1800)) break;
       await sleepMs(150);
     }
     if (!existedBefore && rec && rec.ready && !_stAborted) {
@@ -10289,7 +10874,7 @@
           const title = (document.title || '').slice(0, 70);
           const urlNow = window.location.href || '';
 
-          const isLoginText = /(login|log in|masuk ke|sign in|scan qr|pindai kode|nomor telepon|kata sandi)/i.test(textSnippet + ' ' + title);
+          const isLoginText = /(login|log in|masuk ke|sign in|scan qr|pindai kode|nomor telepon|kata sandi|登录过期|请重新登录|session expired)/i.test(textSnippet + ' ' + title);
           const isCaptcha = /(captcha|verify to continue|puzzle|verifikasi keamanan)/i.test(rawText.slice(0, 500));
           const is404 = /(404|page not found|halaman tidak ditemukan|not found)/i.test(title + ' ' + textSnippet);
 
@@ -11294,6 +11879,15 @@
           await sleepMs(140);
           const vis = _stIsElementVisible('unifiedInboxCol');
 
+          await _stTestControl('Chat', 'Filter Platform Unified Chat (Shopee -> Tokped/TT -> Semua)', () => {
+            document.getElementById('uiPfShopee')?.click();
+            const m1 = unifiedChatPlatformFilter;
+            document.getElementById('uiPfTiktok')?.click();
+            const m2 = unifiedChatPlatformFilter;
+            document.getElementById('uiPfAll')?.click();
+            return { m1, m2, end: unifiedChatPlatformFilter };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: res && res.m1 === 'SHOPEE' && res.m2 === 'TIKTOK' && res.end === 'ALL', info: `${res?.m1}->${res?.m2}->${res?.end}` });
+
           await _stTestControl('Chat', 'Input Pencarian Chat (#unifiedSearch)', () => {
             const inp = document.getElementById('unifiedSearch'); if (!inp) return '__NOT_FOUND__';
             inp.value = 'zz_probe_query'; inp.dispatchEvent(new Event('input'));
@@ -11474,37 +12068,62 @@
           await sleepMs(140);
           const vis = _stIsElementVisible('dailyReportView');
 
-          await _stTestControl('Report Harian', 'Periode: Rentang Manual (CUSTOM)', () => {
-            const s = document.getElementById('drPeriodSelect'); if (!s) return '__NOT_FOUND__';
-            s.value = 'CUSTOM'; s.dispatchEvent(new Event('change'));
-          }, () => document.getElementById('drCustomRangeBar')?.classList.contains('show'));
+          const origReportsBackup = [...aiReportLogs];
+          const d1Id = `st_probe_1_${Date.now()}`;
+          const d2Id = `st_probe_2_${Date.now()}`;
+          aiReportLogs.unshift(
+            { id: d1Id, ts: Date.now(), dateKey: getLocalDateKey(), timeStr: getLocalTimeHMS(), store: 'BOS', buyerName: 'ProbeBuyer1', avatar: '', category: 'READ_ONLY', type: 'SKIP', buyerMsg: 'oke makasih', summary: 'Pesan penutup singkat', shortDetail: 'Pesan penutup singkat', aiReply: '' },
+            { id: d2Id, ts: Date.now(), dateKey: getLocalDateKey(), timeStr: getLocalTimeHMS(), store: 'CSB', buyerName: 'ProbeBuyer2', avatar: '', category: 'REPLIED', type: 'SEND', buyerMsg: 'ready kak?', summary: 'Tanya ketersediaan produk', shortDetail: 'Tanya ketersediaan produk', aiReply: 'Ready kak' }
+          );
+          renderDailyReport();
 
-          await _stTestControl('Report Harian', 'Tombol 🔍 Tarik Report', () => document.querySelector('#drCustomRangeBar button')?.click(),
-            (phase) => phase === 'before' ? 'init' : { ok: (document.getElementById('drTextPreview')?.value || '').length > 10, info: `Preview=${(document.getElementById('drTextPreview')?.value || '').length} char` });
+          await _stTestControl('Report Harian', 'Filter A & B: Tanggal & Jam (#drStartDate/#drStartTime)', () => {
+            const sd = document.getElementById('drStartDate');
+            const ed = document.getElementById('drEndDate');
+            const st = document.getElementById('drStartTime');
+            const et = document.getElementById('drEndTime');
+            if (!sd || !ed || !st || !et) return '__NOT_FOUND__';
+            sd.value = getLocalDateKey(); ed.value = getLocalDateKey();
+            st.value = '00:00'; et.value = '23:59';
+            onDrManualDateTimeInput();
+            const txt = document.getElementById('drTextPreview')?.value || '';
+            return { hasRead: txt.includes('Dibaca AI:'), hasRep: txt.includes('Dibaca & Dibalas AI:'), len: txt.length };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.hasRead && res.hasRep), info: `Format Dibaca/Dibalas=${res?.hasRead}/${res?.hasRep} (${res?.len}ch)` });
 
-          await _stTestControl('Report Harian', 'Dropdown Filter Cabang (#drStoreFilter)', () => {
-            const s = document.getElementById('drStoreFilter'); if (!s || s.options.length < 2) return '__NOT_FOUND__';
+          await _stTestControl('Report Harian', 'Filter C: Dropdown Toko Dinamis (Hanya Toko Ada di Report)', () => {
+            const s = document.getElementById('drStoreFilter'); if (!s) return '__NOT_FOUND__';
+            const optCount = s.options.length;
             s.selectedIndex = 1; s.dispatchEvent(new Event('change'));
-          }, () => document.getElementById('drStoreFilter')?.value);
-          if (document.getElementById('drStoreFilter')) { document.getElementById('drStoreFilter').value = 'ALL'; renderDailyReport(); }
-
-          await _stTestControl('Report Harian', 'Dropdown Tipe Filter (ESCALATE -> ALL + Cek Tengah)', () => {
-            const s = document.getElementById('drTypeFilter'); if (!s) return '__NOT_FOUND__';
-            s.value = 'ESCALATE'; s.dispatchEvent(new Event('change'));
-            const midVal = s.value;
-            const midPreview = (document.getElementById('drTextPreview')?.value || '').length;
+            const selVal = s.value;
             s.value = 'ALL'; s.dispatchEvent(new Event('change'));
-            return { midVal, midPreview, endVal: s.value };
-          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: res && res.midVal === 'ESCALATE' && res.endVal === 'ALL' && res.midPreview > 0, info: `mid=${res?.midVal} (${res?.midPreview}ch) -> ${res?.endVal}` });
+            return { optCount, selVal };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.optCount >= 3 && res.selVal !== 'ALL'), info: `opts=${res?.optCount} (dinamis), pilih=${res?.selVal}` });
 
-          await _stTestControl('Report Harian', 'Tombol ↻ Buat Rangkuman', () => document.querySelector('#dailyReportView .dr-actions .dr-btn-primary')?.click(),
-            (phase) => phase === 'before' ? 'init' : { ok: (document.getElementById('drTextPreview')?.value || '').length > 10, info: 'Snapshot rangkuman dibuat' });
+          await _stTestControl('Report Harian', 'Filter D: Dropdown Tipe (CAT_READ_ONLY -> SEND -> ALL)', () => {
+            const s = document.getElementById('drTypeFilter'); if (!s) return '__NOT_FOUND__';
+            s.value = 'CAT_READ_ONLY'; s.dispatchEvent(new Event('change'));
+            const c1 = document.querySelectorAll('#drRowsList .dr-row').length;
+            s.value = 'SEND'; s.dispatchEvent(new Event('change'));
+            const c2 = document.querySelectorAll('#drRowsList .dr-row').length;
+            s.value = 'ALL'; s.dispatchEvent(new Event('change'));
+            return { c1, c2 };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.c1 >= 1 && res.c2 >= 1), info: `readOnly=${res?.c1}, send=${res?.c2}` });
 
-          await _stTestControl('Report Harian', 'Tombol 📋 Salin Teks', () => copyDailyReportText(),
-            (phase) => phase === 'before' ? 'init' : { ok: true, info: 'Salin teks dipanggil' }, 50, true);
+          await _stTestControl('Report Harian', 'Tombol 🗑️ Hapus / Discard Permanen per Item', () => {
+            const beforeLen = aiReportLogs.length;
+            deleteDailyReportEntry(null, d1Id);
+            return { beforeLen, afterLen: aiReportLogs.length };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.afterLen === res.beforeLen - 1), info: `rows: ${res?.beforeLen}->${res?.afterLen}` });
 
-          const ps = document.getElementById('drPeriodSelect');
-          if (ps) { ps.value = 'SHIFT_0745'; onDrPeriodChange(); }
+          await _stTestControl('Report Harian', 'Tombol ↻ Buat Rangkuman & Salin Teks', () => {
+            document.querySelector('#dailyReportView .dr-actions .dr-btn-primary')?.click();
+            copyDailyReportText();
+            return (document.getElementById('drTextPreview')?.value || '').length;
+          }, (phase, _b, len) => phase === 'before' ? 'init' : { ok: len > 20, info: `Preview=${len} char` }, 50, true);
+
+          aiReportLogs = origReportsBackup;
+          saveAiReportLogs();
+          resetDailyReportFilters();
           _stSummarizePageControls('Alat Lokal', 'Report Harian AI', cStart, vis, '', t0);
         }
       }
@@ -11750,8 +12369,8 @@
       renderAiSidePanel();
       setSidebarPlatformFilter(origState.sidebarPlatformFilter);
       soundEnabled = origState.soundEnabled;
-      const sBtn = document.getElementById('btnSoundToggle');
-      if (sBtn) { sBtn.classList.toggle('on', soundEnabled); sBtn.innerText = soundEnabled ? '🔔 ON' : '🔕 OFF'; }
+      try { localStorage.setItem(STORAGE_NOTIF_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
+      applyNotificationKillSwitchToRenderer();
       showUnifiedAiLogPanel = origState.showUnifiedAiLogPanel;
       aiAutoFocusEnabled = origState.aiAutoFocusEnabled;
       showNativeListInUnified = origState.showNativeListInUnified;
