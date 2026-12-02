@@ -1,9 +1,9 @@
 {
-  "version": "2.9.10",
+  "version": "2.9.11",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "6a0ab6da093d9cdf7e36ce7c0e389715343955509f5662bfccb0162302995750",
-  "notes": "v2.9.10: (1) Perbaikan total tandai 'Belum Dibaca' (bulat merah tanpa angka, anti-loop) pada chat Shopee yang di-SKIP/tidak dibalas menggunakan React Fiber hover + unhide list sementara + native Electron click + matcher class obfuscated; (2) Auto-refresh webchat setelah AI selesai membaca/SKIP/non-teks/error (sama seperti setelah membalas) + auto-scroll ke pesan paling bawah sebelum membaca; (3) Memori tab terakhir per lapak (jika terakhir buka Chat lalu pindah ke lapak/menu lain dan kembali, tetap di Chat, tidak loncat ke Pesanan).",
-  "releasedAt": "02 Des 2026 12:10 WIB",
+  "sha256": "d3d03e2a213d00d3dcc8613fd46bf7a283e1add3c595dd5f110da1532782c3ea",
+  "notes": "v2.9.11: Revisi Report Harian AI \u2014 (1) Pengelompokan 1 baris unik per pembeli per toko (mis. techpark81 hanya muncul 1x) lengkap dengan accordion expand/collapse untuk melihat seluruh riwayat percakapan kronologis; (2) Tombol '\u2728 Generate Laporan' di panel kanan menggunakan Gemini API yang sama untuk merangkum utuh setiap percakapan yang dibalas AI; (3) Tombol '\ud83e\uddf9 Reset Log Laporan' di panel kanan untuk mengosongkan seluruh log laporan.",
+  "releasedAt": "02 Des 2026 12:30 WIB",
   "installerUrl": ""
 }

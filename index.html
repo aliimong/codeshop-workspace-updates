@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.10</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.11</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -793,15 +793,104 @@
   .dr-type-pill.komplain { background: #dc2626; color: #ffffff; }
   .dr-type-pill.skip { background: #64748b; color: #ffffff; }
 
+  /* v2.9.11: Grouped Buyer Row + Expandable Conversation Accordion */
+  .dr-group-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 9px;
+    overflow: hidden; transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .dr-group-card.expanded {
+    border-color: #fdba74; box-shadow: 0 3px 10px rgba(194, 65, 12, 0.08);
+  }
+  .dr-group-card .dr-row {
+    border: none; border-radius: 0;
+  }
+  .dr-turn-badge {
+    font-size: 10.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 99px;
+    background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+  }
+  .dr-ai-badge {
+    font-size: 9.8px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px;
+    background: #e0f2fe; color: #0369a1;
+  }
+  .dr-expand-chevron {
+    font-size: 11px; font-weight: 800; color: #64748b; padding: 3px 6px;
+    border-radius: 5px; background: #f8fafc; border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .dr-group-card.expanded .dr-expand-chevron {
+    background: #fff7ed; color: #c2410c; border-color: #fdba74;
+  }
+  .dr-convo-panel {
+    display: none; border-top: 1px solid var(--border-soft);
+    background: #f8fafc; padding: 10px 14px 12px;
+    flex-direction: column; gap: 8px;
+  }
+  .dr-group-card.expanded .dr-convo-panel { display: flex; }
+  .dr-convo-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1;
+    font-size: 11.4px; color: #475569;
+  }
+  .dr-convo-turns {
+    display: flex; flex-direction: column; gap: 7px; max-height: 360px; overflow-y: auto;
+    padding-right: 2px;
+  }
+  .dr-turn-box {
+    background: #ffffff; border: 1px solid var(--border-soft); border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 11.8px;
+  }
+  .dr-turn-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 10.6px; color: #64748b;
+  }
+  .dr-turn-bubble {
+    padding: 6px 9px; border-radius: 7px; line-height: 1.42; word-break: break-word;
+    white-space: pre-wrap;
+  }
+  .dr-turn-bubble.buyer {
+    background: #f1f5f9; color: #0f172a; border-left: 3px solid #64748b;
+  }
+  .dr-turn-bubble.ai {
+    background: #f0fdf4; color: #064e3b; border-left: 3px solid #16a34a;
+  }
+  .dr-turn-bubble.note {
+    background: #fffbeb; color: #92400e; border-left: 3px solid #f59e0b;
+  }
+  .dr-turn-del {
+    border: none; background: transparent; color: #94a3b8; font-size: 11px;
+    cursor: pointer; padding: 0 4px;
+  }
+  .dr-turn-del:hover { color: #dc2626; }
+
   .dr-text-col {
-    width: 410px; flex-shrink: 0; border-left: 1px solid var(--border);
+    width: 440px; flex-shrink: 0; border-left: 1px solid var(--border);
     background: #fff; display: flex; flex-direction: column; min-height: 0;
   }
   .dr-text-head {
     padding: 9px 12px; border-bottom: 1px solid var(--border-soft);
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; flex-direction: column; gap: 7px;
     font-size: 12px; font-weight: 800; color: #334155;
   }
+  .dr-text-head-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .dr-text-btn-group {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .dr-btn-ai-gen {
+    border: 1px solid #0284c7; background: linear-gradient(135deg, #0284c7, #06b6d4); color: #fff;
+    padding: 5px 11px; border-radius: 6px; font-size: 11.4px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: 0 1px 4px rgba(2, 132, 199, 0.25);
+  }
+  .dr-btn-ai-gen:hover:not(:disabled) { filter: brightness(0.95); }
+  .dr-btn-ai-gen:disabled { opacity: 0.6; cursor: wait; }
+  .dr-btn-reset-log {
+    border: 1px solid #fecaca; background: #fff5f5; color: #dc2626;
+    padding: 5px 10px; border-radius: 6px; font-size: 11.4px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .dr-btn-reset-log:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
   #drTextPreview {
     flex: 1; width: 100%; border: none; outline: none; resize: none;
     padding: 12px; font-family: "Consolas", "SFMono-Regular", monospace;
@@ -1899,7 +1988,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.10</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.11</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2533,8 +2622,14 @@
         <div id="drRowsList" class="dr-list-col"></div>
         <div class="dr-text-col">
           <div class="dr-text-head">
-            <span>Format Rangkuman Siap Kirim</span>
-            <button class="sa-btn-sec" style="padding:2px 8px; font-size:11px;" onclick="copyDailyReportText()">Salin</button>
+            <div class="dr-text-head-row">
+              <span>Format Rangkuman Siap Kirim</span>
+              <button class="sa-btn-sec" style="padding:3px 9px; font-size:11px;" onclick="copyDailyReportText()">📋 Salin</button>
+            </div>
+            <div class="dr-text-btn-group">
+              <button type="button" id="drBtnGenerateAi" class="dr-btn-ai-gen" onclick="generateAiDailyReportSummary()" title="Gunakan AI Gemini (API yang sama) untuk merangkum setiap percakapan yang dibalas AI menjadi 1 ringkasan utuh per pembeli">✨ Generate Laporan</button>
+              <button type="button" id="drBtnResetLog" class="dr-btn-reset-log" onclick="resetAllDailyReportLogs()" title="Hapus & reset seluruh Log Laporan Harian AI secara permanen">🧹 Reset Log Laporan</button>
+            </div>
           </div>
           <textarea id="drTextPreview" readonly></textarea>
         </div>
@@ -2655,7 +2750,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.10</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.11</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2749,7 +2844,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.10</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.11</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -10072,6 +10167,7 @@
      =========================================================== */
   const STORAGE_AI_REPORT_LOG_KEY = 'CODESHOP_AI_DAILY_REPORT_LOG_V1';
   const STORAGE_AI_REPORT_SNAP_KEY = 'CODESHOP_AI_DAILY_REPORT_SNAP_V1';
+  const STORAGE_AI_REPORT_GROUP_SUM_KEY = 'CODESHOP_AI_DAILY_GROUP_SUM_V1';
 
   function getLocalDateKey(d = new Date()) {
     const pad = (n) => String(n).padStart(2, '0');
@@ -10115,6 +10211,20 @@
       return saved && typeof saved === 'object' ? saved : {};
     } catch { return {}; }
   })();
+
+  // v2.9.11: Cache rangkuman AI per pembeli (hasil tombol "✨ Generate Laporan") + state accordion expand
+  let aiDailyGroupSummaries = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_AI_REPORT_GROUP_SUM_KEY) || '{}');
+      return saved && typeof saved === 'object' ? saved : {};
+    } catch { return {}; }
+  })();
+  let drExpandedGroups = new Set();
+  let drAiGenerating = false;
+
+  function saveAiDailyGroupSummaries() {
+    try { localStorage.setItem(STORAGE_AI_REPORT_GROUP_SUM_KEY, JSON.stringify(aiDailyGroupSummaries)); } catch (_) {}
+  }
 
   function saveAiReportLogs() {
     const trimmed = aiReportLogs.slice(0, 1500);
@@ -10160,19 +10270,86 @@
     return 'Send';
   }
 
-  // Filter C: Dropdown toko HANYA berisi toko yang sudah pernah dibaca/dibalas AI
+  function getDrGroupKey(store, buyerName) {
+    return `${String(store || '').trim()}::${String(buyerName || '').trim().toLowerCase()}`;
+  }
+
+  // v2.9.11: Gabungkan log per (store + buyerName) sehingga 1 pembeli (mis. techpark81) HANYA muncul 1 kali!
+  function groupDailyReportByBuyer(items) {
+    const map = new Map();
+    for (const it of items) {
+      const gKey = getDrGroupKey(it.store, it.buyerName);
+      if (!map.has(gKey)) {
+        map.set(gKey, {
+          groupKey: gKey,
+          store: it.store,
+          buyerName: it.buyerName,
+          avatar: it.avatar || '',
+          entries: []
+        });
+      }
+      const g = map.get(gKey);
+      if (!g.avatar && it.avatar) g.avatar = it.avatar;
+      g.entries.push(it);
+    }
+
+    const groups = Array.from(map.values()).map((g) => {
+      // Urutkan kronologis dari terlama -> terbaru di dalam accordion percakapan
+      g.entries.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const latest = g.entries[g.entries.length - 1];
+      const first = g.entries[0];
+      const repliedEntries = g.entries.filter((e) => e.category !== 'READ_ONLY');
+      const readOnlyEntries = g.entries.filter((e) => e.category === 'READ_ONLY');
+
+      let dominantType = latest.type || 'SEND';
+      if (repliedEntries.some((e) => e.type === 'KOMPLAIN')) dominantType = 'KOMPLAIN';
+      else if (repliedEntries.some((e) => e.type === 'ESCALATE')) dominantType = 'ESCALATE';
+      else if (repliedEntries.length > 0) dominantType = 'SEND';
+
+      const category = repliedEntries.length > 0 ? 'REPLIED' : 'READ_ONLY';
+      const sig = g.entries.map((e) => e.id).join('|');
+      const cachedAi = aiDailyGroupSummaries[g.groupKey];
+      const aiSummary = (cachedAi && cachedAi.sig === sig && cachedAi.summary) ? cachedAi.summary : '';
+
+      return {
+        ...g,
+        sig,
+        first,
+        latest,
+        repliedCount: repliedEntries.length,
+        readOnlyCount: readOnlyEntries.length,
+        category,
+        dominantType,
+        aiSummary
+      };
+    });
+
+    // Urutkan daftar pembeli berdasarkan interaksi terbaru paling atas
+    groups.sort((a, b) => (b.latest?.ts || 0) - (a.latest?.ts || 0));
+    return groups;
+  }
+
+  function toggleDrGroupExpand(groupKey) {
+    if (!groupKey) return;
+    if (drExpandedGroups.has(groupKey)) drExpandedGroups.delete(groupKey);
+    else drExpandedGroups.add(groupKey);
+    renderDailyReport();
+  }
+
+  // Filter C: Dropdown toko HANYA berisi toko yang sudah pernah dibaca/dibalas AI (menghitung pembeli unik per toko)
   function populateDailyReportStoreFilter() {
     const sel = document.getElementById('drStoreFilter');
     if (!sel) return;
     const prevVal = sel.value || 'ALL';
-    const counts = {};
+    const buyerSets = {};
     aiReportLogs.forEach((it) => {
       if (!it.store) return;
-      counts[it.store] = (counts[it.store] || 0) + 1;
+      if (!buyerSets[it.store]) buyerSets[it.store] = new Set();
+      buyerSets[it.store].add(String(it.buyerName || '').trim().toLowerCase());
     });
-    const usedStores = Object.keys(counts).sort();
+    const usedStores = Object.keys(buyerSets).sort();
     sel.innerHTML = `<option value="ALL">Semua Toko (${usedStores.length})</option>` +
-      usedStores.map((code) => `<option value="${esc(code)}">${esc(getStoreLabel(code))} (${counts[code]})</option>`).join('');
+      usedStores.map((code) => `<option value="${esc(code)}">${esc(getStoreLabel(code))} (${buyerSets[code].size})</option>`).join('');
     if (prevVal !== 'ALL' && usedStores.includes(prevVal)) sel.value = prevVal;
     else sel.value = 'ALL';
   }
@@ -10218,6 +10395,12 @@
 
     aiReportLogs.unshift(entry);
     if (aiReportLogs.length > 1500) aiReportLogs.length = 1500;
+    // Invalidate cache rangkuman AI utk buyer ini karena ada pesan baru
+    const gKey = getDrGroupKey(store, buyerName);
+    if (aiDailyGroupSummaries[gKey]) {
+      delete aiDailyGroupSummaries[gKey];
+      saveAiDailyGroupSummaries();
+    }
     saveAiReportLogs();
     if (activeTab === 'REPORT') renderDailyReport();
     return type;
@@ -10228,9 +10411,32 @@
     const idx = aiReportLogs.findIndex((it) => it.id === entryId);
     if (idx === -1) return;
     const removed = aiReportLogs.splice(idx, 1)[0];
+    const gKey = getDrGroupKey(removed.store, removed.buyerName);
+    if (aiDailyGroupSummaries[gKey]) {
+      delete aiDailyGroupSummaries[gKey];
+      saveAiDailyGroupSummaries();
+    }
     saveAiReportLogs();
     renderDailyReport();
     showToast(`Report [${getStoreLabel(removed.store)}] ${removed.buyerName} dihapus permanen.`);
+  }
+
+  function deleteDailyReportGroup(e, groupKey) {
+    if (e) e.stopPropagation();
+    const items = getFilteredReportItems();
+    const targets = items.filter((it) => getDrGroupKey(it.store, it.buyerName) === groupKey);
+    if (!targets.length) return;
+    const sample = targets[0];
+    const idSet = new Set(targets.map((x) => x.id));
+    aiReportLogs = aiReportLogs.filter((x) => !idSet.has(x.id));
+    drExpandedGroups.delete(groupKey);
+    if (aiDailyGroupSummaries[groupKey]) {
+      delete aiDailyGroupSummaries[groupKey];
+      saveAiDailyGroupSummaries();
+    }
+    saveAiReportLogs();
+    renderDailyReport();
+    showToast(`Report [${getStoreLabel(sample.store)}] ${sample.buyerName} (${targets.length} pesan) dihapus permanen.`);
   }
 
   function clearFilteredDailyReports() {
@@ -10239,18 +10445,215 @@
       showToast('Tidak ada item report yang tampil untuk dihapus.');
       return;
     }
+    const groups = groupDailyReportByBuyer(items);
     openConfirmModal(
       'Hapus Permanen Report AI',
-      `Hapus permanen ${items.length} data report yang sedang tampil pada filter ini? Data yang dihapus tidak bisa dikembalikan.`,
-      `Ya, Hapus (${items.length})`,
+      `Hapus permanen ${groups.length} percakapan pembeli (${items.length} pesan) yang sedang tampil pada filter ini? Data yang dihapus tidak bisa dikembalikan.`,
+      `Ya, Hapus (${groups.length})`,
       () => {
         const idSet = new Set(items.map((x) => x.id));
         aiReportLogs = aiReportLogs.filter((x) => !idSet.has(x.id));
+        groups.forEach((g) => {
+          drExpandedGroups.delete(g.groupKey);
+          delete aiDailyGroupSummaries[g.groupKey];
+        });
+        saveAiDailyGroupSummaries();
         saveAiReportLogs();
         renderDailyReport();
-        showToast(`${items.length} data report berhasil dihapus permanen.`);
+        showToast(`${groups.length} percakapan (${items.length} pesan) berhasil dihapus permanen.`);
       }
     );
+  }
+
+  // v2.9.11: Tombol "🧹 Reset Log Laporan" di panel kanan — bersihkan seluruh log & rangkuman AI
+  function resetAllDailyReportLogs() {
+    if (aiReportLogs.length === 0 && Object.keys(aiDailyGroupSummaries).length === 0) {
+      showToast('Log Laporan sudah kosong.');
+      return;
+    }
+    const totalBuyer = groupDailyReportByBuyer(aiReportLogs).length;
+    openConfirmModal(
+      'Reset Log Laporan Harian',
+      `Kosongkan seluruh Log Laporan Harian AI (${totalBuyer} pembeli / ${aiReportLogs.length} interaksi) beserta hasil Generate Laporan AI? Tindakan ini tidak bisa dibatalkan.`,
+      'Ya, Reset Semua Log',
+      () => {
+        aiReportLogs = [];
+        aiDailyGroupSummaries = {};
+        drExpandedGroups.clear();
+        const todayKey = getLocalDateKey();
+        if (aiReportSnapshots[todayKey]) delete aiReportSnapshots[todayKey];
+        saveAiDailyGroupSummaries();
+        saveAiReportSnapshots();
+        saveAiReportLogs();
+        renderDailyReport();
+        showToast('🧹 Seluruh Log Laporan Harian AI berhasil di-reset.');
+      }
+    );
+  }
+
+  // v2.9.11: Helper Gemini REST API (API Key Utama + Failover Cadangan + Model yang SAMA) khusus untuk Generate Laporan AI
+  async function callGeminiReportSummarizerApi(promptText) {
+    const keys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
+    if (keys.length === 0) throw new Error('API Key Google AI Studio belum diisi di tab AI Gemini.');
+
+    const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
+    const sysInstruction = [
+      'Kamu adalah asisten supervisor CS e-commerce yang membuat laporan rangkuman harian percakapan pembeli.',
+      'Tugasmu: baca seluruh rangkaian percakapan (multi-pesan) setiap pembeli yang sudah dibalas AI, lalu rangkum setiap pembeli menjadi SATU ringkasan yang padat, jelas, natural, dan akurat dalam Bahasa Indonesia (1-2 kalimat, maks 220 karakter).',
+      'Fokus pada: apa produk/kendala yang ditanyakan pembeli, solusi/rekomendasi yang diberikan AI, dan apakah masih perlu tindak lanjut admin.',
+      'WAJIB balas HANYA dalam format JSON valid berbentuk array objek:',
+      '[{"key": "groupKey persis seperti input", "summary": "rangkuman 1-2 kalimat utuh"}]',
+      'JANGAN tambahkan teks lain di luar JSON.'
+    ].join('\n');
+
+    const payload = {
+      system_instruction: { parts: [{ text: sysInstruction }] },
+      contents: [{ role: 'user', parts: [{ text: promptText }] }],
+      generationConfig: {
+        temperature: 0.2,
+        responseMimeType: 'application/json'
+      }
+    };
+
+    let lastErr = null;
+    for (let kIdx = 0; kIdx < keys.length; kIdx++) {
+      const apiKey = keys[kIdx];
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const res = await httpsPostJsonClient(endpoint, payload, 50000);
+        if (res.statusCode === 200) {
+          const parsed = JSON.parse(res.raw);
+          const parts = parsed?.candidates?.[0]?.content?.parts || [];
+          const textOut = parts.map((p) => p.text || '').join('').trim();
+          if (!textOut) throw new Error('Respon Gemini API kosong.');
+          const cleanStr = textOut.replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\x60{3}$/i, '').trim();
+          let arr = null;
+          try {
+            arr = JSON.parse(cleanStr);
+          } catch (_) {
+            const m = cleanStr.match(/\[[\s\S]*\]/);
+            if (m) arr = JSON.parse(m[0]);
+          }
+          if (!Array.isArray(arr)) throw new Error('Format JSON rangkuman dari AI tidak valid.');
+          return arr;
+        }
+        let errMsg = `HTTP ${res.statusCode}`;
+        try {
+          const errObj = JSON.parse(res.raw);
+          if (errObj?.error?.message) errMsg += `: ${errObj.error.message}`;
+        } catch (_) {}
+        lastErr = new Error(errMsg);
+        if (res.statusCode === 429 || res.statusCode === 503) {
+          if (kIdx + 1 < keys.length) break;
+          if (attempt === 0) { await sleepMs(5000); continue; }
+        }
+        break;
+      }
+    }
+    throw lastErr || new Error('Gagal menghubungi Gemini API.');
+  }
+
+  // v2.9.11: Tombol "✨ Generate Laporan" di panel kanan — merangkum setiap percakapan terbalas AI menggunakan Gemini API
+  async function generateAiDailyReportSummary() {
+    if (drAiGenerating) return;
+    const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
+    const repliedGroups = groups.filter((g) => g.category === 'REPLIED');
+
+    if (groups.length === 0) {
+      showToast('Belum ada data percakapan pada filter ini untuk dirangkum.');
+      return;
+    }
+    if (repliedGroups.length === 0) {
+      const previewEl = document.getElementById('drTextPreview');
+      if (previewEl) previewEl.value = buildDailyReportText(items);
+      showToast('Tidak ada percakapan terbalas AI pada filter ini (hanya Dibaca AI).');
+      return;
+    }
+    if (!String(aiApiConfig.apiKey || '').trim()) {
+      showToast('API Key Gemini belum diisi. Buka menu AI Gemini untuk mengisi API Key.');
+      return;
+    }
+
+    drAiGenerating = true;
+    const genBtn = document.getElementById('drBtnGenerateAi');
+    const previewEl = document.getElementById('drTextPreview');
+    if (genBtn) {
+      genBtn.disabled = true;
+      genBtn.innerText = '⏳ Merangkum AI...';
+    }
+    if (previewEl) {
+      previewEl.value = `⏳ Sedang merangkum ${repliedGroups.length} percakapan terbalas AI dengan Gemini (${aiApiConfig.model || 'gemini-3.5-flash-lite'})...`;
+    }
+
+    try {
+      const t0 = Date.now();
+      // Proses per batch maksimal 15 pembeli agar tetap cepat & hemat token
+      const BATCH_SIZE = 15;
+      let summarizedCount = 0;
+
+      for (let i = 0; i < repliedGroups.length; i += BATCH_SIZE) {
+        const batch = repliedGroups.slice(i, i + BATCH_SIZE);
+        const promptParts = batch.map((g, bIdx) => {
+          const turnsText = g.entries.slice(-30).map((e) => {
+            const bMsg = (e.buyerMsg || '(tanpa teks)').slice(0, 260);
+            const aMsg = e.aiReply ? (e.aiReply || '').slice(0, 260) : `[${formatReportTypeLabel(e.type)}: ${e.summary || ''}]`;
+            return `  [${e.timeStr}] Pembeli: ${bMsg}\n  [${e.timeStr}] AI (${formatReportTypeLabel(e.type)}): ${aMsg}`;
+          }).join('\n');
+          return `=== PERCAKAPAN ${bIdx + 1} ===\nkey: ${g.groupKey}\nToko: ${getStoreLabel(g.store)} | Pembeli: ${g.buyerName} | Status Akhir: ${formatReportTypeLabel(g.dominantType)}\n${turnsText}`;
+        }).join('\n\n');
+
+        const results = await callGeminiReportSummarizerApi(promptParts);
+        const byKey = new Map();
+        results.forEach((r) => {
+          if (r && r.key && r.summary) byKey.set(String(r.key).trim(), String(r.summary).trim());
+        });
+
+        batch.forEach((g) => {
+          const s = byKey.get(g.groupKey);
+          if (s) {
+            aiDailyGroupSummaries[g.groupKey] = {
+              sig: g.sig,
+              summary: s,
+              generatedAt: getLocalTimeHMS(new Date())
+            };
+            summarizedCount++;
+          }
+        });
+      }
+
+      const elapsed = Date.now() - t0;
+      recordAiApiUsage(elapsed);
+      saveAiDailyGroupSummaries();
+      renderDailyReport();
+
+      // Simpan juga ke snapshot hari ini
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const finalText = document.getElementById('drTextPreview')?.value || buildDailyReportText(items);
+      aiReportSnapshots[todayKey] = {
+        dateKey: todayKey,
+        createdAt: getLocalTimeHMS(now),
+        total: groups.length,
+        text: finalText
+      };
+      saveAiReportSnapshots();
+
+      addAiLog(`✨ [Report Harian] Generate Laporan AI selesai (${summarizedCount} percakapan dirangkum dalam ${elapsed} ms).`, 'ok');
+      showToast(`✨ Laporan AI berhasil digenerate (${summarizedCount} percakapan dirangkum)!`);
+    } catch (err) {
+      const msg = err?.message || String(err);
+      addAiLog(`❌ [Report Harian] Gagal Generate Laporan AI: ${msg}`, 'err');
+      renderDailyReport();
+      showToast(`❌ Gagal Generate Laporan AI: ${msg}`);
+    } finally {
+      drAiGenerating = false;
+      const btn = document.getElementById('drBtnGenerateAi');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = '✨ Generate Laporan';
+      }
+    }
   }
 
   function getShift0745Window(refDate = new Date()) {
@@ -10384,11 +10787,12 @@
   }
 
   function buildDailyReportText(items) {
-    const readOnly = items.filter((it) => it.category === 'READ_ONLY');
-    const replied = items.filter((it) => it.category !== 'READ_ONLY');
+    const groups = groupDailyReportByBuyer(items);
+    const readOnly = groups.filter((g) => g.category === 'READ_ONLY');
+    const replied = groups.filter((g) => g.category !== 'READ_ONLY');
 
     const lines = [];
-    if (items.length === 0) {
+    if (groups.length === 0) {
       const now = new Date();
       lines.push(`REPORT CHAT AI REALTIME`);
       lines.push(`Tanggal: ${now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} (${getLocalTimeHMS(now)} WIB)`);
@@ -10397,20 +10801,29 @@
       return lines.join('\n');
     }
 
-    const fmtEntry = (it) => {
-      const storeDisp = getStoreLabel(it.store);
-      const typeLbl = formatReportTypeLabel(it.type);
-      const sumText = it.summary || it.shortDetail || it.buyerMsg || '(tanpa rangkuman)';
-      return `[${storeDisp}] ${it.buyerName} [${typeLbl}] [${it.timeStr}]\n${sumText}`;
+    const fmtGroup = (g) => {
+      const storeDisp = getStoreLabel(g.store);
+      const typeLbl = formatReportTypeLabel(g.dominantType);
+      const turnNote = g.entries.length > 1 ? ` (${g.entries.length} pesan)` : '';
+      const timeRange = g.entries.length > 1 && g.first.timeStr !== g.latest.timeStr
+        ? `${g.first.timeStr}–${g.latest.timeStr}`
+        : g.latest.timeStr;
+      let sumText = g.aiSummary;
+      if (!sumText) {
+        const lastMeaningful = [...g.entries].reverse().find((e) => e.category !== 'READ_ONLY' && (e.summary || e.shortDetail))
+          || g.latest;
+        sumText = lastMeaningful.summary || lastMeaningful.shortDetail || lastMeaningful.buyerMsg || '(tanpa rangkuman)';
+      }
+      return `[${storeDisp}] ${g.buyerName} [${typeLbl}] [${timeRange}]${turnNote}\n${sumText}`;
     };
 
     lines.push(`Dibaca AI:`);
     if (readOnly.length === 0) {
       lines.push(`(tidak ada)`);
     } else {
-      readOnly.forEach((it, i) => {
+      readOnly.forEach((g, i) => {
         if (i > 0) lines.push('');
-        lines.push(fmtEntry(it));
+        lines.push(fmtGroup(g));
       });
     }
 
@@ -10419,27 +10832,27 @@
     if (replied.length === 0) {
       lines.push(`(tidak ada)`);
     } else {
-      replied.forEach((it, i) => {
+      replied.forEach((g, i) => {
         if (i > 0) lines.push('');
-        lines.push(fmtEntry(it));
+        lines.push(fmtGroup(g));
       });
     }
 
-    const cSend = items.filter((x) => x.type === 'SEND').length;
-    const cEsc = items.filter((x) => x.type === 'ESCALATE').length;
-    const cKomp = items.filter((x) => x.type === 'KOMPLAIN').length;
+    const cSend = replied.filter((x) => x.dominantType === 'SEND').length;
+    const cEsc = replied.filter((x) => x.dominantType === 'ESCALATE').length;
+    const cKomp = replied.filter((x) => x.dominantType === 'KOMPLAIN').length;
     const cSkip = readOnly.length;
 
     lines.push('');
     lines.push(`========================================`);
-    lines.push(`TOTAL: ${items.length} chat | Dibaca Saja: ${cSkip} | Dibalas AI: ${replied.length} (Send: ${cSend}, Escalate: ${cEsc}, Komplain: ${cKomp})`);
+    lines.push(`TOTAL: ${groups.length} pembeli (${items.length} interaksi) | Dibaca Saja: ${cSkip} | Dibalas AI: ${replied.length} (Send: ${cSend}, Escalate: ${cEsc}, Komplain: ${cKomp})`);
     return lines.join('\n');
   }
 
   function updateReportBadge() {
     const badge = document.getElementById('reportCountBadge');
     if (!badge) return;
-    const cnt = aiReportLogs.length;
+    const cnt = groupDailyReportByBuyer(aiReportLogs).length;
     if (cnt > 0) {
       badge.style.display = 'inline-block';
       badge.innerText = cnt;
@@ -10451,15 +10864,16 @@
   function renderDailyReport() {
     populateDailyReportStoreFilter();
     const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
     const counts = { SEND: 0, ESCALATE: 0, KOMPLAIN: 0, READ_ONLY: 0 };
-    items.forEach((it) => {
-      if (it.category === 'READ_ONLY') counts.READ_ONLY++;
-      else if (it.type === 'SEND') counts.SEND++;
-      else if (it.type === 'ESCALATE') counts.ESCALATE++;
-      else if (it.type === 'KOMPLAIN') counts.KOMPLAIN++;
+    groups.forEach((g) => {
+      if (g.category === 'READ_ONLY') counts.READ_ONLY++;
+      else if (g.dominantType === 'SEND') counts.SEND++;
+      else if (g.dominantType === 'ESCALATE') counts.ESCALATE++;
+      else if (g.dominantType === 'KOMPLAIN') counts.KOMPLAIN++;
     });
 
-    document.getElementById('drStatTotal').innerText = items.length;
+    document.getElementById('drStatTotal').innerText = groups.length;
     document.getElementById('drStatSend').innerText = counts.SEND;
     document.getElementById('drStatEscalate').innerText = counts.ESCALATE;
     document.getElementById('drStatKomplain').innerText = counts.KOMPLAIN;
@@ -10470,48 +10884,86 @@
     const schedEl = document.getElementById('drSchedStatus');
     if (schedEl) {
       schedEl.innerText = snap
-        ? `Rekap 07:45 Hari Ini Tersimpan (${snap.createdAt} • ${snap.total} chat)`
+        ? `Rekap 07:45 Hari Ini Tersimpan (${snap.createdAt} • ${snap.total} pembeli)`
         : `Auto-Rekap 07:45 WIB: Aktif`;
     }
 
     const listBox = document.getElementById('drRowsList');
-    if (items.length === 0) {
-      listBox.innerHTML = `<div class="ui-empty">Belum ada chat yang dibaca atau dibalas AI pada filter ini.<br>Setiap chat yang dibuka/dibaca maupun dibalas AI otomatis tersimpan <b>realtime</b> di sini.</div>`;
+    if (groups.length === 0) {
+      listBox.innerHTML = `<div class="ui-empty">Belum ada chat yang dibaca atau dibalas AI pada filter ini.<br>Setiap pembeli otomatis digabungkan menjadi <b>1 baris</b> dan seluruh percakapannya bisa di-expand di sini.</div>`;
     } else {
-      listBox.innerHTML = items.map((it, idx) => {
-        const color = getStoreColor(it.store);
-        const typeCls = String(it.type || 'SEND').toLowerCase();
-        const typeLbl = formatReportTypeLabel(it.type);
-        const catCls = it.category === 'READ_ONLY' ? 'read_only' : 'replied';
-        const catLbl = it.category === 'READ_ONLY' ? 'Dibaca AI' : 'Dibaca & Dibalas';
-        const avatarHtml = it.avatar ? `<img src="${esc(it.avatar)}" alt="">` : esc((it.buyerName || '?').charAt(0).toUpperCase());
+      listBox.innerHTML = groups.map((g, idx) => {
+        const color = getStoreColor(g.store);
+        const typeCls = String(g.dominantType || 'SEND').toLowerCase();
+        const typeLbl = formatReportTypeLabel(g.dominantType);
+        const catCls = g.category === 'READ_ONLY' ? 'read_only' : 'replied';
+        const catLbl = g.category === 'READ_ONLY' ? 'Dibaca AI' : 'Dibaca & Dibalas';
+        const avatarHtml = g.avatar ? `<img src="${esc(g.avatar)}" alt="">` : esc((g.buyerName || '?').charAt(0).toUpperCase());
+        const isExpanded = drExpandedGroups.has(g.groupKey);
+        const lastWithReply = [...g.entries].reverse().find((e) => e.aiReply);
+        const summaryLine = g.aiSummary || g.latest.summary || g.latest.shortDetail || '(tanpa rangkuman)';
+        const safeGroupKey = esc(g.groupKey);
+
+        const turnsHtml = isExpanded ? `
+          <div class="dr-convo-panel">
+            <div class="dr-convo-toolbar">
+              <span><b>Riwayat Percakapan (${g.entries.length} interaksi)</b> • Dibalas AI: ${g.repliedCount} • Dibaca/Skip: ${g.readOnlyCount}</span>
+              <button type="button" class="oc-btn-primary" data-open-store="${esc(g.store)}" data-open-buyer="${esc(g.buyerName)}" data-switch-chat="1">💬 Buka Chat Asli ↗</button>
+            </div>
+            <div class="dr-convo-turns">
+              ${g.entries.map((e, tIdx) => {
+                const tTypeCls = String(e.type || 'SEND').toLowerCase();
+                const tTypeLbl = formatReportTypeLabel(e.type);
+                return `
+                  <div class="dr-turn-box">
+                    <div class="dr-turn-head">
+                      <span><b>#${tIdx + 1}</b> • ${esc(e.dateKey || '')} ${esc(e.timeStr)} • <span class="dr-type-pill ${tTypeCls}" style="padding:1px 6px; font-size:10px; min-width:auto;">${esc(tTypeLbl)}</span></span>
+                      <button type="button" class="dr-turn-del" title="Hapus 1 pesan ini" onclick="deleteDailyReportEntry(event, '${esc(e.id)}')">✕</button>
+                    </div>
+                    ${e.buyerMsg ? `<div class="dr-turn-bubble buyer"><b>Pembeli:</b> ${esc(e.buyerMsg)}</div>` : ''}
+                    ${e.aiReply
+                      ? `<div class="dr-turn-bubble ai"><b>AI:</b> ${esc(e.aiReply)}</div>`
+                      : `<div class="dr-turn-bubble note"><b>Catatan AI:</b> ${esc(e.summary || e.shortDetail || '(dibaca saja)')}</div>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
         return `
-          <div class="dr-row" data-open-store="${esc(it.store)}" data-open-buyer="${esc(it.buyerName)}" data-switch-chat="1">
-            <div class="dr-row-left">
-              <span class="dr-num">${idx + 1}.</span>
-              <div class="uc-avatar" style="width:36px; height:36px;">${avatarHtml}</div>
-              <div class="dr-info">
-                <div class="dr-info-top">
-                  <span class="uc-store-tag" style="background:${color};">${esc(getStoreLabel(it.store))}</span>
-                  <span class="dr-buyer">${esc(it.buyerName)}</span>
-                  <span class="dr-cat-badge ${catCls}">${catLbl}</span>
-                  <span class="dr-time">${esc(it.dateKey || '')} ${esc(it.timeStr)}</span>
+          <div class="dr-group-card ${isExpanded ? 'expanded' : ''}" data-group-key="${safeGroupKey}">
+            <div class="dr-row" onclick="toggleDrGroupExpand('${safeGroupKey}')">
+              <div class="dr-row-left">
+                <span class="dr-num">${idx + 1}.</span>
+                <div class="uc-avatar" style="width:36px; height:36px;">${avatarHtml}</div>
+                <div class="dr-info">
+                  <div class="dr-info-top">
+                    <span class="uc-store-tag" style="background:${color};">${esc(getStoreLabel(g.store))}</span>
+                    <span class="dr-buyer">${esc(g.buyerName)}</span>
+                    <span class="dr-cat-badge ${catCls}">${catLbl}</span>
+                    <span class="dr-turn-badge">💬 ${g.entries.length} pesan</span>
+                    ${g.aiSummary ? `<span class="dr-ai-badge">✨ Ringkasan AI</span>` : ''}
+                    <span class="dr-time">${esc(g.latest.dateKey || '')} ${esc(g.latest.timeStr)}</span>
+                  </div>
+                  <div class="dr-detail">${esc(summaryLine)}</div>
+                  ${lastWithReply ? `<div class="dr-reply-preview">Balasan AI terakhir: ${esc(lastWithReply.aiReply)}</div>` : ''}
                 </div>
-                <div class="dr-detail">${esc(it.summary || it.shortDetail || '(tanpa rangkuman)')}</div>
-                ${it.aiReply ? `<div class="dr-reply-preview">Balasan AI: ${esc(it.aiReply)}</div>` : ''}
+              </div>
+              <div class="dr-row-right">
+                <span class="dr-expand-chevron" title="Klik untuk lihat/lipat seluruh percakapan">${isExpanded ? '▴ Tutup' : '▾ Percakapan'}</span>
+                <span class="dr-type-pill ${typeCls}">${esc(typeLbl)}</span>
+                <button type="button" class="dr-del-btn" title="Hapus seluruh percakapan pembeli ini" onclick="deleteDailyReportGroup(event, '${safeGroupKey}')">🗑️ Hapus</button>
               </div>
             </div>
-            <div class="dr-row-right">
-              <span class="dr-type-pill ${typeCls}">${esc(typeLbl)}</span>
-              <button type="button" class="dr-del-btn" title="Hapus / Discard selamanya" onclick="deleteDailyReportEntry(event, '${esc(it.id)}')">🗑️ Hapus</button>
-            </div>
+            ${turnsHtml}
           </div>
         `;
       }).join('');
     }
 
     const previewEl = document.getElementById('drTextPreview');
-    if (previewEl) previewEl.value = buildDailyReportText(items);
+    if (previewEl && !drAiGenerating) previewEl.value = buildDailyReportText(items);
     updateCsvButtonLabel();
   }
 
@@ -10519,21 +10971,22 @@
     const now = new Date();
     const todayKey = getLocalDateKey(now);
     const items = getFilteredReportItems('SHIFT_0745');
+    const groups = groupDailyReportByBuyer(items);
     const text = buildDailyReportText(items);
 
     aiReportSnapshots[todayKey] = {
       dateKey: todayKey,
       createdAt: getLocalTimeHMS(now),
-      total: items.length,
+      total: groups.length,
       text
     };
     saveAiReportSnapshots();
     if (activeTab === 'REPORT') renderDailyReport();
-    addAiLog(`[Report Harian 07:45] Rangkuman dibuat (${items.length} chat).`, 'ok');
+    addAiLog(`[Report Harian 07:45] Rangkuman dibuat (${groups.length} pembeli, ${items.length} interaksi).`, 'ok');
     if (manual) {
-      showToast(`Rangkuman Harian diperbarui (${items.length} chat).`);
+      showToast(`Rangkuman Harian diperbarui (${groups.length} pembeli).`);
     } else {
-      showToast(`📋 Report Harian 07:45 WIB sudah siap (${items.length} chat)!`);
+      showToast(`📋 Report Harian 07:45 WIB sudah siap (${groups.length} pembeli)!`);
     }
   }
 
@@ -10576,9 +11029,8 @@
       ]);
     });
     downloadCsvRows(rows, `Report_Harian_AI_${dateTag}.csv`);
-    showToast(`Export CSV Report Harian (${items.length} chat) dimulai.`);
+    showToast(`Export CSV Report Harian (${items.length} interaksi) dimulai.`);
   }
-
 
   /* ===========================================================
      MODUL 9: UNIFIED EXTRA VIEW (PRODUK / PROMOSI / PERFORMA)
@@ -11128,7 +11580,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.10', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.11', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -12666,7 +13118,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.10)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.11)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -13165,11 +13617,14 @@
           const vis = _stIsElementVisible('dailyReportView');
 
           const origReportsBackup = [...aiReportLogs];
+          const origGroupSumsBackup = { ...aiDailyGroupSummaries };
           const d1Id = `st_probe_1_${Date.now()}`;
           const d2Id = `st_probe_2_${Date.now()}`;
+          const d3Id = `st_probe_3_${Date.now()}`;
           aiReportLogs.unshift(
             { id: d1Id, ts: Date.now(), dateKey: getLocalDateKey(), timeStr: getLocalTimeHMS(), store: 'BOS', buyerName: 'ProbeBuyer1', avatar: '', category: 'READ_ONLY', type: 'SKIP', buyerMsg: 'oke makasih', summary: 'Pesan penutup singkat', shortDetail: 'Pesan penutup singkat', aiReply: '' },
-            { id: d2Id, ts: Date.now(), dateKey: getLocalDateKey(), timeStr: getLocalTimeHMS(), store: 'CSB', buyerName: 'ProbeBuyer2', avatar: '', category: 'REPLIED', type: 'SEND', buyerMsg: 'ready kak?', summary: 'Tanya ketersediaan produk', shortDetail: 'Tanya ketersediaan produk', aiReply: 'Ready kak' }
+            { id: d2Id, ts: Date.now() - 1000, dateKey: getLocalDateKey(), timeStr: getLocalTimeHMS(), store: 'CSB', buyerName: 'ProbeBuyer2', avatar: '', category: 'REPLIED', type: 'SEND', buyerMsg: 'ready kak?', summary: 'Tanya ketersediaan produk', shortDetail: 'Tanya ketersediaan produk', aiReply: 'Ready kak' },
+            { id: d3Id, ts: Date.now(), dateKey: getLocalDateKey(), timeStr: getLocalTimeHMS(), store: 'CSB', buyerName: 'ProbeBuyer2', avatar: '', category: 'REPLIED', type: 'SEND', buyerMsg: 'kirim hari ini bisa?', summary: 'Tanya jadwal pengiriman hari ini', shortDetail: 'Tanya jadwal pengiriman hari ini', aiReply: 'Bisa kak sebelum jam 3 sore' }
           );
           renderDailyReport();
 
@@ -13211,13 +13666,27 @@
             return { beforeLen, afterLen: aiReportLogs.length };
           }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.afterLen === res.beforeLen - 1), info: `rows: ${res?.beforeLen}->${res?.afterLen}` });
 
-          await _stTestControl('Report Harian', 'Tombol ↻ Buat Rangkuman & Salin Teks', () => {
+          await _stTestControl('Report Harian', 'Grouping 1x per Pembeli & Expand Seluruh Percakapan', () => {
+            const gKey = getDrGroupKey('CSB', 'ProbeBuyer2');
+            const matchedCards = document.querySelectorAll(`#drRowsList .dr-group-card[data-group-key="${gKey}"]`).length;
+            toggleDrGroupExpand(gKey);
+            const turnsShown = document.querySelectorAll(`#drRowsList .dr-group-card[data-group-key="${gKey}"] .dr-turn-box`).length;
+            toggleDrGroupExpand(gKey);
+            return { matchedCards, turnsShown };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.matchedCards === 1 && res.turnsShown === 2), info: `cards=${res?.matchedCards} (unik), expandedTurns=${res?.turnsShown}` });
+
+          await _stTestControl('Report Harian', 'Tombol Panel Kanan (✨ Generate Laporan AI, 🧹 Reset Log & Salin)', () => {
+            const hasGen = _stIsElementVisible('drBtnGenerateAi') && typeof generateAiDailyReportSummary === 'function';
+            const hasReset = _stIsElementVisible('drBtnResetLog') && typeof resetAllDailyReportLogs === 'function';
             document.querySelector('#dailyReportView .dr-actions .dr-btn-primary')?.click();
             copyDailyReportText();
-            return (document.getElementById('drTextPreview')?.value || '').length;
-          }, (phase, _b, len) => phase === 'before' ? 'init' : { ok: len > 20, info: `Preview=${len} char` }, 50, true);
+            return { hasGen, hasReset, len: (document.getElementById('drTextPreview')?.value || '').length };
+          }, (phase, _b, res) => phase === 'before' ? 'init' : { ok: Boolean(res && res.hasGen && res.hasReset && res.len > 20), info: `GenAI=${res?.hasGen}, ResetLog=${res?.hasReset}, Preview=${res?.len}ch` }, 50, true);
 
           aiReportLogs = origReportsBackup;
+          aiDailyGroupSummaries = origGroupSumsBackup;
+          drExpandedGroups.clear();
+          saveAiDailyGroupSummaries();
           saveAiReportLogs();
           resetDailyReportFilters();
           _stSummarizePageControls('Alat Lokal', 'Report Harian AI', cStart, vis, '', t0);
