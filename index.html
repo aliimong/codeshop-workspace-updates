@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.11</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.12</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -549,6 +549,15 @@
   .co-empty-ok { padding: 34px 20px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
   #toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 600; display: none; z-index: 9999; pointer-events: none; box-shadow: 0 6px 18px rgba(15,23,42,0.22); }
+  #zoomHud {
+    position: fixed; right: 18px; top: 52px; z-index: 9995;
+    background: rgba(15, 23, 42, 0.9); color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 99px;
+    padding: 5px 13px; font-size: 12px; font-weight: 800; letter-spacing: 0.2px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25); pointer-events: none;
+    opacity: 0; transform: translateY(-4px); transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  #zoomHud.show { opacity: 1; transform: translateY(0); }
 
 
   /* ===== GEMINI AI AUTO-REPLY STYLES ===== */
@@ -1988,7 +1997,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.11</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.12</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2750,7 +2759,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.11</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.12</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -2844,7 +2853,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.11</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.12</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -2917,6 +2926,9 @@
         <span id="odModalTitleText">Rincian Pesanan (Copy Data Penjualan Aktif • Ctrl+Alt+C)</span>
       </div>
       <div class="od-modal-actions">
+        <button type="button" class="od-modal-btn" onclick="odModalZoom(-0.1)" title="Perkecil Popup (Ctrl + Scroll Bawah)">−</button>
+        <button type="button" id="odModalZoomLabel" class="od-modal-btn" onclick="odModalZoomReset()" title="Reset Zoom Popup ke 100%">100%</button>
+        <button type="button" class="od-modal-btn" onclick="odModalZoom(0.1)" title="Perbesar Popup (Ctrl + Scroll Atas)">+</button>
         <button type="button" class="od-modal-btn" onclick="reloadOrderDetailModal()" title="Muat ulang halaman detail">↻ Reload</button>
         <button type="button" class="od-modal-btn close" onclick="closeOrderDetailModal()">✕ Tutup</button>
       </div>
@@ -2926,6 +2938,7 @@
 </div>
 
 <div id="toast"></div>
+<div id="zoomHud" aria-live="polite">🔍 100%</div>
 
 <script>
   let nodeFs = null;
@@ -3964,9 +3977,64 @@
     })()`, false).catch(() => {});
   }
 
-  // v2.9.9: In-App Order Detail Modal Manager
+  // v2.9.12: Inject Ctrl + Scroll Mouse (dan Ctrl + / -) ke setiap webview (utama maupun popup)
+  function injectCtrlWheelZoomScript(webview, scope = 'main') {
+    if (!webview) return;
+    const safeScope = JSON.stringify(scope);
+    webview.executeJavaScript(`(() => {
+      if (window.__csCtrlWheelZoomBound) return;
+      window.__csCtrlWheelZoomBound = true;
+      const SCOPE = ${safeScope};
+      let lastWheelTs = 0;
+      window.addEventListener('wheel', (ev) => {
+        if (!ev.ctrlKey || !ev.deltaY) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        const now = Date.now();
+        if (now - lastWheelTs < 25) return;
+        lastWheelTs = now;
+        const delta = ev.deltaY < 0 ? 0.05 : -0.05;
+        console.info('__CS_ZOOM_DELTA__' + JSON.stringify({ delta, scope: SCOPE }));
+      }, { passive: false, capture: true });
+      window.addEventListener('keydown', (ev) => {
+        if (!ev.ctrlKey || ev.altKey) return;
+        if (ev.key === '+' || ev.key === '=' || ev.code === 'NumpadAdd') {
+          ev.preventDefault();
+          console.info('__CS_ZOOM_DELTA__' + JSON.stringify({ delta: 0.1, scope: SCOPE }));
+        } else if (ev.key === '-' || ev.key === '_' || ev.code === 'NumpadSubtract') {
+          ev.preventDefault();
+          console.info('__CS_ZOOM_DELTA__' + JSON.stringify({ delta: -0.1, scope: SCOPE }));
+        }
+      }, true);
+    })()`, false).catch(() => {});
+  }
+
+  // v2.9.9 / v2.9.12: In-App Popup Webview Modal Manager (Order Detail, Retur, Edit Produk) + Ctrl+Scroll Zoom
   let _odModalWebview = null;
-  function openOrderDetailModal(store, targetUrl) {
+  let _odModalReady = false;
+  let odModalZoomLevel = 1.0;
+
+  function applyOdModalZoom() {
+    const lbl = document.getElementById('odModalZoomLabel');
+    if (lbl) lbl.innerText = Math.round(odModalZoomLevel * 100) + '%';
+    if (_odModalWebview && _odModalReady) {
+      try { _odModalWebview.setZoomFactor(odModalZoomLevel); } catch (_) {}
+    }
+  }
+
+  function odModalZoom(delta) {
+    odModalZoomLevel = Math.min(2.0, Math.max(0.5, +(odModalZoomLevel + delta).toFixed(2)));
+    applyOdModalZoom();
+    showZoomHud(odModalZoomLevel, 'Popup');
+  }
+
+  function odModalZoomReset() {
+    odModalZoomLevel = 1.0;
+    applyOdModalZoom();
+    showZoomHud(odModalZoomLevel, 'Popup');
+  }
+
+  function openOrderDetailModal(store, targetUrl, customTitle = '') {
     const backdrop = document.getElementById('orderDetailModalBackdrop');
     const host = document.getElementById('odModalWebviewHost');
     const badge = document.getElementById('odModalStoreBadge');
@@ -3974,15 +4042,24 @@
     if (!backdrop || !host || !targetUrl) return;
 
     const platform = getStorePlatform(store);
+    odModalZoomLevel = zoomLevel;
+    _odModalReady = false;
+
     if (badge) {
       badge.innerText = getStoreLabel(store);
       badge.style.background = getStoreColor(store);
     }
     if (titleEl) {
-      titleEl.innerText = platform === 'TIKTOK'
-        ? 'Rincian Pesanan Tokopedia/TikTok • Hybrid Copy Engine v25.11.3 (Ctrl+Alt+C)'
-        : 'Rincian Pesanan Shopee • Copy Invoice & Data v1.10 (Ctrl+Alt+C)';
+      if (customTitle) {
+        titleEl.innerText = `${customTitle} • Ctrl+Scroll untuk Zoom`;
+      } else {
+        titleEl.innerText = platform === 'TIKTOK'
+          ? 'Rincian Pesanan Tokopedia/TikTok • Hybrid Copy Engine v25.11.3 (Ctrl+Alt+C • Ctrl+Scroll Zoom)'
+          : 'Rincian Pesanan Shopee • Copy Invoice & Data v1.10 (Ctrl+Alt+C • Ctrl+Scroll Zoom)';
+      }
     }
+    const zLbl = document.getElementById('odModalZoomLabel');
+    if (zLbl) zLbl.innerText = Math.round(odModalZoomLevel * 100) + '%';
 
     host.innerHTML = '';
     const wv = document.createElement('webview');
@@ -3993,9 +4070,11 @@
     wv.src = targetUrl;
 
     const onReady = async () => {
-      try { wv.setZoomFactor(zoomLevel); } catch (_) {}
+      _odModalReady = true;
+      try { wv.setZoomFactor(odModalZoomLevel); } catch (_) {}
       try { await wv.insertCSS(LITE_MODE_CSS); } catch (_) {}
       injectSafeTelemetryShield(wv, platform);
+      injectCtrlWheelZoomScript(wv, 'modal');
       applyNotificationKillSwitchToWebview({ webview: wv, ready: true });
       if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
       else injectShopeeCopyInvoiceScript(wv);
@@ -4024,6 +4103,7 @@
     if (backdrop) backdrop.classList.remove('show');
     if (host) host.innerHTML = '';
     _odModalWebview = null;
+    _odModalReady = false;
   }
 
   function handleWebviewBridgeConsole(msg, fallbackStore) {
@@ -4045,6 +4125,15 @@
       try {
         const data = JSON.parse(s.slice('__CS_OPEN_ORDER_DETAIL__'.length));
         if (data && data.url) openOrderDetailModal(data.store || fallbackStore, data.url);
+      } catch (_) {}
+    } else if (s.startsWith('__CS_ZOOM_DELTA__')) {
+      try {
+        const data = JSON.parse(s.slice('__CS_ZOOM_DELTA__'.length));
+        const d = Number(data?.delta);
+        if (!Number.isNaN(d) && d !== 0) {
+          if (data?.scope === 'modal' && _odModalWebview) odModalZoom(d);
+          else wvZoom(d);
+        }
       } catch (_) {}
     }
   }
@@ -4219,7 +4308,7 @@
   let zoomLevel = (() => {
     try {
       const v = parseFloat(localStorage.getItem(STORAGE_ZOOM_KEY) || '1');
-      return (!isNaN(v) && v >= 0.5 && v <= 1.5) ? v : 1.0;
+      return (!isNaN(v) && v >= 0.5 && v <= 2.0) ? v : 1.0;
     } catch { return 1.0; }
   })();
   let lastTotalUnread = -1;
@@ -4572,6 +4661,7 @@
         try { await wv.insertCSS(LITE_MODE_CSS); record.liteCssInjected = true; } catch (_) {}
       }
       injectSafeTelemetryShield(wv, platform);
+      injectCtrlWheelZoomScript(wv, 'main');
       applyNotificationKillSwitchToWebview(record);
 
       const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
@@ -5215,6 +5305,17 @@
       wv.loadURL(homeUrl);
     }
   }
+  let _zoomHudTimer = null;
+  function showZoomHud(factor, label = '') {
+    const hud = document.getElementById('zoomHud');
+    if (!hud) return;
+    const pct = Math.round((factor || 1) * 100);
+    hud.innerText = label ? `🔍 ${label}: ${pct}%` : `🔍 Zoom: ${pct}%`;
+    hud.classList.add('show');
+    clearTimeout(_zoomHudTimer);
+    _zoomHudTimer = setTimeout(() => hud.classList.remove('show'), 950);
+  }
+
   function applyAppZoom() {
     const lbl = document.getElementById('zoomLabelBtn');
     if (lbl) lbl.innerText = Math.round(zoomLevel * 100) + '%';
@@ -5226,13 +5327,46 @@
     views.forEach((rec) => {
       if (rec.ready) { try { rec.webview.setZoomFactor(zoomLevel); } catch (_) {} }
     });
+    if (_odModalWebview && _odModalReady && document.getElementById('orderDetailModalBackdrop')?.classList.contains('show')) {
+      odModalZoomLevel = zoomLevel;
+      applyOdModalZoom();
+    }
   }
   function wvZoom(delta) {
-    zoomLevel = Math.min(1.5, Math.max(0.5, +(zoomLevel + delta).toFixed(2)));
+    zoomLevel = Math.min(2.0, Math.max(0.5, +(zoomLevel + delta).toFixed(2)));
     try { localStorage.setItem(STORAGE_ZOOM_KEY, String(zoomLevel)); } catch (_) {}
     applyAppZoom();
+    showZoomHud(zoomLevel);
   }
   function wvZoomReset() { zoomLevel = 1.0; wvZoom(0); }
+
+  // v2.9.12: Ctrl + Scroll Mouse (dan Ctrl + / -) untuk semua laman statis & semua pop-up modal
+  let _lastHostWheelZoomAt = 0;
+  window.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey || !e.deltaY) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (e.isTrusted && (now - _lastHostWheelZoomAt < 25)) return;
+    _lastHostWheelZoomAt = now;
+    const step = e.deltaY < 0 ? 0.05 : -0.05;
+    const isOdPopupOpen = Boolean(document.getElementById('orderDetailModalBackdrop')?.classList.contains('show') && _odModalWebview);
+    if (isOdPopupOpen) odModalZoom(step);
+    else wvZoom(step);
+  }, { passive: false, capture: true });
+
+  window.addEventListener('keydown', (e) => {
+    if (!e.ctrlKey || e.altKey) return;
+    const isOdPopupOpen = Boolean(document.getElementById('orderDetailModalBackdrop')?.classList.contains('show') && _odModalWebview);
+    if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') {
+      e.preventDefault();
+      if (isOdPopupOpen) odModalZoom(0.1);
+      else wvZoom(0.1);
+    } else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') {
+      e.preventDefault();
+      if (isOdPopupOpen) odModalZoom(-0.1);
+      else wvZoom(-0.1);
+    }
+  });
 
   function populateStoreFilterDropdowns() {
     const activeList = getActiveStores();
@@ -5422,19 +5556,15 @@
   }
 
   function openNativePopupFromTab(store, tab, targetUrl) {
-    if (targetUrl && (isShopeeOrderDetailUrl(targetUrl) || isTikTokOrderDetailUrl(targetUrl))) {
-      openOrderDetailModal(store, targetUrl);
+    if (targetUrl && /^https?:\/\//i.test(targetUrl)) {
+      const isOrderDetail = isShopeeOrderDetailUrl(targetUrl) || isTikTokOrderDetailUrl(targetUrl);
+      const customTitle = isOrderDetail
+        ? ''
+        : (tab === 'PRODUCT' ? 'Ubah Produk' : (tab === 'RETURN' ? 'Rincian Pengembalian / Pembatalan' : `Popup ${TAB_LABELS[tab] || tab}`));
+      openOrderDetailModal(store, targetUrl, customTitle);
       return;
     }
-    const rec = views.get(`${store}:${tab}`);
-    if (!rec || !rec.ready || !targetUrl) {
-      selectStore(store, tab);
-      return;
-    }
-    const safeUrl = JSON.stringify(targetUrl);
-    rec.webview.executeJavaScript(`window.open(${safeUrl}, '_blank');`, false).catch(() => {
-      selectStore(store, tab);
-    });
+    selectStore(store, tab);
   }
 
   document.getElementById('uoSearchInput').addEventListener('keydown', (e) => {
@@ -11580,7 +11710,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.11', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.12', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -13118,7 +13248,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.11)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.12)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -13342,6 +13472,13 @@
         await _stTestControl('Toolbar Atas', 'Zoom Out (−)', () => wvZoom(-0.1), () => document.getElementById('zoomLabelBtn')?.innerText);
         await _stTestControl('Toolbar Atas', 'Zoom Reset (100%)', () => document.getElementById('zoomLabelBtn')?.click(),
           (phase) => phase === 'before' ? document.getElementById('zoomLabelBtn')?.innerText : { ok: document.getElementById('zoomLabelBtn')?.innerText === '100%', info: `Zoom=${document.getElementById('zoomLabelBtn')?.innerText}` });
+        await _stTestControl('Toolbar Atas', 'Ctrl + Scroll Mouse Zoom (Statis & Popup)', () => {
+          window.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, ctrlKey: true, bubbles: true, cancelable: true }));
+          const upVal = document.getElementById('zoomLabelBtn')?.innerText;
+          window.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, ctrlKey: true, bubbles: true, cancelable: true }));
+          const backVal = document.getElementById('zoomLabelBtn')?.innerText;
+          return { upVal, backVal, hasWvInjector: typeof injectCtrlWheelZoomScript === 'function' };
+        }, (phase, _b, res) => phase === 'before' ? '100%' : { ok: Boolean(res && res.upVal === '105%' && res.backVal === '100%' && res.hasWvInjector), info: `100%->${res?.upVal}->${res?.backVal}, webviewHook=${res?.hasWvInjector}` });
         zoomLevel = origState.zoomLevel; applyAppZoom();
 
         // Uji Shortcut Keyboard nyata (Alt+1, Alt+2, Alt+5, Alt+6, Alt+7, Ctrl+0)

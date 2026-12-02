@@ -1,9 +1,9 @@
 {
-  "version": "2.9.11",
+  "version": "2.9.12",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "d3d03e2a213d00d3dcc8613fd46bf7a283e1add3c595dd5f110da1532782c3ea",
-  "notes": "v2.9.11: Revisi Report Harian AI \u2014 (1) Pengelompokan 1 baris unik per pembeli per toko (mis. techpark81 hanya muncul 1x) lengkap dengan accordion expand/collapse untuk melihat seluruh riwayat percakapan kronologis; (2) Tombol '\u2728 Generate Laporan' di panel kanan menggunakan Gemini API yang sama untuk merangkum utuh setiap percakapan yang dibalas AI; (3) Tombol '\ud83e\uddf9 Reset Log Laporan' di panel kanan untuk mengosongkan seluruh log laporan.",
-  "releasedAt": "02 Des 2026 12:30 WIB",
+  "sha256": "15f3bfec602512b8f899a0f1ecdf56fa06a132de72cd68e3cfe647a4e77779f5",
+  "notes": "v2.9.12: Dukungan Zoom In & Zoom Out dengan Ctrl + Scroll Mouse (serta Ctrl + / -) di SELURUH laman statis, modal pop-up, webview Shopee & Tokopedia/TikTok, serta pop-up Rincian Pesanan/Retur/Ubah Produk (rentang 50%-200% lengkap dengan indikator HUD persentase zoom).",
+  "releasedAt": "02 Des 2026 12:40 WIB",
   "installerUrl": ""
 }
