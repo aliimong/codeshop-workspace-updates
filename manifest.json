@@ -1,9 +1,9 @@
 {
-  "version": "2.9.13",
+  "version": "2.9.14",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "50f8518573d8eae0f96611868f55ca5ce365165575e2071e303297e2a8f72288",
-  "notes": "v2.9.13: (1) Perbaikan parser Chat Tokopedia/TikTok di SEMUA LAPAK agar label status 'Unreplied' dan chip 'Pre-purchase' tidak lagi terbaca sebagai isi pesan \u2014 isi pesan asli tampil utuh dan 'Unreplied' tampil sebagai lencana status kuning di kanan atas; (2) Perbaikan tuntas bug kartu Report Harian AI dan panel lain yang terpotong/terjepit pada berbagai resolusi layar & tingkat zoom (flex-shrink: 0 + layout responsif anti-clipping).",
-  "releasedAt": "02 Des 2026 13:52 WIB",
+  "sha256": "06be7bd19d5720ee2af84236878804c69889f6618a7363a3eb51ebe8518fe4d2",
+  "notes": "v2.9.14: (1) Realtime Task Manager di sisi kiri untuk pantau % load tiap toko ON & tombol Push Muat; (2) Paksa Update (Force Update) agar semua pengguna wajib memakai versi terbaru; (3) Chat Semua Lapak Shopee & Tokopedia/TikTok kini 100% fit penuh (panel Kotak Masuk & list username TTS disembunyikan); (4) Semua panel bisa di-drag atur lebarnya secara permanen; (5) Kelola Produk tampilkan label Shopee/Tokped-TT, judul bersih tanpa SKU/ID nyantol, dan edit harga langsung; (6) Bar tab atas otomatis ikut pindah saat navigasi internal di dalam Shopee/TTS.",
+  "releasedAt": "03 Des 2026 10:35 WIB",
   "installerUrl": ""
 }

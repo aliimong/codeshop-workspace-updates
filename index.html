@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.13</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.14</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -1986,6 +1986,357 @@
       min-height: 360px;
     }
   }
+
+  /* ===== v2.9.14: RESIZABLE PANELS (DRAG LEBAR PANEL) ===== */
+  body.is-resizing, body.is-resizing * { cursor: col-resize !important; user-select: none !important; }
+  body.is-resizing webview { pointer-events: none !important; }
+  .panel-resizer {
+    width: 5px;
+    flex-shrink: 0;
+    cursor: col-resize;
+    background: transparent;
+    position: relative;
+    z-index: 45;
+    transition: background 0.14s ease;
+  }
+  .panel-resizer::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 2px;
+    width: 1px;
+    background: transparent;
+    transition: background 0.14s ease;
+  }
+  .panel-resizer:hover, .panel-resizer.dragging {
+    background: rgba(37, 99, 235, 0.16);
+  }
+  .panel-resizer:hover::after, .panel-resizer.dragging::after {
+    background: #2563eb;
+  }
+
+  /* ===== v2.9.14: REALTIME TASK MANAGER (SEBELAH KIRI WORKSPACE) ===== */
+  .local-tool-btn.tm-btn {
+    border-color: #dbeafe; background: #eff6ff; color: #1d4ed8;
+  }
+  .local-tool-btn.tm-btn:hover { background: #dbeafe; border-color: #93c5fd; }
+  .local-tool-btn.tm-btn.active {
+    background: #1d4ed8; color: #ffffff; border-color: #1d4ed8;
+    box-shadow: 0 2px 6px rgba(29,78,216,0.25);
+  }
+  .local-tool-btn.tm-btn .lt-badge { background: rgba(29,78,216,0.14); color: #1d4ed8; }
+  .local-tool-btn.tm-btn.active .lt-badge { background: rgba(255,255,255,0.22); color: #fff; }
+
+  #taskManagerCol {
+    width: 280px;
+    flex-shrink: 0;
+    background: #f8fafc;
+    border-right: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    user-select: text;
+  }
+  #taskManagerCol.open { display: flex; }
+  .tm-head {
+    padding: 11px 12px 9px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .tm-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tm-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tm-summary-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .tm-stat {
+    background: #f8fafc;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 4px 6px;
+    text-align: center;
+  }
+  .tm-stat-lbl { font-size: 9.8px; color: var(--muted); font-weight: 600; }
+  .tm-stat-val { font-size: 13px; font-weight: 800; color: var(--text); }
+  .tm-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tm-btn-push-all {
+    flex: 1;
+    border: 1px solid #1d4ed8;
+    background: #1d4ed8;
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11.2px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tm-btn-push-all:hover { background: #1e40af; }
+  .tm-tab-sel {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 11.2px;
+    background: #fff;
+    color: #334155;
+    outline: none;
+  }
+  #taskManagerList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tm-card {
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tm-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tm-store-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+  .tm-store-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tm-pct-badge {
+    font-size: 10.6px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 99px;
+    flex-shrink: 0;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .tm-pct-badge.ok { background: #dcfce7; color: #15803d; }
+  .tm-pct-badge.loading { background: #dbeafe; color: #1d4ed8; }
+  .tm-pct-badge.login { background: #fef3c7; color: #b45309; }
+  .tm-pct-badge.err { background: #fee2e2; color: #b91c1c; }
+  .tm-bar-track {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .tm-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+    background: #94a3b8;
+  }
+  .tm-bar-fill.ok { background: #22c55e; }
+  .tm-bar-fill.loading { background: #2563eb; }
+  .tm-bar-fill.login { background: #f59e0b; }
+  .tm-bar-fill.err { background: #ef4444; }
+  .tm-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .tm-status-txt {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+  .tm-card-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .tm-push-btn {
+    border: 1px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 5px;
+    padding: 2.5px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tm-push-btn:hover { background: #2563eb; color: #fff; }
+  .tm-open-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 5px;
+    padding: 2.5px 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tm-open-btn:hover { background: #111827; color: #fff; border-color: #111827; }
+
+  /* ===== v2.9.14: MANDATORY FORCE UPDATE OVERLAY ===== */
+  #forceUpdateOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    user-select: none;
+  }
+  #forceUpdateOverlay.show { display: flex; }
+  .fu-card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    text-align: center;
+  }
+  .fu-head {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #ffffff;
+    padding: 22px 24px 18px;
+  }
+  .fu-badge {
+    display: inline-block;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .fu-title { font-size: 19px; font-weight: 800; margin: 0; }
+  .fu-ver-row {
+    margin-top: 8px;
+    font-size: 12.6px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .fu-body {
+    padding: 18px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .fu-notes {
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.5;
+    max-height: 150px;
+    overflow-y: auto;
+    user-select: text;
+  }
+  .fu-status {
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #0f766e;
+    min-height: 18px;
+  }
+  .fu-status.err { color: #dc2626; }
+  .fu-btn-update {
+    width: 100%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #16a34a, #0f766e);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+    transition: transform 0.12s, filter 0.12s;
+  }
+  .fu-btn-update:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  .fu-btn-update:disabled { opacity: 0.65; cursor: wait; }
+
+  /* ===== v2.9.14: KELOLA PRODUK PLATFORM BADGE & INLINE EDIT HARGA ===== */
+  .up-store-wrap { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .up-plat-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px;
+    letter-spacing: 0.2px;
+  }
+  .up-plat-tag.shopee { background: #fff1ee; color: #ee4d2d; border: 1px solid #fecaca; }
+  .up-plat-tag.tiktok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .up-price-cell { min-width: 150px; }
+  .up-price-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .up-price-edit-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: #475569;
+    border-radius: 4px; padding: 1.5px 6px; font-size: 10.6px; font-weight: 700; cursor: pointer;
+  }
+  .up-price-edit-btn:hover { border-color: var(--brand); color: var(--brand); background: #fff5f3; }
+  .up-price-editor {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+  }
+  .up-price-input {
+    width: 105px; padding: 3px 6px; border: 1.5px solid #2563eb; border-radius: 5px;
+    font-size: 12px; font-weight: 700; color: var(--text); outline: none;
+  }
+  .up-price-save {
+    border: none; background: #16a34a; color: #fff; border-radius: 5px;
+    padding: 3.5px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .up-price-save:hover { background: #15803d; }
+  .up-price-cancel {
+    border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 5px;
+    padding: 3px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -2021,6 +2372,10 @@
 
   <!-- Seksi Alat Lokal (Terpisah dari tab marketplace atas) -->
   <div class="sb-local-section">
+    <button id="btnTaskManagerLocal" class="local-tool-btn tm-btn" onclick="toggleTaskManagerPanel()" title="Buka/Tutup Realtime Task Manager (pantau % load & push muat halaman toko ON)">
+      <span class="lt-left"><span>⚡</span><span>Task Manager</span></span>
+      <span id="tmQuickBadge" class="lt-badge">0%</span>
+    </button>
     <button id="btnReportLocal" class="local-tool-btn report-btn" onclick="switchTab('REPORT')" title="Buka Report Harian AI (Auto-rekap 07:45 pagi, Alt+7)">
       <span class="lt-left"><span>📋</span><span>Report Harian</span></span>
       <span id="reportCountBadge" class="lt-badge" style="display:none;">0</span>
@@ -2043,12 +2398,51 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.13</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.14</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
   </div>
 </div>
+<div class="panel-resizer" data-resize-target="sidebar" data-min="175" data-max="460" data-default="266" title="Geser untuk atur lebar Daftar Toko (klik ganda untuk reset)"></div>
+
+<div id="taskManagerCol">
+  <div class="tm-head">
+    <div class="tm-head-top">
+      <span class="tm-title">⚡ Realtime Task Manager</span>
+      <button type="button" class="ual-mini-btn" title="Tutup Task Manager" onclick="toggleTaskManagerPanel(false)">✕</button>
+    </div>
+    <div class="tm-summary-bar">
+      <div class="tm-stat">
+        <div class="tm-stat-lbl">Toko ON</div>
+        <div class="tm-stat-val" id="tmStatOn">0</div>
+      </div>
+      <div class="tm-stat">
+        <div class="tm-stat-lbl">Tab Aktif</div>
+        <div class="tm-stat-val" id="tmStatWv">0</div>
+      </div>
+      <div class="tm-stat">
+        <div class="tm-stat-lbl">Avg Load</div>
+        <div class="tm-stat-val" id="tmStatAvg">0%</div>
+      </div>
+    </div>
+    <div class="tm-head-actions">
+      <select id="tmTargetTabSel" class="tm-tab-sel" onchange="renderTaskManager()" title="Pilih modul yang dipantau & di-push muat">
+        <option value="CURRENT">Modul Aktif</option>
+        <option value="CHAT">Chat</option>
+        <option value="ORDER">Pesanan</option>
+        <option value="PRODUCT">Kelola Produk</option>
+        <option value="RETURN">Pengembalian</option>
+        <option value="MASS_SHIP">Pengiriman Massal</option>
+        <option value="MARKETING">Pusat Promosi</option>
+        <option value="PERFORMANCE">Performa Toko</option>
+      </select>
+      <button type="button" class="tm-btn-push-all" onclick="pushLoadAllOnStoresFromTm()" title="Paksa buka & muat semua toko ON untuk modul terpilih">▶ Push Semua ON</button>
+    </div>
+  </div>
+  <div id="taskManagerList"></div>
+</div>
+<div id="taskManagerResizer" class="panel-resizer" style="display:none;" data-resize-target="taskManagerCol" data-min="210" data-max="460" data-default="280" title="Geser untuk atur lebar Task Manager (klik ganda untuk reset)"></div>
 
 <div id="workspace">
   <div class="top-bar">
@@ -2544,7 +2938,8 @@
           </div>
         </div>
 
-        <div class="gm-sim-col">
+        <div class="panel-resizer" data-resize-target="gmSimCol" data-dir="right" data-min="260" data-max="520" data-default="345" title="Geser untuk atur lebar Simulator AI (klik ganda untuk reset)"></div>
+        <div id="gmSimCol" class="gm-sim-col">
           <div class="gm-sim-top">
             <span class="gm-sim-title">Coba Asisten AI Chat</span>
             <button class="gm-sim-reset" onclick="resetGeminiSimulator()">↻ Mulai Ulang</button>
@@ -2576,7 +2971,8 @@
           </div>
         </div>
 
-        <div class="gm-side">
+        <div class="panel-resizer" data-resize-target="gmSideCol" data-dir="right" data-min="220" data-max="480" data-default="315" title="Geser untuk atur lebar Panel Log AI Gemini (klik ganda untuk reset)"></div>
+        <div id="gmSideCol" class="gm-side">
           <div class="gm-side-sec esc-sec">
             <div class="gm-side-head">
               <span>Perlu Admin (Eskalasi)</span>
@@ -2675,7 +3071,8 @@
 
       <div class="dr-body">
         <div id="drRowsList" class="dr-list-col"></div>
-        <div class="dr-text-col">
+        <div class="panel-resizer" data-resize-target="drTextCol" data-dir="right" data-min="240" data-max="680" data-default="420" title="Geser untuk atur lebar Panel Rangkuman (klik ganda untuk reset)"></div>
+        <div id="drTextCol" class="dr-text-col">
           <div class="dr-text-head">
             <div class="dr-text-head-row">
               <span>Format Rangkuman Siap Kirim</span>
@@ -2723,6 +3120,7 @@
       <div id="uiLoginNotice"></div>
       <div id="unifiedChatList"></div>
     </div>
+    <div id="unifiedInboxResizer" class="panel-resizer" style="display:none;" data-resize-target="unifiedInboxCol" data-min="220" data-max="560" data-default="340" title="Geser untuk atur lebar Daftar Username Chat (klik ganda untuk reset)"></div>
 
     <!-- ===== WADAH WEBVIEW ASLI SHOPEE 100% ===== -->
     <div id="webviewStage">
@@ -2731,6 +3129,7 @@
     </div>
 
     <!-- ===== KOLOM KANAN: LOG AKTIVITAS OTOMATISASI AI (SEMUA LAPAK -> CHAT) ===== -->
+    <div id="unifiedAiLogResizer" class="panel-resizer" style="display:none;" data-resize-target="unifiedAiLogCol" data-dir="right" data-min="200" data-max="520" data-default="310" title="Geser untuk atur lebar Panel Log AI (klik ganda untuk reset)"></div>
     <div id="unifiedAiLogCol">
       <div class="ual-head">
         <div class="ual-head-top">
@@ -2805,10 +3204,28 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.13</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.14</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
+</div>
+
+<div id="forceUpdateOverlay" role="dialog" aria-modal="true" aria-labelledby="fuTitle">
+  <div class="fu-card">
+    <div class="fu-head">
+      <div class="fu-badge">UPDATE WAJIB</div>
+      <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.9.14 → Terbaru: v2.9.14</div>
+    </div>
+    <div class="fu-body">
+      <div style="font-size:12.6px; color:#475569; line-height:1.45;">
+        Untuk menjaga kelancaran, keamanan, dan keseragaman fitur semua cabang, aplikasi wajib diperbarui ke versi terbaru sebelum digunakan.
+      </div>
+      <div id="fuNotesBox" class="fu-notes">Memuat catatan pembaruan...</div>
+      <div id="fuStatusText" class="fu-status"></div>
+      <button type="button" id="fuBtnNow" class="fu-btn-update" onclick="proceedDirectUpdateFromBanner()">⬆ Update Sekarang &amp; Restart</button>
+    </div>
+  </div>
 </div>
 
 
@@ -2899,7 +3316,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.13</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.14</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4185,13 +4602,33 @@
   }
 
   const UNIFIED_INJECT_CSS = `
+    html.cs-unified-mode, html.cs-unified-mode body {
+      overflow: hidden !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
     html.cs-unified-mode .aTUNtpcopX { display: none !important; }
-    html.cs-unified-mode .HO9qeEMSDE { padding-top: 0 !important; height: 100vh !important; }
+    html.cs-unified-mode .HO9qeEMSDE {
+      padding: 0 !important;
+      margin: 0 !important;
+      height: 100vh !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      display: flex !important;
+    }
     html.cs-unified-mode .SoTBRv6hyV { display: none !important; }
     html.cs-unified-mode [data-cy="webchat-conversation-body"] {
       position: relative !important;
+      display: flex !important;
+      flex: 1 1 100% !important;
       width: 100% !important;
       max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 0 !important;
     }
     html.cs-unified-mode [data-cy="webchat-conversation-list-wrapper"] {
       position: fixed !important;
@@ -4210,8 +4647,48 @@
       z-index: 10 !important;
       width: 100% !important;
       max-width: 100% !important;
+      min-width: 0 !important;
       flex: 1 1 100% !important;
+      margin: 0 !important;
       background: #ffffff !important;
+    }
+    html.cs-unified-mode [data-cy="webchat-conversation-detail"] > div {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  `;
+
+  const TIKTOK_UNIFIED_INJECT_CSS = `
+    html.cs-tt-unified-mode, html.cs-tt-unified-mode body {
+      overflow: hidden !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html.cs-tt-unified-mode [data-cs-tt-hide="1"] {
+      display: none !important;
+      width: 0 !important;
+      min-width: 0 !important;
+    }
+    html.cs-tt-unified-mode [data-cs-tt-offscreen="1"] {
+      position: fixed !important;
+      left: -9999px !important;
+      top: 0 !important;
+      width: 320px !important;
+      min-width: 320px !important;
+      height: 100vh !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+    }
+    html.cs-tt-unified-mode [data-cs-tt-fit="1"] {
+      flex: 1 1 100% !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+      padding-left: 0 !important;
     }
   `;
 
@@ -4637,10 +5114,117 @@
   }
 
   function applyUnifiedClassToWebview(rec, enable) {
-    if (!rec || !rec.ready || rec.platform === 'TIKTOK') return;
+    if (!rec || !rec.ready) return;
     const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
-    const onLogin = isLoginUrl(url, 'SHOPEE');
+    const platform = rec.platform || 'SHOPEE';
+    const onLogin = isLoginUrl(url, platform);
     const shouldHide = Boolean(enable && !onLogin && !showNativeListInUnified);
+
+    if (platform === 'TIKTOK') {
+      const safeTtCss = JSON.stringify(TIKTOK_UNIFIED_INJECT_CSS);
+      rec.webview.executeJavaScript(`(() => {
+        let st = document.getElementById('cs-tt-unified-style');
+        if (!st) {
+          st = document.createElement('style');
+          st.id = 'cs-tt-unified-style';
+          st.textContent = ${safeTtCss};
+          (document.head || document.documentElement).appendChild(st);
+        }
+        const ENABLE = ${shouldHide ? 'true' : 'false'};
+        document.documentElement.classList.toggle('cs-tt-unified-mode', ENABLE);
+
+        const applyTtLayout = () => {
+          document.querySelectorAll('[data-cs-tt-hide],[data-cs-tt-offscreen],[data-cs-tt-fit]').forEach((el) => {
+            el.removeAttribute('data-cs-tt-hide');
+            el.removeAttribute('data-cs-tt-offscreen');
+            el.removeAttribute('data-cs-tt-fit');
+          });
+          if (!document.documentElement.classList.contains('cs-tt-unified-mode')) return;
+
+          const vh = window.innerHeight || 700;
+
+          // 1. Cari panel daftar username (yang memuat input Search all chats / Cari obrolan atau daftar .p-avatar kiri)
+          let listPanel = null;
+          const searchInp = document.querySelector('input[placeholder*="Search all chats"], input[placeholder*="Cari"], input[placeholder*="search" i]');
+          if (searchInp) {
+            let cur = searchInp.parentElement;
+            while (cur && cur !== document.body) {
+              const r = cur.getBoundingClientRect();
+              if (r.width >= 210 && r.width <= 460 && r.height >= vh * 0.5 && cur.parentElement && cur.parentElement.getBoundingClientRect().width > r.width + 200) {
+                listPanel = cur;
+                break;
+              }
+              cur = cur.parentElement;
+            }
+          }
+          if (!listPanel) {
+            const cands = Array.from(document.querySelectorAll('[class*="conversation-list"], [class*="session-list"], [class*="chat-list"]'));
+            for (const c of cands) {
+              let cur = c;
+              while (cur && cur !== document.body) {
+                const r = cur.getBoundingClientRect();
+                if (r.width >= 210 && r.width <= 460 && r.height >= vh * 0.5 && cur.parentElement && cur.parentElement.getBoundingClientRect().width > r.width + 200) {
+                  listPanel = cur;
+                  break;
+                }
+                cur = cur.parentElement;
+              }
+              if (listPanel) break;
+            }
+          }
+
+          if (listPanel) {
+            listPanel.setAttribute('data-cs-tt-offscreen', '1');
+            const parent = listPanel.parentElement;
+            if (parent) {
+              parent.setAttribute('data-cs-tt-fit', '1');
+              Array.from(parent.children).forEach((sib) => {
+                if (sib === listPanel) return;
+                const sr = sib.getBoundingClientRect();
+                if (sr.left < listPanel.getBoundingClientRect().left && sr.width <= 120) {
+                  sib.setAttribute('data-cs-tt-hide', '1');
+                } else {
+                  sib.setAttribute('data-cs-tt-fit', '1');
+                }
+              });
+            }
+          }
+
+          // 2. Sembunyikan rail navigasi kiri hitam & sidebar "Kotak Masuk" sempit di sisi kiri
+          Array.from(document.querySelectorAll('aside, nav, div')).forEach((el) => {
+            if (el === listPanel || el.hasAttribute('data-cs-tt-offscreen') || el.contains(listPanel)) return;
+            const r = el.getBoundingClientRect();
+            if (r.left <= 90 && r.width >= 36 && r.width <= 210 && r.height >= vh * 0.6) {
+              const txt = (el.innerText || '').trim();
+              if (r.width <= 80 || /Kotak\\s*Masuk|Inbox|Semua\\s*obrolan|All\\s*chats/i.test(txt)) {
+                el.setAttribute('data-cs-tt-hide', '1');
+                const p = el.parentElement;
+                if (p) {
+                  Array.from(p.children).forEach((sib) => {
+                    if (sib !== el && !sib.hasAttribute('data-cs-tt-hide') && !sib.hasAttribute('data-cs-tt-offscreen')) {
+                      sib.setAttribute('data-cs-tt-fit', '1');
+                    }
+                  });
+                }
+              }
+            }
+          });
+        };
+
+        applyTtLayout();
+        if (!window.__csTtUnifiedObserver) {
+          let t = null;
+          window.__csTtUnifiedObserver = new MutationObserver(() => {
+            if (!document.documentElement.classList.contains('cs-tt-unified-mode')) return;
+            clearTimeout(t);
+            t = setTimeout(applyTtLayout, 180);
+          });
+          if (document.body) window.__csTtUnifiedObserver.observe(document.body, { childList: true, subtree: true });
+        }
+      })()`, false).catch(() => {});
+      return;
+    }
+
     const safeCss = JSON.stringify(UNIFIED_INJECT_CSS);
     rec.webview.executeJavaScript(`(() => {
       let st = document.getElementById('cs-unified-style');
@@ -4677,14 +5261,38 @@
     }, 6500);
   }
 
+  function detectTabFromUrl(url, platform = 'SHOPEE') {
+    const u = String(url || '').toLowerCase();
+    if (!u || isLoginUrl(u, platform)) return '';
+    if (platform === 'TIKTOK') {
+      if (u.includes('/chat')) return 'CHAT';
+      if (u.includes('/order/return')) return 'RETURN';
+      if (u.includes('/order/shipping')) return 'MASS_SHIP';
+      if (u.includes('/order')) return 'ORDER';
+      if (u.includes('/product')) return 'PRODUCT';
+      if (u.includes('/promotion') || u.includes('/marketing')) return 'MARKETING';
+      if (u.includes('/compass') || u.includes('/data-overview') || u.includes('/analytics')) return 'PERFORMANCE';
+      return '';
+    }
+    if (u.includes('/new-webchat') || u.includes('/webchat')) return 'CHAT';
+    if (u.includes('/portal/sale/returnrefundcancel')) return 'RETURN';
+    if (u.includes('/portal/sale/mass/ship')) return 'MASS_SHIP';
+    if (u.includes('/portal/sale/order')) return 'ORDER';
+    if (u.includes('/portal/product')) return 'PRODUCT';
+    if (u.includes('/portal/marketing')) return 'MARKETING';
+    if (u.includes('/datacenter/')) return 'PERFORMANCE';
+    return '';
+  }
+
   function createWebview(store, tab) {
     const targetUrl = getStoreUrl(store, tab);
     if (!targetUrl || !isFeatureVisible(tab) || !isStoreActive(store)) return null;
-    const key = `${store}:${tab}`;
+    let currentTab = tab;
+    let key = `${store}:${currentTab}`;
     if (views.has(key)) return views.get(key);
 
     const platform = getStorePlatform(store);
-    setTabState(store, tab, 'loading');
+    setTabState(store, currentTab, 'loading');
 
     const layer = document.createElement('div');
     layer.className = 'wv-layer';
@@ -4694,13 +5302,56 @@
     wv.setAttribute('partition', getStorePartition(store));
     wv.setAttribute('useragent', CHROME_UA);
     wv.setAttribute('allowpopups', '');
-    wv.setAttribute('webpreferences', (tab === 'CHAT' || tab === 'ORDER') ? 'backgroundThrottling=no, contextIsolation=yes' : 'contextIsolation=yes');
+    wv.setAttribute('webpreferences', (currentTab === 'CHAT' || currentTab === 'ORDER') ? 'backgroundThrottling=no, contextIsolation=yes' : 'contextIsolation=yes');
     wv.src = targetUrl;
 
-    const record = { layer, webview: wv, platform, ready: false, cssInjected: false, blankRetries: 0, watchdogTimer: null, massShipAutoSwitched: false };
+    const record = {
+      layer, webview: wv, platform, ready: false, cssInjected: false,
+      blankRetries: 0, watchdogTimer: null, massShipAutoSwitched: false,
+      loadProgress: 12, loadPhase: 'Memulai...', lastLoadAt: Date.now()
+    };
 
-    const syncReadyState = async () => {
+    const syncTopTabIfInternalNav = (navUrl) => {
+      if (window._stRunningGuard) return;
+      if (selectedStore !== store || activeTab !== currentTab) return;
+      const detected = detectTabFromUrl(navUrl, platform);
+      if (!detected || detected === currentTab || !isFeatureVisible(detected)) return;
+
+      const destKey = `${store}:${detected}`;
+      if (!views.has(destKey)) {
+        views.delete(key);
+        setTabState(store, currentTab, 'idle');
+        currentTab = detected;
+        key = destKey;
+        layer.dataset.key = key;
+        views.set(key, record);
+        activeTab = detected;
+        rememberStoreTab(store, detected);
+        updateLayoutState();
+        renderSidebar();
+      } else {
+        activeTab = detected;
+        rememberStoreTab(store, detected);
+        const destRec = views.get(destKey);
+        if (destRec && destRec.ready && navUrl && navUrl !== (() => { try { return destRec.webview.getURL(); } catch { return ''; } })()) {
+          try { destRec.webview.loadURL(navUrl); } catch (_) {}
+        }
+        try { wv.loadURL(getStoreUrl(store, currentTab)); } catch (_) {}
+        updateLayoutState();
+        renderSidebar();
+      }
+    };
+
+    const syncReadyState = async (phase = 'dom-ready') => {
       record.ready = true;
+      record.lastLoadAt = Date.now();
+      if (phase === 'did-finish-load') {
+        record.loadProgress = 100;
+        record.loadPhase = 'Selesai (100%)';
+      } else if (record.loadProgress < 80) {
+        record.loadProgress = 80;
+        record.loadPhase = 'Merender halaman...';
+      }
       try { wv.setZoomFactor(zoomLevel); } catch (_) {}
 
       if (!record.liteCssInjected) {
@@ -4719,48 +5370,76 @@
         else if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
       }
 
-      if (platform === 'SHOPEE') {
-
-        if (tab === 'CHAT') {
-          if (!record.cssInjected) {
-            try { await wv.insertCSS(UNIFIED_INJECT_CSS); record.cssInjected = true; } catch (_) {}
-          }
-          applyUnifiedClassToWebview(record, isUnifiedChatActive());
-          if (!onLogin) {
-            setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 900);
-            setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 2400);
-          }
-        } else if (tab === 'MASS_SHIP' && !onLogin && !record.massShipAutoSwitched && url.includes('mass_shipment_tab=201')) {
-          record.massShipAutoSwitched = true;
-          setTimeout(() => {
-            wv.executeJavaScript(`(() => {
-              const el = Array.from(document.querySelectorAll('.eds-tabs__nav-tab, [role="tab"], a, div, span'))
-                .find((n) => n.children.length <= 1 && (n.textContent || '').trim() === 'Buat Dokumen');
-              if (el) el.click();
-            })()`, false).catch(() => {});
-          }, 700);
+      if (currentTab === 'CHAT') {
+        if (platform === 'SHOPEE' && !record.cssInjected) {
+          try { await wv.insertCSS(UNIFIED_INJECT_CSS); record.cssInjected = true; } catch (_) {}
         }
+        applyUnifiedClassToWebview(record, isUnifiedChatActive());
+        if (platform === 'SHOPEE' && !onLogin) {
+          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 900);
+          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 2400);
+        }
+      } else if (platform === 'SHOPEE' && currentTab === 'MASS_SHIP' && !onLogin && !record.massShipAutoSwitched && url.includes('mass_shipment_tab=201')) {
+        record.massShipAutoSwitched = true;
+        setTimeout(() => {
+          wv.executeJavaScript(`(() => {
+            const el = Array.from(document.querySelectorAll('.eds-tabs__nav-tab, [role="tab"], a, div, span'))
+              .find((n) => n.children.length <= 1 && (n.textContent || '').trim() === 'Buat Dokumen');
+            if (el) el.click();
+          })()`, false).catch(() => {});
+        }, 700);
       }
 
-      setTabState(store, tab, onLogin ? 'login' : 'loaded');
-      if (!onLogin) scheduleBlankWatchdog(store, tab, record);
+      if (onLogin) {
+        record.loadProgress = 100;
+        record.loadPhase = 'Perlu Login';
+      }
+      setTabState(store, currentTab, onLogin ? 'login' : 'loaded');
+      if (!onLogin) scheduleBlankWatchdog(store, currentTab, record);
 
       renderSidebar();
+      if (typeof renderTaskManager === 'function') renderTaskManager();
       if (isUnifiedOrderActive()) renderUnifiedOrders(false);
       if (isUnifiedChatActive()) renderUnifiedChatList(false);
       if (isUnifiedReturnActive()) renderUnifiedReturns(false);
       if (isUnifiedMassShipActive()) renderUnifiedMassShip(false);
       if (isUnifiedProductActive()) renderUnifiedProducts(false);
-    if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      if (isUnifiedExtraActive()) renderUnifiedExtraView();
     };
 
-    wv.addEventListener('dom-ready', syncReadyState);
+    wv.addEventListener('did-start-loading', () => {
+      record.loadProgress = Math.max(15, record.loadProgress < 95 ? record.loadProgress : 20);
+      record.loadPhase = 'Mengunduh data...';
+      record.lastLoadAt = Date.now();
+      setTabState(store, currentTab, 'loading');
+      if (typeof renderTaskManager === 'function') renderTaskManager();
+    });
+    wv.addEventListener('dom-ready', () => syncReadyState('dom-ready'));
     wv.addEventListener('did-finish-load', () => {
-      syncReadyState();
+      syncReadyState('did-finish-load');
       setTimeout(() => pollSingleWebview(key, record), 1200);
     });
-    wv.addEventListener('did-navigate', syncReadyState);
-    wv.addEventListener('did-navigate-in-page', syncReadyState);
+    wv.addEventListener('did-stop-loading', () => {
+      if (record.ready && record.loadProgress < 100) {
+        record.loadProgress = 100;
+        record.loadPhase = getTabState(store, currentTab) === 'login' ? 'Perlu Login' : 'Siap (100%)';
+        if (typeof renderTaskManager === 'function') renderTaskManager();
+      }
+    });
+    wv.addEventListener('did-fail-load', (ev) => {
+      if (ev && ev.errorCode && ev.errorCode !== -3) {
+        record.loadPhase = `Gagal muat (${ev.errorCode})`;
+        if (typeof renderTaskManager === 'function') renderTaskManager();
+      }
+    });
+    wv.addEventListener('did-navigate', (ev) => {
+      syncTopTabIfInternalNav(ev?.url || '');
+      syncReadyState('did-navigate');
+    });
+    wv.addEventListener('did-navigate-in-page', (ev) => {
+      syncTopTabIfInternalNav(ev?.url || '');
+      syncReadyState('did-navigate-in-page');
+    });
     wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
 
     layer.appendChild(wv);
@@ -4768,6 +5447,7 @@
     views.set(key, record);
     updateRamButton();
     renderSidebar();
+    if (typeof renderTaskManager === 'function') renderTaskManager();
     return record;
   }
 
@@ -5083,6 +5763,10 @@
     if (unifiedAiLogEl) {
       unifiedAiLogEl.style.display = (canShowAiLog && showUnifiedAiLogPanel) ? 'flex' : 'none';
     }
+    const inboxRes = document.getElementById('unifiedInboxResizer');
+    if (inboxRes) inboxRes.style.display = isUnifiedChatActive() ? 'block' : 'none';
+    const aiLogRes = document.getElementById('unifiedAiLogResizer');
+    if (aiLogRes) aiLogRes.style.display = (canShowAiLog && showUnifiedAiLogPanel) ? 'block' : 'none';
 
     views.forEach((rec, key) => {
       rec.layer.classList.toggle('active', key === targetWebviewKey);
@@ -7041,6 +7725,64 @@
             m.unreadMsgCount = ttRes.unreadTotal || 0;
           }
         } catch (_) {}
+      } else if (tab === 'PRODUCT') {
+        try {
+          const ttProd = await rec.webview.executeJavaScript(`(() => {
+            const clean = (s) => String(s || '').replace(/\\s+/g, ' ').trim();
+            const stripMeta = (raw) => clean(String(raw || '')
+              .replace(/(?:SKU\\s*Induk|SKU\\s*Penjual|Kode\\s*Variasi|ID\\s*Produk|Product\\s*ID|Model\\s*ID|ID)\\s*[:：]?\\s*[A-Za-z0-9_\\-./]+/gi, '')
+              .replace(/\\bID\\s*[:：]?\\s*\\d{6,}\\b/gi, '')
+            );
+            const products = [];
+            const seenIds = new Set();
+            const rows = Array.from(document.querySelectorAll('tr, [role="row"], [class*="product-row"], [class*="table-tr"]'))
+              .filter((r) => r.querySelector('img') && /Rp\\s*[\\d.,]+/i.test(r.innerText || ''));
+            rows.forEach((row, idx) => {
+              const txt = row.innerText || '';
+              const idM = txt.match(/(?:ID\\s*Produk|Product\\s*ID|ID)\\s*[:：]?\\s*(\\d{8,})/i) || txt.match(/\\b(\\d{12,})\\b/);
+              const productId = idM ? idM[1] : ('tt_' + idx);
+              if (seenIds.has(productId)) return;
+              seenIds.add(productId);
+              const img = row.querySelector('img')?.getAttribute('src') || '';
+              const skuM = txt.match(/(?:SKU\\s*Penjual|SKU\\s*Induk|SKU)\\s*[:：]?\\s*([^\\n]+)/i);
+              const parentSku = skuM ? clean(skuM[1]) : '-';
+              const priceM = txt.match(/Rp\\s*[\\d.,]+(?:\\s*-\\s*Rp\\s*[\\d.,]+)?/i);
+              const price = priceM ? clean(priceM[0]) : '-';
+
+              let name = '';
+              const titleEl = row.querySelector('a[href*="/product/"], [class*="product-title"], [class*="product-name"]');
+              if (titleEl) {
+                const clone = titleEl.cloneNode(true);
+                clone.querySelectorAll('[class*="sku"], [class*="id"], [class*="tag"], [class*="badge"]').forEach((n) => n.remove());
+                name = stripMeta(clone.textContent);
+              }
+              if (!name) {
+                const lines = txt.split('\\n').map((l) => l.trim()).filter((l) =>
+                  l.length > 4 && !/^(ID|SKU|Rp|Aktif|Nonaktif|Edit|Ubah|Hapus|\\d+$)/i.test(l)
+                );
+                name = stripMeta(lines[0] || ('Produk ' + productId));
+              }
+
+              let stock = '-';
+              const tds = Array.from(row.querySelectorAll('td, [role="cell"]'));
+              for (const td of tds) {
+                const t = clean(td.textContent);
+                if (/^\\d+[.,\\d]*(\\s*Habis)?$/i.test(t) && !t.includes('Rp') && t.length <= 10) {
+                  stock = t;
+                  break;
+                }
+              }
+
+              const editLink = row.querySelector('a[href*="/product/edit"], a[href*="/product/"]');
+              const editUrl = editLink ? editLink.href : ('https://seller-id.tokopedia.com/product/edit/' + productId);
+              products.push({ productId, name, parentSku, img, price, stock, perf: 'Tokped/TT', editUrl });
+            });
+            return { products };
+          })()`, false);
+          if (ttProd && Array.isArray(ttProd.products)) {
+            m.products = ttProd.products;
+          }
+        } catch (_) {}
       }
       return false;
     }
@@ -7420,12 +8162,25 @@
             const imgEl = row.querySelector('img');
             const img = imgEl ? (imgEl.getAttribute('src') || '') : '';
 
+            const stripTitleNoise = (raw) => clean(
+              String(raw || '')
+                .replace(/SKU\\s*Induk\\s*[:：]?\\s*[^\\n]*/gi, '')
+                .replace(/Kode\\s*Variasi\\s*[:：]?\\s*[^\\n]*/gi, '')
+                .replace(/ID\\s*Produk\\s*[:：]?\\s*\\d+/gi, '')
+                .replace(/Model\\s*ID\\s*[:：]?\\s*\\d+/gi, '')
+                .replace(/^(Terlaris|Produk\\s*Terlaris|Pre-Order|PO|Baru)\\s+/i, '')
+            );
             let name = '';
-            const nameLink = row.querySelector('a[href*="/portal/product/"], .product-name, .product-name-wrap');
-            if (nameLink) name = clean(nameLink.textContent);
+            const nameLink = row.querySelector('a[href*="/portal/product/"] .product-name-text, .product-name-text, a[href*="/portal/product/"], .product-name, .product-name-wrap');
+            if (nameLink) {
+              const clone = nameLink.cloneNode(true);
+              clone.querySelectorAll('.product-sku, .product-id, [class*="sku"], [class*="product-id"], [class*="tag"], [class*="badge"]').forEach((n) => n.remove());
+              const firstLine = (clone.innerText || clone.textContent || '').split('\\n').map((l) => l.trim()).find((l) => l && !/^(SKU|Kode Variasi|ID Produk|Model ID)/i.test(l));
+              name = stripTitleNoise(firstLine || clone.textContent);
+            }
             if (!name) {
-              const lines = fullText.split('\\n').map((l) => l.trim()).filter((l) => l.length > 4 && !/^(SKU|ID Produk|Model ID|Rp|Penjualan|Ubah|Iklankan|Lainnya)/i.test(l));
-              name = lines[0] || ('Produk ' + productId);
+              const lines = fullText.split('\\n').map((l) => l.trim()).filter((l) => l.length > 4 && !/^(SKU|Kode Variasi|ID Produk|Model ID|Rp|Penjualan|Ubah|Iklankan|Lainnya)/i.test(l));
+              name = stripTitleNoise(lines[0] || ('Produk ' + productId));
             }
 
             const priceMatches = fullText.match(/Rp[\\d.,]+(?:\\s*-\\s*Rp[\\d.,]+)?/g);
@@ -11478,7 +12233,6 @@
   function getOnlineProductStores() {
     const storeFilter = document.getElementById('upStoreFilter')?.value || 'ALL';
     return getActiveStores().filter((c) => {
-      if (isTikTokStore(c)) return false;
       if (storeFilter !== 'ALL' && storeFilter !== c) return false;
       const rec = views.get(`${c}:PRODUCT`);
       return Boolean(rec && rec.ready && ensureMeta(c).productState === 'loaded');
@@ -11675,15 +12429,25 @@
 
     tbody.innerHTML = allProducts.map((p) => {
       const color = getStoreColor(p.store);
-      const logoHtml = STORE_LOGOS[p.store]
-        ? `<img class="st-logo" src="${STORE_LOGOS[p.store]}" alt="${esc(p.store)}">`
-        : `<span class="st-logo-fallback" style="background:${color};">${esc(p.store.slice(0, 2))}</span>`;
+      const dispCode = getStoreDisplayCode(p.store);
+      const isTT = isTikTokStore(p.store);
+      const platLabel = isTT ? 'Tokped/TT' : 'Shopee';
+      const platCls = isTT ? 'tiktok' : 'shopee';
+      const platLogo = getPlatformLogo(p.store);
+      const branchLogo = getStoreLogo(p.store);
+      const logoHtml = branchLogo
+        ? `<img class="st-logo" src="${branchLogo}" alt="${esc(dispCode)}">`
+        : `<span class="st-logo-fallback" style="background:${color};">${esc(dispCode.slice(0, 2))}</span>`;
       const isZeroStock = /^0(\D|$)/.test(String(p.stock || '').trim()) || /habis/i.test(String(p.stock || ''));
+      const editorId = `upPriceEd_${esc(p.store)}_${esc(p.productId)}`.replace(/[^a-zA-Z0-9_]/g, '_');
 
       return `
         <tr>
           <td class="up-store-cell">
-            <span class="up-store-pill">${logoHtml}<span>${esc(p.store)}</span></span>
+            <div class="up-store-wrap">
+              <span class="up-store-pill">${logoHtml}<span>${esc(dispCode)}</span></span>
+              <span class="up-plat-tag ${platCls}"><img style="width:12px;height:12px;object-fit:contain;" src="${platLogo}" alt="">${platLabel}</span>
+            </div>
           </td>
           <td class="up-prod-cell">
             <div class="up-prod-main">
@@ -11695,13 +12459,23 @@
               </div>
             </div>
           </td>
-          <td><span class="up-price">${esc(p.price)}</span></td>
+          <td class="up-price-cell">
+            <div class="up-price-row">
+              <span class="up-price">${esc(p.price)}</span>
+              <button type="button" class="up-price-edit-btn" title="Edit harga langsung di ${platLabel}" onclick="toggleInlinePriceEditor('${editorId}', '${esc(p.price)}')">✎ Harga</button>
+            </div>
+            <div id="${editorId}" class="up-price-editor" style="display:none;">
+              <input type="text" class="up-price-input" placeholder="Harga baru" onkeydown="if(event.key==='Enter') submitInlinePriceEdit('${esc(p.store)}', '${esc(p.productId)}', '${editorId}'); if(event.key==='Escape') toggleInlinePriceEditor('${editorId}');">
+              <button type="button" class="up-price-save" onclick="submitInlinePriceEdit('${esc(p.store)}', '${esc(p.productId)}', '${editorId}')">✔</button>
+              <button type="button" class="up-price-cancel" onclick="toggleInlinePriceEditor('${editorId}')">✕</button>
+            </div>
+          </td>
           <td><span class="up-stock ${isZeroStock ? 'zero' : ''}">${esc(p.stock)}</span></td>
           <td><div class="up-perf">${esc(p.perf)}</div></td>
           <td>
             <div class="up-actions">
               <button class="oc-btn-primary" onclick="openNativePopupFromTab('${esc(p.store)}', 'PRODUCT', '${esc(p.editUrl)}')">Ubah ↗</button>
-              <button class="oc-btn-sec" onclick="selectStore('${esc(p.store)}', 'PRODUCT')">Ke Lapak ${esc(p.store)}</button>
+              <button class="oc-btn-sec" onclick="selectStore('${esc(p.store)}', 'PRODUCT')">Ke Lapak ${esc(getStoreLabel(p.store))}</button>
             </div>
           </td>
         </tr>
@@ -11803,7 +12577,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.13', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.14', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -12033,6 +12807,10 @@
     if (el) el.classList.add('updating');
     if (titleEl) titleEl.innerText = `UPDATING TO ${targetVer}...`;
     if (subEl) subEl.innerText = 'Menyiapkan pemasangan update...';
+    const fuBtn = document.getElementById('fuBtnNow');
+    const fuSt = document.getElementById('fuStatusText');
+    if (fuBtn) { fuBtn.disabled = true; fuBtn.innerText = `⏳ Mengunduh & Memasang v${targetVer}...`; }
+    if (fuSt) { fuSt.className = 'fu-status'; fuSt.innerText = 'Menyiapkan pemasangan update...'; }
 
     // Gunakan main.js langsung jika .exe >= 1.8.5, atau fallback direct hot-patch jika .exe masih 1.8.3 / 1.8.4
     if (compareSemverClient(currentAppVersionInfo.bundledVersion, '1.8.5') >= 0) {
@@ -12051,6 +12829,20 @@
     }
   }
 
+  function showForceUpdateOverlay(ver, notes = '') {
+    const ov = document.getElementById('forceUpdateOverlay');
+    const vr = document.getElementById('fuVerRow');
+    const nb = document.getElementById('fuNotesBox');
+    const st = document.getElementById('fuStatusText');
+    const btn = document.getElementById('fuBtnNow');
+    if (!ov) return;
+    if (vr) vr.innerText = `Versi saat ini: v${currentAppVersionInfo.activeVersion}  →  Versi terbaru: v${ver}`;
+    if (nb) nb.innerText = notes || `Pembaruan sistem v${ver} siap dipasang.`;
+    if (st) { st.innerText = ''; st.className = 'fu-status'; }
+    if (btn) { btn.disabled = false; btn.innerText = `⬆ Update Sekarang ke v${ver}`; }
+    ov.classList.add('show');
+  }
+
   function applyUpdateAvailableUi(info) {
     if (!info || !info.version) return;
     const cleanVer = String(info.version).replace(/^v/i, '').trim();
@@ -12060,9 +12852,11 @@
     if (badge) {
       badge.classList.add('has-update');
       badge.innerText = `⬆ v${cleanVer}`;
-      badge.title = `Update v${cleanVer} tersedia! Klik untuk install sekarang.`;
+      badge.title = `Update wajib v${cleanVer} tersedia!`;
     }
+    pendingBannerUpdate = { version: cleanVer, notes: info.notes || '', isPreview: false };
     showUpdateSlideBanner(cleanVer, info.notes || '', false);
+    showForceUpdateOverlay(cleanVer, info.notes || '');
   }
 
   async function silentCheckUpdateFromRenderer() {
@@ -12133,6 +12927,8 @@
     ipcRenderer.on('update-banner-progress', (_e, info) => {
       const subEl = document.getElementById('usbSub');
       if (subEl && info && info.text) subEl.innerText = info.text;
+      const fuSt = document.getElementById('fuStatusText');
+      if (fuSt && info && info.text) { fuSt.className = 'fu-status'; fuSt.innerText = info.text; }
     });
     ipcRenderer.on('update-banner-error', (_e, errMsg) => {
       directUpdateRunning = false;
@@ -12142,6 +12938,10 @@
       if (el) el.classList.remove('updating');
       if (titleEl && pendingBannerUpdate) titleEl.innerText = `UPDATE AVAILABLE: ${pendingBannerUpdate.version}`;
       if (subEl) subEl.innerText = errMsg ? `Gagal: ${errMsg}` : 'Gagal update. Klik untuk coba lagi.';
+      const fuBtn = document.getElementById('fuBtnNow');
+      const fuSt = document.getElementById('fuStatusText');
+      if (fuBtn && pendingBannerUpdate) { fuBtn.disabled = false; fuBtn.innerText = `↻ Coba Update Ulang ke v${pendingBannerUpdate.version}`; }
+      if (fuSt) { fuSt.className = 'fu-status err'; fuSt.innerText = errMsg ? `Gagal: ${errMsg}` : 'Gagal mengunduh update. Cek koneksi internet lalu klik coba ulang.'; }
     });
   }
 
@@ -12150,10 +12950,10 @@
   updateReportBadge();
   syncAppVersionUi();
 
-  // Untuk laptop yg masih pakai .exe v1.8.3 / v1.8.4, aktifkan pengecekan berkala di renderer agar notif slide-in tetap muncul real-time
-  if (ipcRenderer && compareSemverClient(currentAppVersionInfo.bundledVersion, '1.8.5') < 0) {
-    setTimeout(silentCheckUpdateFromRenderer, 7000);
-    setInterval(silentCheckUpdateFromRenderer, 15 * 60 * 1000);
+  // v2.9.14: Cek update otomatis untuk SEMUA versi saat startup (5 dtk) & berkala setiap 10 menit agar force update selalu aktif
+  if (ipcRenderer) {
+    setTimeout(silentCheckUpdateFromRenderer, 5000);
+    setInterval(silentCheckUpdateFromRenderer, 10 * 60 * 1000);
   }
 
 
@@ -13341,7 +14141,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.13)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.14)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -14257,6 +15057,350 @@
       }
     }
   }
+  /* ===========================================================
+     v2.9.14: INLINE EDIT HARGA PRODUK (SHOPEE & TOKOPEDIA/TIKTOK)
+     =========================================================== */
+  function toggleInlinePriceEditor(editorId, currentPriceText = '') {
+    const box = document.getElementById(editorId);
+    if (!box) return;
+    const isOpen = box.style.display !== 'none';
+    if (isOpen) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'inline-flex';
+    const inp = box.querySelector('.up-price-input');
+    if (inp) {
+      const m = String(currentPriceText || '').match(/[\d.]+/);
+      inp.value = m ? m[0].replace(/\./g, '') : '';
+      inp.focus();
+      inp.select();
+    }
+  }
+
+  async function submitInlinePriceEdit(store, productId, editorId) {
+    const box = document.getElementById(editorId);
+    const inp = box?.querySelector('.up-price-input');
+    const rawVal = String(inp?.value || '').replace(/[^\d]/g, '');
+    const priceNum = parseInt(rawVal, 10);
+    if (!priceNum || priceNum < 100) {
+      showToast('Masukkan nominal harga angka yang valid (minimal Rp100).');
+      inp?.focus();
+      return;
+    }
+
+    const rec = views.get(`${store}:PRODUCT`);
+    if (!rec || !rec.ready) {
+      showToast(`Halaman Kelola Produk [${getStoreLabel(store)}] belum siap.`);
+      return;
+    }
+
+    const isTT = isTikTokStore(store);
+    const safePid = JSON.stringify(String(productId));
+    const safePrice = JSON.stringify(String(priceNum));
+    showToast(`Mengubah harga produk ${productId} di ${getStoreLabel(store)} menjadi ${formatRp(priceNum)}...`);
+
+    try {
+      const res = await rec.webview.executeJavaScript(`(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const pid = String(${safePid});
+        const newPrice = String(${safePrice});
+
+        const rows = Array.from(document.querySelectorAll('.product-list-item, .eds-table__row, tr, [role="row"]'));
+        const row = rows.find((r) => (r.innerText || '').includes(pid));
+        if (!row) return { ok: false, reason: 'Baris produk tidak ditemukan di halaman saat ini (coba pindah ke lapak asli).' };
+
+        const setInputVal = (el, val) => {
+          el.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(el, val);
+          else el.value = val;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+
+        const editBtns = Array.from(row.querySelectorAll('i, svg, button, span')).filter((el) => {
+          const cls = String(el.className || '').toLowerCase();
+          const title = String(el.getAttribute?.('title') || el.getAttribute?.('aria-label') || '').toLowerCase();
+          return cls.includes('edit') || cls.includes('pencil') || title.includes('edit') || title.includes('ubah');
+        });
+        const priceCell = Array.from(row.children || []).find((c) => /Rp\\s*[\\d.,]+/i.test(c.innerText || '')) || row;
+        const priceEditBtn = Array.from(priceCell.querySelectorAll('i, svg, button, span')).find((el) => {
+          const cls = String(el.className || '').toLowerCase();
+          return cls.includes('edit') || cls.includes('pencil') || el.tagName === 'BUTTON';
+        }) || editBtns[0];
+
+        if (priceEditBtn) {
+          priceEditBtn.click();
+          await sleep(450);
+        }
+
+        const modal = document.querySelector('.eds-modal, .arco-modal, [role="dialog"], .p-modal');
+        const scope = modal || priceCell || row;
+        const inputs = Array.from(scope.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])'))
+          .filter((el) => el.offsetWidth > 0 && !el.disabled);
+
+        if (!inputs.length) {
+          return { ok: false, reason: 'Produk ini memiliki banyak variasi atau butuh edit dari halaman Ubah Produk.' };
+        }
+        if (inputs.length > 1 && modal) {
+          return { ok: false, reason: 'Produk ini memiliki beberapa variasi harga — silakan gunakan tombol "Ubah ↗" untuk edit per variasi.' };
+        }
+
+        setInputVal(inputs[0], newPrice);
+        await sleep(220);
+
+        const confirmBtn = Array.from((modal || document).querySelectorAll('button'))
+          .find((b) => b.offsetWidth > 0 && /^(simpan|konfirmasi|perbarui|save|confirm|update|ok)$/i.test((b.textContent || '').trim()));
+        if (confirmBtn) {
+          confirmBtn.click();
+        } else {
+          inputs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+          inputs[0].blur();
+        }
+        await sleep(600);
+        return { ok: true };
+      })()`, false);
+
+      if (res && res.ok) {
+        if (box) box.style.display = 'none';
+        showToast(`✅ Harga produk ${productId} di ${getStoreLabel(store)} diperbarui ke ${formatRp(priceNum)}.`);
+        setTimeout(pollAllWebviews, 1200);
+      } else {
+        showToast(`⚠ ${res?.reason || 'Gagal edit harga langsung. Gunakan tombol "Ubah ↗".'}`);
+      }
+    } catch (e) {
+      showToast('Gagal edit harga: ' + String(e?.message || e));
+    }
+  }
+
+  /* ===========================================================
+     v2.9.14: REALTIME TASK MANAGER (SEBELAH KIRI WORKSPACE)
+     =========================================================== */
+  const STORAGE_TM_OPEN_KEY = 'CODESHOP_TASK_MANAGER_OPEN_V1';
+  let taskManagerOpen = (() => {
+    try { return localStorage.getItem(STORAGE_TM_OPEN_KEY) === '1'; } catch { return false; }
+  })();
+
+  function toggleTaskManagerPanel(forceState = null) {
+    taskManagerOpen = typeof forceState === 'boolean' ? forceState : !taskManagerOpen;
+    try { localStorage.setItem(STORAGE_TM_OPEN_KEY, taskManagerOpen ? '1' : '0'); } catch (_) {}
+    const col = document.getElementById('taskManagerCol');
+    const res = document.getElementById('taskManagerResizer');
+    const btn = document.getElementById('btnTaskManagerLocal');
+    if (col) col.classList.toggle('open', taskManagerOpen);
+    if (res) res.style.display = taskManagerOpen ? 'block' : 'none';
+    if (btn) btn.classList.toggle('active', taskManagerOpen);
+    if (taskManagerOpen) renderTaskManager();
+  }
+
+  function getTaskManagerTargetTab() {
+    const sel = document.getElementById('tmTargetTabSel')?.value || 'CURRENT';
+    if (sel !== 'CURRENT') return sel;
+    return MAIN_STORE_TABS.has(activeTab) ? activeTab : 'CHAT';
+  }
+
+  function getStoreTabLoadInfo(code, tab) {
+    const rec = views.get(`${code}:${tab}`);
+    const st = getTabState(code, tab);
+    if (!rec) {
+      return { pct: 0, cls: '', text: 'Belum dimuat (Idle)' };
+    }
+    let pct = typeof rec.loadProgress === 'number' ? rec.loadProgress : (rec.ready ? 100 : 25);
+    if (st === 'loading' && pct < 90) {
+      const elapsedSec = Math.floor((Date.now() - (rec.lastLoadAt || Date.now())) / 1000);
+      pct = Math.min(90, Math.max(pct, 15 + elapsedSec * 7));
+    }
+    if (st === 'loaded') {
+      pct = Math.max(pct, 100);
+      return { pct: 100, cls: 'ok', text: 'Siap (100%)' };
+    }
+    if (st === 'login') {
+      return { pct: 100, cls: 'login', text: 'Perlu Login' };
+    }
+    return { pct, cls: 'loading', text: rec.loadPhase || `Memuat (${pct}%)...` };
+  }
+
+  function pushLoadStoreFromTm(code) {
+    const tab = getTaskManagerTargetTab();
+    if (!isFeatureVisible(tab)) {
+      showToast(`Fitur ${TAB_LABELS[tab] || tab} sedang disembunyikan di Edit Dashboard.`);
+      return;
+    }
+    const key = `${code}:${tab}`;
+    const existing = views.get(key);
+    if (existing) {
+      existing.blankRetries = 0;
+      existing.loadProgress = 18;
+      existing.loadPhase = 'Memuat ulang...';
+      existing.lastLoadAt = Date.now();
+      setTabState(code, tab, 'loading');
+      try { existing.webview.reload(); } catch (_) {}
+      showToast(`▶ Push reload ${getStoreLabel(code)} (${TAB_LABELS[tab] || tab})...`);
+    } else {
+      createWebview(code, tab);
+      showToast(`▶ Push buka & muat ${getStoreLabel(code)} (${TAB_LABELS[tab] || tab})...`);
+    }
+    renderTaskManager();
+  }
+
+  function pushLoadAllOnStoresFromTm() {
+    const tab = getTaskManagerTargetTab();
+    if (!isFeatureVisible(tab)) {
+      showToast(`Fitur ${TAB_LABELS[tab] || tab} sedang disembunyikan di Edit Dashboard.`);
+      return;
+    }
+    const activeList = getActiveStores();
+    if (!activeList.length) { showToast('Tidak ada toko yang sedang ON.'); return; }
+    showToast(`⚡ Push muat ${activeList.length} toko ON (${TAB_LABELS[tab] || tab})...`);
+    activeList.forEach((code, idx) => {
+      setTimeout(() => {
+        const key = `${code}:${tab}`;
+        const existing = views.get(key);
+        if (!existing) {
+          createWebview(code, tab);
+        } else if (getTabState(code, tab) !== 'loaded') {
+          existing.loadProgress = 20;
+          existing.lastLoadAt = Date.now();
+          try { existing.webview.reload(); } catch (_) {}
+        }
+        renderTaskManager();
+      }, idx * 450);
+    });
+  }
+
+  function renderTaskManager() {
+    const activeList = getActiveStores();
+    const targetTab = getTaskManagerTargetTab();
+    let sumPct = 0;
+    const rows = activeList.map((code) => {
+      const info = getStoreTabLoadInfo(code, targetTab);
+      sumPct += info.pct;
+      let loadedTabsCount = 0;
+      MAIN_STORE_TABS.forEach((t) => { if (views.has(`${code}:${t}`)) loadedTabsCount++; });
+      return { code, info, loadedTabsCount };
+    });
+
+    const avgPct = activeList.length ? Math.round(sumPct / activeList.length) : 0;
+    const qBadge = document.getElementById('tmQuickBadge');
+    if (qBadge) qBadge.innerText = `${avgPct}%`;
+
+    const col = document.getElementById('taskManagerCol');
+    if (!col || !col.classList.contains('open')) return;
+
+    const sOn = document.getElementById('tmStatOn');
+    const sWv = document.getElementById('tmStatWv');
+    const sAvg = document.getElementById('tmStatAvg');
+    if (sOn) sOn.innerText = activeList.length;
+    if (sWv) sWv.innerText = views.size;
+    if (sAvg) sAvg.innerText = `${avgPct}%`;
+
+    const listEl = document.getElementById('taskManagerList');
+    if (!listEl) return;
+
+    if (!rows.length) {
+      listEl.innerHTML = `<div class="ui-empty" style="padding:24px 10px;">Belum ada toko yang ON.<br>Aktifkan switch toko di sidebar kiri.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = rows.map(({ code, info, loadedTabsCount }) => {
+      const disp = getStoreDisplayCode(code);
+      const platLogo = getPlatformLogo(code);
+      const isTT = isTikTokStore(code);
+      const pushLbl = info.pct === 0 ? '▶ Push Muat' : (info.pct < 100 ? '↻ Reload' : '↻ Refresh');
+      return `
+        <div class="tm-card">
+          <div class="tm-card-top">
+            <div class="tm-store-info">
+              <img class="uc-plat-icon" style="margin-right:0;" src="${platLogo}" alt="">
+              <span class="tm-store-name">${esc(disp)} <span style="font-weight:600; color:#64748b; font-size:10.5px;">${isTT ? '(TT)' : '(Shopee)'}</span></span>
+            </div>
+            <span class="tm-pct-badge ${info.cls}">${info.pct}%</span>
+          </div>
+          <div class="tm-bar-track">
+            <div class="tm-bar-fill ${info.cls}" style="width:${info.pct}%;"></div>
+          </div>
+          <div class="tm-card-foot">
+            <span class="tm-status-txt" title="${esc(info.text)} • ${loadedTabsCount} tab di RAM">${esc(info.text)} • ${loadedTabsCount} tab</span>
+            <div class="tm-card-btns">
+              <button type="button" class="tm-push-btn" onclick="pushLoadStoreFromTm('${esc(code)}')">${pushLbl}</button>
+              <button type="button" class="tm-open-btn" title="Buka halaman ${esc(TAB_LABELS[targetTab] || targetTab)}" onclick="selectStore('${esc(code)}', '${esc(targetTab)}')">↗</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  setInterval(renderTaskManager, 1000);
+  if (taskManagerOpen) toggleTaskManagerPanel(true);
+
+  /* ===========================================================
+     v2.9.14: RESIZABLE PANELS MANAGER (DRAG & SIMPAN LEBAR)
+     =========================================================== */
+  const STORAGE_PANEL_WIDTHS_KEY = 'CODESHOP_PANEL_WIDTHS_V1';
+  let savedPanelWidths = (() => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_PANEL_WIDTHS_KEY) || '{}') || {}; } catch { return {}; }
+  })();
+
+  function applySavedPanelWidths() {
+    Object.entries(savedPanelWidths).forEach(([id, w]) => {
+      const el = document.getElementById(id);
+      if (el && typeof w === 'number' && w >= 160 && w <= 760) {
+        el.style.width = `${w}px`;
+      }
+    });
+  }
+
+  function initPanelResizers() {
+    applySavedPanelWidths();
+    document.querySelectorAll('.panel-resizer').forEach((handle) => {
+      const targetId = handle.dataset.resizeTarget;
+      const dir = handle.dataset.dir || 'left';
+      const minW = parseInt(handle.dataset.min || '180', 10);
+      const maxW = parseInt(handle.dataset.max || '560', 10);
+      const defW = parseInt(handle.dataset.default || '300', 10);
+
+      handle.addEventListener('dblclick', () => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        el.style.width = `${defW}px`;
+        delete savedPanelWidths[targetId];
+        try { localStorage.setItem(STORAGE_PANEL_WIDTHS_KEY, JSON.stringify(savedPanelWidths)); } catch (_) {}
+        showToast('Lebar panel dikembalikan ke ukuran default.');
+      });
+
+      handle.addEventListener('mousedown', (ev) => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        ev.preventDefault();
+        const startX = ev.clientX;
+        const startW = el.getBoundingClientRect().width;
+        document.body.classList.add('is-resizing');
+        handle.classList.add('dragging');
+
+        const onMove = (mv) => {
+          const dx = mv.clientX - startX;
+          const nextW = Math.round(Math.min(maxW, Math.max(minW, dir === 'right' ? (startW - dx) : (startW + dx))));
+          el.style.width = `${nextW}px`;
+          savedPanelWidths[targetId] = nextW;
+        };
+
+        const onUp = () => {
+          document.body.classList.remove('is-resizing');
+          handle.classList.remove('dragging');
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          try { localStorage.setItem(STORAGE_PANEL_WIDTHS_KEY, JSON.stringify(savedPanelWidths)); } catch (_) {}
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+    });
+  }
+  initPanelResizers();
+
 </script>
 </body>
 </html>
