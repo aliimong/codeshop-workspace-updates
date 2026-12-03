@@ -1,9 +1,9 @@
 {
-  "version": "2.9.15",
+  "version": "2.9.16",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "0efb6a04972b17ae5361ceea9df74059cfa399cc1da065d2cfb1200c639189a5",
-  "notes": "v2.9.15: (1) Deteksi chat belum dibaca Tokopedia/TikTok untuk AI auto-reply kini murni menggunakan elemen badge angka merah span.p-badge-number (menghapus fallback teks Unreplied/Belum dibalas) & perbaikan baca panel offscreen saat mode unified; (2) Report Harian AI kini menampilkan keterangan platform Shopee atau Tokped/TT secara jelas di kartu daftar, dropdown toko, format teks rangkuman, dan Export CSV.",
-  "releasedAt": "03 Des 2026 11:48 WIB",
+  "sha256": "07f25b4f432bd31ecb750c70abab4616a5d943f7fccf81f7bb2d0a7cc1fdf5f5",
+  "notes": "v2.9.16: Perbaikan loop 'Buyer sudah bergeser dari daftar chat' pada AI Auto-Reply Tokopedia/TikTok dengan menyaring angka badge merah span.p-badge-number sebelum mencocokkan nama pembeli saat klik percakapan.",
+  "releasedAt": "03 Des 2026 12:12 WIB",
   "installerUrl": ""
 }
