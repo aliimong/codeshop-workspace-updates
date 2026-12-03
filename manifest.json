@@ -1,9 +1,9 @@
 {
-  "version": "2.9.16",
+  "version": "2.9.17",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "07f25b4f432bd31ecb750c70abab4616a5d943f7fccf81f7bb2d0a7cc1fdf5f5",
-  "notes": "v2.9.16: Perbaikan loop 'Buyer sudah bergeser dari daftar chat' pada AI Auto-Reply Tokopedia/TikTok dengan menyaring angka badge merah span.p-badge-number sebelum mencocokkan nama pembeli saat klik percakapan.",
-  "releasedAt": "03 Des 2026 12:12 WIB",
+  "sha256": "72aea2c9a6c490d7adea1c639fe55407805c64c114f7cafb22f5d126828c2607",
+  "notes": "v2.9.17: (1) Perbaikan pembacaan & pengiriman balasan AI Auto-Reply Tokopedia/TikTok sesuai struktur DOM asli ([data-log_page_name='im_message'], [data-testid='chat.chatroom.message_card'], filter .chatd-systemMessage, deteksi SELLER/BUYER akurat, kartu produk, serta textarea & tombol kirim resmi anti double-send); (2) Pembaruan System Prompt default menjadi SOP Admin CS Multi-Cabang v2.0 (mapping gudang per cabang & platform CSS Shopee vs Tokopedia) tanpa kalimat pengarahan/penyambungan ke CS kami pada status ESCALATE/KOMPLAIN.",
+  "releasedAt": "03 Des 2026 12:34 WIB",
   "installerUrl": ""
 }

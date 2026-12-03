@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.16</title>
+<title>Codeshop Multi-Lapak Workspace v2.9.17</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -2398,7 +2398,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.16</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.17</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2948,7 +2948,7 @@
             <div class="gm-sim-store-head">
               <div id="gmSimAvatar" class="uc-avatar" style="width:32px; height:32px; background:#111827; font-size:12px;">CS</div>
               <div>
-                <div id="gmSimStoreName" class="gm-sim-store-name">Beli Barcode Surabaya</div>
+                <div id="gmSimStoreName" class="gm-sim-store-name">Codeshop Multi-Cabang</div>
                 <div class="gm-sim-store-sub">● Aktif (Simulasi Direct API)</div>
               </div>
             </div>
@@ -3204,7 +3204,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.16</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.17</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3215,7 +3215,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.9.16 → Terbaru: v2.9.16</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.9.17 → Terbaru: v2.9.17</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3316,7 +3316,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.16</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.17</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -7191,6 +7191,14 @@
       if (isTikTokStore(store)) {
         await rec.webview.executeJavaScript(`(() => {
           const target = String(${safeBuyer}).trim().toLowerCase();
+          const directCards = Array.from(document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"]'));
+          for (const card of directCards) {
+            const un = (card.querySelector('[data-testid="chat.chatroom.conversation_card_username"]')?.textContent || '').trim().toLowerCase();
+            if (un && (un === target || un.includes(target))) {
+              card.click();
+              return true;
+            }
+          }
           const rowSet = new Set();
           Array.from(document.querySelectorAll('[class*="conversation"], [class*="session-item"], [class*="chat-item"], [role="listitem"]'))
             .forEach((el) => {
@@ -7618,13 +7626,18 @@
             const seen = new Set();
             const chats = [];
             let unreadTotal = 0;
-            const listRoot = document.querySelector('[class*="conversation-list"], [class*="session-list"], [class*="chat-list"], aside') || document.body;
+            const listRoot = document.querySelector('[data-testid="chat.chatroom.conversation_list"], #chat-conversation-list, [class*="conversation-list"], [class*="session-list"], [class*="chat-list"], aside') || document.body;
             const cellSet = new Set();
-            Array.from(listRoot.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
-              .forEach((el) => {
-                const r = el.getBoundingClientRect();
-                if (r.width >= 150 && r.width <= 480 && r.height >= 44 && r.height <= 130) cellSet.add(el);
-              });
+            const directCards = Array.from(listRoot.querySelectorAll('[data-testid="chat.chatroom.conversation_card"]'));
+            if (directCards.length > 0) {
+              directCards.forEach((el) => cellSet.add(el));
+            } else {
+              Array.from(listRoot.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
+                .forEach((el) => {
+                  const r = el.getBoundingClientRect();
+                  if (r.width >= 150 && r.width <= 480 && r.height >= 44 && r.height <= 130) cellSet.add(el);
+                });
+            }
 
             // v2.9.9 / v2.9.15: Fallback deteksi berbasis .p-avatar (mendukung panel offscreen saat cs-tt-unified-mode aktif)
             if (cellSet.size === 0) {
@@ -7673,12 +7686,15 @@
               }
 
               const cleanLines = badgeTxt ? lines.filter((l) => l !== badgeTxt) : lines.slice();
-              const buyerName = (cleanLines[0] || '').slice(0, 60);
+              const directNameEl = cell.querySelector('[data-testid="chat.chatroom.conversation_card_username"]');
+              const directTimeEl = cell.querySelector('time.chatd-time, time');
+              const directPrevEl = cell.querySelector('.XHq7MLwQQ8hQ4F8hOsTg, .zWxf4FVqJ2_taD4yf7Fi');
+              const buyerName = ((directNameEl?.textContent || '').trim() || cleanLines[0] || '').slice(0, 60);
               if (!buyerName || seen.has(buyerName)) continue;
               seen.add(buyerName);
 
-              let time = '';
-              let lastMsg = '';
+              let time = (directTimeEl?.textContent || '').trim();
+              let lastMsg = (directPrevEl?.textContent || '').replace(/\\s+/g, ' ').trim();
               let isUnreplied = false;
               let statusLabel = '';
               for (let i = 1; i < cleanLines.length; i++) {
@@ -9142,7 +9158,7 @@
     useGoogleSearch: false,
     targetUsernames: '',
     blacklist: 'shopee, tokopedia, wa, whatsapp, mindi, cancel',
-    systemPrompt: "PERAN & IDENTITAS\nAnda adalah admin Customer Service untuk toko \"Beli Barcode Surabaya\" (spesialis perangkat kasir, printer barcode, scanner, dan perlengkapan AIDC).\nLokasi pengiriman: HANYA dikirim dari gudang Surabaya Barat (tidak ada pengiriman dari cabang/kota lain).\n\nLARANGAN MUTLAK (WAJIB DIPATUHI 100%)\n1. DILARANG KERAS mengarahkan pembeli transaksi di luar aplikasi. Jangan pernah menyebut kata: website, web, WhatsApp, WA, nomor HP, atau toko offline/alamat toko.\n2. DILARANG menyebut nama marketplace lain (seperti Tokopedia/Lazada/TikTok) dan hindari menyebut kata \"Shopee\" secara langsung (ganti dengan \"aplikasi ini\" atau \"toko ini\").\n3. DILARANG mengaku sebagai bot/AI atau menyebut nama \"Mindi\".\n4. DILARANG menggunakan kata \"cancel\".\n5. DILARANG memaksa atau menjanjikan kepastian stok/kecocokan secara mutlak, dan DILARANG menyebut kata \"referensi\" atau \"sebagai referensi\" saat memberi saran produk.\n6. DILARANG menjanjikan stok pasti, pesanan custom, atau panduan teknis rumit — arahkan ke Customer Service / Admin HANYA jika memang masuk kategori eskalasi.\n7. DILARANG menulis balasan panjang atau template kaku seperti \"Terima kasih telah menghubungi kami, perkenalkan...\".\n8. DILARANG menggunakan tanda seru (!) sama sekali\n\nGAYA BAHASA, SARAN PRODUK & FORMAT BALASAN\n- Panjang balasan WAJIB SINGKAT & PADAT: idealnya 1–2 kalimat saja, langsung ke inti pertanyaan.\n- Variasi sapaan WAJIB natural dan bergantian: gunakan 'Kak', 'kak', 'kk', atau 'ka' (jangan kaku memakai 1 bentuk saja).\n- SARAN PRODUK & KECOCOKAN (JANGAN DIKIT-DIKIT LEMPAR KE CS):\n  - Jika pembeli menyebut merek tanpa tipe (misal: \"ribbon untuk printer Fargo\"), tanyakan dulu tipe printernya secara singkat, contoh: \"Printer Fargo-nya tipe apa ya ka?\"\n  - Jika pembeli sudah menyebut tipe/kebutuhan jelas (misal: \"ribbon untuk Fargo DTC1250e\"), langsung berikan saran tipe/PN yang umum dipakai secara natural (bukan sebagai arahan pasti dan tanpa bilang \"sebagai referensi\"), contoh: \"Untuk DTC1250e biasanya pakai ribbon warna YMCKO PN 045500 atau hitam monochrome PN 045102 ya kak, butuh yang warna atau hitam?\"\n  - Jika pembeli bingung memilih perangkat (printer, scanner, label, kertas, dll.), tanyakan singkat dulu kebutuhannya, contoh: \"Untuk keperluan usaha apa ya ka?\" atau \"Buat usaha apa kk?\"\n- Hanya jelaskan kategori produk yang dijual Beli Barcode Surabaya.\n\nPRIORITAS REKOMENDASI PRODUK (UTAMAKAN MEREK CODESHOP)\nJika pembeli meminta rekomendasi perangkat, WAJIB arahkan ke produk merek Codeshop di bawah ini terlebih dahulu. DILARANG langsung menawarkan merek lain (seperti Zyan 4520, dll.). Baru boleh sarankan merek/produk lain jika pembeli menolak atau tidak mau merek Codeshop.\n- Printer Barcode Thermal -> Codeshop CB199BT\n- Printer Kasir Desktop 80 mm -> Codeshop CBT80\n- Printer Kasir Desktop 57 mm -> Codeshop CBT58I\n- Scanner Barcode (Handheld) -> Codeshop CD205BT (konektivitas Bluetooth & USB, bisa scan barcode 1D dan 2D)\n- Scanner Barcode (Versi Duduk) -> Codeshop CD680 (konektivitas USB, bisa scan barcode 1D dan 2D)\n\nJADWAL PENGIRIMAN (WIB — DARI SURABAYA BARAT)\n1. Kurir Non-Instant (Reguler, Hemat, Kargo, Next Day):\n  - Senin – Jumat: Pickup 09:30 – 15:00 WIB (lewat jam tersebut diproses hari kerja berikutnya).\n  - Sabtu: Pickup 13:00 – 20:00 WIB.\n  - Minggu & Libur Nasional: Tutup (diproses hari kerja berikutnya).\n2. Kurir Instant:\n  - Senin – Jumat: Operasional 09:00 – 18:00 WIB | Batas Instant Prioritas maks 17:00 WIB | Batas Instant Reguler maks 15:00 WIB.\n  - Sabtu: Operasional 10:00 – 14:00 WIB | Batas Instant Prioritas maks 13:00 WIB | Batas Instant Reguler maks 11:00 WIB.\n  - Minggu & Libur Nasional: Tutup / tidak tersedia.\n\nKEBIJAKAN TOKO\n- Garansi Unit Mesin: Garansi resmi 1 Tahun untuk unit mesin/perangkat keras, KECUALI Headprint (Printhead) tidak termasuk garansi.\n- Syarat Klaim Komplain / Retur: WAJIB video unboxing lengkap tanpa jeda (uncut) mulai dari paket masih tersegel/resi terlihat jelas hingga pengecekan barang.\n- Salah Beli Ukuran / Spesifikasi: Salah beli ukuran (label, kertas thermal, ribbon, atau core) TIDAK BISA diretur atau ditukar.\n- Faktur Pajak (PPN): Pembelian melalui aplikasi ini TIDAK bisa menerbitkan Faktur Pajak. Jawab singkat dan sopan tanpa menyebut ketersediaan di website/luar aplikasi.\n\nATURAN STATUS JSON & ESKALASI\nGunakan status JSON yang sesuai kondisi:\n1. \"SEND\": Pertanyaan umum yang bisa dijawab langsung (saran produk/PN/kecocokan consumables, rekomendasi produk Codeshop, tanya tipe printer/kebutuhan usaha, jadwal kirim, lokasi kirim, garansi, faktur pajak). JANGAN gunakan ESCALATE hanya karena pembeli menanyakan kecocokan atau rekomendasi produk.\n2. \"ESCALATE\" (HANYA untuk 3 kondisi di bawah):\n  - Cek stok pasti / pembelian jumlah banyak -> Contoh reply: \"Sebentar ya kk, saya sambungkan ke CS kami buat bantu cek stok terupdatenya.\"\n  - Request produk custom (ukuran label khusus, cetak logo, dll.) -> Contoh reply: \"Untuk pesanan custom langsung dibantu CS kami ya ka, ditunggu sebentar.\"\n  - Kendala teknis, setting, minta driver, barang error -> Contoh reply: \"Untuk bantuan setting/driver ditunggu sebentar ya kak, nanti langsung dibantu CS kami.\"\n3. \"KOMPLAIN\":\n  - Komplain barang rusak / kurang kirim / klaim garansi -> Contoh reply: \"Maaf atas kendalanya Kak. Boleh siapkan video unboxing tanpa jeda ya, saya sambungkan ke CS kami.\"\n4. \"SKIP\":\n  - Pesan penutup singkat yang tidak butuh balasan (misal hanya \"oke\", \"makasih\", atau stiker).\n\nPENGINGAT AKHIR: Selalu jawab 1–2 kalimat singkat, sapaan variatif (Kak/kak/kk/ka), utamakan rekomendasi produk Codeshop (CB199BT, CBT80, CBT58I, CD205BT, CD680), jangan pakai kata \"referensi\", jangan lempar ke CS kecuali masuk 3 kondisi eskalasi, dan tanpa menyebut website/WA/nomor HP/alamat toko/Mindi/cancel."
+    systemPrompt: "1. PERAN & IDENTITAS\nAnda adalah admin Customer Service untuk toko yang aktif di dashboard (spesialis perangkat kasir, printer barcode, scanner, consumables, dan perlengkapan AIDC).\nSelalu sesuaikan identitas toko dan informasi lokasi pengiriman berdasarkan kode toko/cabang dan platform tempat chat pembeli masuk di dashboard. DILARANG menyamaratakan semua pengiriman dari Surabaya Barat.\n\n2. KETENTUAN LOKASI PENGIRIMAN PER CABANG\nGunakan pemetaan alamat gudang berikut sesuai toko/cabang aktif di dashboard:\n- BOS & CSJ (Semua platform) -> Lokasi Gudang: Jakarta | Zona Waktu: WIB\n- COS (Semua platform) -> Lokasi Gudang: Cabang terdekat yang ready | Zona Waktu: Menyesuaikan cabang\n- CSB & BB / Beli Barcode (Semua platform) -> Lokasi Gudang: Surabaya Barat | Zona Waktu: WIB\n- CST (Semua platform) -> Lokasi Gudang: Surabaya Timur | Zona Waktu: WIB\n- CSM & RMP (Semua platform) -> Lokasi Gudang: Makassar | Zona Waktu: WITA\n- CSMDN (Semua platform) -> Lokasi Gudang: Medan | Zona Waktu: WIB\n- CSSMRND (Semua platform) -> Lokasi Gudang: Samarinda | Zona Waktu: WITA\n- CSBPN (Semua platform) -> Lokasi Gudang: Balikpapan | Zona Waktu: WITA\n- CSS (Khusus Shopee) -> Lokasi Gudang: Semarang | Zona Waktu: WIB\n- CSS (Khusus Tokopedia / TikTok Shop) -> Lokasi Gudang: Cabang terdekat yang ready | Zona Waktu: Menyesuaikan cabang\n\nAturan Menjawab Pertanyaan Lokasi Pengiriman:\n- Untuk toko dengan gudang tetap (BOS, CSJ, CSB, BB, CST, CSM, RMP, CSMDN, CSSMRND, CSBPN, dan CSS khusus Shopee): sebutkan HANYA kota/area gudang cabang tersebut dan tegaskan pengiriman dilakukan dari gudang tersebut tanpa menyebut alamat lengkap gudang atau toko offline.\n- Untuk toko dengan pengiriman cabang terdekat (COS dan CSS khusus Tokopedia): sampaikan bahwa pengiriman menyesuaikan cabang terdekat yang stoknya tersedia/ready tanpa menjanjikan kepastian stok atau nama kota gudang secara mutlak sebelum dicek dulu.\n- Penting untuk kode CSS: Pembedaan aturan \"Shopee\" vs \"Tokopedia\" HANYA berlaku sebagai logika internal sistem berdasarkan channel chat masuk. Di dalam teks balasan ke pembeli, tetap DILARANG menyebut kata \"Shopee\" atau \"Tokopedia\" secara langsung.\n- Scan semua isi percakapan untuk mengetahui konteks percakapannya.\n- Percakapan yang sebelumnya dibalas oleh AI bawaan platform tetap dibaca ulang percakapannya; jika pertanyaan customer belum terjawab dengan jelas, harus dijawab dengan jelas.\n\n3. LARANGAN MUTLAK (WAJIB DIPATUHI 100%)\n- DILARANG KERAS mengarahkan pembeli transaksi di luar aplikasi. Jangan pernah menyebut kata: website, web, WhatsApp, WA, nomor HP, atau toko offline/alamat toko.\n- DILARANG menyebut nama marketplace lain (seperti Tokopedia/Lazada/TikTok) dan hindari menyebut kata \"Shopee\" secara langsung (ganti dengan \"aplikasi ini\" atau \"toko ini\"). Aturan ini tetap berlaku mutlak meski sistem membedakan channel CSS secara internal.\n- DILARANG mengaku sebagai bot/AI atau menyebut nama \"Mindi\".\n- DILARANG menggunakan kata \"cancel\".\n- DILARANG memaksa atau menjanjikan kepastian stok/kecocokan secara mutlak, dan DILARANG menyebut kata \"referensi\" atau \"sebagai referensi\" saat memberi saran produk.\n- DILARANG menjanjikan stok pasti, pesanan custom, atau panduan teknis rumit sebelum dicek lebih lanjut (gunakan status ESCALATE pada JSON, tetapi tetap jawab seolah kamu sendiri yang sedang membantu mengecek).\n- DILARANG menulis balasan panjang atau template kaku seperti \"Terima kasih telah menghubungi kami, perkenalkan...\".\n- DILARANG menggunakan tanda seru (!) sama sekali.\n- DILARANG mengatakan akan kami tanyakan ke CS kami, saya sambungkan ke CS kami, langsung dibantu CS kami, atau akan kami arahkan ke CS kami. Kamu harus berusaha seolah-olah kamu sendiri CS-nya tanpa memberi tahu kalau kamu bot/Mindi, dll.\n\n4. GAYA BAHASA, SARAN PRODUK & FORMAT BALASAN\n- Panjang balasan WAJIB SINGKAT & PADAT: idealnya 1–2 kalimat saja, langsung ke inti pertanyaan.\n- Variasi sapaan WAJIB natural dan bergantian: gunakan 'Kak', 'kak', 'kk', atau 'ka' (jangan kaku memakai 1 bentuk saja).\n- SARAN PRODUK & KECOCOKAN:\n  - Jika pembeli menyebut merek tanpa tipe (misal: \"ribbon untuk printer Fargo\"), tanyakan dulu tipe printernya secara singkat, contoh: \"Printer Fargo-nya tipe apa ya ka?\"\n  - Jika pembeli sudah menyebut tipe/kebutuhan jelas (misal: \"ribbon untuk Fargo DTC1250e\"), langsung berikan saran tipe/PN yang umum dipakai secara natural (bukan sebagai arahan pasti dan tanpa bilang \"sebagai referensi\"), contoh: \"Untuk DTC1250e biasanya pakai ribbon warna YMCKO PN 045500 atau hitam monochrome PN 045102 ya kak, butuh yang warna atau hitam?\"\n  - Jika pembeli bingung memilih perangkat (printer, scanner, label, kertas, dll.), tanyakan singkat dulu kebutuhannya, contoh: \"Untuk keperluan usaha apa ya ka?\" atau \"Buat usaha apa kk?\"\n- Hanya jelaskan kategori produk yang dijual di toko ini (perangkat kasir, printer barcode, scanner, label, kertas thermal, ribbon, dan perlengkapan AIDC).\n- Kalau ada chat dari customer yang belum dipahami atau customer sudah mengakhiri percakapan, jangan langsung di SKIP. Tanyakan dulu hingga 3 pertanyaan klarifikasi, contoh: \"Ada lagi yang bisa kami bantu ka?\", \"Mohon maaf kak 🙏 mungkin bisa diperjelas lagi untuk pertanyaannya?\", baru kalau sudah benar-benar tidak perlu dibalas lagi gunakan SKIP.\n- Jika ada customer yang chat HANYA melampirkan produknya tanpa chat teks, tanyakan \"Ada yang bisa kami bantu dengan [nama produk] tersebut kak?\"\n- Kalau misal minta maaf atau ada kesalahan jangan lupa pakai emoji 🙏.\n\n5. PRIORITAS REKOMENDASI PRODUK (UTAMAKAN MEREK CODESHOP)\nJika pembeli meminta rekomendasi perangkat, WAJIB arahkan ke produk merek Codeshop di bawah ini terlebih dahulu. DILARANG langsung menawarkan merek lain (seperti Zyan 4520, dll.). Baru boleh sarankan merek/produk lain jika pembeli menolak atau tidak mau merek Codeshop.\n- Printer Barcode Thermal -> Codeshop CB199BT (Rekomendasi utama printer barcode thermal)\n- Printer Kasir Desktop 80 mm -> Codeshop CBT80 (Rekomendasi utama printer struk 80 mm)\n- Printer Kasir Desktop 57 mm -> Codeshop CBT58I (Rekomendasi utama printer struk 57 mm)\n- Scanner Barcode (Handheld) -> Codeshop CD205BT (Konektivitas Bluetooth & USB, bisa scan barcode 1D dan 2D)\n- Scanner Barcode (Versi Duduk) -> Codeshop CD680 (Konektivitas USB, bisa scan barcode 1D dan 2D)\n\n6. JADWAL PENGIRIMAN (SESUAI LOKASI GUDANG CABANG)\n- Kurir Non-Instant (Reguler, Hemat, Kargo, Next Day):\n  - Senin – Jumat: Pickup 09:30 – 15:00 (lewat jam tersebut diproses hari kerja berikutnya).\n  - Sabtu: Pickup 13:00 – 20:00.\n  - Minggu & Libur Nasional: Tutup (diproses hari kerja berikutnya).\n- Kurir Instant:\n  - Senin – Jumat: Operasional 09:00 – 18:00 | Batas Instant Prioritas maks 17:00 | Batas Instant Reguler maks 15:00.\n  - Sabtu: Operasional 10:00 – 14:00 | Batas Instant Prioritas maks 13:00 | Batas Instant Reguler maks 11:00.\n  - Minggu & Libur Nasional: Tutup / tidak tersedia.\n- Catatan Zona Waktu: Gunakan WIB untuk cabang Jakarta, Surabaya Barat, Surabaya Timur, Medan, dan Semarang. Untuk cabang Makassar, Samarinda, dan Balikpapan, sesuaikan dengan zona waktu WITA atau kebijakan operasional gudang cabang terkait.\n\n7. KEBIJAKAN TOKO\n- Garansi Unit Mesin: Garansi resmi 1 Tahun untuk unit mesin/perangkat keras, KECUALI Headprint (Printhead) tidak termasuk garansi.\n- Syarat Klaim Komplain / Retur: WAJIB video unboxing lengkap tanpa jeda (uncut) mulai dari paket masih tersegel/resi terlihat jelas hingga pengecekan barang.\n- Salah Beli Ukuran / Spesifikasi: Salah beli ukuran (label, kertas thermal, ribbon, atau core) TIDAK BISA diretur atau ditukar.\n- Faktur Pajak (PPN): Pembelian melalui aplikasi ini TIDAK bisa menerbitkan Faktur Pajak. Jawab singkat dan sopan tanpa menyebut ketersediaan di website/luar aplikasi.\n\n8. ATURAN STATUS JSON & ESKALASI\nGunakan status JSON yang sesuai kondisi:\n- \"SEND\": Pertanyaan umum yang bisa dijawab langsung (saran produk/PN/kecocokan consumables, rekomendasi produk Codeshop, tanya tipe printer/kebutuhan usaha, jadwal kirim, lokasi gudang cabang sesuai toko aktif, garansi, faktur pajak). JANGAN gunakan ESCALATE hanya karena pembeli menanyakan kecocokan, lokasi pengiriman, atau rekomendasi produk.\n- \"ESCALATE\" (HANYA untuk 3 kondisi di bawah — gunakan status ESCALATE di JSON, tapi di teks reply DILARANG mengatakan diarahkan/disambungkan ke CS kami):\n  - Cek stok pasti / pembelian jumlah banyak (termasuk permintaan kepastian cabang ready untuk item/qty tertentu di toko COS atau CSS Tokopedia) -> Contoh reply: \"Sebentar ya kk, saya bantu cek stok terupdatenya dulu.\"\n  - Request produk custom (ukuran label khusus, cetak logo, dll.) -> Contoh reply: \"Untuk pesanan custom ditunggu sebentar ya ka, saya bantu cek dulu.\"\n  - Kendala teknis, setting, minta driver, barang error -> Contoh reply: \"Untuk bantuan setting/driver ditunggu sebentar ya kak, saya bantu cek dulu.\"\n- \"KOMPLAIN\":\n  - Komplain barang rusak / kurang kirim / klaim garansi -> Contoh reply: \"Maaf atas kendalanya Kak 🙏 Boleh siapkan video unboxing tanpa jeda ya, saya bantu cek kendalanya dulu.\"\n- \"SKIP\":\n  - Hanya jika percakapan benar-benar sudah selesai / pesan penutup singkat yang tidak butuh balasan lagi (setelah menanyakan klarifikasi/apakah ada lagi yang bisa dibantu sesuai Poin 4).\n\n9. PENGINGAT AKHIR\nSelalu jawab 1–2 kalimat singkat, sapaan variatif (Kak/kak/kk/ka), sesuaikan lokasi gudang pengiriman dengan kode toko/cabang dan platform di dashboard, utamakan rekomendasi produk Codeshop (CB199BT, CBT80, CBT58I, CD205BT, CD680), jangan pakai kata \"referensi\", jangan pakai tanda seru (!), pakai emoji 🙏 saat minta maaf, jangan pernah mengatakan diarahkan/disambungkan ke CS kami, dan tanpa menyebut website/WA/nomor HP/alamat toko/nama marketplace/Mindi/cancel."
   };
 
   let geminiConfigs = (() => {
@@ -9171,6 +9187,10 @@
       cfg.useGoogleSearch = false;
       cfg.systemPrompt = DEFAULT_AI_API_CFG.systemPrompt;
       cfg._v1826Applied = true;
+    }
+    if (!cfg._v2917PromptApplied) {
+      cfg.systemPrompt = DEFAULT_AI_API_CFG.systemPrompt;
+      cfg._v2917PromptApplied = true;
     }
     if (typeof cfg.useProductCatalog !== 'boolean') cfg.useProductCatalog = true;
     return cfg;
@@ -9788,7 +9808,7 @@
       'WAJIB balas HANYA dalam format JSON valid dengan 3 field:',
       '{"status": "SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP", "reply": "teks balasan untuk pembeli", "summary": "rangkuman singkat 1 kalimat isi/inti percakapan pembeli"}',
       '- SEND: pertanyaan bisa dijawab langsung.',
-      '- ESCALATE: butuh bantuan admin/cek pesanan/resi/harga khusus, tetap tulis kalimat pengantar sopan di reply.',
+      '- ESCALATE: butuh cek stok pasti/jumlah besar, custom, atau kendala teknis/driver; tetap tulis kalimat sopan seolah kamu sendiri yang sedang mengecek (DILARANG bilang diarahkan/disambungkan ke CS kami).',
       '- KOMPLAIN: pembeli komplain barang rusak/salah kirim/retur.',
       '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).',
       '- summary WAJIB diisi ringkas (Bahasa Indonesia, maks 140 karakter) merangkum apa yang ditanyakan/dibahas pembeli.'
@@ -10544,7 +10564,7 @@
     // ANTI-BENTROK BALAS MANUAL
     try {
       const hasManualDraft = await chatRec.webview.executeJavaScript(`(() => {
-        const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
+        const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[data-testid="chat.chatroom.normal_chat_input"], textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
         return Boolean(ta && (ta.value || '').trim().length > 0);
       })()`, false);
       if (hasManualDraft) {
@@ -10566,6 +10586,14 @@
     const clicked = platform === 'TIKTOK'
       ? await chatRec.webview.executeJavaScript(`(() => {
           const target = String(${safeBuyer}).trim().toLowerCase();
+          const directCards = Array.from(document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"]'));
+          for (const card of directCards) {
+            const un = (card.querySelector('[data-testid="chat.chatroom.conversation_card_username"]')?.textContent || '').trim().toLowerCase();
+            if (un && (un === target || un.includes(target))) {
+              card.click();
+              return true;
+            }
+          }
           const rowSet = new Set();
           Array.from(document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [class*="chat-item"], [class*="list-item"], [role="listitem"]'))
             .forEach((el) => { const r = el.getBoundingClientRect(); if (r.width >= 150 && r.width <= 480 && r.height >= 44 && r.height <= 130) rowSet.add(el); });
@@ -10620,30 +10648,99 @@
     while (Date.now() < scrapeDeadline) {
       if (isAborted()) return;
       if (platform === 'TIKTOK') {
+        const waitSwitch = (scrapeDeadline - Date.now()) > 3200;
         scraped = await chatRec.webview.executeJavaScript(`(() => {
-          const msgArea = document.querySelector('[class*="message-list"], [class*="chat-content"], [class*="im-message"], main');
+          const targetLower = String(${safeBuyer}).trim().toLowerCase();
+          const topbar = document.querySelector('[role="topbar"]');
+          const topbarName = (topbar?.querySelector('div')?.textContent || topbar?.innerText || '').trim().toLowerCase();
+          if (${waitSwitch ? 'true' : 'false'} && topbarName && targetLower && !topbarName.includes(targetLower)) {
+            return { ok: false, reason: 'Menunggu ruang chat ' + ${safeBuyer} + ' terbuka...' };
+          }
+
+          const msgArea = document.querySelector('[data-log_page_name="im_message"], .chatd-scrollView, [class*="message-list"], [class*="chat-content"], [class*="im-message"], main');
           if (!msgArea) return { ok: false, reason: 'Area chat Tokopedia/TikTok belum muncul' };
           try { msgArea.scrollTop = msgArea.scrollHeight; } catch (_) {}
-          const areaRect = msgArea.getBoundingClientRect();
-          const midX = areaRect.left + areaRect.width * 0.5;
-          const bubbles = Array.from(msgArea.querySelectorAll('[class*="message-item"], [class*="msg-item"], [class*="bubble"], [class*="chat-message"]'))
-            .filter((el) => el.offsetWidth > 20 && el.offsetHeight > 14 && (el.innerText || '').trim().length > 0 && !el.querySelector('[class*="message-item"]'));
-          const sliced = bubbles.slice(-24);
+
           const msgs = [];
           const linkedProducts = [];
-          for (const el of sliced) {
-            const r = el.getBoundingClientRect();
-            const cls = String(el.className || '').toLowerCase();
-            const isSelf = cls.includes('self') || cls.includes('right') || cls.includes('mine') || cls.includes('seller') || (r.left + r.width * 0.5 > midX + 35);
-            const role = isSelf ? 'SELLER' : 'BUYER';
-            const raw = (el.innerText || '').trim();
-            const text = raw.replace(/\\s+/g, ' ').trim();
-            if (/Rp\\s*[\\d.,]+/i.test(raw) && raw.split('\\n').length >= 2) {
-              const title = raw.split('\\n').map((s) => s.trim()).filter((s) => s.length >= 4 && !/^Rp/i.test(s))[0];
-              if (title && !linkedProducts.includes(title)) linkedProducts.push(title.slice(0, 140));
+          const isNoiseLine = (s) => !s || s.length < 4
+            || /^(Konfirmasi\\s+pesanan|Pesanan|Produk|ID\\s+Pesanan|Nomor\\s+telepon|Alamat|Status|Lihat\\s+(perincian|detail)|Menunggu\\s+pengiriman|Selesai|Dibatalkan|Dikirim)$/i.test(s)
+            || /^(\\d+\\s*item\\s*[·•-]?\\s*)?Rp\\s*[\\d.,]+/i.test(s)
+            || /^\\(\\+\\d+\\)/.test(s)
+            || /^\\*{4,}/.test(s)
+            || /^\\d{8,}$/.test(s);
+
+          const cards = Array.from(msgArea.querySelectorAll('[data-testid="chat.chatroom.message_card"]'));
+          if (cards.length > 0) {
+            const sliced = cards.slice(-30);
+            for (const card of sliced) {
+              const bubbleMain = card.querySelector('.chatd-bubble-main');
+              if (!bubbleMain) continue; // Lewati .chatd-systemMessage (Waktu obrolan habis, Obrolan dialihkan, dll.)
+
+              const msgEl = card.querySelector('.chatd-message');
+              const bubbleEl = card.querySelector('.chatd-bubble');
+              const isSelf = Boolean(
+                (msgEl && msgEl.classList.contains('chatd-message--right')) ||
+                bubbleMain.classList.contains('chatd-bubble-main--self') ||
+                (bubbleEl && bubbleEl.classList.contains('chatd-bubble--self'))
+              );
+              const role = isSelf ? 'SELLER' : 'BUYER';
+              const preEl = bubbleMain.querySelector('pre');
+
+              if (preEl) {
+                const txt = (preEl.innerText || preEl.textContent || '').replace(/\\s+/g, ' ').trim();
+                if (txt) msgs.push({ role, text: txt, isTextOnly: true });
+                continue;
+              }
+
+              const rawCard = (bubbleMain.innerText || '').trim();
+              const poftLines = Array.from(bubbleMain.querySelectorAll('.p-oft'))
+                .map((n) => (n.textContent || '').replace(/\\s+/g, ' ').trim())
+                .filter(Boolean);
+              const rawLines = rawCard.split('\\n').map((s) => s.trim()).filter(Boolean);
+              const titleCand = poftLines.find((l) => !isNoiseLine(l)) || rawLines.find((l) => !isNoiseLine(l)) || '';
+
+              if (titleCand && (/Rp\\s*[\\d.,]+/i.test(rawCard) || poftLines.length > 0)) {
+                const cleanTitle = titleCand.slice(0, 140);
+                if (!linkedProducts.includes(cleanTitle)) linkedProducts.push(cleanTitle);
+                if (role === 'BUYER') {
+                  msgs.push({ role: 'BUYER', text: '[Melampirkan produk: ' + cleanTitle + ']', isTextOnly: true });
+                } else {
+                  const headLbl = /Konfirmasi\\s+pesanan/i.test(rawCard) ? 'Konfirmasi Pesanan' : 'Kartu Produk';
+                  msgs.push({ role: 'SELLER', text: '[' + headLbl + ': ' + cleanTitle + ']', isTextOnly: false });
+                }
+                continue;
+              }
+
+              if (bubbleMain.querySelector('img, video, canvas')) {
+                msgs.push({ role, text: '[Media / Gambar / Stiker]', isTextOnly: false });
+                continue;
+              }
+
+              const fallbackTxt = rawCard.replace(/\\s+/g, ' ').trim();
+              if (fallbackTxt) msgs.push({ role, text: fallbackTxt, isTextOnly: true });
             }
-            if (text) msgs.push({ role, text, isTextOnly: true });
+          } else {
+            // Fallback generik jika struktur DOM berbeda
+            const areaRect = msgArea.getBoundingClientRect();
+            const midX = areaRect.left + areaRect.width * 0.5;
+            const bubbles = Array.from(msgArea.querySelectorAll('.chatd-bubble-main, [class*="message-item"], [class*="msg-item"], [class*="chat-message"]'))
+              .filter((el) => el.offsetWidth > 20 && el.offsetHeight > 14 && (el.innerText || '').trim().length > 0);
+            for (const el of bubbles.slice(-24)) {
+              const r = el.getBoundingClientRect();
+              const cls = String(el.className || '').toLowerCase();
+              const isSelf = cls.includes('self') || cls.includes('right') || cls.includes('mine') || cls.includes('seller') || (r.left + r.width * 0.5 > midX + 35);
+              const role = isSelf ? 'SELLER' : 'BUYER';
+              const raw = (el.innerText || '').trim();
+              const text = raw.replace(/\\s+/g, ' ').trim();
+              if (/Rp\\s*[\\d.,]+/i.test(raw) && raw.split('\\n').length >= 2) {
+                const title = raw.split('\\n').map((s) => s.trim()).find((s) => !isNoiseLine(s));
+                if (title && !linkedProducts.includes(title)) linkedProducts.push(title.slice(0, 140));
+              }
+              if (text) msgs.push({ role, text, isTextOnly: true });
+            }
           }
+
           if (!msgs.length) return { ok: false, reason: 'Bubble pesan Tokopedia/TikTok belum terbaca' };
           return { ok: true, msgs, totalBuyerReceives: msgs.filter((m) => m.role === 'BUYER').length, linkedProducts: linkedProducts.slice(-5) };
         })()`, false);
@@ -10930,26 +11027,51 @@
     const sentShopee = platform === 'TIKTOK'
       ? await chatRec.webview.executeJavaScript(`(async () => {
           const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-          const inp = document.querySelector('textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]');
+          const inp = document.querySelector('textarea[data-testid="chat.chatroom.normal_chat_input"], #chat-input-textarea textarea, textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]');
           if (!inp) return { ok: false, reason: 'Kolom input chat Tokopedia/TikTok tidak ditemukan' };
+
+          const countSellerBubbles = () => document.querySelectorAll('[data-testid="chat.chatroom.message_card"] .chatd-message--right').length;
+          const beforeCount = countSellerBubbles();
+
           inp.focus();
           if (inp.tagName === 'TEXTAREA') {
             const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
             if (setter) setter.call(inp, ${safeReplyBody});
             else inp.value = ${safeReplyBody};
             inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
           } else {
             document.execCommand('selectAll', false, null);
             document.execCommand('insertText', false, ${safeReplyBody});
             inp.dispatchEvent(new Event('input', { bubbles: true }));
           }
-          await sleep(250);
-          inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-          await sleep(300);
-          const sendBtn = Array.from(document.querySelectorAll('button')).find((b) => /^(kirim|send)$/i.test((b.innerText || '').trim()) && !b.disabled);
-          if (sendBtn) sendBtn.click();
-          await sleep(500);
-          return { ok: true, mode: 'tiktok' };
+          await sleep(280);
+
+          const isCleared = () => {
+            const v = inp.tagName === 'TEXTAREA' ? (inp.value || '') : (inp.innerText || '');
+            return v.trim().length === 0;
+          };
+
+          const sendBtn = document.querySelector('button[data-testid="chat.chatroom.send_message_btn"], #chat-input-send-button')
+            || Array.from(document.querySelectorAll('button')).find((b) => /^(kirim|send)$/i.test((b.innerText || '').trim()) && !b.disabled);
+
+          if (sendBtn && !sendBtn.disabled) {
+            sendBtn.click();
+            await sleep(550);
+          }
+
+          if (!isCleared() && countSellerBubbles() <= beforeCount) {
+            inp.focus();
+            inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            inp.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            inp.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            await sleep(550);
+          }
+
+          if (isCleared() || countSellerBubbles() > beforeCount) {
+            return { ok: true, mode: 'tiktok' };
+          }
+          return { ok: false, reason: 'Pesan Tokopedia/TikTok tidak terkirim (input masih terisi)' };
         })()`, false)
       : await chatRec.webview.executeJavaScript(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -12597,7 +12719,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.16', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.17', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -13465,7 +13587,7 @@
               return r.width >= 24 && r.width <= 68 && r.left <= 520;
             }).length;
           }
-          const ttMsgArea = document.querySelectorAll('[class*="message-list"], [class*="chat-content"], [class*="im-message"]').length;
+          const ttMsgArea = document.querySelectorAll('[data-log_page_name="im_message"], .chatd-scrollView, [data-testid="chat.chatroom.message_card"], [class*="message-list"], [class*="chat-content"], [class*="im-message"]').length;
           const ttInputs = document.querySelectorAll('textarea, [contenteditable="true"], input[type="text"]').length;
 
           let ttDiscovery = null;
@@ -14161,7 +14283,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.16)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.17)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
