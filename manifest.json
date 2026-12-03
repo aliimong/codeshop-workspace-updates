@@ -1,9 +1,9 @@
 {
-  "version": "2.9.14",
+  "version": "2.9.15",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "06be7bd19d5720ee2af84236878804c69889f6618a7363a3eb51ebe8518fe4d2",
-  "notes": "v2.9.14: (1) Realtime Task Manager di sisi kiri untuk pantau % load tiap toko ON & tombol Push Muat; (2) Paksa Update (Force Update) agar semua pengguna wajib memakai versi terbaru; (3) Chat Semua Lapak Shopee & Tokopedia/TikTok kini 100% fit penuh (panel Kotak Masuk & list username TTS disembunyikan); (4) Semua panel bisa di-drag atur lebarnya secara permanen; (5) Kelola Produk tampilkan label Shopee/Tokped-TT, judul bersih tanpa SKU/ID nyantol, dan edit harga langsung; (6) Bar tab atas otomatis ikut pindah saat navigasi internal di dalam Shopee/TTS.",
-  "releasedAt": "03 Des 2026 10:35 WIB",
+  "sha256": "0efb6a04972b17ae5361ceea9df74059cfa399cc1da065d2cfb1200c639189a5",
+  "notes": "v2.9.15: (1) Deteksi chat belum dibaca Tokopedia/TikTok untuk AI auto-reply kini murni menggunakan elemen badge angka merah span.p-badge-number (menghapus fallback teks Unreplied/Belum dibalas) & perbaikan baca panel offscreen saat mode unified; (2) Report Harian AI kini menampilkan keterangan platform Shopee atau Tokped/TT secara jelas di kartu daftar, dropdown toko, format teks rangkuman, dan Export CSV.",
+  "releasedAt": "03 Des 2026 11:48 WIB",
   "installerUrl": ""
 }
