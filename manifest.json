@@ -1,9 +1,9 @@
 {
-  "version": "2.9.18",
+  "version": "2.9.19",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "ea0420cea5f74f18d8b873d3701cc7a5ae46512f8e0cb8c197d46ce51f8085b7",
-  "notes": "v2.9.18: (1) Kalibrasi gaya bahasa System Prompt default (v2.1) agar santai, ramah, hangat 2 baris seperti CS manusia asli + wajib klarifikasi produk tidak cocok + tolak nomor HP/link eksternal; (2) Injeksi jam real-time WIB/WITA & status buka/tutup kurir ke prompt AI; (3) Anti-Loop pasca-ESCALATE (auto-SKIP balasan tunggu singkat seperti 'baik kak'); (4) Fix Hard-Filter 'wa' agar tidak memblokir 'Wa'alaikumussalam' + perluasan blacklist; (5) Fix scraper judul produk TikTok (buang literal 'Product'), filter pesan sistem assignment & Auto-Reply Shopee, tambah maxOutputTokens anti terpotong; (6) Performa & Self-Test: lewati tab tersembunyi Edit Dashboard (hilangkan timeout palsu 78 dtk & skor palsu 30/100) + blokir telemetry sf-oec-config-center & /slardar/.",
-  "releasedAt": "04 Des 2026 08:48 WIB",
+  "sha256": "bf3dbeeaff368194902887e39935f84ca97f9060753eac9aad8ee75f23199cf3",
+  "notes": "v2.9.19: (1) Mode Stealth AI Default OFF & Persisten per laptop \u2014 seluruh fitur AI & Report Harian tersembunyi sampai menekan Ctrl+Shift+A+I (tersimpan permanen lintas restart & update); (2) Pop-up Chatroom Read-Only di Report Harian (tanpa daftar username & textarea balas) + fix Auto-Search saat AFK di Semua Lapak + Virtual Zoom Lightbox untuk gambar chat; (3) Gemini Vision (deteksi foto pembeli) & ekstraksi konteks penuh produk (link URL, kartu produk, img[alt], banner sedang dilihat); (4) Tombol 'Aktifkan Semua' di sebelah Lapak Aktif; (5) Sortir 'Sebaran Gudang' (N/N) di Stock Accurate dari ready di semua gudang hingga tersedikit; (6) System Prompt v2.2 (panggilan nama dari username terbaca vs acak, kalimat sopan menunggu saat cutoff, aturan follow-up satuan Roll/Pcs/Unit).",
+  "releasedAt": "04 Des 2026 11:05 WIB",
   "installerUrl": ""
 }
