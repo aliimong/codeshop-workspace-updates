@@ -1,9 +1,9 @@
 {
-  "version": "2.10.1",
+  "version": "2.10.2",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "75b11317079db3ef20ff6e6fa47e960624350431764251b685bbb5a975831927",
-  "notes": "v2.10.1: (1) Pop-up Chatroom Read-Only baru yang enteng (0 MB webview tambahan), modeless, bisa digeser bebas, bisa di-resize, dan mendukung multi-jendela sekaligus (buka banyak percakapan berdampingan) lengkap dengan klik gambar untuk Virtual Zoom; (2) Perbaikan total bug pencarian chatroom asli Tokopedia/TikTok (mendukung hasil pencarian terpotong '...' seperti 'Aliimong h...' di seksi Customer, tunggu SPA siap & fallback kata pertama) dan Shopee (mendukung hasil dropdown pencarian 'Pembeli', tab Semua Chat, dan verifikasi header detail); (3) Migrasi seluruh tipografi aplikasi ke Google Fonts (Plus Jakarta Sans, Inter & JetBrains Mono) dengan antialiasing tajam.",
-  "releasedAt": "04 Des 2026 11:32 WIB",
+  "sha256": "60b911ab6f9423a9e643026e85bae8d84edbd94eed365dca9f5fbb79b9717002",
+  "notes": "v2.10.2: (1) Penambahan 2 toko baru khusus Tokopedia/TikTok saja: JBJ (TK_JBJ) & TKS (TK_TKS) lengkap dengan auto-migrasi ke daftar lapak; (2) Penambahan kotak textarea 'Daftar Item Pasti Ready (Update Realtime \u2014 Tersimpan Lokal)' di bawah Panduan CS / System Prompt yang otomatis disimpan ke disk & dikirim ke AI Gemini sebagai acuan stok ready prioritas (berlaku di Auto-Reply Live & Simulator); (3) Perbaikan total deteksi platform pada script built-in Copy Data Penjualan Tokopedia/TikTok: mencari di wadah 'Dibeli di' (dan fallback 'Dipesan di') serta memisahkan otomatis 'Tokopedia' vs 'TikTok' (dari 'TikTok by Tokopedia' / 'TikTok Shop by Tokopedia') sehingga tidak lagi menghasilkan N/A.",
+  "releasedAt": "04 Des 2026 14:18 WIB",
   "installerUrl": ""
 }
