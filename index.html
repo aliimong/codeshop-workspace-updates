@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.2</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2548,7 +2548,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.2</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.3</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3370,7 +3370,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.2</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.3</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3381,7 +3381,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.2 → Terbaru: v2.10.2</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.3 → Terbaru: v2.10.3</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3482,7 +3482,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.2</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.3</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3600,6 +3600,7 @@
   let aiReportLogPath = '';
   let aiReportSnapPath = '';
   let dashboardConfigPath = '';
+  let storesConfigPath = '';
   let aiApiConfigPath = '';
   let productCatalogPath = '';
   try {
@@ -3624,6 +3625,7 @@
     aiReportLogPath = nodePath.join(baseDataDir, 'ai_daily_reports_log.json');
     aiReportSnapPath = nodePath.join(baseDataDir, 'ai_daily_snapshots.json');
     dashboardConfigPath = nodePath.join(baseDataDir, 'dashboard_config.json');
+    storesConfigPath = nodePath.join(baseDataDir, 'stores_config.json');
     aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
   } catch (_) {}
@@ -5851,63 +5853,111 @@
     return fallback;
   }
 
+  const STORAGE_DELETED_STORES_KEY = 'CODESHOP_DELETED_STORES_V1';
   const STORAGE_TIKTOK_MIGRATED_KEY = 'CODESHOP_TIKTOK_PAIRED_MIGRATED_V292';
   const STORAGE_TIKTOK_ONLY_V2102_KEY = 'CODESHOP_TIKTOK_ONLY_JBJ_TKS_V2102';
   let _newlyMigratedTikTokStores = [];
+
+  const _storesDiskCfg = loadJsonSafe(storesConfigPath, null);
+  let deletedStores = (() => {
+    const set = new Set();
+    if (_storesDiskCfg && Array.isArray(_storesDiskCfg.deleted)) {
+      _storesDiskCfg.deleted.forEach((c) => { if (c) set.add(String(c)); });
+    }
+    try {
+      const lsDel = JSON.parse(localStorage.getItem(STORAGE_DELETED_STORES_KEY) || '[]');
+      if (Array.isArray(lsDel)) lsDel.forEach((c) => { if (c) set.add(String(c)); });
+    } catch (_) {}
+    return set;
+  })();
+
+  let _storeMigrations = {
+    v292: Boolean(_storesDiskCfg?.migrations?.v292 || localStorage.getItem(STORAGE_TIKTOK_MIGRATED_KEY)),
+    v2102: Boolean(_storesDiskCfg?.migrations?.v2102 || localStorage.getItem(STORAGE_TIKTOK_ONLY_V2102_KEY))
+  };
+
+  function persistStoresConfig(listToSave) {
+    const cleanList = Array.isArray(listToSave) ? listToSave : stores;
+    const payload = {
+      stores: cleanList,
+      deleted: Array.from(deletedStores),
+      migrations: _storeMigrations,
+      updatedAt: new Date().toISOString()
+    };
+    try { localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(cleanList)); } catch (_) {}
+    try { localStorage.setItem(STORAGE_DELETED_STORES_KEY, JSON.stringify(payload.deleted)); } catch (_) {}
+    if (_storeMigrations.v292) { try { localStorage.setItem(STORAGE_TIKTOK_MIGRATED_KEY, '1'); } catch (_) {} }
+    if (_storeMigrations.v2102) { try { localStorage.setItem(STORAGE_TIKTOK_ONLY_V2102_KEY, '1'); } catch (_) {} }
+    if (nodeFs && storesConfigPath) {
+      try { nodeFs.writeFileSync(storesConfigPath, JSON.stringify(payload, null, 2), 'utf8'); } catch (_) {}
+    }
+  }
+
   let stores = (() => {
     try {
-      let saved = JSON.parse(localStorage.getItem(STORAGE_STORES_KEY) || 'null');
-      if (!Array.isArray(saved) || !saved.length) {
-        saved = [...DEFAULT_STORES];
+      let saved = null;
+      if (_storesDiskCfg && Array.isArray(_storesDiskCfg.stores) && _storesDiskCfg.stores.length) {
+        saved = [..._storesDiskCfg.stores];
       } else {
-        DEFAULT_STORES.forEach((st) => {
-          if (!saved.includes(st)) saved.push(st);
-        });
+        const fromLs = JSON.parse(localStorage.getItem(STORAGE_STORES_KEY) || 'null');
+        if (Array.isArray(fromLs) && fromLs.length) saved = fromLs;
       }
 
-      // Migrasi 1x untuk v2.9.2: pasangkan setiap cabang Shopee dengan lapak Tokopedia/TikTok (TK_*) tepat di bawahnya
-      if (!localStorage.getItem(STORAGE_TIKTOK_MIGRATED_KEY)) {
+      // Hanya isi DEFAULT_STORES saat instalasi baru (jangan pernah menyisipkan balik toko default yang sudah dihapus user!)
+      if (!Array.isArray(saved) || !saved.length) {
+        saved = DEFAULT_STORES.filter((st) => !deletedStores.has(st));
+        if (!saved.length) saved = [DEFAULT_STORES[0]];
+      }
+
+      // Migrasi 1x untuk v2.9.2: pasangkan setiap cabang Shopee dengan lapak Tokopedia/TikTok (TK_*) (hormati deletedStores)
+      if (!_storeMigrations.v292) {
         const paired = [];
         const seen = new Set();
         saved.forEach((code) => {
-          if (seen.has(code)) return;
+          if (seen.has(code) || deletedStores.has(code)) return;
           seen.add(code);
           paired.push(code);
           if (!code.startsWith('TK_')) {
             const tkCode = `TK_${code}`;
-            if (!seen.has(tkCode)) {
+            if (!seen.has(tkCode) && !deletedStores.has(tkCode)) {
               seen.add(tkCode);
               paired.push(tkCode);
               if (!saved.includes(tkCode)) _newlyMigratedTikTokStores.push(tkCode);
             }
           }
         });
-        saved = paired;
-        localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(saved));
-        localStorage.setItem(STORAGE_TIKTOK_MIGRATED_KEY, '1');
+        if (paired.length) saved = paired;
+        _storeMigrations.v292 = true;
       }
 
-      // Migrasi 1x untuk v2.10.2: tambahkan JBJ & TKS (khusus Tokopedia/TikTok saja)
-      if (!localStorage.getItem(STORAGE_TIKTOK_ONLY_V2102_KEY)) {
+      // Migrasi 1x untuk v2.10.2: tambahkan JBJ & TKS (khusus Tokopedia/TikTok saja, hormati deletedStores)
+      if (!_storeMigrations.v2102) {
         DEFAULT_TIKTOK_ONLY_STORES.forEach((tkCode) => {
-          if (!saved.includes(tkCode)) saved.push(tkCode);
+          if (!saved.includes(tkCode) && !deletedStores.has(tkCode)) saved.push(tkCode);
         });
-        localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(saved));
-        localStorage.setItem(STORAGE_TIKTOK_ONLY_V2102_KEY, '1');
+        _storeMigrations.v2102 = true;
       }
+
+      // Saring ulang agar toko yang pernah dihapus permanen tidak pernah muncul kembali
+      const filtered = saved.filter((code) => !deletedStores.has(code));
+      if (filtered.length) saved = filtered;
+
+      persistStoresConfig(saved);
       return saved;
     } catch {
       const fallback = [];
       DEFAULT_STORES.forEach((st) => {
-        fallback.push(st);
+        if (!deletedStores.has(st)) fallback.push(st);
         const tk = `TK_${st}`;
-        fallback.push(tk);
-        _newlyMigratedTikTokStores.push(tk);
+        if (!deletedStores.has(tk)) {
+          fallback.push(tk);
+          _newlyMigratedTikTokStores.push(tk);
+        }
       });
       DEFAULT_TIKTOK_ONLY_STORES.forEach((tkCode) => {
-        if (!fallback.includes(tkCode)) fallback.push(tkCode);
+        if (!fallback.includes(tkCode) && !deletedStores.has(tkCode)) fallback.push(tkCode);
       });
-      return fallback;
+      return fallback.length ? fallback : [DEFAULT_STORES[0]];
     }
   })();
 
@@ -6164,7 +6214,7 @@
   }
 
   function saveStores() {
-    localStorage.setItem(STORAGE_STORES_KEY, JSON.stringify(stores));
+    persistStoresConfig(stores);
   }
 
   function ensureMeta(code) {
@@ -7095,6 +7145,7 @@
     closeAddStoreModal();
     const toAdd = plat === 'SHOPEE' ? [baseCode] : (plat === 'TIKTOK' ? [`TK_${baseCode}`] : [baseCode, `TK_${baseCode}`]);
     toAdd.forEach((c) => {
+      deletedStores.delete(c);
       if (!stores.includes(c)) stores.push(c);
       if (inactiveStores.has(c)) inactiveStores.delete(c);
     });
@@ -7118,6 +7169,7 @@
 
   function executeRemoveStore(code) {
     stores = stores.filter((s) => s !== code);
+    deletedStores.add(code);
     saveStores();
     if (inactiveStores.has(code)) {
       inactiveStores.delete(code);
@@ -7146,6 +7198,7 @@
     if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
     renderUnifiedChatList(true);
+    showToast(`Lapak "${getStoreLabel(code)}" dihapus permanen.`);
   }
 
   function getActiveWebview() {
@@ -14263,7 +14316,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.2', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.3', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -15851,7 +15904,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.2)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.3)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

@@ -1,9 +1,9 @@
 {
-  "version": "2.10.2",
+  "version": "2.10.3",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "60b911ab6f9423a9e643026e85bae8d84edbd94eed365dca9f5fbb79b9717002",
-  "notes": "v2.10.2: (1) Penambahan 2 toko baru khusus Tokopedia/TikTok saja: JBJ (TK_JBJ) & TKS (TK_TKS) lengkap dengan auto-migrasi ke daftar lapak; (2) Penambahan kotak textarea 'Daftar Item Pasti Ready (Update Realtime \u2014 Tersimpan Lokal)' di bawah Panduan CS / System Prompt yang otomatis disimpan ke disk & dikirim ke AI Gemini sebagai acuan stok ready prioritas (berlaku di Auto-Reply Live & Simulator); (3) Perbaikan total deteksi platform pada script built-in Copy Data Penjualan Tokopedia/TikTok: mencari di wadah 'Dibeli di' (dan fallback 'Dipesan di') serta memisahkan otomatis 'Tokopedia' vs 'TikTok' (dari 'TikTok by Tokopedia' / 'TikTok Shop by Tokopedia') sehingga tidak lagi menghasilkan N/A.",
-  "releasedAt": "04 Des 2026 14:18 WIB",
+  "sha256": "42339a41ae7c26c4d0c6bc6611c1c802383a89d1eef0ec21d4a789374c5c25b2",
+  "notes": "v2.10.3: Perbaikan permanen hapus toko \u2014 (1) Menghapus logika auto-reinjeksi DEFAULT_STORES saat aplikasi dibuka ulang sehingga toko yang sudah dihapus tidak akan pernah muncul lagi setelah close/reopen; (2) Menambahkan daftar blokir permanen deletedStores dan penyimpanan ganda ke disk (stores_config.json) + localStorage beserta flag migrasi, sehingga toko yang sudah dihapus tetap terhapus selamanya meskipun aplikasi menerima update versi baru; (3) Jika suatu saat toko tersebut ditambahkan lagi secara manual lewat tombol '+', toko otomatis keluar dari daftar hapus dan kembali aktif.",
+  "releasedAt": "04 Des 2026 15:08 WIB",
   "installerUrl": ""
 }
