@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.9.19</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f4f5f7;
@@ -17,7 +20,7 @@
     --blue: #2563eb;
     --teal: #0f766e;
   }
-  * { box-sizing: border-box; font-family: "Helvetica Neue", Helvetica, "Segoe UI", -apple-system, Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
   body { margin: 0; background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; user-select: none; }
 
   /* ===== SIDEBAR KIRI ===== */
@@ -482,7 +485,7 @@
   table.sa-table tbody tr.sa-row td { padding: 7px 8px; border-bottom: 1px solid #eceff3; border-right: 1px solid #f1f5f9; vertical-align: middle; }
   table.sa-table tbody tr.sa-row td.col-sku {
     position: sticky; left: 0; z-index: 5; background: inherit;
-    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-family: "JetBrains Mono", "Consolas", monospace;
     font-size: 11.5px; font-weight: 700; color: var(--text);
     white-space: nowrap; max-width: 215px; overflow: hidden; text-overflow: ellipsis;
   }
@@ -500,7 +503,7 @@
 
   .sa-sku-btn { cursor: pointer; border: none; background: transparent; padding: 0; font: inherit; color: inherit; text-align: left; }
   .sa-sku-btn:hover { color: var(--teal); text-decoration: underline; }
-  .sa-pc-badge { display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 4px; background: #dbeafe; color: #1d4ed8; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.8px; font-weight: 800; cursor: pointer; vertical-align: middle; }
+  .sa-pc-badge { display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 4px; background: #dbeafe; color: #1d4ed8; font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; font-size: 9.8px; font-weight: 800; cursor: pointer; vertical-align: middle; }
   .sa-pc-badge:hover { background: #1d4ed8; color: #fff; }
   .sa-alt-note { font-size: 10.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
   mark.sa-hl { background: #fef08a; color: #111; padding: 0 1px; border-radius: 2px; }
@@ -508,7 +511,7 @@
   tr.sa-detail-row td { background: #f8fafc !important; padding: 8px 14px !important; border-bottom: 1.5px solid #cbd5e1 !important; }
   .sa-detail-box { display: flex; flex-direction: column; gap: 5px; font-size: 11.8px; }
   .sa-detail-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .sa-raw-tag { font-family: "Consolas", monospace; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #0f172a; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
+  .sa-raw-tag { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #0f172a; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
   .sa-raw-tag:hover { background: #111827; color: #fff; }
   .sa-wh-mini { font-size: 11px; color: #334155; background: #fff; border: 1px solid #e2e8f0; padding: 1px 6px; border-radius: 4px; }
   .sa-footer-bar { flex-shrink: 0; border-top: 1px solid var(--border); background: #fff; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #475569; }
@@ -918,7 +921,7 @@
   .dr-btn-reset-log:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
   #drTextPreview {
     flex: 1; width: 100%; border: none; outline: none; resize: none;
-    padding: 12px; font-family: "Consolas", "SFMono-Regular", monospace;
+    padding: 12px; font-family: "JetBrains Mono", "Consolas", monospace;
     font-size: 11.8px; line-height: 1.5; color: #0f172a; background: #fcfcfd;
   }
 
@@ -1353,7 +1356,7 @@
   .ual-item.err { border-left-color: #ef4444; }
   .ual-item.info { border-left-color: #0284c7; }
   .ual-time {
-    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-family: "JetBrains Mono", "Consolas", monospace;
     font-size: 10.4px;
     font-weight: 700;
     color: #64748b;
@@ -1481,7 +1484,7 @@
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     padding: 10px 12px;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     font-size: 12.4px;
     line-height: 1.5;
     color: var(--text);
@@ -1921,7 +1924,7 @@
   .st-ctrl-row.skip_safe { border-left: 4px solid #94a3b8; opacity: 0.8; }
   #stLogOutput {
     flex: 1; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
-    padding: 12px; font-family: "Consolas", "SFMono-Regular", monospace;
+    padding: 12px; font-family: "JetBrains Mono", "Consolas", monospace;
     font-size: 11.6px; line-height: 1.5; color: #0f172a; background: #ffffff;
     resize: none; outline: none;
   }
@@ -2354,34 +2357,97 @@
   .sa-wh-spread-badge.high { background: #ccfbf1; color: #0f766e; }
   .sa-wh-spread-badge.low { background: #fef3c7; color: #b45309; }
 
-  #chatReadOnlyModalBackdrop {
-    position: fixed; inset: 0; z-index: 9820;
-    background: rgba(15, 23, 42, 0.68);
-    display: none; align-items: center; justify-content: center; padding: 18px;
+  /* v2.10.1: Multi-Window Draggable Lightweight Floating Read-Only Chatroom Pop-ups */
+  #roFloatPopupsRoot {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9810; overflow: hidden;
   }
-  #chatReadOnlyModalBackdrop.show { display: flex; }
-  .ro-chat-modal {
-    width: min(860px, 92vw); height: 86vh;
-    background: #ffffff; border-radius: 12px; border: 1px solid var(--border);
-    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.38);
-    display: flex; flex-direction: column; overflow: hidden;
+  .ro-float-win {
+    position: fixed; pointer-events: auto;
+    width: 440px; height: 560px; min-width: 310px; min-height: 320px; max-width: 92vw; max-height: 92vh;
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(15, 23, 42, 0.12);
+    display: flex; flex-direction: column; overflow: hidden; resize: both;
+    user-select: text;
   }
-  .ro-chat-head {
-    padding: 9px 14px; background: #0f172a; color: #ffffff;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  .ro-float-win.dragging {
+    box-shadow: 0 26px 64px rgba(15, 23, 42, 0.36); opacity: 0.97;
   }
-  .ro-chat-title {
-    font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px;
-    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  .ro-float-head {
+    padding: 9px 11px; background: #0f172a; color: #f8fafc;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0; cursor: grab; user-select: none;
   }
-  .ro-chat-status {
-    padding: 6px 14px; background: #f0f9ff; border-bottom: 1px solid #bae6fd;
-    color: #0369a1; font-size: 11.6px; font-weight: 700; display: none; flex-shrink: 0;
+  .ro-float-head:active { cursor: grabbing; }
+  .ro-float-title {
+    display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+    font-size: 12.2px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  #roChatWebviewHost {
-    flex: 1; min-height: 0; position: relative; background: #f8fafc;
+  .ro-float-grip { color: #64748b; font-size: 13px; letter-spacing: -1px; flex-shrink: 0; }
+  .ro-float-actions { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .ro-float-btn {
+    border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+    border-radius: 6px; padding: 3px 8px; font-size: 11.2px; font-weight: 700; cursor: pointer;
   }
-  #roChatWebviewHost webview { width: 100%; height: 100%; border: none; }
+  .ro-float-btn:hover { background: #334155; }
+  .ro-float-btn.close { background: #dc2626; border-color: #dc2626; color: #fff; padding: 3px 9px; }
+  .ro-float-btn.close:hover { background: #b91c1c; }
+  .ro-float-status {
+    padding: 6px 12px; background: #f0f9ff; border-bottom: 1px solid #bae6fd;
+    color: #0369a1; font-size: 11.4px; font-weight: 600; display: none; flex-shrink: 0;
+  }
+  .ro-float-status.warn { background: #fffbeb; border-bottom-color: #fde68a; color: #92400e; }
+  .ro-float-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 14px;
+    background: #f1f5f9; display: flex; flex-direction: column; gap: 8px;
+  }
+  .ro-msg-row { display: flex; flex-direction: column; max-width: 86%; gap: 2px; flex-shrink: 0; }
+  .ro-msg-row.buyer { align-self: flex-start; align-items: flex-start; }
+  .ro-msg-row.seller { align-self: flex-end; align-items: flex-end; }
+  .ro-msg-row.system { align-self: center; align-items: center; max-width: 94%; }
+  .ro-msg-sender { font-size: 10.2px; font-weight: 700; color: #64748b; padding: 0 4px; }
+  .ro-msg-bubble {
+    padding: 8px 11px; border-radius: 11px; font-size: 12.2px; line-height: 1.48;
+    word-break: break-word; white-space: pre-wrap;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .ro-msg-row.buyer .ro-msg-bubble {
+    background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-top-left-radius: 3px;
+  }
+  .ro-msg-row.seller .ro-msg-bubble {
+    background: #dcfce7; color: #052e16; border: 1px solid #bbf7d0; border-top-right-radius: 3px;
+  }
+  .ro-msg-row.seller.tt .ro-msg-bubble {
+    background: #dbeafe; color: #0c4a6e; border: 1px solid #bfdbfe;
+  }
+  .ro-msg-row.system .ro-msg-bubble {
+    background: #e2e8f0; color: #475569; font-size: 10.8px; font-weight: 600;
+    padding: 3px 10px; border-radius: 99px; box-shadow: none;
+  }
+  .ro-msg-time { font-size: 10px; color: #94a3b8; padding: 0 4px; }
+  .ro-msg-img-wrap {
+    position: relative; display: inline-block; margin-top: 4px; border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.12); cursor: zoom-in; background: #e2e8f0;
+  }
+  .ro-msg-img { display: block; max-width: 220px; max-height: 220px; object-fit: cover; }
+  .ro-msg-img-badge {
+    position: absolute; right: 5px; bottom: 5px; background: rgba(15, 23, 42, 0.72);
+    color: #fff; font-size: 9.8px; font-weight: 700; padding: 2px 6px; border-radius: 99px;
+  }
+  .ro-prod-card {
+    display: flex; gap: 8px; align-items: center; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 8px; margin-bottom: 4px;
+    max-width: 310px;
+  }
+  .ro-prod-img {
+    width: 44px; height: 44px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+    border: 1px solid #e2e8f0; cursor: zoom-in;
+  }
+  .ro-prod-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ro-prod-title { font-size: 11.4px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+  .ro-prod-price { font-size: 11.2px; font-weight: 800; color: #ee4d2d; }
+  .ro-empty-box {
+    margin: auto; text-align: center; color: #64748b; font-size: 12.2px; line-height: 1.55; padding: 22px 14px;
+  }
 
   #imgZoomLightboxBackdrop {
     position: fixed; inset: 0; z-index: 99500;
@@ -2482,7 +2548,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.9.19</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.1</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3289,7 +3355,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.9.19</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.1</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3300,7 +3366,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.9.19 → Terbaru: v2.9.19</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.1 → Terbaru: v2.10.1</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3401,7 +3467,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.9.19</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.1</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3486,22 +3552,7 @@
 </div>
 
 
-<div id="chatReadOnlyModalBackdrop" onclick="if(event.target===this) closeReadOnlyChatPopup()">
-  <div class="ro-chat-modal">
-    <div class="ro-chat-head">
-      <div class="ro-chat-title">
-        <span id="roChatStoreBadge" class="store-tag" style="margin:0;">STORE</span>
-        <span id="roChatTitleText">Pratinjau Chatroom (Read-Only)</span>
-      </div>
-      <div class="od-modal-actions">
-        <button type="button" class="od-modal-btn" onclick="roChatReload()" title="Muat ulang chatroom">↻ Reload</button>
-        <button type="button" class="od-modal-btn close" onclick="closeReadOnlyChatPopup()">✕ Tutup</button>
-      </div>
-    </div>
-    <div id="roChatStatusBar" class="ro-chat-status"></div>
-    <div id="roChatWebviewHost"></div>
-  </div>
-</div>
+<div id="roFloatPopupsRoot" aria-live="polite"></div>
 
 <div id="imgZoomLightboxBackdrop" onclick="if(event.target===this) closeImgZoomLightbox()">
   <div class="iz-bar">
@@ -4802,8 +4853,8 @@
       if (ev.key === 'Escape') {
         if (document.getElementById('imgZoomLightboxBackdrop')?.classList.contains('show')) {
           closeImgZoomLightbox();
-        } else if (document.getElementById('chatReadOnlyModalBackdrop')?.classList.contains('show')) {
-          closeReadOnlyChatPopup();
+        } else if (_roFloatWindows.size > 0) {
+          closeTopmostReadOnlyPopup();
         }
       }
     });
@@ -4831,284 +4882,775 @@
     })()`, false).catch(() => {});
   }
 
-  // v2.9.19: Read-Only Chatroom Pop-up Modal (hanya area percakapan, tanpa daftar username & tanpa textarea balas)
-  const RO_SHOPEE_CHAT_CSS = `
-    html, body { overflow: hidden !important; width: 100vw !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
-    .aTUNtpcopX, .SoTBRv6hyV,
-    [data-cy="webchat-conversation-detail-header"],
-    [data-cy="webchat-conversation-detail-input"],
-    [data-cy="webchat-conversation-detail-sidebar"],
-    [class*="conversation-detail-input"],
-    [class*="chat-input"],
-    textarea { display: none !important; pointer-events: none !important; }
-    .HO9qeEMSDE { padding: 0 !important; margin: 0 !important; height: 100vh !important; width: 100vw !important; display: flex !important; }
-    [data-cy="webchat-conversation-body"] { display: flex !important; width: 100% !important; height: 100vh !important; margin: 0 !important; padding: 0 !important; }
-    [data-cy="webchat-conversation-list-wrapper"] {
-      position: fixed !important; left: -9999px !important; top: 0 !important; width: 320px !important; height: 100vh !important; opacity: 0 !important; pointer-events: none !important; z-index: -1 !important;
-    }
-    [data-cy="webchat-conversation-detail"],
-    [data-cy="webchat-conversation-detail"] > div {
-      width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; height: 100vh !important; margin: 0 !important;
-    }
-  `;
-
-  const RO_TIKTOK_CHAT_CSS = `
-    html, body { overflow: hidden !important; width: 100vw !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
-    [role="topbar"],
-    [data-testid="chat.chatroom.normal_chat_input"],
-    #chat-input-textarea,
-    #chat-input-send-button,
-    [data-testid="chat.chatroom.send_message_btn"],
-    [data-cs-ro-hide="1"] { display: none !important; pointer-events: none !important; }
-    [data-cs-ro-offscreen="1"] {
-      position: fixed !important; left: -9999px !important; top: 0 !important; width: 320px !important; height: 100vh !important; opacity: 0 !important; pointer-events: none !important; z-index: -1 !important;
-    }
-    [data-cs-ro-fit="1"] {
-      flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important;
-    }
-  `;
-
-  let _roChatWebview = null;
-  let _roChatStore = '';
-  let _roChatBuyer = '';
-
-  function setRoChatStatus(text) {
-    const bar = document.getElementById('roChatStatusBar');
-    if (!bar) return;
-    if (!text) { bar.style.display = 'none'; bar.innerText = ''; }
-    else { bar.style.display = 'block'; bar.innerText = text; }
+  // v2.10.1: Upgraded Auto-Search & Select Buyer (Shopee & Tokopedia/TikTok) + Multi-Window Draggable Lightweight Chatroom Pop-ups
+  function openImgZoomFromWrap(wrapEl) {
+    const img = wrapEl?.querySelector ? wrapEl.querySelector('img') : null;
+    if (img && img.src) openImgZoomLightbox(img.src);
   }
 
-  async function selectBuyerInWebviewWithAutoSearch(wv, store, buyerName) {
+  async function selectBuyerInWebviewWithAutoSearch(wv, store, buyerName, clearSearchAfter = true) {
     if (!wv || !buyerName) return false;
     const isTT = isTikTokStore(store);
-    const safeBuyer = JSON.stringify(buyerName);
+    const safeBuyer = JSON.stringify(String(buyerName).trim());
 
     if (isTT) {
       return await wv.executeJavaScript(`(async () => {
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-        const target = String(${safeBuyer}).trim().toLowerCase();
-        const tryClickVisible = () => {
+        const targetRaw = String(${safeBuyer}).trim();
+        const targetLow = targetRaw.toLowerCase();
+        const firstWord = targetRaw.split(/\\s+/)[0] || targetRaw;
+        const shortQuery = firstWord.length >= 4 ? firstWord.slice(0, Math.min(firstWord.length, 8)) : targetRaw.slice(0, Math.min(targetRaw.length, 8));
+
+        const norm = (s) => String(s || '').replace(/[…\\.]+$/g, '').replace(/\\s+/g, ' ').trim().toLowerCase();
+        const nameMatches = (candRaw) => {
+          const c = norm(candRaw);
+          if (!c || c.length < 2) return false;
+          if (c === targetLow || c.includes(targetLow)) return true;
+          if (c.length >= 4 && targetLow.startsWith(c)) return true;
+          if (c.length >= 4 && firstWord.length >= 4 && c.startsWith(firstWord.toLowerCase().slice(0, Math.min(firstWord.length, 6)))) return true;
+          return false;
+        };
+
+        const setReactVal = (inp, val) => {
+          inp.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(inp, val);
+          else inp.value = val;
+          try { inp.dispatchEvent(new InputEvent('input', { bubbles: true, data: val, inputType: 'insertText' })); }
+          catch (_) { inp.dispatchEvent(new Event('input', { bubbles: true })); }
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+
+        const isTopbarMatched = () => {
+          const tb = document.querySelector('[role="topbar"]');
+          const txt = (tb?.innerText || '').trim().toLowerCase();
+          return Boolean(txt && (txt.includes(targetLow) || (firstWord.length >= 4 && txt.includes(firstWord.toLowerCase()))));
+        };
+
+        const findSearchInput = () => {
+          return document.querySelector('input[placeholder*="Search" i], input[placeholder*="Cari" i], input[type="search"], [class*="search"] input');
+        };
+
+        const waitForChatHydrated = async () => {
+          for (let w = 0; w < 20; w++) {
+            if (findSearchInput() || document.querySelector('[data-testid="chat.chatroom.conversation_card"], [data-testid="chat.chatroom.conversation_list"], .p-avatar')) return true;
+            await sleep(300);
+          }
+          return false;
+        };
+        await waitForChatHydrated();
+
+        if (isTopbarMatched() && document.querySelector('[data-testid="chat.chatroom.message_card"], [data-log_page_name="im_message"]')) {
+          return true;
+        }
+
+        const clickVisibleCard = () => {
           const cards = Array.from(document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"]'));
           for (const card of cards) {
-            const un = (card.querySelector('[data-testid="chat.chatroom.conversation_card_username"]')?.textContent || '').trim().toLowerCase();
-            if (un && (un === target || un.includes(target))) { card.click(); return true; }
-          }
-          const rows = Array.from(document.querySelectorAll('[class*="conversation-item"], [class*="session-item"], [role="listitem"]'));
-          for (const el of rows) {
-            const first = (el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean)[0] || '';
-            if (first.toLowerCase() === target || first.toLowerCase().includes(target)) { el.click(); return true; }
+            const un = (card.querySelector('[data-testid="chat.chatroom.conversation_card_username"]')?.textContent || '').trim();
+            if (nameMatches(un)) { card.click(); return true; }
           }
           return false;
         };
 
-        for (let i = 0; i < 6; i++) {
-          if (tryClickVisible()) return true;
-          await sleep(400);
+        if (clickVisibleCard()) {
+          for (let w = 0; w < 10; w++) {
+            await sleep(250);
+            if (isTopbarMatched()) return true;
+          }
+          return true;
         }
 
-        const searchInp = document.querySelector('input[placeholder*="Search" i], input[placeholder*="Cari" i]');
+        const allBtn = Array.from(document.querySelectorAll('div, span, li, button'))
+          .find((el) => el.children.length <= 2 && /^(All|Semua)(\\s*\\d+)?$/i.test((el.innerText || '').replace(/\\s+/g, ' ').trim()) && el.getBoundingClientRect().left < 360);
+        if (allBtn) {
+          allBtn.click();
+          await sleep(500);
+          if (clickVisibleCard()) {
+            await sleep(500);
+            return true;
+          }
+        }
+
+        const clickSearchResult = () => {
+          const searchInp = findSearchInput();
+          const inpRect = searchInp ? searchInp.getBoundingClientRect() : { left: 0, bottom: 0, width: 320 };
+          const listLeftMin = Math.max(0, inpRect.left - 30);
+          const listLeftMax = inpRect.left + Math.max(inpRect.width, 360) + 40;
+
+          let customerY = -1;
+          let messageY = 99999;
+          Array.from(document.querySelectorAll('div, span, p')).forEach((el) => {
+            if (el.children.length > 1) return;
+            const r = el.getBoundingClientRect();
+            if (r.left < listLeftMin || r.left > listLeftMax || r.top < inpRect.bottom) return;
+            const t = (el.textContent || '').trim();
+            if (/^(Customer|Pelanggan|Pembeli)$/i.test(t) && customerY < 0) customerY = r.top;
+            else if (/^(Message|Pesan)$/i.test(t) && r.top < messageY) messageY = r.top;
+          });
+
+          const candSet = new Set();
+          document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"], [class*="search"] [class*="item"], [role="listitem"]').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top >= inpRect.bottom - 4 && r.height >= 36 && r.height <= 125 && r.width >= 140 && r.width <= 460) candSet.add(el);
+          });
+          document.querySelectorAll('.p-avatar, [class*="p-avatar"], img[class*="avatar" i]').forEach((av) => {
+            const ar = av.getBoundingClientRect();
+            if (ar.top < inpRect.bottom || ar.left < listLeftMin || ar.left > listLeftMax) return;
+            let p = av.parentElement;
+            for (let s = 0; s < 5 && p && p !== document.body; s++) {
+              const r = p.getBoundingClientRect();
+              if (r.height >= 40 && r.height <= 125 && r.width >= 150 && r.width <= 460) {
+                candSet.add(p);
+                break;
+              }
+              p = p.parentElement;
+            }
+          });
+
+          const scored = [];
+          for (const el of candSet) {
+            const r = el.getBoundingClientRect();
+            const rawLines = (el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean);
+            const firstLine = rawLines[0] || '';
+            const titleAttr = (el.querySelector('[title]')?.getAttribute('title') || '').trim();
+            if (nameMatches(titleAttr) || nameMatches(firstLine) || rawLines.slice(0, 2).some((ln) => nameMatches(ln))) {
+              const inCustomerSection = (customerY >= 0 && r.top > customerY && r.top < messageY);
+              scored.push({ el, prio: inCustomerSection ? 2 : 1, top: r.top });
+            }
+          }
+          scored.sort((a, b) => (b.prio - a.prio) || (a.top - b.top));
+          if (scored.length > 0) {
+            scored[0].el.click();
+            return true;
+          }
+          return false;
+        };
+
+        const searchInp = findSearchInput();
         if (searchInp) {
-          searchInp.focus();
-          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
-          if (setter) setter.call(searchInp, ${safeBuyer});
-          else searchInp.value = ${safeBuyer};
-          searchInp.dispatchEvent(new Event('input', { bubbles: true }));
-          searchInp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
-          for (let j = 0; j < 8; j++) {
-            await sleep(450);
-            if (tryClickVisible()) return true;
+          const queries = Array.from(new Set([targetRaw, shortQuery].filter(Boolean)));
+          for (const q of queries) {
+            setReactVal(searchInp, '');
+            await sleep(150);
+            setReactVal(searchInp, q);
+            searchInp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+            searchInp.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+            for (let j = 0; j < 10; j++) {
+              await sleep(400);
+              if (clickSearchResult()) {
+                for (let w = 0; w < 10; w++) {
+                  await sleep(300);
+                  if (isTopbarMatched() || document.querySelector('[data-testid="chat.chatroom.message_card"]')) break;
+                }
+                if (${clearSearchAfter ? 'true' : 'false'}) {
+                  setTimeout(() => {
+                    try {
+                      const clrBtn = searchInp.parentElement?.querySelector('svg, [class*="clear"], [class*="close"]');
+                      if (clrBtn && typeof clrBtn.click === 'function') clrBtn.click();
+                      setReactVal(searchInp, '');
+                    } catch (_) {}
+                  }, 500);
+                }
+                return true;
+              }
+            }
+          }
+          if (${clearSearchAfter ? 'true' : 'false'}) {
+            try { setReactVal(searchInp, ''); } catch (_) {}
           }
         }
         return false;
       })()`, false).catch(() => false);
     }
 
+    // SHOPEE AUTO-SEARCH & SELECT BUYER
     return await wv.executeJavaScript(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      const target = String(${safeBuyer}).trim();
-      const targetLow = target.toLowerCase();
+      const targetRaw = String(${safeBuyer}).trim();
+      const targetLow = targetRaw.toLowerCase();
 
-      const tryClickVisible = () => {
+      const norm = (s) => String(s || '').replace(/[…\\.]+$/g, '').replace(/\\s+/g, ' ').trim().toLowerCase();
+      const nameMatches = (candRaw) => {
+        const c = norm(candRaw);
+        if (!c || c.length < 2) return false;
+        if (c === targetLow || c.includes(targetLow)) return true;
+        if (c.length >= 4 && targetLow.startsWith(c)) return true;
+        return false;
+      };
+
+      const setReactVal = (inp, val) => {
+        inp.focus();
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+        if (setter) setter.call(inp, val);
+        else inp.value = val;
+        try { inp.dispatchEvent(new InputEvent('input', { bubbles: true, data: val, inputType: 'insertText' })); }
+        catch (_) { inp.dispatchEvent(new Event('input', { bubbles: true })); }
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+
+      const isDetailOpenedForBuyer = () => {
+        const hdr = document.querySelector('[data-cy="webchat-conversation-detail-header"]');
+        const msgBox = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
+        if (!msgBox) return false;
+        const hdrTxt = (hdr?.innerText || '').trim().toLowerCase();
+        if (hdrTxt && (hdrTxt.includes(targetLow) || nameMatches(hdrTxt))) return true;
+        return false;
+      };
+
+      for (let w = 0; w < 20; w++) {
+        if (document.querySelector('[data-cy="webchat-conversation-list"], [data-cy="webchat-conversation-list-wrapper"], [data-cy="webchat-conversation-search-input"]')) break;
+        await sleep(300);
+      }
+
+      if (isDetailOpenedForBuyer()) return true;
+
+      const tryClickVisibleCell = () => {
         const cells = Array.from(document.querySelectorAll('[data-cy="webchat-conversation-cell-root"], [data-cy="webchat-conversation-cell-root-current"]'));
         for (const cell of cells) {
           const nameEl = cell.querySelector('[data-cy="webchat-conversation-cell-name"]');
           const nm = (nameEl?.getAttribute('title') || nameEl?.textContent || '').trim();
-          if (nm === target || nm.toLowerCase() === targetLow) { cell.click(); return true; }
+          if (nm === targetRaw || nm.toLowerCase() === targetLow) {
+            cell.click();
+            return true;
+          }
         }
         return false;
       };
 
-      for (let i = 0; i < 4; i++) {
-        if (tryClickVisible()) return true;
-        await sleep(350);
+      for (let i = 0; i < 3; i++) {
+        if (tryClickVisibleCell()) {
+          await sleep(600);
+          if (isDetailOpenedForBuyer() || document.querySelector('[data-cy="webchat-conversation-detail-message-container"]')) return true;
+        }
+        await sleep(300);
       }
 
-      const listRoot = document.querySelector('[data-cy="webchat-conversation-list"]') || document.body;
+      const listRoot = document.querySelector('[data-cy="webchat-conversation-list-wrapper"], [data-cy="webchat-conversation-list"]') || document.body;
       const allChatTab = Array.from(listRoot.querySelectorAll('div, span, button'))
         .find((el) => el.children.length <= 1 && /^Semua\\s+Chat$/i.test((el.textContent || '').trim()));
       if (allChatTab) {
         allChatTab.click();
-        await sleep(700);
-        if (tryClickVisible()) return true;
+        await sleep(650);
+        if (tryClickVisibleCell()) {
+          await sleep(600);
+          return true;
+        }
       }
 
-      const searchInp = document.querySelector('[data-cy="webchat-conversation-search-input"] input, input[placeholder*="Cari" i], input[placeholder*="Search" i]');
-      if (searchInp) {
-        searchInp.focus();
-        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
-        if (setter) setter.call(searchInp, target);
-        else searchInp.value = target;
-        searchInp.dispatchEvent(new Event('input', { bubbles: true }));
-        searchInp.dispatchEvent(new Event('change', { bubbles: true }));
-        searchInp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
-        for (let j = 0; j < 10; j++) {
-          await sleep(450);
-          if (tryClickVisible()) {
-            setTimeout(() => {
-              try {
-                if (setter) setter.call(searchInp, '');
-                else searchInp.value = '';
-                searchInp.dispatchEvent(new Event('input', { bubbles: true }));
-              } catch (_) {}
-            }, 600);
+      const findShopeeSearchInput = () => {
+        return document.querySelector('[data-cy="webchat-conversation-search-input"] input, [data-cy="webchat-conversation-list-wrapper"] input[type="text"], [data-cy="webchat-conversation-list-wrapper"] input:not([type="checkbox"]):not([type="radio"]), input[placeholder*="Cari" i], input[placeholder*="Search" i]');
+      };
+
+      const tryClickShopeeSearchDropdown = () => {
+        if (tryClickVisibleCell()) return true;
+        const wrapper = document.querySelector('[data-cy="webchat-conversation-list-wrapper"]') || document.body;
+        const candidates = Array.from(wrapper.querySelectorAll('[title], [data-cy*="search"] div, [class*="search"] div, [class*="contact"] div, [class*="buyer"] div, [class*="user"] div, li'));
+        for (const el of candidates) {
+          if (el.closest('[data-cy="webchat-conversation-search-input"]')) continue;
+          const titleAttr = (el.getAttribute('title') || '').trim();
+          const txt = (el.innerText || '').trim();
+          const firstLine = txt.split('\\n')[0]?.trim() || '';
+          if (titleAttr.toLowerCase() === targetLow || firstLine.toLowerCase() === targetLow || (txt.length <= 60 && nameMatches(firstLine))) {
+            if (txt.length > 220) continue;
+            const clickRow = el.closest('[data-cy*="cell"], [class*="item"], [class*="row"], li') || el;
+            clickRow.click();
             return true;
           }
+        }
+        return false;
+      };
+
+      const searchInp = findShopeeSearchInput();
+      if (searchInp) {
+        searchInp.click();
+        await sleep(150);
+        setReactVal(searchInp, '');
+        await sleep(150);
+        setReactVal(searchInp, targetRaw);
+        searchInp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+        searchInp.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+
+        for (let j = 0; j < 12; j++) {
+          await sleep(420);
+          if (tryClickShopeeSearchDropdown()) {
+            for (let w = 0; w < 10; w++) {
+              await sleep(300);
+              if (isDetailOpenedForBuyer() || document.querySelector('[data-cy="webchat-message-receive"], [data-cy="webchat-message-send"]')) break;
+            }
+            if (${clearSearchAfter ? 'true' : 'false'}) {
+              setTimeout(() => {
+                try {
+                  const clr = searchInp.parentElement?.querySelector('[class*="clear"], [data-cy*="clear"], svg, button');
+                  if (clr && typeof clr.click === 'function') clr.click();
+                  setReactVal(searchInp, '');
+                  searchInp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+                } catch (_) {}
+              }, 500);
+            }
+            return true;
+          }
+        }
+        if (${clearSearchAfter ? 'true' : 'false'}) {
+          try { setReactVal(searchInp, ''); } catch (_) {}
         }
       }
       return false;
     })()`, false).catch(() => false);
   }
 
-  function openReadOnlyChatPopup(store, buyerName) {
-    const backdrop = document.getElementById('chatReadOnlyModalBackdrop');
-    const host = document.getElementById('roChatWebviewHost');
-    const badge = document.getElementById('roChatStoreBadge');
-    const titleEl = document.getElementById('roChatTitleText');
-    if (!backdrop || !host || !store || !buyerName) return;
+  // v2.10.1: Scrape seluruh isi percakapan chatroom (teks, waktu, kartu produk, foto base64 HD) untuk popup enteng
+  async function scrapeFullChatroomForPopup(wv, store) {
+    if (!wv) return { ok: false, reason: 'Webview belum siap' };
+    const isTT = isTikTokStore(store);
 
-    _roChatStore = store;
-    _roChatBuyer = buyerName;
-    const platform = getStorePlatform(store);
-    const chatUrl = getStoreUrl(store, 'CHAT');
+    if (isTT) {
+      return await wv.executeJavaScript(`(async () => {
+        const msgArea = document.querySelector('[data-log_page_name="im_message"], .chatd-scrollView, [class*="message-list"], [class*="im-message"]');
+        if (!msgArea) return { ok: false, reason: 'Area chatroom Tokopedia/TikTok belum muncul' };
+        try { msgArea.scrollTop = msgArea.scrollHeight; } catch (_) {}
 
-    if (badge) {
-      badge.innerText = getStoreLabel(store);
-      badge.style.background = getStoreColor(store);
+        const imgToDataUrl = async (imgEl) => {
+          if (!imgEl || !imgEl.src) return '';
+          const src = imgEl.currentSrc || imgEl.src || '';
+          if (!src || /^data:image\\/svg/i.test(src)) return '';
+          try {
+            const nw = imgEl.naturalWidth || imgEl.width || 0;
+            const nh = imgEl.naturalHeight || imgEl.height || 0;
+            if (nw >= 40 && nh >= 40) {
+              const maxD = 1100;
+              const sc = Math.min(1, maxD / Math.max(nw, nh));
+              const cv = document.createElement('canvas');
+              cv.width = Math.max(1, Math.round(nw * sc));
+              cv.height = Math.max(1, Math.round(nh * sc));
+              cv.getContext('2d').drawImage(imgEl, 0, 0, cv.width, cv.height);
+              return cv.toDataURL('image/jpeg', 0.85);
+            }
+          } catch (_) {}
+          try {
+            const resp = await fetch(src, { credentials: 'include' });
+            const blob = await resp.blob();
+            if (blob.size > 0 && blob.size < 2500000) {
+              return await new Promise((res) => {
+                const fr = new FileReader();
+                fr.onloadend = () => res(String(fr.result || ''));
+                fr.onerror = () => res(src);
+                fr.readAsDataURL(blob);
+              });
+            }
+          } catch (_) {}
+          return src;
+        };
+
+        const items = [];
+        const cards = Array.from(msgArea.querySelectorAll('[data-testid="chat.chatroom.message_card"], .chatd-timeDivider, [class*="timeDivider"]'));
+        const sliced = cards.slice(-60);
+
+        for (const card of sliced) {
+          if (!card.matches('[data-testid="chat.chatroom.message_card"]')) {
+            const t = (card.innerText || '').trim();
+            if (t && t.length <= 40) items.push({ role: 'SYSTEM', text: t });
+            continue;
+          }
+          const sysEl = card.querySelector('.chatd-systemMessage');
+          const bubbleMain = card.querySelector('.chatd-bubble-main');
+          if (!bubbleMain) {
+            const st = (sysEl?.innerText || card.innerText || '').trim();
+            if (st && st.length <= 140) items.push({ role: 'SYSTEM', text: st });
+            continue;
+          }
+
+          const msgEl = card.querySelector('.chatd-message');
+          const bubbleEl = card.querySelector('.chatd-bubble');
+          const isSelf = Boolean(
+            (msgEl && msgEl.classList.contains('chatd-message--right')) ||
+            bubbleMain.classList.contains('chatd-bubble-main--self') ||
+            (bubbleEl && bubbleEl.classList.contains('chatd-bubble--self'))
+          );
+          const role = isSelf ? 'SELLER' : 'BUYER';
+
+          const senderEl = card.querySelector('[class*="sender"], [class*="nickname"], [class*="name"]');
+          const sender = (senderEl && !bubbleMain.contains(senderEl)) ? (senderEl.innerText || '').trim().slice(0, 40) : '';
+          const timeEl = card.querySelector('time, .chatd-time');
+          const time = (timeEl?.innerText || '').trim();
+
+          const preEl = bubbleMain.querySelector('pre');
+          let text = preEl ? (preEl.innerText || preEl.textContent || '').trim() : '';
+          let productCard = null;
+          const images = [];
+
+          if (!text) {
+            const rawCard = (bubbleMain.innerText || '').trim();
+            const hasPrice = /Rp\\s*[\\d.,]+/i.test(rawCard);
+            const firstImg = Array.from(bubbleMain.querySelectorAll('img')).find((im) => (im.naturalWidth || im.width || 0) >= 36);
+            if (hasPrice) {
+              const lines = rawCard.split('\\n').map((s) => s.trim()).filter((l) => l && !/^(Product|Produk|Order|Pesanan|View details?|Lihat detail)$/i.test(l));
+              const priceLine = lines.find((l) => /Rp\\s*[\\d.,]+/i.test(l)) || '';
+              const titleLine = lines.find((l) => l !== priceLine && l.length >= 4) || lines[0] || 'Produk';
+              const thumb = firstImg ? await imgToDataUrl(firstImg) : '';
+              productCard = { title: titleLine.slice(0, 140), price: priceLine, img: thumb };
+            } else if (firstImg) {
+              const imgs = Array.from(bubbleMain.querySelectorAll('img')).filter((im) => (im.naturalWidth || im.width || 0) >= 56);
+              for (const im of imgs.slice(0, 3)) {
+                const d = await imgToDataUrl(im);
+                if (d) images.push(d);
+              }
+              if (!images.length) text = rawCard || '[Gambar]';
+            } else {
+              text = rawCard;
+            }
+          }
+
+          if (text || productCard || images.length) {
+            items.push({ role, sender, text, time, productCard, images });
+          }
+        }
+        return { ok: items.length > 0, items };
+      })()`, false).catch(() => ({ ok: false, items: [] }));
     }
-    if (titleEl) {
-      titleEl.innerText = `Chatroom Read-Only: ${buyerName} (Klik gambar untuk Virtual Zoom)`;
+
+    // SHOPEE CHATROOM SCRAPER
+    return await wv.executeJavaScript(`(async () => {
+      const container = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
+      if (!container) return { ok: false, reason: 'Container pesan Shopee belum muncul' };
+      try { container.scrollTop = container.scrollHeight; } catch (_) {}
+
+      const imgToDataUrl = async (imgEl) => {
+        if (!imgEl || !imgEl.src) return '';
+        const src = imgEl.currentSrc || imgEl.src || '';
+        if (!src || /^data:image\\/svg/i.test(src)) return '';
+        try {
+          const nw = imgEl.naturalWidth || imgEl.width || 0;
+          const nh = imgEl.naturalHeight || imgEl.height || 0;
+          if (nw >= 40 && nh >= 40) {
+            const maxD = 1100;
+            const sc = Math.min(1, maxD / Math.max(nw, nh));
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(nw * sc));
+            cv.height = Math.max(1, Math.round(nh * sc));
+            cv.getContext('2d').drawImage(imgEl, 0, 0, cv.width, cv.height);
+            return cv.toDataURL('image/jpeg', 0.85);
+          }
+        } catch (_) {}
+        try {
+          const resp = await fetch(src, { credentials: 'include' });
+          const blob = await resp.blob();
+          if (blob.size > 0 && blob.size < 2500000) {
+            return await new Promise((res) => {
+              const fr = new FileReader();
+              fr.onloadend = () => res(String(fr.result || ''));
+              fr.onerror = () => res(src);
+              fr.readAsDataURL(blob);
+            });
+          }
+        } catch (_) {}
+        return src;
+      };
+
+      const nodes = Array.from(container.querySelectorAll('[data-cy="webchat-message-receive"], [data-cy="webchat-message-send"]'));
+      const sliced = nodes.slice(-60);
+      const items = [];
+
+      for (const el of sliced) {
+        const role = el.getAttribute('data-cy') === 'webchat-message-send' ? 'SELLER' : 'BUYER';
+        const preEl = el.querySelector('pre');
+        const rawInner = (el.innerText || '').trim();
+        const timeMatch = rawInner.match(/\\b(\\d{1,2}:\\d{2})\\b\\s*$/);
+        const time = timeMatch ? timeMatch[1] : '';
+        let text = preEl ? (preEl.textContent || '').trim() : '';
+        let productCard = null;
+        const images = [];
+
+        const prodAnchor = el.querySelector('a[href*="/product/"], a[href*="-i."], [data-cy*="product"], [class*="product-card"], [class*="productCard"]');
+        const hasPrice = /Rp\\s*[\\d.,]+/i.test(rawInner);
+        const isProductOrOrder = Boolean(prodAnchor) || (hasPrice && !preEl && rawInner.split('\\n').length >= 2);
+
+        if (isProductOrOrder) {
+          const lines = rawInner.split('\\n').map((s) => s.trim()).filter((l) => l && !/^(Produk|Product|Sudah Dibaca|\\d{1,2}:\\d{2})$/i.test(l));
+          const priceLine = lines.find((l) => /Rp\\s*[\\d.,]+/i.test(l)) || '';
+          const titleLine = lines.find((l) => l !== priceLine && l.length >= 4) || lines[0] || 'Produk / Pesanan';
+          const thumbEl = el.querySelector('img:not([class*="emoji"])');
+          const thumb = thumbEl ? await imgToDataUrl(thumbEl) : '';
+          productCard = { title: titleLine.slice(0, 140), price: priceLine, img: thumb };
+        } else if (!text) {
+          const imgs = Array.from(el.querySelectorAll('img:not([class*="emoji"])')).filter((im) => (im.naturalWidth || im.width || 0) >= 56);
+          for (const im of imgs.slice(0, 3)) {
+            const d = await imgToDataUrl(im);
+            if (d) images.push(d);
+          }
+          const cleanRaw = rawInner.replace(/\\b\\d{1,2}:\\d{2}\\b\\s*$/g, '').replace(/Sudah\\s+Dibaca/gi, '').trim();
+          if (cleanRaw) text = cleanRaw;
+          else if (!images.length) text = '[Media / Stiker]';
+        }
+
+        if (text || productCard || images.length) {
+          items.push({ role, sender: '', text, time, productCard, images });
+        }
+      }
+      return { ok: items.length > 0, items };
+    })()`, false).catch(() => ({ ok: false, items: [] }));
+  }
+
+  // Multi-window floating popup registry & per-store fetch queue
+  const _roFloatWindows = new Map();
+  let _roFloatZ = 9815;
+  let _roCascadeIdx = 0;
+  const _roFetchQueueByStore = new Map();
+
+  function enqueueStorePopupFetch(store, taskFn) {
+    const prev = _roFetchQueueByStore.get(store) || Promise.resolve();
+    const next = prev.then(() => taskFn()).catch(() => {});
+    _roFetchQueueByStore.set(store, next);
+    return next;
+  }
+
+  function bringRoFloatToFront(winEl) {
+    if (!winEl) return;
+    _roFloatZ += 1;
+    winEl.style.zIndex = String(_roFloatZ);
+  }
+
+  function closeReadOnlyChatPopup(winKey) {
+    if (!winKey) {
+      closeTopmostReadOnlyPopup();
+      return;
     }
-    setRoChatStatus(`Membuka chatroom ${buyerName} di ${getStoreLabel(store)}...`);
+    const entry = _roFloatWindows.get(winKey);
+    if (entry && entry.el) entry.el.remove();
+    _roFloatWindows.delete(winKey);
+  }
 
-    host.innerHTML = '';
-    const wv = document.createElement('webview');
-    wv.setAttribute('partition', getStorePartition(store));
-    wv.setAttribute('useragent', CHROME_UA);
-    wv.setAttribute('webpreferences', 'contextIsolation=yes');
-    wv.src = chatUrl;
+  function closeTopmostReadOnlyPopup() {
+    let topKey = null;
+    let topZ = -1;
+    _roFloatWindows.forEach((entry, k) => {
+      const z = parseInt(entry.el?.style?.zIndex || '0', 10) || 0;
+      if (z >= topZ) { topZ = z; topKey = k; }
+    });
+    if (topKey) closeReadOnlyChatPopup(topKey);
+  }
 
-    let searchStarted = false;
-    const applyRoLayout = async () => {
-      try { wv.setZoomFactor(zoomLevel); } catch (_) {}
-      try { await wv.insertCSS(LITE_MODE_CSS); } catch (_) {}
-      injectSafeTelemetryShield(wv, platform);
-      injectChatImageZoomHook(wv);
-      applyNotificationKillSwitchToWebview({ webview: wv, ready: true });
+  function renderRoFloatMessages(winKey, items, noteText = '', isWarn = false) {
+    const entry = _roFloatWindows.get(winKey);
+    if (!entry) return;
+    const isTT = isTikTokStore(entry.store);
+    const statusEl = entry.el.querySelector('.ro-float-status');
+    const bodyEl = entry.el.querySelector('.ro-float-body');
 
-      const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
-      if (isLoginUrl(url, platform)) {
-        setRoChatStatus(`Toko ${getStoreLabel(store)} belum login. Silakan login terlebih dahulu di tab cabang.`);
+    if (statusEl) {
+      if (noteText) {
+        statusEl.style.display = 'block';
+        statusEl.classList.toggle('warn', Boolean(isWarn));
+        statusEl.innerText = noteText;
+      } else {
+        statusEl.style.display = 'none';
+        statusEl.innerText = '';
+      }
+    }
+    if (!bodyEl) return;
+
+    if (!items || items.length === 0) {
+      bodyEl.innerHTML = `<div class="ro-empty-box">Belum ada bubble pesan yang tampil.<br>Pastikan toko sudah login, lalu klik <b>↻ Reload</b>.</div>`;
+      return;
+    }
+
+    bodyEl.innerHTML = items.map((m) => {
+      if (m.role === 'SYSTEM') {
+        return `<div class="ro-msg-row system"><div class="ro-msg-bubble">${esc(m.text)}</div></div>`;
+      }
+      const cls = m.role === 'SELLER' ? `seller ${isTT ? 'tt' : ''}` : 'buyer';
+      const prodHtml = m.productCard ? `
+        <div class="ro-prod-card">
+          ${m.productCard.img ? `<img class="ro-prod-img" src="${esc(m.productCard.img)}" alt="" onclick="openImgZoomLightbox(this.src)">` : ''}
+          <div class="ro-prod-info">
+            <div class="ro-prod-title">${esc(m.productCard.title)}</div>
+            ${m.productCard.price ? `<div class="ro-prod-price">${esc(m.productCard.price)}</div>` : ''}
+          </div>
+        </div>` : '';
+      const imgsHtml = (m.images || []).map((src) => `
+        <div class="ro-msg-img-wrap" onclick="openImgZoomFromWrap(this)">
+          <img class="ro-msg-img" src="${esc(src)}" alt="Foto Chat">
+          <span class="ro-msg-img-badge">🔍 Zoom</span>
+        </div>`).join('');
+      const textHtml = m.text ? `<div class="ro-msg-bubble">${esc(m.text)}</div>` : '';
+
+      return `
+        <div class="ro-msg-row ${cls}">
+          ${m.sender ? `<div class="ro-msg-sender">${esc(m.sender)}</div>` : ''}
+          ${prodHtml}
+          ${textHtml}
+          ${imgsHtml}
+          ${m.time ? `<div class="ro-msg-time">${esc(m.time)}</div>` : ''}
+        </div>`;
+    }).join('');
+
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+
+  function buildFallbackReportMessages(store, buyerName) {
+    const low = String(buyerName || '').trim().toLowerCase();
+    const matched = (aiReportLogs || [])
+      .filter((r) => r.store === store && String(r.buyerName || '').trim().toLowerCase() === low)
+      .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const items = [];
+    matched.forEach((r) => {
+      if (r.buyerMsg) items.push({ role: 'BUYER', sender: '', text: r.buyerMsg, time: `${r.dateKey || ''} ${r.timeStr || ''}`.trim() });
+      if (r.aiReply) items.push({ role: 'SELLER', sender: 'Balasan AI', text: r.aiReply, time: r.timeStr || '' });
+    });
+    return items;
+  }
+
+  function fetchLiveChatForRoFloat(winKey) {
+    const entry = _roFloatWindows.get(winKey);
+    if (!entry) return;
+    const { store, buyerName } = entry;
+    renderRoFloatMessages(winKey, entry.lastItems || [], `Mengambil riwayat chatroom asli dari ${getStoreLabel(store)}...`, false);
+
+    enqueueStorePopupFetch(store, async () => {
+      if (!_roFloatWindows.has(winKey)) return;
+
+      let waitAi = 0;
+      while (aiGlobalBusy && aiCurrentTask && aiCurrentTask.store === store && waitAi < 20) {
+        await sleepMs(400);
+        waitAi++;
+      }
+
+      if (!isStoreActive(store)) {
+        const fb = buildFallbackReportMessages(store, buyerName);
+        renderRoFloatMessages(winKey, fb, `Toko ${getStoreLabel(store)} sedang OFF — menampilkan arsip Report AI.`, true);
         return;
       }
 
-      if (platform === 'TIKTOK') {
-        try { await wv.insertCSS(RO_TIKTOK_CHAT_CSS); } catch (_) {}
-        await wv.executeJavaScript(`(() => {
-          const hideExtras = () => {
-            const msgArea = document.querySelector('[data-log_page_name="im_message"], .chatd-scrollView');
-            const convList = document.querySelector('[data-testid="chat.chatroom.conversation_list"], #chat-conversation-list');
-            if (convList) {
-              let p = convList;
-              while (p && p.parentElement && p.parentElement !== document.body && p.getBoundingClientRect().width <= 460) p = p.parentElement;
-              p.setAttribute('data-cs-ro-offscreen', '1');
-            }
-            const inp = document.querySelector('textarea[data-testid="chat.chatroom.normal_chat_input"], #chat-input-textarea');
-            if (inp) {
-              let box = inp.parentElement;
-              for (let s = 0; s < 5 && box && box !== document.body; s++) {
-                if (box.getBoundingClientRect().height <= 220 && (!msgArea || !box.contains(msgArea))) {
-                  box.setAttribute('data-cs-ro-hide', '1');
-                }
-                box = box.parentElement;
-              }
-            }
-            if (msgArea) {
-              let p = msgArea;
-              for (let s = 0; s < 6 && p && p !== document.body; s++) {
-                p.setAttribute('data-cs-ro-fit', '1');
-                const parent = p.parentElement;
-                if (parent) {
-                  Array.from(parent.children).forEach((sib) => {
-                    if (sib === p || sib.hasAttribute('data-cs-ro-offscreen')) return;
-                    const sr = sib.getBoundingClientRect();
-                    if (sr.width > 0 && sr.width <= 460 && sr.height >= window.innerHeight * 0.45) {
-                      sib.setAttribute('data-cs-ro-hide', '1');
-                    }
-                  });
-                }
-                p = parent;
-              }
-            }
-          };
-          hideExtras();
-          if (!window.__csRoTtObs && document.body) {
-            let t = null;
-            window.__csRoTtObs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(hideExtras, 200); });
-            window.__csRoTtObs.observe(document.body, { childList: true, subtree: true });
-          }
-        })()`, false).catch(() => {});
+      const rec = views.get(`${store}:CHAT`) || createWebview(store, 'CHAT');
+      if (!rec) {
+        const fb = buildFallbackReportMessages(store, buyerName);
+        renderRoFloatMessages(winKey, fb, `Webchat ${getStoreLabel(store)} belum tersedia — menampilkan arsip Report AI.`, true);
+        return;
+      }
+
+      let readyWait = 0;
+      while (!rec.ready && readyWait < 25) {
+        await sleepMs(350);
+        readyWait++;
+      }
+
+      const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
+      if (isLoginUrl(url, getStorePlatform(store))) {
+        const fb = buildFallbackReportMessages(store, buyerName);
+        renderRoFloatMessages(winKey, fb, `Toko ${getStoreLabel(store)} perlu login — menampilkan arsip Report AI.`, true);
+        return;
+      }
+
+      const found = await selectBuyerInWebviewWithAutoSearch(rec.webview, store, buyerName, true);
+      if (!_roFloatWindows.has(winKey)) return;
+
+      if (!found) {
+        const fb = buildFallbackReportMessages(store, buyerName);
+        renderRoFloatMessages(winKey, fb, `Chat asli "${buyerName}" tidak muncul di 30 hari terakhir — menampilkan arsip Report AI.`, true);
+        return;
+      }
+
+      let scraped = null;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        await sleepMs(420);
+        scraped = await scrapeFullChatroomForPopup(rec.webview, store);
+        if (scraped && scraped.ok && scraped.items.length > 0) break;
+      }
+
+      if (!_roFloatWindows.has(winKey)) return;
+
+      if (scraped && scraped.ok && scraped.items.length > 0) {
+        entry.lastItems = scraped.items;
+        renderRoFloatMessages(winKey, scraped.items, '', false);
       } else {
-        try { await wv.insertCSS(RO_SHOPEE_CHAT_CSS); } catch (_) {}
+        const fb = buildFallbackReportMessages(store, buyerName);
+        renderRoFloatMessages(winKey, fb, `Bubble chatroom belum termuat penuh — menampilkan arsip Report AI (klik ↻ Reload).`, true);
       }
-
-      if (!searchStarted) {
-        searchStarted = true;
-        setRoChatStatus(`Mencari & membuka riwayat chat "${buyerName}"...`);
-        await sleepMs(1100);
-        const found = await selectBuyerInWebviewWithAutoSearch(wv, store, buyerName);
-        if (found) {
-          setRoChatStatus('');
-          await sleepMs(600);
-          wv.executeJavaScript(`(() => {
-            const c = document.querySelector('[data-cy="webchat-conversation-detail-message-container"], [data-log_page_name="im_message"], .chatd-scrollView');
-            if (c) c.scrollTop = c.scrollHeight;
-          })()`, false).catch(() => {});
-        } else {
-          setRoChatStatus(`Percakapan "${buyerName}" belum ditemukan otomatis. Coba klik ↻ Reload.`);
-        }
-      }
-    };
-
-    wv.addEventListener('dom-ready', applyRoLayout);
-    wv.addEventListener('did-finish-load', applyRoLayout);
-    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
-
-    host.appendChild(wv);
-    _roChatWebview = wv;
-    backdrop.classList.add('show');
+    });
   }
 
-  function roChatReload() {
-    if (_roChatStore && _roChatBuyer) openReadOnlyChatPopup(_roChatStore, _roChatBuyer);
+  function openReadOnlyChatPopup(store, buyerName) {
+    const root = document.getElementById('roFloatPopupsRoot');
+    if (!root || !store || !buyerName) return;
+
+    const winKey = `${store}::${buyerName}`;
+    if (_roFloatWindows.has(winKey)) {
+      const existing = _roFloatWindows.get(winKey);
+      bringRoFloatToFront(existing.el);
+      fetchLiveChatForRoFloat(winKey);
+      return;
+    }
+
+    const winW = 440;
+    const winH = 560;
+    const step = (_roCascadeIdx % 7);
+    _roCascadeIdx += 1;
+    const startLeft = Math.max(24, Math.min(window.innerWidth - winW - 24, Math.round((window.innerWidth - winW) / 2) + (step - 2) * 34));
+    const startTop = Math.max(24, Math.min(window.innerHeight - winH - 24, 68 + step * 28));
+
+    const el = document.createElement('div');
+    el.className = 'ro-float-win';
+    el.style.left = `${startLeft}px`;
+    el.style.top = `${startTop}px`;
+    bringRoFloatToFront(el);
+
+    const safeKeyAttr = esc(winKey);
+    el.innerHTML = `
+      <div class="ro-float-head" title="Geser untuk memindahkan jendela chatroom">
+        <div class="ro-float-title">
+          <span class="ro-float-grip">⋮⋮</span>
+          <img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(store)}" alt="">
+          <span class="store-tag" style="margin:0; background:${getStoreColor(store)};">${esc(getStoreLabel(store))}</span>
+          <span>Chatroom • ${esc(buyerName)}</span>
+        </div>
+        <div class="ro-float-actions">
+          <button type="button" class="ro-float-btn" title="Muat ulang chatroom asli" onclick="roChatReload('${safeKeyAttr}')">↻</button>
+          <button type="button" class="ro-float-btn close" title="Tutup jendela ini" onclick="closeReadOnlyChatPopup('${safeKeyAttr}')">✕</button>
+        </div>
+      </div>
+      <div class="ro-float-status"></div>
+      <div class="ro-float-body"></div>
+    `;
+
+    el.addEventListener('mousedown', () => bringRoFloatToFront(el));
+
+    const head = el.querySelector('.ro-float-head');
+    head.addEventListener('mousedown', (ev) => {
+      if (ev.target.closest('button')) return;
+      ev.preventDefault();
+      bringRoFloatToFront(el);
+      const rect = el.getBoundingClientRect();
+      const offsetX = ev.clientX - rect.left;
+      const offsetY = ev.clientY - rect.top;
+      el.classList.add('dragging');
+      document.body.classList.add('is-resizing');
+
+      const onMove = (mv) => {
+        const nx = Math.max(8, Math.min(window.innerWidth - 120, mv.clientX - offsetX));
+        const ny = Math.max(8, Math.min(window.innerHeight - 60, mv.clientY - offsetY));
+        el.style.left = `${Math.round(nx)}px`;
+        el.style.top = `${Math.round(ny)}px`;
+      };
+      const onUp = () => {
+        el.classList.remove('dragging');
+        document.body.classList.remove('is-resizing');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+      };
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+
+    root.appendChild(el);
+    const fallbackItems = buildFallbackReportMessages(store, buyerName);
+    _roFloatWindows.set(winKey, { el, store, buyerName, lastItems: fallbackItems });
+    fetchLiveChatForRoFloat(winKey);
   }
 
-  function closeReadOnlyChatPopup() {
-    const backdrop = document.getElementById('chatReadOnlyModalBackdrop');
-    const host = document.getElementById('roChatWebviewHost');
-    if (backdrop) backdrop.classList.remove('show');
-    if (host) host.innerHTML = '';
-    _roChatWebview = null;
+  function roChatReload(winKey) {
+    if (winKey && _roFloatWindows.has(winKey)) {
+      fetchLiveChatForRoFloat(winKey);
+    }
   }
 
   const UNIFIED_INJECT_CSS = `
@@ -13586,7 +14128,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.9.19', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.1', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -15022,7 +15564,7 @@
                   <td style="font-weight:800; color:${a.durMs >= 1500 ? '#dc2626' : (a.durMs >= 600 ? '#b45309' : '#0f172a')};">${a.durMs} ms</td>
                   <td>${a.kb} KB</td>
                   <td>${a.status || '-'}</td>
-                  <td style="font-family:Consolas,monospace; font-size:10.8px;">${esc(a.url)}</td>
+                  <td style="font-family:"JetBrains Mono",Consolas,monospace; font-size:10.8px;">${esc(a.url)}</td>
                 </tr>`).join('') || '<tr><td colspan="6" style="text-align:center; color:#64748b;">Tidak ada data resource.</td></tr>'}
               </tbody>
             </table>
@@ -15174,7 +15716,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.9.19)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.1)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

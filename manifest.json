@@ -1,9 +1,9 @@
 {
-  "version": "2.9.19",
+  "version": "2.10.1",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "bf3dbeeaff368194902887e39935f84ca97f9060753eac9aad8ee75f23199cf3",
-  "notes": "v2.9.19: (1) Mode Stealth AI Default OFF & Persisten per laptop \u2014 seluruh fitur AI & Report Harian tersembunyi sampai menekan Ctrl+Shift+A+I (tersimpan permanen lintas restart & update); (2) Pop-up Chatroom Read-Only di Report Harian (tanpa daftar username & textarea balas) + fix Auto-Search saat AFK di Semua Lapak + Virtual Zoom Lightbox untuk gambar chat; (3) Gemini Vision (deteksi foto pembeli) & ekstraksi konteks penuh produk (link URL, kartu produk, img[alt], banner sedang dilihat); (4) Tombol 'Aktifkan Semua' di sebelah Lapak Aktif; (5) Sortir 'Sebaran Gudang' (N/N) di Stock Accurate dari ready di semua gudang hingga tersedikit; (6) System Prompt v2.2 (panggilan nama dari username terbaca vs acak, kalimat sopan menunggu saat cutoff, aturan follow-up satuan Roll/Pcs/Unit).",
-  "releasedAt": "04 Des 2026 11:05 WIB",
+  "sha256": "75b11317079db3ef20ff6e6fa47e960624350431764251b685bbb5a975831927",
+  "notes": "v2.10.1: (1) Pop-up Chatroom Read-Only baru yang enteng (0 MB webview tambahan), modeless, bisa digeser bebas, bisa di-resize, dan mendukung multi-jendela sekaligus (buka banyak percakapan berdampingan) lengkap dengan klik gambar untuk Virtual Zoom; (2) Perbaikan total bug pencarian chatroom asli Tokopedia/TikTok (mendukung hasil pencarian terpotong '...' seperti 'Aliimong h...' di seksi Customer, tunggu SPA siap & fallback kata pertama) dan Shopee (mendukung hasil dropdown pencarian 'Pembeli', tab Semua Chat, dan verifikasi header detail); (3) Migrasi seluruh tipografi aplikasi ke Google Fonts (Plus Jakarta Sans, Inter & JetBrains Mono) dengan antialiasing tajam.",
+  "releasedAt": "04 Des 2026 11:32 WIB",
   "installerUrl": ""
 }
