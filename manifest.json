@@ -1,9 +1,9 @@
 {
-  "version": "2.10.4",
+  "version": "2.10.5",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "17deac7c858fd5497566ed156c9f85de140f28c741faea4c5106c71b03a1bff1",
-  "notes": "v2.10.4: (1) Stock Accurate diubah menjadi Pop-up Modal dengan tombol X merah & Export CSV, saat ditutup otomatis kembali ke Chat terakhir tanpa reload; (2) Perbaikan total Pop-up Detail Pesanan (tampilkan backdrop dulu + layout flex/absolute webview + status muat + auto-retry + tombol Tab Utama) & Pop-up Lihat Chat (perbaikan koordinat offscreen Tokopedia/TikTok + portal dropdown Shopee + tombol Live Webchat langsung di dalam pop-up); (3) Sync Report Harian Tim (Laptop A -> CS Laptop B-H) via GitHub Cloud & Folder Bersama: Report Harian kini tampil di semua laptop CS sementara AI Gemini tetap tersembunyi, auto-kirim saat Rekap 07:45 / Generate Laporan & auto-ambil tiap 5 menit di laptop CS.",
-  "releasedAt": "06 Des 2026 08:50 WIB",
+  "sha256": "f026d3f276251b8593c1eb193f27cfb7c202ecce589bbc35e891c0f58c681dbc",
+  "notes": "v2.10.5: (1) Perbaikan bug Report Harian \u2014 jumlah di 'Semua Toko' & tiap toko kini otomatis mengikuti filter rentang waktu, tipe, dan platform secara real-time; (2) Filter Platform (Semua / Shopee Saja / Tokped/TT Saja) + Multi-Pilih Toko (chip interaktif + simpan cabang default laptop) di Report Harian; (3) Preset Shift Malam 16 Jam (16:00 Kemarin \u2013 07:45 Hari Ini) + tombol cepat 16:00\u201307:45; (4) Shortcut Ctrl+Shift+U+L (kirim report terfilter ke GitHub) & Ctrl+Shift+D+L (unduh otomatis dari GitHub dan tampilkan cabang tertentu di laptop CS).",
+  "releasedAt": "06 Des 2026 09:15 WIB",
   "installerUrl": ""
 }

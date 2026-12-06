@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.4</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2549,11 +2549,64 @@
   }
   .dr-btn-sync-pull:hover:not(:disabled) { background: #0f766e; color: #fff; }
   .dr-btn-sync-pull:disabled { opacity: 0.6; cursor: wait; }
-  #reportSyncModalBackdrop {
+  #reportSyncModalBackdrop, #branchPickModalBackdrop {
     position: fixed; inset: 0; z-index: 9660; background: rgba(15, 23, 42, 0.55);
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
-  #reportSyncModalBackdrop.show { display: flex; }
+  #reportSyncModalBackdrop.show, #branchPickModalBackdrop.show { display: flex; }
+  .dr-plat-seg {
+    display: inline-flex; align-items: center; gap: 2px;
+    background: #f1f5f9; padding: 2.5px; border-radius: 7px; border: 1px solid var(--border);
+  }
+  .dr-pf-btn {
+    border: none; background: transparent; color: #64748b;
+    font-size: 11.2px; font-weight: 700; padding: 4px 9px; border-radius: 5px;
+    cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  }
+  .dr-pf-btn:hover { color: var(--text); }
+  .dr-pf-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,0.12); }
+  .dr-pf-btn.active.shopee { color: #ee4d2d; }
+  .dr-pf-btn.active.tiktok { color: #15803d; }
+
+  .dr-multistore-bar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 6.5px 10px; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 11.4px;
+  }
+  .dr-ms-lbl { font-weight: 700; color: #475569; margin-right: 2px; white-space: nowrap; }
+  .dr-store-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8.5px; border-radius: 99px;
+    border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+    font-size: 11.2px; font-weight: 700; cursor: pointer; transition: all 0.12s;
+  }
+  .dr-store-chip:hover { border-color: #0284c7; color: #0284c7; }
+  .dr-store-chip.active { background: #111827; color: #ffffff; border-color: #111827; }
+  .dr-store-chip.active.shopee { background: #ee4d2d; border-color: #ee4d2d; color: #ffffff; }
+  .dr-store-chip.active.tiktok { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+  .dr-store-chip img { width: 12px; height: 12px; object-fit: contain; }
+  .dr-store-chip .cnt {
+    font-size: 10.2px; font-weight: 800; padding: 0 5px; border-radius: 99px;
+    background: rgba(15, 23, 42, 0.08); color: inherit;
+  }
+  .dr-store-chip.active .cnt { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+  .dr-btn-save-branch {
+    margin-left: auto; border: 1px dashed #0284c7; background: #f0f9ff; color: #0369a1;
+    border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .dr-btn-save-branch:hover { background: #0284c7; color: #ffffff; border-style: solid; }
+  .bp-grid {
+    display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0;
+  }
+  .bp-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+    background: #ffffff; color: #1e293b; font-size: 12.2px; font-weight: 700;
+    cursor: pointer; transition: all 0.12s;
+  }
+  .bp-chip:hover { border-color: #0284c7; background: #f0f9ff; }
+  .bp-chip.selected { border-color: #0284c7; background: #0284c7; color: #ffffff; }
 
   #imgZoomLightboxBackdrop {
     position: fixed; inset: 0; z-index: 99500;
@@ -2654,7 +2707,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.4</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.5</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3203,12 +3256,18 @@
           <div class="dr-actions">
             <select id="drPeriodSelect" class="sf-select" onchange="onDrPeriodChange()" title="Preset cepat rentang tanggal">
               <option value="ALL">Semua Riwayat Terekam</option>
+              <option value="SHIFT_1600_0745">🌙 Shift 16 Jam (16:00 Kemarin – 07:45 Hari Ini)</option>
               <option value="TODAY">Hari Ini</option>
               <option value="SHIFT_0745">Siklus 07:45 (Kemarin 07:45 – Hari Ini)</option>
               <option value="YESTERDAY">Kemarin</option>
               <option value="CUSTOM">📅 Rentang Manual (Tanggal &amp; Jam)</option>
             </select>
-            <select id="drStoreFilter" class="sf-select" onchange="renderDailyReport()" title="Hanya menampilkan toko yang sudah dibaca/dibalas AI">
+            <div class="dr-plat-seg" title="Filter platform laporan (Shopee saja, Tokped/TT saja, atau semua)">
+              <button type="button" id="drPlatAll" class="dr-pf-btn active" onclick="setDailyReportPlatformFilter('ALL')">Semua</button>
+              <button type="button" id="drPlatShopee" class="dr-pf-btn shopee" onclick="setDailyReportPlatformFilter('SHOPEE')">Shopee</button>
+              <button type="button" id="drPlatTiktok" class="dr-pf-btn tiktok" onclick="setDailyReportPlatformFilter('TIKTOK')">Tokped/TT</button>
+            </div>
+            <select id="drStoreFilter" class="sf-select" onchange="onDrStoreSelectChange()" title="Pilih 1 toko cepat (atau klik chip di bawah untuk pilih banyak toko)">
               <option value="ALL">Semua Toko (0)</option>
             </select>
             <select id="drTypeFilter" class="sf-select" onchange="renderDailyReport()" title="Filter tipe status / kategori AI">
@@ -3233,8 +3292,9 @@
             <span id="drSyncStatusText">☁️ Sync Tim (Laptop A → CS B–H): Siap</span>
           </div>
           <div class="dr-sync-right">
-            <button type="button" id="drBtnSyncPush" class="dr-btn-sync-push" onclick="publishDailyReportToTeam(true)" title="Kirim teks &amp; daftar report saat ini ke semua CS (Laptop B–H)">☁️ Bagikan ke CS</button>
-            <button type="button" id="drBtnSyncPull" class="dr-btn-sync-pull" onclick="pullTeamDailyReport(true)" title="Ambil laporan terbaru yang dibagikan dari Laptop A">🔄 Ambil Report</button>
+            <button type="button" id="drBtnSyncPush" class="dr-btn-sync-push" onclick="triggerShortcutUploadFilteredReport()" title="Kirim hasil report TERFILTER saat ini ke GitHub (Shortcut: Ctrl+Shift+U+L)">☁️ Bagikan Terfilter (Ctrl+Shift+U+L)</button>
+            <button type="button" id="drBtnSyncPull" class="dr-btn-sync-pull" onclick="triggerShortcutDownloadTeamReport()" title="Download laporan terbaru dari GitHub &amp; tampilkan cabang laptop ini (Shortcut: Ctrl+Shift+D+L)">🔄 Ambil Report (Ctrl+Shift+D+L)</button>
+            <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="openBranchPickerModal(false)" title="Pilih cabang yang ingin ditampilkan pada laptop ini">🏢 Pilih Cabang</button>
             <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="openReportSyncModal()" title="Pengaturan Sync Report Tim (GitHub Cloud / Folder Bersama)">⚙ Sync Tim</button>
           </div>
         </div>
@@ -3248,9 +3308,12 @@
           <input type="time" id="drStartTime" value="00:00" onchange="onDrManualDateTimeInput()">
           <span>s/d</span>
           <input type="time" id="drEndTime" value="23:59" onchange="onDrManualDateTimeInput()">
+          <button type="button" class="sa-btn-sec" style="border-color:#fdba74; background:#fff; color:#9a3412; font-weight:700;" onclick="applyShift1600To0745Filter()" title="Filter otomatis 16 jam ke belakang (16:00 Kemarin s/d 07:45 Hari Ini)">🌙 16:00–07:45</button>
           <button class="dr-btn-primary" onclick="renderDailyReport()">🔍 Tarik Report</button>
           <button class="sa-btn-sec" onclick="resetDailyReportFilters()">Reset Filter</button>
         </div>
+
+        <div id="drMultiStoreBar" class="dr-multistore-bar"></div>
 
         <div class="dr-summary-grid">
           <div class="dr-stat-card">
@@ -3411,7 +3474,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.4</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.5</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3422,7 +3485,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.4 → Terbaru: v2.10.4</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.5 → Terbaru: v2.10.5</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3523,7 +3586,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.4</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.5</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3714,6 +3777,18 @@
         <label for="rsSharedPathInput">Path File Folder Bersama (Opsional — untuk mode Folder / Keduanya)</label>
         <input type="text" id="rsSharedPathInput" placeholder="contoh: G:\My Drive\shared_daily_report.json atau \\SERVER\Share\report.json">
       </div>
+      <div class="gh-field">
+        <label for="rsDefaultBranchesInput">Cabang Default Laptop Ini (untuk CS saat Ctrl+Shift+D+L)</label>
+        <div style="display:grid; grid-template-columns:1.4fr 0.9fr; gap:6px;">
+          <input type="text" id="rsDefaultBranchesInput" placeholder="contoh: CSB atau BOS, CSJ (kosong = pilih manual)">
+          <select id="rsDefaultPlatformSelect" class="sf-select" style="width:100%;">
+            <option value="ALL">Semua Platform</option>
+            <option value="SHOPEE">Shopee Saja</option>
+            <option value="TIKTOK">Tokped/TT Saja</option>
+          </select>
+        </div>
+        <span class="gh-hint">Pisahkan koma jika lebih dari 1 cabang (mis. <b>CSB, CST</b>). Saat CS tekan <b>Ctrl+Shift+D+L</b>, laporan otomatis diunduh dari GitHub &amp; langsung difilter ke cabang ini.</span>
+      </div>
       <label class="gh-check-row">
         <input type="checkbox" id="rsAutoPublishCheck" checked>
         <span>Laptop A: Otomatis kirim ke CS saat Rekap 07:45 &amp; ✨ Generate Laporan</span>
@@ -3728,6 +3803,43 @@
       <div style="display:flex; gap:8px;">
         <button type="button" class="sa-btn-sec" onclick="closeReportSyncModal()">Batal</button>
         <button type="button" class="dr-btn-primary" onclick="saveReportSyncModal()">💾 Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="branchPickModalBackdrop" onclick="if(event.target===this) closeBranchPickerModal()">
+  <div class="gh-modal" style="max-width:480px;">
+    <div class="gh-modal-head">
+      <span class="gh-modal-title">🏢 Pilih Cabang Report untuk Laptop Ini</span>
+      <button class="sa-btn-sec" style="padding:2px 8px; font-size:11.5px;" onclick="closeBranchPickerModal()">✕</button>
+    </div>
+    <div class="gh-modal-body" style="max-height:70vh; overflow-y:auto;">
+      <div id="bpSubtitle" style="font-size:11.8px; color:#475569; line-height:1.45;">
+        Pilih satu atau beberapa cabang yang ingin ditampilkan di Report Harian (bisa pilih Shopee saja, Tokped/TT saja, atau keduanya).
+      </div>
+      <div class="gh-field">
+        <label>Platform</label>
+        <div class="dr-plat-seg" style="width:fit-content;">
+          <button type="button" id="bpPlatAll" class="dr-pf-btn active" onclick="setBpModalPlatform('ALL')">Semua Platform</button>
+          <button type="button" id="bpPlatShopee" class="dr-pf-btn shopee" onclick="setBpModalPlatform('SHOPEE')">Shopee Saja</button>
+          <button type="button" id="bpPlatTiktok" class="dr-pf-btn tiktok" onclick="setBpModalPlatform('TIKTOK')">Tokped/TT Saja</button>
+        </div>
+      </div>
+      <div class="gh-field">
+        <label>Pilih Cabang (klik untuk pilih/batal — kosong = Semua Cabang)</label>
+        <div id="bpBranchGrid" class="bp-grid"></div>
+      </div>
+      <label class="gh-check-row">
+        <input type="checkbox" id="bpSaveDefaultCheck" checked>
+        <span>Simpan sebagai cabang default laptop ini (otomatis terpakai setiap tekan <b>Ctrl+Shift+D+L</b>)</span>
+      </label>
+    </div>
+    <div class="gh-modal-foot" style="justify-content:space-between;">
+      <button type="button" class="sa-btn-sec" onclick="clearBpModalSelection()">Tampilkan Semua Cabang</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="sa-btn-sec" onclick="closeBranchPickerModal()">Batal</button>
+        <button type="button" class="dr-btn-primary" onclick="applyBranchPickerModal()">✅ Terapkan Cabang</button>
       </div>
     </div>
   </div>
@@ -5236,6 +5348,8 @@
           closeStockAccuratePopup();
         } else if (document.getElementById('orderDetailModalBackdrop')?.classList.contains('show')) {
           closeOrderDetailModal();
+        } else if (document.getElementById('branchPickModalBackdrop')?.classList.contains('show')) {
+          closeBranchPickerModal();
         } else if (document.getElementById('reportSyncModalBackdrop')?.classList.contains('show')) {
           closeReportSyncModal();
         } else if (_roFloatWindows.size > 0) {
@@ -13427,22 +13541,126 @@
     renderDailyReport();
   }
 
-  // Filter C: Dropdown toko HANYA berisi toko yang sudah pernah dibaca/dibalas AI (menghitung pembeli unik per toko)
-  function populateDailyReportStoreFilter() {
+  // v2.10.5: State filter Platform (ALL / SHOPEE / TIKTOK) & Multi-Pilih Toko di Report Harian
+  let drPlatformFilter = 'ALL';
+  let drSelectedStores = new Set();
+
+  function setDailyReportPlatformFilter(mode) {
+    drPlatformFilter = mode || 'ALL';
+    document.getElementById('drPlatAll')?.classList.toggle('active', drPlatformFilter === 'ALL');
+    document.getElementById('drPlatShopee')?.classList.toggle('active', drPlatformFilter === 'SHOPEE');
+    document.getElementById('drPlatTiktok')?.classList.toggle('active', drPlatformFilter === 'TIKTOK');
+
+    // Bersihkan pilihan toko yang tidak sesuai platform baru
+    if (drPlatformFilter === 'SHOPEE') {
+      Array.from(drSelectedStores).forEach((code) => { if (isTikTokStore(code)) drSelectedStores.delete(code); });
+    } else if (drPlatformFilter === 'TIKTOK') {
+      Array.from(drSelectedStores).forEach((code) => { if (!isTikTokStore(code)) drSelectedStores.delete(code); });
+    }
+    renderDailyReport();
+  }
+
+  function onDrStoreSelectChange() {
     const sel = document.getElementById('drStoreFilter');
     if (!sel) return;
-    const prevVal = sel.value || 'ALL';
+    const val = sel.value || 'ALL';
+    if (val === 'ALL') {
+      drSelectedStores.clear();
+    } else if (val !== '__MULTI__') {
+      drSelectedStores = new Set([val]);
+    }
+    renderDailyReport();
+  }
+
+  function toggleDailyReportStoreChip(code) {
+    if (!code || code === 'ALL') {
+      drSelectedStores.clear();
+    } else if (drSelectedStores.has(code)) {
+      drSelectedStores.delete(code);
+    } else {
+      drSelectedStores.add(code);
+    }
+    renderDailyReport();
+  }
+
+  // v2.10.5 FIX: Hitung jumlah toko & pembeli DINAMIS mengikuti filter rentang waktu, tipe, dan platform saat ini!
+  function populateDailyReportStoreFilter() {
+    const sel = document.getElementById('drStoreFilter');
+    const bar = document.getElementById('drMultiStoreBar');
+    const baseItems = typeof getDailyReportBaseFilteredItems === 'function'
+      ? getDailyReportBaseFilteredItems(null, true)
+      : aiReportLogs;
+
     const buyerSets = {};
-    aiReportLogs.forEach((it) => {
+    const allBuyersSet = new Set();
+    baseItems.forEach((it) => {
       if (!it.store) return;
       if (!buyerSets[it.store]) buyerSets[it.store] = new Set();
-      buyerSets[it.store].add(String(it.buyerName || '').trim().toLowerCase());
+      const bKey = String(it.buyerName || '').trim().toLowerCase();
+      buyerSets[it.store].add(bKey);
+      allBuyersSet.add(`${it.store}::${bKey}`);
     });
-    const usedStores = Object.keys(buyerSets).sort();
-    sel.innerHTML = `<option value="ALL">Semua Toko (${usedStores.length})</option>` +
-      usedStores.map((code) => `<option value="${esc(code)}">${esc(getReportStoreFullLabel(code))} (${buyerSets[code].size})</option>`).join('');
-    if (prevVal !== 'ALL' && usedStores.includes(prevVal)) sel.value = prevVal;
-    else sel.value = 'ALL';
+
+    // Sertakan toko yang sedang dipilih user walau di rentang waktu ini jumlahnya 0 agar user tetap bisa lihat/uncheck
+    const storeUnion = new Set(Object.keys(buyerSets));
+    drSelectedStores.forEach((c) => {
+      if (drPlatformFilter === 'SHOPEE' && isTikTokStore(c)) return;
+      if (drPlatformFilter === 'TIKTOK' && !isTikTokStore(c)) return;
+      storeUnion.add(c);
+    });
+
+    const usedStores = Array.from(storeUnion).sort((a, b) => {
+      const ca = buyerSets[a]?.size || 0;
+      const cb = buyerSets[b]?.size || 0;
+      if (cb !== ca) return cb - ca;
+      return getReportStoreFullLabel(a).localeCompare(getReportStoreFullLabel(b));
+    });
+
+    const platTag = drPlatformFilter === 'SHOPEE' ? 'Toko Shopee' : (drPlatformFilter === 'TIKTOK' ? 'Toko Tokped/TT' : 'Toko');
+    const allLabel = `Semua ${platTag} (${Object.keys(buyerSets).length} toko • ${allBuyersSet.size})`;
+
+    if (sel) {
+      let optsHtml = `<option value="ALL">${esc(allLabel)}</option>`;
+      if (drSelectedStores.size > 1) {
+        optsHtml += `<option value="__MULTI__">Dipilih (${drSelectedStores.size} toko)</option>`;
+      }
+      optsHtml += usedStores.map((code) => {
+        const cnt = buyerSets[code]?.size || 0;
+        return `<option value="${esc(code)}">${esc(getReportStoreFullLabel(code))} (${cnt})</option>`;
+      }).join('');
+      sel.innerHTML = optsHtml;
+
+      if (drSelectedStores.size === 0) sel.value = 'ALL';
+      else if (drSelectedStores.size === 1) {
+        const only = Array.from(drSelectedStores)[0];
+        sel.value = usedStores.includes(only) ? only : 'ALL';
+      } else {
+        sel.value = '__MULTI__';
+      }
+    }
+
+    if (bar) {
+      const allActive = drSelectedStores.size === 0;
+      const chipsHtml = usedStores.map((code) => {
+        const cnt = buyerSets[code]?.size || 0;
+        const isTT = isTikTokStore(code);
+        const active = drSelectedStores.has(code);
+        return `<button type="button" class="dr-store-chip ${isTT ? 'tiktok' : 'shopee'} ${active ? 'active' : ''}" onclick="toggleDailyReportStoreChip('${esc(code)}')" title="Klik untuk pilih/batal ${esc(getReportStoreFullLabel(code))}">
+          <img src="${getPlatformLogo(code)}" alt="">
+          <span>${esc(getStoreDisplayCode(code))}</span>
+          <span class="cnt">${cnt}</span>
+        </button>`;
+      }).join('');
+
+      bar.innerHTML = `
+        <span class="dr-ms-lbl">🏪 Pilih Toko:</span>
+        <button type="button" class="dr-store-chip ${allActive ? 'active' : ''}" onclick="toggleDailyReportStoreChip('ALL')" title="Tampilkan semua toko sesuai filter waktu &amp; platform">
+          <span>Semua</span><span class="cnt">${allBuyersSet.size}</span>
+        </button>
+        ${chipsHtml || '<span style="color:#94a3b8; font-size:11.2px;">(tidak ada toko pada rentang waktu / platform ini)</span>'}
+        <button type="button" class="dr-btn-save-branch" onclick="saveCurrentReportSelectionAsDefaultBranch()" title="Simpan pilihan toko &amp; platform saat ini sebagai default laptop ini (otomatis terpakai saat tekan Ctrl+Shift+D+L)">⭐ Jadikan Default Laptop Ini</button>
+      `;
+    }
   }
 
   function recordAiDailyReportEntry({ store, buyerName, avatar, rawStatus, category, buyerMsg, aiReply, summary }) {
@@ -13757,6 +13975,27 @@
     return { startMs: start.getTime(), endMs: end.getTime() };
   }
 
+  function getShift1600To0745Window(refDate = new Date()) {
+    const end = new Date(refDate);
+    end.setHours(7, 45, 59, 999);
+    const start = new Date(refDate);
+    start.setDate(start.getDate() - 1);
+    start.setHours(16, 0, 0, 0);
+    return {
+      startMs: start.getTime(),
+      endMs: end.getTime(),
+      startDateStr: getLocalDateKey(start),
+      endDateStr: getLocalDateKey(end)
+    };
+  }
+
+  function applyShift1600To0745Filter() {
+    const pSel = document.getElementById('drPeriodSelect');
+    if (pSel) pSel.value = 'SHIFT_1600_0745';
+    onDrPeriodChange();
+    showToast('🌙 Filter Shift 16 Jam aktif: 16:00 Kemarin s/d 07:45 Hari Ini.');
+  }
+
   function onDrManualDateTimeInput() {
     const pSel = document.getElementById('drPeriodSelect');
     if (pSel) pSel.value = 'CUSTOM';
@@ -13778,6 +14017,11 @@
     if (eTime) eTime.value = '23:59';
     if (stSel) stSel.value = 'ALL';
     if (tpSel) tpSel.value = 'ALL';
+    drPlatformFilter = 'ALL';
+    drSelectedStores.clear();
+    document.getElementById('drPlatAll')?.classList.add('active');
+    document.getElementById('drPlatShopee')?.classList.remove('active');
+    document.getElementById('drPlatTiktok')?.classList.remove('active');
     renderDailyReport();
   }
 
@@ -13797,6 +14041,12 @@
       if (eDate) eDate.value = '';
       if (sTime) sTime.value = '00:00';
       if (eTime) eTime.value = '23:59';
+    } else if (period === 'SHIFT_1600_0745') {
+      const w16 = getShift1600To0745Window(now);
+      if (sDate) sDate.value = w16.startDateStr;
+      if (eDate) eDate.value = w16.endDateStr;
+      if (sTime) sTime.value = '16:00';
+      if (eTime) eTime.value = '07:45';
     } else if (period === 'TODAY') {
       if (sDate) sDate.value = todayStr;
       if (eDate) eDate.value = todayStr;
@@ -13819,9 +14069,9 @@
     renderDailyReport();
   }
 
-  function getFilteredReportItems(forcePeriod = null) {
+  // Filter dasar (Waktu/Periode + Tipe + Platform) TANPA filter toko — dipakai untuk menghitung angka dinamis per toko!
+  function getDailyReportBaseFilteredItems(forcePeriod = null, includePlatform = true) {
     const period = forcePeriod || document.getElementById('drPeriodSelect')?.value || 'ALL';
-    const storeF = document.getElementById('drStoreFilter')?.value || 'ALL';
     const typeF = document.getElementById('drTypeFilter')?.value || 'ALL';
     const sDate = document.getElementById('drStartDate')?.value || '';
     const eDate = document.getElementById('drEndDate')?.value || '';
@@ -13832,6 +14082,7 @@
     const startToday = new Date(now); startToday.setHours(0, 0, 0, 0);
     const startYesterday = new Date(startToday); startYesterday.setDate(startYesterday.getDate() - 1);
     const shiftWin = getShift0745Window(now);
+    const shift16Win = getShift1600To0745Window(now);
 
     const parseHM = (hmStr, defMin) => {
       const m = String(hmStr || '').match(/^(\d{1,2}):(\d{2})/);
@@ -13841,15 +14092,20 @@
     const endMinOfDay = parseHM(eTime, 1439);
 
     return aiReportLogs.filter((it) => {
-      if (storeF !== 'ALL' && it.store !== storeF) return false;
+      if (includePlatform && drPlatformFilter === 'SHOPEE' && isTikTokStore(it.store)) return false;
+      if (includePlatform && drPlatformFilter === 'TIKTOK' && !isTikTokStore(it.store)) return false;
 
       if (typeF === 'CAT_REPLIED' && it.category !== 'REPLIED') return false;
       else if (typeF === 'CAT_READ_ONLY' && it.category !== 'READ_ONLY') return false;
       else if (typeF === 'ERROR' && !['GAGAL_BACA', 'ERROR_API', 'DITAHAN_FILTER', 'GAGAL_KIRIM'].includes(it.type)) return false;
       else if (!['ALL', 'CAT_REPLIED', 'CAT_READ_ONLY', 'ERROR'].includes(typeF) && it.type !== typeF) return false;
 
-      if (forcePeriod === 'SHIFT_0745') return it.ts >= shiftWin.startMs && it.ts <= shiftWin.endMs;
-      if (period === 'SHIFT_0745') return it.ts >= shiftWin.startMs && it.ts <= shiftWin.endMs;
+      if (forcePeriod === 'SHIFT_1600_0745' || period === 'SHIFT_1600_0745') {
+        return it.ts >= shift16Win.startMs && it.ts <= shift16Win.endMs;
+      }
+      if (forcePeriod === 'SHIFT_0745' || period === 'SHIFT_0745') {
+        return it.ts >= shiftWin.startMs && it.ts <= shiftWin.endMs;
+      }
       if (period === 'TODAY') return it.ts >= startToday.getTime();
       if (period === 'YESTERDAY') return it.ts >= startYesterday.getTime() && it.ts < startToday.getTime();
 
@@ -13876,6 +14132,18 @@
       }
       return true;
     });
+  }
+
+  function getFilteredReportItems(forcePeriod = null) {
+    const base = getDailyReportBaseFilteredItems(forcePeriod, true);
+    if (drSelectedStores.size > 0) {
+      return base.filter((it) => drSelectedStores.has(it.store));
+    }
+    const storeF = document.getElementById('drStoreFilter')?.value || 'ALL';
+    if (storeF !== 'ALL' && storeF !== '__MULTI__') {
+      return base.filter((it) => it.store === storeF);
+    }
+    return base;
   }
 
   function buildDailyReportText(items) {
@@ -14062,7 +14330,8 @@
 
     const previewEl = document.getElementById('drTextPreview');
     if (previewEl && !drAiGenerating) {
-      if (items.length === 0 && typeof syncedTeamReport !== 'undefined' && syncedTeamReport && syncedTeamReport.summaryText) {
+      const noStoreOrPlatFilter = drSelectedStores.size === 0 && drPlatformFilter === 'ALL' && (document.getElementById('drPeriodSelect')?.value || 'ALL') === 'ALL';
+      if (items.length === 0 && noStoreOrPlatFilter && typeof syncedTeamReport !== 'undefined' && syncedTeamReport && syncedTeamReport.summaryText) {
         previewEl.value = syncedTeamReport.summaryText;
       } else {
         previewEl.value = buildDailyReportText(items);
@@ -14142,7 +14411,7 @@
 
   /* ===========================================================
      MODUL 7B: TEAM REPORT SYNC (LAPTOP A -> CS LAPTOP B, C, D, E, F, G, H)
-     Mendukung GitHub Cloud Sync (lintas WiFi/cabang) & Folder Bersama (LAN/Drive)
+     v2.10.5: Shortcut Ctrl+Shift+U+L (Upload Terfilter) & Ctrl+Shift+D+L (Download + Filter Cabang)
      =========================================================== */
   const STORAGE_REPORT_SYNC_CFG_KEY = 'CODESHOP_REPORT_SYNC_CFG_V1';
   const STORAGE_SYNCED_TEAM_REPORT_KEY = 'CODESHOP_SYNCED_TEAM_REPORT_V1';
@@ -14157,6 +14426,8 @@
     ghToken: '',
     ghFilePath: 'shared_daily_report.json',
     sharedFilePath: '',
+    defaultBranches: [],
+    defaultPlatform: 'ALL',
     autoPublish: true,
     autoPull: true,
     lastSyncAt: '',
@@ -14174,6 +14445,8 @@
         if (saved && typeof saved === 'object') cfg = { ...cfg, ...saved };
       } catch (_) {}
     }
+    if (!Array.isArray(cfg.defaultBranches)) cfg.defaultBranches = [];
+    if (!['ALL', 'SHOPEE', 'TIKTOK'].includes(cfg.defaultPlatform)) cfg.defaultPlatform = 'ALL';
     return cfg;
   })();
 
@@ -14207,6 +14480,175 @@
     if (reportSyncCfg.role === 'HOST') return true;
     if (reportSyncCfg.role === 'CLIENT') return false;
     return Boolean(aiUnlocked);
+  }
+
+  function parseBranchListInput(str) {
+    return Array.from(new Set(
+      String(str || '')
+        .split(/[,;\n]+/)
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean)
+    ));
+  }
+
+  function resolveBranchSelectionToStoreCodes(branchList, platformMode = 'ALL') {
+    const cleanBranches = Array.isArray(branchList) ? branchList.map((s) => String(s || '').trim().toUpperCase()).filter(Boolean) : [];
+    if (!cleanBranches.length) return [];
+
+    // Kumpulkan semua kode toko yang ada di log report maupun daftar toko aplikasi
+    const knownStores = new Set([...(stores || [])]);
+    (aiReportLogs || []).forEach((it) => { if (it && it.store) knownStores.add(it.store); });
+
+    const matched = new Set();
+    cleanBranches.forEach((entry) => {
+      if (entry.startsWith('TK_')) {
+        if (platformMode !== 'SHOPEE') matched.add(entry);
+      } else {
+        // Kode cabang (mis. CSB) -> otomatis mencakup Shopee & Tokped/TT sesuai filter platform
+        if (platformMode !== 'TIKTOK') matched.add(entry);
+        if (platformMode !== 'SHOPEE') {
+          const tkCode = `TK_${entry}`;
+          if (knownStores.has(tkCode) || platformMode === 'TIKTOK') matched.add(tkCode);
+          else matched.add(tkCode);
+        }
+      }
+    });
+
+    // Pastikan juga jika ada kode di knownStores yang base-nya sama persis
+    knownStores.forEach((st) => {
+      const up = String(st).toUpperCase();
+      const base = getStoreBaseCode(up);
+      if (cleanBranches.includes(up) || cleanBranches.includes(base)) {
+        if (platformMode === 'SHOPEE' && isTikTokStore(st)) return;
+        if (platformMode === 'TIKTOK' && !isTikTokStore(st)) return;
+        matched.add(st);
+      }
+    });
+
+    return Array.from(matched);
+  }
+
+  function applyBranchAndPlatformFilterToReport(branchList, platformMode = 'ALL') {
+    const plat = ['ALL', 'SHOPEE', 'TIKTOK'].includes(platformMode) ? platformMode : 'ALL';
+    drPlatformFilter = plat;
+    document.getElementById('drPlatAll')?.classList.toggle('active', drPlatformFilter === 'ALL');
+    document.getElementById('drPlatShopee')?.classList.toggle('active', drPlatformFilter === 'SHOPEE');
+    document.getElementById('drPlatTiktok')?.classList.toggle('active', drPlatformFilter === 'TIKTOK');
+
+    const resolvedStores = resolveBranchSelectionToStoreCodes(branchList, plat);
+    drSelectedStores = new Set(resolvedStores);
+    renderDailyReport();
+  }
+
+  function saveCurrentReportSelectionAsDefaultBranch() {
+    const picked = Array.from(drSelectedStores);
+    reportSyncCfg.defaultBranches = picked;
+    reportSyncCfg.defaultPlatform = drPlatformFilter || 'ALL';
+    saveReportSyncCfg();
+    renderTeamSyncStatusBar();
+    if (picked.length > 0) {
+      showToast(`⭐ Cabang default laptop ini disimpan: ${picked.map(getStoreLabel).join(', ')} (${drPlatformFilter}).`);
+    } else {
+      showToast(`⭐ Default laptop ini diatur ke: Semua Cabang (${drPlatformFilter}).`);
+    }
+  }
+
+  // ===== MODAL PILIH CABANG CEPAT (UNTUK LAPTOP CS B-H) =====
+  let _bpTempBranches = new Set();
+  let _bpTempPlatform = 'ALL';
+
+  function setBpModalPlatform(mode) {
+    _bpTempPlatform = mode || 'ALL';
+    document.getElementById('bpPlatAll')?.classList.toggle('active', _bpTempPlatform === 'ALL');
+    document.getElementById('bpPlatShopee')?.classList.toggle('active', _bpTempPlatform === 'SHOPEE');
+    document.getElementById('bpPlatTiktok')?.classList.toggle('active', _bpTempPlatform === 'TIKTOK');
+    renderBranchPickerGrid();
+  }
+
+  function toggleBpModalBranch(baseCode) {
+    if (_bpTempBranches.has(baseCode)) _bpTempBranches.delete(baseCode);
+    else _bpTempBranches.add(baseCode);
+    renderBranchPickerGrid();
+  }
+
+  function clearBpModalSelection() {
+    _bpTempBranches.clear();
+    renderBranchPickerGrid();
+  }
+
+  function renderBranchPickerGrid() {
+    const grid = document.getElementById('bpBranchGrid');
+    if (!grid) return;
+
+    // Hitung jumlah pembeli per kode cabang dari laporan yang sedang ada (mengikuti platform modal)
+    const countByBase = {};
+    const allBases = new Set();
+    (stores || []).forEach((st) => allBases.add(getStoreBaseCode(st).toUpperCase()));
+    (aiReportLogs || []).forEach((it) => {
+      if (!it || !it.store) return;
+      const base = getStoreBaseCode(it.store).toUpperCase();
+      allBases.add(base);
+      if (_bpTempPlatform === 'SHOPEE' && isTikTokStore(it.store)) return;
+      if (_bpTempPlatform === 'TIKTOK' && !isTikTokStore(it.store)) return;
+      if (!countByBase[base]) countByBase[base] = new Set();
+      countByBase[base].add(`${it.store}::${String(it.buyerName || '').trim().toLowerCase()}`);
+    });
+
+    const sortedBases = Array.from(allBases).sort((a, b) => {
+      const ca = countByBase[a]?.size || 0;
+      const cb = countByBase[b]?.size || 0;
+      if (cb !== ca) return cb - ca;
+      return a.localeCompare(b);
+    });
+
+    grid.innerHTML = sortedBases.map((base) => {
+      const cnt = countByBase[base]?.size || 0;
+      const selected = _bpTempBranches.has(base);
+      return `<button type="button" class="bp-chip ${selected ? 'selected' : ''}" onclick="toggleBpModalBranch('${esc(base)}')">
+        <span>${esc(base)}</span>
+        <span style="font-size:10.8px; opacity:0.85;">(${cnt})</span>
+      </button>`;
+    }).join('');
+  }
+
+  function openBranchPickerModal(fromDownload = false) {
+    _bpTempPlatform = reportSyncCfg.defaultPlatform || drPlatformFilter || 'ALL';
+    const initialList = (reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0)
+      ? reportSyncCfg.defaultBranches.map((c) => getStoreBaseCode(c).toUpperCase())
+      : Array.from(drSelectedStores).map((c) => getStoreBaseCode(c).toUpperCase());
+    _bpTempBranches = new Set(initialList);
+
+    const sub = document.getElementById('bpSubtitle');
+    if (sub) {
+      sub.innerHTML = fromDownload
+        ? '✅ Report terbaru dari GitHub sudah diunduh! Pilih <b>cabang milik laptop ini</b> agar langsung difilter (otomatis diingat untuk <b>Ctrl+Shift+D+L</b> berikutnya).'
+        : 'Pilih satu atau beberapa cabang yang ingin ditampilkan di Report Harian (bisa pilih Shopee saja, Tokped/TT saja, atau keduanya).';
+    }
+    const saveChk = document.getElementById('bpSaveDefaultCheck');
+    if (saveChk) saveChk.checked = true;
+
+    setBpModalPlatform(_bpTempPlatform);
+    document.getElementById('branchPickModalBackdrop')?.classList.add('show');
+  }
+
+  function closeBranchPickerModal() {
+    document.getElementById('branchPickModalBackdrop')?.classList.remove('show');
+  }
+
+  function applyBranchPickerModal() {
+    const pickedBases = Array.from(_bpTempBranches);
+    const saveAsDefault = Boolean(document.getElementById('bpSaveDefaultCheck')?.checked);
+    if (saveAsDefault) {
+      reportSyncCfg.defaultBranches = pickedBases;
+      reportSyncCfg.defaultPlatform = _bpTempPlatform;
+      saveReportSyncCfg();
+    }
+    closeBranchPickerModal();
+    applyBranchAndPlatformFilterToReport(pickedBases, _bpTempPlatform);
+    const shownCount = groupDailyReportByBuyer(getFilteredReportItems()).length;
+    showToast(pickedBases.length > 0
+      ? `🏢 Menampilkan cabang: ${pickedBases.join(', ')} (${_bpTempPlatform}) • ${shownCount} pembeli.`
+      : `🏢 Menampilkan semua cabang (${_bpTempPlatform}) • ${shownCount} pembeli.`);
   }
 
   function resolveEffectiveGhSyncTarget() {
@@ -14266,6 +14708,9 @@
 
     const roleLbl = isHost ? 'Laptop A (Pengirim)' : 'CS (Penerima)';
     const modeLbl = reportSyncCfg.mode === 'FOLDER' ? 'Folder Bersama' : (reportSyncCfg.mode === 'BOTH' ? 'GitHub + Folder' : 'GitHub Cloud');
+    const defBranchNote = (reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0)
+      ? ` • Cabang Default: ${reportSyncCfg.defaultBranches.join(', ')}`
+      : '';
 
     bar.classList.remove('synced', 'err');
     if (reportSyncCfg.lastSyncError) {
@@ -14274,12 +14719,13 @@
     } else if (syncedTeamReport && syncedTeamReport.publishedAt) {
       bar.classList.add('synced');
       const buyersCnt = syncedTeamReport.totalBuyers ?? (Array.isArray(syncedTeamReport.logs) ? groupDailyReportByBuyer(syncedTeamReport.logs).length : 0);
-      txt.innerText = `☁️ [${roleLbl}] Report Tim dari ${syncedTeamReport.senderName || 'Laptop A'} • Update: ${syncedTeamReport.publishedAt} (${buyersCnt} pembeli)`;
+      const rngNote = syncedTeamReport.filterLabel ? ` • Filter: ${syncedTeamReport.filterLabel}` : '';
+      txt.innerText = `☁️ [${roleLbl}] Report Tim dari ${syncedTeamReport.senderName || 'Laptop A'} • ${syncedTeamReport.publishedAt} (${buyersCnt} pembeli${rngNote})${defBranchNote}`;
     } else if (reportSyncCfg.lastSyncAt) {
       bar.classList.add('synced');
-      txt.innerText = `☁️ [${roleLbl} • ${modeLbl}] Terakhir sinkron: ${reportSyncCfg.lastSyncAt} (${reportSyncCfg.lastSyncSource || 'OK'})`;
+      txt.innerText = `☁️ [${roleLbl} • ${modeLbl}] Terakhir sinkron: ${reportSyncCfg.lastSyncAt} (${reportSyncCfg.lastSyncSource || 'OK'})${defBranchNote}`;
     } else {
-      txt.innerText = `☁️ Sync Tim [${roleLbl} • ${modeLbl}]: ${isHost ? 'Klik "Bagikan ke CS" atau otomatis saat Rekap 07:45' : 'Otomatis ambil report terbaru dari Laptop A tiap 5 menit'}`;
+      txt.innerText = `☁️ Sync Tim [${roleLbl} • ${modeLbl}]: ${isHost ? 'Ctrl+Shift+U+L untuk kirim report terfilter ke GitHub' : 'Ctrl+Shift+D+L untuk unduh report cabang ini dari GitHub'}${defBranchNote}`;
     }
   }
 
@@ -14292,6 +14738,8 @@
     document.getElementById('rsGhBranchInput').value = reportSyncCfg.ghBranch || '';
     document.getElementById('rsGhTokenInput').value = reportSyncCfg.ghToken || '';
     document.getElementById('rsSharedPathInput').value = reportSyncCfg.sharedFilePath || '';
+    document.getElementById('rsDefaultBranchesInput').value = (reportSyncCfg.defaultBranches || []).join(', ');
+    document.getElementById('rsDefaultPlatformSelect').value = reportSyncCfg.defaultPlatform || 'ALL';
     document.getElementById('rsAutoPublishCheck').checked = reportSyncCfg.autoPublish !== false;
     document.getElementById('rsAutoPullCheck').checked = reportSyncCfg.autoPull !== false;
     document.getElementById('reportSyncModalBackdrop')?.classList.add('show');
@@ -14310,6 +14758,8 @@
     reportSyncCfg.ghBranch = (document.getElementById('rsGhBranchInput').value || '').trim();
     reportSyncCfg.ghToken = (document.getElementById('rsGhTokenInput').value || '').trim();
     reportSyncCfg.sharedFilePath = (document.getElementById('rsSharedPathInput').value || '').trim();
+    reportSyncCfg.defaultBranches = parseBranchListInput(document.getElementById('rsDefaultBranchesInput').value);
+    reportSyncCfg.defaultPlatform = document.getElementById('rsDefaultPlatformSelect').value || 'ALL';
     reportSyncCfg.autoPublish = Boolean(document.getElementById('rsAutoPublishCheck').checked);
     reportSyncCfg.autoPull = Boolean(document.getElementById('rsAutoPullCheck').checked);
     reportSyncCfg.lastSyncError = '';
@@ -14319,37 +14769,76 @@
     showToast('Pengaturan Sync Report Tim berhasil disimpan.');
   }
 
-  function buildSharedReportPayload(customSummaryText = null) {
+  function describeCurrentReportFilter() {
+    const period = document.getElementById('drPeriodSelect')?.value || 'ALL';
+    const sDate = document.getElementById('drStartDate')?.value || '';
+    const eDate = document.getElementById('drEndDate')?.value || '';
+    const sTime = document.getElementById('drStartTime')?.value || '00:00';
+    const eTime = document.getElementById('drEndTime')?.value || '23:59';
+    let timeLbl = 'Semua Waktu';
+    if (period === 'SHIFT_1600_0745') timeLbl = 'Shift 16:00–07:45';
+    else if (period === 'SHIFT_0745') timeLbl = 'Siklus 07:45';
+    else if (period === 'TODAY') timeLbl = 'Hari Ini';
+    else if (period === 'YESTERDAY') timeLbl = 'Kemarin';
+    else if (period === 'CUSTOM') timeLbl = `${sDate || '?'} ${sTime} s/d ${eDate || '?'} ${eTime}`;
+    const platLbl = drPlatformFilter === 'SHOPEE' ? 'Shopee' : (drPlatformFilter === 'TIKTOK' ? 'Tokped/TT' : 'Semua Platform');
+    const stLbl = drSelectedStores.size > 0 ? Array.from(drSelectedStores).map(getStoreLabel).join(', ') : 'Semua Toko';
+    return `${timeLbl} | ${platLbl} | ${stLbl}`;
+  }
+
+  function buildSharedReportPayload(customSummaryText = null, opts = {}) {
     const now = new Date();
+    const forceFiltered = Boolean(opts && opts.forceFiltered);
     const items = getFilteredReportItems();
-    const groups = groupDailyReportByBuyer(items);
-    const summaryText = customSummaryText || document.getElementById('drTextPreview')?.value || buildDailyReportText(items);
-    const logsToShare = (items.length > 0 ? items : aiReportLogs).slice(0, 350).map((it) => ({
+    const sourceItems = forceFiltered ? items : (items.length > 0 ? items : aiReportLogs);
+    const groups = groupDailyReportByBuyer(sourceItems);
+    const summaryText = customSummaryText || (forceFiltered ? buildDailyReportText(sourceItems) : (document.getElementById('drTextPreview')?.value || buildDailyReportText(sourceItems)));
+    const logsToShare = sourceItems.slice(0, 500).map((it) => ({
       ...it,
       avatar: ''
     }));
+
+    const relevantGroupKeys = new Set(groups.map((g) => g.groupKey));
+    const filteredSummaries = {};
+    Object.entries(aiDailyGroupSummaries || {}).forEach(([k, v]) => {
+      if (relevantGroupKeys.has(k) && v && v.summary) filteredSummaries[k] = v;
+    });
+
     return {
-      version: 1,
+      version: 2,
+      filteredOnly: forceFiltered,
+      filterLabel: describeCurrentReportFilter(),
       publishedTs: now.getTime(),
       publishedDateKey: getLocalDateKey(now),
       publishedAt: `${getLocalDateKey(now)} ${getLocalTimeHMS(now)} WIB`,
       senderName: reportSyncCfg.senderName || 'Laptop A (AI Host)',
-      totalBuyers: groups.length || groupDailyReportByBuyer(logsToShare).length,
+      totalBuyers: groups.length,
       totalInteractions: logsToShare.length,
       summaryText,
-      groupSummaries: aiDailyGroupSummaries,
+      groupSummaries: filteredSummaries,
       logs: logsToShare
     };
   }
 
-  async function publishDailyReportToTeam(manual = true, customSummaryText = null) {
+  async function publishDailyReportToTeam(manual = true, customSummaryText = null, opts = {}) {
     if (_reportSyncBusy) return false;
+    const forceFiltered = Boolean(opts && opts.forceFiltered);
+    const sourceTag = opts?.sourceTag || 'Sync Tim';
+
+    if (forceFiltered) {
+      const filteredNow = getFilteredReportItems();
+      if (filteredNow.length === 0) {
+        if (manual) showToast(`⚠️ [${sourceTag}] Tidak ada data laporan pada filter saat ini untuk dikirim ke GitHub.`);
+        return false;
+      }
+    }
+
     _reportSyncBusy = true;
     const pushBtn = document.getElementById('drBtnSyncPush');
     if (pushBtn) { pushBtn.disabled = true; pushBtn.innerText = '⏳ Mengirim...'; }
 
     try {
-      const payload = buildSharedReportPayload(customSummaryText);
+      const payload = buildSharedReportPayload(customSummaryText, opts);
       const mode = reportSyncCfg.mode || 'GITHUB';
       const sentVia = [];
 
@@ -14385,7 +14874,7 @@
 
         const contentB64 = Buffer.from(JSON.stringify(payload, null, 2), 'utf8').toString('base64');
         const putBody = {
-          message: `Sync Report Harian AI (${payload.publishedAt})`,
+          message: `Sync Report Harian AI (${payload.publishedAt} • ${payload.totalBuyers} pembeli)`,
           content: contentB64,
           branch: gh.branch
         };
@@ -14407,41 +14896,50 @@
       reportSyncCfg.lastSyncError = '';
       saveReportSyncCfg();
       renderTeamSyncStatusBar();
-      addAiLog(`☁️ [Sync Tim] Report Harian (${payload.totalBuyers} pembeli) berhasil dibagikan ke CS via ${sentVia.join(' + ')}.`, 'ok');
-      if (manual) showToast(`☁️ Report berhasil dibagikan ke CS (${sentVia.join(' + ')})!`);
+      addAiLog(`☁️ [${sourceTag}] Report Terfilter (${payload.totalBuyers} pembeli / ${payload.totalInteractions} interaksi) berhasil dikirim via ${sentVia.join(' + ')}.`, 'ok');
+      if (manual) showToast(`✅ [${sourceTag}] Report terfilter (${payload.totalBuyers} pembeli) terkirim ke ${sentVia.join(' + ')}!`);
       return true;
     } catch (err) {
       const msg = err?.message || String(err);
       reportSyncCfg.lastSyncError = msg;
       saveReportSyncCfg();
       renderTeamSyncStatusBar();
-      if (manual) showToast(`❌ Gagal bagikan report: ${msg}`);
+      if (manual) showToast(`❌ [${sourceTag}] Gagal kirim report: ${msg}`);
       return false;
     } finally {
       _reportSyncBusy = false;
-      if (pushBtn) { pushBtn.disabled = false; pushBtn.innerText = '☁️ Bagikan ke CS'; }
+      if (pushBtn) { pushBtn.disabled = false; pushBtn.innerText = '☁️ Bagikan Terfilter (Ctrl+Shift+U+L)'; }
     }
   }
 
-  function applyReceivedTeamReport(payload, sourceLabel) {
+  function applyReceivedTeamReport(payload, sourceLabel, opts = {}) {
     if (!payload || typeof payload !== 'object') return 0;
     let addedLogs = 0;
+    const isClient = !isThisLaptopReportHost();
+    const shouldReplace = Boolean(isClient && (opts.replaceTeamBatch || payload.filteredOnly));
 
-    if (Array.isArray(payload.logs) && payload.logs.length > 0) {
-      const existingIds = new Set(aiReportLogs.map((x) => x.id));
-      const newOnes = [];
-      payload.logs.forEach((it) => {
-        if (it && it.id && !existingIds.has(it.id)) {
-          existingIds.add(it.id);
-          newOnes.push(it);
-          addedLogs++;
-        }
-      });
-      if (newOnes.length > 0) {
-        aiReportLogs = [...newOnes, ...aiReportLogs]
-          .sort((a, b) => (b.ts || 0) - (a.ts || 0))
-          .slice(0, 1500);
+    if (Array.isArray(payload.logs)) {
+      if (shouldReplace) {
+        // Laptop CS: tampilkan persis batch laporan terbaru yang dikirim Laptop A (tanpa tercampur sisa hari sebelumnya)
+        aiReportLogs = payload.logs.slice(0, 1500).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        addedLogs = aiReportLogs.length;
         saveAiReportLogs();
+      } else if (payload.logs.length > 0) {
+        const existingIds = new Set(aiReportLogs.map((x) => x.id));
+        const newOnes = [];
+        payload.logs.forEach((it) => {
+          if (it && it.id && !existingIds.has(it.id)) {
+            existingIds.add(it.id);
+            newOnes.push(it);
+            addedLogs++;
+          }
+        });
+        if (newOnes.length > 0) {
+          aiReportLogs = [...newOnes, ...aiReportLogs]
+            .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+            .slice(0, 1500);
+          saveAiReportLogs();
+        }
       }
     }
 
@@ -14463,6 +14961,22 @@
     reportSyncCfg.lastSyncError = '';
     saveReportSyncCfg();
 
+    // Saat laptop CS menerima laporan terfilter dari Laptop A, pastikan periode di-reset ke ALL agar tidak terpotong ulang, lalu terapkan cabang default jika ada
+    if (opts.fromShortcut || shouldReplace) {
+      const pSel = document.getElementById('drPeriodSelect');
+      if (pSel) pSel.value = 'ALL';
+      const sDate = document.getElementById('drStartDate'); if (sDate) sDate.value = '';
+      const eDate = document.getElementById('drEndDate'); if (eDate) eDate.value = '';
+      const sTime = document.getElementById('drStartTime'); if (sTime) sTime.value = '00:00';
+      const eTime = document.getElementById('drEndTime'); if (eTime) eTime.value = '23:59';
+
+      if (reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0) {
+        applyBranchAndPlatformFilterToReport(reportSyncCfg.defaultBranches, reportSyncCfg.defaultPlatform || 'ALL');
+      } else if (reportSyncCfg.defaultPlatform && reportSyncCfg.defaultPlatform !== 'ALL') {
+        setDailyReportPlatformFilter(reportSyncCfg.defaultPlatform);
+      }
+    }
+
     if (activeTab === 'REPORT') renderDailyReport();
     else {
       populateDailyReportStoreFilter();
@@ -14472,11 +14986,11 @@
     return addedLogs;
   }
 
-  async function pullTeamDailyReport(manual = false) {
+  async function pullTeamDailyReport(manual = false, opts = {}) {
     if (_reportSyncBusy) return false;
     _reportSyncBusy = true;
     const pullBtn = document.getElementById('drBtnSyncPull');
-    if (pullBtn) { pullBtn.disabled = true; pullBtn.innerText = '⏳ Mengambil...'; }
+    if (pullBtn) { pullBtn.disabled = true; pullBtn.innerText = '⏳ Mengunduh...'; }
 
     try {
       const mode = reportSyncCfg.mode || 'GITHUB';
@@ -14532,9 +15046,23 @@
       }
 
       const prevTs = syncedTeamReport?.publishedTs || 0;
-      const addedLogs = applyReceivedTeamReport(payload, sourceLabel);
-      if (manual) {
-        showToast(`✅ Report Tim terbaru diambil (${payload.totalBuyers || 0} pembeli • ${payload.publishedAt || ''}).`);
+      const addedLogs = applyReceivedTeamReport(payload, sourceLabel, opts);
+
+      if (opts.fromShortcut) {
+        if (activeTab !== 'REPORT') switchTab('REPORT');
+        else renderDailyReport();
+
+        const hasDefBranches = Boolean(reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0);
+        if (hasDefBranches) {
+          const shownBuyers = groupDailyReportByBuyer(getFilteredReportItems()).length;
+          showToast(`✅ [Ctrl+Shift+D+L] Report diunduh (${payload.publishedAt || ''}) • Cabang ${reportSyncCfg.defaultBranches.join(', ')}: ${shownBuyers} pembeli.`);
+        } else {
+          showToast(`✅ [Ctrl+Shift+D+L] Report diunduh (${payload.totalBuyers || 0} pembeli) — pilih cabang laptop ini.`);
+          setTimeout(() => openBranchPickerModal(true), 120);
+        }
+      } else if (manual) {
+        const shownBuyers = groupDailyReportByBuyer(getFilteredReportItems()).length;
+        showToast(`✅ Report Tim terbaru diambil (${shownBuyers} pembeli tampil • ${payload.publishedAt || ''}).`);
       } else if ((payload.publishedTs || 0) > prevTs && addedLogs > 0) {
         showToast(`📋 Report Harian baru diterima dari ${payload.senderName || 'Laptop A'} (${payload.totalBuyers || 0} pembeli)!`);
       }
@@ -14550,8 +15078,24 @@
       return false;
     } finally {
       _reportSyncBusy = false;
-      if (pullBtn) { pullBtn.disabled = false; pullBtn.innerText = '🔄 Ambil Report'; }
+      if (pullBtn) { pullBtn.disabled = false; pullBtn.innerText = '🔄 Ambil Report (Ctrl+Shift+D+L)'; }
     }
+  }
+
+  async function triggerShortcutUploadFilteredReport() {
+    const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
+    if (items.length === 0) {
+      showToast('⚠️ [Ctrl+Shift+U+L] Tidak ada laporan pada filter saat ini untuk dikirim ke GitHub.');
+      return;
+    }
+    showToast(`⏳ [Ctrl+Shift+U+L] Mengirim ${groups.length} pembeli (${items.length} interaksi) terfilter ke GitHub...`);
+    await publishDailyReportToTeam(true, null, { forceFiltered: true, sourceTag: 'Ctrl+Shift+U+L' });
+  }
+
+  async function triggerShortcutDownloadTeamReport() {
+    showToast('⏳ [Ctrl+Shift+D+L] Mengunduh laporan terbaru dari GitHub...');
+    await pullTeamDailyReport(true, { fromShortcut: true, replaceTeamBatch: true });
   }
 
   function maybeAutoPublishTeamReport(summaryText = null) {
@@ -14562,19 +15106,19 @@
     const canGh = (mode === 'GITHUB' || mode === 'BOTH') && Boolean(gh.owner && gh.repo && gh.token);
     const canFolder = (mode === 'FOLDER' || mode === 'BOTH') && Boolean((reportSyncCfg.sharedFilePath || '').trim());
     if (!canGh && !canFolder) return;
-    publishDailyReportToTeam(false, summaryText);
+    publishDailyReportToTeam(false, summaryText, { forceFiltered: false, sourceTag: 'Auto-Sync' });
   }
 
   setTimeout(() => {
     if (reportSyncCfg.autoPull && !isThisLaptopReportHost()) {
-      pullTeamDailyReport(false);
+      pullTeamDailyReport(false, { replaceTeamBatch: true });
     } else {
       renderTeamSyncStatusBar();
     }
   }, 6000);
   setInterval(() => {
     if (reportSyncCfg.autoPull && !isThisLaptopReportHost()) {
-      pullTeamDailyReport(false);
+      pullTeamDailyReport(false, { replaceTeamBatch: true });
     }
   }, 5 * 60 * 1000);
 
@@ -15204,7 +15748,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.4', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.5', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -15641,12 +16185,21 @@
     };
   })();
 
-  // Shortcut: Ctrl + Shift + S + T (bersamaan atau S diikuti cepat T dalam 1.5 dtk)
+  // Shortcut Rahasia:
+  // - Ctrl + Shift + S + T : Mode Self-Test Diagnostik
+  // - Ctrl + Shift + A + I : Toggle Stealth AI Gemini
+  // - Ctrl + Shift + U + L : Upload Report Harian Terfilter ke GitHub
+  // - Ctrl + Shift + D + L : Download Report Harian dari GitHub & Tampilkan Cabang Laptop Ini
   const _stHeldCodes = new Set();
   let _stChordSAt = 0;
-  window.addEventListener('blur', () => { _stHeldCodes.clear(); _stChordSAt = 0; });
-  window.addEventListener('keyup', (e) => { _stHeldCodes.delete(e.code); });
   let _aiChordAAt = 0;
+  let _ulChordUAt = 0;
+  let _dlChordDAt = 0;
+  window.addEventListener('blur', () => {
+    _stHeldCodes.clear();
+    _stChordSAt = 0; _aiChordAAt = 0; _ulChordUAt = 0; _dlChordDAt = 0;
+  });
+  window.addEventListener('keyup', (e) => { _stHeldCodes.delete(e.code); });
   window.addEventListener('keydown', (e) => {
     if (e.code) _stHeldCodes.add(e.code);
     if (e.ctrlKey && e.shiftKey) {
@@ -15656,28 +16209,61 @@
       const isT = code === 'KeyT' || keyLow === 't';
       const isA = code === 'KeyA' || keyLow === 'a';
       const isI = code === 'KeyI' || keyLow === 'i';
+      const isU = code === 'KeyU' || keyLow === 'u';
+      const isD = code === 'KeyD' || keyLow === 'd';
+      const isL = code === 'KeyL' || keyLow === 'l';
+      const now = Date.now();
+
+      if (isU) {
+        _ulChordUAt = now;
+        if (_stHeldCodes.has('KeyL')) {
+          e.preventDefault(); e.stopPropagation(); _ulChordUAt = 0;
+          triggerShortcutUploadFilteredReport();
+        }
+        return;
+      }
+      if (isD) {
+        _dlChordDAt = now;
+        if (_stHeldCodes.has('KeyL')) {
+          e.preventDefault(); e.stopPropagation(); _dlChordDAt = 0;
+          triggerShortcutDownloadTeamReport();
+        }
+        return;
+      }
+      if (isL) {
+        if (_stHeldCodes.has('KeyU') || (now - _ulChordUAt <= 1500)) {
+          e.preventDefault(); e.stopPropagation(); _ulChordUAt = 0;
+          triggerShortcutUploadFilteredReport();
+          return;
+        }
+        if (_stHeldCodes.has('KeyD') || (now - _dlChordDAt <= 1500)) {
+          e.preventDefault(); e.stopPropagation(); _dlChordDAt = 0;
+          triggerShortcutDownloadTeamReport();
+          return;
+        }
+      }
       if (isA) {
-        _aiChordAAt = Date.now();
+        _aiChordAAt = now;
         if (_stHeldCodes.has('KeyI')) {
           e.preventDefault(); e.stopPropagation(); _aiChordAAt = 0;
           toggleStealthAiUnlock();
         }
         return;
       }
-      if (isI && (_stHeldCodes.has('KeyA') || (Date.now() - _aiChordAAt <= 1500))) {
+      if (isI && (_stHeldCodes.has('KeyA') || (now - _aiChordAAt <= 1500))) {
         e.preventDefault(); e.stopPropagation(); _aiChordAAt = 0;
         toggleStealthAiUnlock();
         return;
       }
       if (isS) {
-        _stChordSAt = Date.now();
+        _stChordSAt = now;
         if (_stHeldCodes.has('KeyT')) {
           e.preventDefault(); e.stopPropagation(); _stChordSAt = 0;
           runSelfTestMode(false);
         }
         return;
       }
-      if (isT && (_stHeldCodes.has('KeyS') || (Date.now() - _stChordSAt <= 1500))) {
+      if (isT && (_stHeldCodes.has('KeyS') || (now - _stChordSAt <= 1500))) {
         e.preventDefault(); e.stopPropagation(); _stChordSAt = 0;
         runSelfTestMode(false);
         return;
@@ -16792,7 +17378,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.4)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.5)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
