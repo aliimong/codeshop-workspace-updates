@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.3</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -391,12 +391,51 @@
   .ui-empty { text-align: center; color: var(--muted); padding: 36px 18px; font-size: 13px; line-height: 1.5; }
   .ui-empty button { margin-top: 10px; background: #111827; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; }
 
-  /* ===== STOCK ACCURATE (LOKAL) ===== */
-  #stockAccurateView {
-    position: absolute; inset: 0; z-index: 35; background: #ffffff;
-    display: none; flex-direction: column; min-height: 0; user-select: text;
-    overflow-y: auto; overflow-x: hidden;
+  /* ===== STOCK ACCURATE (LOKAL — POP-UP MODAL v2.10.4) ===== */
+  #stockAccurateBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9750;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
   }
+  #stockAccurateBackdrop.show { display: flex; }
+  #stockAccurateView {
+    position: relative;
+    width: 94vw;
+    max-width: 1320px;
+    height: 88vh;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    user-select: text;
+    overflow: hidden;
+  }
+  .sa-btn-close {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    width: 32px;
+    height: 30px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  .sa-btn-close:hover { background: #b91c1c; transform: scale(1.04); }
   .sa-top { flex-shrink: 0; background: #ffffff; border-bottom: 1px solid var(--border); padding: 12px 16px 10px; display: flex; flex-direction: column; gap: 9px; }
   .sa-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .sa-title-group { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -1809,15 +1848,36 @@
   .od-modal-btn:hover { background: #334155; }
   .od-modal-btn.close { background: #dc2626; border-color: #dc2626; color: #fff; }
   .od-modal-btn.close:hover { background: #b91c1c; }
+  .od-modal-status {
+    display: none;
+    padding: 6px 14px;
+    background: #eff6ff;
+    border-bottom: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    font-size: 11.8px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .od-modal-status.show { display: flex; }
+  .od-modal-status.err { background: #fef2f2; border-bottom-color: #fecaca; color: #b91c1c; }
   #odModalWebviewHost {
     flex: 1;
     min-height: 0;
     position: relative;
+    display: flex;
+    flex-direction: column;
     background: #f8fafc;
+    overflow: hidden;
   }
   #odModalWebviewHost webview {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    display: inline-flex;
     border: none;
   }
   .st-modal {
@@ -2448,6 +2508,52 @@
   .ro-empty-box {
     margin: auto; text-align: center; color: #64748b; font-size: 12.2px; line-height: 1.55; padding: 22px 14px;
   }
+  .ro-float-live-host {
+    flex: 1; min-height: 0; position: relative; display: none; flex-direction: column; background: #ffffff; overflow: hidden;
+  }
+  .ro-float-live-host.active { display: flex; }
+  .ro-float-live-host webview {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: inline-flex; border: none;
+  }
+  .ro-float-btn.live-on {
+    background: #0284c7; border-color: #0284c7; color: #ffffff;
+  }
+
+  /* ===== v2.10.4: TEAM REPORT SYNC BAR & MODAL ===== */
+  .dr-sync-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 6.5px 11px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    font-size: 11.6px;
+    color: #0369a1;
+  }
+  .dr-sync-bar.synced { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .dr-sync-bar.err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .dr-sync-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-weight: 600; }
+  .dr-sync-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dr-btn-sync-push {
+    border: 1px solid #0284c7; background: #0284c7; color: #fff;
+    padding: 4.5px 10px; border-radius: 6px; font-size: 11.4px; font-weight: 700; cursor: pointer;
+  }
+  .dr-btn-sync-push:hover:not(:disabled) { background: #0369a1; }
+  .dr-btn-sync-push:disabled { opacity: 0.6; cursor: wait; }
+  .dr-btn-sync-pull {
+    border: 1px solid #0f766e; background: #ffffff; color: #0f766e;
+    padding: 4.5px 10px; border-radius: 6px; font-size: 11.4px; font-weight: 700; cursor: pointer;
+  }
+  .dr-btn-sync-pull:hover:not(:disabled) { background: #0f766e; color: #fff; }
+  .dr-btn-sync-pull:disabled { opacity: 0.6; cursor: wait; }
+  #reportSyncModalBackdrop {
+    position: fixed; inset: 0; z-index: 9660; background: rgba(15, 23, 42, 0.55);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #reportSyncModalBackdrop.show { display: flex; }
 
   #imgZoomLightboxBackdrop {
     position: fixed; inset: 0; z-index: 99500;
@@ -2534,7 +2640,7 @@
       <span>Alat Lokal</span>
       <span style="font-size:10px; color:#94a3b8; font-weight:600; text-transform:none; letter-spacing:0;">Alt+5</span>
     </div>
-    <button id="btnStockLocal" class="local-tool-btn" onclick="switchTab('STOCK')" title="Buka Stock Accurate Lokal (Alt+5)">
+    <button id="btnStockLocal" class="local-tool-btn" onclick="toggleStockAccuratePopup()" title="Buka/Tutup Pop-up Stock Accurate Lokal (Alt+5)">
       <span class="lt-left"><span>📦</span><span>Stock Accurate</span></span>
       <span id="stockSkuBadge" class="lt-badge" style="display:none;">0</span>
     </button>
@@ -2548,7 +2654,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.3</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.4</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2889,82 +2995,6 @@
     </div>
 
 
-    <!-- ===== OVERLAY 4: STOCK ACCURATE (LOKAL) ===== -->
-    <div id="stockAccurateView">
-      <div id="saDropOverlay">Lepaskan file Excel (.xlsx / .csv) Accurate di sini untuk memuat stok</div>
-
-      <div class="sa-top">
-        <div class="sa-header-row">
-          <div class="sa-title-group">
-            <span class="sa-title">Stock Accurate (Lokal)</span>
-            <span id="saReportMeta" class="sa-meta-badge">Belum ada file Excel dimuat</span>
-          </div>
-          <div class="sa-upload-group">
-            <input type="file" id="saFileInput" accept=".xlsx,.csv" style="display:none;" onchange="handleStockFileInput(event)">
-            <button class="sa-btn-upload" onclick="document.getElementById('saFileInput').click()">📂 Upload Excel Accurate (.xlsx)</button>
-            <button class="sa-btn-sec" id="saBtnResetFilters" onclick="resetStockFilters()">Reset Filter</button>
-          </div>
-        </div>
-
-        <div class="sa-search-row">
-          <div class="sa-search-wrap">
-            <input type="text" id="saSearchInput" class="sa-search-input"
-              placeholder="Cari fleksibel: mis. 57x30, 57 x 30 coreless, cb160bt, zebra zd220..."
-              oninput="onStockSearchInput()">
-            <button id="saSearchClear" class="sa-search-clear" title="Hapus pencarian" onclick="clearStockSearch()">✕</button>
-          </div>
-
-          <div class="sa-status-pills">
-            <button class="sa-pill active" id="saPillAll" onclick="setStockStatusFilter('ALL')">Semua</button>
-            <button class="sa-pill" id="saPillInStock" onclick="setStockStatusFilter('IN_STOCK')">Ada Stok (&gt;0)</button>
-            <button class="sa-pill" id="saPillLow" onclick="setStockStatusFilter('LOW')">Menipis (1–5)</button>
-            <button class="sa-pill" id="saPillEmpty" onclick="setStockStatusFilter('EMPTY')">Kosong (0)</button>
-            <button class="sa-pill" id="saPillMerged" onclick="setStockStatusFilter('MERGED')">Gabungan P+C</button>
-            <button class="sa-pill" id="saPillWhSpread" title="Urutkan dari item yang stoknya ready di semua gudang hingga yang paling sedikit" onclick="toggleStockSpreadSort()">🏢 Sebaran Gudang</button>
-          </div>
-        </div>
-
-        <div class="sa-wh-row" id="saWarehousePills" style="display:none;"></div>
-
-        <div class="sa-stats-row">
-          <div class="sa-stats-left">
-            <div class="sa-stat-chip">Tampil: <b id="saStatShowing">0</b> / <b id="saStatTotalSku">0</b> SKU</div>
-            <div class="sa-stat-chip teal">Total Qty Tampil: <b id="saStatQtySum">0</b></div>
-            <div class="sa-stat-chip">SKU Gabungan P+C: <b id="saStatMergedCount">0</b></div>
-            <div class="sa-stat-chip amber">Klik kode SKU untuk salin • Klik baris / badge P+C untuk rincian prefix</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="saEmptyState" class="sa-empty-state">
-        <div class="sa-empty-box" onclick="document.getElementById('saFileInput').click()">
-          <div style="font-size:32px; margin-bottom:8px;">📊</div>
-          <div style="font-size:16px; font-weight:800; color:#111827; margin-bottom:6px;">Upload Laporan "Kuantitas Barang per Gudang" Accurate</div>
-          <div style="font-size:13px; color:#4b5563; line-height:1.55;">
-            Tarik &amp; lepas file <b>.xlsx</b> dari Accurate ke sini, atau klik kotak ini.<br><br>
-            Otomatis membersihkan header, kolom kosong &amp; sel merge (seperti I:J), menggabungkan SKU prefix <b>P/</b> &amp; <b>C/</b> yang sama, dan menyimpan cache lokal agar langsung terbuka saat Electron dijalankan lagi.
-          </div>
-        </div>
-      </div>
-
-      <div id="saTableWrap" style="display:none;" onscroll="onStockTableScroll()">
-        <table class="sa-table">
-          <thead id="saTableHead"></thead>
-          <tbody id="saTableBody"></tbody>
-        </table>
-      </div>
-
-      <div id="saFooterBar" class="sa-footer-bar" style="display:none;">
-        <span id="saFooterInfo">Menampilkan 0 baris</span>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button id="saBtnLoadMore" class="sa-btn-sec" style="display:none;" onclick="loadMoreStockRows()">Muat +200 Baris</button>
-          <button id="saBtnShowAll" class="sa-btn-sec" style="display:none;" onclick="showAllStockRows()">Tampilkan Semua</button>
-        </div>
-      </div>
-    </div>
-
-
-
     <!-- ===== OVERLAY 5: AI GEMINI DIRECT API ENGINE & LOG ===== -->
     <div id="geminiEngineView">
       <div class="gm-top">
@@ -3198,6 +3228,17 @@
           </div>
         </div>
 
+        <div id="drTeamSyncBar" class="dr-sync-bar">
+          <div class="dr-sync-left">
+            <span id="drSyncStatusText">☁️ Sync Tim (Laptop A → CS B–H): Siap</span>
+          </div>
+          <div class="dr-sync-right">
+            <button type="button" id="drBtnSyncPush" class="dr-btn-sync-push" onclick="publishDailyReportToTeam(true)" title="Kirim teks &amp; daftar report saat ini ke semua CS (Laptop B–H)">☁️ Bagikan ke CS</button>
+            <button type="button" id="drBtnSyncPull" class="dr-btn-sync-pull" onclick="pullTeamDailyReport(true)" title="Ambil laporan terbaru yang dibagikan dari Laptop A">🔄 Ambil Report</button>
+            <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="openReportSyncModal()" title="Pengaturan Sync Report Tim (GitHub Cloud / Folder Bersama)">⚙ Sync Tim</button>
+          </div>
+        </div>
+
         <div id="drCustomRangeBar" class="dr-custom-bar show">
           <span>📅 Tanggal:</span>
           <input type="date" id="drStartDate" onchange="onDrManualDateTimeInput()">
@@ -3370,7 +3411,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.3</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.4</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3381,7 +3422,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.3 → Terbaru: v2.10.3</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.4 → Terbaru: v2.10.4</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3482,7 +3523,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.3</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.4</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3547,6 +3588,151 @@
   </div>
 </div>
 
+
+<div id="stockAccurateBackdrop" onclick="if(event.target===this) closeStockAccuratePopup()">
+  <!-- ===== OVERLAY 4: STOCK ACCURATE (LOKAL) ===== -->
+    <div id="stockAccurateView">
+      <div id="saDropOverlay">Lepaskan file Excel (.xlsx / .csv) Accurate di sini untuk memuat stok</div>
+
+      <div class="sa-top">
+        <div class="sa-header-row">
+          <div class="sa-title-group">
+            <span class="sa-title">Stock Accurate (Lokal)</span>
+            <span id="saReportMeta" class="sa-meta-badge">Belum ada file Excel dimuat</span>
+          </div>
+          <div class="sa-upload-group">
+            <input type="file" id="saFileInput" accept=".xlsx,.csv" style="display:none;" onchange="handleStockFileInput(event)">
+            <button class="sa-btn-upload" onclick="document.getElementById('saFileInput').click()">📂 Upload Excel Accurate (.xlsx)</button>
+            <button class="sa-btn-sec" id="saBtnExportCsvPopup" onclick="exportStockAccurateCsv(new Date().toISOString().slice(0, 10))" title="Export hasil tabel Stock Accurate ke CSV">📥 Export CSV</button>
+            <button class="sa-btn-sec" id="saBtnResetFilters" onclick="resetStockFilters()">Reset Filter</button>
+            <button type="button" id="saBtnClosePopup" class="sa-btn-close" title="Tutup Pop-up (Esc) — kembali ke layar sebelumnya" onclick="closeStockAccuratePopup()">✕</button>
+          </div>
+        </div>
+
+        <div class="sa-search-row">
+          <div class="sa-search-wrap">
+            <input type="text" id="saSearchInput" class="sa-search-input"
+              placeholder="Cari fleksibel: mis. 57x30, 57 x 30 coreless, cb160bt, zebra zd220..."
+              oninput="onStockSearchInput()">
+            <button id="saSearchClear" class="sa-search-clear" title="Hapus pencarian" onclick="clearStockSearch()">✕</button>
+          </div>
+
+          <div class="sa-status-pills">
+            <button class="sa-pill active" id="saPillAll" onclick="setStockStatusFilter('ALL')">Semua</button>
+            <button class="sa-pill" id="saPillInStock" onclick="setStockStatusFilter('IN_STOCK')">Ada Stok (&gt;0)</button>
+            <button class="sa-pill" id="saPillLow" onclick="setStockStatusFilter('LOW')">Menipis (1–5)</button>
+            <button class="sa-pill" id="saPillEmpty" onclick="setStockStatusFilter('EMPTY')">Kosong (0)</button>
+            <button class="sa-pill" id="saPillMerged" onclick="setStockStatusFilter('MERGED')">Gabungan P+C</button>
+            <button class="sa-pill" id="saPillWhSpread" title="Urutkan dari item yang stoknya ready di semua gudang hingga yang paling sedikit" onclick="toggleStockSpreadSort()">🏢 Sebaran Gudang</button>
+          </div>
+        </div>
+
+        <div class="sa-wh-row" id="saWarehousePills" style="display:none;"></div>
+
+        <div class="sa-stats-row">
+          <div class="sa-stats-left">
+            <div class="sa-stat-chip">Tampil: <b id="saStatShowing">0</b> / <b id="saStatTotalSku">0</b> SKU</div>
+            <div class="sa-stat-chip teal">Total Qty Tampil: <b id="saStatQtySum">0</b></div>
+            <div class="sa-stat-chip">SKU Gabungan P+C: <b id="saStatMergedCount">0</b></div>
+            <div class="sa-stat-chip amber">Klik kode SKU untuk salin • Klik baris / badge P+C untuk rincian prefix</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="saEmptyState" class="sa-empty-state">
+        <div class="sa-empty-box" onclick="document.getElementById('saFileInput').click()">
+          <div style="font-size:32px; margin-bottom:8px;">📊</div>
+          <div style="font-size:16px; font-weight:800; color:#111827; margin-bottom:6px;">Upload Laporan "Kuantitas Barang per Gudang" Accurate</div>
+          <div style="font-size:13px; color:#4b5563; line-height:1.55;">
+            Tarik &amp; lepas file <b>.xlsx</b> dari Accurate ke sini, atau klik kotak ini.<br><br>
+            Otomatis membersihkan header, kolom kosong &amp; sel merge (seperti I:J), menggabungkan SKU prefix <b>P/</b> &amp; <b>C/</b> yang sama, dan menyimpan cache lokal agar langsung terbuka saat Electron dijalankan lagi.
+          </div>
+        </div>
+      </div>
+
+      <div id="saTableWrap" style="display:none;" onscroll="onStockTableScroll()">
+        <table class="sa-table">
+          <thead id="saTableHead"></thead>
+          <tbody id="saTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="saFooterBar" class="sa-footer-bar" style="display:none;">
+        <span id="saFooterInfo">Menampilkan 0 baris</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="saBtnLoadMore" class="sa-btn-sec" style="display:none;" onclick="loadMoreStockRows()">Muat +200 Baris</button>
+          <button id="saBtnShowAll" class="sa-btn-sec" style="display:none;" onclick="showAllStockRows()">Tampilkan Semua</button>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div id="reportSyncModalBackdrop" onclick="if(event.target===this) closeReportSyncModal()">
+  <div class="gh-modal" style="max-width:520px;">
+    <div class="gh-modal-head">
+      <span class="gh-modal-title">☁️ Pengaturan Sync Report Tim (Laptop A → CS B–H)</span>
+      <button class="sa-btn-sec" style="padding:2px 8px; font-size:11.5px;" onclick="closeReportSyncModal()">✕</button>
+    </div>
+    <div class="gh-modal-body" style="max-height:74vh; overflow-y:auto;">
+      <div style="font-size:11.6px; color:#475569; line-height:1.45; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
+        <b>Laptop A (AI Host)</b> mengirim teks laporan &amp; daftar percakapan ke GitHub / Folder Bersama, lalu <b>CS Laptop B–H</b> otomatis menarik laporan terbaru saat dibuka dan tiap 5 menit.
+      </div>
+      <div class="gh-field">
+        <label for="rsRoleSelect">Peran Laptop Ini</label>
+        <select id="rsRoleSelect" class="sf-select" style="width:100%;">
+          <option value="AUTO">Otomatis (Pengirim jika AI Aktif, Penerima jika CS)</option>
+          <option value="HOST">Laptop A — Pengirim Report (AI Host)</option>
+          <option value="CLIENT">Laptop B–H — Penerima Report (CS)</option>
+        </select>
+      </div>
+      <div class="gh-field">
+        <label for="rsSenderNameInput">Nama Pengirim (ditampilkan di laporan CS)</label>
+        <input type="text" id="rsSenderNameInput" placeholder="contoh: Laptop A (AI Host)">
+      </div>
+      <div class="gh-field">
+        <label for="rsModeSelect">Metode Sinkronisasi</label>
+        <select id="rsModeSelect" class="sf-select" style="width:100%;">
+          <option value="GITHUB">GitHub Cloud Sync (Rekomendasi — Beda WiFi / Cabang)</option>
+          <option value="FOLDER">Folder Bersama (LAN / Google Drive / OneDrive)</option>
+          <option value="BOTH">Keduanya (GitHub Cloud + Folder Bersama)</option>
+        </select>
+      </div>
+      <div class="gh-field">
+        <label for="rsGhOwnerInput">GitHub Owner / Repo / Branch (Opsional — kosong = ikut setting Update)</label>
+        <div style="display:grid; grid-template-columns:1fr 1.2fr 0.7fr; gap:6px;">
+          <input type="text" id="rsGhOwnerInput" placeholder="Owner (auto)">
+          <input type="text" id="rsGhRepoInput" placeholder="Repo (auto)">
+          <input type="text" id="rsGhBranchInput" placeholder="main">
+        </div>
+      </div>
+      <div class="gh-field">
+        <label for="rsGhTokenInput">GitHub Token (Wajib di Laptop A untuk Kirim • Izin Contents: Read &amp; Write)</label>
+        <input type="password" id="rsGhTokenInput" placeholder="github_pat_... (Laptop B-H kosongkan jika repo public)">
+        <span class="gh-hint">Jika dikosongkan, otomatis menggunakan token dari Pengaturan Update GitHub (⚙ pojok kiri bawah).</span>
+      </div>
+      <div class="gh-field">
+        <label for="rsSharedPathInput">Path File Folder Bersama (Opsional — untuk mode Folder / Keduanya)</label>
+        <input type="text" id="rsSharedPathInput" placeholder="contoh: G:\My Drive\shared_daily_report.json atau \\SERVER\Share\report.json">
+      </div>
+      <label class="gh-check-row">
+        <input type="checkbox" id="rsAutoPublishCheck" checked>
+        <span>Laptop A: Otomatis kirim ke CS saat Rekap 07:45 &amp; ✨ Generate Laporan</span>
+      </label>
+      <label class="gh-check-row">
+        <input type="checkbox" id="rsAutoPullCheck" checked>
+        <span>Laptop B–H: Otomatis ambil laporan terbaru saat aplikasi dibuka &amp; tiap 5 menit</span>
+      </label>
+    </div>
+    <div class="gh-modal-foot" style="justify-content:space-between;">
+      <button type="button" class="sa-btn-sec" onclick="pullTeamDailyReport(true)">🔄 Tes Ambil</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="sa-btn-sec" onclick="closeReportSyncModal()">Batal</button>
+        <button type="button" class="dr-btn-primary" onclick="saveReportSyncModal()">💾 Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="orderDetailModalBackdrop" onclick="if(event.target===this) closeOrderDetailModal()">
   <div class="od-modal">
     <div class="od-modal-head">
@@ -3555,6 +3741,7 @@
         <span id="odModalTitleText">Rincian Pesanan (Copy Data Penjualan Aktif • Ctrl+Alt+C)</span>
       </div>
       <div class="od-modal-actions">
+        <button type="button" class="od-modal-btn" onclick="openOrderDetailInMainTab()" title="Buka halaman ini di tab utama lapak">↗ Tab Utama</button>
         <button type="button" class="od-modal-btn" onclick="odModalZoom(-0.1)" title="Perkecil Popup (Ctrl + Scroll Bawah)">−</button>
         <button type="button" id="odModalZoomLabel" class="od-modal-btn" onclick="odModalZoomReset()" title="Reset Zoom Popup ke 100%">100%</button>
         <button type="button" class="od-modal-btn" onclick="odModalZoom(0.1)" title="Perbesar Popup (Ctrl + Scroll Atas)">+</button>
@@ -3562,6 +3749,7 @@
         <button type="button" class="od-modal-btn close" onclick="closeOrderDetailModal()">✕ Tutup</button>
       </div>
     </div>
+    <div id="odModalStatus" class="od-modal-status"></div>
     <div id="odModalWebviewHost"></div>
   </div>
 </div>
@@ -3603,6 +3791,8 @@
   let storesConfigPath = '';
   let aiApiConfigPath = '';
   let productCatalogPath = '';
+  let reportSyncConfigPath = '';
+  let syncedTeamReportPath = '';
   try {
     nodeFs = require('fs');
     nodeZlib = require('zlib');
@@ -3628,6 +3818,8 @@
     storesConfigPath = nodePath.join(baseDataDir, 'stores_config.json');
     aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
+    reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
+    syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
   } catch (_) {}
 
   const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
@@ -4743,10 +4935,25 @@
     })()`, false).catch(() => {});
   }
 
-  // v2.9.9 / v2.9.12: In-App Popup Webview Modal Manager (Order Detail, Retur, Edit Produk) + Ctrl+Scroll Zoom
+  // v2.9.9 / v2.10.4: In-App Popup Webview Modal Manager (Fix Render & Auto-Retry + Fallback Tab Utama)
   let _odModalWebview = null;
   let _odModalReady = false;
+  let _odModalCurrentStore = '';
+  let _odModalCurrentUrl = '';
+  let _odModalWatchdog = null;
   let odModalZoomLevel = 1.0;
+
+  function setOdModalStatus(text = '', isErr = false) {
+    const st = document.getElementById('odModalStatus');
+    if (!st) return;
+    if (!text) {
+      st.className = 'od-modal-status';
+      st.innerHTML = '';
+      return;
+    }
+    st.className = `od-modal-status show${isErr ? ' err' : ''}`;
+    st.innerHTML = `<span>${esc(text)}</span>${isErr ? `<button type="button" class="oc-btn-primary" style="padding:2px 8px; font-size:11px;" onclick="reloadOrderDetailModal()">↻ Coba Lagi</button>` : ''}`;
+  }
 
   function applyOdModalZoom() {
     const lbl = document.getElementById('odModalZoomLabel');
@@ -4768,6 +4975,21 @@
     showZoomHud(odModalZoomLevel, 'Popup');
   }
 
+  function openOrderDetailInMainTab() {
+    const st = _odModalCurrentStore;
+    const url = _odModalCurrentUrl;
+    closeOrderDetailModal();
+    if (!st) return;
+    const targetTab = (url && /\/product\//i.test(url)) ? 'PRODUCT' : ((url && /return/i.test(url)) ? 'RETURN' : 'ORDER');
+    selectStore(st, targetTab);
+    const rec = views.get(`${st}:${targetTab}`) || createWebview(st, targetTab);
+    if (rec && url) {
+      setTimeout(() => {
+        try { rec.webview.loadURL(url); } catch (_) {}
+      }, rec.ready ? 150 : 900);
+    }
+  }
+
   function openOrderDetailModal(store, targetUrl, customTitle = '') {
     const backdrop = document.getElementById('orderDetailModalBackdrop');
     const host = document.getElementById('odModalWebviewHost');
@@ -4775,7 +4997,10 @@
     const titleEl = document.getElementById('odModalTitleText');
     if (!backdrop || !host || !targetUrl) return;
 
+    clearTimeout(_odModalWatchdog);
     const platform = getStorePlatform(store);
+    _odModalCurrentStore = store;
+    _odModalCurrentUrl = targetUrl;
     odModalZoomLevel = zoomLevel;
     _odModalReady = false;
 
@@ -4788,22 +5013,31 @@
         titleEl.innerText = `${customTitle} • Ctrl+Scroll untuk Zoom`;
       } else {
         titleEl.innerText = platform === 'TIKTOK'
-          ? 'Rincian Pesanan Tokopedia/TikTok • Hybrid Copy Engine v25.11.3 (Ctrl+Alt+C • Ctrl+Scroll Zoom)'
-          : 'Rincian Pesanan Shopee • Copy Invoice & Data v1.10 (Ctrl+Alt+C • Ctrl+Scroll Zoom)';
+          ? 'Rincian Pesanan Tokopedia/TikTok • Hybrid Copy Engine v25.11.3 (Ctrl+Alt+C)'
+          : 'Rincian Pesanan Shopee • Copy Invoice & Data v1.10 (Ctrl+Alt+C)';
       }
     }
     const zLbl = document.getElementById('odModalZoomLabel');
     if (zLbl) zLbl.innerText = Math.round(odModalZoomLevel * 100) + '%';
 
+    // CRITICAL FIX v2.10.4: Tampilkan backdrop & paksa layout DULU sebelum memasang <webview>, agar guest WebContents Electron tidak macet 0px
     host.innerHTML = '';
+    backdrop.classList.add('show');
+    void backdrop.offsetHeight;
+    setOdModalStatus(`⏳ Memuat halaman ${getStoreLabel(store)}...`, false);
+
     const wv = document.createElement('webview');
     wv.setAttribute('partition', getStorePartition(store));
     wv.setAttribute('useragent', CHROME_UA);
     wv.setAttribute('allowpopups', '');
-    wv.setAttribute('webpreferences', 'contextIsolation=yes');
-    wv.src = targetUrl;
+    wv.setAttribute('webpreferences', 'backgroundThrottling=no, contextIsolation=yes');
+    wv.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; display:inline-flex; border:none;';
 
-    const onReady = async () => {
+    let failRetries = 0;
+    let blankRetried = false;
+
+    const onReady = async (phase = 'dom-ready') => {
+      if (_odModalWebview !== wv) return;
       _odModalReady = true;
       try { wv.setZoomFactor(odModalZoomLevel); } catch (_) {}
       try { await wv.insertCSS(LITE_MODE_CSS); } catch (_) {}
@@ -4812,29 +5046,74 @@
       applyNotificationKillSwitchToWebview({ webview: wv, ready: true });
       if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
       else injectShopeeCopyInvoiceScript(wv);
+
+      if (phase === 'did-finish-load') {
+        setOdModalStatus('', false);
+      } else {
+        setTimeout(() => { if (_odModalWebview === wv) setOdModalStatus('', false); }, 900);
+      }
+
+      clearTimeout(_odModalWatchdog);
+      _odModalWatchdog = setTimeout(async () => {
+        if (_odModalWebview !== wv || blankRetried) return;
+        try {
+          const len = await wv.executeJavaScript(`(document.body?.innerText || '').trim().length`, false);
+          if (typeof len === 'number' && len < 15) {
+            blankRetried = true;
+            setOdModalStatus('⏳ Halaman masih kosong, memuat ulang otomatis...', false);
+            wv.reload();
+          }
+        } catch (_) {}
+      }, 6500);
     };
 
-    wv.addEventListener('dom-ready', onReady);
-    wv.addEventListener('did-finish-load', onReady);
-    wv.addEventListener('did-navigate', onReady);
-    wv.addEventListener('did-navigate-in-page', onReady);
+    wv.addEventListener('did-start-loading', () => {
+      if (_odModalWebview === wv) setOdModalStatus(`⏳ Memuat halaman ${getStoreLabel(store)}...`, false);
+    });
+    wv.addEventListener('dom-ready', () => onReady('dom-ready'));
+    wv.addEventListener('did-finish-load', () => onReady('did-finish-load'));
+    wv.addEventListener('did-navigate', () => onReady('did-navigate'));
+    wv.addEventListener('did-navigate-in-page', () => onReady('did-navigate-in-page'));
+    wv.addEventListener('did-fail-load', (ev) => {
+      if (_odModalWebview !== wv) return;
+      if (!ev || ev.errorCode === -3 || ev.isMainFrame === false) return;
+      if (failRetries < 1) {
+        failRetries++;
+        setOdModalStatus(`⚠️ Gagal muat (${ev.errorDescription || ev.errorCode}), mencoba ulang otomatis...`, true);
+        setTimeout(() => {
+          if (_odModalWebview === wv) { try { wv.loadURL(targetUrl); } catch (_) {} }
+        }, 900);
+      } else {
+        setOdModalStatus(`❌ Gagal memuat halaman (${ev.errorDescription || ev.errorCode}). Klik "↻ Coba Lagi" atau "↗ Tab Utama".`, true);
+      }
+    });
     wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
 
     host.appendChild(wv);
     _odModalWebview = wv;
-    backdrop.classList.add('show');
+    requestAnimationFrame(() => {
+      if (_odModalWebview === wv) {
+        wv.setAttribute('src', targetUrl);
+      }
+    });
   }
 
   function reloadOrderDetailModal() {
     if (_odModalWebview) {
-      try { _odModalWebview.reload(); } catch (_) {}
+      setOdModalStatus('⏳ Memuat ulang halaman...', false);
+      try {
+        if (_odModalReady) _odModalWebview.reload();
+        else if (_odModalCurrentUrl) _odModalWebview.setAttribute('src', _odModalCurrentUrl);
+      } catch (_) {}
     }
   }
 
   function closeOrderDetailModal() {
+    clearTimeout(_odModalWatchdog);
     const backdrop = document.getElementById('orderDetailModalBackdrop');
     const host = document.getElementById('odModalWebviewHost');
     if (backdrop) backdrop.classList.remove('show');
+    setOdModalStatus('', false);
     if (host) host.innerHTML = '';
     _odModalWebview = null;
     _odModalReady = false;
@@ -4953,6 +5232,12 @@
       if (ev.key === 'Escape') {
         if (document.getElementById('imgZoomLightboxBackdrop')?.classList.contains('show')) {
           closeImgZoomLightbox();
+        } else if (document.getElementById('stockAccurateBackdrop')?.classList.contains('show')) {
+          closeStockAccuratePopup();
+        } else if (document.getElementById('orderDetailModalBackdrop')?.classList.contains('show')) {
+          closeOrderDetailModal();
+        } else if (document.getElementById('reportSyncModalBackdrop')?.classList.contains('show')) {
+          closeReportSyncModal();
         } else if (_roFloatWindows.size > 0) {
           closeTopmostReadOnlyPopup();
         }
@@ -5075,32 +5360,34 @@
         const clickSearchResult = () => {
           const searchInp = findSearchInput();
           const inpRect = searchInp ? searchInp.getBoundingClientRect() : { left: 0, bottom: 0, width: 320 };
-          const listLeftMin = Math.max(0, inpRect.left - 30);
-          const listLeftMax = inpRect.left + Math.max(inpRect.width, 360) + 40;
+          // v2.10.4 FIX: Jangan pakai Math.max(0, ...) karena saat cs-tt-unified-mode aktif panel daftar chat berada offscreen di left: -9999px
+          const listLeftMin = inpRect.left - 45;
+          const listLeftMax = inpRect.left + Math.max(inpRect.width, 380) + 60;
+          const inListBand = (r) => (r.left >= listLeftMin && r.left <= listLeftMax) || (r.left >= -20 && r.left <= 520);
 
           let customerY = -1;
           let messageY = 99999;
           Array.from(document.querySelectorAll('div, span, p')).forEach((el) => {
             if (el.children.length > 1) return;
             const r = el.getBoundingClientRect();
-            if (r.left < listLeftMin || r.left > listLeftMax || r.top < inpRect.bottom) return;
+            if (!inListBand(r) || r.top < inpRect.bottom - 6) return;
             const t = (el.textContent || '').trim();
             if (/^(Customer|Pelanggan|Pembeli)$/i.test(t) && customerY < 0) customerY = r.top;
             else if (/^(Message|Pesan)$/i.test(t) && r.top < messageY) messageY = r.top;
           });
 
           const candSet = new Set();
-          document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"], [class*="search"] [class*="item"], [role="listitem"]').forEach((el) => {
+          document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"], [class*="search"] [class*="item"], [role="listitem"], [role="option"]').forEach((el) => {
             const r = el.getBoundingClientRect();
-            if (r.top >= inpRect.bottom - 4 && r.height >= 36 && r.height <= 125 && r.width >= 140 && r.width <= 460) candSet.add(el);
+            if (r.height >= 34 && r.height <= 135 && r.width >= 130 && r.width <= 520) candSet.add(el);
           });
           document.querySelectorAll('.p-avatar, [class*="p-avatar"], img[class*="avatar" i]').forEach((av) => {
             const ar = av.getBoundingClientRect();
-            if (ar.top < inpRect.bottom || ar.left < listLeftMin || ar.left > listLeftMax) return;
+            if (ar.top < inpRect.bottom - 10 || !inListBand(ar)) return;
             let p = av.parentElement;
             for (let s = 0; s < 5 && p && p !== document.body; s++) {
               const r = p.getBoundingClientRect();
-              if (r.height >= 40 && r.height <= 125 && r.width >= 150 && r.width <= 460) {
+              if (r.height >= 38 && r.height <= 135 && r.width >= 140 && r.width <= 520) {
                 candSet.add(p);
                 break;
               }
@@ -5244,17 +5531,19 @@
 
       const tryClickShopeeSearchDropdown = () => {
         if (tryClickVisibleCell()) return true;
-        const wrapper = document.querySelector('[data-cy="webchat-conversation-list-wrapper"]') || document.body;
-        const candidates = Array.from(wrapper.querySelectorAll('[title], [data-cy*="search"] div, [class*="search"] div, [class*="contact"] div, [class*="buyer"] div, [class*="user"] div, li'));
-        for (const el of candidates) {
+        // v2.10.4 FIX: Cari di seluruh document.body juga karena dropdown hasil pencarian Shopee sering dirender di portal luar wrapper
+        const scopeNodes = Array.from(document.querySelectorAll('[data-cy="webchat-conversation-list-wrapper"] [title], [data-cy*="search"] [title], [data-cy*="search"] div, [class*="search" i] div, [class*="dropdown" i] div, [class*="popover" i] div, [role="listbox"] div, [role="option"], [data-cy="webchat-conversation-cell-name"], li'));
+        for (const el of scopeNodes) {
           if (el.closest('[data-cy="webchat-conversation-search-input"]')) continue;
+          if (el.closest('[data-cy="webchat-conversation-detail-message-container"]')) continue;
           const titleAttr = (el.getAttribute('title') || '').trim();
           const txt = (el.innerText || '').trim();
+          if (!txt || txt.length > 220) continue;
           const firstLine = txt.split('\\n')[0]?.trim() || '';
-          if (titleAttr.toLowerCase() === targetLow || firstLine.toLowerCase() === targetLow || (txt.length <= 60 && nameMatches(firstLine))) {
-            if (txt.length > 220) continue;
-            const clickRow = el.closest('[data-cy*="cell"], [class*="item"], [class*="row"], li') || el;
+          if (titleAttr.toLowerCase() === targetLow || firstLine.toLowerCase() === targetLow || (txt.length <= 70 && nameMatches(firstLine))) {
+            const clickRow = el.closest('[data-cy*="cell"], [class*="item"], [class*="row"], [role="option"], li') || el;
             clickRow.click();
+            if (clickRow !== el) el.click();
             return true;
           }
         }
@@ -5516,7 +5805,10 @@
       return;
     }
     const entry = _roFloatWindows.get(winKey);
-    if (entry && entry.el) entry.el.remove();
+    if (entry) {
+      if (entry.liveHost) entry.liveHost.innerHTML = '';
+      if (entry.el) entry.el.remove();
+    }
     _roFloatWindows.delete(winKey);
   }
 
@@ -5550,7 +5842,8 @@
     if (!bodyEl) return;
 
     if (!items || items.length === 0) {
-      bodyEl.innerHTML = `<div class="ro-empty-box">Belum ada bubble pesan yang tampil.<br>Pastikan toko sudah login, lalu klik <b>↻ Reload</b>.</div>`;
+      const safeKey = esc(winKey);
+      bodyEl.innerHTML = `<div class="ro-empty-box">Belum ada bubble pesan yang tampil di mode ringkas.<br><br><button type="button" class="oc-btn-primary" onclick="toggleRoFloatLiveMode('${safeKey}', true)">🌐 Buka Live Webchat di Pop-up Ini</button></div>`;
       return;
     }
 
@@ -5704,12 +5997,14 @@
           <span>Chatroom • ${esc(buyerName)}</span>
         </div>
         <div class="ro-float-actions">
+          <button type="button" class="ro-float-btn ro-live-toggle" title="Beralih antara Mode Ringkas &amp; Live Webchat Asli di dalam pop-up" onclick="toggleRoFloatLiveMode('${safeKeyAttr}')">🌐 Live</button>
           <button type="button" class="ro-float-btn" title="Muat ulang chatroom asli" onclick="roChatReload('${safeKeyAttr}')">↻</button>
           <button type="button" class="ro-float-btn close" title="Tutup jendela ini" onclick="closeReadOnlyChatPopup('${safeKeyAttr}')">✕</button>
         </div>
       </div>
       <div class="ro-float-status"></div>
       <div class="ro-float-body"></div>
+      <div class="ro-float-live-host"></div>
     `;
 
     el.addEventListener('mousedown', () => bringRoFloatToFront(el));
@@ -5743,12 +6038,128 @@
 
     root.appendChild(el);
     const fallbackItems = buildFallbackReportMessages(store, buyerName);
-    _roFloatWindows.set(winKey, { el, store, buyerName, lastItems: fallbackItems });
+    _roFloatWindows.set(winKey, {
+      el, store, buyerName, lastItems: fallbackItems,
+      liveMode: false, liveWv: null, liveHost: el.querySelector('.ro-float-live-host')
+    });
     fetchLiveChatForRoFloat(winKey);
   }
 
+  function toggleRoFloatLiveMode(winKey, forceState = null) {
+    const entry = _roFloatWindows.get(winKey);
+    if (!entry) return;
+    const nextLive = (typeof forceState === 'boolean') ? forceState : !entry.liveMode;
+    entry.liveMode = nextLive;
+
+    const bodyEl = entry.el.querySelector('.ro-float-body');
+    const liveHost = entry.liveHost || entry.el.querySelector('.ro-float-live-host');
+    const statusEl = entry.el.querySelector('.ro-float-status');
+    const toggleBtn = entry.el.querySelector('.ro-live-toggle');
+
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('live-on', nextLive);
+      toggleBtn.innerText = nextLive ? '📄 Ringkas' : '🌐 Live';
+    }
+
+    if (!nextLive) {
+      if (liveHost) { liveHost.classList.remove('active'); liveHost.innerHTML = ''; }
+      entry.liveWv = null;
+      if (bodyEl) bodyEl.style.display = 'flex';
+      fetchLiveChatForRoFloat(winKey);
+      return;
+    }
+
+    const curRect = entry.el.getBoundingClientRect();
+    if (curRect.width < 660) {
+      const targetW = Math.min(window.innerWidth - 40, 760);
+      const targetH = Math.min(window.innerHeight - 60, 620);
+      entry.el.style.width = `${targetW}px`;
+      entry.el.style.height = `${targetH}px`;
+      if (curRect.left + targetW > window.innerWidth - 16) {
+        entry.el.style.left = `${Math.max(16, window.innerWidth - targetW - 20)}px`;
+      }
+    }
+
+    if (bodyEl) bodyEl.style.display = 'none';
+    if (liveHost) {
+      liveHost.innerHTML = '';
+      liveHost.classList.add('active');
+      void liveHost.offsetHeight;
+    }
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.classList.remove('warn');
+      statusEl.innerText = `⏳ Memuat Live Webchat ${getStoreLabel(entry.store)} untuk "${entry.buyerName}"...`;
+    }
+
+    const platform = getStorePlatform(entry.store);
+    const chatUrl = getStoreUrl(entry.store, 'CHAT');
+    const wv = document.createElement('webview');
+    wv.setAttribute('partition', getStorePartition(entry.store));
+    wv.setAttribute('useragent', CHROME_UA);
+    wv.setAttribute('allowpopups', '');
+    wv.setAttribute('webpreferences', 'backgroundThrottling=no, contextIsolation=yes');
+    wv.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; display:inline-flex; border:none;';
+
+    let didSearch = false;
+    const onLiveReady = async () => {
+      if (entry.liveWv !== wv) return;
+      try { wv.setZoomFactor(zoomLevel); } catch (_) {}
+      try { await wv.insertCSS(LITE_MODE_CSS); } catch (_) {}
+      injectSafeTelemetryShield(wv, platform);
+      injectChatImageZoomHook(wv);
+      applyNotificationKillSwitchToWebview({ webview: wv, ready: true });
+
+      const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
+      if (isLoginUrl(url, platform)) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.classList.add('warn');
+          statusEl.innerText = `⚠️ ${getStoreLabel(entry.store)} perlu login — silakan login langsung di jendela ini.`;
+        }
+        return;
+      }
+
+      if (!didSearch) {
+        didSearch = true;
+        if (statusEl) statusEl.innerText = `🔍 Mencari percakapan "${entry.buyerName}" di ${getStoreLabel(entry.store)}...`;
+        const ok = await selectBuyerInWebviewWithAutoSearch(wv, entry.store, entry.buyerName, true);
+        if (entry.liveWv !== wv) return;
+        if (ok) {
+          if (statusEl) { statusEl.style.display = 'none'; statusEl.innerText = ''; }
+        } else if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.classList.add('warn');
+          statusEl.innerText = `Chat "${entry.buyerName}" belum otomatis terpilih — silakan klik langsung di daftar webchat di bawah.`;
+        }
+      }
+    };
+
+    wv.addEventListener('dom-ready', onLiveReady);
+    wv.addEventListener('did-finish-load', onLiveReady);
+    wv.addEventListener('did-fail-load', (ev) => {
+      if (!ev || ev.errorCode === -3 || ev.isMainFrame === false) return;
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.classList.add('warn');
+        statusEl.innerText = `❌ Gagal memuat Live Webchat (${ev.errorDescription || ev.errorCode}). Klik ↻ untuk coba lagi.`;
+      }
+    });
+    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, entry.store));
+
+    liveHost.appendChild(wv);
+    entry.liveWv = wv;
+    requestAnimationFrame(() => {
+      if (entry.liveWv === wv && chatUrl) wv.setAttribute('src', chatUrl);
+    });
+  }
+
   function roChatReload(winKey) {
-    if (winKey && _roFloatWindows.has(winKey)) {
+    const entry = winKey ? _roFloatWindows.get(winKey) : null;
+    if (!entry) return;
+    if (entry.liveMode) {
+      toggleRoFloatLiveMode(winKey, true);
+    } else {
       fetchLiveChatForRoFloat(winKey);
     }
   }
@@ -6851,7 +7262,36 @@
     if (activeTab === 'STOCK') renderStockAccurate(false);
   }
 
+  let stockPopupOpen = false;
+
+  function openStockAccuratePopup() {
+    if (!isFeatureVisible('STOCK')) {
+      showToast('Fitur "Stock Accurate" sedang dihapus. Aktifkan lagi lewat Edit Dashboard atau Restore Default.');
+      return;
+    }
+    stockPopupOpen = true;
+    document.getElementById('stockAccurateBackdrop')?.classList.add('show');
+    document.getElementById('btnStockLocal')?.classList.add('active');
+    renderStockAccurate(false);
+    setTimeout(() => document.getElementById('saSearchInput')?.focus(), 50);
+  }
+
+  function closeStockAccuratePopup() {
+    stockPopupOpen = false;
+    document.getElementById('stockAccurateBackdrop')?.classList.remove('show');
+    document.getElementById('btnStockLocal')?.classList.remove('active');
+  }
+
+  function toggleStockAccuratePopup() {
+    if (stockPopupOpen) closeStockAccuratePopup();
+    else openStockAccuratePopup();
+  }
+
   function switchTab(tab) {
+    if (tab === 'STOCK') {
+      openStockAccuratePopup();
+      return;
+    }
     if (!isFeatureVisible(tab)) {
       showToast(`Fitur "${TAB_LABELS[tab] || tab}" sedang dihapus. Aktifkan lagi lewat Edit Dashboard atau Restore Default.`);
       return;
@@ -6931,12 +7371,12 @@
     const navGroup = document.getElementById('wvNavGroup');
     const zoomGroup = document.getElementById('wvZoomGroup');
 
-    const isStock = activeTab === 'STOCK';
+    const isStock = false;
     const isGemini = activeTab === 'GEMINI';
     const isReport = activeTab === 'REPORT';
-    const isLocalTool = isStock || isGemini || isReport;
+    const isLocalTool = isGemini || isReport;
     document.getElementById('btnAllStores').classList.toggle('active', selectedStore === 'ALL' && !isLocalTool);
-    document.getElementById('btnStockLocal')?.classList.toggle('active', isStock);
+    document.getElementById('btnStockLocal')?.classList.toggle('active', stockPopupOpen);
     document.getElementById('btnGeminiLocal')?.classList.toggle('active', isGemini);
     document.getElementById('btnReportLocal')?.classList.toggle('active', isReport);
     document.getElementById('tabOrderBtn').classList.toggle('active', activeTab === 'ORDER');
@@ -6957,7 +7397,7 @@
     unifiedMassShipEl.style.display = 'none';
     if (unifiedProductsEl) unifiedProductsEl.style.display = 'none';
     if (unifiedExtraEl) unifiedExtraEl.style.display = 'none';
-    stockViewEl.style.display = 'none';
+    if (stockViewEl) stockViewEl.style.display = 'flex';
     if (reportViewEl) reportViewEl.style.display = 'none';
     if (geminiViewEl) geminiViewEl.classList.toggle('active', isGemini);
     unifiedInboxEl.style.display = 'none';
@@ -9510,7 +9950,7 @@
       if (stores[idx]) { e.preventDefault(); selectStore(stores[idx]); }
     } else if (e.ctrlKey && e.key === 'Tab') {
       e.preventDefault();
-      const cycle = ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'STOCK', 'GEMINI', 'REPORT'].filter((t) => isFeatureVisible(t));
+      const cycle = ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'GEMINI', 'REPORT'].filter((t) => isFeatureVisible(t));
       if (cycle.length) switchTab(cycle[(cycle.indexOf(activeTab) + 1) % cycle.length]);
     } else if (e.altKey && e.key === '1') {
       if (isFeatureVisible('ORDER')) { e.preventDefault(); switchTab('ORDER'); }
@@ -9521,7 +9961,7 @@
     } else if (e.altKey && e.key === '4') {
       if (isFeatureVisible('MASS_SHIP')) { e.preventDefault(); switchTab('MASS_SHIP'); }
     } else if (e.altKey && e.key === '5') {
-      if (isFeatureVisible('STOCK')) { e.preventDefault(); switchTab('STOCK'); }
+      if (isFeatureVisible('STOCK')) { e.preventDefault(); toggleStockAccuratePopup(); }
     } else if (e.altKey && e.key === '6') {
       if (isFeatureVisible('GEMINI')) { e.preventDefault(); switchTab('GEMINI'); }
     } else if (e.altKey && e.key === '7') {
@@ -13292,6 +13732,7 @@
 
       addAiLog(`✨ [Report Harian] Generate Laporan AI selesai (${summarizedCount} percakapan dirangkum dalam ${elapsed} ms).`, 'ok');
       showToast(`✨ Laporan AI berhasil digenerate (${summarizedCount} percakapan dirangkum)!`);
+      if (typeof maybeAutoPublishTeamReport === 'function') maybeAutoPublishTeamReport(finalText);
     } catch (err) {
       const msg = err?.message || String(err);
       addAiLog(`❌ [Report Harian] Gagal Generate Laporan AI: ${msg}`, 'err');
@@ -13620,7 +14061,14 @@
     }
 
     const previewEl = document.getElementById('drTextPreview');
-    if (previewEl && !drAiGenerating) previewEl.value = buildDailyReportText(items);
+    if (previewEl && !drAiGenerating) {
+      if (items.length === 0 && typeof syncedTeamReport !== 'undefined' && syncedTeamReport && syncedTeamReport.summaryText) {
+        previewEl.value = syncedTeamReport.summaryText;
+      } else {
+        previewEl.value = buildDailyReportText(items);
+      }
+    }
+    if (typeof renderTeamSyncStatusBar === 'function') renderTeamSyncStatusBar();
     updateCsvButtonLabel();
   }
 
@@ -13640,6 +14088,7 @@
     saveAiReportSnapshots();
     if (activeTab === 'REPORT') renderDailyReport();
     addAiLog(`[Report Harian 07:45] Rangkuman dibuat (${groups.length} pembeli, ${items.length} interaksi).`, 'ok');
+    if (typeof maybeAutoPublishTeamReport === 'function') maybeAutoPublishTeamReport(text);
     if (manual) {
       showToast(`Rangkuman Harian diperbarui (${groups.length} pembeli).`);
     } else {
@@ -13690,13 +14139,452 @@
     showToast(`Export CSV Report Harian (${items.length} interaksi) dimulai.`);
   }
 
+
+  /* ===========================================================
+     MODUL 7B: TEAM REPORT SYNC (LAPTOP A -> CS LAPTOP B, C, D, E, F, G, H)
+     Mendukung GitHub Cloud Sync (lintas WiFi/cabang) & Folder Bersama (LAN/Drive)
+     =========================================================== */
+  const STORAGE_REPORT_SYNC_CFG_KEY = 'CODESHOP_REPORT_SYNC_CFG_V1';
+  const STORAGE_SYNCED_TEAM_REPORT_KEY = 'CODESHOP_SYNCED_TEAM_REPORT_V1';
+
+  const DEFAULT_REPORT_SYNC_CFG = {
+    role: 'AUTO',
+    senderName: 'Laptop A (AI Host)',
+    mode: 'GITHUB',
+    ghOwner: '',
+    ghRepo: '',
+    ghBranch: '',
+    ghToken: '',
+    ghFilePath: 'shared_daily_report.json',
+    sharedFilePath: '',
+    autoPublish: true,
+    autoPull: true,
+    lastSyncAt: '',
+    lastSyncSource: '',
+    lastSyncError: ''
+  };
+
+  let reportSyncCfg = (() => {
+    let cfg = { ...DEFAULT_REPORT_SYNC_CFG };
+    const fromDisk = loadJsonSafe(reportSyncConfigPath, null);
+    if (fromDisk && typeof fromDisk === 'object') cfg = { ...cfg, ...fromDisk };
+    else {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_REPORT_SYNC_CFG_KEY) || 'null');
+        if (saved && typeof saved === 'object') cfg = { ...cfg, ...saved };
+      } catch (_) {}
+    }
+    return cfg;
+  })();
+
+  let syncedTeamReport = (() => {
+    const fromDisk = loadJsonSafe(syncedTeamReportPath, null);
+    if (fromDisk && typeof fromDisk === 'object') return fromDisk;
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_SYNCED_TEAM_REPORT_KEY) || 'null');
+      return saved && typeof saved === 'object' ? saved : null;
+    } catch { return null; }
+  })();
+
+  let _reportSyncBusy = false;
+
+  function saveReportSyncCfg() {
+    try { localStorage.setItem(STORAGE_REPORT_SYNC_CFG_KEY, JSON.stringify(reportSyncCfg)); } catch (_) {}
+    if (nodeFs && reportSyncConfigPath) {
+      try { nodeFs.writeFileSync(reportSyncConfigPath, JSON.stringify(reportSyncCfg, null, 2), 'utf8'); } catch (_) {}
+    }
+  }
+
+  function saveSyncedTeamReport() {
+    if (!syncedTeamReport) return;
+    try { localStorage.setItem(STORAGE_SYNCED_TEAM_REPORT_KEY, JSON.stringify(syncedTeamReport)); } catch (_) {}
+    if (nodeFs && syncedTeamReportPath) {
+      try { nodeFs.writeFileSync(syncedTeamReportPath, JSON.stringify(syncedTeamReport, null, 2), 'utf8'); } catch (_) {}
+    }
+  }
+
+  function isThisLaptopReportHost() {
+    if (reportSyncCfg.role === 'HOST') return true;
+    if (reportSyncCfg.role === 'CLIENT') return false;
+    return Boolean(aiUnlocked);
+  }
+
+  function resolveEffectiveGhSyncTarget() {
+    let updCfg = {};
+    if (ipcRenderer) {
+      try { updCfg = ipcRenderer.sendSync('get-update-config') || {}; } catch (_) {}
+    }
+    return {
+      owner: (reportSyncCfg.ghOwner || updCfg.owner || '').trim(),
+      repo: (reportSyncCfg.ghRepo || updCfg.repo || '').trim(),
+      branch: (reportSyncCfg.ghBranch || updCfg.branch || 'main').trim() || 'main',
+      token: (reportSyncCfg.ghToken || updCfg.token || '').trim(),
+      filePath: (reportSyncCfg.ghFilePath || 'shared_daily_report.json').trim().replace(/^\/+/, '')
+    };
+  }
+
+  function httpsJsonRequest(method, urlStr, headers = {}, bodyObj = null, timeoutMs = 25000) {
+    return new Promise((resolve, reject) => {
+      const nodeHttps = require('https');
+      const u = new URL(urlStr);
+      const bodyStr = bodyObj !== null ? JSON.stringify(bodyObj) : null;
+      const reqHeaders = {
+        'User-Agent': 'Codeshop-MultiLapak-Workspace',
+        'Accept': 'application/vnd.github+json',
+        ...headers
+      };
+      if (bodyStr !== null) {
+        reqHeaders['Content-Type'] = 'application/json';
+        reqHeaders['Content-Length'] = Buffer.byteLength(bodyStr);
+      }
+      const req = nodeHttps.request({
+        hostname: u.hostname,
+        path: u.pathname + u.search,
+        method,
+        headers: reqHeaders,
+        timeout: timeoutMs
+      }, (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => resolve({ statusCode: res.statusCode || 0, raw: Buffer.concat(chunks).toString('utf8') }));
+      });
+      req.on('timeout', () => req.destroy(new Error('Koneksi sync timeout (25 detik).')));
+      req.on('error', reject);
+      if (bodyStr !== null) req.write(bodyStr);
+      req.end();
+    });
+  }
+
+  function renderTeamSyncStatusBar() {
+    const bar = document.getElementById('drTeamSyncBar');
+    const txt = document.getElementById('drSyncStatusText');
+    const pushBtn = document.getElementById('drBtnSyncPush');
+    if (!bar || !txt) return;
+
+    const isHost = isThisLaptopReportHost();
+    if (pushBtn) pushBtn.style.display = isHost ? 'inline-block' : 'none';
+
+    const roleLbl = isHost ? 'Laptop A (Pengirim)' : 'CS (Penerima)';
+    const modeLbl = reportSyncCfg.mode === 'FOLDER' ? 'Folder Bersama' : (reportSyncCfg.mode === 'BOTH' ? 'GitHub + Folder' : 'GitHub Cloud');
+
+    bar.classList.remove('synced', 'err');
+    if (reportSyncCfg.lastSyncError) {
+      bar.classList.add('err');
+      txt.innerText = `⚠️ [${roleLbl} • ${modeLbl}] ${reportSyncCfg.lastSyncError}`;
+    } else if (syncedTeamReport && syncedTeamReport.publishedAt) {
+      bar.classList.add('synced');
+      const buyersCnt = syncedTeamReport.totalBuyers ?? (Array.isArray(syncedTeamReport.logs) ? groupDailyReportByBuyer(syncedTeamReport.logs).length : 0);
+      txt.innerText = `☁️ [${roleLbl}] Report Tim dari ${syncedTeamReport.senderName || 'Laptop A'} • Update: ${syncedTeamReport.publishedAt} (${buyersCnt} pembeli)`;
+    } else if (reportSyncCfg.lastSyncAt) {
+      bar.classList.add('synced');
+      txt.innerText = `☁️ [${roleLbl} • ${modeLbl}] Terakhir sinkron: ${reportSyncCfg.lastSyncAt} (${reportSyncCfg.lastSyncSource || 'OK'})`;
+    } else {
+      txt.innerText = `☁️ Sync Tim [${roleLbl} • ${modeLbl}]: ${isHost ? 'Klik "Bagikan ke CS" atau otomatis saat Rekap 07:45' : 'Otomatis ambil report terbaru dari Laptop A tiap 5 menit'}`;
+    }
+  }
+
+  function openReportSyncModal() {
+    document.getElementById('rsRoleSelect').value = reportSyncCfg.role || 'AUTO';
+    document.getElementById('rsSenderNameInput').value = reportSyncCfg.senderName || 'Laptop A (AI Host)';
+    document.getElementById('rsModeSelect').value = reportSyncCfg.mode || 'GITHUB';
+    document.getElementById('rsGhOwnerInput').value = reportSyncCfg.ghOwner || '';
+    document.getElementById('rsGhRepoInput').value = reportSyncCfg.ghRepo || '';
+    document.getElementById('rsGhBranchInput').value = reportSyncCfg.ghBranch || '';
+    document.getElementById('rsGhTokenInput').value = reportSyncCfg.ghToken || '';
+    document.getElementById('rsSharedPathInput').value = reportSyncCfg.sharedFilePath || '';
+    document.getElementById('rsAutoPublishCheck').checked = reportSyncCfg.autoPublish !== false;
+    document.getElementById('rsAutoPullCheck').checked = reportSyncCfg.autoPull !== false;
+    document.getElementById('reportSyncModalBackdrop')?.classList.add('show');
+  }
+
+  function closeReportSyncModal() {
+    document.getElementById('reportSyncModalBackdrop')?.classList.remove('show');
+  }
+
+  function saveReportSyncModal() {
+    reportSyncCfg.role = document.getElementById('rsRoleSelect').value || 'AUTO';
+    reportSyncCfg.senderName = (document.getElementById('rsSenderNameInput').value || '').trim() || 'Laptop A (AI Host)';
+    reportSyncCfg.mode = document.getElementById('rsModeSelect').value || 'GITHUB';
+    reportSyncCfg.ghOwner = (document.getElementById('rsGhOwnerInput').value || '').trim();
+    reportSyncCfg.ghRepo = (document.getElementById('rsGhRepoInput').value || '').trim();
+    reportSyncCfg.ghBranch = (document.getElementById('rsGhBranchInput').value || '').trim();
+    reportSyncCfg.ghToken = (document.getElementById('rsGhTokenInput').value || '').trim();
+    reportSyncCfg.sharedFilePath = (document.getElementById('rsSharedPathInput').value || '').trim();
+    reportSyncCfg.autoPublish = Boolean(document.getElementById('rsAutoPublishCheck').checked);
+    reportSyncCfg.autoPull = Boolean(document.getElementById('rsAutoPullCheck').checked);
+    reportSyncCfg.lastSyncError = '';
+    saveReportSyncCfg();
+    closeReportSyncModal();
+    renderTeamSyncStatusBar();
+    showToast('Pengaturan Sync Report Tim berhasil disimpan.');
+  }
+
+  function buildSharedReportPayload(customSummaryText = null) {
+    const now = new Date();
+    const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
+    const summaryText = customSummaryText || document.getElementById('drTextPreview')?.value || buildDailyReportText(items);
+    const logsToShare = (items.length > 0 ? items : aiReportLogs).slice(0, 350).map((it) => ({
+      ...it,
+      avatar: ''
+    }));
+    return {
+      version: 1,
+      publishedTs: now.getTime(),
+      publishedDateKey: getLocalDateKey(now),
+      publishedAt: `${getLocalDateKey(now)} ${getLocalTimeHMS(now)} WIB`,
+      senderName: reportSyncCfg.senderName || 'Laptop A (AI Host)',
+      totalBuyers: groups.length || groupDailyReportByBuyer(logsToShare).length,
+      totalInteractions: logsToShare.length,
+      summaryText,
+      groupSummaries: aiDailyGroupSummaries,
+      logs: logsToShare
+    };
+  }
+
+  async function publishDailyReportToTeam(manual = true, customSummaryText = null) {
+    if (_reportSyncBusy) return false;
+    _reportSyncBusy = true;
+    const pushBtn = document.getElementById('drBtnSyncPush');
+    if (pushBtn) { pushBtn.disabled = true; pushBtn.innerText = '⏳ Mengirim...'; }
+
+    try {
+      const payload = buildSharedReportPayload(customSummaryText);
+      const mode = reportSyncCfg.mode || 'GITHUB';
+      const sentVia = [];
+
+      if (mode === 'FOLDER' || mode === 'BOTH') {
+        const fp = (reportSyncCfg.sharedFilePath || '').trim();
+        if (!fp) {
+          if (mode === 'FOLDER') throw new Error('Path File Folder Bersama belum diisi di ⚙ Sync Tim.');
+        } else if (nodeFs) {
+          nodeFs.writeFileSync(fp, JSON.stringify(payload, null, 2), 'utf8');
+          sentVia.push('Folder Bersama');
+        }
+      }
+
+      if (mode === 'GITHUB' || mode === 'BOTH') {
+        const gh = resolveEffectiveGhSyncTarget();
+        if (!gh.owner || !gh.repo) {
+          throw new Error('GitHub Owner/Repo belum diatur (isi di ⚙ Update GitHub atau ⚙ Sync Tim).');
+        }
+        if (!gh.token) {
+          throw new Error('GitHub Token (Contents: Read & Write) wajib diisi di Laptop A lewat ⚙ Sync Tim agar bisa mengirim laporan ke CS.');
+        }
+
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.filePath}`;
+        const authHeaders = { 'Authorization': `Bearer ${gh.token}` };
+
+        let existingSha = null;
+        const getRes = await httpsJsonRequest('GET', `${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, authHeaders, null, 20000);
+        if (getRes.statusCode === 200) {
+          try { existingSha = JSON.parse(getRes.raw)?.sha || null; } catch (_) {}
+        } else if (getRes.statusCode !== 404) {
+          throw new Error(`GitHub GET HTTP ${getRes.statusCode}`);
+        }
+
+        const contentB64 = Buffer.from(JSON.stringify(payload, null, 2), 'utf8').toString('base64');
+        const putBody = {
+          message: `Sync Report Harian AI (${payload.publishedAt})`,
+          content: contentB64,
+          branch: gh.branch
+        };
+        if (existingSha) putBody.sha = existingSha;
+
+        const putRes = await httpsJsonRequest('PUT', apiUrl, authHeaders, putBody, 25000);
+        if (putRes.statusCode !== 200 && putRes.statusCode !== 201) {
+          let detail = `HTTP ${putRes.statusCode}`;
+          try { detail += `: ${JSON.parse(putRes.raw)?.message || ''}`; } catch (_) {}
+          throw new Error(`Gagal kirim ke GitHub (${detail})`);
+        }
+        sentVia.push('GitHub Cloud');
+      }
+
+      syncedTeamReport = payload;
+      saveSyncedTeamReport();
+      reportSyncCfg.lastSyncAt = payload.publishedAt;
+      reportSyncCfg.lastSyncSource = `Terkirim via ${sentVia.join(' + ')}`;
+      reportSyncCfg.lastSyncError = '';
+      saveReportSyncCfg();
+      renderTeamSyncStatusBar();
+      addAiLog(`☁️ [Sync Tim] Report Harian (${payload.totalBuyers} pembeli) berhasil dibagikan ke CS via ${sentVia.join(' + ')}.`, 'ok');
+      if (manual) showToast(`☁️ Report berhasil dibagikan ke CS (${sentVia.join(' + ')})!`);
+      return true;
+    } catch (err) {
+      const msg = err?.message || String(err);
+      reportSyncCfg.lastSyncError = msg;
+      saveReportSyncCfg();
+      renderTeamSyncStatusBar();
+      if (manual) showToast(`❌ Gagal bagikan report: ${msg}`);
+      return false;
+    } finally {
+      _reportSyncBusy = false;
+      if (pushBtn) { pushBtn.disabled = false; pushBtn.innerText = '☁️ Bagikan ke CS'; }
+    }
+  }
+
+  function applyReceivedTeamReport(payload, sourceLabel) {
+    if (!payload || typeof payload !== 'object') return 0;
+    let addedLogs = 0;
+
+    if (Array.isArray(payload.logs) && payload.logs.length > 0) {
+      const existingIds = new Set(aiReportLogs.map((x) => x.id));
+      const newOnes = [];
+      payload.logs.forEach((it) => {
+        if (it && it.id && !existingIds.has(it.id)) {
+          existingIds.add(it.id);
+          newOnes.push(it);
+          addedLogs++;
+        }
+      });
+      if (newOnes.length > 0) {
+        aiReportLogs = [...newOnes, ...aiReportLogs]
+          .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+          .slice(0, 1500);
+        saveAiReportLogs();
+      }
+    }
+
+    if (payload.groupSummaries && typeof payload.groupSummaries === 'object') {
+      let sumChanged = false;
+      Object.entries(payload.groupSummaries).forEach(([k, v]) => {
+        if (v && v.summary) {
+          aiDailyGroupSummaries[k] = v;
+          sumChanged = true;
+        }
+      });
+      if (sumChanged) saveAiDailyGroupSummaries();
+    }
+
+    syncedTeamReport = payload;
+    saveSyncedTeamReport();
+    reportSyncCfg.lastSyncAt = payload.publishedAt || getLocalTimeHMS(new Date());
+    reportSyncCfg.lastSyncSource = sourceLabel;
+    reportSyncCfg.lastSyncError = '';
+    saveReportSyncCfg();
+
+    if (activeTab === 'REPORT') renderDailyReport();
+    else {
+      populateDailyReportStoreFilter();
+      updateReportBadge();
+      renderTeamSyncStatusBar();
+    }
+    return addedLogs;
+  }
+
+  async function pullTeamDailyReport(manual = false) {
+    if (_reportSyncBusy) return false;
+    _reportSyncBusy = true;
+    const pullBtn = document.getElementById('drBtnSyncPull');
+    if (pullBtn) { pullBtn.disabled = true; pullBtn.innerText = '⏳ Mengambil...'; }
+
+    try {
+      const mode = reportSyncCfg.mode || 'GITHUB';
+      let payload = null;
+      let sourceLabel = '';
+
+      if ((mode === 'FOLDER' || mode === 'BOTH') && reportSyncCfg.sharedFilePath && nodeFs) {
+        const fp = reportSyncCfg.sharedFilePath.trim();
+        if (fp && nodeFs.existsSync(fp)) {
+          payload = JSON.parse(nodeFs.readFileSync(fp, 'utf8'));
+          sourceLabel = 'Folder Bersama';
+        }
+      }
+
+      if (!payload && (mode === 'GITHUB' || mode === 'BOTH')) {
+        const gh = resolveEffectiveGhSyncTarget();
+        if (gh.owner && gh.repo) {
+          if (gh.token) {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.filePath}?ref=${encodeURIComponent(gh.branch)}`;
+            const res = await httpsJsonRequest('GET', apiUrl, { 'Authorization': `Bearer ${gh.token}` }, null, 20000);
+            if (res.statusCode === 200) {
+              const obj = JSON.parse(res.raw);
+              const decoded = Buffer.from(String(obj.content || '').replace(/\n/g, ''), 'base64').toString('utf8');
+              payload = JSON.parse(decoded);
+              sourceLabel = 'GitHub Cloud';
+            } else if (res.statusCode === 404) {
+              if (manual) showToast('Belum ada laporan yang dibagikan dari Laptop A di GitHub.');
+              return false;
+            } else {
+              throw new Error(`GitHub HTTP ${res.statusCode}`);
+            }
+          } else {
+            const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/${encodeURIComponent(gh.branch)}/${gh.filePath}?t=${Date.now()}`;
+            const res = await httpsJsonRequest('GET', rawUrl, { 'Accept': 'application/json' }, null, 20000);
+            if (res.statusCode === 200) {
+              payload = JSON.parse(res.raw);
+              sourceLabel = 'GitHub Cloud';
+            } else if (res.statusCode === 404) {
+              if (manual) showToast('Belum ada laporan yang dibagikan dari Laptop A.');
+              return false;
+            } else {
+              throw new Error(`GitHub Raw HTTP ${res.statusCode}`);
+            }
+          }
+        } else if (manual) {
+          throw new Error('Sumber GitHub belum diatur. Buka ⚙ Sync Tim atau ⚙ Update GitHub.');
+        }
+      }
+
+      if (!payload) {
+        if (manual) showToast('Belum ada file laporan tim yang tersedia.');
+        return false;
+      }
+
+      const prevTs = syncedTeamReport?.publishedTs || 0;
+      const addedLogs = applyReceivedTeamReport(payload, sourceLabel);
+      if (manual) {
+        showToast(`✅ Report Tim terbaru diambil (${payload.totalBuyers || 0} pembeli • ${payload.publishedAt || ''}).`);
+      } else if ((payload.publishedTs || 0) > prevTs && addedLogs > 0) {
+        showToast(`📋 Report Harian baru diterima dari ${payload.senderName || 'Laptop A'} (${payload.totalBuyers || 0} pembeli)!`);
+      }
+      return true;
+    } catch (err) {
+      const msg = err?.message || String(err);
+      if (manual) {
+        reportSyncCfg.lastSyncError = msg;
+        saveReportSyncCfg();
+        renderTeamSyncStatusBar();
+        showToast(`❌ Gagal ambil report tim: ${msg}`);
+      }
+      return false;
+    } finally {
+      _reportSyncBusy = false;
+      if (pullBtn) { pullBtn.disabled = false; pullBtn.innerText = '🔄 Ambil Report'; }
+    }
+  }
+
+  function maybeAutoPublishTeamReport(summaryText = null) {
+    if (!reportSyncCfg.autoPublish) return;
+    if (!isThisLaptopReportHost()) return;
+    const mode = reportSyncCfg.mode || 'GITHUB';
+    const gh = resolveEffectiveGhSyncTarget();
+    const canGh = (mode === 'GITHUB' || mode === 'BOTH') && Boolean(gh.owner && gh.repo && gh.token);
+    const canFolder = (mode === 'FOLDER' || mode === 'BOTH') && Boolean((reportSyncCfg.sharedFilePath || '').trim());
+    if (!canGh && !canFolder) return;
+    publishDailyReportToTeam(false, summaryText);
+  }
+
+  setTimeout(() => {
+    if (reportSyncCfg.autoPull && !isThisLaptopReportHost()) {
+      pullTeamDailyReport(false);
+    } else {
+      renderTeamSyncStatusBar();
+    }
+  }, 6000);
+  setInterval(() => {
+    if (reportSyncCfg.autoPull && !isThisLaptopReportHost()) {
+      pullTeamDailyReport(false);
+    }
+  }, 5 * 60 * 1000);
+
   /* ===========================================================
      MODUL 9: UNIFIED EXTRA VIEW (PRODUK / PROMOSI / PERFORMA)
               & EDIT DASHBOARD / RESTORE DEFAULT (PERSISTEN)
      =========================================================== */
   const STORAGE_DASHBOARD_CFG_KEY = 'CODESHOP_DASHBOARD_CONFIG_V1';
   const STORAGE_AI_UNLOCKED_KEY = 'CODESHOP_AI_STEALTH_UNLOCKED_V2919';
-  const AI_STEALTH_FEATURES = new Set(['GEMINI', 'REPORT']);
+  const AI_STEALTH_FEATURES = new Set(['GEMINI']);
 
   let aiUnlocked = (() => {
     const fromDisk = loadJsonSafe(dashboardConfigPath, null);
@@ -13783,7 +14671,7 @@
       if (typeof updateGeminiBadge === 'function') updateGeminiBadge();
       if (selectedStore === 'ALL') selectStore('ALL', activeTab);
       else selectStore(selectedStore, activeTab);
-      showToast('🔒 Mode Stealth AI AKTIF: semua fitur AI disembunyikan & dimatikan.');
+      showToast('🔒 Mode Stealth AI AKTIF: AI Gemini disembunyikan & dimatikan (Report Harian tetap tersedia untuk CS).');
     }
   }
 
@@ -14316,7 +15204,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.3', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.4', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -15904,7 +16792,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.3)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.4)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -16145,7 +17033,13 @@
           if (!isFeatureVisible(expTab)) continue;
           await _stTestControl('Shortcut Keyboard', `Alt+${keyNum} -> ${expTab}`, () => {
             window.dispatchEvent(new KeyboardEvent('keydown', { key: keyNum, altKey: true, bubbles: true, cancelable: true }));
-          }, (phase) => phase === 'before' ? activeTab : { ok: activeTab === expTab, info: `activeTab=${activeTab}` }, 60);
+          }, (phase) => {
+            if (expTab === 'STOCK') {
+              return phase === 'before' ? String(stockPopupOpen) : { ok: Boolean(stockPopupOpen), info: `stockPopupOpen=${stockPopupOpen}` };
+            }
+            return phase === 'before' ? activeTab : { ok: activeTab === expTab, info: `activeTab=${activeTab}` };
+          }, 60);
+          if (expTab === 'STOCK' && stockPopupOpen) closeStockAccuratePopup();
         }
 
         _stSummarizePageControls('Toolbar & Shortcut', 'Toolbar Atas & 7 Shortcut Keyboard', cStart, true, '', t0);
@@ -16498,9 +17392,9 @@
         if (!isFeatureVisible('STOCK')) {
           _stRecord('Alat Lokal', 'Stock Accurate (Lokal)', 'WARN', 80, 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
         } else {
-          document.getElementById('btnStockLocal')?.click();
+          openStockAccuratePopup();
           await sleepMs(140);
-          const vis = _stIsElementVisible('stockAccurateView');
+          const vis = _stIsElementVisible('stockAccurateView') && Boolean(document.getElementById('stockAccurateBackdrop')?.classList.contains('show'));
           const totalSku = saState.items.length;
 
           for (const [pid, plbl] of [['saPillInStock', 'Pill: Ada Stok (>0)'], ['saPillLow', 'Pill: Menipis (1-5)'], ['saPillEmpty', 'Pill: Kosong (0)'], ['saPillMerged', 'Pill: Gabungan P+C'], ['saPillAll', 'Pill: Semua']]) {
@@ -16556,6 +17450,7 @@
             benchNote = `CacheSKU=${totalSku}, SearchAvg=${_stAvg(qTimes)}ms`;
           }
 
+          closeStockAccuratePopup();
           _stSummarizePageControls('Alat Lokal', 'Stock Accurate (Lokal)', cStart, vis, benchNote, t0);
         }
       }

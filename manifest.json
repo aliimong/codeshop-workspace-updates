@@ -1,9 +1,9 @@
 {
-  "version": "2.10.3",
+  "version": "2.10.4",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "42339a41ae7c26c4d0c6bc6611c1c802383a89d1eef0ec21d4a789374c5c25b2",
-  "notes": "v2.10.3: Perbaikan permanen hapus toko \u2014 (1) Menghapus logika auto-reinjeksi DEFAULT_STORES saat aplikasi dibuka ulang sehingga toko yang sudah dihapus tidak akan pernah muncul lagi setelah close/reopen; (2) Menambahkan daftar blokir permanen deletedStores dan penyimpanan ganda ke disk (stores_config.json) + localStorage beserta flag migrasi, sehingga toko yang sudah dihapus tetap terhapus selamanya meskipun aplikasi menerima update versi baru; (3) Jika suatu saat toko tersebut ditambahkan lagi secara manual lewat tombol '+', toko otomatis keluar dari daftar hapus dan kembali aktif.",
-  "releasedAt": "04 Des 2026 15:08 WIB",
+  "sha256": "17deac7c858fd5497566ed156c9f85de140f28c741faea4c5106c71b03a1bff1",
+  "notes": "v2.10.4: (1) Stock Accurate diubah menjadi Pop-up Modal dengan tombol X merah & Export CSV, saat ditutup otomatis kembali ke Chat terakhir tanpa reload; (2) Perbaikan total Pop-up Detail Pesanan (tampilkan backdrop dulu + layout flex/absolute webview + status muat + auto-retry + tombol Tab Utama) & Pop-up Lihat Chat (perbaikan koordinat offscreen Tokopedia/TikTok + portal dropdown Shopee + tombol Live Webchat langsung di dalam pop-up); (3) Sync Report Harian Tim (Laptop A -> CS Laptop B-H) via GitHub Cloud & Folder Bersama: Report Harian kini tampil di semua laptop CS sementara AI Gemini tetap tersembunyi, auto-kirim saat Rekap 07:45 / Generate Laporan & auto-ambil tiap 5 menit di laptop CS.",
+  "releasedAt": "06 Des 2026 08:50 WIB",
   "installerUrl": ""
 }
