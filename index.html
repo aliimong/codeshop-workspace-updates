@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.5</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2519,41 +2519,12 @@
     background: #0284c7; border-color: #0284c7; color: #ffffff;
   }
 
-  /* ===== v2.10.4: TEAM REPORT SYNC BAR & MODAL ===== */
-  .dr-sync-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding: 6.5px 11px;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-radius: 8px;
-    font-size: 11.6px;
-    color: #0369a1;
-  }
-  .dr-sync-bar.synced { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-  .dr-sync-bar.err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
-  .dr-sync-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-weight: 600; }
-  .dr-sync-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .dr-btn-sync-push {
-    border: 1px solid #0284c7; background: #0284c7; color: #fff;
-    padding: 4.5px 10px; border-radius: 6px; font-size: 11.4px; font-weight: 700; cursor: pointer;
-  }
-  .dr-btn-sync-push:hover:not(:disabled) { background: #0369a1; }
-  .dr-btn-sync-push:disabled { opacity: 0.6; cursor: wait; }
-  .dr-btn-sync-pull {
-    border: 1px solid #0f766e; background: #ffffff; color: #0f766e;
-    padding: 4.5px 10px; border-radius: 6px; font-size: 11.4px; font-weight: 700; cursor: pointer;
-  }
-  .dr-btn-sync-pull:hover:not(:disabled) { background: #0f766e; color: #fff; }
-  .dr-btn-sync-pull:disabled { opacity: 0.6; cursor: wait; }
-  #reportSyncModalBackdrop, #branchPickModalBackdrop {
+  /* ===== v2.10.6: BRANCH PICKER MODAL (SHORTCUT CTRL+SHIFT+D+L) & MULTI-STORE CHIPS ===== */
+  #branchPickModalBackdrop {
     position: fixed; inset: 0; z-index: 9660; background: rgba(15, 23, 42, 0.55);
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
-  #reportSyncModalBackdrop.show, #branchPickModalBackdrop.show { display: flex; }
+  #branchPickModalBackdrop.show { display: flex; }
   .dr-plat-seg {
     display: inline-flex; align-items: center; gap: 2px;
     background: #f1f5f9; padding: 2.5px; border-radius: 7px; border: 1px solid var(--border);
@@ -2590,12 +2561,6 @@
     background: rgba(15, 23, 42, 0.08); color: inherit;
   }
   .dr-store-chip.active .cnt { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
-  .dr-btn-save-branch {
-    margin-left: auto; border: 1px dashed #0284c7; background: #f0f9ff; color: #0369a1;
-    border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
-    white-space: nowrap;
-  }
-  .dr-btn-save-branch:hover { background: #0284c7; color: #ffffff; border-style: solid; }
   .bp-grid {
     display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0;
   }
@@ -2707,7 +2672,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.5</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.6</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3287,18 +3252,6 @@
           </div>
         </div>
 
-        <div id="drTeamSyncBar" class="dr-sync-bar">
-          <div class="dr-sync-left">
-            <span id="drSyncStatusText">☁️ Sync Tim (Laptop A → CS B–H): Siap</span>
-          </div>
-          <div class="dr-sync-right">
-            <button type="button" id="drBtnSyncPush" class="dr-btn-sync-push" onclick="triggerShortcutUploadFilteredReport()" title="Kirim hasil report TERFILTER saat ini ke GitHub (Shortcut: Ctrl+Shift+U+L)">☁️ Bagikan Terfilter (Ctrl+Shift+U+L)</button>
-            <button type="button" id="drBtnSyncPull" class="dr-btn-sync-pull" onclick="triggerShortcutDownloadTeamReport()" title="Download laporan terbaru dari GitHub &amp; tampilkan cabang laptop ini (Shortcut: Ctrl+Shift+D+L)">🔄 Ambil Report (Ctrl+Shift+D+L)</button>
-            <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="openBranchPickerModal(false)" title="Pilih cabang yang ingin ditampilkan pada laptop ini">🏢 Pilih Cabang</button>
-            <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="openReportSyncModal()" title="Pengaturan Sync Report Tim (GitHub Cloud / Folder Bersama)">⚙ Sync Tim</button>
-          </div>
-        </div>
-
         <div id="drCustomRangeBar" class="dr-custom-bar show">
           <span>📅 Tanggal:</span>
           <input type="date" id="drStartDate" onchange="onDrManualDateTimeInput()">
@@ -3453,7 +3406,7 @@
       <div class="gh-field">
         <label for="ghCfgToken">GitHub Token (Opsional — Wajib jika Repo Private)</label>
         <input type="password" id="ghCfgToken" placeholder="github_pat_... (kosongkan jika Repo Public)">
-        <span class="gh-hint">Gunakan Fine-Grained Token khusus repo ini dengan izin <b>Contents: Read-only</b>.</span>
+        <span class="gh-hint">Untuk cek update cukup <b>Contents: Read-only</b>; untuk kirim report (<b>Ctrl+Shift+U+L</b>) gunakan izin <b>Contents: Read &amp; Write</b>.</span>
       </div>
       <label class="gh-check-row">
         <input type="checkbox" id="ghCfgAutoCheck" checked>
@@ -3474,7 +3427,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.5</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.6</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3485,7 +3438,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.5 → Terbaru: v2.10.5</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.6 → Terbaru: v2.10.6</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3586,7 +3539,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.5</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.6</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3728,84 +3681,6 @@
         </div>
       </div>
     </div>
-</div>
-
-<div id="reportSyncModalBackdrop" onclick="if(event.target===this) closeReportSyncModal()">
-  <div class="gh-modal" style="max-width:520px;">
-    <div class="gh-modal-head">
-      <span class="gh-modal-title">☁️ Pengaturan Sync Report Tim (Laptop A → CS B–H)</span>
-      <button class="sa-btn-sec" style="padding:2px 8px; font-size:11.5px;" onclick="closeReportSyncModal()">✕</button>
-    </div>
-    <div class="gh-modal-body" style="max-height:74vh; overflow-y:auto;">
-      <div style="font-size:11.6px; color:#475569; line-height:1.45; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
-        <b>Laptop A (AI Host)</b> mengirim teks laporan &amp; daftar percakapan ke GitHub / Folder Bersama, lalu <b>CS Laptop B–H</b> otomatis menarik laporan terbaru saat dibuka dan tiap 5 menit.
-      </div>
-      <div class="gh-field">
-        <label for="rsRoleSelect">Peran Laptop Ini</label>
-        <select id="rsRoleSelect" class="sf-select" style="width:100%;">
-          <option value="AUTO">Otomatis (Pengirim jika AI Aktif, Penerima jika CS)</option>
-          <option value="HOST">Laptop A — Pengirim Report (AI Host)</option>
-          <option value="CLIENT">Laptop B–H — Penerima Report (CS)</option>
-        </select>
-      </div>
-      <div class="gh-field">
-        <label for="rsSenderNameInput">Nama Pengirim (ditampilkan di laporan CS)</label>
-        <input type="text" id="rsSenderNameInput" placeholder="contoh: Laptop A (AI Host)">
-      </div>
-      <div class="gh-field">
-        <label for="rsModeSelect">Metode Sinkronisasi</label>
-        <select id="rsModeSelect" class="sf-select" style="width:100%;">
-          <option value="GITHUB">GitHub Cloud Sync (Rekomendasi — Beda WiFi / Cabang)</option>
-          <option value="FOLDER">Folder Bersama (LAN / Google Drive / OneDrive)</option>
-          <option value="BOTH">Keduanya (GitHub Cloud + Folder Bersama)</option>
-        </select>
-      </div>
-      <div class="gh-field">
-        <label for="rsGhOwnerInput">GitHub Owner / Repo / Branch (Opsional — kosong = ikut setting Update)</label>
-        <div style="display:grid; grid-template-columns:1fr 1.2fr 0.7fr; gap:6px;">
-          <input type="text" id="rsGhOwnerInput" placeholder="Owner (auto)">
-          <input type="text" id="rsGhRepoInput" placeholder="Repo (auto)">
-          <input type="text" id="rsGhBranchInput" placeholder="main">
-        </div>
-      </div>
-      <div class="gh-field">
-        <label for="rsGhTokenInput">GitHub Token (Wajib di Laptop A untuk Kirim • Izin Contents: Read &amp; Write)</label>
-        <input type="password" id="rsGhTokenInput" placeholder="github_pat_... (Laptop B-H kosongkan jika repo public)">
-        <span class="gh-hint">Jika dikosongkan, otomatis menggunakan token dari Pengaturan Update GitHub (⚙ pojok kiri bawah).</span>
-      </div>
-      <div class="gh-field">
-        <label for="rsSharedPathInput">Path File Folder Bersama (Opsional — untuk mode Folder / Keduanya)</label>
-        <input type="text" id="rsSharedPathInput" placeholder="contoh: G:\My Drive\shared_daily_report.json atau \\SERVER\Share\report.json">
-      </div>
-      <div class="gh-field">
-        <label for="rsDefaultBranchesInput">Cabang Default Laptop Ini (untuk CS saat Ctrl+Shift+D+L)</label>
-        <div style="display:grid; grid-template-columns:1.4fr 0.9fr; gap:6px;">
-          <input type="text" id="rsDefaultBranchesInput" placeholder="contoh: CSB atau BOS, CSJ (kosong = pilih manual)">
-          <select id="rsDefaultPlatformSelect" class="sf-select" style="width:100%;">
-            <option value="ALL">Semua Platform</option>
-            <option value="SHOPEE">Shopee Saja</option>
-            <option value="TIKTOK">Tokped/TT Saja</option>
-          </select>
-        </div>
-        <span class="gh-hint">Pisahkan koma jika lebih dari 1 cabang (mis. <b>CSB, CST</b>). Saat CS tekan <b>Ctrl+Shift+D+L</b>, laporan otomatis diunduh dari GitHub &amp; langsung difilter ke cabang ini.</span>
-      </div>
-      <label class="gh-check-row">
-        <input type="checkbox" id="rsAutoPublishCheck" checked>
-        <span>Laptop A: Otomatis kirim ke CS saat Rekap 07:45 &amp; ✨ Generate Laporan</span>
-      </label>
-      <label class="gh-check-row">
-        <input type="checkbox" id="rsAutoPullCheck" checked>
-        <span>Laptop B–H: Otomatis ambil laporan terbaru saat aplikasi dibuka &amp; tiap 5 menit</span>
-      </label>
-    </div>
-    <div class="gh-modal-foot" style="justify-content:space-between;">
-      <button type="button" class="sa-btn-sec" onclick="pullTeamDailyReport(true)">🔄 Tes Ambil</button>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="sa-btn-sec" onclick="closeReportSyncModal()">Batal</button>
-        <button type="button" class="dr-btn-primary" onclick="saveReportSyncModal()">💾 Simpan Pengaturan</button>
-      </div>
-    </div>
-  </div>
 </div>
 
 <div id="branchPickModalBackdrop" onclick="if(event.target===this) closeBranchPickerModal()">
@@ -5350,8 +5225,7 @@
           closeOrderDetailModal();
         } else if (document.getElementById('branchPickModalBackdrop')?.classList.contains('show')) {
           closeBranchPickerModal();
-        } else if (document.getElementById('reportSyncModalBackdrop')?.classList.contains('show')) {
-          closeReportSyncModal();
+
         } else if (_roFloatWindows.size > 0) {
           closeTopmostReadOnlyPopup();
         }
@@ -13658,7 +13532,6 @@
           <span>Semua</span><span class="cnt">${allBuyersSet.size}</span>
         </button>
         ${chipsHtml || '<span style="color:#94a3b8; font-size:11.2px;">(tidak ada toko pada rentang waktu / platform ini)</span>'}
-        <button type="button" class="dr-btn-save-branch" onclick="saveCurrentReportSelectionAsDefaultBranch()" title="Simpan pilihan toko &amp; platform saat ini sebagai default laptop ini (otomatis terpakai saat tekan Ctrl+Shift+D+L)">⭐ Jadikan Default Laptop Ini</button>
       `;
     }
   }
@@ -13950,7 +13823,6 @@
 
       addAiLog(`✨ [Report Harian] Generate Laporan AI selesai (${summarizedCount} percakapan dirangkum dalam ${elapsed} ms).`, 'ok');
       showToast(`✨ Laporan AI berhasil digenerate (${summarizedCount} percakapan dirangkum)!`);
-      if (typeof maybeAutoPublishTeamReport === 'function') maybeAutoPublishTeamReport(finalText);
     } catch (err) {
       const msg = err?.message || String(err);
       addAiLog(`❌ [Report Harian] Gagal Generate Laporan AI: ${msg}`, 'err');
@@ -14337,7 +14209,6 @@
         previewEl.value = buildDailyReportText(items);
       }
     }
-    if (typeof renderTeamSyncStatusBar === 'function') renderTeamSyncStatusBar();
     updateCsvButtonLabel();
   }
 
@@ -14357,7 +14228,6 @@
     saveAiReportSnapshots();
     if (activeTab === 'REPORT') renderDailyReport();
     addAiLog(`[Report Harian 07:45] Rangkuman dibuat (${groups.length} pembeli, ${items.length} interaksi).`, 'ok');
-    if (typeof maybeAutoPublishTeamReport === 'function') maybeAutoPublishTeamReport(text);
     if (manual) {
       showToast(`Rangkuman Harian diperbarui (${groups.length} pembeli).`);
     } else {
@@ -14410,29 +14280,18 @@
 
 
   /* ===========================================================
-     MODUL 7B: TEAM REPORT SYNC (LAPTOP A -> CS LAPTOP B, C, D, E, F, G, H)
-     v2.10.5: Shortcut Ctrl+Shift+U+L (Upload Terfilter) & Ctrl+Shift+D+L (Download + Filter Cabang)
+     MODUL 7B: GITHUB REPORT SHORTCUT SYNC (2 OPSI SAJA)
+     - Ctrl + Shift + U + L : Kirim hasil report TERFILTER saat ini ke GitHub
+     - Ctrl + Shift + D + L : Unduh report terbaru dari GitHub & tampilkan cabang tertentu
      =========================================================== */
   const STORAGE_REPORT_SYNC_CFG_KEY = 'CODESHOP_REPORT_SYNC_CFG_V1';
   const STORAGE_SYNCED_TEAM_REPORT_KEY = 'CODESHOP_SYNCED_TEAM_REPORT_V1';
 
   const DEFAULT_REPORT_SYNC_CFG = {
-    role: 'AUTO',
-    senderName: 'Laptop A (AI Host)',
-    mode: 'GITHUB',
-    ghOwner: '',
-    ghRepo: '',
-    ghBranch: '',
-    ghToken: '',
     ghFilePath: 'shared_daily_report.json',
-    sharedFilePath: '',
     defaultBranches: [],
     defaultPlatform: 'ALL',
-    autoPublish: true,
-    autoPull: true,
-    lastSyncAt: '',
-    lastSyncSource: '',
-    lastSyncError: ''
+    lastSyncAt: ''
   };
 
   let reportSyncCfg = (() => {
@@ -14476,26 +14335,10 @@
     }
   }
 
-  function isThisLaptopReportHost() {
-    if (reportSyncCfg.role === 'HOST') return true;
-    if (reportSyncCfg.role === 'CLIENT') return false;
-    return Boolean(aiUnlocked);
-  }
-
-  function parseBranchListInput(str) {
-    return Array.from(new Set(
-      String(str || '')
-        .split(/[,;\n]+/)
-        .map((s) => s.trim().toUpperCase())
-        .filter(Boolean)
-    ));
-  }
-
   function resolveBranchSelectionToStoreCodes(branchList, platformMode = 'ALL') {
     const cleanBranches = Array.isArray(branchList) ? branchList.map((s) => String(s || '').trim().toUpperCase()).filter(Boolean) : [];
     if (!cleanBranches.length) return [];
 
-    // Kumpulkan semua kode toko yang ada di log report maupun daftar toko aplikasi
     const knownStores = new Set([...(stores || [])]);
     (aiReportLogs || []).forEach((it) => { if (it && it.store) knownStores.add(it.store); });
 
@@ -14504,17 +14347,11 @@
       if (entry.startsWith('TK_')) {
         if (platformMode !== 'SHOPEE') matched.add(entry);
       } else {
-        // Kode cabang (mis. CSB) -> otomatis mencakup Shopee & Tokped/TT sesuai filter platform
         if (platformMode !== 'TIKTOK') matched.add(entry);
-        if (platformMode !== 'SHOPEE') {
-          const tkCode = `TK_${entry}`;
-          if (knownStores.has(tkCode) || platformMode === 'TIKTOK') matched.add(tkCode);
-          else matched.add(tkCode);
-        }
+        if (platformMode !== 'SHOPEE') matched.add(`TK_${entry}`);
       }
     });
 
-    // Pastikan juga jika ada kode di knownStores yang base-nya sama persis
     knownStores.forEach((st) => {
       const up = String(st).toUpperCase();
       const base = getStoreBaseCode(up);
@@ -14540,20 +14377,7 @@
     renderDailyReport();
   }
 
-  function saveCurrentReportSelectionAsDefaultBranch() {
-    const picked = Array.from(drSelectedStores);
-    reportSyncCfg.defaultBranches = picked;
-    reportSyncCfg.defaultPlatform = drPlatformFilter || 'ALL';
-    saveReportSyncCfg();
-    renderTeamSyncStatusBar();
-    if (picked.length > 0) {
-      showToast(`⭐ Cabang default laptop ini disimpan: ${picked.map(getStoreLabel).join(', ')} (${drPlatformFilter}).`);
-    } else {
-      showToast(`⭐ Default laptop ini diatur ke: Semua Cabang (${drPlatformFilter}).`);
-    }
-  }
-
-  // ===== MODAL PILIH CABANG CEPAT (UNTUK LAPTOP CS B-H) =====
+  // ===== MODAL PILIH CABANG (OTOMATIS MUNCUL SAAT CTRL+SHIFT+D+L) =====
   let _bpTempBranches = new Set();
   let _bpTempPlatform = 'ALL';
 
@@ -14580,7 +14404,6 @@
     const grid = document.getElementById('bpBranchGrid');
     if (!grid) return;
 
-    // Hitung jumlah pembeli per kode cabang dari laporan yang sedang ada (mengikuti platform modal)
     const countByBase = {};
     const allBases = new Set();
     (stores || []).forEach((st) => allBases.add(getStoreBaseCode(st).toUpperCase()));
@@ -14622,7 +14445,7 @@
     if (sub) {
       sub.innerHTML = fromDownload
         ? '✅ Report terbaru dari GitHub sudah diunduh! Pilih <b>cabang milik laptop ini</b> agar langsung difilter (otomatis diingat untuk <b>Ctrl+Shift+D+L</b> berikutnya).'
-        : 'Pilih satu atau beberapa cabang yang ingin ditampilkan di Report Harian (bisa pilih Shopee saja, Tokped/TT saja, atau keduanya).';
+        : 'Pilih cabang yang ingin ditampilkan di Report Harian (bisa pilih Shopee saja, Tokped/TT saja, atau keduanya).';
     }
     const saveChk = document.getElementById('bpSaveDefaultCheck');
     if (saveChk) saveChk.checked = true;
@@ -14657,10 +14480,10 @@
       try { updCfg = ipcRenderer.sendSync('get-update-config') || {}; } catch (_) {}
     }
     return {
-      owner: (reportSyncCfg.ghOwner || updCfg.owner || '').trim(),
-      repo: (reportSyncCfg.ghRepo || updCfg.repo || '').trim(),
-      branch: (reportSyncCfg.ghBranch || updCfg.branch || 'main').trim() || 'main',
-      token: (reportSyncCfg.ghToken || updCfg.token || '').trim(),
+      owner: (updCfg.owner || reportSyncCfg.ghOwner || '').trim(),
+      repo: (updCfg.repo || reportSyncCfg.ghRepo || '').trim(),
+      branch: (updCfg.branch || reportSyncCfg.ghBranch || 'main').trim() || 'main',
+      token: (updCfg.token || reportSyncCfg.ghToken || '').trim(),
       filePath: (reportSyncCfg.ghFilePath || 'shared_daily_report.json').trim().replace(/^\/+/, '')
     };
   }
@@ -14690,83 +14513,11 @@
         res.on('data', (c) => chunks.push(c));
         res.on('end', () => resolve({ statusCode: res.statusCode || 0, raw: Buffer.concat(chunks).toString('utf8') }));
       });
-      req.on('timeout', () => req.destroy(new Error('Koneksi sync timeout (25 detik).')));
+      req.on('timeout', () => req.destroy(new Error('Koneksi GitHub timeout (25 detik).')));
       req.on('error', reject);
       if (bodyStr !== null) req.write(bodyStr);
       req.end();
     });
-  }
-
-  function renderTeamSyncStatusBar() {
-    const bar = document.getElementById('drTeamSyncBar');
-    const txt = document.getElementById('drSyncStatusText');
-    const pushBtn = document.getElementById('drBtnSyncPush');
-    if (!bar || !txt) return;
-
-    const isHost = isThisLaptopReportHost();
-    if (pushBtn) pushBtn.style.display = isHost ? 'inline-block' : 'none';
-
-    const roleLbl = isHost ? 'Laptop A (Pengirim)' : 'CS (Penerima)';
-    const modeLbl = reportSyncCfg.mode === 'FOLDER' ? 'Folder Bersama' : (reportSyncCfg.mode === 'BOTH' ? 'GitHub + Folder' : 'GitHub Cloud');
-    const defBranchNote = (reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0)
-      ? ` • Cabang Default: ${reportSyncCfg.defaultBranches.join(', ')}`
-      : '';
-
-    bar.classList.remove('synced', 'err');
-    if (reportSyncCfg.lastSyncError) {
-      bar.classList.add('err');
-      txt.innerText = `⚠️ [${roleLbl} • ${modeLbl}] ${reportSyncCfg.lastSyncError}`;
-    } else if (syncedTeamReport && syncedTeamReport.publishedAt) {
-      bar.classList.add('synced');
-      const buyersCnt = syncedTeamReport.totalBuyers ?? (Array.isArray(syncedTeamReport.logs) ? groupDailyReportByBuyer(syncedTeamReport.logs).length : 0);
-      const rngNote = syncedTeamReport.filterLabel ? ` • Filter: ${syncedTeamReport.filterLabel}` : '';
-      txt.innerText = `☁️ [${roleLbl}] Report Tim dari ${syncedTeamReport.senderName || 'Laptop A'} • ${syncedTeamReport.publishedAt} (${buyersCnt} pembeli${rngNote})${defBranchNote}`;
-    } else if (reportSyncCfg.lastSyncAt) {
-      bar.classList.add('synced');
-      txt.innerText = `☁️ [${roleLbl} • ${modeLbl}] Terakhir sinkron: ${reportSyncCfg.lastSyncAt} (${reportSyncCfg.lastSyncSource || 'OK'})${defBranchNote}`;
-    } else {
-      txt.innerText = `☁️ Sync Tim [${roleLbl} • ${modeLbl}]: ${isHost ? 'Ctrl+Shift+U+L untuk kirim report terfilter ke GitHub' : 'Ctrl+Shift+D+L untuk unduh report cabang ini dari GitHub'}${defBranchNote}`;
-    }
-  }
-
-  function openReportSyncModal() {
-    document.getElementById('rsRoleSelect').value = reportSyncCfg.role || 'AUTO';
-    document.getElementById('rsSenderNameInput').value = reportSyncCfg.senderName || 'Laptop A (AI Host)';
-    document.getElementById('rsModeSelect').value = reportSyncCfg.mode || 'GITHUB';
-    document.getElementById('rsGhOwnerInput').value = reportSyncCfg.ghOwner || '';
-    document.getElementById('rsGhRepoInput').value = reportSyncCfg.ghRepo || '';
-    document.getElementById('rsGhBranchInput').value = reportSyncCfg.ghBranch || '';
-    document.getElementById('rsGhTokenInput').value = reportSyncCfg.ghToken || '';
-    document.getElementById('rsSharedPathInput').value = reportSyncCfg.sharedFilePath || '';
-    document.getElementById('rsDefaultBranchesInput').value = (reportSyncCfg.defaultBranches || []).join(', ');
-    document.getElementById('rsDefaultPlatformSelect').value = reportSyncCfg.defaultPlatform || 'ALL';
-    document.getElementById('rsAutoPublishCheck').checked = reportSyncCfg.autoPublish !== false;
-    document.getElementById('rsAutoPullCheck').checked = reportSyncCfg.autoPull !== false;
-    document.getElementById('reportSyncModalBackdrop')?.classList.add('show');
-  }
-
-  function closeReportSyncModal() {
-    document.getElementById('reportSyncModalBackdrop')?.classList.remove('show');
-  }
-
-  function saveReportSyncModal() {
-    reportSyncCfg.role = document.getElementById('rsRoleSelect').value || 'AUTO';
-    reportSyncCfg.senderName = (document.getElementById('rsSenderNameInput').value || '').trim() || 'Laptop A (AI Host)';
-    reportSyncCfg.mode = document.getElementById('rsModeSelect').value || 'GITHUB';
-    reportSyncCfg.ghOwner = (document.getElementById('rsGhOwnerInput').value || '').trim();
-    reportSyncCfg.ghRepo = (document.getElementById('rsGhRepoInput').value || '').trim();
-    reportSyncCfg.ghBranch = (document.getElementById('rsGhBranchInput').value || '').trim();
-    reportSyncCfg.ghToken = (document.getElementById('rsGhTokenInput').value || '').trim();
-    reportSyncCfg.sharedFilePath = (document.getElementById('rsSharedPathInput').value || '').trim();
-    reportSyncCfg.defaultBranches = parseBranchListInput(document.getElementById('rsDefaultBranchesInput').value);
-    reportSyncCfg.defaultPlatform = document.getElementById('rsDefaultPlatformSelect').value || 'ALL';
-    reportSyncCfg.autoPublish = Boolean(document.getElementById('rsAutoPublishCheck').checked);
-    reportSyncCfg.autoPull = Boolean(document.getElementById('rsAutoPullCheck').checked);
-    reportSyncCfg.lastSyncError = '';
-    saveReportSyncCfg();
-    closeReportSyncModal();
-    renderTeamSyncStatusBar();
-    showToast('Pengaturan Sync Report Tim berhasil disimpan.');
   }
 
   function describeCurrentReportFilter() {
@@ -14786,14 +14537,12 @@
     return `${timeLbl} | ${platLbl} | ${stLbl}`;
   }
 
-  function buildSharedReportPayload(customSummaryText = null, opts = {}) {
+  function buildFilteredUploadPayload() {
     const now = new Date();
-    const forceFiltered = Boolean(opts && opts.forceFiltered);
     const items = getFilteredReportItems();
-    const sourceItems = forceFiltered ? items : (items.length > 0 ? items : aiReportLogs);
-    const groups = groupDailyReportByBuyer(sourceItems);
-    const summaryText = customSummaryText || (forceFiltered ? buildDailyReportText(sourceItems) : (document.getElementById('drTextPreview')?.value || buildDailyReportText(sourceItems)));
-    const logsToShare = sourceItems.slice(0, 500).map((it) => ({
+    const groups = groupDailyReportByBuyer(items);
+    const summaryText = buildDailyReportText(items);
+    const logsToShare = items.slice(0, 500).map((it) => ({
       ...it,
       avatar: ''
     }));
@@ -14806,12 +14555,11 @@
 
     return {
       version: 2,
-      filteredOnly: forceFiltered,
+      filteredOnly: true,
       filterLabel: describeCurrentReportFilter(),
       publishedTs: now.getTime(),
       publishedDateKey: getLocalDateKey(now),
       publishedAt: `${getLocalDateKey(now)} ${getLocalTimeHMS(now)} WIB`,
-      senderName: reportSyncCfg.senderName || 'Laptop A (AI Host)',
       totalBuyers: groups.length,
       totalInteractions: logsToShare.length,
       summaryText,
@@ -14820,307 +14568,173 @@
     };
   }
 
-  async function publishDailyReportToTeam(manual = true, customSummaryText = null, opts = {}) {
+  // OPSI 1: Ctrl + Shift + U + L -> Kirim hasil report TERFILTER saat ini ke GitHub
+  async function triggerShortcutUploadFilteredReport() {
     if (_reportSyncBusy) return false;
-    const forceFiltered = Boolean(opts && opts.forceFiltered);
-    const sourceTag = opts?.sourceTag || 'Sync Tim';
+    const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
+    if (items.length === 0) {
+      showToast('⚠️ [Ctrl+Shift+U+L] Tidak ada laporan pada filter saat ini untuk dikirim ke GitHub.');
+      return false;
+    }
 
-    if (forceFiltered) {
-      const filteredNow = getFilteredReportItems();
-      if (filteredNow.length === 0) {
-        if (manual) showToast(`⚠️ [${sourceTag}] Tidak ada data laporan pada filter saat ini untuk dikirim ke GitHub.`);
-        return false;
-      }
+    const gh = resolveEffectiveGhSyncTarget();
+    if (!gh.owner || !gh.repo || !gh.token) {
+      showToast('⚠️ [Ctrl+Shift+U+L] Atur GitHub Owner, Repo & Token (izin Read & Write) di ⚙ pojok kiri bawah.');
+      openGhSettingsModal();
+      return false;
     }
 
     _reportSyncBusy = true;
-    const pushBtn = document.getElementById('drBtnSyncPush');
-    if (pushBtn) { pushBtn.disabled = true; pushBtn.innerText = '⏳ Mengirim...'; }
+    showToast(`⏳ [Ctrl+Shift+U+L] Mengirim ${groups.length} pembeli (${items.length} interaksi) terfilter ke GitHub...`);
 
     try {
-      const payload = buildSharedReportPayload(customSummaryText, opts);
-      const mode = reportSyncCfg.mode || 'GITHUB';
-      const sentVia = [];
+      const payload = buildFilteredUploadPayload();
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.filePath}`;
+      const authHeaders = { 'Authorization': `Bearer ${gh.token}` };
 
-      if (mode === 'FOLDER' || mode === 'BOTH') {
-        const fp = (reportSyncCfg.sharedFilePath || '').trim();
-        if (!fp) {
-          if (mode === 'FOLDER') throw new Error('Path File Folder Bersama belum diisi di ⚙ Sync Tim.');
-        } else if (nodeFs) {
-          nodeFs.writeFileSync(fp, JSON.stringify(payload, null, 2), 'utf8');
-          sentVia.push('Folder Bersama');
-        }
+      let existingSha = null;
+      const getRes = await httpsJsonRequest('GET', `${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, authHeaders, null, 20000);
+      if (getRes.statusCode === 200) {
+        try { existingSha = JSON.parse(getRes.raw)?.sha || null; } catch (_) {}
+      } else if (getRes.statusCode !== 404) {
+        throw new Error(`GitHub GET HTTP ${getRes.statusCode}`);
       }
 
-      if (mode === 'GITHUB' || mode === 'BOTH') {
-        const gh = resolveEffectiveGhSyncTarget();
-        if (!gh.owner || !gh.repo) {
-          throw new Error('GitHub Owner/Repo belum diatur (isi di ⚙ Update GitHub atau ⚙ Sync Tim).');
-        }
-        if (!gh.token) {
-          throw new Error('GitHub Token (Contents: Read & Write) wajib diisi di Laptop A lewat ⚙ Sync Tim agar bisa mengirim laporan ke CS.');
-        }
+      const contentB64 = Buffer.from(JSON.stringify(payload, null, 2), 'utf8').toString('base64');
+      const putBody = {
+        message: `Sync Report Harian AI (${payload.publishedAt} • ${payload.totalBuyers} pembeli)`,
+        content: contentB64,
+        branch: gh.branch
+      };
+      if (existingSha) putBody.sha = existingSha;
 
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.filePath}`;
-        const authHeaders = { 'Authorization': `Bearer ${gh.token}` };
-
-        let existingSha = null;
-        const getRes = await httpsJsonRequest('GET', `${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, authHeaders, null, 20000);
-        if (getRes.statusCode === 200) {
-          try { existingSha = JSON.parse(getRes.raw)?.sha || null; } catch (_) {}
-        } else if (getRes.statusCode !== 404) {
-          throw new Error(`GitHub GET HTTP ${getRes.statusCode}`);
-        }
-
-        const contentB64 = Buffer.from(JSON.stringify(payload, null, 2), 'utf8').toString('base64');
-        const putBody = {
-          message: `Sync Report Harian AI (${payload.publishedAt} • ${payload.totalBuyers} pembeli)`,
-          content: contentB64,
-          branch: gh.branch
-        };
-        if (existingSha) putBody.sha = existingSha;
-
-        const putRes = await httpsJsonRequest('PUT', apiUrl, authHeaders, putBody, 25000);
-        if (putRes.statusCode !== 200 && putRes.statusCode !== 201) {
-          let detail = `HTTP ${putRes.statusCode}`;
-          try { detail += `: ${JSON.parse(putRes.raw)?.message || ''}`; } catch (_) {}
-          throw new Error(`Gagal kirim ke GitHub (${detail})`);
-        }
-        sentVia.push('GitHub Cloud');
+      const putRes = await httpsJsonRequest('PUT', apiUrl, authHeaders, putBody, 25000);
+      if (putRes.statusCode !== 200 && putRes.statusCode !== 201) {
+        let detail = `HTTP ${putRes.statusCode}`;
+        try { detail += `: ${JSON.parse(putRes.raw)?.message || ''}`; } catch (_) {}
+        throw new Error(`Gagal kirim ke GitHub (${detail})`);
       }
 
       syncedTeamReport = payload;
       saveSyncedTeamReport();
       reportSyncCfg.lastSyncAt = payload.publishedAt;
-      reportSyncCfg.lastSyncSource = `Terkirim via ${sentVia.join(' + ')}`;
-      reportSyncCfg.lastSyncError = '';
       saveReportSyncCfg();
-      renderTeamSyncStatusBar();
-      addAiLog(`☁️ [${sourceTag}] Report Terfilter (${payload.totalBuyers} pembeli / ${payload.totalInteractions} interaksi) berhasil dikirim via ${sentVia.join(' + ')}.`, 'ok');
-      if (manual) showToast(`✅ [${sourceTag}] Report terfilter (${payload.totalBuyers} pembeli) terkirim ke ${sentVia.join(' + ')}!`);
+      addAiLog(`☁️ [Ctrl+Shift+U+L] Report terfilter (${payload.totalBuyers} pembeli / ${payload.totalInteractions} interaksi) terkirim ke GitHub.`, 'ok');
+      showToast(`✅ [Ctrl+Shift+U+L] ${payload.totalBuyers} pembeli terfilter berhasil dikirim ke GitHub!`);
       return true;
     } catch (err) {
       const msg = err?.message || String(err);
-      reportSyncCfg.lastSyncError = msg;
-      saveReportSyncCfg();
-      renderTeamSyncStatusBar();
-      if (manual) showToast(`❌ [${sourceTag}] Gagal kirim report: ${msg}`);
+      showToast(`❌ [Ctrl+Shift+U+L] ${msg}`);
       return false;
     } finally {
       _reportSyncBusy = false;
-      if (pushBtn) { pushBtn.disabled = false; pushBtn.innerText = '☁️ Bagikan Terfilter (Ctrl+Shift+U+L)'; }
     }
   }
 
-  function applyReceivedTeamReport(payload, sourceLabel, opts = {}) {
-    if (!payload || typeof payload !== 'object') return 0;
-    let addedLogs = 0;
-    const isClient = !isThisLaptopReportHost();
-    const shouldReplace = Boolean(isClient && (opts.replaceTeamBatch || payload.filteredOnly));
+  // OPSI 2: Ctrl + Shift + D + L -> Unduh otomatis dari GitHub & tampilkan report cabang tertentu
+  async function triggerShortcutDownloadTeamReport() {
+    if (_reportSyncBusy) return false;
+    const gh = resolveEffectiveGhSyncTarget();
+    if (!gh.owner || !gh.repo) {
+      showToast('⚠️ [Ctrl+Shift+D+L] Sumber GitHub (Owner/Repo) belum diatur di ⚙ pojok kiri bawah.');
+      openGhSettingsModal();
+      return false;
+    }
 
-    if (Array.isArray(payload.logs)) {
-      if (shouldReplace) {
-        // Laptop CS: tampilkan persis batch laporan terbaru yang dikirim Laptop A (tanpa tercampur sisa hari sebelumnya)
-        aiReportLogs = payload.logs.slice(0, 1500).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-        addedLogs = aiReportLogs.length;
-        saveAiReportLogs();
-      } else if (payload.logs.length > 0) {
-        const existingIds = new Set(aiReportLogs.map((x) => x.id));
-        const newOnes = [];
-        payload.logs.forEach((it) => {
-          if (it && it.id && !existingIds.has(it.id)) {
-            existingIds.add(it.id);
-            newOnes.push(it);
-            addedLogs++;
-          }
-        });
-        if (newOnes.length > 0) {
-          aiReportLogs = [...newOnes, ...aiReportLogs]
-            .sort((a, b) => (b.ts || 0) - (a.ts || 0))
-            .slice(0, 1500);
-          saveAiReportLogs();
+    _reportSyncBusy = true;
+    showToast('⏳ [Ctrl+Shift+D+L] Mengunduh laporan terbaru dari GitHub...');
+
+    try {
+      let payload = null;
+      if (gh.token) {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.filePath}?ref=${encodeURIComponent(gh.branch)}`;
+        const res = await httpsJsonRequest('GET', apiUrl, { 'Authorization': `Bearer ${gh.token}` }, null, 20000);
+        if (res.statusCode === 200) {
+          const obj = JSON.parse(res.raw);
+          const decoded = Buffer.from(String(obj.content || '').replace(/\n/g, ''), 'base64').toString('utf8');
+          payload = JSON.parse(decoded);
+        } else if (res.statusCode === 404) {
+          showToast('Belum ada report yang dikirim ke GitHub (tekan Ctrl+Shift+U+L di laptop pengirim dulu).');
+          return false;
+        } else {
+          throw new Error(`GitHub HTTP ${res.statusCode}`);
+        }
+      } else {
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/${encodeURIComponent(gh.branch)}/${gh.filePath}?t=${Date.now()}`;
+        const res = await httpsJsonRequest('GET', rawUrl, { 'Accept': 'application/json' }, null, 20000);
+        if (res.statusCode === 200) {
+          payload = JSON.parse(res.raw);
+        } else if (res.statusCode === 404) {
+          showToast('Belum ada report yang dikirim ke GitHub (tekan Ctrl+Shift+U+L di laptop pengirim dulu).');
+          return false;
+        } else {
+          throw new Error(`GitHub Raw HTTP ${res.statusCode}`);
         }
       }
-    }
 
-    if (payload.groupSummaries && typeof payload.groupSummaries === 'object') {
-      let sumChanged = false;
-      Object.entries(payload.groupSummaries).forEach(([k, v]) => {
-        if (v && v.summary) {
-          aiDailyGroupSummaries[k] = v;
-          sumChanged = true;
-        }
-      });
-      if (sumChanged) saveAiDailyGroupSummaries();
-    }
+      if (!payload || typeof payload !== 'object') {
+        showToast('File laporan di GitHub kosong atau tidak valid.');
+        return false;
+      }
 
-    syncedTeamReport = payload;
-    saveSyncedTeamReport();
-    reportSyncCfg.lastSyncAt = payload.publishedAt || getLocalTimeHMS(new Date());
-    reportSyncCfg.lastSyncSource = sourceLabel;
-    reportSyncCfg.lastSyncError = '';
-    saveReportSyncCfg();
+      const sameBatchAlreadyLoaded = Boolean(
+        syncedTeamReport && syncedTeamReport.publishedTs && payload.publishedTs &&
+        syncedTeamReport.publishedTs === payload.publishedTs &&
+        activeTab === 'REPORT'
+      );
 
-    // Saat laptop CS menerima laporan terfilter dari Laptop A, pastikan periode di-reset ke ALL agar tidak terpotong ulang, lalu terapkan cabang default jika ada
-    if (opts.fromShortcut || shouldReplace) {
-      const pSel = document.getElementById('drPeriodSelect');
-      if (pSel) pSel.value = 'ALL';
+      if (Array.isArray(payload.logs)) {
+        aiReportLogs = payload.logs.slice(0, 1500).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        saveAiReportLogs();
+      }
+      if (payload.groupSummaries && typeof payload.groupSummaries === 'object') {
+        Object.entries(payload.groupSummaries).forEach(([k, v]) => {
+          if (v && v.summary) aiDailyGroupSummaries[k] = v;
+        });
+        saveAiDailyGroupSummaries();
+      }
+
+      syncedTeamReport = payload;
+      saveSyncedTeamReport();
+      reportSyncCfg.lastSyncAt = payload.publishedAt || getLocalTimeHMS(new Date());
+      saveReportSyncCfg();
+
+      // Reset rentang waktu lokal ke ALL agar batch terfilter dari GitHub tampil utuh
+      const pSel = document.getElementById('drPeriodSelect'); if (pSel) pSel.value = 'ALL';
       const sDate = document.getElementById('drStartDate'); if (sDate) sDate.value = '';
       const eDate = document.getElementById('drEndDate'); if (eDate) eDate.value = '';
       const sTime = document.getElementById('drStartTime'); if (sTime) sTime.value = '00:00';
       const eTime = document.getElementById('drEndTime'); if (eTime) eTime.value = '23:59';
 
-      if (reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0) {
+      const hasDefBranches = Boolean(reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0);
+      if (hasDefBranches) {
         applyBranchAndPlatformFilterToReport(reportSyncCfg.defaultBranches, reportSyncCfg.defaultPlatform || 'ALL');
       } else if (reportSyncCfg.defaultPlatform && reportSyncCfg.defaultPlatform !== 'ALL') {
         setDailyReportPlatformFilter(reportSyncCfg.defaultPlatform);
       }
-    }
 
-    if (activeTab === 'REPORT') renderDailyReport();
-    else {
-      populateDailyReportStoreFilter();
-      updateReportBadge();
-      renderTeamSyncStatusBar();
-    }
-    return addedLogs;
-  }
+      if (activeTab !== 'REPORT') switchTab('REPORT');
+      else renderDailyReport();
 
-  async function pullTeamDailyReport(manual = false, opts = {}) {
-    if (_reportSyncBusy) return false;
-    _reportSyncBusy = true;
-    const pullBtn = document.getElementById('drBtnSyncPull');
-    if (pullBtn) { pullBtn.disabled = true; pullBtn.innerText = '⏳ Mengunduh...'; }
-
-    try {
-      const mode = reportSyncCfg.mode || 'GITHUB';
-      let payload = null;
-      let sourceLabel = '';
-
-      if ((mode === 'FOLDER' || mode === 'BOTH') && reportSyncCfg.sharedFilePath && nodeFs) {
-        const fp = reportSyncCfg.sharedFilePath.trim();
-        if (fp && nodeFs.existsSync(fp)) {
-          payload = JSON.parse(nodeFs.readFileSync(fp, 'utf8'));
-          sourceLabel = 'Folder Bersama';
-        }
-      }
-
-      if (!payload && (mode === 'GITHUB' || mode === 'BOTH')) {
-        const gh = resolveEffectiveGhSyncTarget();
-        if (gh.owner && gh.repo) {
-          if (gh.token) {
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.filePath}?ref=${encodeURIComponent(gh.branch)}`;
-            const res = await httpsJsonRequest('GET', apiUrl, { 'Authorization': `Bearer ${gh.token}` }, null, 20000);
-            if (res.statusCode === 200) {
-              const obj = JSON.parse(res.raw);
-              const decoded = Buffer.from(String(obj.content || '').replace(/\n/g, ''), 'base64').toString('utf8');
-              payload = JSON.parse(decoded);
-              sourceLabel = 'GitHub Cloud';
-            } else if (res.statusCode === 404) {
-              if (manual) showToast('Belum ada laporan yang dibagikan dari Laptop A di GitHub.');
-              return false;
-            } else {
-              throw new Error(`GitHub HTTP ${res.statusCode}`);
-            }
-          } else {
-            const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/${encodeURIComponent(gh.branch)}/${gh.filePath}?t=${Date.now()}`;
-            const res = await httpsJsonRequest('GET', rawUrl, { 'Accept': 'application/json' }, null, 20000);
-            if (res.statusCode === 200) {
-              payload = JSON.parse(res.raw);
-              sourceLabel = 'GitHub Cloud';
-            } else if (res.statusCode === 404) {
-              if (manual) showToast('Belum ada laporan yang dibagikan dari Laptop A.');
-              return false;
-            } else {
-              throw new Error(`GitHub Raw HTTP ${res.statusCode}`);
-            }
-          }
-        } else if (manual) {
-          throw new Error('Sumber GitHub belum diatur. Buka ⚙ Sync Tim atau ⚙ Update GitHub.');
-        }
-      }
-
-      if (!payload) {
-        if (manual) showToast('Belum ada file laporan tim yang tersedia.');
-        return false;
-      }
-
-      const prevTs = syncedTeamReport?.publishedTs || 0;
-      const addedLogs = applyReceivedTeamReport(payload, sourceLabel, opts);
-
-      if (opts.fromShortcut) {
-        if (activeTab !== 'REPORT') switchTab('REPORT');
-        else renderDailyReport();
-
-        const hasDefBranches = Boolean(reportSyncCfg.defaultBranches && reportSyncCfg.defaultBranches.length > 0);
-        if (hasDefBranches) {
-          const shownBuyers = groupDailyReportByBuyer(getFilteredReportItems()).length;
-          showToast(`✅ [Ctrl+Shift+D+L] Report diunduh (${payload.publishedAt || ''}) • Cabang ${reportSyncCfg.defaultBranches.join(', ')}: ${shownBuyers} pembeli.`);
-        } else {
-          showToast(`✅ [Ctrl+Shift+D+L] Report diunduh (${payload.totalBuyers || 0} pembeli) — pilih cabang laptop ini.`);
-          setTimeout(() => openBranchPickerModal(true), 120);
-        }
-      } else if (manual) {
+      if (hasDefBranches && !sameBatchAlreadyLoaded) {
         const shownBuyers = groupDailyReportByBuyer(getFilteredReportItems()).length;
-        showToast(`✅ Report Tim terbaru diambil (${shownBuyers} pembeli tampil • ${payload.publishedAt || ''}).`);
-      } else if ((payload.publishedTs || 0) > prevTs && addedLogs > 0) {
-        showToast(`📋 Report Harian baru diterima dari ${payload.senderName || 'Laptop A'} (${payload.totalBuyers || 0} pembeli)!`);
+        showToast(`✅ [Ctrl+Shift+D+L] Report diunduh (${payload.publishedAt || ''}) • Cabang ${reportSyncCfg.defaultBranches.join(', ')}: ${shownBuyers} pembeli.`);
+      } else {
+        showToast(sameBatchAlreadyLoaded
+          ? `🏢 Report terbaru sudah tampil — pilih cabang jika ingin ganti.`
+          : `✅ [Ctrl+Shift+D+L] Report diunduh (${payload.totalBuyers || 0} pembeli) — pilih cabang laptop ini.`);
+        setTimeout(() => openBranchPickerModal(true), 120);
       }
       return true;
     } catch (err) {
       const msg = err?.message || String(err);
-      if (manual) {
-        reportSyncCfg.lastSyncError = msg;
-        saveReportSyncCfg();
-        renderTeamSyncStatusBar();
-        showToast(`❌ Gagal ambil report tim: ${msg}`);
-      }
+      showToast(`❌ [Ctrl+Shift+D+L] Gagal unduh dari GitHub: ${msg}`);
       return false;
     } finally {
       _reportSyncBusy = false;
-      if (pullBtn) { pullBtn.disabled = false; pullBtn.innerText = '🔄 Ambil Report (Ctrl+Shift+D+L)'; }
     }
   }
-
-  async function triggerShortcutUploadFilteredReport() {
-    const items = getFilteredReportItems();
-    const groups = groupDailyReportByBuyer(items);
-    if (items.length === 0) {
-      showToast('⚠️ [Ctrl+Shift+U+L] Tidak ada laporan pada filter saat ini untuk dikirim ke GitHub.');
-      return;
-    }
-    showToast(`⏳ [Ctrl+Shift+U+L] Mengirim ${groups.length} pembeli (${items.length} interaksi) terfilter ke GitHub...`);
-    await publishDailyReportToTeam(true, null, { forceFiltered: true, sourceTag: 'Ctrl+Shift+U+L' });
-  }
-
-  async function triggerShortcutDownloadTeamReport() {
-    showToast('⏳ [Ctrl+Shift+D+L] Mengunduh laporan terbaru dari GitHub...');
-    await pullTeamDailyReport(true, { fromShortcut: true, replaceTeamBatch: true });
-  }
-
-  function maybeAutoPublishTeamReport(summaryText = null) {
-    if (!reportSyncCfg.autoPublish) return;
-    if (!isThisLaptopReportHost()) return;
-    const mode = reportSyncCfg.mode || 'GITHUB';
-    const gh = resolveEffectiveGhSyncTarget();
-    const canGh = (mode === 'GITHUB' || mode === 'BOTH') && Boolean(gh.owner && gh.repo && gh.token);
-    const canFolder = (mode === 'FOLDER' || mode === 'BOTH') && Boolean((reportSyncCfg.sharedFilePath || '').trim());
-    if (!canGh && !canFolder) return;
-    publishDailyReportToTeam(false, summaryText, { forceFiltered: false, sourceTag: 'Auto-Sync' });
-  }
-
-  setTimeout(() => {
-    if (reportSyncCfg.autoPull && !isThisLaptopReportHost()) {
-      pullTeamDailyReport(false, { replaceTeamBatch: true });
-    } else {
-      renderTeamSyncStatusBar();
-    }
-  }, 6000);
-  setInterval(() => {
-    if (reportSyncCfg.autoPull && !isThisLaptopReportHost()) {
-      pullTeamDailyReport(false, { replaceTeamBatch: true });
-    }
-  }, 5 * 60 * 1000);
 
   /* ===========================================================
      MODUL 9: UNIFIED EXTRA VIEW (PRODUK / PROMOSI / PERFORMA)
@@ -15748,7 +15362,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.5', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.6', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -17378,7 +16992,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.5)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.6)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

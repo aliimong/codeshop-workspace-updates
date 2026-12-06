@@ -1,9 +1,9 @@
 {
-  "version": "2.10.5",
+  "version": "2.10.6",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f026d3f276251b8593c1eb193f27cfb7c202ecce589bbc35e891c0f58c681dbc",
-  "notes": "v2.10.5: (1) Perbaikan bug Report Harian \u2014 jumlah di 'Semua Toko' & tiap toko kini otomatis mengikuti filter rentang waktu, tipe, dan platform secara real-time; (2) Filter Platform (Semua / Shopee Saja / Tokped/TT Saja) + Multi-Pilih Toko (chip interaktif + simpan cabang default laptop) di Report Harian; (3) Preset Shift Malam 16 Jam (16:00 Kemarin \u2013 07:45 Hari Ini) + tombol cepat 16:00\u201307:45; (4) Shortcut Ctrl+Shift+U+L (kirim report terfilter ke GitHub) & Ctrl+Shift+D+L (unduh otomatis dari GitHub dan tampilkan cabang tertentu di laptop CS).",
-  "releasedAt": "06 Des 2026 09:15 WIB",
+  "sha256": "ddb70002d2a728b76f06e8cb4776029ea474531443d100533fa6bf7d83594395",
+  "notes": "v2.10.6: Hapus total bar & menu Sync Tim di Report Harian sehingga bersih tanpa tombol tambahan \u2014 sinkronisasi report murni 2 shortcut saja: Ctrl+Shift+U+L (kirim report terfilter ke GitHub) dan Ctrl+Shift+D+L (unduh dari GitHub & tampilkan cabang tertentu).",
+  "releasedAt": "06 Des 2026 09:25 WIB",
   "installerUrl": ""
 }
