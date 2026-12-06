@@ -1,9 +1,9 @@
 {
-  "version": "2.10.6",
+  "version": "2.10.7",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "ddb70002d2a728b76f06e8cb4776029ea474531443d100533fa6bf7d83594395",
-  "notes": "v2.10.6: Hapus total bar & menu Sync Tim di Report Harian sehingga bersih tanpa tombol tambahan \u2014 sinkronisasi report murni 2 shortcut saja: Ctrl+Shift+U+L (kirim report terfilter ke GitHub) dan Ctrl+Shift+D+L (unduh dari GitHub & tampilkan cabang tertentu).",
-  "releasedAt": "06 Des 2026 09:25 WIB",
+  "sha256": "1ec06298f51be900363dbc63e176dda0e3b768e8819bbeab415d6047ef7d27e5",
+  "notes": "v2.10.7: Ubah shortcut sync report GitHub menjadi lebih simpel \u2014 Ctrl+Shift+O untuk upload hasil report terfilter ke GitHub, dan Ctrl+Shift+P untuk download report terbaru dari GitHub & tampilkan cabang tertentu.",
+  "releasedAt": "06 Des 2026 10:00 WIB",
   "installerUrl": ""
 }

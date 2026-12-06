@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.6</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2519,7 +2519,7 @@
     background: #0284c7; border-color: #0284c7; color: #ffffff;
   }
 
-  /* ===== v2.10.6: BRANCH PICKER MODAL (SHORTCUT CTRL+SHIFT+D+L) & MULTI-STORE CHIPS ===== */
+  /* ===== v2.10.7: BRANCH PICKER MODAL (SHORTCUT CTRL+SHIFT+P) & MULTI-STORE CHIPS ===== */
   #branchPickModalBackdrop {
     position: fixed; inset: 0; z-index: 9660; background: rgba(15, 23, 42, 0.55);
     display: none; align-items: center; justify-content: center; padding: 16px;
@@ -2672,7 +2672,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.6</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.7</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3406,7 +3406,7 @@
       <div class="gh-field">
         <label for="ghCfgToken">GitHub Token (Opsional — Wajib jika Repo Private)</label>
         <input type="password" id="ghCfgToken" placeholder="github_pat_... (kosongkan jika Repo Public)">
-        <span class="gh-hint">Untuk cek update cukup <b>Contents: Read-only</b>; untuk kirim report (<b>Ctrl+Shift+U+L</b>) gunakan izin <b>Contents: Read &amp; Write</b>.</span>
+        <span class="gh-hint">Untuk cek update cukup <b>Contents: Read-only</b>; untuk kirim report (<b>Ctrl+Shift+O</b>) gunakan izin <b>Contents: Read &amp; Write</b>.</span>
       </div>
       <label class="gh-check-row">
         <input type="checkbox" id="ghCfgAutoCheck" checked>
@@ -3427,7 +3427,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.6</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.7</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3438,7 +3438,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.6 → Terbaru: v2.10.6</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.7 → Terbaru: v2.10.7</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3539,7 +3539,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.6</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.7</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3707,7 +3707,7 @@
       </div>
       <label class="gh-check-row">
         <input type="checkbox" id="bpSaveDefaultCheck" checked>
-        <span>Simpan sebagai cabang default laptop ini (otomatis terpakai setiap tekan <b>Ctrl+Shift+D+L</b>)</span>
+        <span>Simpan sebagai cabang default laptop ini (otomatis terpakai setiap tekan <b>Ctrl+Shift+P</b>)</span>
       </label>
     </div>
     <div class="gh-modal-foot" style="justify-content:space-between;">
@@ -14281,8 +14281,8 @@
 
   /* ===========================================================
      MODUL 7B: GITHUB REPORT SHORTCUT SYNC (2 OPSI SAJA)
-     - Ctrl + Shift + U + L : Kirim hasil report TERFILTER saat ini ke GitHub
-     - Ctrl + Shift + D + L : Unduh report terbaru dari GitHub & tampilkan cabang tertentu
+     - Ctrl + Shift + O : Kirim hasil report TERFILTER saat ini ke GitHub
+     - Ctrl + Shift + P : Unduh report terbaru dari GitHub & tampilkan cabang tertentu
      =========================================================== */
   const STORAGE_REPORT_SYNC_CFG_KEY = 'CODESHOP_REPORT_SYNC_CFG_V1';
   const STORAGE_SYNCED_TEAM_REPORT_KEY = 'CODESHOP_SYNCED_TEAM_REPORT_V1';
@@ -14377,7 +14377,7 @@
     renderDailyReport();
   }
 
-  // ===== MODAL PILIH CABANG (OTOMATIS MUNCUL SAAT CTRL+SHIFT+D+L) =====
+  // ===== MODAL PILIH CABANG (OTOMATIS MUNCUL SAAT CTRL+SHIFT+P) =====
   let _bpTempBranches = new Set();
   let _bpTempPlatform = 'ALL';
 
@@ -14444,7 +14444,7 @@
     const sub = document.getElementById('bpSubtitle');
     if (sub) {
       sub.innerHTML = fromDownload
-        ? '✅ Report terbaru dari GitHub sudah diunduh! Pilih <b>cabang milik laptop ini</b> agar langsung difilter (otomatis diingat untuk <b>Ctrl+Shift+D+L</b> berikutnya).'
+        ? '✅ Report terbaru dari GitHub sudah diunduh! Pilih <b>cabang milik laptop ini</b> agar langsung difilter (otomatis diingat untuk <b>Ctrl+Shift+P</b> berikutnya).'
         : 'Pilih cabang yang ingin ditampilkan di Report Harian (bisa pilih Shopee saja, Tokped/TT saja, atau keduanya).';
     }
     const saveChk = document.getElementById('bpSaveDefaultCheck');
@@ -14568,25 +14568,25 @@
     };
   }
 
-  // OPSI 1: Ctrl + Shift + U + L -> Kirim hasil report TERFILTER saat ini ke GitHub
+  // OPSI 1: Ctrl + Shift + O -> Kirim hasil report TERFILTER saat ini ke GitHub
   async function triggerShortcutUploadFilteredReport() {
     if (_reportSyncBusy) return false;
     const items = getFilteredReportItems();
     const groups = groupDailyReportByBuyer(items);
     if (items.length === 0) {
-      showToast('⚠️ [Ctrl+Shift+U+L] Tidak ada laporan pada filter saat ini untuk dikirim ke GitHub.');
+      showToast('⚠️ [Ctrl+Shift+O] Tidak ada laporan pada filter saat ini untuk dikirim ke GitHub.');
       return false;
     }
 
     const gh = resolveEffectiveGhSyncTarget();
     if (!gh.owner || !gh.repo || !gh.token) {
-      showToast('⚠️ [Ctrl+Shift+U+L] Atur GitHub Owner, Repo & Token (izin Read & Write) di ⚙ pojok kiri bawah.');
+      showToast('⚠️ [Ctrl+Shift+O] Atur GitHub Owner, Repo & Token (izin Read & Write) di ⚙ pojok kiri bawah.');
       openGhSettingsModal();
       return false;
     }
 
     _reportSyncBusy = true;
-    showToast(`⏳ [Ctrl+Shift+U+L] Mengirim ${groups.length} pembeli (${items.length} interaksi) terfilter ke GitHub...`);
+    showToast(`⏳ [Ctrl+Shift+O] Mengirim ${groups.length} pembeli (${items.length} interaksi) terfilter ke GitHub...`);
 
     try {
       const payload = buildFilteredUploadPayload();
@@ -14620,30 +14620,30 @@
       saveSyncedTeamReport();
       reportSyncCfg.lastSyncAt = payload.publishedAt;
       saveReportSyncCfg();
-      addAiLog(`☁️ [Ctrl+Shift+U+L] Report terfilter (${payload.totalBuyers} pembeli / ${payload.totalInteractions} interaksi) terkirim ke GitHub.`, 'ok');
-      showToast(`✅ [Ctrl+Shift+U+L] ${payload.totalBuyers} pembeli terfilter berhasil dikirim ke GitHub!`);
+      addAiLog(`☁️ [Ctrl+Shift+O] Report terfilter (${payload.totalBuyers} pembeli / ${payload.totalInteractions} interaksi) terkirim ke GitHub.`, 'ok');
+      showToast(`✅ [Ctrl+Shift+O] ${payload.totalBuyers} pembeli terfilter berhasil dikirim ke GitHub!`);
       return true;
     } catch (err) {
       const msg = err?.message || String(err);
-      showToast(`❌ [Ctrl+Shift+U+L] ${msg}`);
+      showToast(`❌ [Ctrl+Shift+O] ${msg}`);
       return false;
     } finally {
       _reportSyncBusy = false;
     }
   }
 
-  // OPSI 2: Ctrl + Shift + D + L -> Unduh otomatis dari GitHub & tampilkan report cabang tertentu
+  // OPSI 2: Ctrl + Shift + P -> Unduh otomatis dari GitHub & tampilkan report cabang tertentu
   async function triggerShortcutDownloadTeamReport() {
     if (_reportSyncBusy) return false;
     const gh = resolveEffectiveGhSyncTarget();
     if (!gh.owner || !gh.repo) {
-      showToast('⚠️ [Ctrl+Shift+D+L] Sumber GitHub (Owner/Repo) belum diatur di ⚙ pojok kiri bawah.');
+      showToast('⚠️ [Ctrl+Shift+P] Sumber GitHub (Owner/Repo) belum diatur di ⚙ pojok kiri bawah.');
       openGhSettingsModal();
       return false;
     }
 
     _reportSyncBusy = true;
-    showToast('⏳ [Ctrl+Shift+D+L] Mengunduh laporan terbaru dari GitHub...');
+    showToast('⏳ [Ctrl+Shift+P] Mengunduh laporan terbaru dari GitHub...');
 
     try {
       let payload = null;
@@ -14655,7 +14655,7 @@
           const decoded = Buffer.from(String(obj.content || '').replace(/\n/g, ''), 'base64').toString('utf8');
           payload = JSON.parse(decoded);
         } else if (res.statusCode === 404) {
-          showToast('Belum ada report yang dikirim ke GitHub (tekan Ctrl+Shift+U+L di laptop pengirim dulu).');
+          showToast('Belum ada report yang dikirim ke GitHub (tekan Ctrl+Shift+O di laptop pengirim dulu).');
           return false;
         } else {
           throw new Error(`GitHub HTTP ${res.statusCode}`);
@@ -14666,7 +14666,7 @@
         if (res.statusCode === 200) {
           payload = JSON.parse(res.raw);
         } else if (res.statusCode === 404) {
-          showToast('Belum ada report yang dikirim ke GitHub (tekan Ctrl+Shift+U+L di laptop pengirim dulu).');
+          showToast('Belum ada report yang dikirim ke GitHub (tekan Ctrl+Shift+O di laptop pengirim dulu).');
           return false;
         } else {
           throw new Error(`GitHub Raw HTTP ${res.statusCode}`);
@@ -14719,17 +14719,17 @@
 
       if (hasDefBranches && !sameBatchAlreadyLoaded) {
         const shownBuyers = groupDailyReportByBuyer(getFilteredReportItems()).length;
-        showToast(`✅ [Ctrl+Shift+D+L] Report diunduh (${payload.publishedAt || ''}) • Cabang ${reportSyncCfg.defaultBranches.join(', ')}: ${shownBuyers} pembeli.`);
+        showToast(`✅ [Ctrl+Shift+P] Report diunduh (${payload.publishedAt || ''}) • Cabang ${reportSyncCfg.defaultBranches.join(', ')}: ${shownBuyers} pembeli.`);
       } else {
         showToast(sameBatchAlreadyLoaded
           ? `🏢 Report terbaru sudah tampil — pilih cabang jika ingin ganti.`
-          : `✅ [Ctrl+Shift+D+L] Report diunduh (${payload.totalBuyers || 0} pembeli) — pilih cabang laptop ini.`);
+          : `✅ [Ctrl+Shift+P] Report diunduh (${payload.totalBuyers || 0} pembeli) — pilih cabang laptop ini.`);
         setTimeout(() => openBranchPickerModal(true), 120);
       }
       return true;
     } catch (err) {
       const msg = err?.message || String(err);
-      showToast(`❌ [Ctrl+Shift+D+L] Gagal unduh dari GitHub: ${msg}`);
+      showToast(`❌ [Ctrl+Shift+P] Gagal unduh dari GitHub: ${msg}`);
       return false;
     } finally {
       _reportSyncBusy = false;
@@ -15362,7 +15362,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.6', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.7', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -15802,59 +15802,38 @@
   // Shortcut Rahasia:
   // - Ctrl + Shift + S + T : Mode Self-Test Diagnostik
   // - Ctrl + Shift + A + I : Toggle Stealth AI Gemini
-  // - Ctrl + Shift + U + L : Upload Report Harian Terfilter ke GitHub
-  // - Ctrl + Shift + D + L : Download Report Harian dari GitHub & Tampilkan Cabang Laptop Ini
+  // - Ctrl + Shift + O     : Upload Report Harian Terfilter ke GitHub
+  // - Ctrl + Shift + P     : Download Report Harian dari GitHub & Tampilkan Cabang Laptop Ini
   const _stHeldCodes = new Set();
   let _stChordSAt = 0;
   let _aiChordAAt = 0;
-  let _ulChordUAt = 0;
-  let _dlChordDAt = 0;
   window.addEventListener('blur', () => {
     _stHeldCodes.clear();
-    _stChordSAt = 0; _aiChordAAt = 0; _ulChordUAt = 0; _dlChordDAt = 0;
+    _stChordSAt = 0; _aiChordAAt = 0;
   });
   window.addEventListener('keyup', (e) => { _stHeldCodes.delete(e.code); });
   window.addEventListener('keydown', (e) => {
     if (e.code) _stHeldCodes.add(e.code);
-    if (e.ctrlKey && e.shiftKey) {
+    if (e.ctrlKey && e.shiftKey && !e.altKey) {
       const code = e.code || '';
       const keyLow = String(e.key || '').toLowerCase();
       const isS = code === 'KeyS' || keyLow === 's';
       const isT = code === 'KeyT' || keyLow === 't';
       const isA = code === 'KeyA' || keyLow === 'a';
       const isI = code === 'KeyI' || keyLow === 'i';
-      const isU = code === 'KeyU' || keyLow === 'u';
-      const isD = code === 'KeyD' || keyLow === 'd';
-      const isL = code === 'KeyL' || keyLow === 'l';
+      const isO = code === 'KeyO' || keyLow === 'o';
+      const isP = code === 'KeyP' || keyLow === 'p';
       const now = Date.now();
 
-      if (isU) {
-        _ulChordUAt = now;
-        if (_stHeldCodes.has('KeyL')) {
-          e.preventDefault(); e.stopPropagation(); _ulChordUAt = 0;
-          triggerShortcutUploadFilteredReport();
-        }
+      if (isO) {
+        e.preventDefault(); e.stopPropagation();
+        if (!e.repeat) triggerShortcutUploadFilteredReport();
         return;
       }
-      if (isD) {
-        _dlChordDAt = now;
-        if (_stHeldCodes.has('KeyL')) {
-          e.preventDefault(); e.stopPropagation(); _dlChordDAt = 0;
-          triggerShortcutDownloadTeamReport();
-        }
+      if (isP) {
+        e.preventDefault(); e.stopPropagation();
+        if (!e.repeat) triggerShortcutDownloadTeamReport();
         return;
-      }
-      if (isL) {
-        if (_stHeldCodes.has('KeyU') || (now - _ulChordUAt <= 1500)) {
-          e.preventDefault(); e.stopPropagation(); _ulChordUAt = 0;
-          triggerShortcutUploadFilteredReport();
-          return;
-        }
-        if (_stHeldCodes.has('KeyD') || (now - _dlChordDAt <= 1500)) {
-          e.preventDefault(); e.stopPropagation(); _dlChordDAt = 0;
-          triggerShortcutDownloadTeamReport();
-          return;
-        }
       }
       if (isA) {
         _aiChordAAt = now;
@@ -16992,7 +16971,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.6)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.7)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
