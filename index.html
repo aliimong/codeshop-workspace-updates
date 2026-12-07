@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.7</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -896,6 +896,22 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1;
     font-size: 11.4px; color: #475569;
+  }
+  .dr-convo-btn-group {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .dr-btn-orig-chat {
+    border: 1px solid #0284c7; background: #f0f9ff; color: #0369a1;
+    font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 5px;
+    cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  }
+  .dr-btn-orig-chat:hover:not(:disabled) {
+    background: #0284c7; color: #ffffff;
+  }
+  .dr-btn-orig-chat:disabled,
+  .dr-btn-orig-chat.invalid {
+    border-color: #cbd5e1; background: #f1f5f9; color: #94a3b8;
+    cursor: not-allowed; opacity: 0.85;
   }
   .dr-convo-turns {
     display: flex; flex-direction: column; gap: 7px; max-height: 360px; overflow-y: auto;
@@ -2672,7 +2688,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.7</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.8</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3427,7 +3443,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.7</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.8</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3438,7 +3454,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.7 → Terbaru: v2.10.7</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.8 → Terbaru: v2.10.8</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3539,7 +3555,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.7</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.8</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -5261,7 +5277,7 @@
     if (img && img.src) openImgZoomLightbox(img.src);
   }
 
-  async function selectBuyerInWebviewWithAutoSearch(wv, store, buyerName, clearSearchAfter = true) {
+  async function selectBuyerInWebviewWithAutoSearch(wv, store, buyerName, clearSearchAfter = true, keepQueryOnFail = false) {
     if (!wv || !buyerName) return false;
     const isTT = isTikTokStore(store);
     const safeBuyer = JSON.stringify(String(buyerName).trim());
@@ -5431,7 +5447,7 @@
               }
             }
           }
-          if (${clearSearchAfter ? 'true' : 'false'}) {
+          if (${clearSearchAfter && !keepQueryOnFail ? 'true' : 'false'}) {
             try { setReactVal(searchInp, ''); } catch (_) {}
           }
         }
@@ -5568,7 +5584,7 @@
             return true;
           }
         }
-        if (${clearSearchAfter ? 'true' : 'false'}) {
+        if (${clearSearchAfter && !keepQueryOnFail ? 'true' : 'false'}) {
           try { setReactVal(searchInp, ''); } catch (_) {}
         }
       }
@@ -6548,6 +6564,7 @@
     if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
     if (isUnifiedProductActive()) renderUnifiedProducts(true);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
+    if (activeTab === 'REPORT' && typeof syncDailyReportOriginalChatButtons === 'function') syncDailyReportOriginalChatButtons();
     showToast(`✅ ${toEnable.length} toko berhasil diaktifkan (Total ${stores.length} toko ON).`);
   }
 
@@ -6565,6 +6582,7 @@
       if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
       if (isUnifiedProductActive()) renderUnifiedProducts(true);
       if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      if (activeTab === 'REPORT' && typeof syncDailyReportOriginalChatButtons === 'function') syncDailyReportOriginalChatButtons();
       showToast(`Toko ${code} DIAKTIFKAN kembali.`);
     } else {
       inactiveStores.add(code);
@@ -6608,6 +6626,7 @@
       if (isUnifiedMassShipActive()) renderUnifiedMassShip(true);
       if (isUnifiedProductActive()) renderUnifiedProducts(true);
       if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      if (activeTab === 'REPORT' && typeof syncDailyReportOriginalChatButtons === 'function') syncDailyReportOriginalChatButtons();
       showToast(`Toko ${code} DINONAKTIFKAN (inaktif & dibersihkan dari RAM).`);
     }
   }
@@ -6661,6 +6680,7 @@
 
   function setTabState(code, tab, state) {
     const m = ensureMeta(code);
+    const prev = tab === 'CHAT' ? m.chatState : null;
     if (tab === 'ORDER') m.orderState = state;
     else if (tab === 'CHAT') m.chatState = state;
     else if (tab === 'RETURN') m.returnState = state;
@@ -6668,6 +6688,9 @@
     else if (tab === 'PRODUCT') m.productState = state;
     else if (tab === 'MARKETING') m.marketingState = state;
     else if (tab === 'PERFORMANCE') m.performanceState = state;
+    if (tab === 'CHAT' && prev !== state && activeTab === 'REPORT' && typeof syncDailyReportOriginalChatButtons === 'function') {
+      syncDailyReportOriginalChatButtons();
+    }
   }
 
   function getTabState(code, tab) {
@@ -9102,6 +9125,11 @@
     const st = trigger.dataset.openStore;
     const by = trigger.dataset.openBuyer;
     if (!st || !by) return;
+    if (trigger.dataset.checkOriginalChat === '1') {
+      if (trigger.disabled || trigger.classList.contains('invalid')) return;
+      openOriginalStoreChatByUsername(st, by);
+      return;
+    }
     if (trigger.dataset.readonlyPopup === '1') {
       openReadOnlyChatPopup(st, by);
       return;
@@ -9927,6 +9955,7 @@
     if (isUnifiedChatActive()) renderUnifiedChatList(false);
     if (isUnifiedProductActive()) renderUnifiedProducts(false);
     if (isUnifiedExtraActive()) renderUnifiedExtraView();
+    if (activeTab === 'REPORT' && typeof syncDailyReportOriginalChatButtons === 'function') syncDailyReportOriginalChatButtons();
   }
 
   // Shortcut: Ctrl+0 = SEMUA LAPAK, Ctrl+1..9 = Lapak, Alt+1..4 = Tab, Ctrl+Tab = Putar Tab
@@ -14093,6 +14122,134 @@
     }
   }
 
+  function getStoreOriginalChatStatus(store) {
+    const label = getStoreLabel(store);
+    const platName = getStorePlatformName(store);
+    const dispCode = getStoreDisplayCode(store);
+    if (!store || !stores.includes(store)) {
+      return {
+        ready: false,
+        reason: 'Lapak Tidak Ada',
+        hint: `Lapak ${label} tidak terdaftar di sidebar laptop ini.`
+      };
+    }
+    if (!isStoreActive(store)) {
+      return {
+        ready: false,
+        reason: 'Lapak OFF',
+        hint: `Lapak ${platName} (${dispCode}) sedang OFF. Aktifkan switch di sidebar lalu login terlebih dahulu.`
+      };
+    }
+    if (!isFeatureVisible('CHAT')) {
+      return {
+        ready: false,
+        reason: 'Chat Nonaktif',
+        hint: 'Fitur Chat sedang disembunyikan di Edit Dashboard.'
+      };
+    }
+    const m = ensureMeta(store);
+    const rec = views.get(`${store}:CHAT`);
+    const platform = getStorePlatform(store);
+    const url = (() => {
+      try { return rec && rec.ready ? (rec.webview.getURL() || '') : ''; }
+      catch { return ''; }
+    })();
+    const onLogin = Boolean(url && isLoginUrl(url, platform));
+
+    if (m.chatState === 'login' || onLogin) {
+      return {
+        ready: false,
+        reason: 'Belum Login',
+        hint: `${platName} (${dispCode}) belum login. Login dulu agar tombol Cek Chat Asli terbuka.`
+      };
+    }
+    if (rec && rec.ready && m.chatState === 'loaded' && !onLogin) {
+      const validDomain = platform === 'TIKTOK'
+        ? /seller[^/]*\.(tokopedia|tiktok)\.com/i.test(url)
+        : /seller\.shopee\.co\.id/i.test(url);
+      if (validDomain) {
+        return {
+          ready: true,
+          reason: 'Siap',
+          hint: `Cari & buka chat asli di ${platName} (${dispCode}) berdasarkan username pembeli.`
+        };
+      }
+    }
+    if (m.chatState === 'loading' || (rec && !rec.ready)) {
+      return {
+        ready: false,
+        reason: 'Memuat...',
+        hint: `Memeriksa status login ${platName} (${dispCode})...`
+      };
+    }
+    return {
+      ready: false,
+      reason: 'Belum Login',
+      hint: `Pastikan ${platName} (${dispCode}) sudah login di aplikasi ini agar tombol Cek Chat Asli aktif.`
+    };
+  }
+
+  function syncDailyReportOriginalChatButtons() {
+    const btns = document.querySelectorAll('#drRowsList button[data-check-original-chat="1"]');
+    if (!btns.length) return;
+    btns.forEach((btn) => {
+      const st = btn.dataset.openStore || '';
+      const status = getStoreOriginalChatStatus(st);
+      btn.disabled = !status.ready;
+      btn.classList.toggle('invalid', !status.ready);
+      btn.title = status.hint;
+      btn.innerText = status.ready ? '🔍 Cek Chat Asli ↗' : `🔒 Cek Chat Asli (${status.reason})`;
+    });
+  }
+
+  async function openOriginalStoreChatByUsername(store, buyerName) {
+    const status = getStoreOriginalChatStatus(store);
+    if (!status.ready) {
+      showToast(`🔒 Tidak dapat membuka chat asli: ${status.hint}`);
+      return false;
+    }
+    const rec = views.get(`${store}:CHAT`);
+    if (!rec || !rec.ready) {
+      showToast(`⏳ Webchat ${getStoreLabel(store)} belum siap.`);
+      return false;
+    }
+
+    const platform = getStorePlatform(store);
+    const chatHomeUrl = getStoreUrl(store, 'CHAT');
+    const curUrl = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
+    const onChatRoute = platform === 'TIKTOK'
+      ? /\/chat/i.test(curUrl)
+      : /(new-)?webchat/i.test(curUrl);
+
+    // Pindah langsung ke tab Chat asli pada platform & lapak tersebut
+    selectStore(store, 'CHAT');
+    showToast(`🔍 Mencari username "${buyerName}" di Chat ${getStorePlatformName(store)} [${getStoreDisplayCode(store)}]...`);
+
+    if (!onChatRoute && chatHomeUrl) {
+      try { rec.webview.loadURL(chatHomeUrl); } catch (_) {}
+      for (let w = 0; w < 24; w++) {
+        await sleepMs(350);
+        const uNow = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
+        if (isLoginUrl(uNow, platform)) {
+          showToast(`🔒 ${getStoreLabel(store)} ternyata belum login. Silakan login dulu.`);
+          return false;
+        }
+        if (platform === 'TIKTOK' ? /\/chat/i.test(uNow) : /(new-)?webchat/i.test(uNow)) break;
+      }
+    }
+
+    // Beri jeda singkat agar CSS native chat selesai reflow dari mode unified -> mode lapak tunggal
+    await sleepMs(260);
+    const ok = await selectBuyerInWebviewWithAutoSearch(rec.webview, store, buyerName, true, true);
+    if (ok) {
+      showToast(`✅ Chat asli "${buyerName}" di ${getStoreLabel(store)} berhasil dibuka!`);
+      setTimeout(pollAllWebviews, 800);
+      return true;
+    }
+    showToast(`⚠️ Username "${buyerName}" belum terbuka otomatis di ${getStoreLabel(store)} — hasil pencarian ditampilkan di kolom kiri.`);
+    return false;
+  }
+
   function renderDailyReport() {
     populateDailyReportStoreFilter();
     const items = getFilteredReportItems();
@@ -14141,11 +14298,15 @@
         const summaryLine = g.aiSummary || g.latest.summary || g.latest.shortDetail || '(tanpa rangkuman)';
         const safeGroupKey = esc(g.groupKey);
 
+        const origChatSt = isExpanded ? getStoreOriginalChatStatus(g.store) : null;
         const turnsHtml = isExpanded ? `
           <div class="dr-convo-panel">
             <div class="dr-convo-toolbar">
               <span><b>Riwayat Percakapan (${g.entries.length} interaksi)</b> • Dibalas AI: ${g.repliedCount} • Dibaca/Skip: ${g.readOnlyCount}</span>
-              <button type="button" class="oc-btn-primary" data-open-store="${esc(g.store)}" data-open-buyer="${esc(g.buyerName)}" data-readonly-popup="1">💬 Buka Chat (Pop-up) ↗</button>
+              <div class="dr-convo-btn-group">
+                <button type="button" class="oc-btn-primary" data-open-store="${esc(g.store)}" data-open-buyer="${esc(g.buyerName)}" data-readonly-popup="1">💬 Buka Chat (Pop-up) ↗</button>
+                <button type="button" class="dr-btn-orig-chat ${origChatSt.ready ? '' : 'invalid'}" ${origChatSt.ready ? '' : 'disabled'} title="${esc(origChatSt.hint)}" data-open-store="${esc(g.store)}" data-open-buyer="${esc(g.buyerName)}" data-check-original-chat="1">${origChatSt.ready ? '🔍 Cek Chat Asli ↗' : `🔒 Cek Chat Asli (${esc(origChatSt.reason)})`}</button>
+              </div>
             </div>
             <div class="dr-convo-turns">
               ${g.entries.map((e, tIdx) => {
@@ -15362,7 +15523,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.7', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.8', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -16971,7 +17132,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.7)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.8)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

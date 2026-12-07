@@ -1,9 +1,9 @@
 {
-  "version": "2.10.7",
+  "version": "2.10.8",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "1ec06298f51be900363dbc63e176dda0e3b768e8819bbeab415d6047ef7d27e5",
-  "notes": "v2.10.7: Ubah shortcut sync report GitHub menjadi lebih simpel \u2014 Ctrl+Shift+O untuk upload hasil report terfilter ke GitHub, dan Ctrl+Shift+P untuk download report terbaru dari GitHub & tampilkan cabang tertentu.",
-  "releasedAt": "06 Des 2026 10:00 WIB",
+  "sha256": "361728b9c16fcb8453efec4d44393a234e8272cb8ce8df3b3233cf9b12e7c81a",
+  "notes": "v2.10.8: Tambah tombol Cek Chat Asli di sebelah kanan Buka Chat (Pop-up) pada Report Harian \u2014 otomatis terkunci/invalid (tidak bisa diklik) jika platform & lapak belum login atau OFF, dan otomatis aktif saat sudah login untuk langsung mencari & membuka chat asli berdasarkan username.",
+  "releasedAt": "07 Des 2026 08:35 WIB",
   "installerUrl": ""
 }
