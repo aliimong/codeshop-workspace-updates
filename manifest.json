@@ -1,9 +1,9 @@
 {
-  "version": "2.10.8",
+  "version": "2.10.9",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "361728b9c16fcb8453efec4d44393a234e8272cb8ce8df3b3233cf9b12e7c81a",
-  "notes": "v2.10.8: Tambah tombol Cek Chat Asli di sebelah kanan Buka Chat (Pop-up) pada Report Harian \u2014 otomatis terkunci/invalid (tidak bisa diklik) jika platform & lapak belum login atau OFF, dan otomatis aktif saat sudah login untuk langsung mencari & membuka chat asli berdasarkan username.",
-  "releasedAt": "07 Des 2026 08:35 WIB",
+  "sha256": "4c306aea232149615d39b7f0d523d1a344adcd734f9692f8e4a7de4e2eb9dbe1",
+  "notes": "v2.10.9: Tanam System Prompt Anti-Halusinasi v2 & 64 Daftar Item Pasti Ready sebagai default otomatis, tambah Guard Anti-Bocor JSON mentah, auto-fallback model saat HTTP 503/429, perbaiki Anti-Loop timestamp Shopee menempel + batas anti-spam 2x tunggu, perbaiki Hard-Filter salam 'wa' & tambah blokir 'toko fisik/transfer manual', bersihkan quote Auto-Reply & pesan sistem Tokped/TT, perbaiki false-positive KOMPLAIN, tambah katalog CashTek ST-6204 / Meferi ME74 / Sunmi V2s Discontinue, serta simpan baris baru di Report.",
+  "releasedAt": "07 Des 2026 09:27 WIB",
   "installerUrl": ""
 }
