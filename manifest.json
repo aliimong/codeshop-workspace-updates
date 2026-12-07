@@ -1,9 +1,9 @@
 {
-  "version": "2.10.9",
+  "version": "2.10.10",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4c306aea232149615d39b7f0d523d1a344adcd734f9692f8e4a7de4e2eb9dbe1",
-  "notes": "v2.10.9: Tanam System Prompt Anti-Halusinasi v2 & 64 Daftar Item Pasti Ready sebagai default otomatis, tambah Guard Anti-Bocor JSON mentah, auto-fallback model saat HTTP 503/429, perbaiki Anti-Loop timestamp Shopee menempel + batas anti-spam 2x tunggu, perbaiki Hard-Filter salam 'wa' & tambah blokir 'toko fisik/transfer manual', bersihkan quote Auto-Reply & pesan sistem Tokped/TT, perbaiki false-positive KOMPLAIN, tambah katalog CashTek ST-6204 / Meferi ME74 / Sunmi V2s Discontinue, serta simpan baris baru di Report.",
-  "releasedAt": "07 Des 2026 09:27 WIB",
+  "sha256": "3499eb180ff23a0b1cb937b08517025b630bf503197026fa944d6a2c37720471",
+  "notes": "v2.10.10 (Hotfix): Perbaiki error HTTP 404 fallback model gemini-2.5-flash yang membuat antrean AI dijeda otomatis \u2014 hapus model 2.5/2.0 yang sudah nonaktif dari chain fallback, ganti ke gemini-3.5-flash / 3.0-flash, tambah retry 3x di model utama saat 503/429, serta pastikan error 404 dari model cadangan tidak pernah menimpa error 503/429 utama atau menjeda antrean.",
+  "releasedAt": "07 Des 2026 17:41 WIB",
   "installerUrl": ""
 }
