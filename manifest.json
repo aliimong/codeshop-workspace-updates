@@ -1,9 +1,9 @@
 {
-  "version": "2.10.10",
+  "version": "2.10.11",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "3499eb180ff23a0b1cb937b08517025b630bf503197026fa944d6a2c37720471",
-  "notes": "v2.10.10 (Hotfix): Perbaiki error HTTP 404 fallback model gemini-2.5-flash yang membuat antrean AI dijeda otomatis \u2014 hapus model 2.5/2.0 yang sudah nonaktif dari chain fallback, ganti ke gemini-3.5-flash / 3.0-flash, tambah retry 3x di model utama saat 503/429, serta pastikan error 404 dari model cadangan tidak pernah menimpa error 503/429 utama atau menjeda antrean.",
-  "releasedAt": "07 Des 2026 17:41 WIB",
+  "sha256": "f10d276e6eb580cafa7dccd91e4fd5e6b7b5d22540e658c0a828ec12b8de5fb7",
+  "notes": "v2.10.11: Tambah Tab Penilaian Toko (Shopee & Tokopedia/TikTok) + Edit Dashboard & Task Manager, Fitur Find + Ctrl+F & highlight di Report Harian, Zero-Click Pre-Triage (baca dari luar dulu agar chat SKIP tidak dibuka sama sekali), Simulasi Mengetik 40 WPM dengan anti-bentrok admin, Strict Sticky Watchdog (tahan & coba ulang di 1 chat tanpa pindah), Verifikasi DOM Load 100% + auto-expand Belum Dibalas, Staggered Auto-Reconnect (1 lapak/4.5 dtk saat online/wake-up/idle 2.5 jam), serta aturan Prompt tawarkan PO atau rekomendasi ukuran lain untuk label yang tidak tersedia.",
+  "releasedAt": "08 Des 2026 08:35 WIB",
   "installerUrl": ""
 }
