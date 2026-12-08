@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.11</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.12</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2708,7 +2708,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.11</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.12</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3473,7 +3473,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.11</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.12</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3484,7 +3484,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.11 → Terbaru: v2.10.11</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.12 → Terbaru: v2.10.12</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3585,7 +3585,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.11</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.12</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -11195,6 +11195,8 @@
   let aiTaskStartedAt = 0;
   let aiTaskLastHeartbeatAt = 0;
   let aiForceStopToken = 0;
+  const aiStuckCountByKey = {};
+  const aiStuckSkipUntil = {};
   function touchAiHeartbeat() { aiTaskLastHeartbeatAt = Date.now(); }
   let aiPaused = false;
   let aiPauseReason = '';
@@ -13360,143 +13362,105 @@
       return;
     }
 
-    // TAHAP 5 (v2.10.11): SIMULASI MENGETIK MANUSIA 40 WPM (~300ms/karakter) & KIRIM BALASAN
-    const estTypingSec = Math.max(2, Math.round((apiRes.reply.length * 300) / 1000));
-    addAiLog(`⌨️ Mengetik balasan (~40 WPM, ±${estTypingSec} dtk) ke ${tagLabel}...`, 'info');
-    touchAiHeartbeat();
-    const typingHeartbeatTimer = setInterval(() => {
-      if (!isAborted()) touchAiHeartbeat();
-    }, 5000);
-
+    // TAHAP 5 (v2.10.12): KIRIM BALASAN LANGSUNG (TANPA 40 WPM / TANPA HEARTBEAT TIMER) + TIMEOUT 15 DTK
     const safeReplyBody = JSON.stringify(apiRes.reply);
-    let sentShopee;
-    try {
-      sentShopee = platform === 'TIKTOK'
-        ? await chatRec.webview.executeJavaScript(`(async () => {
-            window.__csAbortTyping = false;
-            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-            const inp = document.querySelector('textarea[data-testid="chat.chatroom.normal_chat_input"], #chat-input-textarea textarea, textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]');
-            if (!inp) return { ok: false, reason: 'Kolom input chat Tokopedia/TikTok tidak ditemukan' };
+    const sendPromise = platform === 'TIKTOK'
+      ? chatRec.webview.executeJavaScript(`(async () => {
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const inp = document.querySelector('textarea[data-testid="chat.chatroom.normal_chat_input"], #chat-input-textarea textarea, textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]');
+          if (!inp) return { ok: false, reason: 'Kolom input chat Tokopedia/TikTok tidak ditemukan' };
 
-            const countSellerBubbles = () => document.querySelectorAll('[data-testid="chat.chatroom.message_card"] .chatd-message--right').length;
-            const beforeCount = countSellerBubbles();
-            const fullText = String(${safeReplyBody} || '');
-            const isTa = inp.tagName === 'TEXTAREA';
-            const getCurVal = () => isTa ? (inp.value || '') : (inp.innerText || '');
-            if (getCurVal().trim().length > 0) return { ok: false, abortedByAdmin: true, reason: 'Admin sudah mulai mengetik manual' };
+          const countSellerBubbles = () => document.querySelectorAll('[data-testid="chat.chatroom.message_card"] .chatd-message--right').length;
+          const beforeCount = countSellerBubbles();
+          const isTa = inp.tagName === 'TEXTAREA';
+          const getCurVal = () => isTa ? (inp.value || '') : (inp.innerText || '');
+          if (getCurVal().trim().length > 0) return { ok: false, abortedByAdmin: true, reason: 'Admin sudah mulai mengetik manual' };
 
-            const setter = isTa ? Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set : null;
-            const setVal = (v) => {
-              inp.focus();
-              if (isTa) {
-                if (setter) setter.call(inp, v);
-                else inp.value = v;
-                inp.dispatchEvent(new InputEvent('input', { bubbles: true, data: v.slice(-1), inputType: 'insertText' }));
-              } else {
-                document.execCommand('selectAll', false, null);
-                document.execCommand('insertText', false, v);
-                inp.dispatchEvent(new Event('input', { bubbles: true }));
-              }
-            };
-
-            let typed = '';
-            const chars = Array.from(fullText);
-            for (let i = 0; i < chars.length; i++) {
-              if (window.__csAbortTyping) return { ok: false, abortedByAdmin: true, reason: 'Dihentikan oleh Admin (FORCE STOP)' };
-              if (i > 0 && getCurVal() !== typed) return { ok: false, abortedByAdmin: true, reason: 'Admin mengetik manual saat AI mengetik' };
-              const ch = chars[i];
-              typed += ch;
-              setVal(typed);
-              const isPauseChar = ch === '\\n' || ch === '.' || ch === ',' || ch === '?';
-              const delay = isPauseChar ? (360 + Math.floor(Math.random() * 140)) : (240 + Math.floor(Math.random() * 120));
-              await sleep(delay);
-            }
-            if (isTa) inp.dispatchEvent(new Event('change', { bubbles: true }));
-            await sleep(280);
-
-            const isCleared = () => getCurVal().trim().length === 0;
-            const sendBtn = document.querySelector('button[data-testid="chat.chatroom.send_message_btn"], #chat-input-send-button')
-              || Array.from(document.querySelectorAll('button')).find((b) => /^(kirim|send)$/i.test((b.innerText || '').trim()) && !b.disabled);
-
-            if (sendBtn && !sendBtn.disabled) {
-              sendBtn.click();
-              await sleep(550);
-            }
-
-            if (!isCleared() && countSellerBubbles() <= beforeCount) {
-              inp.focus();
-              inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-              inp.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-              inp.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-              await sleep(550);
-            }
-
-            if (isCleared() || countSellerBubbles() > beforeCount) {
-              return { ok: true, mode: 'tiktok' };
-            }
-            return { ok: false, reason: 'Pesan Tokopedia/TikTok tidak terkirim (input masih terisi)' };
-          })()`, false)
-        : await chatRec.webview.executeJavaScript(`(async () => {
-            window.__csAbortTyping = false;
-            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-            const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
-            if (!ta) return { ok: false, reason: 'Textarea Shopee tidak ditemukan' };
-            if ((ta.value || '').trim().length > 0) return { ok: false, abortedByAdmin: true, reason: 'Admin sudah mulai mengetik manual' };
-
-            const container = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
-            const beforeSendCount = container ? container.querySelectorAll('[data-cy="webchat-message-send"]').length : 0;
-            const currentBuyerReceives = container ? container.querySelectorAll('[data-cy="webchat-message-receive"]').length : 0;
+          inp.focus();
+          if (isTa) {
             const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
-            const fullText = String(${safeReplyBody} || '');
+            if (setter) setter.call(inp, ${safeReplyBody});
+            else inp.value = ${safeReplyBody};
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
+          } else {
+            document.execCommand('selectAll', false, null);
+            document.execCommand('insertText', false, ${safeReplyBody});
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          await sleep(250);
 
-            let typed = '';
-            const chars = Array.from(fullText);
-            ta.focus();
-            for (let i = 0; i < chars.length; i++) {
-              if (window.__csAbortTyping) return { ok: false, abortedByAdmin: true, reason: 'Dihentikan oleh Admin (FORCE STOP)' };
-              if (i > 0 && (ta.value || '') !== typed) return { ok: false, abortedByAdmin: true, reason: 'Admin mengetik manual saat AI mengetik' };
-              const ch = chars[i];
-              typed += ch;
-              if (setter) setter.call(ta, typed);
-              else ta.value = typed;
-              ta.dispatchEvent(new InputEvent('input', { bubbles: true, data: ch, inputType: 'insertText' }));
-              const isPauseChar = ch === '\\n' || ch === '.' || ch === ',' || ch === '?';
-              const delay = isPauseChar ? (360 + Math.floor(Math.random() * 140)) : (240 + Math.floor(Math.random() * 120));
-              await sleep(delay);
+          const isCleared = () => getCurVal().trim().length === 0;
+          const sendBtn = document.querySelector('button[data-testid="chat.chatroom.send_message_btn"], #chat-input-send-button')
+            || Array.from(document.querySelectorAll('button')).find((b) => /^(kirim|send)$/i.test((b.innerText || '').trim()) && !b.disabled);
+
+          if (sendBtn && !sendBtn.disabled) {
+            sendBtn.click();
+            await sleep(550);
+          }
+
+          if (!isCleared() && countSellerBubbles() <= beforeCount) {
+            inp.focus();
+            inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            inp.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            inp.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            await sleep(550);
+          }
+
+          if (isCleared() || countSellerBubbles() > beforeCount) {
+            return { ok: true, mode: 'tiktok' };
+          }
+          return { ok: false, reason: 'Pesan Tokopedia/TikTok tidak terkirim (input masih terisi)' };
+        })()`, false)
+      : chatRec.webview.executeJavaScript(`(async () => {
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const ta = document.querySelector('[data-cy="webchat-conversation-detail-input"] textarea, textarea[placeholder*="Tulis pesan"], textarea[placeholder*="Type a message"]');
+          if (!ta) return { ok: false, reason: 'Textarea Shopee tidak ditemukan' };
+          if ((ta.value || '').trim().length > 0) return { ok: false, abortedByAdmin: true, reason: 'Admin sudah mulai mengetik manual' };
+
+          const container = document.querySelector('[data-cy="webchat-conversation-detail-message-container"]');
+          const beforeSendCount = container ? container.querySelectorAll('[data-cy="webchat-message-send"]').length : 0;
+          const currentBuyerReceives = container ? container.querySelectorAll('[data-cy="webchat-message-receive"]').length : 0;
+
+          ta.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+          if (setter) setter.call(ta, ${safeReplyBody});
+          else ta.value = ${safeReplyBody};
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
+          ta.dispatchEvent(new Event('change', { bubbles: true }));
+          await sleep(220);
+
+          const fireEnter = () => {
+            ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            ta.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+            ta.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+          };
+          fireEnter();
+
+          let verified = false;
+          let triedFallbackBtn = false;
+          const verifyEnd = Date.now() + 3500;
+          while (Date.now() < verifyEnd) {
+            await sleep(250);
+            const nowSendCount = container ? container.querySelectorAll('[data-cy="webchat-message-send"]').length : 0;
+            const taEmpty = !(ta.value || '').trim();
+            if (taEmpty || nowSendCount > beforeSendCount) { verified = true; break; }
+            if (!triedFallbackBtn && Date.now() > verifyEnd - 2200) {
+              triedFallbackBtn = true;
+              const inputWrap = ta.closest('[data-cy="webchat-conversation-detail-input"]') || ta.parentElement?.parentElement;
+              const sendBtn = inputWrap?.querySelector('button[type="submit"], button[aria-label*="Kirim"], button[aria-label*="Send"], [data-cy*="send"]');
+              if (sendBtn && typeof sendBtn.click === 'function') sendBtn.click();
+              else fireEnter();
             }
-            ta.dispatchEvent(new Event('change', { bubbles: true }));
-            await sleep(260);
+          }
+          if (!verified) return { ok: false, reason: 'Verifikasi gagal: pesan tidak terkirim ke Shopee' };
+          return { ok: true, currentBuyerReceives };
+        })()`, false);
 
-            const fireEnter = () => {
-              ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-              ta.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-              ta.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
-            };
-            fireEnter();
-
-            let verified = false;
-            let triedFallbackBtn = false;
-            const verifyEnd = Date.now() + 3500;
-            while (Date.now() < verifyEnd) {
-              await sleep(250);
-              const nowSendCount = container ? container.querySelectorAll('[data-cy="webchat-message-send"]').length : 0;
-              const taEmpty = !(ta.value || '').trim();
-              if (taEmpty || nowSendCount > beforeSendCount) { verified = true; break; }
-              if (!triedFallbackBtn && Date.now() > verifyEnd - 2200) {
-                triedFallbackBtn = true;
-                const inputWrap = ta.closest('[data-cy="webchat-conversation-detail-input"]') || ta.parentElement?.parentElement;
-                const sendBtn = inputWrap?.querySelector('button[type="submit"], button[aria-label*="Kirim"], button[aria-label*="Send"], [data-cy*="send"]');
-                if (sendBtn && typeof sendBtn.click === 'function') sendBtn.click();
-                else fireEnter();
-              }
-            }
-            if (!verified) return { ok: false, reason: 'Verifikasi gagal: pesan tidak terkirim ke Shopee' };
-            return { ok: true, currentBuyerReceives };
-          })()`, false);
-    } finally {
-      clearInterval(typingHeartbeatTimer);
-    }
-    touchAiHeartbeat();
+    const sentShopee = await Promise.race([
+      sendPromise.catch((e) => ({ ok: false, reason: 'Error webview kirim: ' + (e?.message || e) })),
+      new Promise((r) => setTimeout(() => r({ ok: false, reason: 'Timeout 15 dtk saat mengirim pesan ke webview' }), 15000))
+    ]);
 
     if (sentShopee && sentShopee.ok) {
       aiProcessedSig[processedKey] = sig;
@@ -13521,11 +13485,15 @@
         });
         renderAiSidePanel();
         updateGeminiBadge();
-        addAiLog(`[${store}] Terkirim (${apiRes.status}) ke ${buyerName} — ditandai Perlu Admin.`, 'warn');
+        const replyPreviewLog = String(apiRes.reply || '').replace(/\s+/g, ' ').trim();
+        addAiLog(`[${store}] Terkirim (${apiRes.status}) ke ${buyerName} — Balasan: "${replyPreviewLog}"`, 'warn');
         notifyAdminDesktop(`${apiRes.status === 'KOMPLAIN' || reportType === 'KOMPLAIN' ? '🚨 KOMPLAIN' : '⚠️ ESKALASI'} [${store}] ${buyerName}`, lastTextParts.join(' ').slice(0, 140));
       } else {
-        addAiLog(`✅ Berhasil Mengirimkan Balasan AI ke ${tagLabel}`, 'ok');
+        const replyPreviewLog = String(apiRes.reply || '').replace(/\s+/g, ' ').trim();
+        addAiLog(`✅ Terkirim (SEND) ke ${tagLabel} — Balasan: "${replyPreviewLog}"`, 'ok');
       }
+      delete aiStuckCountByKey[processedKey];
+      delete aiStuckSkipUntil[processedKey];
 
       await refreshChatWebviewAfterAiAction(store, chatRec, 1400);
     } else if (sentShopee && sentShopee.abortedByAdmin) {
@@ -13597,8 +13565,10 @@
         const allowed = allowAll || wl.includes(c.buyerName.toLowerCase());
         if (!allowed) return false;
         if (isNonTextPreview(c.lastMsg)) return false;
+        const kCand = `${store}:${c.buyerName}`;
+        if (aiStuckSkipUntil[kCand] && aiStuckSkipUntil[kCand] > now) return false;
         const sig = `${c.buyerName}|${c.unreadNum}|${c.lastMsg}|${c.time}`;
-        if (aiProcessedSig[`${store}:${c.buyerName}`] === sig) return false;
+        if (aiProcessedSig[kCand] === sig) return false;
         return true;
       });
 
@@ -16068,28 +16038,36 @@
       enqueueStaggeredChatHealthCheck('wake-up', false);
     }
 
-    if (aiGlobalBusy && aiCurrentTask && aiTaskLastHeartbeatAt > 0 && (now - aiTaskLastHeartbeatAt) > 90000) {
+    const stuckElapsedMs = (aiGlobalBusy && aiTaskStartedAt > 0) ? (now - aiTaskStartedAt) : 0;
+    if (aiGlobalBusy && aiCurrentTask && stuckElapsedMs > 75000) {
       const stuckStore = aiCurrentTask.store;
       const stuckBuyer = aiCurrentTask.buyerName;
       const stuckKey = `${stuckStore}:${stuckBuyer}`;
-      addAiLog(`🛡️ Watchdog Anti-Stuck: [${getStoreLabel(stuckStore)}] ${stuckBuyer} menggantung >90 dtk. Tetap tahan di chat ini (tidak pindah ke chat lain), menyegarkan cabang terkait & coba ulang...`, 'warn');
+      const strike = (aiStuckCountByKey[stuckKey] || 0) + 1;
+      aiStuckCountByKey[stuckKey] = strike;
+
       aiForceStopToken++;
       aiGlobalBusy = false;
       aiCurrentTask = null;
       aiTaskStartedAt = 0;
       aiTaskLastHeartbeatAt = 0;
-      aiStickyRetryKey = stuckKey;
-      aiApiBackoffUntil = now + 20000;
 
       const rec = views.get(`${stuckStore}:CHAT`);
       if (rec) {
-        rec.webview.executeJavaScript('window.__csAbortTyping = true;', false).catch(() => {});
-        const ok = await isChatWebviewHealthy(stuckStore, rec);
-        if (!ok) {
-          rec.ready = false;
-          ensureMeta(stuckStore).chatDomVerified = false;
-          try { rec.webview.reload(); } catch (_) {}
-        }
+        rec.ready = false;
+        ensureMeta(stuckStore).chatDomVerified = false;
+        try { rec.webview.reload(); } catch (_) {}
+      }
+
+      if (strike >= 3) {
+        aiStuckSkipUntil[stuckKey] = now + 30 * 60 * 1000;
+        if (aiStickyRetryKey === stuckKey) aiStickyRetryKey = '';
+        aiApiBackoffUntil = now + 10000;
+        addAiLog(`🛡️ Watchdog Anti-Stuck (#${strike}): [${getStoreLabel(stuckStore)}] ${stuckBuyer} macet 3x berturut-turut. Webchat cabang di-reload & chat ini dilewati sementara (30 mnt) agar lapak lain tetap jalan!`, 'err');
+      } else {
+        aiStickyRetryKey = stuckKey;
+        aiApiBackoffUntil = now + 15000;
+        addAiLog(`🛡️ Watchdog Anti-Stuck (#${strike}): [${getStoreLabel(stuckStore)}] ${stuckBuyer} menggantung >75 dtk. Webchat cabang di-reload paksa & coba ulang otomatis dalam 15 dtk...`, 'warn');
       }
       renderAiSidePanel();
     }
@@ -16111,7 +16089,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.11', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.12', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -17720,7 +17698,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.11)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.12)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

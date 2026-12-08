@@ -1,9 +1,9 @@
 {
-  "version": "2.10.11",
+  "version": "2.10.12",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f10d276e6eb580cafa7dccd91e4fd5e6b7b5d22540e658c0a828ec12b8de5fb7",
-  "notes": "v2.10.11: Tambah Tab Penilaian Toko (Shopee & Tokopedia/TikTok) + Edit Dashboard & Task Manager, Fitur Find + Ctrl+F & highlight di Report Harian, Zero-Click Pre-Triage (baca dari luar dulu agar chat SKIP tidak dibuka sama sekali), Simulasi Mengetik 40 WPM dengan anti-bentrok admin, Strict Sticky Watchdog (tahan & coba ulang di 1 chat tanpa pindah), Verifikasi DOM Load 100% + auto-expand Belum Dibalas, Staggered Auto-Reconnect (1 lapak/4.5 dtk saat online/wake-up/idle 2.5 jam), serta aturan Prompt tawarkan PO atau rekomendasi ukuran lain untuk label yang tidak tersedia.",
-  "releasedAt": "08 Des 2026 08:35 WIB",
+  "sha256": "debb963dead2a39568d4de1bfb1f6848c11898748042fc8937c7d3b76dfa5e72",
+  "notes": "v2.10.12 (Hotfix Anti-Macet): Hapus simulasi mengetik 40 WPM & typingHeartbeatTimer yang sebelumnya menipu Watchdog saat webview TikTok menggantung, kembalikan kirim balasan instan dengan timeout keras 15 detik, tampilkan isi teks balasan AI langsung di Log Aktivitas AI, serta perbaiki Watchdog Anti-Stuck berbasis hard-deadline 75 detik + auto-reload webchat + 3-strike escape agar 1 chat macet tidak pernah menyandera 25 lapak lain semalaman.",
+  "releasedAt": "08 Des 2026 17:45 WIB",
   "installerUrl": ""
 }
