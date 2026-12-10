@@ -1,9 +1,9 @@
 {
-  "version": "2.10.21",
+  "version": "2.10.25",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "56d46350bb4e74d31928bf7369e54dd7f2d7c9e7dddd25b363a77a5a0928679c",
-  "notes": "v2.10.21: Mode Lite Tahap 1 & 2 (Detail Pesanan Pro + Chat Pro + Tab Retur/Batal) + Sort Chat fleksibel (Urut: Terbaru / Urut: Per Toko) dengan prioritas mutlak chat Belum Dibaca selalu di paling atas (berlaku di Mode Lite & Mode Normal SEMUA LAPAK -> Chat, lengkap dengan header pemisah per toko saat sort Per Toko).",
-  "releasedAt": "10 Des 2026 20:25 WIB",
+  "sha256": "cade0ce468ff4b76604811bf3fc558d45aa6ff815e5f0a581b3876f531e835b6",
+  "notes": "v2.10.25: Mode Lite Tahap 1 \u2014 Detail Pesanan Pro (0 MB RAM tambahan, on-demand Pure API): (1) Detail Penerima & Alamat lengkap + tombol Salin Alamat 1-klik. (2) Banner SLA / Batas Waktu Kirim + filter cepat Urgent/Instant/Same Day. (3) Catatan Pembeli & Catatan Penjual (bisa edit & simpan langsung ke Shopee/Tokped/TT). (4) Cross-check otomatis Stock Accurate Lokal per item (highlight gudang cabang terkait + seluruh gudang ready + badge P+C + tombol buka Stok Accurate di atas Mode Lite). (5) Rincian Keuangan & Perkiraan Penghasilan Bersih + Validasi Harga Campaign TikTok/Tokopedia. (6) Tombol Copy Data Penjualan 1-klik (format 100%... + shortcut Ctrl+Alt+C). (7) Riwayat Lacak Paket (Tracking Timeline).",
+  "releasedAt": "10 Des 2026 20:05 WIB",
   "installerUrl": ""
 }
