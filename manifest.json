@@ -1,9 +1,9 @@
 {
-  "version": "2.10.22",
+  "version": "3.1.1",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "3d81382a0174eab15df50359d46f2a23422ccc0da402c7e02915f22ddad39b1d",
-  "notes": "v2.10.22: Pilihan Urutan Chat (Sort by Waktu Terbaru / Sort by Toko) dengan Prioritas Mutlak Belum Dibaca di Paling Atas \u2014 berlaku di Mode Lite & Mode Normal (tersimpan permanen): (1) Dropdown Urut Baru (\ud83d\udd52 Terbaru / \ud83c\udfea Per Toko) di panel filter chat Mode Lite & Mode Normal yang otomatis sinkron. (2) Prioritas #1 mutlak: semua chat Belum Dibaca (unread) SELALU berada di posisi teratas, bahkan di atas chat pinned yang sudah dibaca. (3) Dalam mode Per Toko, chat dikelompokkan rapi dengan header toko sticky (grup Belum Dibaca per toko di bagian atas, lalu grup Sudah Dibaca per toko di bawahnya, masing-masing diurutkan dari waktu terbaru). (4) Dalam mode Waktu Terbaru, pembatas jelas antara blok Belum Dibaca (Prioritas) dan Sudah Dibaca. (5) Sudah mencakup seluruh fitur Tahap 1 (Detail Pesanan Pro + Copy Data + Stock Accurate) & Tahap 2 (Chat Pro + Kirim Gambar + Template + Tab Retur/Batal).",
-  "releasedAt": "10 Des 2026 20:30 WIB",
+  "sha256": "9eee65a740a4087144340885faef5f0320b8ff61bb38459e8fd65180fe436456",
+  "notes": "v3.1.1 (Mode Lite Pro \u2014 Paket Lengkap Tahap 1 + Tahap 2 + Sort Chat Prioritas): (1) Urutan Chat fleksibel (\ud83d\udd52 Waktu Terbaru / \ud83c\udfea Per Toko) di Mode Lite & Mode Normal dengan Prioritas Mutlak #1 Belum Dibaca di paling atas + header grup sticky. (2) Mode Lite Detail Pesanan Pro: Copy Data Penjualan 1-klik (Shopee & TikTok/Tokopedia + proteksi validasi Campaign), cross-check Stock Accurate per gudang cabang, SLA/Instant countdown, catatan pembeli & edit catatan penjual, rincian keuangan & riwayat tracking. (3) Mode Lite Chat Pro: Panel Mini Pesanan Aktif Pembeli di samping chat, kirim gambar/foto (pilih file, Ctrl+V, drag & drop), Quick Reply / Template balasan cepat permanen ({buyer}, {toko}, {order_id}, {resi}). (4) Tab Retur / Batal lintas semua lapak dengan batas respon SLA, galeri foto bukti pembeli (Virtual Zoom), & tombol Chat Pembeli.",
+  "releasedAt": "10 Des 2026 20:42 WIB",
   "installerUrl": ""
 }
