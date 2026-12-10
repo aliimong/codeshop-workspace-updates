@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.7</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3383,7 +3383,7 @@
   }
   .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
 
-  /* === v3.1.7: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
+  /* === v3.1.8: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
   .cs-brand-dd { position: relative; display: inline-flex; align-items: center; min-width: 0; }
   .cs-brand-btn {
     border: 1px solid transparent; background: transparent; color: var(--text);
@@ -3415,7 +3415,7 @@
   .cs-bo-sub { font-size: 10.6px; color: #64748b; font-weight: 500; }
   .cs-bo-check { font-size: 11px; color: #0284c7; font-weight: 800; }
 
-  /* === v3.1.7: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
+  /* === v3.1.8: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
   .lm-store-chip {
     display: inline-flex; align-items: center; gap: 4px;
     vertical-align: middle; flex-shrink: 0;
@@ -3425,7 +3425,7 @@
     image-rendering: -webkit-optimize-contrast;
   }
 
-  /* === v3.1.7: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
+  /* === v3.1.8: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
   #lite-mode-root.active { display: flex; flex-direction: row; }
   #lmSidebar {
     width: 258px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
@@ -3509,14 +3509,74 @@
     flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   }
 
-  /* === v3.1.7: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
+  /* === v3.1.8: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
   .lm-tab-btn.mkt-tab { color: #0f172a; display: none; }
   .lm-tab-btn.mkt-tab.show { display: inline-flex; }
   .lm-tab-btn.mkt-tab.prod.active { background: #FFF5F2; color: #EE4D2D; box-shadow: inset 0 0 0 1px #FFD6C9; }
   .lm-tab-btn.mkt-tab.perf.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #99f6e4; }
+  .lm-tab-btn.mkt-tab.health.active { background: #f0fdf4; color: #15803d; box-shadow: inset 0 0 0 1px #bbf7d0; }
   .lm-tab-btn.mkt-tab.ads.active { background: #eff6ff; color: #1d4ed8; box-shadow: inset 0 0 0 1px #bfdbfe; }
 
-  /* === v3.1.7: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
+  /* === v3.1.8: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
+  #lmHealthStage {
+    --pu-pri: #EE4D2D;
+    --pu-pri-dark: #D73211;
+    --pu-soft: #FFF5F2;
+    --pu-border-soft: #FFD6C9;
+    --pu-accent-txt: #9A3412;
+    flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
+    padding: 8px 12px 10px; gap: 8px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  #lmHealthStage.active { display: flex; }
+  #lmHealthStage.hlt-theme-tts {
+    --pu-pri: #4FA957;
+    --pu-pri-dark: #3D8E45;
+    --pu-soft: #F1FAF3;
+    --pu-border-soft: #BBE5C3;
+    --pu-accent-txt: #1E6B2E;
+  }
+  .hlt-hero-strip {
+    display: grid; grid-template-columns: 270px 1fr 270px; gap: 8px; flex-shrink: 0;
+  }
+  @media (max-width: 1120px) {
+    .hlt-hero-strip { grid-template-columns: 1fr; }
+  }
+  .hlt-hero-score, .hlt-hero-stats, .hlt-hero-prio {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .hlt-big-num { font-size: 28px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.6px; }
+  .hlt-bar-track { width: 100%; height: 7px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+  .hlt-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+  .hlt-grade-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 99px; border: 1px solid transparent;
+    font-size: 10.6px; font-weight: 800; white-space: nowrap;
+  }
+  .hlt-grade-pill.sm { padding: 1.5px 7px; font-size: 10.2px; }
+  .hlt-hero-stats {
+    display: grid; grid-template-columns: repeat(5, minmax(85px, 1fr)); gap: 6px; align-items: center;
+  }
+  .hlt-mini-stat {
+    background: #f8fafc; border: 1px solid var(--border-soft); border-radius: 8px;
+    padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; text-align: center;
+  }
+  .hlt-mini-stat span { font-size: 10.2px; font-weight: 600; color: #64748b; }
+  .hlt-mini-stat b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hlt-prio-chip {
+    display: inline-flex; align-items: center; padding: 2.5px 8px; border-radius: 99px;
+    border: 1px solid #cbd5e1; background: #ffffff; font-size: 10.8px; font-weight: 700;
+  }
+  .hlt-w-tag {
+    font-size: 10px; font-weight: 800; padding: 1px 5.5px; border-radius: 4px;
+    background: #f1f5f9; color: #475569; flex-shrink: 0;
+  }
+  .hlt-sc-badge {
+    font-size: 11px; font-weight: 800; padding: 1.5px 6px; border-radius: 6px;
+    border: 1px solid transparent; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+
+  /* === v3.1.8: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
   #lmPerfStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3559,7 +3619,7 @@
     padding: 2px 2px 2px 0; font-family: inherit;
   }
 
-  /* === v3.1.7: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
+  /* === v3.1.8: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
   #lmAdsStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3694,7 +3754,7 @@
   .lm-mkt-pill.show { display: inline-flex; }
   .lm-mkt-pill:hover { background: #fde68a; }
 
-  /* === v3.1.7: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
+  /* === v3.1.8: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
   #lmProductUpdaterStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4110,7 +4170,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.7</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.8</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -4945,7 +5005,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.7</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.8</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4956,7 +5016,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.7 → Terbaru: v3.1.7</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.8 → Terbaru: v3.1.8</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -5129,7 +5189,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.7</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.8</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -5433,7 +5493,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.7</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.8</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -5498,6 +5558,9 @@
         <button type="button" id="lmTabPerfBtn" class="lm-tab-btn mkt-tab perf" onclick="LiteModeEngine.switchMainTab('PERF')" title="Performa Toko Multi-Lapak 5 Ways Data Collector (Shopee, Tokopedia, TikTok Shop • Ctrl+Shift+M)">
           <span>Performa Toko</span>
         </button>
+        <button type="button" id="lmTabHealthBtn" class="lm-tab-btn mkt-tab health" onclick="LiteModeEngine.switchMainTab('HEALTH')" title="Kesehatan Toko Multi-Lapak dengan Skor Pembobotan x/10 (Shopee & Tokopedia/TikTok • Ctrl+Shift+M)">
+          <span>Kesehatan Toko</span>
+        </button>
         <button type="button" id="lmTabAdsBtn" class="lm-tab-btn mkt-tab ads" onclick="LiteModeEngine.switchMainTab('ADS')" title="Overview Iklan Multi-Lapak Shopee & Tokopedia/TikTok (Mode Marketing • Ctrl+Shift+M)">
           <span>Iklan</span>
         </button>
@@ -5515,7 +5578,7 @@
   </div>
 
 
-  <!-- === v3.1.7: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
+  <!-- === v3.1.8: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
   <div id="lmProductUpdaterStage" class="pu-theme-shopee" aria-label="Kelola Produk Multi-Lapak v6.6.0">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kelola Produk">
@@ -5850,7 +5913,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.7: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
+  <!-- === v3.1.8: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
   <div id="lmPerfStage" class="perf-theme-shopee" aria-label="Performa Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Performa Toko">
@@ -5948,7 +6011,80 @@
     </div>
   </div>
 
-  <!-- === v3.1.7: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
+  <!-- === v3.1.8: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
+  <div id="lmHealthStage" class="hlt-theme-shopee" aria-label="Kesehatan Toko Multi-Lapak">
+    <div class="pu-store-bar">
+      <div class="pu-plat-wrap" title="Pilih Platform Kesehatan Toko">
+        <img id="healthPlatLogoIco" class="lm-plat-ico" src="" alt="">
+        <select id="healthPlatformSelect" class="pu-plat-select" onchange="LiteHealthDashboard.switchPlatform(this.value)">
+          <option value="SHOPEE">Shopee</option>
+          <option value="TIKTOK">Tokopedia / TikTok</option>
+        </select>
+      </div>
+      <span id="healthStoreCountLbl" class="pu-sb-lbl">(0/0 • 0 Login)</span>
+      <div id="healthStoreChips" class="pu-sb-chips"></div>
+      <div class="pu-sb-actions">
+        <label class="pu-chk-lbl" style="padding:0 4px;" title="Urutkan otomatis toko yang sudah login di kiri, belum login di kanan">
+          <input type="checkbox" id="healthPrioLoginLeftChk" checked onchange="LiteHealthDashboard.togglePrioritizeLoginLeft(this.checked)">
+          <span>Login di Kiri</span>
+        </label>
+        <button type="button" class="pu-mini-btn pri" onclick="LiteHealthDashboard.selectLoggedInOnly()">Pilih yg Login</button>
+        <button type="button" class="pu-mini-btn" onclick="LiteHealthDashboard.selectAllStores(true)">Semua</button>
+        <button type="button" class="pu-mini-btn" onclick="LiteHealthDashboard.selectAllStores(false)">Kosongkan</button>
+        <button type="button" class="pu-mini-btn" onclick="LiteHealthDashboard.probeAllStores(true, false)">↻ Cek Login</button>
+      </div>
+    </div>
+
+    <div class="ads-ctrl-bar">
+      <div class="ads-ctrl-left">
+        <button type="button" id="healthFetchBtn" class="pu-mini-btn pri" style="height:28px; padding:0 14px;" onclick="LiteHealthDashboard.fetchAllSelectedHealth(true)">↻ Ambil Data</button>
+        <span style="font-size:11.4px; color:#64748b; font-weight:600;">Pembobotan 0–10 • Batas Lulus Target = 7,5 • Metrik kosong (-) otomatis diredistribusi</span>
+      </div>
+      <div class="ads-ctrl-right">
+        <button type="button" id="healthFormulaBtn" class="pu-mini-btn" style="height:28px;" onclick="LiteHealthDashboard.toggleFormulaInfo()">Rumus Bobot</button>
+        <button type="button" class="pu-mini-btn teal" style="height:28px;" onclick="LiteHealthDashboard.copyAllTableTsv()" title="Salin seluruh tabel Kesehatan Toko (TSV) siap Ctrl+V ke Spreadsheet">Copy Tabel</button>
+        <button type="button" class="pu-mini-btn xlsx" style="height:28px;" onclick="LiteHealthDashboard.exportHealthCsv()">CSV</button>
+      </div>
+    </div>
+
+    <div class="ads-scroll-body">
+      <div class="ads-status-strip">
+        <span id="healthStatusLine">Siap memeriksa Kesehatan Toko (Skor Pembobotan x/10) untuk semua toko yang login...</span>
+      </div>
+      <div id="healthFocusBanner" class="ads-focus-banner"></div>
+      <div id="healthHeroStrip" class="hlt-hero-strip"></div>
+
+      <div id="healthFormulaCard" class="ads-chart-card" style="display:none; font-size:11.6px; color:#334155; line-height:1.5;">
+        <div class="ads-chart-head">
+          <span style="font-size:12.2px; font-weight:800; color:#0f172a;">Cara Hitung Skor Kesehatan Toko (Skala 0,0 – 10,0)</span>
+          <button type="button" class="pu-mini-btn" onclick="LiteHealthDashboard.toggleFormulaInfo()">Tutup</button>
+        </div>
+        <div>
+          <b>Batas Lulus Target = 7,5/10.</b> Nilai sempurna = <b>10,0</b>; jika melewati target (gagal) turun linear hingga <b>0,0</b>. Metrik kosong (<code>-</code>) di-<b>SKIP</b> dan bobotnya dibagi proporsional ke metrik lain yang aktif.<br>
+          <b>Bobot Shopee (9 Metrik):</b> NFR 18%, Rating 17%, LSR 15%, Plg Berat 12%, Chat % 12%, PO % 8%, Kemas 7%, Puas Chat 6%, Plg Ringan 5%.<br>
+          <b>Bobot Tokopedia/TikTok (12 Metrik):</b> Batal 14%, Telat 12%, Ulasan Neg Penjual 11%, R&amp;R 11%, Cepat 8%, Instan 8%, Same-day 7%, Ulasan Neg Layanan 7%, Resp 12j 7%, Besok Tiba 6%, Waktu Resp 5%, Puas Chat 4%.<br>
+          <b>Grade:</b> <b>Sangat Sehat</b> (≥9,0) • <b>Sehat</b> (7,5–8,9) • <b>Waspada</b> (6,0–7,4) • <b>Kritis</b> (&lt;6,0).
+        </div>
+      </div>
+
+      <div id="healthMetricGrid" class="ads-kpi-grid cols-5"></div>
+
+      <div class="ads-table-card">
+        <div class="ads-table-head">
+          <span>Perbandingan Kesehatan Per Toko (klik baris untuk fokus detail 1 toko)</span>
+          <span style="font-size:11px; color:#64748b; font-weight:600;">Default urut skor terendah ke tertinggi • Klik judul kolom untuk sort</span>
+        </div>
+        <div class="ads-table-wrap">
+          <table class="ads-tbl">
+            <thead id="healthTableHead"></thead>
+            <tbody id="healthTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === v3.1.8: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
   <div id="lmAdsStage" class="ads-theme-shopee" aria-label="Overview Iklan Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Iklan">
@@ -18958,7 +19094,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.7'
+        version: '3.1.8'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -20002,7 +20138,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.7', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.8', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -21701,7 +21837,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.7)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.8)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -26997,7 +27133,7 @@
       disconnectAllRealtimeSockets();
     }
 
-    // === v3.1.7: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
+    // === v3.1.8: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
     function applyLiteSidebarUiState() {
       const sb = document.getElementById('lmSidebar');
       const expBtn = document.getElementById('lmExpandSbHeaderBtn');
@@ -27025,6 +27161,7 @@
       const on = Boolean(state.marketingMode);
       document.getElementById('lmTabProductBtn')?.classList.toggle('show', on);
       document.getElementById('lmTabPerfBtn')?.classList.toggle('show', on);
+      document.getElementById('lmTabHealthBtn')?.classList.toggle('show', on);
       document.getElementById('lmTabAdsBtn')?.classList.toggle('show', on);
       document.getElementById('lmMarketingPill')?.classList.toggle('show', on);
     }
@@ -27034,9 +27171,9 @@
       try { localStorage.setItem('CODESHOP_LITE_MARKETING_MODE_V1', state.marketingMode ? '1' : '0'); } catch (_) {}
       applyMarketingModeUi();
       if (state.marketingMode) {
-        showToast('📣 Mode Marketing AKTIF — Menu Kelola Produk, Performa Toko & Iklan kini tersedia.');
+        showToast('📣 Mode Marketing AKTIF — Menu Kelola Produk, Performa Toko, Kesehatan Toko & Iklan kini tersedia.');
       } else {
-        if (state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'ADS') {
+        if (state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'ADS') {
           switchMainTab('CHAT');
         }
         showToast('⚡ Kembali ke Mode Lite Basic (Chat, Pesanan, Retur/Batal).');
@@ -27054,6 +27191,10 @@
       }
       if (state.tab === 'PERF') {
         if (window.LitePerfDashboard) window.LitePerfDashboard.selectSingleStoreFromSidebar(code);
+        return;
+      }
+      if (state.tab === 'HEALTH') {
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.selectSingleStoreFromSidebar(code);
         return;
       }
       if (state.tab === 'ADS') {
@@ -28615,12 +28756,12 @@
     }
 
     function switchMainTab(tab) {
-      const validTabs = ['CHAT', 'ORDER', 'RETURN', 'PRODUCT', 'PERF', 'ADS'];
+      const validTabs = ['CHAT', 'ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'ADS'];
       state.tab = validTabs.includes(tab) ? tab : 'CHAT';
-      if ((state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'ADS') && !state.marketingMode) {
+      if ((state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'ADS') && !state.marketingMode) {
         state.tab = 'CHAT';
       }
-      const isCustomStage = state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'ADS';
+      const isCustomStage = state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'ADS';
 
       state.selectedKey = '';
       state.roomMessages = [];
@@ -28633,6 +28774,7 @@
       document.getElementById('lmTabReturnBtn')?.classList.toggle('active', state.tab === 'RETURN');
       document.getElementById('lmTabProductBtn')?.classList.toggle('active', state.tab === 'PRODUCT');
       document.getElementById('lmTabPerfBtn')?.classList.toggle('active', state.tab === 'PERF');
+      document.getElementById('lmTabHealthBtn')?.classList.toggle('active', state.tab === 'HEALTH');
       document.getElementById('lmTabAdsBtn')?.classList.toggle('active', state.tab === 'ADS');
 
       const bodyGrid = document.getElementById('lmBodyGrid');
@@ -28645,6 +28787,7 @@
 
       if (state.tab === 'PRODUCT') {
         if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteProductUpdater) window.LiteProductUpdater.activate();
         updateHeaderMetrics();
@@ -28652,14 +28795,24 @@
       }
       if (state.tab === 'PERF') {
         if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LitePerfDashboard) window.LitePerfDashboard.activate();
+        updateHeaderMetrics();
+        return;
+      }
+      if (state.tab === 'HEALTH') {
+        if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
+        if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+        if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.activate();
         updateHeaderMetrics();
         return;
       }
       if (state.tab === 'ADS') {
         if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
         if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -28667,6 +28820,7 @@
 
       if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
       if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+      if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
       if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
       updateStatusFilterOptions();
       updateNoticeBar();
@@ -28790,7 +28944,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.7 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.8 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -28895,7 +29049,7 @@
 
 
   // ============================================================================
-  // v3.1.7: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
+  // v3.1.8: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
   // Shopee Seller Center (12 Lapak) + Tokopedia / TikTok Shop (14 Lapak)
   // Menggunakan Ephemeral 1KB Same-Origin Runner -> 100% HttpOnly Cookies + 0 Webview RAM
   // ============================================================================
@@ -32524,7 +32678,7 @@
   window.LiteProductUpdater = LiteProductUpdater;
 
   // ============================================================================
-  // v3.1.7: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
+  // v3.1.8: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
   //         TOKOPEDIA / TIKTOK SHOP 5 METRIK + GRAFIK) — PURE API 0 WEBVIEW RAM
   // ============================================================================
   const LiteAdsDashboard = (() => {
@@ -34004,7 +34158,7 @@
   window.LiteAdsDashboard = LiteAdsDashboard;
 
   // ============================================================================
-  // v3.1.7: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
+  // v3.1.8: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
   //         SHOPEE (10 METRIK) | TOKOPEDIA (9 METRIK) | TIKTOK SHOP (9 METRIK)
   //         PURE API (0 WEBVIEW RAM) + AUTO-DISCOVER ENDPOINT + COPY 5 WAYS
   // ============================================================================
@@ -35424,6 +35578,1183 @@
     };
   })();
   window.LitePerfDashboard = LitePerfDashboard;
+
+  // ============================================================================
+  // v3.1.8: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
+  //         SHOPEE (9 METRIK) | TOKOPEDIA & TIKTOK SHOP (12 METRIK)
+  //         EPHEMERAL SCRAPER (0 WEBVIEW RAM) + CACHE LOKAL + COPY TSV / CSV
+  // ============================================================================
+  const LiteHealthDashboard = (() => {
+    const SHOPEE_ORIGIN = 'https://seller.shopee.co.id';
+    const TTS_ORIGINS = ['https://seller-id.tokopedia.com', 'https://seller-id.tiktok.com'];
+    const LS_HLT_PLAT = 'CODESHOP_HEALTH_PLAT_V1';
+    const LS_HLT_TARGETS = 'CODESHOP_HEALTH_TARGETS_V1_';
+    const LS_HLT_PRIO_LEFT = 'CODESHOP_HEALTH_PRIO_LOGIN_LEFT_V1';
+    const LS_HLT_CACHE = 'CODESHOP_HEALTH_CACHE_V1';
+
+    const SHOPEE_RULES = [
+      { key: 'nfr',        cat: 'Pesanan Terselesaikan', label: 'Pesanan Tidak Terselesaikan', short: 'NFR',        w: 18, t: 10,  tDisp: '<10%',    type: 'lower',      unit: '%',    match: ['pesanan tidak terselesaikan', 'non-fulfilment', 'non-fulfillment'] },
+      { key: 'lsr',        cat: 'Pesanan Terselesaikan', label: 'Keterlambatan Pengiriman',    short: 'LSR',        w: 15, t: 10,  tDisp: '<10%',    type: 'lower',      unit: '%',    match: ['keterlambatan pengiriman', 'late shipment'] },
+      { key: 'prepTime',   cat: 'Pesanan Terselesaikan', label: 'Masa Pengemasan',             short: 'Kemas',      w: 7,  t: 2,   tDisp: '<2 hari', type: 'lower',      unit: ' hari', match: ['masa pengemasan', 'preparation time'] },
+      { key: 'severeViol', cat: 'Performa Produk',       label: 'Pelanggaran Produk Berat',    short: 'Plg Berat',  w: 12, t: 0,   tDisp: '0',       type: 'zero_heavy', unit: '',     match: ['pelanggaran produk berat', 'severe listing'] },
+      { key: 'poRate',     cat: 'Performa Produk',       label: 'Produk Pre-order',            short: 'PO %',       w: 8,  t: 20,  tDisp: '≤20%',    type: 'lower',      unit: '%',    match: ['produk pre-order', 'pre-order listing'] },
+      { key: 'minorViol',  cat: 'Performa Produk',       label: 'Pelanggaran Produk Ringan',   short: 'Plg Ringan', w: 5,  t: 0,   tDisp: '0',       type: 'zero_light', unit: '',     match: ['pelanggaran produk ringan', 'minor listing', 'other listing'] },
+      { key: 'crr',        cat: 'Pelayanan Pembeli',     label: 'Persentase Chat Dibalas',     short: 'Chat %',     w: 12, t: 70,  tDisp: '≥70%',    type: 'higher',     unit: '%',    match: ['persentase chat dibalas', 'chat response rate'] },
+      { key: 'chatSat',    cat: 'Pelayanan Pembeli',     label: 'Kepuasan Chat Pembeli',       short: 'Puas Chat',  w: 6,  t: 70,  tDisp: '≥70%',    type: 'higher',     unit: '%',    match: ['kepuasan chat', 'chat satisfaction'] },
+      { key: 'rating',     cat: 'Pelayanan Pembeli',     label: 'Keseluruhan Penilaian',       short: 'Rating',     w: 17, t: 4.5, tDisp: '≥4.5/5',  type: 'rating',     unit: '/5',   match: ['keseluruhan penilaian', 'overall rating', 'shop rating'] }
+    ];
+
+    const TIKTOK_RULES = [
+      { key: 'cancelRate',    cat: 'Pemenuhan Pesanan', label: 'Pembatalan Kesalahan Penjual', short: 'Batal',      w: 14, t: 2.5, tDisp: '≤2,5%',  type: 'lower',  unit: '%',   match: ['pembatalan karena kesalahan penjual', 'seller-fault cancellation'] },
+      { key: 'lateDispatch',  cat: 'Pemenuhan Pesanan', label: 'Keterlambatan Pengiriman',     short: 'Telat',      w: 12, t: 4,   tDisp: '≤4%',    type: 'lower',  unit: '%',   match: ['keterlambatan pengiriman', 'late dispatch'], exclude: ['instan', 'instant', 'same-day', 'sameday'] },
+      { key: 'fastFulfill',   cat: 'Pemenuhan Pesanan', label: 'Kecepatan Pengiriman',         short: 'Cepat',      w: 8,  t: 90,  tDisp: '≥90%',   type: 'higher', unit: '%',   match: ['kecepatan pengiriman', 'fast fulfillment', 'on-time'] },
+      { key: 'nextDay',       cat: 'Pemenuhan Pesanan', label: 'Pengiriman Besok Tiba',        short: 'Besok Tiba', w: 6,  t: 90,  tDisp: '≥90%',   type: 'higher', unit: '%',   match: ['besok tiba', 'next-day', 'next day'] },
+      { key: 'instantLate',   cat: 'Pemenuhan Pesanan', label: 'Keterlambatan Instan',         short: 'Instan',     w: 8,  t: 5,   tDisp: '≤5%',    type: 'lower',  unit: '%',   match: ['keterlambatan pengiriman instan', 'instant late'] },
+      { key: 'samedayLate',   cat: 'Pemenuhan Pesanan', label: 'Keterlambatan Same-day',       short: 'Same-day',   w: 7,  t: 5,   tDisp: '≤5%',    type: 'lower',  unit: '%',   match: ['keterlambatan pengiriman same-day', 'same-day late', 'sameday late'] },
+      { key: 'negRevSeller',  cat: 'Metrik Layanan',    label: 'Ulasan Negatif Masalah Penjual', short: 'Neg Penjual', w: 11, t: 0.6, tDisp: '≤0,6%', type: 'lower', unit: '%', match: ['ulasan negatif karena masalah penjual', 'negative review rate due to seller'] },
+      { key: 'negRevService', cat: 'Metrik Layanan',    label: 'Ulasan Negatif Masalah Layanan', short: 'Neg Layanan', w: 7,  t: 0.6, tDisp: '≤0,6%', type: 'lower', unit: '%', match: ['ulasan negatif karena masalah layanan', 'negative review rate due to service'] },
+      { key: 'rrFault',       cat: 'Metrik Layanan',    label: 'Pengembalian (R&R) Penjual',   short: 'R&R',        w: 11, t: 1.5, tDisp: '≤1,5%',  type: 'lower',  unit: '%',   match: ['pengembalian barang dan dana', 'return & refund', 'return and refund'] },
+      { key: 'resp12h',       cat: 'Metrik Layanan',    label: 'Tingkat Respons 12 Jam',       short: 'Resp 12j',   w: 7,  t: 85,  tDisp: '≥85%',   type: 'higher', unit: '%',   match: ['respons 12 jam', '12-hour response', '24-hour response'] },
+      { key: 'avgRespTime',   cat: 'Metrik Layanan',    label: 'Waktu Respons Rata-rata',      short: 'Waktu Resp', w: 5,  t: 1,   tDisp: '<1 jam', type: 'lower',  unit: ' jam', match: ['waktu respons rata-rata', 'average response time'] },
+      { key: 'chatSat',       cat: 'Metrik Layanan',    label: 'Tingkat Kepuasan Chat',        short: 'Puas Chat',  w: 4,  t: 70,  tDisp: '≥70%',   type: 'higher', unit: '%',   match: ['kepuasan atas chat', 'chat satisfaction'] }
+    ];
+
+    function getRules(plat = hState.platform) {
+      return plat === 'SHOPEE' ? SHOPEE_RULES : TIKTOK_RULES;
+    }
+
+    function scoreLower(x, t) {
+      if (x <= t) return 10.0 - 2.5 * (x / t);
+      return Math.max(0.0, 7.5 - 7.5 * ((x - t) / (2.0 * t)));
+    }
+
+    function scoreHigher(x, t, maxVal = 100.0, dropSpan = 30.0) {
+      if (x >= t) return Math.min(10.0, 7.5 + 2.5 * ((x - t) / (maxVal - t)));
+      return Math.max(0.0, 7.5 - 7.5 * ((t - x) / dropSpan));
+    }
+
+    function parseRawMetricNum(rawStr, rule) {
+      const s = String(rawStr || '').trim();
+      if (!s || s === '-' || s === '—' || s.toLowerCase() === 'n/a') return null;
+      const m = s.replace(',', '.').match(/-?\d+(\.\d+)?/);
+      if (!m) return null;
+      let val = parseFloat(m[0]);
+      if (isNaN(val)) return null;
+      if (rule && rule.key === 'avgRespTime') {
+        const low = s.toLowerCase();
+        if (low.includes('menit') || low.includes('min') || low.includes('mnt')) val = val / 60.0;
+        else if (low.includes('detik') || low.includes('sec')) val = val / 3600.0;
+      }
+      return val;
+    }
+
+    function computeMetricScore(rule, valNum) {
+      if (rule.type === 'zero_heavy') {
+        const v = valNum === null ? 0 : valNum;
+        return v <= 0 ? 10.0 : (v === 1 ? 3.0 : 0.0);
+      }
+      if (rule.type === 'zero_light') {
+        const v = valNum === null ? 0 : valNum;
+        return Math.max(0.0, 10.0 - 2.5 * v);
+      }
+      if (valNum === null) return null;
+      if (rule.type === 'lower') return scoreLower(valNum, rule.t);
+      if (rule.type === 'higher') return scoreHigher(valNum, rule.t, 100.0, 30.0);
+      if (rule.type === 'rating') return scoreHigher(valNum, rule.t, 5.0, 1.0);
+      return null;
+    }
+
+    function isMetricFailed(rule, valNum, domFailFlag = false) {
+      if (domFailFlag) return true;
+      if (valNum === null) return false;
+      if (rule.type === 'zero_heavy' || rule.type === 'zero_light') return valNum > 0;
+      if (rule.type === 'lower') return valNum > rule.t;
+      if (rule.type === 'higher' || rule.type === 'rating') return valNum < rule.t;
+      return false;
+    }
+
+    function getGradeMeta(score) {
+      if (score === null || score === undefined || isNaN(score)) {
+        return { label: 'Belum Muat', cls: 'idle', color: '#64748b', bg: '#f1f5f9', bd: '#cbd5e1' };
+      }
+      if (score >= 9.0) return { label: 'Sangat Sehat', cls: 'great', color: '#15803d', bg: '#dcfce7', bd: '#86efac' };
+      if (score >= 7.5) return { label: 'Sehat', cls: 'good', color: '#0f766e', bg: '#ccfbf1', bd: '#5eead4' };
+      if (score >= 6.0) return { label: 'Waspada', cls: 'warn', color: '#b45309', bg: '#fef3c7', bd: '#fcd34d' };
+      return { label: 'Kritis', cls: 'bad', color: '#b91c1c', bg: '#fee2e2', bd: '#fca5a5' };
+    }
+
+    function getScoreColor(sc) {
+      if (sc === null || sc === undefined || isNaN(sc)) return '#64748b';
+      if (sc >= 9.0) return '#15803d';
+      if (sc >= 7.5) return '#0f766e';
+      if (sc >= 6.0) return '#d97706';
+      return '#dc2626';
+    }
+
+    function scoreRecord(plat, extracted) {
+      const rules = getRules(plat);
+      const rawItems = Array.isArray(extracted?.items) ? extracted.items : [];
+      const metricsMap = {};
+      let wSum = 0;
+      let wTot = 0;
+      let failCount = 0;
+
+      rules.forEach((rule) => {
+        const found = rawItems.find((it) => {
+          const low = String(it.name || '').toLowerCase();
+          if (rule.exclude && rule.exclude.some((ex) => low.includes(ex))) return false;
+          return rule.match.some((kw) => low.includes(kw));
+        });
+        const rawText = found ? String(found.valueRaw || '-').trim() : '-';
+        const targetText = found && found.target ? String(found.target).trim() : rule.tDisp;
+        const valNum = parseRawMetricNum(rawText, rule);
+        const sc = computeMetricScore(rule, valNum);
+        const failed = isMetricFailed(rule, valNum, Boolean(found?.failed));
+        if (failed) failCount++;
+        if (sc !== null) {
+          wSum += sc * rule.w;
+          wTot += rule.w;
+        }
+        metricsMap[rule.key] = {
+          key: rule.key,
+          label: rule.label,
+          short: rule.short,
+          cat: rule.cat,
+          raw: rawText,
+          val: valNum,
+          target: targetText,
+          impact: found?.impact || '-',
+          w: rule.w,
+          score: sc !== null ? Number(sc.toFixed(2)) : null,
+          failed
+        };
+      });
+
+      const overall = wTot > 0 ? Number((wSum / wTot).toFixed(2)) : null;
+      return {
+        ok: true,
+        loading: false,
+        err: '',
+        toko: extracted?.toko || '',
+        statusLabel: extracted?.statusLabel || '-',
+        level: extracted?.level || '-',
+        poinPenalti: extracted?.poinPenalti ?? null,
+        bandingProses: extracted?.bandingProses ?? null,
+        produkBermasalah: extracted?.produkBermasalah ?? null,
+        keterlambatanAktif: extracted?.keterlambatanAktif ?? null,
+        skorAHR: extracted?.skorAHR ?? null,
+        settlementHari: extracted?.settlementHari ?? null,
+        policyViolations: extracted?.policyViolations ?? null,
+        subNfr: extracted?.subNfr || null,
+        metrics: metricsMap,
+        activeWeight: wTot,
+        failCount,
+        overall,
+        fetchedAt: extracted?.fetchedAt || Date.now()
+      };
+    }
+
+    const hState = {
+      platform: (() => {
+        try {
+          const v = localStorage.getItem(LS_HLT_PLAT);
+          return (v === 'SHOPEE' || v === 'TIKTOK') ? v : 'SHOPEE';
+        } catch { return 'SHOPEE'; }
+      })(),
+      selectedStores: { SHOPEE: new Set(), TIKTOK: new Set() },
+      manualSelectionTouched: { SHOPEE: false, TIKTOK: false },
+      prioritizeLoginLeft: (() => {
+        try { return localStorage.getItem(LS_HLT_PRIO_LEFT) !== '0'; } catch { return true; }
+      })(),
+      storeLogin: new Map(),
+      storeResults: new Map(), // `${plat}::${code}` -> scored record
+      focusedStore: 'ALL',
+      sortBy: 'overall',
+      sortDir: 'asc',
+      showFormula: false,
+      probing: false,
+      loadingData: false
+    };
+
+    function loadHealthCache() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LS_HLT_CACHE) || '{}');
+        if (raw && typeof raw === 'object') {
+          Object.entries(raw).forEach(([k, val]) => {
+            if (val && val.ok && val.metrics) {
+              hState.storeResults.set(k, val);
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function saveHealthCache() {
+      try {
+        const obj = {};
+        hState.storeResults.forEach((val, k) => {
+          if (val && val.ok && val.metrics) obj[k] = val;
+        });
+        localStorage.setItem(LS_HLT_CACHE, JSON.stringify(obj));
+      } catch (_) {}
+    }
+
+    loadHealthCache();
+
+    function setHealthStatus(msg) {
+      const el = document.getElementById('healthStatusLine');
+      if (el) el.innerText = msg;
+    }
+
+    async function runWithPool(items, concurrency, workerFn) {
+      const results = new Array(items.length);
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+        while (cursor < items.length) {
+          const i = cursor++;
+          results[i] = await workerFn(items[i], i);
+        }
+      });
+      await Promise.all(workers);
+      return results;
+    }
+
+    function getPlatformAllStores(plat = hState.platform) {
+      return stores.filter((c) => getStorePlatform(c) === plat);
+    }
+
+    function getSortedStores(plat = hState.platform) {
+      const list = getPlatformAllStores(plat);
+      if (!hState.prioritizeLoginLeft) {
+        return list.sort((a, b) => getStoreSortRank(a) - getStoreSortRank(b));
+      }
+      return list.sort((a, b) => {
+        const sa = hState.storeLogin.get(a);
+        const sb = hState.storeLogin.get(b);
+        const ra = sa?.ok ? 0 : ((!sa || sa.state === 'checking') ? 1 : 2);
+        const rb = sb?.ok ? 0 : ((!sb || sb.state === 'checking') ? 1 : 2);
+        if (ra !== rb) return ra - rb;
+        return getStoreSortRank(a) - getStoreSortRank(b);
+      });
+    }
+
+    function loadSavedTargets(plat = hState.platform) {
+      const all = getPlatformAllStores(plat);
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(LS_HLT_TARGETS + plat) || 'null'); } catch (_) {}
+      const set = new Set();
+      if (Array.isArray(saved) && saved.length) {
+        saved.forEach((c) => { if (all.includes(c)) set.add(c); });
+      }
+      if (!set.size) all.forEach((c) => set.add(c));
+      hState.selectedStores[plat] = set;
+    }
+
+    function saveTargets(plat = hState.platform) {
+      try {
+        localStorage.setItem(LS_HLT_TARGETS + plat, JSON.stringify(Array.from(hState.selectedStores[plat] || [])));
+      } catch (_) {}
+    }
+
+    function getTargetStores() {
+      const sorted = getSortedStores(hState.platform);
+      const sel = hState.selectedStores[hState.platform] || new Set();
+      return sorted.filter((c) => sel.has(c));
+    }
+
+    async function sameOriginRun(code, origin, jsBody, timeoutMs = 14000) {
+      const part = getStorePartition(code);
+      return await LiteModeEngine.runEphemeralSameOriginTask(part, origin.replace(/\/+$/, '') + '/robots.txt', jsBody, timeoutMs);
+    }
+
+    async function probeStoreLogin(code) {
+      const plat = getStorePlatform(code);
+      if (plat === 'SHOPEE') {
+        const res = await sameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+          const cm = {};
+          (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+          const spcCds = cm.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+          const qs = 'SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2';
+          const hdrs = { Accept: 'application/json' };
+          if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+          const r = await fetch('/api/v2/login/?' + qs, { credentials: 'include', headers: hdrs });
+          const j = await r.json().catch(() => null);
+          if (r.ok && j && (j.shopid || j.shop_id || j.id || j.username) && (!j.errcode || j.errcode === 0)) {
+            return { ok: true, shopId: String(j.shopid || j.shop_id || j.id || ''), shopName: String(j.username || j.shop_name || '') };
+          }
+          const r2 = await fetch('/api/selleraccount/shop_info/?' + qs, { credentials: 'include', headers: hdrs });
+          const j2 = await r2.json().catch(() => null);
+          if (r2.ok && j2?.data && (j2.data.shop_id || j2.data.name)) {
+            return { ok: true, shopId: String(j2.data.shop_id || ''), shopName: String(j2.data.name || '') };
+          }
+          return { ok: false, reason: 'Perlu Login' };
+        })()`, 12000);
+        if (res?.ok) {
+          const info = { state: 'ok', ok: true, shopId: res.shopId, shopName: res.shopName || getStoreDisplayCode(code), label: res.shopName || 'Online' };
+          hState.storeLogin.set(code, info);
+          return info;
+        }
+        const err = { state: 'err', ok: false, label: res?._loginRedirect ? 'Perlu Login' : (res?.reason || 'Belum Login') };
+        hState.storeLogin.set(code, err);
+        return err;
+      }
+
+      let lastReason = 'Belum Login';
+      for (const origin of TTS_ORIGINS) {
+        const res = await sameOriginRun(code, origin, `(async () => {
+          const cm = {};
+          (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+          const cookieSid = cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '';
+          const hdrs = { Accept: 'application/json, text/plain, */*', 'X-Tt-Oec-Region': 'ID' };
+          const r = await fetch('/api/v3/seller/common/get?locale=id-ID&aid=4068' + (cookieSid ? '&oec_seller_id=' + encodeURIComponent(cookieSid) : ''), { credentials: 'include', headers: hdrs });
+          const j = await r.json().catch(() => null);
+          const sid = String(j?.data?.seller?.seller_id || j?.data?.oec_seller_id || j?.data?.seller_id || j?.data?.shop?.shop_id || cookieSid || '');
+          const shopName = String(j?.data?.shop?.shop_name || j?.data?.seller?.seller_name || j?.data?.shop_name || '');
+          if (!r.ok || !j || (j.code && j.code !== 0) || !sid) return { ok: false, reason: j?.message || 'Belum Login' };
+          return { ok: true, sellerId: sid, shopName };
+        })()`, 12000);
+        if (res?.ok && res.sellerId) {
+          const info = { state: 'ok', ok: true, sellerId: res.sellerId, shopName: res.shopName || getStoreDisplayCode(code), baseUrl: origin, label: res.shopName || 'Online' };
+          hState.storeLogin.set(code, info);
+          return info;
+        }
+        lastReason = res?._loginRedirect ? 'Perlu Login' : (res?.reason || lastReason);
+      }
+      const err = { state: 'err', ok: false, label: lastReason };
+      hState.storeLogin.set(code, err);
+      return err;
+    }
+
+    async function probeAllStores(force = false, autoFetchMissing = true) {
+      if (hState.probing) return;
+      const plat = hState.platform;
+      const all = getPlatformAllStores(plat);
+      if (!all.length) return;
+      const toProbe = force ? all : all.filter((c) => { const s = hState.storeLogin.get(c); return !s || s.state === 'checking'; });
+      if (!toProbe.length) {
+        renderStoreBar();
+        if (autoFetchMissing) fetchAllSelectedHealth(false);
+        return;
+      }
+
+      hState.probing = true;
+      toProbe.forEach((c) => hState.storeLogin.set(c, { state: 'checking', ok: false, label: 'Mengecek...' }));
+      renderStoreBar();
+      setHealthStatus(`Mengecek sesi login ${toProbe.length} lapak...`);
+
+      try {
+        await runWithPool(toProbe, 4, async (code) => {
+          await probeStoreLogin(code);
+          renderStoreBar();
+        });
+        const loggedIn = all.filter((c) => hState.storeLogin.get(c)?.ok);
+        const curSel = hState.selectedStores[plat] || new Set();
+        const curSelOk = Array.from(curSel).filter((c) => hState.storeLogin.get(c)?.ok);
+        if (loggedIn.length > 0 && (!hState.manualSelectionTouched[plat] || curSelOk.length === 0)) {
+          hState.selectedStores[plat] = new Set(loggedIn);
+          saveTargets(plat);
+        }
+        renderStoreBar();
+        setHealthStatus(`Sesi terdeteksi: ${loggedIn.length}/${all.length} lapak sudah login.`);
+      } finally {
+        hState.probing = false;
+      }
+
+      if (autoFetchMissing) {
+        await fetchAllSelectedHealth(false);
+      }
+    }
+
+    // === EPHEMERAL SCRAPER SHOPEE ACCOUNT HEALTH (0 WEBVIEW RAM) ===
+    async function fetchShopeeStoreHealth(code) {
+      const part = getStorePartition(code);
+      const res = await LiteModeEngine.runEphemeralSameOriginTask(
+        part,
+        'https://seller.shopee.co.id/portal/accounthealth/home',
+        `(async () => {
+          const txt = (el) => (el && el.textContent ? el.textContent.trim() : '-');
+          const directTxt = (el) => {
+            if (!el) return '-';
+            return Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim() || '-';
+          };
+          const toInt = (s) => {
+            const m = String(s || '').match(/\\d+/);
+            return m ? parseInt(m[0], 10) : 0;
+          };
+
+          const deadline = Date.now() + 17000;
+          while (Date.now() < deadline) {
+            const parents = document.querySelectorAll('#metrics section.metric-item-parent');
+            if (parents.length >= 6) {
+              const hasValue = Array.from(parents).some((el) => {
+                const v = txt(el.querySelector('.metric-my'));
+                return v && v !== '-' && /\\d/.test(v);
+              });
+              if (hasValue) break;
+            }
+            await new Promise((r) => setTimeout(r, 350));
+          }
+
+          const parents = Array.from(document.querySelectorAll('#metrics section.metric-item-parent'));
+          if (parents.length < 4) {
+            return { ok: false, reason: 'Halaman Kesehatan Toko Shopee belum selesai termuat' };
+          }
+
+          const items = parents.map((el) => {
+            const name = directTxt(el.querySelector('.metric-name p.metric-text'));
+            const valueRaw = txt(el.querySelector('.metric-my'));
+            const target = txt(el.querySelector('.metric-target'));
+            const impact = txt(el.querySelector('.metric-applied-to .eds-popover__ref') || el.querySelector('.metric-applied-to p'));
+            const myEl = el.querySelector('.metric-my');
+            const failed = Boolean(myEl && (myEl.classList.contains('metric-my-fail') || myEl.classList.contains('error') || /rgb\\(238|rgb\\(255,\\s*71|rgb\\(220/.test(getComputedStyle(myEl).color || '')));
+            return { name, valueRaw, target, impact, failed };
+          });
+
+          const subNfr = [];
+          document.querySelectorAll('#metrics section.metric-item-child').forEach((el) => {
+            const name = directTxt(el.querySelector('.metric-name p.metric-text'));
+            const valueRaw = txt(el.querySelector('.metric-my'));
+            if (/pembatalan|pengembalian|cancellation|return/i.test(name)) {
+              subNfr.push({ name, valueRaw });
+            }
+          });
+
+          const ovCounts = Array.from(document.querySelectorAll('.metric-overall__div .metric-count'));
+          const issueNums = Array.from(document.querySelectorAll('.issues .item .number'));
+          return {
+            ok: true,
+            toko: txt(document.querySelector('.subaccount-name')),
+            statusLabel: txt(document.querySelector('.shop-performance-card .status-text')),
+            level: txt(document.querySelector('.ps-badge')) || '-',
+            poinPenalti: toInt(txt(document.querySelector('.penalty-points-display .points-value .number') || ovCounts[1])),
+            bandingProses: toInt(txt(ovCounts[2])),
+            produkBermasalah: toInt(txt(issueNums[0])),
+            keterlambatanAktif: toInt(txt(issueNums[1])),
+            subNfr: subNfr.slice(0, 2),
+            items,
+            fetchedAt: Date.now()
+          };
+        })()`,
+        24000
+      );
+
+      if (res?._loginRedirect) {
+        hState.storeLogin.set(code, { state: 'err', ok: false, label: 'Perlu Login' });
+        throw new Error('Perlu Login Shopee');
+      }
+      if (!res || !res.ok) {
+        throw new Error(res?.reason || res?._error || 'Gagal baca Kesehatan Toko Shopee');
+      }
+      return scoreRecord('SHOPEE', res);
+    }
+
+    // === EPHEMERAL SCRAPER TOKOPEDIA / TIKTOK HEALTH CENTER (0 WEBVIEW RAM) ===
+    async function fetchTikTokStoreHealth(code) {
+      const part = getStorePartition(code);
+      const loginInfo = hState.storeLogin.get(code);
+      const origins = loginInfo?.baseUrl ? [loginInfo.baseUrl, ...TTS_ORIGINS.filter((o) => o !== loginInfo.baseUrl)] : TTS_ORIGINS;
+      let lastErr = 'Gagal baca Health Center Tokopedia/TikTok';
+
+      for (const origin of origins) {
+        const res = await LiteModeEngine.runEphemeralSameOriginTask(
+          part,
+          `${origin}/health-center?shop_region=ID`,
+          `(async () => {
+            const txt = (el) => (el && el.textContent ? el.textContent.trim() : '-');
+            const directTxt = (el) => {
+              if (!el) return '-';
+              return Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim() || '-';
+            };
+            const toInt = (s) => {
+              const m = String(s || '').match(/\\d+/);
+              return m ? parseInt(m[0], 10) : null;
+            };
+
+            const deadline = Date.now() + 18000;
+            while (Date.now() < deadline) {
+              const groups = document.querySelectorAll('#key-info-violation .grid.grid-cols-2 > div');
+              const vals = document.querySelectorAll('#key-info-violation .text-head-s');
+              if (groups.length >= 2 && vals.length >= 6) break;
+              await new Promise((r) => setTimeout(r, 380));
+            }
+
+            const groups = Array.from(document.querySelectorAll('#key-info-violation .grid.grid-cols-2 > div'));
+            if (!groups.length) {
+              return { ok: false, reason: 'Halaman Health Center belum selesai termuat' };
+            }
+
+            const items = [];
+            groups.forEach((group) => {
+              const cat = txt(group.querySelector('span.text-head-m'));
+              group.querySelectorAll('.grid.grid-cols-1 > div').forEach((item) => {
+                const name = txt(item.querySelector('.text-body-m-regular'));
+                const valueRaw = txt(item.querySelector('.text-head-s'));
+                const failed = Boolean(item.querySelector('.pulse-tag-ng-color-negative'));
+                const target = directTxt(item.querySelector('.text-body-s-regular'));
+                if (name && name !== '-') {
+                  items.push({ cat, name, valueRaw, target, failed, impact: failed ? 'Tidak mencapai' : '-' });
+                }
+              });
+            });
+
+            if (items.length < 4) {
+              return { ok: false, reason: 'Metrik Health Center tidak ditemukan di halaman' };
+            }
+
+            let policyTotal = 0;
+            document.querySelectorAll('[data-btm="c7184"] .text-p4-regular span:first-child').forEach((sp) => {
+              const n = toInt(txt(sp));
+              if (n !== null) policyTotal += n;
+            });
+
+            return {
+              ok: true,
+              toko: txt(document.querySelector('[data-uid="unified-nav-bar:profile"] bdi')),
+              statusLabel: directTxt(document.querySelector('[data-btm="c73012"] .text-3xl')),
+              skorAHR: toInt(txt(document.querySelector('#key-info-ahr [data-btm="c9395"]'))),
+              settlementHari: toInt(txt(document.querySelector('#key-info-settlement .text-brand'))),
+              policyViolations: policyTotal,
+              items,
+              fetchedAt: Date.now()
+            };
+          })()`,
+          26000
+        );
+
+        if (res?._loginRedirect) {
+          hState.storeLogin.set(code, { state: 'err', ok: false, label: 'Perlu Login' });
+          throw new Error('Perlu Login Tokopedia/TikTok');
+        }
+        if (res?.ok) {
+          return scoreRecord('TIKTOK', res);
+        }
+        lastErr = res?.reason || res?._error || lastErr;
+      }
+      throw new Error(lastErr);
+    }
+
+    async function fetchAllSelectedHealth(force = true) {
+      if (hState.loadingData) return;
+      const plat = hState.platform;
+      const targets = getTargetStores();
+      if (!targets.length) {
+        setHealthStatus('Pilih minimal 1 toko di bar atas untuk memeriksa Kesehatan Toko.');
+        renderDashboardContent();
+        return;
+      }
+
+      const toFetch = force
+        ? targets
+        : targets.filter((c) => {
+            const cur = hState.storeResults.get(`${plat}::${c}`);
+            return !cur || !cur.ok;
+          });
+
+      if (!toFetch.length) {
+        const pName = plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia/TikTok';
+        setHealthStatus(`Menampilkan data cache ${targets.length} toko ${pName}. Klik ↻ Ambil Data untuk menyegarkan live.`);
+        renderDashboardContent();
+        return;
+      }
+
+      hState.loadingData = true;
+      const btn = document.getElementById('healthFetchBtn');
+      if (btn) { btn.disabled = true; btn.innerText = 'Memuat...'; }
+
+      toFetch.forEach((c) => {
+        const prev = hState.storeResults.get(`${plat}::${c}`);
+        hState.storeResults.set(`${plat}::${c}`, prev && prev.ok ? { ...prev, loading: true } : { ok: false, loading: true, err: '' });
+      });
+      renderDashboardContent();
+
+      const pName = plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia/TikTok';
+      let done = 0;
+      let okCount = 0;
+      let errCount = 0;
+      setHealthStatus(`Memuat Kesehatan Toko ${pName} (0/${toFetch.length} toko • 0 webview menetap di RAM)...`);
+
+      try {
+        await runWithPool(toFetch, 3, async (code) => {
+          const stLogin = hState.storeLogin.get(code);
+          if (stLogin && stLogin.state === 'err' && !stLogin.ok) {
+            hState.storeResults.set(`${plat}::${code}`, { ok: false, loading: false, err: stLogin.label || 'Belum Login' });
+            errCount++;
+            done++;
+            setHealthStatus(`Memuat Kesehatan Toko ${pName} (${done}/${toFetch.length})...`);
+            renderDashboardContent();
+            return;
+          }
+          try {
+            const data = plat === 'SHOPEE'
+              ? await fetchShopeeStoreHealth(code)
+              : await fetchTikTokStoreHealth(code);
+            hState.storeResults.set(`${plat}::${code}`, data);
+            okCount++;
+            saveHealthCache();
+          } catch (err) {
+            hState.storeResults.set(`${plat}::${code}`, { ok: false, loading: false, err: String(err?.message || err) });
+            errCount++;
+          }
+          done++;
+          setHealthStatus(`Memuat Kesehatan Toko ${pName} (${done}/${toFetch.length} • ${okCount} selesai)...`);
+          renderStoreBar();
+          renderDashboardContent();
+        });
+
+        setHealthStatus(`Selesai memuat Kesehatan Toko ${pName}: ${okCount} toko berhasil${errCount ? ` • ⚠ ${errCount} belum login/error` : ''} (0 webview tersisa di RAM).`);
+      } finally {
+        hState.loadingData = false;
+        if (btn) { btn.disabled = false; btn.innerText = '↻ Ambil Data'; }
+      }
+    }
+
+    // === AGGREGATION ===
+    function computeViewModel() {
+      const plat = hState.platform;
+      const rules = getRules(plat);
+      const targets = getTargetStores();
+      const loadedAll = targets
+        .map((code) => ({ code, rec: hState.storeResults.get(`${plat}::${code}`) }))
+        .filter((x) => x.rec && x.rec.ok);
+
+      const isSingle = hState.focusedStore !== 'ALL' && targets.includes(hState.focusedStore);
+      const scope = isSingle
+        ? loadedAll.filter((x) => x.code === hState.focusedStore)
+        : loadedAll;
+
+      let avgOverall = null;
+      if (scope.length) {
+        const vals = scope.map((x) => x.rec.overall).filter((v) => v !== null && !isNaN(v));
+        if (vals.length) avgOverall = Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
+      }
+
+      const grades = { great: 0, good: 0, warn: 0, bad: 0 };
+      let totalFails = 0;
+      let totalPenalty = 0;
+      let ahrSum = 0;
+      let ahrCnt = 0;
+
+      scope.forEach(({ rec }) => {
+        const g = getGradeMeta(rec.overall);
+        if (grades[g.cls] !== undefined) grades[g.cls]++;
+        totalFails += Number(rec.failCount || 0);
+        if (rec.poinPenalti !== null && !isNaN(rec.poinPenalti)) totalPenalty += Number(rec.poinPenalti);
+        if (rec.skorAHR !== null && !isNaN(rec.skorAHR)) { ahrSum += Number(rec.skorAHR); ahrCnt++; }
+      });
+
+      const cards = rules.map((rule) => {
+        if (scope.length === 1) {
+          const m = scope[0].rec.metrics[rule.key];
+          return {
+            rule,
+            displayVal: m ? m.raw : '-',
+            target: m ? m.target : rule.tDisp,
+            score: m ? m.score : null,
+            failed: Boolean(m?.failed),
+            failStores: m?.failed ? 1 : 0,
+            subNote: (rule.key === 'nfr' && scope[0].rec.subNfr?.length)
+              ? scope[0].rec.subNfr.map((s) => `${s.name.replace('Tingkat ', '')}: ${s.valueRaw}`).join(' • ')
+              : (m?.impact && m.impact !== '-' ? `Dampak: ${m.impact}` : `Target ${rule.tDisp}`)
+          };
+        }
+        let valSum = 0, valCnt = 0, scSum = 0, scCnt = 0, failStores = 0;
+        scope.forEach(({ rec }) => {
+          const m = rec.metrics[rule.key];
+          if (!m) return;
+          if (m.val !== null && !isNaN(m.val)) { valSum += m.val; valCnt++; }
+          if (m.score !== null && !isNaN(m.score)) { scSum += m.score; scCnt++; }
+          if (m.failed) failStores++;
+        });
+        let displayVal = '-';
+        if (valCnt > 0) {
+          const avg = valSum / valCnt;
+          if (rule.unit === '%') displayVal = avg.toFixed(2).replace('.', ',') + '%';
+          else if (rule.unit === '/5') displayVal = avg.toFixed(2) + '/5';
+          else if (rule.unit) displayVal = avg.toFixed(2) + rule.unit;
+          else displayVal = avg.toFixed(1).replace('.0', '');
+        }
+        return {
+          rule,
+          displayVal,
+          target: rule.tDisp,
+          score: scCnt > 0 ? Number((scSum / scCnt).toFixed(2)) : null,
+          failed: failStores > 0,
+          failStores,
+          subNote: failStores > 0
+            ? `${failStores} toko di luar target (${rule.tDisp})`
+            : `Rata-rata ${scCnt} toko • Target ${rule.tDisp}`
+        };
+      });
+
+      const priorities = cards
+        .filter((c) => c.score !== null && (c.failed || c.score < 8.0))
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 3);
+
+      return {
+        isSingle,
+        scopeCount: scope.length,
+        totalTargets: targets.length,
+        avgOverall,
+        grade: getGradeMeta(avgOverall),
+        grades,
+        totalFails,
+        totalPenalty,
+        avgAhr: ahrCnt > 0 ? Math.round(ahrSum / ahrCnt) : null,
+        cards,
+        priorities
+      };
+    }
+
+    // === RENDER UI ===
+    function renderStoreBar() {
+      const plat = hState.platform;
+      const sorted = getSortedStores(plat);
+      const sel = hState.selectedStores[plat] || new Set();
+      const onlineCnt = sorted.filter((c) => hState.storeLogin.get(c)?.ok).length;
+
+      const platSel = document.getElementById('healthPlatformSelect');
+      if (platSel) platSel.value = plat;
+      const platIco = document.getElementById('healthPlatLogoIco');
+      if (platIco) platIco.src = plat === 'SHOPEE' ? PLATFORM_LOGOS.SHOPEE : PLATFORM_LOGOS.TIKTOK;
+      const cntLbl = document.getElementById('healthStoreCountLbl');
+      if (cntLbl) cntLbl.innerText = `(${sel.size}/${sorted.length} • ${onlineCnt} Login)`;
+      const prioChk = document.getElementById('healthPrioLoginLeftChk');
+      if (prioChk) prioChk.checked = Boolean(hState.prioritizeLoginLeft);
+
+      const chipsEl = document.getElementById('healthStoreChips');
+      if (!chipsEl) return;
+      chipsEl.innerHTML = sorted.map((code) => {
+        const checked = sel.has(code);
+        const disp = getStoreDisplayCode(code);
+        const stInfo = hState.storeLogin.get(code);
+        const isOk = Boolean(stInfo?.ok);
+        const isChecking = !stInfo || stInfo.state === 'checking';
+        const dotCls = isOk ? 'ok' : (isChecking ? 'checking' : 'err');
+        const chipCls = `${checked ? 'selected' : ''} ${isOk ? 'logged-in' : (isChecking ? '' : 'not-logged')}`;
+        const branchLogo = getStoreLogo(code);
+        const rec = hState.storeResults.get(`${plat}::${code}`);
+        const scPill = rec?.ok && rec.overall !== null
+          ? `<span style="font-size:10px; font-weight:800; color:${getScoreColor(rec.overall)};">${rec.overall.toFixed(1)}</span>`
+          : '';
+        const tip = isOk
+          ? `${disp} • Sudah Login (${stInfo.shopName || 'Online'})`
+          : (isChecking ? `${disp} • Memeriksa status login...` : `${disp} • Belum Login (${stInfo.label || 'Perlu Login'})`);
+        return `<label class="pu-sb-chip ${chipCls}" title="${esc(tip)}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="LiteHealthDashboard.toggleStore('${esc(code)}', this.checked)">
+          <span class="pu-sb-dot ${dotCls}"></span>
+          ${branchLogo ? `<img class="st-logo" style="width:15px; height:15px;" src="${branchLogo}" alt="">` : ''}
+          <span>${esc(disp)}</span>
+          ${scPill}
+          ${!isOk && !isChecking ? `<button type="button" class="pu-chip-login-btn" title="Buka login ${esc(disp)} di Codeshop Desk" onclick="LiteHealthDashboard.jumpLoginStore(event, '${esc(code)}')">Login</button>` : ''}
+        </label>`;
+      }).join('');
+    }
+
+    function renderDashboardContent() {
+      const plat = hState.platform;
+      const vm = computeViewModel();
+
+      const focBar = document.getElementById('healthFocusBanner');
+      if (focBar) {
+        if (hState.focusedStore !== 'ALL') {
+          const rec = hState.storeResults.get(`${plat}::${hState.focusedStore}`);
+          const subMeta = rec?.ok
+            ? (plat === 'SHOPEE'
+                ? ` • ${rec.statusLabel} • Level: ${rec.level} • Penalti: ${rec.poinPenalti ?? 0}`
+                : ` • Status AHR: ${rec.statusLabel} (${rec.skorAHR ?? '-'}) • Settlement: ${rec.settlementHari ?? '-'} hari`)
+            : '';
+          focBar.style.display = 'flex';
+          focBar.innerHTML = `<span>Fokus 1 toko: <b>${esc(getStoreDisplayCode(hState.focusedStore))}</b>${esc(subMeta)}</span><button type="button" class="pu-mini-btn pri" onclick="LiteHealthDashboard.setFocusStore('ALL')">Tampilkan Rata-rata Semua Toko</button>`;
+        } else {
+          focBar.style.display = 'none';
+        }
+      }
+
+      // Hero Summary Bar
+      const heroEl = document.getElementById('healthHeroStrip');
+      if (heroEl) {
+        const scText = vm.avgOverall !== null ? vm.avgOverall.toFixed(2).replace('.', ',') : '-';
+        const pctWidth = vm.avgOverall !== null ? Math.max(0, Math.min(100, vm.avgOverall * 10)) : 0;
+        const scopeTitle = vm.isSingle
+          ? `Skor Kesehatan — ${getStoreDisplayCode(hState.focusedStore)}`
+          : `Skor Kesehatan Gabungan (${vm.scopeCount}/${vm.totalTargets} toko)`;
+        const extraStat = plat === 'SHOPEE'
+          ? `<div class="hlt-mini-stat"><span>Total Poin Penalti</span><b style="color:${vm.totalPenalty > 0 ? '#dc2626' : '#15803d'};">${vm.totalPenalty}</b></div>`
+          : `<div class="hlt-mini-stat"><span>Rata-rata Skor AHR</span><b style="color:#0f766e;">${vm.avgAhr !== null ? vm.avgAhr : '-'}</b></div>`;
+        const prioHtml = vm.priorities.length
+          ? vm.priorities.map((p) => `<span class="hlt-prio-chip" style="border-color:${getScoreColor(p.score)}55; color:${getScoreColor(p.score)};">${esc(p.rule.short)}: ${p.score.toFixed(2)}/10</span>`).join('')
+          : (vm.scopeCount > 0 ? '<span style="color:#15803d; font-weight:700; font-size:11.4px;">Semua metrik aman di atas 8,0/10</span>' : '<span style="color:#64748b; font-size:11.4px;">Klik Ambil Data untuk menghitung skor</span>');
+
+        heroEl.innerHTML = `
+          <div class="hlt-hero-score">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:11.6px; font-weight:700; color:#475569;">${esc(scopeTitle)}</span>
+              <span class="hlt-grade-pill" style="background:${vm.grade.bg}; color:${vm.grade.color}; border-color:${vm.grade.bd};">${esc(vm.grade.label)}</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin:2px 0 6px;">
+              <span class="hlt-big-num" style="color:${vm.grade.color};">${esc(scText)}</span>
+              <span style="font-size:14px; font-weight:800; color:#64748b;">/ 10</span>
+            </div>
+            <div class="hlt-bar-track"><div class="hlt-bar-fill" style="width:${pctWidth}%; background:${vm.grade.color};"></div></div>
+          </div>
+          <div class="hlt-hero-stats">
+            <div class="hlt-mini-stat"><span>Sangat Sehat (≥9)</span><b style="color:#15803d;">${vm.grades.great}</b></div>
+            <div class="hlt-mini-stat"><span>Sehat (7,5–8,9)</span><b style="color:#0f766e;">${vm.grades.good}</b></div>
+            <div class="hlt-mini-stat"><span>Waspada / Kritis</span><b style="color:${(vm.grades.warn + vm.grades.bad) > 0 ? '#dc2626' : '#64748b'};">${vm.grades.warn + vm.grades.bad}</b></div>
+            <div class="hlt-mini-stat"><span>Metrik Gagal</span><b style="color:${vm.totalFails > 0 ? '#dc2626' : '#15803d'};">${vm.totalFails}</b></div>
+            ${extraStat}
+          </div>
+          <div class="hlt-hero-prio">
+            <div style="font-size:11px; font-weight:800; color:#475569; margin-bottom:4px;">Prioritas Perbaikan</div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">${prioHtml}</div>
+          </div>
+        `;
+      }
+
+      // Metric Breakdown Grid
+      const gridEl = document.getElementById('healthMetricGrid');
+      if (gridEl) {
+        gridEl.className = plat === 'SHOPEE' ? 'ads-kpi-grid cols-5' : 'ads-kpi-grid cols-4';
+        gridEl.innerHTML = vm.cards.map((c) => {
+          const scColor = getScoreColor(c.score);
+          const scLbl = c.score !== null ? `${c.score.toFixed(2).replace('.', ',')}/10` : 'SKIP';
+          return `<div class="ads-kpi-card plotted" style="--kpi-accent:${scColor}; cursor:default; ${c.failed ? 'background:#fffafa;' : ''}">
+            <div class="ads-kpi-top">
+              <span class="ads-kpi-lbl" title="${esc(c.rule.cat)}">${esc(c.rule.label)}</span>
+              <span class="hlt-w-tag">${c.rule.w}%</span>
+            </div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px;">
+              <span class="ads-kpi-val" style="font-size:16.5px; color:${c.failed ? '#b91c1c' : '#0f172a'};">${esc(c.displayVal)}</span>
+              <span class="hlt-sc-badge" style="color:${scColor}; background:${scColor}15; border-color:${scColor}40;">${esc(scLbl)}</span>
+            </div>
+            <div class="ads-kpi-sub" style="color:${c.failed ? '#b91c1c' : '#64748b'}; font-weight:${c.failed ? '700' : '500'};">${esc(c.subNote)}</div>
+          </div>`;
+        }).join('');
+      }
+
+      // Formula Box toggle
+      const fBox = document.getElementById('healthFormulaCard');
+      const fBtn = document.getElementById('healthFormulaBtn');
+      if (fBox) fBox.style.display = hState.showFormula ? 'flex' : 'none';
+      if (fBtn) fBtn.classList.toggle('pri', hState.showFormula);
+
+      renderStoreTable();
+    }
+
+    function renderStoreTable() {
+      const plat = hState.platform;
+      const rules = getRules(plat);
+      const thead = document.getElementById('healthTableHead');
+      const tbody = document.getElementById('healthTableBody');
+      if (!thead || !tbody) return;
+
+      const targets = getTargetStores();
+      const sArrow = (col) => hState.sortBy === col ? (hState.sortDir === 'desc' ? ' ▼' : ' ▲') : '';
+
+      const midHeaders = plat === 'SHOPEE'
+        ? `<th style="cursor:pointer;" onclick="LiteHealthDashboard.sortTable('level')">Level / Penalti${sArrow('level')}</th>`
+        : `<th style="cursor:pointer;" onclick="LiteHealthDashboard.sortTable('ahr')">AHR / Settle${sArrow('ahr')}</th>`;
+
+      thead.innerHTML = `<tr>
+        <th style="cursor:pointer;" onclick="LiteHealthDashboard.sortTable('store')">Toko${sArrow('store')}</th>
+        <th style="cursor:pointer; text-align:right;" onclick="LiteHealthDashboard.sortTable('overall')">Overall (/10)${sArrow('overall')}</th>
+        <th>Grade</th>
+        ${midHeaders}
+        <th style="cursor:pointer; text-align:center;" onclick="LiteHealthDashboard.sortTable('fails')">Gagal${sArrow('fails')}</th>
+        ${rules.map((r) => `<th style="cursor:pointer; text-align:right;" title="${esc(r.label)} (Bobot ${r.w}%, Target ${r.tDisp})" onclick="LiteHealthDashboard.sortTable('m_${r.key}')">${esc(r.short)} (${r.w}%)${sArrow('m_' + r.key)}</th>`).join('')}
+        <th>Status</th>
+      </tr>`;
+
+      if (!targets.length) {
+        tbody.innerHTML = `<tr><td colspan="${rules.length + 6}" style="text-align:center; padding:26px; color:#64748b;">Pilih minimal 1 toko pada bar di atas.</td></tr>`;
+        return;
+      }
+
+      const rows = targets.map((code) => ({
+        code,
+        rec: hState.storeResults.get(`${plat}::${code}`) || null
+      }));
+
+      const dir = hState.sortDir === 'asc' ? 1 : -1;
+      rows.sort((a, b) => {
+        if (hState.sortBy === 'store') return dir * (getStoreSortRank(a.code) - getStoreSortRank(b.code));
+        const ra = a.rec;
+        const rb = b.rec;
+        const hasA = Boolean(ra && ra.ok);
+        const hasB = Boolean(rb && rb.ok);
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        if (!hasA && !hasB) return getStoreSortRank(a.code) - getStoreSortRank(b.code);
+
+        let va = 0, vb = 0;
+        if (hState.sortBy === 'overall') { va = ra.overall ?? -1; vb = rb.overall ?? -1; }
+        else if (hState.sortBy === 'fails') { va = ra.failCount ?? 0; vb = rb.failCount ?? 0; }
+        else if (hState.sortBy === 'ahr') { va = ra.skorAHR ?? -1; vb = rb.skorAHR ?? -1; }
+        else if (hState.sortBy === 'level') { va = ra.poinPenalti ?? 0; vb = rb.poinPenalti ?? 0; }
+        else if (hState.sortBy.startsWith('m_')) {
+          const mk = hState.sortBy.slice(2);
+          va = ra.metrics?.[mk]?.score ?? -1;
+          vb = rb.metrics?.[mk]?.score ?? -1;
+        }
+        if (va !== vb) return dir * (va - vb);
+        return getStoreSortRank(a.code) - getStoreSortRank(b.code);
+      });
+
+      tbody.innerHTML = rows.map(({ code, rec }) => {
+        const isFocused = hState.focusedStore === code;
+        const logo = getStoreLogo(code);
+        const disp = getStoreDisplayCode(code);
+        const stColor = getStoreColor(code);
+        const g = getGradeMeta(rec?.ok ? rec.overall : null);
+
+        let statusHtml = '<span class="pu-st-pill idle">Menunggu</span>';
+        if (rec?.loading) statusHtml = '<span class="pu-st-pill run">Memuat...</span>';
+        else if (rec?.ok) {
+          const tm = rec.fetchedAt ? new Date(rec.fetchedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+          statusHtml = `<span class="pu-st-pill ok" title="Diambil pukul ${esc(tm)}">Aktif ${esc(tm)}</span>`;
+        } else if (rec?.err) {
+          statusHtml = `<span class="pu-st-pill err" title="${esc(rec.err)}">${esc(rec.err.slice(0, 22))}</span>`;
+        }
+
+        const midCell = plat === 'SHOPEE'
+          ? `<td>${rec?.ok ? `<b>${esc(rec.level)}</b> <span style="color:${(rec.poinPenalti || 0) > 0 ? '#dc2626' : '#64748b'}; font-size:10.8px;">(${rec.poinPenalti ?? 0} penalti)</span>` : '-'}</td>`
+          : `<td>${rec?.ok ? `<b>AHR ${esc(String(rec.skorAHR ?? '-'))}</b> <span style="color:#64748b; font-size:10.8px;">(${esc(String(rec.settlementHari ?? '-'))}h)</span>` : '-'}</td>`;
+
+        const metricCells = rules.map((r) => {
+          if (!rec?.ok) return '<td style="text-align:right; color:#94a3b8;">-</td>';
+          const m = rec.metrics?.[r.key];
+          if (!m) return '<td style="text-align:right; color:#94a3b8;">-</td>';
+          const scColor = getScoreColor(m.score);
+          const scTip = m.score !== null ? `Skor ${m.score.toFixed(2)}/10 (Bobot ${r.w}%, Target ${m.target})` : `SKIP (bobot diredistribusi)`;
+          return `<td style="text-align:right; ${m.failed ? 'background:#fef2f2; color:#b91c1c; font-weight:800;' : ''}" title="${esc(scTip)}">
+            <div>${esc(m.raw)}</div>
+            <div style="font-size:9.8px; font-weight:700; color:${scColor};">${m.score !== null ? m.score.toFixed(1) : 'SKIP'}</div>
+          </td>`;
+        }).join('');
+
+        return `<tr class="ads-tr ${isFocused ? 'focused' : ''}" onclick="LiteHealthDashboard.setFocusStore('${esc(code)}')" title="Klik baris untuk fokus detail Kesehatan Toko ${esc(disp)}">
+          <td>
+            <div style="display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              ${logo ? `<img class="st-logo" style="width:18px; height:18px;" src="${logo}" alt="">` : ''}
+              <span class="lm-tag store" style="background:${stColor};">${esc(disp)}</span>
+            </div>
+          </td>
+          <td style="text-align:right; font-weight:800; font-size:13px; color:${g.color};">${rec?.ok && rec.overall !== null ? esc(rec.overall.toFixed(2).replace('.', ',')) : '-'}</td>
+          <td>${rec?.ok ? `<span class="hlt-grade-pill sm" style="background:${g.bg}; color:${g.color}; border-color:${g.bd};">${esc(g.label)}</span>` : '-'}</td>
+          ${midCell}
+          <td style="text-align:center; font-weight:800; color:${(rec?.failCount || 0) > 0 ? '#dc2626' : '#15803d'};">${rec?.ok ? rec.failCount : '-'}</td>
+          ${metricCells}
+          <td>${statusHtml}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // === USER INTERACTIONS ===
+    function applyPlatformUi() {
+      const plat = hState.platform;
+      const stage = document.getElementById('lmHealthStage');
+      if (stage) {
+        stage.classList.toggle('hlt-theme-shopee', plat === 'SHOPEE');
+        stage.classList.toggle('hlt-theme-tts', plat === 'TIKTOK');
+      }
+    }
+
+    function switchPlatform(nextPlat) {
+      const plat = (nextPlat === 'TIKTOK') ? 'TIKTOK' : 'SHOPEE';
+      if (hState.platform === plat) return;
+      hState.platform = plat;
+      hState.focusedStore = 'ALL';
+      try { localStorage.setItem(LS_HLT_PLAT, plat); } catch (_) {}
+      loadSavedTargets(plat);
+      applyPlatformUi();
+      renderStoreBar();
+      renderDashboardContent();
+      probeAllStores(false, true);
+    }
+
+    function toggleStore(code, checked) {
+      const plat = hState.platform;
+      hState.manualSelectionTouched[plat] = true;
+      const set = hState.selectedStores[plat];
+      if (!set) return;
+      if (checked) set.add(code);
+      else set.delete(code);
+      if (!set.has(hState.focusedStore)) hState.focusedStore = 'ALL';
+      saveTargets(plat);
+      renderStoreBar();
+      renderDashboardContent();
+      if (checked && !hState.storeResults.get(`${plat}::${code}`)?.ok) {
+        fetchAllSelectedHealth(false);
+      }
+    }
+
+    function selectAllStores(all) {
+      const plat = hState.platform;
+      hState.manualSelectionTouched[plat] = true;
+      const avail = getPlatformAllStores(plat);
+      const set = hState.selectedStores[plat];
+      set.clear();
+      if (all) avail.forEach((c) => set.add(c));
+      hState.focusedStore = 'ALL';
+      saveTargets(plat);
+      renderStoreBar();
+      renderDashboardContent();
+      if (all) fetchAllSelectedHealth(false);
+    }
+
+    function selectLoggedInOnly() {
+      const plat = hState.platform;
+      hState.manualSelectionTouched[plat] = true;
+      const avail = getPlatformAllStores(plat);
+      const set = hState.selectedStores[plat];
+      set.clear();
+      avail.forEach((c) => { if (hState.storeLogin.get(c)?.ok) set.add(c); });
+      hState.focusedStore = 'ALL';
+      saveTargets(plat);
+      renderStoreBar();
+      renderDashboardContent();
+      fetchAllSelectedHealth(false);
+      showToast(`${set.size} toko yang sudah login dipilih.`);
+    }
+
+    function togglePrioritizeLoginLeft(checked) {
+      hState.prioritizeLoginLeft = Boolean(checked);
+      try { localStorage.setItem(LS_HLT_PRIO_LEFT, hState.prioritizeLoginLeft ? '1' : '0'); } catch (_) {}
+      renderStoreBar();
+    }
+
+    function toggleFormulaInfo() {
+      hState.showFormula = !hState.showFormula;
+      renderDashboardContent();
+    }
+
+    function jumpLoginStore(ev, code) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      LiteModeEngine.openStoreLoginInNormal(ev, code);
+    }
+
+    function setFocusStore(code) {
+      hState.focusedStore = (hState.focusedStore === code) ? 'ALL' : code;
+      renderDashboardContent();
+    }
+
+    function sortTable(col) {
+      if (hState.sortBy === col) hState.sortDir = hState.sortDir === 'desc' ? 'asc' : 'desc';
+      else { hState.sortBy = col; hState.sortDir = (col === 'store' || col === 'overall') ? 'asc' : 'desc'; }
+      renderStoreTable();
+    }
+
+    function copyAllTableTsv() {
+      const plat = hState.platform;
+      const rules = getRules(plat);
+      const targets = getTargetStores();
+      if (!targets.length) { showToast('Belum ada toko terpilih.'); return; }
+      const extraCols = plat === 'SHOPEE' ? ['Status', 'Level', 'Poin Penalti'] : ['Status AHR', 'Skor AHR', 'Settlement (hari)'];
+      const lines = [];
+      lines.push(['Toko', 'Overall (/10)', 'Grade', ...extraCols, 'Metrik Gagal', ...rules.map((r) => `${r.label} (${r.w}%)`)].join('\t'));
+      targets.forEach((code) => {
+        const rec = hState.storeResults.get(`${plat}::${code}`);
+        const g = getGradeMeta(rec?.ok ? rec.overall : null);
+        const extraVals = plat === 'SHOPEE'
+          ? [rec?.ok ? rec.statusLabel : '-', rec?.ok ? rec.level : '-', rec?.ok ? String(rec.poinPenalti ?? 0) : '-']
+          : [rec?.ok ? rec.statusLabel : '-', rec?.ok ? String(rec.skorAHR ?? '-') : '-', rec?.ok ? String(rec.settlementHari ?? '-') : '-'];
+        lines.push([
+          getStoreDisplayCode(code),
+          rec?.ok && rec.overall !== null ? rec.overall.toFixed(2).replace('.', ',') : '-',
+          rec?.ok ? g.label : 'Belum Muat',
+          ...extraVals,
+          rec?.ok ? String(rec.failCount) : '-',
+          ...rules.map((r) => rec?.ok ? (rec.metrics?.[r.key]?.raw || '-') : '-')
+        ].join('\t'));
+      });
+      writeTextToHostClipboard(lines.join('\n'));
+      showToast(`Tabel Kesehatan Toko (${targets.length} toko) tersalin! Siap Ctrl+V ke Spreadsheet.`);
+    }
+
+    function exportHealthCsv() {
+      const plat = hState.platform;
+      const rules = getRules(plat);
+      const targets = getTargetStores();
+      if (!targets.length) { showToast('Belum ada toko terpilih untuk diexport.'); return; }
+      const extraCols = plat === 'SHOPEE' ? ['Status', 'Level', 'Poin Penalti'] : ['Status AHR', 'Skor AHR', 'Settlement (hari)'];
+      const lines = [];
+      lines.push(['Toko', 'Platform', 'Overall (/10)', 'Grade', ...extraCols, 'Metrik Gagal', ...rules.map((r) => `${r.label} (${r.w}%)`)].map((x) => `"${x}"`).join(','));
+      targets.forEach((code) => {
+        const rec = hState.storeResults.get(`${plat}::${code}`);
+        const g = getGradeMeta(rec?.ok ? rec.overall : null);
+        const extraVals = plat === 'SHOPEE'
+          ? [rec?.ok ? rec.statusLabel : '-', rec?.ok ? rec.level : '-', rec?.ok ? String(rec.poinPenalti ?? 0) : '-']
+          : [rec?.ok ? rec.statusLabel : '-', rec?.ok ? String(rec.skorAHR ?? '-') : '-', rec?.ok ? String(rec.settlementHari ?? '-') : '-'];
+        lines.push([
+          getStoreDisplayCode(code), plat,
+          rec?.ok && rec.overall !== null ? rec.overall.toFixed(2) : '-',
+          rec?.ok ? g.label : 'Belum Muat',
+          ...extraVals,
+          rec?.ok ? String(rec.failCount) : '-',
+          ...rules.map((r) => rec?.ok ? (rec.metrics?.[r.key]?.raw || '-') : '-')
+        ].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const dStr = new Date().toISOString().slice(0, 10);
+      a.download = `Kesehatan_Toko_${plat}_${dStr}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+      showToast('CSV Kesehatan Toko berhasil diunduh.');
+    }
+
+    function selectSingleStoreFromSidebar(code) {
+      if (code === 'ALL') {
+        selectLoggedInOnly();
+        return;
+      }
+      const stPlat = getStorePlatform(code);
+      if (stPlat !== hState.platform) switchPlatform(stPlat);
+      hState.manualSelectionTouched[stPlat] = true;
+      hState.selectedStores[stPlat] = new Set([code]);
+      hState.focusedStore = code;
+      saveTargets(stPlat);
+      renderStoreBar();
+      fetchAllSelectedHealth(false);
+    }
+
+    function activate() {
+      const stage = document.getElementById('lmHealthStage');
+      if (stage) stage.classList.add('active');
+      loadSavedTargets(hState.platform);
+      applyPlatformUi();
+      renderStoreBar();
+      renderDashboardContent();
+      probeAllStores(false, true);
+    }
+
+    function deactivate() {
+      const stage = document.getElementById('lmHealthStage');
+      if (stage) stage.classList.remove('active');
+    }
+
+    return {
+      activate,
+      deactivate,
+      switchPlatform,
+      fetchAllSelectedHealth,
+      toggleStore,
+      selectAllStores,
+      selectLoggedInOnly,
+      togglePrioritizeLoginLeft,
+      toggleFormulaInfo,
+      probeAllStores,
+      jumpLoginStore,
+      setFocusStore,
+      sortTable,
+      copyAllTableTsv,
+      exportHealthCsv,
+      selectSingleStoreFromSidebar
+    };
+  })();
+  window.LiteHealthDashboard = LiteHealthDashboard;
+
 
 
   window.LiteModeEngine = LiteModeEngine;

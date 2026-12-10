@@ -1,9 +1,9 @@
 {
-  "version": "3.1.7",
+  "version": "3.1.8",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "fab4c2168413cc3dfbc7ec00657970aa212ed7675f7b37afd93f5b1b6043764c",
-  "notes": "v3.1.7 (Tab Marketing Polos & Menu Baru Performa Toko Multi-Lapak / 5 Ways Data Collector): (1) Urutan menu atas kini rapi tanpa emoji: Chat, Pesanan, Retur / Batal, Kelola Produk, Performa Toko, Iklan. (2) Menu 'Performa Toko' baru mengintegrasikan engine 5 Ways Data Collector v7.0 langsung via Pure API (0 Webview RAM) lintas semua toko yang login dengan dropdown platform Shopee, Tokopedia, dan TikTok Shop. (3) Shopee: 10 metrik 5 Ways lengkap + filter Status Pesanan (Pesanan Dibayar / Siap Dikirim / Pesanan Dibuat) + auto-deteksi endpoint Datacenter. (4) Tokopedia & TikTok Shop: 9 metrik Compass (toko_overview_stats & us_overview_stats). (5) Dilengkapi parameter waktu (Bulan Lalu, Kemarin, 7/30 Hari, Bulan Ini, Hari Ini, Tahun Lalu, Custom), pilih format konversi (11,56 / 0,1156 / 11.56), Copy 5 Ways (vertikal per toko atau gabungan), Copy Tabel TSV untuk semua toko sekaligus, Preview 5 Ways (ON/OFF), dan Export CSV.",
-  "releasedAt": "11 Des 2026 00:50 WIB",
+  "sha256": "9acac04fe3c0f423a57d00b519ecc4de26014ed3440c72c23a24f428f32b80e3",
+  "notes": "v3.1.8 (Menu Baru Kesehatan Toko Multi-Lapak dengan Skor Pembobotan x/10): (1) Urutan tab atas Mode Marketing kini: Chat, Pesanan, Retur / Batal, Kelola Produk, Performa Toko, Kesehatan Toko, Iklan. (2) Menu Kesehatan Toko otomatis mengekstrak seluruh metrik kesehatan dari Shopee (9 metrik + sub-metrik NFR + Level Star & Poin Penalti) dan Tokopedia/TikTok Shop (12 metrik + Skor AHR & Settlement) secara ephemeral (0 webview menetap di RAM) dan langsung menghitung Skor Overall x/10 beserta Grade (Sangat Sehat / Sehat / Waspada / Kritis). (3) Dilengkapi Ringkasan Skor Gabungan, Prioritas Perbaikan otomatis, tabel perbandingan semua toko (urut skor terendah ke tertinggi agar toko kritis langsung terlihat), cache lokal instan, info Rumus Bobot, Copy Tabel (TSV siap Ctrl+V ke Spreadsheet), dan Export CSV.",
+  "releasedAt": "11 Des 2026 01:12 WIB",
   "installerUrl": ""
 }
