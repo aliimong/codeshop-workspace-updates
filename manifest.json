@@ -1,9 +1,9 @@
 {
-  "version": "3.1.6",
+  "version": "3.1.7",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4607424aea4a95a91e05e1a667aeaecab9c45edcfab5e1d0ae701f2330186f25",
-  "notes": "v3.1.6 (Menu Mode Marketing Ringkas: Kelola Produk & Overview Iklan Multi-Lapak): (1) Menu atas Mode Marketing (Ctrl+Shift+M) kini ringkas menjadi 2 tab saja: 'Kelola Produk' dan 'Iklan', masing-masing dengan dropdown pemilih platform (Shopee / Tokopedia & TikTok) di bawahnya. (2) Menu 'Iklan' baru menampilkan Overview lintas semua toko yang login (bisa pilih bebas toko mana saja, prioritas Login di Kiri, klik baris toko untuk fokus 1 toko, plus Export CSV). (3) Iklan Shopee: menampilkan Saldo Iklan gabungan & per toko (plus peringatan saldo menipis), filter tipe iklan (Semua / Iklan Produk / Iklan Toko / Iklan Live), parameter waktu (Hari Ini, Kemarin, 7/30 Hari, Bulan Ini/Lalu, Custom), 8 Metrik Utama, dan Grafik Tren interaktif (Toggle ON/OFF). (4) Iklan Tokopedia/TikTok: parameter waktu (Hari Ini s/d 90 Hari & Custom), 5 Metrik Utama + perbandingan periode sebelumnya, dan Grafik Tren interaktif (Toggle ON/OFF) via Pure API 0 Webview RAM.",
-  "releasedAt": "11 Des 2026 00:40 WIB",
+  "sha256": "fab4c2168413cc3dfbc7ec00657970aa212ed7675f7b37afd93f5b1b6043764c",
+  "notes": "v3.1.7 (Tab Marketing Polos & Menu Baru Performa Toko Multi-Lapak / 5 Ways Data Collector): (1) Urutan menu atas kini rapi tanpa emoji: Chat, Pesanan, Retur / Batal, Kelola Produk, Performa Toko, Iklan. (2) Menu 'Performa Toko' baru mengintegrasikan engine 5 Ways Data Collector v7.0 langsung via Pure API (0 Webview RAM) lintas semua toko yang login dengan dropdown platform Shopee, Tokopedia, dan TikTok Shop. (3) Shopee: 10 metrik 5 Ways lengkap + filter Status Pesanan (Pesanan Dibayar / Siap Dikirim / Pesanan Dibuat) + auto-deteksi endpoint Datacenter. (4) Tokopedia & TikTok Shop: 9 metrik Compass (toko_overview_stats & us_overview_stats). (5) Dilengkapi parameter waktu (Bulan Lalu, Kemarin, 7/30 Hari, Bulan Ini, Hari Ini, Tahun Lalu, Custom), pilih format konversi (11,56 / 0,1156 / 11.56), Copy 5 Ways (vertikal per toko atau gabungan), Copy Tabel TSV untuk semua toko sekaligus, Preview 5 Ways (ON/OFF), dan Export CSV.",
+  "releasedAt": "11 Des 2026 00:50 WIB",
   "installerUrl": ""
 }
