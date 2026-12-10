@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.25</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.21</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3146,7 +3146,7 @@
   .lm-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .lm-empty { margin: auto; text-align: center; color: var(--muted); padding: 40px 20px; line-height: 1.55; }
 
-  /* === DETAIL PESANAN PRO v2.10.25 === */
+  /* === DETAIL PESANAN PRO v2.10.20 === */
   .lm-ord-badges { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
   .lm-tag.urgent { background: #dc2626; color: #ffffff; }
   .lm-tag.sameday { background: #ea580c; color: #ffffff; }
@@ -3243,6 +3243,136 @@
     display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px;
     background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 11.2px; font-weight: 700;
   }
+
+  /* === TAHAP 2: CHAT PRO + QUICK REPLY + IMAGE + CONTEXT ORDERS + RETUR/BATAL (v2.10.21) === */
+  .lm-tab-pill.warn { background: #d97706; color: #ffffff; }
+  .lm-right-split {
+    flex: 1; min-height: 0; display: flex; overflow: hidden;
+  }
+  .lm-right-maincol {
+    flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .lm-ctx-panel {
+    width: 295px; flex-shrink: 0; border-left: 1px solid var(--border); background: #ffffff;
+    display: none; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .lm-ctx-panel.open { display: flex; }
+  .lm-ctx-head {
+    padding: 9px 11px; background: #f8fafc; border-bottom: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12px; font-weight: 800; color: var(--text); flex-shrink: 0;
+  }
+  .lm-ctx-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px;
+    background: #f8fafc;
+  }
+  .lm-ctx-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .lm-ctx-card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11.4px; font-weight: 800; color: var(--text);
+  }
+  .lm-ctx-item {
+    font-size: 11.4px; color: #334155; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .lm-ctx-meta { font-size: 10.8px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .lm-ctx-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+  .lm-ctx-btn {
+    border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+    border-radius: 5px; padding: 3px 7px; font-size: 10.6px; font-weight: 700; cursor: pointer;
+    transition: all 0.12s;
+  }
+  .lm-ctx-btn:hover { background: #111827; color: #ffffff; border-color: #111827; }
+  .lm-ctx-btn.primary { border-color: var(--brand); color: var(--brand); background: #fff5f3; }
+  .lm-ctx-btn.primary:hover { background: var(--brand); color: #ffffff; }
+
+  .lm-quick-bar {
+    display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .lm-quick-chip {
+    flex-shrink: 0; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+    border-radius: 99px; padding: 3px 9px; font-size: 11.2px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; transition: all 0.12s;
+  }
+  .lm-quick-chip:hover { border-color: var(--brand); color: var(--brand); background: #fff5f3; }
+  .lm-quick-chip.mgr { background: #111827; color: #ffffff; border-color: #111827; }
+  .lm-quick-chip.mgr:hover { background: #334155; color: #ffffff; border-color: #334155; }
+
+  .lm-tpl-box {
+    display: none; flex-direction: column; gap: 7px; background: #f8fafc;
+    border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; max-height: 230px; overflow-y: auto;
+  }
+  .lm-tpl-box.open { display: flex; }
+  .lm-tpl-form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .lm-tpl-row {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    background: #ffffff; border: 1px solid var(--border-soft); border-radius: 7px; padding: 6px 8px;
+    font-size: 11.4px;
+  }
+  .lm-tpl-row-txt { flex: 1; min-width: 0; cursor: pointer; }
+  .lm-tpl-row-txt:hover b { color: var(--brand); }
+  .lm-tpl-del {
+    border: none; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700;
+    cursor: pointer; padding: 0 4px;
+  }
+  .lm-tpl-del:hover { color: #dc2626; }
+
+  .lm-img-preview-bar {
+    display: none; align-items: center; gap: 10px; background: #eff6ff;
+    border: 1px solid #bfdbfe; border-radius: 8px; padding: 6px 10px;
+  }
+  .lm-img-preview-bar.show { display: flex; }
+  .lm-img-preview-thumb {
+    width: 44px; height: 44px; border-radius: 6px; object-fit: cover;
+    border: 1px solid #93c5fd; background: #ffffff; flex-shrink: 0; cursor: zoom-in;
+  }
+  .lm-right-footer.dragover {
+    background: #eff6ff; border-top-color: var(--blue);
+  }
+  .lm-btn-attach {
+    height: 33px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+    padding: 0 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .lm-btn-attach:hover { background: #f1f5f9; border-color: #94a3b8; color: var(--text); }
+  .lm-btn-toggle-ctx {
+    height: 30px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+    padding: 0 10px; border-radius: 7px; font-size: 11.6px; font-weight: 700; cursor: pointer;
+    display: none; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .lm-btn-toggle-ctx.show { display: inline-flex; }
+  .lm-btn-toggle-ctx.active { background: #111827; color: #ffffff; border-color: #111827; }
+
+  .lm-evidence-grid {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .lm-evidence-img {
+    width: 78px; height: 78px; border-radius: 7px; object-fit: cover;
+    border: 1px solid #cbd5e1; cursor: zoom-in; background: #f1f5f9;
+    transition: transform 0.12s;
+  }
+  .lm-evidence-img:hover { transform: scale(1.04); border-color: var(--brand); }
+  .lm-tag.case-ret { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .lm-tag.case-cancel { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+  .lm-tag.case-fail { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+  .lm-group-hdr, .uc-group-hdr {
+    position: sticky; top: 0; z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 12px; font-size: 10.6px; font-weight: 800; letter-spacing: 0.25px;
+    background: #f1f5f9; color: #334155; border-bottom: 1px solid #e2e8f0;
+    border-top: 1px solid #e2e8f0;
+  }
+  .lm-group-hdr:first-child, .uc-group-hdr:first-child { border-top: none; }
+  .lm-group-hdr.unread, .uc-group-hdr.unread {
+    background: #fff1ee; color: #c2410c; border-bottom-color: #fed7cc; border-top-color: #fed7cc;
+  }
+  .lm-group-hdr-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 </style>
 </head>
 <body>
@@ -3307,7 +3437,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.25</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.21</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -4042,6 +4172,10 @@
           <select id="uiStoreFilter" class="ui-chip" style="padding:3.5px 6px;" onchange="renderUnifiedChatList(true)">
             <option value="ALL">Semua Lapak</option>
           </select>
+          <select id="uiChatSortSelect" class="ui-chip" style="padding:3.5px 6px;" onchange="onUnifiedChatSortChange(this.value)" title="Urutkan daftar chat (Belum Dibaca selalu paling atas)">
+            <option value="TIME">Urut: Terbaru</option>
+            <option value="STORE">Urut: Per Toko</option>
+          </select>
         </div>
       </div>
 
@@ -4138,7 +4272,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.25</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.21</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4149,7 +4283,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.25 → Terbaru: v2.10.25</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.21 → Terbaru: v2.10.21</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -4322,7 +4456,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.25</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.21</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4547,13 +4681,16 @@
 <div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
   <div class="lm-header">
     <div class="lm-header-left">
-      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v2.10.25</span></span>
+      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v2.10.21</span></span>
       <div class="lm-pill-tabs">
         <button type="button" id="lmTabChatBtn" class="lm-tab-btn active" onclick="LiteModeEngine.switchMainTab('CHAT')">
           Chat <span id="lmChatUnreadPill" class="lm-tab-pill">0</span>
         </button>
         <button type="button" id="lmTabOrderBtn" class="lm-tab-btn" onclick="LiteModeEngine.switchMainTab('ORDER')">
           Pesanan <span id="lmOrderCountPill" class="lm-tab-pill ord">0</span>
+        </button>
+        <button type="button" id="lmTabReturnBtn" class="lm-tab-btn" onclick="LiteModeEngine.switchMainTab('RETURN')">
+          Retur / Batal <span id="lmReturnCountPill" class="lm-tab-pill warn">0</span>
         </button>
       </div>
       <button type="button" id="lmToggleListBtn" class="lm-header-btn" onclick="LiteModeEngine.toggleLeftList()" title="Sembunyikan/Tampilkan panel daftar kiri">◀ Lipat Daftar</button>
@@ -4590,6 +4727,10 @@
             <option value="UNREAD">Belum Dibaca</option>
             <option value="PINNED">Disematkan (Pin)</option>
           </select>
+          <select id="lmChatSortSelect" class="lm-select" onchange="LiteModeEngine.onChatSortChange()" title="Urutkan daftar chat (Belum Dibaca selalu prioritas paling atas)">
+            <option value="TIME">Urut: Terbaru</option>
+            <option value="STORE">Urut: Per Toko</option>
+          </select>
           <span id="lmCountBadge" class="lm-count-badge">0</span>
         </div>
       </div>
@@ -4602,26 +4743,65 @@
         <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
           <div id="lmRightAvatar" class="lm-avatar sm" style="display:none;"></div>
           <div style="min-width:0; flex:1;">
-            <div id="lmRightTitle" style="font-weight:800; font-size:13.4px; color:#0f172a; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">Pilih percakapan atau pesanan di sebelah kiri</div>
+            <div id="lmRightTitle" style="font-weight:800; font-size:13.4px; color:#0f172a; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">Pilih percakapan, pesanan, atau retur di sebelah kiri</div>
             <div id="lmRightMeta" style="font-size:11.2px; color:#64748b;"></div>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" id="lmToggleBuyerOrdersBtn" class="lm-btn-toggle-ctx" onclick="LiteModeEngine.toggleBuyerOrdersPanel()" title="Tampilkan / sembunyikan panel Pesanan Aktif Pembeli">📦 Pesanan Pembeli</button>
           <button type="button" id="lmReloadRoomBtn" class="lm-btn-secondary" style="display:none;" onclick="LiteModeEngine.reloadSelectedDetail()">↻ Muat Ulang</button>
         </div>
       </div>
 
-      <div id="lmRightContent" class="lm-right-content">
-        <div class="lm-empty">⚡ <b>Mode Lite (Pure API • 0 Webview)</b> aktif.<br>Pilih percakapan atau pesanan di daftar kiri.<br><br>Auto-sync cepat aktif (<b>3 detik</b> untuk room terbuka • <b>5 detik</b> untuk daftar chat).<br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>
-      </div>
+      <div class="lm-right-split">
+        <div class="lm-right-maincol">
+          <div id="lmRightContent" class="lm-right-content">
+            <div class="lm-empty">⚡ <b>Mode Lite Pro (Pure API • 0 Webview)</b> aktif.<br>Pilih percakapan, pesanan, atau pengajuan retur di daftar kiri.<br><br>Chat masuk realtime + kirim gambar + template balasan cepat + cek pesanan pembeli langsung.<br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>
+          </div>
 
-      <div id="lmRightFooter" class="lm-right-footer" style="display:none;">
-        <textarea id="lmReplyBox" class="lm-reply-box" placeholder="Tulis balasan teks di sini... (Enter untuk kirim, Shift+Enter baris baru)" onkeydown="LiteModeEngine.onReplyKeydown(event)"></textarea>
-        <div class="lm-footer-actions">
-          <button type="button" class="lm-btn-danger-outline" onclick="LiteModeEngine.clearReplyBox()">Bersihkan</button>
-          <span id="lmSendHint" style="font-size:11.2px; color:#64748b;">Pure API • Realtime Push + 1d Delta</span>
-          <button type="button" id="lmSendBtn" class="lm-btn-send" onclick="LiteModeEngine.sendCurrentReply()">Kirim Balasan ➤</button>
+          <div id="lmRightFooter" class="lm-right-footer" style="display:none;" ondragover="LiteModeEngine.onFooterDragOver(event)" ondragleave="LiteModeEngine.onFooterDragLeave(event)" ondrop="LiteModeEngine.onFooterDrop(event)">
+            <input type="file" id="lmImgFileInput" accept="image/*" style="display:none;" onchange="LiteModeEngine.onImageFileSelected(event)">
+            <div id="lmQuickReplyStrip" class="lm-quick-bar"></div>
+            <div id="lmTplManagerBox" class="lm-tpl-box">
+              <div class="lm-tpl-form">
+                <input type="text" id="lmTplTitleInput" class="lm-input" style="height:29px; max-width:170px; font-size:11.6px;" placeholder="Judul template (mis. Resi)">
+                <input type="text" id="lmTplBodyInput" class="lm-input" style="height:29px; font-size:11.6px;" placeholder="Isi balasan... (bisa pakai {buyer}, {toko}, {order_id}, {resi})" onkeydown="if(event.key==='Enter') LiteModeEngine.addQuickReplyTemplate()">
+                <button type="button" class="lm-btn-primary" style="height:29px; font-size:11.4px; padding:0 10px;" onclick="LiteModeEngine.addQuickReplyTemplate()">+ Tambah</button>
+                <button type="button" class="lm-btn-secondary" style="height:29px; font-size:11.4px;" onclick="LiteModeEngine.toggleTemplateManager(false)">✕ Tutup</button>
+              </div>
+              <div id="lmTplListBody" style="display:flex; flex-direction:column; gap:5px;"></div>
+            </div>
+            <div id="lmImgPreviewBar" class="lm-img-preview-bar">
+              <img id="lmImgPreviewThumb" class="lm-img-preview-thumb" src="" alt="Preview" onclick="openImgZoomLightbox(this.src)">
+              <div style="flex:1; min-width:0;">
+                <div id="lmImgPreviewName" style="font-size:11.8px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Gambar siap dikirim</div>
+                <div id="lmImgPreviewMeta" style="font-size:10.8px; color:#64748b;">Klik Kirim Balasan atau tekan Enter untuk mengirim gambar ini</div>
+              </div>
+              <button type="button" class="lm-btn-danger-outline" style="height:27px; padding:0 9px; font-size:11.2px;" onclick="LiteModeEngine.clearPendingImage()">✕ Batal</button>
+            </div>
+            <textarea id="lmReplyBox" class="lm-reply-box" placeholder="Tulis balasan teks di sini, tempel gambar (Ctrl+V), atau klik Template di atas... (Enter kirim, Shift+Enter baris baru)" onkeydown="LiteModeEngine.onReplyKeydown(event)" onpaste="LiteModeEngine.onReplyPaste(event)"></textarea>
+            <div class="lm-footer-actions">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="lm-btn-attach" onclick="document.getElementById('lmImgFileInput').click()" title="Kirim gambar / foto (atau Ctrl+V / Drag &amp; Drop)">🖼️ Gambar</button>
+                <button type="button" class="lm-btn-attach" onclick="LiteModeEngine.toggleTemplateManager()" title="Kelola template balasan cepat">⚡ Template</button>
+                <button type="button" class="lm-btn-danger-outline" onclick="LiteModeEngine.clearReplyBox()">Bersihkan</button>
+              </div>
+              <span id="lmSendHint" style="font-size:11.2px; color:#64748b;">Pure API • Realtime Push + 1d Delta</span>
+              <button type="button" id="lmSendBtn" class="lm-btn-send" onclick="LiteModeEngine.sendCurrentReply()">Kirim Balasan ➤</button>
+            </div>
+          </div>
         </div>
+
+        <aside id="lmBuyerOrdersPanel" class="lm-ctx-panel">
+          <div class="lm-ctx-head">
+            <span id="lmCtxPanelTitle">📦 Pesanan Pembeli</span>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.refreshActiveBuyerOrders()" title="Refresh pesanan pembeli ini">↻</button>
+              <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.toggleBuyerOrdersPanel(false)" title="Tutup panel">✕</button>
+            </div>
+          </div>
+          <div id="lmBuyerOrdersScroll" class="lm-ctx-scroll"></div>
+        </aside>
       </div>
     </div>
   </div>
@@ -4646,6 +4826,7 @@
   let userscriptsRegistryPath = '';
   let userscriptsCacheDir = '';
   let liteAuthCachePath = '';
+  let liteQuickRepliesPath = '';
   let productCatalogPath = '';
   let reportSyncConfigPath = '';
   let syncedTeamReportPath = '';
@@ -4677,6 +4858,7 @@
     userscriptsRegistryPath = nodePath.join(baseDataDir, 'userscripts_registry.json');
     userscriptsCacheDir = baseDataDir;
     liteAuthCachePath = nodePath.join(baseDataDir, 'lite_auth_cache.json');
+    liteQuickRepliesPath = nodePath.join(baseDataDir, 'lite_quick_replies.json');
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
     reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
     syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
@@ -7336,6 +7518,17 @@
   let desiredReturnFlowTab = '';
   let unifiedActiveChat = null;
   let unifiedChatFilter = 'ALL';
+  const STORAGE_UNIFIED_CHAT_SORT_KEY = 'CODESHOP_UNIFIED_CHAT_SORT_V1';
+  let unifiedChatSort = (() => {
+    try { return localStorage.getItem(STORAGE_UNIFIED_CHAT_SORT_KEY) === 'STORE' ? 'STORE' : 'TIME'; } catch { return 'TIME'; }
+  })();
+  function onUnifiedChatSortChange(mode) {
+    unifiedChatSort = mode === 'STORE' ? 'STORE' : 'TIME';
+    try { localStorage.setItem(STORAGE_UNIFIED_CHAT_SORT_KEY, unifiedChatSort); } catch (_) {}
+    const sel = document.getElementById('uiChatSortSelect');
+    if (sel && sel.value !== unifiedChatSort) sel.value = unifiedChatSort;
+    renderUnifiedChatList(true);
+  }
   let showNativeListInUnified = false;
   let showUnifiedAiLogPanel = (() => {
     try { return localStorage.getItem('CODESHOP_SHOW_UNIFIED_AI_LOG_V1') !== '0'; } catch { return true; }
@@ -10093,23 +10286,31 @@
     else if (unifiedChatFilter === 'REPLIED') merged = merged.filter((c) => !isTikTokStore(c.store) || (!c.isUnreplied && c.unreadNum === 0));
     if (q) merged = merged.filter((c) => `${c.store} ${c.buyerName} ${c.lastMsg} ${c.statusLabel || ''}`.toLowerCase().includes(q));
 
+    const uiSortSel = document.getElementById('uiChatSortSelect');
+    if (uiSortSel && uiSortSel.value !== unifiedChatSort) uiSortSel.value = unifiedChatSort;
+
     merged.sort((a, b) => {
-      const pa = (a.unreadNum > 0 || a.isUnreplied) ? 1 : 0;
-      const pb = (b.unreadNum > 0 || b.isUnreplied) ? 1 : 0;
-      if (pb !== pa) return pb - pa;
+      // Prioritas #1 MUTLAK: Belum Dibaca SELALU paling atas
+      const ua = a.unreadNum > 0 ? 1 : 0;
+      const ub = b.unreadNum > 0 ? 1 : 0;
+      if (ub !== ua) return ub - ua;
+
+      // Prioritas #2: Belum Dibalas di atas yang sudah dibalas
+      const ura = a.isUnreplied ? 1 : 0;
+      const urb = b.isUnreplied ? 1 : 0;
+      if (urb !== ura) return urb - ura;
+
+      if (unifiedChatSort === 'STORE') {
+        const cmp = getStoreLabel(a.store).localeCompare(getStoreLabel(b.store), 'id', { sensitivity: 'base' });
+        if (cmp !== 0) return cmp;
+      }
+
       const ra = parseTimeRank(a.time);
       const rb = parseTimeRank(b.time);
-      // v2.10.13: Belum dibalas/belum dibaca -> urut TERLAMA di atas (tunggu paling lama dilayani duluan)
-      if (pa === 1) {
-        if (ra === 0 && rb > 0) return 1;
-        if (rb === 0 && ra > 0) return -1;
-        return ra - rb;
-      }
-      // Sudah dibaca / dibalas -> urut TERBARU di atas
       return rb - ra;
     });
 
-    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedActiveChat, merged });
+    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedChatSort, unifiedActiveChat, merged });
     if (!forceRender && sig === lastUnifiedChatsSig) {
       if (isUnifiedChatActive() && !unifiedActiveChat) renderChatStageOverview();
       return;
@@ -10128,13 +10329,31 @@
       return;
     }
 
+    const ucGroupCounts = new Map();
+    if (unifiedChatSort === 'STORE') {
+      merged.forEach((c) => {
+        const gk = `${c.unreadNum > 0 ? 'U' : 'R'}::${c.store}`;
+        ucGroupCounts.set(gk, (ucGroupCounts.get(gk) || 0) + 1);
+      });
+    }
+    let lastUcGroup = '';
+
     box.innerHTML = merged.map((c) => {
       const isAct = unifiedActiveChat && unifiedActiveChat.store === c.store && unifiedActiveChat.buyerName === c.buyerName;
       const isUnread = c.unreadNum > 0;
       const color = getStoreColor(c.store);
       const avatarHtml = c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : esc((c.buyerName || '?').charAt(0).toUpperCase());
+      let grpHdrHtml = '';
+      if (unifiedChatSort === 'STORE') {
+        const gk = `${isUnread ? 'U' : 'R'}::${c.store}`;
+        if (gk !== lastUcGroup) {
+          lastUcGroup = gk;
+          const gCnt = ucGroupCounts.get(gk) || 0;
+          grpHdrHtml = `<div class="uc-group-hdr ${isUnread ? 'unread' : ''}"><span class="lm-group-hdr-left"><img class="uc-plat-icon" style="margin:0;width:13px;height:13px;" src="${getPlatformLogo(c.store)}" alt=""><span>${isUnread ? '🔴 BELUM DIBACA • ' : ''}${esc(getStoreLabel(c.store))}</span></span><span>${gCnt} chat</span></div>`;
+        }
+      }
 
-      return `
+      return `${grpHdrHtml}
         <div class="uc-cell ${isAct ? 'active' : ''} ${isUnread ? 'unread' : ''}" data-store="${esc(c.store)}" data-buyer="${esc(c.buyerName)}">
           <div class="uc-avatar">${avatarHtml}</div>
           <div class="uc-body">
@@ -17330,7 +17549,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '2.10.25'
+        version: '2.10.21'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -18374,7 +18593,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.25', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.21', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -20067,7 +20286,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.25)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.21)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -21519,6 +21738,28 @@
         p.push(pbV(6, 1000), pbB(8, clientMessageId));
         return wrap({ cmd: 100, token, csId, bodyField: 100, bodyU8: concat(p) });
       },
+      buildSendImageMessage({ token, csId, shopId, conversationId, conversationShortId = '', conversationType = 2, imageUrl, width = 800, height = 800, clientMessageId }) {
+        const shortBig = safeBigInt(conversationShortId || conversationId);
+        const contentStr = JSON.stringify({
+          img_url: String(imageUrl),
+          origin_url: String(imageUrl),
+          display_url: String(imageUrl),
+          width: Number(width) || 800,
+          height: Number(height) || 800
+        });
+        const ext = {
+          PIGEON_BIZ_TYPE: '1', type: 'image', sender_role: '2',
+          shop_id: String(shopId || ''), shop_region: 'ID', 's:biz_aid': '5341',
+          's:base_scene': 'default', 's:sub_scene': 'default', 's:device_platform': 'web',
+          's:client_message_id': clientMessageId, o_sender: String(csId),
+          src_user_id: String(csId), src_conversation_id: String(conversationId),
+          original_content: contentStr, monitor_send_message_platform: 'pc', 'a:user_language': 'id'
+        };
+        const p = [pbB(1, String(conversationId)), pbV(2, Number(conversationType) || 2), pbV(3, shortBig), pbB(4, contentStr)];
+        for (const [k, v] of Object.entries(ext)) p.push(pbB(5, concat([pbB(1, k), pbB(2, v)])));
+        p.push(pbV(6, 1000), pbB(8, clientMessageId));
+        return wrap({ cmd: 100, token, csId, bodyField: 100, bodyU8: concat(p) });
+      },
       parseEnvelopeStatus(u8) {
         let statusCode = 0, errorDesc = '';
         for (const x of decWire(u8)) {
@@ -21653,15 +21894,20 @@
       sendingReply: false,
       tab: 'CHAT',
       platformFilter: 'ALL',
+      chatSort: (() => {
+        try { return localStorage.getItem('CODESHOP_LITE_CHAT_SORT_V1') === 'STORE' ? 'STORE' : 'TIME'; } catch { return 'TIME'; }
+      })(),
       listHidden: false,
       accounts: [],
       conversations: [],
       orders: [],
+      returns: [],
       selectedKey: '',
       roomMessages: [],
       roomLoading: false,
       syncing: false,
       orderSyncing: false,
+      returnSyncing: false,
       roomLoopTimer: null,
       orderPollTimer: null,
       accountTimers: new Map(),
@@ -21673,6 +21919,12 @@
       normalSnapshot: null,
       buyerCache: new Map(),
       convInfoCache: new Map(),
+      buyerOrdersCache: new Map(),
+      buyerOrdersLoadingKey: '',
+      buyerOrdersOpen: true,
+      pendingImage: null,
+      tplManagerOpen: false,
+      quickReplies: [],
       orderDetailCache: new Map(),
       orderDetailLoadingKey: '',
       campaignOverrides: new Set(),
@@ -22115,6 +22367,7 @@
           shopName: cached.shopName || getStoreLabel(code),
           status: 'idle',
           orderStatus: 'idle',
+          returnStatus: 'idle',
           error: '',
           unreadCount: 0,
           shopeeAuth: cached.shopeeAuth || null,
@@ -22806,6 +23059,914 @@
       if (eph && eph.ok) return eph.data || { ok: true };
       const ephErr = eph ? `HTTP ${eph.status || 0} ${eph.data?.message || eph.txt || eph._error || ''}`.trim() : 'Timeout / butuh login';
       throw new Error(`Shopee menolak kiriman (${ephErr || lastErr})`);
+    }
+
+
+    // =========================================================================
+    // TAHAP 2A: QUICK REPLY TEMPLATES (PERSISTENT + DYNAMIC PLACEHOLDERS)
+    // =========================================================================
+    const STORAGE_LITE_QR_KEY = 'CODESHOP_LITE_QUICK_REPLIES_V1';
+    const DEFAULT_QUICK_REPLIES = [
+      { id: 'qr_ready', title: 'Stok Ready', body: 'Halo Kak {buyer}, terima kasih sudah menghubungi {toko} 😊 Produk tersedia dan siap kirim. Silakan langsung diorder ya Kak, pesanan masuk sebelum jam operasional selesai langsung kami proses.' },
+      { id: 'qr_resi', title: 'Info Resi', body: 'Halo Kak {buyer}, untuk pesanan {order_id} saat ini sudah kami proses pengiriman melalui kurir (No. Resi: {resi}). Mohon ditunggu update pengantarannya ya Kak 🙏' },
+      { id: 'qr_ppn', title: 'Faktur Pajak PPN', body: 'Halo Kak {buyer}, kami bisa menerbitkan Faktur Pajak PPN. Mohon sertakan NPWP / NIK dan email perusahaan di catatan pesanan atau kirim di chat ini ya Kak.' },
+      { id: 'qr_garansi', title: 'Panduan & Garansi', body: 'Halo Kak {buyer}, produk resmi bergaransi. Apabila butuh bantuan instalasi driver atau panduan setting, silakan infokan tipe perangkat dan OS yang dipakai (Windows/Android/iOS) agar kami bantu pandu ya Kak.' },
+      { id: 'qr_thanks', title: 'Terima Kasih', body: 'Baik Kak {buyer}, terima kasih banyak sudah berbelanja di {toko}. Jika ada kendala atau butuh info produk lainnya, silakan chat kami kembali ya Kak 😊' }
+    ];
+
+    function loadQuickReplies() {
+      const fromDisk = loadJsonSafe(liteQuickRepliesPath, null);
+      if (Array.isArray(fromDisk) && fromDisk.length) {
+        state.quickReplies = fromDisk;
+        return;
+      }
+      try {
+        const ls = JSON.parse(localStorage.getItem(STORAGE_LITE_QR_KEY) || 'null');
+        if (Array.isArray(ls) && ls.length) {
+          state.quickReplies = ls;
+          return;
+        }
+      } catch (_) {}
+      state.quickReplies = DEFAULT_QUICK_REPLIES.map((x) => ({ ...x }));
+    }
+
+    function saveQuickReplies() {
+      try { localStorage.setItem(STORAGE_LITE_QR_KEY, JSON.stringify(state.quickReplies)); } catch (_) {}
+      if (nodeFs && liteQuickRepliesPath) {
+        try { nodeFs.writeFileSync(liteQuickRepliesPath, JSON.stringify(state.quickReplies, null, 2), 'utf8'); } catch (_) {}
+      }
+    }
+
+    function fillTemplatePlaceholders(templateBody, conv) {
+      let out = String(templateBody || '');
+      const buyer = conv?.buyerName || 'Kak';
+      const toko = conv?.shopName || conv?.storeLabel || 'Toko Kami';
+      const bOrders = conv ? getMergedOrdersForConv(conv) : [];
+      const latestOrd = bOrders[0] || null;
+      const orderId = latestOrd?.orderId || '-';
+      const resi = (latestOrd?.trackingNo && latestOrd.trackingNo !== '-') ? latestOrd.trackingNo : 'sedang diproses';
+      out = out.replace(/\{buyer\}/gi, buyer)
+               .replace(/\{toko\}/gi, toko)
+               .replace(/\{order_id\}/gi, orderId)
+               .replace(/\{resi\}/gi, resi);
+      return out;
+    }
+
+    function renderQuickReplyStrip() {
+      const strip = document.getElementById('lmQuickReplyStrip');
+      const listEl = document.getElementById('lmTplListBody');
+      if (!state.quickReplies.length) loadQuickReplies();
+      if (strip) {
+        const chips = state.quickReplies.slice(0, 8).map((qr) =>
+          `<button type="button" class="lm-quick-chip" title="Klik untuk sisipkan ke kotak balas (Shift+Klik langsung kirim)" onclick="LiteModeEngine.applyQuickReply('${esc(qr.id)}', event)">⚡ ${esc(qr.title)}</button>`
+        ).join('');
+        strip.innerHTML = `<button type="button" class="lm-quick-chip mgr" onclick="LiteModeEngine.toggleTemplateManager()">⚙ Atur</button>${chips}`;
+      }
+      if (listEl) {
+        listEl.innerHTML = state.quickReplies.map((qr) => `
+          <div class="lm-tpl-row">
+            <div class="lm-tpl-row-txt" onclick="LiteModeEngine.applyQuickReply('${esc(qr.id)}', event)">
+              <b>${esc(qr.title)}</b>
+              <div style="color:#64748b; margin-top:2px; line-height:1.35;">${esc(qr.body)}</div>
+            </div>
+            <button type="button" class="lm-tpl-del" title="Hapus template" onclick="LiteModeEngine.deleteQuickReplyTemplate('${esc(qr.id)}')">✕</button>
+          </div>
+        `).join('') || '<div style="font-size:11.4px; color:#94a3b8; text-align:center; padding:8px;">Belum ada template. Tambahkan di atas.</div>';
+      }
+    }
+
+    function toggleTemplateManager(forceVal = null) {
+      state.tplManagerOpen = typeof forceVal === 'boolean' ? forceVal : !state.tplManagerOpen;
+      const box = document.getElementById('lmTplManagerBox');
+      if (box) box.classList.toggle('open', state.tplManagerOpen);
+      renderQuickReplyStrip();
+      if (state.tplManagerOpen) setTimeout(() => document.getElementById('lmTplTitleInput')?.focus(), 30);
+    }
+
+    function applyQuickReply(id, ev) {
+      const qr = state.quickReplies.find((x) => x.id === id);
+      const conv = state.conversations.find((c) => c.key === state.selectedKey);
+      const box = document.getElementById('lmReplyBox');
+      if (!qr || !box) return;
+      const filled = fillTemplatePlaceholders(qr.body, conv);
+      box.value = box.value.trim() ? `${box.value.trim()}\n${filled}` : filled;
+      box.focus();
+      if (ev && ev.shiftKey) {
+        sendCurrentReply();
+      } else {
+        setSendHint(`Template "${qr.title}" disisipkan — tekan Enter untuk kirim.`, false);
+      }
+    }
+
+    function addQuickReplyTemplate() {
+      const titleEl = document.getElementById('lmTplTitleInput');
+      const bodyEl = document.getElementById('lmTplBodyInput');
+      const title = (titleEl?.value || '').trim();
+      const body = (bodyEl?.value || '').trim();
+      if (!title || !body) {
+        showToast('Isi judul dan teks template terlebih dahulu.');
+        return;
+      }
+      state.quickReplies.unshift({ id: 'qr_' + Date.now(), title, body });
+      saveQuickReplies();
+      if (titleEl) titleEl.value = '';
+      if (bodyEl) bodyEl.value = '';
+      renderQuickReplyStrip();
+      showToast(`✅ Template "${title}" tersimpan!`);
+    }
+
+    function deleteQuickReplyTemplate(id) {
+      state.quickReplies = state.quickReplies.filter((x) => x.id !== id);
+      saveQuickReplies();
+      renderQuickReplyStrip();
+      showToast('Template dihapus.');
+    }
+
+    // =========================================================================
+    // TAHAP 2B: KIRIM GAMBAR / FOTO KE PEMBELI (SHOPEE & TIKTOK/TOKOPEDIA)
+    // =========================================================================
+    function setPendingImageFile(file) {
+      if (!file || !String(file.type || '').startsWith('image/')) {
+        showToast('File harus berupa gambar (PNG/JPG/WEBP/GIF).');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('Ukuran gambar maksimal 10 MB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        const img = new Image();
+        img.onload = () => {
+          state.pendingImage = {
+            dataUrl,
+            mime: file.type || 'image/jpeg',
+            name: file.name || `foto_${Date.now()}.png`,
+            size: file.size || 0,
+            width: img.naturalWidth || 800,
+            height: img.naturalHeight || 800
+          };
+          renderPendingImagePreview();
+          document.getElementById('lmReplyBox')?.focus();
+        };
+        img.onerror = () => {
+          state.pendingImage = {
+            dataUrl, mime: file.type || 'image/jpeg',
+            name: file.name || `foto_${Date.now()}.png`, size: file.size || 0, width: 800, height: 800
+          };
+          renderPendingImagePreview();
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPendingImagePreview() {
+      const bar = document.getElementById('lmImgPreviewBar');
+      const thumb = document.getElementById('lmImgPreviewThumb');
+      const nm = document.getElementById('lmImgPreviewName');
+      const mt = document.getElementById('lmImgPreviewMeta');
+      if (!bar) return;
+      if (!state.pendingImage) {
+        bar.classList.remove('show');
+        return;
+      }
+      bar.classList.add('show');
+      if (thumb) thumb.src = state.pendingImage.dataUrl;
+      if (nm) nm.innerText = state.pendingImage.name;
+      const kb = Math.max(1, Math.round((state.pendingImage.size || 0) / 1024));
+      if (mt) mt.innerText = `${state.pendingImage.width}×${state.pendingImage.height}px • ${kb} KB • Tekan Enter / Kirim Balasan untuk mengirim`;
+    }
+
+    function clearPendingImage() {
+      state.pendingImage = null;
+      const inp = document.getElementById('lmImgFileInput');
+      if (inp) inp.value = '';
+      renderPendingImagePreview();
+    }
+
+    function onImageFileSelected(ev) {
+      const file = ev?.target?.files?.[0];
+      if (file) setPendingImageFile(file);
+    }
+
+    function onReplyPaste(ev) {
+      const items = ev?.clipboardData?.items;
+      if (!items) return;
+      for (const it of items) {
+        if (it.kind === 'file' && String(it.type || '').startsWith('image/')) {
+          const f = it.getAsFile();
+          if (f) {
+            ev.preventDefault();
+            setPendingImageFile(f);
+            showToast('🖼️ Gambar ditempel dari clipboard — siap dikirim!');
+            return;
+          }
+        }
+      }
+    }
+
+    function onFooterDragOver(ev) {
+      ev.preventDefault();
+      document.getElementById('lmRightFooter')?.classList.add('dragover');
+    }
+
+    function onFooterDragLeave(ev) {
+      document.getElementById('lmRightFooter')?.classList.remove('dragover');
+    }
+
+    function onFooterDrop(ev) {
+      ev.preventDefault();
+      document.getElementById('lmRightFooter')?.classList.remove('dragover');
+      const f = ev?.dataTransfer?.files?.[0];
+      if (f && String(f.type || '').startsWith('image/')) {
+        setPendingImageFile(f);
+      }
+    }
+
+    async function sendShopeeImageMessage(acc, conv, imgObj) {
+      const auth = await ensureShopeeAuth(acc, false);
+      const toIdNum = Number(conv.toId || conv.raw?.to_id || conv.raw?.user_id || 0);
+      if (!toIdNum) throw new Error('ID pembeli Shopee (to_id) tidak ditemukan');
+
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        let token = ${JSON.stringify(auth.token || '')};
+        let uid = ${JSON.stringify(auth.uid || '')};
+        const csrf = map.csrftoken || ${JSON.stringify(auth.csrf || '')};
+        const spcChat = map.SPC_CDS_CHAT || map.SPC_CDS || ${JSON.stringify(auth.spcCdsChat || '')};
+        const b64 = ${JSON.stringify(imgObj.dataUrl)};
+        const mime = ${JSON.stringify(imgObj.mime || 'image/jpeg')};
+        const fname = ${JSON.stringify(imgObj.name || 'image.jpg')};
+        const rawB64 = b64.includes(',') ? b64.split(',')[1] : b64;
+        const bin = atob(rawB64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        const blob = new Blob([arr], { type: mime });
+
+        const qs = '_uid=' + encodeURIComponent(uid) + '&_v=9.1.17&csrf_token=' + encodeURIComponent(csrf) + '&SPC_CDS_CHAT=' + encodeURIComponent(spcChat) + '&x-shop-region=ID&_api_source=webchat';
+        const uploadUrls = [
+          'https://seller.shopee.co.id/webchat/api/v1.2/images?' + qs,
+          'https://seller.shopee.co.id/webchat/api/coreapi/v1.2/images?' + qs
+        ];
+
+        let uploaded = null;
+        let lastUpErr = '';
+        for (const uUrl of uploadUrls) {
+          const fd = new FormData();
+          fd.append('file', blob, fname);
+          const ur = await fetch(uUrl, {
+            method: 'POST', credentials: 'include',
+            headers: { 'Authorization': 'Bearer ' + token, 'x-shop-region': 'ID', 'x-csrftoken': csrf, 'Accept': 'application/json' },
+            body: fd
+          });
+          const utxt = await ur.text().catch(() => '');
+          let uj = null;
+          try { uj = JSON.parse(utxt); } catch (_) {}
+          if (ur.ok && uj && (uj.url || uj.thumb_url || uj.id || uj.data?.url || uj.file_id)) {
+            uploaded = uj.data || uj;
+            break;
+          }
+          lastUpErr = 'Upload HTTP ' + ur.status + ' ' + utxt.slice(0, 100);
+        }
+        if (!uploaded) return { ok: false, error: lastUpErr || 'Upload gambar Shopee gagal' };
+
+        const imgUrl = uploaded.url || uploaded.image_url || (uploaded.id ? ('https://cf.shopee.co.id/file/' + uploaded.id) : '');
+        const thumbUrl = uploaded.thumb_url || imgUrl;
+        const payload = {
+          request_id: ${JSON.stringify(genUuidV4())},
+          to_id: ${toIdNum},
+          type: 'image',
+          content: {
+            url: imgUrl,
+            thumb_url: thumbUrl,
+            thumb_width: Number(uploaded.thumb_width || ${Number(imgObj.width) || 400}),
+            thumb_height: Number(uploaded.thumb_height || ${Number(imgObj.height) || 400})
+          },
+          chat_send_option: { force_send_cancel_order_warning: false, comply_cancel_order_warning: false },
+          biz_id: 0,
+          conversation_id: ${JSON.stringify(String(conv.conversationId))}
+        };
+        const mr = await fetch('https://seller.shopee.co.id/webchat/api/v1.2/messages?' + qs, {
+          method: 'POST', credentials: 'include',
+          headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-shop-region': 'ID', 'x-csrftoken': csrf },
+          body: JSON.stringify(payload)
+        });
+        const mtxt = await mr.text().catch(() => '');
+        let mj = null;
+        try { mj = JSON.parse(mtxt); } catch (_) {}
+        return { ok: mr.ok, status: mr.status, url: imgUrl, data: mj, error: mr.ok ? '' : ('Send HTTP ' + mr.status + ' ' + mtxt.slice(0, 120)) };
+      })()`;
+
+      const res = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, ephJs, 14000);
+      if (!res || !res.ok) throw new Error(res?.error || 'Gagal upload/kirim gambar Shopee');
+      return { url: res.url || imgObj.dataUrl };
+    }
+
+    async function sendTikTokImageMessage(acc, conv, imgObj) {
+      const auth = await ensureTikTokAuth(acc, false);
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        const sid = map.oec_seller_id_unified_seller_env || map.oec_seller_id || ${JSON.stringify(auth.sellerId || '')};
+        const fp = map.s_v_web_id || ${JSON.stringify(auth.fp || '')};
+        const q = 'PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=' + encodeURIComponent(sid) + '&im_req_timestamp=' + Date.now() + '&device_platform=pc&im_version_code=5971&fp=' + encodeURIComponent(fp);
+        const b64 = ${JSON.stringify(imgObj.dataUrl)};
+        const mime = ${JSON.stringify(imgObj.mime || 'image/jpeg')};
+        const fname = ${JSON.stringify(imgObj.name || 'image.jpg')};
+        const rawB64 = b64.includes(',') ? b64.split(',')[1] : b64;
+        const bin = atob(rawB64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        const blob = new Blob([arr], { type: mime });
+
+        const endpoints = [
+          'https://seller-id.tokopedia.com/api/v1/shop_im/shop/file/upload_image?' + q,
+          'https://seller-id.tokopedia.com/api/v1/shop_im/common/upload_image?' + q,
+          'https://seller-id.tokopedia.com/api/v1/shop_im/shop/image/upload?' + q
+        ];
+        let lastErr = '';
+        for (const ep of endpoints) {
+          for (const fieldName of ['file', 'image']) {
+            try {
+              const fd = new FormData();
+              fd.append(fieldName, blob, fname);
+              const r = await fetch(ep, {
+                method: 'POST', credentials: 'include',
+                headers: { 'x-tt-oec-region': 'ID', 'Accept': 'application/json' },
+                body: fd
+              });
+              const txt = await r.text().catch(() => '');
+              let j = null;
+              try { j = JSON.parse(txt); } catch (_) {}
+              const d = j?.data || j || {};
+              const url = d.img_url || d.image_url || d.url || d.origin_url || d.url_list?.[0] || '';
+              if (r.ok && url) {
+                return { ok: true, url, width: d.width || ${Number(imgObj.width) || 800}, height: d.height || ${Number(imgObj.height) || 800} };
+              }
+              lastErr = 'HTTP ' + r.status + ' ' + txt.slice(0, 100);
+            } catch (e) { lastErr = String(e); }
+          }
+        }
+        return { ok: false, error: lastErr || 'Upload gambar TikTok/Tokopedia gagal' };
+      })()`;
+
+      const up = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, ephJs, 14000);
+      if (!up || !up.ok || !up.url) {
+        throw new Error(up?.error || 'Upload gambar TikTok/Tokopedia gagal');
+      }
+
+      const clientMessageId = genUuidV4();
+      const bodyU8 = LiteProto.buildSendImageMessage({
+        token: auth.token, csId: auth.csId,
+        shopId: auth.imShopId || auth.oecShopId || auth.sellerId,
+        conversationId: conv.conversationId,
+        conversationShortId: conv.conversationShortId || '',
+        conversationType: conv.conversationType || 2,
+        imageUrl: up.url, width: up.width, height: up.height, clientMessageId
+      });
+      const respU8 = await tiktokProtoPost(acc, 'v1/message/send', bodyU8, 8000);
+      const st = LiteProto.parseEnvelopeStatus(respU8);
+      if (st.statusCode && st.statusCode !== 0 && st.statusCode !== 200) {
+        throw new Error(`IMCloud send image status ${st.statusCode} ${st.errorDesc || ''}`.trim());
+      }
+      return { url: up.url };
+    }
+
+    // =========================================================================
+    // TAHAP 2C: PANEL MINI PESANAN AKTIF PEMBELI DI DALAM RUANG CHAT
+    // =========================================================================
+    function getMergedOrdersForConv(conv) {
+      if (!conv) return [];
+      const bLow = String(conv.buyerName || '').trim().toLowerCase();
+      const byId = new Map();
+
+      // 1. From on-demand buyerOrdersCache
+      const cached = state.buyerOrdersCache.get(conv.key);
+      if (cached && Array.isArray(cached.orders)) {
+        cached.orders.forEach((o) => byId.set(o.orderId, o));
+      }
+      // 2. From loaded global state.orders (matching storeCode + buyerName)
+      state.orders.forEach((o) => {
+        if (o.storeCode !== conv.storeCode) return;
+        const oBuyer = String(o.buyerName || '').trim().toLowerCase();
+        if (bLow && bLow.length >= 2 && (oBuyer === bLow || oBuyer.includes(bLow) || bLow.includes(oBuyer))) {
+          if (!byId.has(o.orderId)) byId.set(o.orderId, o);
+        }
+      });
+
+      return Array.from(byId.values()).sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
+    }
+
+    async function fetchBuyerOrdersForChat(acc, conv, force = false) {
+      if (!acc || !conv) return [];
+      const cached = state.buyerOrdersCache.get(conv.key);
+      if (!force && cached && (Date.now() - cached.fetchedAt < 2 * 60 * 1000)) {
+        return cached.orders;
+      }
+
+      state.buyerOrdersLoadingKey = conv.key;
+      renderBuyerOrdersPanel();
+
+      let fetched = [];
+      try {
+        const kw = String(conv.buyerName || '').trim();
+        if (kw && !/^Room #|^Pembeli #/i.test(kw)) {
+          if (acc.platform === 'SHOPEE') {
+            const ephJs = `(async () => {
+              const map = {};
+              (document.cookie || '').split(';').forEach((p) => {
+                const i = p.indexOf('=');
+                if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+              });
+              const sc = map.SPC_CDS || '';
+              const cs = map.csrftoken || '';
+              const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
+              const h = { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-shop-region': 'ID' };
+              if (cs) h['x-csrftoken'] = cs;
+              const r1 = await fetch('https://seller.shopee.co.id/api/v3/order/search_order_list_index?' + qs, {
+                method: 'POST', credentials: 'include', headers: h,
+                body: JSON.stringify({
+                  order_list_tab: 100, entity_type: 1,
+                  filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
+                  search_param: { category: 2, keyword: ${JSON.stringify(kw)} },
+                  pagination: { from_page_number: 1, page_number: 1, page_size: 10 },
+                  sort: { sort_type: 3, ascending: false }
+                })
+              });
+              const j1 = r1.ok ? await r1.json().catch(() => null) : null;
+              const rawIdx = j1?.data?.index_list || j1?.data?.order_list || j1?.data?.list || [];
+              const ids = rawIdx.map((x) => (typeof x === 'object' ? (x.order_id || x.id) : x)).filter(Boolean).slice(0, 10);
+              if (!ids.length) return { ok: true, orders: [] };
+              const r2 = await fetch('https://seller.shopee.co.id/api/v3/order/get_simple_order_card_list?' + qs, {
+                method: 'POST', credentials: 'include', headers: h,
+                body: JSON.stringify({ order_ids: ids })
+              });
+              const j2 = r2.ok ? await r2.json().catch(() => null) : null;
+              const cards = j2?.data?.list || j2?.data?.order_list || j2?.data?.orders || j2?.data?.order_cards || [];
+              return { ok: true, orders: cards };
+            })()`;
+            const eph = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, ephJs, 7500);
+            if (eph && Array.isArray(eph.orders)) {
+              fetched = eph.orders.map((raw) => normalizeShopeeOrderCard(acc, raw));
+            }
+          } else {
+            const ephJs = `(async () => {
+              const map = {};
+              (document.cookie || '').split(';').forEach((p) => {
+                const i = p.indexOf('=');
+                if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+              });
+              const sid = map.oec_seller_id_unified_seller_env || map.oec_seller_id || ${JSON.stringify(acc.tiktokAuth?.sellerId || '')};
+              const q = 'aid=4068&locale=id-ID&oec_seller_id=' + encodeURIComponent(sid) + '&seller_id=' + encodeURIComponent(sid);
+              const h = { 'Content-Type': 'application/json', 'x-tt-oec-region': 'ID', 'Accept': 'application/json' };
+              const r = await fetch('https://seller-id.tokopedia.com/api/fulfillment/order/list?' + q, {
+                method: 'POST', credentials: 'include', headers: h,
+                body: JSON.stringify({
+                  search_condition: {
+                    condition_list: {
+                      search_tab: { value: ['0'] },
+                      buyer_nickname: { value: [${JSON.stringify(kw)}] }
+                    }
+                  },
+                  sort_info: '6', count: 10, offset: 0, pagination_type: 0
+                })
+              });
+              const j = r.ok ? await r.json().catch(() => null) : null;
+              return { ok: true, orders: j?.data?.main_orders || j?.data?.orders || [] };
+            })()`;
+            const eph = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, ephJs, 7500);
+            if (eph && Array.isArray(eph.orders)) {
+              fetched = eph.orders.map((raw) => normalizeTikTokOrder(acc, raw));
+            }
+          }
+        }
+      } catch (_) {}
+
+      // Merge any newly fetched orders into global state.orders so Detail Pesanan Pro works seamlessly
+      fetched.forEach((fo) => {
+        if (!state.orders.some((x) => x.key === fo.key)) state.orders.push(fo);
+      });
+
+      state.buyerOrdersCache.set(conv.key, { fetchedAt: Date.now(), orders: fetched });
+      if (state.buyerOrdersLoadingKey === conv.key) state.buyerOrdersLoadingKey = '';
+      if (state.active && state.tab === 'CHAT' && state.selectedKey === conv.key) {
+        renderBuyerOrdersPanel();
+      }
+      return fetched;
+    }
+
+    function toggleBuyerOrdersPanel(forceVal = null) {
+      state.buyerOrdersOpen = typeof forceVal === 'boolean' ? forceVal : !state.buyerOrdersOpen;
+      renderBuyerOrdersPanel();
+    }
+
+    function refreshActiveBuyerOrders() {
+      const conv = state.conversations.find((c) => c.key === state.selectedKey);
+      const acc = conv ? state.accounts.find((a) => a.code === conv.storeCode) : null;
+      if (conv && acc) fetchBuyerOrdersForChat(acc, conv, true);
+    }
+
+    function renderBuyerOrdersPanel() {
+      const panel = document.getElementById('lmBuyerOrdersPanel');
+      const btn = document.getElementById('lmToggleBuyerOrdersBtn');
+      const body = document.getElementById('lmBuyerOrdersScroll');
+      const title = document.getElementById('lmCtxPanelTitle');
+      if (!panel || !btn || !body) return;
+
+      const isChatSelected = Boolean(state.tab === 'CHAT' && state.selectedKey);
+      btn.classList.toggle('show', isChatSelected);
+      btn.classList.toggle('active', isChatSelected && state.buyerOrdersOpen);
+      panel.classList.toggle('open', isChatSelected && state.buyerOrdersOpen);
+
+      if (!isChatSelected) return;
+
+      const conv = state.conversations.find((c) => c.key === state.selectedKey);
+      if (!conv) return;
+
+      const orders = getMergedOrdersForConv(conv);
+      const isLoading = state.buyerOrdersLoadingKey === conv.key;
+      btn.innerText = `📦 Pesanan (${orders.length})`;
+      if (title) title.innerText = `📦 Pesanan ${conv.buyerName} (${orders.length})`;
+
+      if (!orders.length) {
+        body.innerHTML = isLoading
+          ? '<div class="lm-empty" style="padding:24px 12px; font-size:12px;">⏳ Mencari riwayat pesanan pembeli...</div>'
+          : `<div class="lm-empty" style="padding:24px 12px; font-size:11.8px;">Belum ada pesanan ditemukan untuk <b>${esc(conv.buyerName)}</b> di ${esc(conv.storeLabel)}.<br><br><button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.refreshActiveBuyerOrders()">↻ Cari Ulang di Server</button></div>`;
+        return;
+      }
+
+      body.innerHTML = (isLoading ? '<div style="font-size:11px; color:#0284c7; font-weight:700; text-align:center;">⏳ Memperbarui pesanan...</div>' : '') +
+        orders.slice(0, 12).map((o) => {
+          const stLow = String(o.status || '').toLowerCase();
+          const stCls = stLow.includes('kirim') ? 'toship' : (stLow.includes('selesai') ? 'done' : ((stLow.includes('batal') || stLow.includes('kembali')) ? 'cancel' : ''));
+          const first = o.items?.[0];
+          const prodTxt = first ? `${first.sku && first.sku !== '-' ? `[${first.sku}] ` : ''}${first.name} (x${first.qty})${o.items.length > 1 ? ` +${o.items.length - 1}` : ''}` : '-';
+          return `
+            <div class="lm-ctx-card">
+              <div class="lm-ctx-card-top">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(o.orderId)}">${esc(o.orderId)}</span>
+                <span class="lm-tag status ${stCls}">${esc(o.status)}</span>
+              </div>
+              <div class="lm-ctx-item">${esc(prodTxt)}</div>
+              <div class="lm-ctx-meta">
+                <span>${esc(o.courier || '-')}</span>
+                <b style="color:#0f172a;">${esc(o.totalPrice)}</b>
+              </div>
+              <div class="lm-ctx-meta">
+                <span>Resi: <b>${esc(o.trackingNo || '-')}</b></span>
+                <span>${esc(formatShortTime(o.createTimeMs))}</span>
+              </div>
+              <div class="lm-ctx-actions">
+                <button type="button" class="lm-ctx-btn primary" onclick="LiteModeEngine.insertOrderInfoToChat('${esc(o.key)}')">💬 Kirim Info</button>
+                ${o.trackingNo && o.trackingNo !== '-' ? `<button type="button" class="lm-ctx-btn" onclick="writeTextToHostClipboard('${esc(o.trackingNo)}'); showToast('Resi disalin!');">📋 Resi</button>` : ''}
+                <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.openOrderFromChatContext('${esc(o.key)}')">🔍 Detail</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    function insertOrderInfoToChat(orderKey) {
+      const ord = state.orders.find((o) => o.key === orderKey);
+      const box = document.getElementById('lmReplyBox');
+      if (!ord || !box) return;
+      const resiPart = (ord.trackingNo && ord.trackingNo !== '-') ? ` dengan kurir ${ord.courier} (No. Resi: ${ord.trackingNo})` : ` (${ord.courier || 'kurir'})`;
+      const msg = `Halo Kak, untuk pesanan ${ord.orderId} saat ini berstatus *${ord.status}*${resiPart}. Mohon ditunggu ya Kak, terima kasih 🙏`;
+      box.value = box.value.trim() ? `${box.value.trim()}\n${msg}` : msg;
+      box.focus();
+      setSendHint(`Info pesanan ${ord.orderId} disisipkan — tekan Enter untuk kirim.`, false);
+    }
+
+    function openOrderFromChatContext(orderKey) {
+      const ord = state.orders.find((o) => o.key === orderKey);
+      if (!ord) return;
+      switchMainTab('ORDER');
+      setTimeout(() => selectItem(orderKey), 50);
+    }
+
+    // =========================================================================
+    // TAHAP 2D: TAB RETUR / PEMBATALAN (SHOPEE + TIKTOK/TOKOPEDIA PURE API)
+    // =========================================================================
+    function computeReturnDueMeta(ret) {
+      const dueMs = toMsTimestamp(ret.dueDateMs || 0);
+      if (!ret.needsAction) return { level: 'info', badge: '', banner: '' };
+      if (!dueMs) return { level: 'warn', badge: '⚠️ Perlu Aksi', banner: '⚠️ Pengajuan ini memerlukan respon / pengecekan penjual.' };
+      const diffMs = dueMs - Date.now();
+      const diffHrs = diffMs / 3600000;
+      const dlStr = formatFullDateTime(dueMs);
+      if (diffMs <= 0) return { level: 'urgent', badge: '🚨 JATUH TEMPO', banner: `🚨 Batas respon penjual sudah lewat (${dlStr})! Segera proses di Seller Centre.` };
+      if (diffHrs <= 12) return { level: 'urgent', badge: `⏰ ${Math.max(1, Math.round(diffHrs))}j`, banner: `🔥 URGENT: Batas respon penjual ${dlStr} (sisa ±${Math.max(1, Math.round(diffHrs))} jam).` };
+      if (diffHrs <= 48) return { level: 'warn', badge: `⏰ ${Math.ceil(diffHrs)}j`, banner: `⏳ Batas respon penjual: ${dlStr} (sisa ±${Math.ceil(diffHrs)} jam).` };
+      return { level: 'warn', badge: '⚠️ Perlu Aksi', banner: `📅 Batas respon penjual: ${dlStr}.` };
+    }
+
+    function normalizeShopeeReturnCase(acc, raw, fromOrderFallback = false) {
+      if (fromOrderFallback) {
+        const base = normalizeShopeeOrderCard(acc, raw);
+        const stLow = String(base.status || '').toLowerCase();
+        const isRet = stLow.includes('kembali') || stLow.includes('retur');
+        return {
+          key: `${acc.code}::RET::${base.orderId}`,
+          platform: 'SHOPEE',
+          storeCode: acc.code,
+          storeLabel: acc.label,
+          shopName: acc.shopName,
+          returnId: base.orderId,
+          orderId: base.orderId,
+          rawOrderId: base.rawOrderId,
+          caseType: isRet ? 'Pengembalian' : 'Pembatalan',
+          status: base.status,
+          needsAction: isRet,
+          buyerName: base.buyerName,
+          reason: String(raw.cancel_reason || raw.buyer_cancel_reason || raw.status_text || 'Pembatalan / Pengembalian'),
+          buyerNote: String(raw.remark || ''),
+          refundAmount: base.totalPrice,
+          returnCourier: base.courier,
+          returnTrackingNo: base.trackingNo,
+          createTimeMs: base.createTimeMs,
+          dueDateMs: 0,
+          evidenceImgs: [],
+          detailUrl: base.detailUrl || `https://seller.shopee.co.id/portal/sale/returnrefundcancel`,
+          items: base.items,
+          raw
+        };
+      }
+
+      const retId = String(raw.return_id || raw.entity_id || raw.id || raw.order_id || '');
+      const retSn = String(raw.return_sn || raw.case_sn || raw.order_sn || retId);
+      const orderSn = String(raw.order_sn || raw.order_id || retSn);
+      const orderId = String(raw.order_id || orderSn);
+      const caseTypeCode = Number(raw.case_type || raw.entity_type || 0);
+      const statusText = String(raw.status_text || raw.header_text || raw.return_status_text || raw.display_status || 'Dalam Proses');
+      const stLow = statusText.toLowerCase();
+      const caseType = caseTypeCode === 2 || /batal|cancel/i.test(stLow)
+        ? 'Pembatalan'
+        : (caseTypeCode === 3 || /gagal\s*kirim|failed\s*delivery/i.test(stLow) ? 'Pengiriman Gagal' : 'Pengembalian');
+
+      const itemsRaw = raw.items || raw.order_items || raw.product_items || [];
+      const items = itemsRaw.map((it) => ({
+        name: it.name || it.item_name || it.product?.name || 'Produk',
+        variation: it.model_name || it.variation || '',
+        sku: it.model_sku || it.item_sku || it.sku || '-',
+        qty: Number(it.amount || it.quantity || it.qty || 1),
+        price: formatShopeePriceSmart(it.item_price || it.price || it.refund_amount || ''),
+        img: resolveShopeeImgUrl(it.images?.[0] || it.image || it.item_image || '')
+      }));
+
+      const rawImgs = raw.images || raw.evidence_images || raw.buyer_images || raw.proof_images || [];
+      const evidenceImgs = (Array.isArray(rawImgs) ? rawImgs : []).map((x) => resolveShopeeImgUrl(typeof x === 'string' ? x : (x?.url || x?.image || ''))).filter(Boolean);
+      const dueDateMs = toMsTimestamp(raw.due_date || raw.seller_due_date || raw.countdown_time || raw.action_deadline || 0);
+      const needsAction = Boolean(
+        raw.need_seller_action || raw.is_seller_action_needed || dueDateMs > 0 ||
+        /perlu|tinjau|cek|respon|diskusi|bukti|setujui/i.test(statusText)
+      );
+
+      return {
+        key: `${acc.code}::RET::${retId || retSn}`,
+        platform: 'SHOPEE',
+        storeCode: acc.code,
+        storeLabel: acc.label,
+        shopName: acc.shopName,
+        returnId: retSn,
+        orderId: orderSn,
+        rawOrderId: orderId,
+        caseType,
+        status: statusText,
+        needsAction,
+        buyerName: String(raw.buyer_username || raw.buyer_name || raw.user?.username || '-'),
+        reason: String(raw.reason_text || raw.text_reason || raw.reason || raw.cancel_reason || '-'),
+        buyerNote: String(raw.buyer_remark || raw.text_reason_desc || raw.comment || ''),
+        refundAmount: formatShopeePriceSmart(raw.refund_amount ?? raw.amount_before_discount ?? raw.total_price ?? 0),
+        returnCourier: String(raw.return_shipping_carrier || raw.shipping_carrier || '-'),
+        returnTrackingNo: String(raw.return_tracking_number || raw.tracking_number || '-'),
+        createTimeMs: toMsTimestamp(raw.create_time || raw.ctime || raw.update_time || 0),
+        dueDateMs,
+        evidenceImgs,
+        detailUrl: raw.return_id ? `https://seller.shopee.co.id/portal/sale/return/${raw.return_id}` : `https://seller.shopee.co.id/portal/sale/returnrefundcancel`,
+        items,
+        raw
+      };
+    }
+
+    async function fetchShopeeReturns(acc) {
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        const sc = map.SPC_CDS || '';
+        const cs = map.csrftoken || '';
+        const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
+        const h = { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-shop-region': 'ID' };
+        if (cs) h['x-csrftoken'] = cs;
+
+        // Primary: Shopee Return/Refund/Cancel v4 API
+        try {
+          const r = await fetch('https://seller.shopee.co.id/api/v4/seller/return/return_list/get_exceptional_case_list?' + qs, {
+            method: 'POST', credentials: 'include', headers: h,
+            body: JSON.stringify({
+              language: 'id', is_reverse_sorting_order: false,
+              page_number: 1, page_size: 25, keyword: '',
+              pending_action: null, request_solution: null, forward_logistics_statuses: [],
+              reverse_logistics_statuses: [], return_reasons: [], create_time_range: {},
+              compensation_amount_option: null, seller_request_statuses: [],
+              validation_type_option: null, request_adjusted: null,
+              sorting_field: 1, key_action_due_time_range: {}, platform_type: 'sc',
+              case_tab: 0, flow_tab: 1, case_type: 0
+            })
+          });
+          const j = r.ok ? await r.json().catch(() => null) : null;
+          const list = j?.data?.exceptional_case_list || j?.data?.return_list || j?.data?.list || [];
+          if (r.ok && Array.isArray(list) && list.length > 0) {
+            return { ok: true, mode: 'return_v4', list, cookies: map };
+          }
+        } catch (_) {}
+
+        // Fallback: Tab Pengembalian / Pembatalan di search_order_list_index (tab 500)
+        try {
+          const r1 = await fetch('https://seller.shopee.co.id/api/v3/order/search_order_list_index?' + qs, {
+            method: 'POST', credentials: 'include', headers: h,
+            body: JSON.stringify({
+              order_list_tab: 500, entity_type: 1,
+              filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
+              pagination: { from_page_number: 1, page_number: 1, page_size: 20 },
+              sort: { sort_type: 3, ascending: false }
+            })
+          });
+          const j1 = r1.ok ? await r1.json().catch(() => null) : null;
+          const rawIdx = j1?.data?.index_list || j1?.data?.order_list || j1?.data?.list || [];
+          const ids = rawIdx.map((x) => (typeof x === 'object' ? (x.order_id || x.id) : x)).filter(Boolean).slice(0, 20);
+          if (!ids.length) return { ok: true, mode: 'order_fb', list: [], cookies: map };
+          const r2 = await fetch('https://seller.shopee.co.id/api/v3/order/get_simple_order_card_list?' + qs, {
+            method: 'POST', credentials: 'include', headers: h,
+            body: JSON.stringify({ order_ids: ids })
+          });
+          const j2 = r2.ok ? await r2.json().catch(() => null) : null;
+          const cards = j2?.data?.list || j2?.data?.order_list || j2?.data?.orders || j2?.data?.order_cards || [];
+          return { ok: true, mode: 'order_fb', list: cards, cookies: map };
+        } catch (e) {
+          return { ok: false, error: String(e), cookies: map };
+        }
+      })()`;
+
+      const eph = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, ephJs, 8500);
+      if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
+      if (eph && eph.ok && Array.isArray(eph.list)) {
+        return eph.list.map((raw) => normalizeShopeeReturnCase(acc, raw, eph.mode === 'order_fb'));
+      }
+      throw new Error(eph?.error || 'Belum ada sesi aktif Retur Shopee');
+    }
+
+    function normalizeTikTokReturnCase(acc, raw, fromOrderFallback = false) {
+      if (fromOrderFallback) {
+        const base = normalizeTikTokOrder(acc, raw);
+        return {
+          key: `${acc.code}::RET::${base.orderId}`,
+          platform: 'TIKTOK',
+          storeCode: acc.code,
+          storeLabel: acc.label,
+          shopName: acc.shopName,
+          returnId: base.orderId,
+          orderId: base.orderId,
+          rawOrderId: base.orderId,
+          caseType: 'Pembatalan',
+          status: base.status,
+          needsAction: false,
+          buyerName: base.buyerName,
+          reason: String(raw.cancel_reason || raw.order_status_module?.[0]?.cancel_reason || 'Pesanan Dibatalkan / Retur'),
+          buyerNote: base.remark || '',
+          refundAmount: base.totalPrice,
+          returnCourier: base.courier,
+          returnTrackingNo: base.trackingNo,
+          createTimeMs: base.createTimeMs,
+          dueDateMs: 0,
+          evidenceImgs: [],
+          detailUrl: base.detailUrl || 'https://seller-id.tokopedia.com/order/return',
+          items: base.items,
+          raw
+        };
+      }
+
+      const retId = String(raw.reverse_order_id || raw.return_id || raw.id || raw.main_order_id || '');
+      const orderId = String(raw.main_order_id || raw.order_id || retId);
+      const revType = String(raw.reverse_type_desc || raw.reverse_type || '');
+      const statusText = String(raw.reverse_status_desc || raw.status_desc || raw.reverse_status_text || 'Dalam Proses');
+      const caseType = /cancel|batal/i.test(revType + ' ' + statusText) ? 'Pembatalan' : 'Pengembalian';
+      const itemsRaw = raw.return_record_list || raw.sku_list || raw.reverse_record_list || raw.sku_module || [];
+      const items = (Array.isArray(itemsRaw) ? itemsRaw : []).map((sk) => ({
+        name: sk.product_name || sk.name || 'Produk',
+        variation: sk.sku_name || '',
+        sku: sk.seller_sku_name || sk.seller_sku || sk.sku_name || '-',
+        qty: Number(sk.return_quantity || sk.quantity || 1),
+        price: sk.refund_amount?.format_price || sk.sale_price?.format_price || '',
+        img: sk.sku_image?.url_list?.[0] || sk.product_image?.url_list?.[0] || sk.image_url || ''
+      }));
+      const rawEv = raw.evidence_images || raw.buyer_images || raw.images || [];
+      const evidenceImgs = (Array.isArray(rawEv) ? rawEv : []).map((x) => (typeof x === 'string' ? x : (x?.url_list?.[0] || x?.url || ''))).filter(Boolean);
+      const dueDateMs = toMsTimestamp(raw.seller_response_deadline || raw.due_time || raw.auto_approve_time || 0);
+      const needsAction = Boolean(dueDateMs > 0 || /menunggu|perlu|pending|review|respond/i.test(statusText));
+
+      return {
+        key: `${acc.code}::RET::${retId}`,
+        platform: 'TIKTOK',
+        storeCode: acc.code,
+        storeLabel: acc.label,
+        shopName: acc.shopName,
+        returnId: retId,
+        orderId,
+        rawOrderId: orderId,
+        caseType,
+        status: statusText,
+        needsAction,
+        buyerName: String(raw.buyer_nickname || raw.buyer_info?.buyer_nickname || '-'),
+        reason: String(raw.return_reason_text || raw.reason_text || raw.reason || '-'),
+        buyerNote: String(raw.buyer_comment || raw.buyer_remark || ''),
+        refundAmount: raw.refund_total?.format_price || raw.refund_amount?.format_price || formatRp(parseRpNumberSmart(raw.refund_amount || 0)),
+        returnCourier: String(raw.return_shipping_provider_name || raw.shipping_provider_name || '-'),
+        returnTrackingNo: String(raw.return_tracking_id || raw.tracking_no || '-'),
+        createTimeMs: toMsTimestamp(raw.create_time || raw.reverse_request_time || 0),
+        dueDateMs,
+        evidenceImgs,
+        detailUrl: `https://seller-id.tokopedia.com/order/return`,
+        items,
+        raw
+      };
+    }
+
+    async function fetchTikTokReturns(acc) {
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        const sid = map.oec_seller_id_unified_seller_env || map.oec_seller_id || ${JSON.stringify(acc.tiktokAuth?.sellerId || '')};
+        const q = 'aid=4068&locale=id-ID&oec_seller_id=' + encodeURIComponent(sid) + '&seller_id=' + encodeURIComponent(sid);
+        const h = { 'Content-Type': 'application/json', 'x-tt-oec-region': 'ID', 'Accept': 'application/json' };
+
+        const revEndpoints = [
+          { url: 'https://seller-id.tokopedia.com/api/fulfillment/reverse/list?' + q, body: { offset: 0, size: 20, sort_type: 1 } },
+          { url: 'https://seller-id.tokopedia.com/api/reverse/order/list?' + q, body: { offset: 0, count: 20 } }
+        ];
+        for (const ep of revEndpoints) {
+          try {
+            const r = await fetch(ep.url, { method: 'POST', credentials: 'include', headers: h, body: JSON.stringify(ep.body) });
+            const j = r.ok ? await r.json().catch(() => null) : null;
+            const arr = j?.data?.reverse_orders || j?.data?.return_orders || j?.data?.list || [];
+            if (r.ok && Array.isArray(arr) && arr.length > 0) {
+              return { ok: true, mode: 'reverse', list: arr, cookies: map };
+            }
+          } catch (_) {}
+        }
+
+        // Fallback: tab 5 (Dibatalkan / Retur) dari order/list
+        try {
+          const r = await fetch('https://seller-id.tokopedia.com/api/fulfillment/order/list?' + q, {
+            method: 'POST', credentials: 'include', headers: h,
+            body: JSON.stringify({
+              search_condition: { condition_list: { search_tab: { value: ['5'] } } },
+              sort_info: '6', count: 20, offset: 0, pagination_type: 0
+            })
+          });
+          const j = r.ok ? await r.json().catch(() => null) : null;
+          return { ok: r.ok, mode: 'order_fb', list: j?.data?.main_orders || j?.data?.orders || [], cookies: map };
+        } catch (e) {
+          return { ok: false, error: String(e), cookies: map };
+        }
+      })()`;
+
+      const eph = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, ephJs, 8500);
+      if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
+      if (eph && eph.ok && Array.isArray(eph.list)) {
+        return eph.list.map((raw) => normalizeTikTokReturnCase(acc, raw, eph.mode === 'order_fb'));
+      }
+      throw new Error(eph?.error || 'Belum ada sesi aktif Retur TikTok/Tokopedia');
+    }
+
+    function openBuyerChatFromReturn(retKey) {
+      const ret = state.returns.find((r) => r.key === retKey);
+      if (!ret) return;
+      const bLow = String(ret.buyerName || '').trim().toLowerCase();
+      const match = state.conversations.find((c) => c.storeCode === ret.storeCode && String(c.buyerName || '').trim().toLowerCase() === bLow)
+        || state.conversations.find((c) => c.storeCode === ret.storeCode && bLow && String(c.buyerName || '').toLowerCase().includes(bLow));
+      switchMainTab('CHAT');
+      if (match) {
+        setTimeout(() => selectItem(match.key), 50);
+      } else {
+        const sInp = document.getElementById('lmSearchInput');
+        if (sInp) { sInp.value = ret.buyerName; renderList(true); }
+        showToast(`Mencari chat "${ret.buyerName}" di daftar chat...`);
+      }
     }
 
     function parseShopeeAmountNum(val) {
@@ -24295,6 +25456,27 @@
     // =========================================================================
     // C. REALTIME PER-ACCOUNT SYNC ENGINE + UI RENDERING (ZERO-FLICKER DIRTY CHECK)
     // =========================================================================
+    function sortLiteConversations(list) {
+      const mode = state.chatSort === 'STORE' ? 'STORE' : 'TIME';
+      return [...list].sort((a, b) => {
+        // Prioritas #1 MUTLAK: Chat Belum Dibaca SELALU paling atas
+        const ua = a.unreadCount > 0 ? 1 : 0;
+        const ub = b.unreadCount > 0 ? 1 : 0;
+        if (ub !== ua) return ub - ua;
+
+        if (mode === 'STORE') {
+          const sa = String(a.storeLabel || a.storeCode || '');
+          const sb = String(b.storeLabel || b.storeCode || '');
+          const cmp = sa.localeCompare(sb, 'id', { sensitivity: 'base' });
+          if (cmp !== 0) return cmp;
+          return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+        }
+
+        // Mode TIME: Waktu terbaru paling atas (di dalam grup Unread maupun grup Sudah Dibaca)
+        return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+      });
+    }
+
     function rebuildMergedConversations() {
       const merged = [];
       state.accounts.forEach((acc) => {
@@ -24302,11 +25484,9 @@
           acc.conversations.forEach((c) => merged.push(c));
         }
       });
-      merged.sort((a, b) => {
-        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-        if ((a.unreadCount > 0) !== (b.unreadCount > 0)) return a.unreadCount > 0 ? -1 : 1;
-        return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
-      });
+      const sorted = sortLiteConversations(merged);
+      merged.length = 0;
+      sorted.forEach((c) => merged.push(c));
 
       const unreadSig = merged.filter((c) => c.unreadCount > 0).map((c) => `${c.key}:${c.unreadCount}:${c.lastTimeMs}`).join('|');
       if (state.lastUnreadSig && unreadSig && unreadSig !== state.lastUnreadSig) {
@@ -24427,6 +25607,11 @@
     }
 
     function updateStatusFilterOptions() {
+      const sortSel = document.getElementById('lmChatSortSelect');
+      if (sortSel) {
+        sortSel.style.display = state.tab === 'CHAT' ? '' : 'none';
+        sortSel.value = state.chatSort === 'STORE' ? 'STORE' : 'TIME';
+      }
       const sel = document.getElementById('lmStatusFilter');
       if (!sel) return;
       if (state.tab === 'CHAT') {
@@ -24435,7 +25620,7 @@
           <option value="UNREAD">Belum Dibaca</option>
           <option value="PINNED">Disematkan (Pin)</option>
         `;
-      } else {
+      } else if (state.tab === 'ORDER') {
         sel.innerHTML = `
           <option value="ALL">Semua Status</option>
           <option value="URGENT_INSTANT">⚡ Urgent / Instant / Same Day</option>
@@ -24445,6 +25630,14 @@
           <option value="Selesai">Selesai</option>
           <option value="Dibatalkan">Dibatalkan / Retur</option>
         `;
+      } else {
+        sel.innerHTML = `
+          <option value="ALL">Semua Pengajuan</option>
+          <option value="NEED_ACTION">⚠️ Perlu Tindakan Penjual</option>
+          <option value="Pengembalian">Pengembalian Barang/Dana</option>
+          <option value="Pembatalan">Pembatalan</option>
+          <option value="Pengiriman Gagal">Pengiriman Gagal</option>
+        `;
       }
     }
 
@@ -24453,15 +25646,25 @@
       if (state.tab === 'ORDER') syncOrdersNow(true);
     }
 
+    function onChatSortChange() {
+      const sel = document.getElementById('lmChatSortSelect');
+      state.chatSort = (sel && sel.value === 'STORE') ? 'STORE' : 'TIME';
+      try { localStorage.setItem('CODESHOP_LITE_CHAT_SORT_V1', state.chatSort); } catch (_) {}
+      rebuildMergedConversations();
+      renderList(true);
+    }
+
     function updateNoticeBar() {
       const el = document.getElementById('lmNoticeBar');
       if (!el) return;
-      const field = state.tab === 'ORDER' ? 'orderStatus' : 'status';
+      const field = state.tab === 'ORDER' ? 'orderStatus' : (state.tab === 'RETURN' ? 'returnStatus' : 'status');
       const failed = state.accounts.filter((a) => a[field] === 'error');
       const okCnt = state.accounts.filter((a) => a[field] === 'ok').length;
-      if ((state.syncing || state.orderSyncing) && okCnt === 0) {
+      const isBusy = state.tab === 'ORDER' ? state.orderSyncing : (state.tab === 'RETURN' ? state.returnSyncing : state.syncing);
+      if (isBusy && okCnt === 0) {
         el.classList.add('show');
-        el.innerText = `⏳ Mengambil data ${state.tab === 'ORDER' ? 'Pesanan' : 'Chat'} untuk ${state.accounts.length} lapak...`;
+        const lbl = state.tab === 'ORDER' ? 'Pesanan' : (state.tab === 'RETURN' ? 'Retur/Pembatalan' : 'Chat');
+        el.innerText = `⏳ Mengambil data ${lbl} untuk ${state.accounts.length} lapak...`;
         return;
       }
       if (failed.length > 0) {
@@ -24478,7 +25681,7 @@
       const wvCount = document.querySelectorAll('webview').length;
       const txtEl = document.getElementById('lmRamStatTxt');
       if (txtEl) {
-        const field = state.tab === 'ORDER' ? 'orderStatus' : 'status';
+        const field = state.tab === 'ORDER' ? 'orderStatus' : (state.tab === 'RETURN' ? 'returnStatus' : 'status');
         const okCnt = state.accounts.filter((a) => a[field] === 'ok').length;
         const wsCnt = state.accounts.filter((a) => a.wsConnected).length;
         txtEl.innerText = `${wvCount} Webview • ${okCnt}/${state.accounts.length} Online${wsCnt > 0 ? ' • WS Live' : ' • Realtime'}`;
@@ -24494,6 +25697,13 @@
         op.innerText = String(state.orders.length);
         op.classList.toggle('show', state.orders.length > 0);
       }
+      const rp = document.getElementById('lmReturnCountPill');
+      if (rp) {
+        const needAct = state.returns.filter((r) => r.needsAction).length;
+        const val = needAct > 0 ? needAct : state.returns.length;
+        rp.innerText = String(val);
+        rp.classList.toggle('show', val > 0);
+      }
     }
 
     function getFilteredList() {
@@ -24503,7 +25713,7 @@
       const fl = document.getElementById('lmStatusFilter')?.value || 'ALL';
 
       if (state.tab === 'CHAT') {
-        return state.conversations.filter((c) => {
+        const filtered = state.conversations.filter((c) => {
           if (pf !== 'ALL' && c.platform !== pf) return false;
           if (st !== 'ALL' && c.storeCode !== st) return false;
           if (fl === 'UNREAD' && !(c.unreadCount > 0)) return false;
@@ -24514,20 +25724,36 @@
           }
           return true;
         });
+        return sortLiteConversations(filtered);
       }
 
-      return state.orders.filter((o) => {
-        if (pf !== 'ALL' && o.platform !== pf) return false;
-        if (st !== 'ALL' && o.storeCode !== st) return false;
-        if (fl === 'URGENT_INSTANT') {
-          const sla = computeSlaMeta(o, state.orderDetailCache.get(o.key));
-          if (!sla.isInstant && !sla.isSameDay && sla.level !== 'urgent') return false;
-        } else if (fl !== 'ALL' && !String(o.status || '').toLowerCase().includes(fl.toLowerCase())) {
-          return false;
-        }
+      if (state.tab === 'ORDER') {
+        return state.orders.filter((o) => {
+          if (pf !== 'ALL' && o.platform !== pf) return false;
+          if (st !== 'ALL' && o.storeCode !== st) return false;
+          if (fl === 'URGENT_INSTANT') {
+            const sla = computeSlaMeta(o, state.orderDetailCache.get(o.key));
+            if (!sla.isInstant && !sla.isSameDay && sla.level !== 'urgent') return false;
+          } else if (fl !== 'ALL' && !String(o.status || '').toLowerCase().includes(fl.toLowerCase())) {
+            return false;
+          }
+          if (q) {
+            const skuStr = (o.items || []).map((i) => `${i.name} ${i.sku}`).join(' ');
+            const hay = `${o.orderId} ${o.buyerName} ${o.courier} ${o.trackingNo} ${o.storeCode} ${o.storeLabel} ${skuStr}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      return state.returns.filter((r) => {
+        if (pf !== 'ALL' && r.platform !== pf) return false;
+        if (st !== 'ALL' && r.storeCode !== st) return false;
+        if (fl === 'NEED_ACTION' && !r.needsAction) return false;
+        else if (fl !== 'ALL' && fl !== 'NEED_ACTION' && !String(r.caseType || '').toLowerCase().includes(fl.toLowerCase())) return false;
         if (q) {
-          const skuStr = (o.items || []).map((i) => `${i.name} ${i.sku}`).join(' ');
-          const hay = `${o.orderId} ${o.buyerName} ${o.courier} ${o.trackingNo} ${o.storeCode} ${o.storeLabel} ${skuStr}`.toLowerCase();
+          const skuStr = (r.items || []).map((i) => `${i.name} ${i.sku}`).join(' ');
+          const hay = `${r.returnId} ${r.orderId} ${r.buyerName} ${r.reason} ${r.status} ${r.returnTrackingNo} ${r.storeCode} ${r.storeLabel} ${skuStr}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -24544,33 +25770,54 @@
         if (state.tab === 'CHAT') {
           const unr = items.filter((c) => c.unreadCount > 0).length;
           cntEl.innerText = `${items.length} chat • ${unr} unread`;
-        } else {
+        } else if (state.tab === 'ORDER') {
           cntEl.innerText = `${items.length} pesanan`;
+        } else {
+          const na = items.filter((r) => r.needsAction).length;
+          cntEl.innerText = `${items.length} kasus • ${na} perlu aksi`;
         }
       }
 
-      const sig = state.tab + '|' + state.selectedKey + '|' + items.map((x) =>
+      const sig = state.tab + '|' + state.chatSort + '|' + state.selectedKey + '|' + items.map((x) =>
         state.tab === 'CHAT'
           ? `${x.key}:${x.unreadCount}:${x.lastTimeMs}:${x.buyerName}:${x.buyerAvatar}:${x.preview}`
-          : `${x.key}:${x.status}:${x.totalPrice}`
+          : (state.tab === 'ORDER' ? `${x.key}:${x.status}:${x.totalPrice}` : `${x.key}:${x.status}:${x.refundAmount}:${x.dueDateMs}`)
       ).join('~');
       if (!force && sig === state.lastListRenderSig) return;
       state.lastListRenderSig = sig;
 
       if (!items.length) {
-        box.innerHTML = `<div class="lm-empty">${(state.syncing || state.orderSyncing) ? '⏳ Mengambil data Pure API...' : (state.tab === 'CHAT' ? 'Belum ada percakapan cocok dengan filter.' : 'Belum ada pesanan pada tab/filter ini.')}</div>`;
+        const busyNow = state.tab === 'ORDER' ? state.orderSyncing : (state.tab === 'RETURN' ? state.returnSyncing : state.syncing);
+        box.innerHTML = `<div class="lm-empty">${busyNow ? '⏳ Mengambil data Pure API...' : (state.tab === 'CHAT' ? 'Belum ada percakapan cocok dengan filter.' : (state.tab === 'ORDER' ? 'Belum ada pesanan pada tab/filter ini.' : 'Belum ada pengajuan retur/pembatalan pada filter ini.'))}</div>`;
         return;
       }
 
       const prevScrollTop = box.scrollTop;
       if (state.tab === 'CHAT') {
+        const grpCounts = new Map();
+        if (state.chatSort === 'STORE') {
+          items.forEach((c) => {
+            const gk = `${c.unreadCount > 0 ? 'U' : 'R'}::${c.storeCode}`;
+            grpCounts.set(gk, (grpCounts.get(gk) || 0) + 1);
+          });
+        }
+        let lastGrp = '';
         box.innerHTML = items.map((c) => {
           const sel = state.selectedKey === c.key;
           const unr = c.unreadCount > 0;
           const stColor = getStoreColor(c.storeCode);
-          return `<div class="lm-chat-row ${unr ? 'unread' : ''} ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(c.key)}')">${renderAvatarHtml(c.buyerName, c.buyerAvatar, c.storeCode, false)}<div class="lm-chat-body"><div class="lm-chat-r1"><div class="lm-chat-namewrap"><img class="uc-plat-icon" src="${getPlatformLogo(c.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(getStoreDisplayCode(c.storeCode))}</span>${c.pinned ? '<span class="lm-tag pinned">PIN</span>' : ''}<span class="lm-chat-name">${esc(c.buyerName)}</span></div><span class="lm-chat-time">${esc(formatShortTime(c.lastTimeMs))}</span></div><div class="lm-chat-r2"><span class="lm-chat-preview">${esc(c.preview || '-')}</span>${unr ? `<span class="lm-tag unread">${c.unreadCount}</span>` : ''}</div></div></div>`;
+          let hdrHtml = '';
+          if (state.chatSort === 'STORE') {
+            const gk = `${unr ? 'U' : 'R'}::${c.storeCode}`;
+            if (gk !== lastGrp) {
+              lastGrp = gk;
+              const gCnt = grpCounts.get(gk) || 0;
+              hdrHtml = `<div class="lm-group-hdr ${unr ? 'unread' : ''}"><span class="lm-group-hdr-left"><img class="uc-plat-icon" style="margin:0;width:13px;height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${unr ? '🔴 BELUM DIBACA • ' : ''}${esc(c.storeLabel)}</span></span><span>${gCnt} chat</span></div>`;
+            }
+          }
+          return `${hdrHtml}<div class="lm-chat-row ${unr ? 'unread' : ''} ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(c.key)}')">${renderAvatarHtml(c.buyerName, c.buyerAvatar, c.storeCode, false)}<div class="lm-chat-body"><div class="lm-chat-r1"><div class="lm-chat-namewrap"><img class="uc-plat-icon" src="${getPlatformLogo(c.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(getStoreDisplayCode(c.storeCode))}</span>${c.pinned ? '<span class="lm-tag pinned">PIN</span>' : ''}<span class="lm-chat-name">${esc(c.buyerName)}</span></div><span class="lm-chat-time">${esc(formatShortTime(c.lastTimeMs))}</span></div><div class="lm-chat-r2"><span class="lm-chat-preview">${esc(c.preview || '-')}</span>${unr ? `<span class="lm-tag unread">${c.unreadCount}</span>` : ''}</div></div></div>`;
         }).join('');
-      } else {
+      } else if (state.tab === 'ORDER') {
         box.innerHTML = items.map((o) => {
           const sel = state.selectedKey === o.key;
           const stColor = getStoreColor(o.storeCode);
@@ -24592,6 +25839,21 @@
             : (o.buyerName || '-');
           return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(o.storeCode)}" alt=""><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(o.orderId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${esc(o.buyerName)} • ${esc(o.courier)}</div>${badges.length ? `<div class="lm-ord-badges">${badges.join('')}</div>` : ''}</div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;"><span class="lm-tag store" style="background:${stColor};">${esc(o.storeLabel)}</span><span class="lm-tag status ${stCls}">${esc(o.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div></div></div>`;
         }).join('');
+      } else {
+        box.innerHTML = items.map((r) => {
+          const sel = state.selectedKey === r.key;
+          const stColor = getStoreColor(r.storeCode);
+          const due = computeReturnDueMeta(r);
+          const caseCls = r.caseType === 'Pembatalan' ? 'case-cancel' : (r.caseType === 'Pengiriman Gagal' ? 'case-fail' : 'case-ret');
+          const firstItem = r.items?.[0];
+          const prodLine = firstItem
+            ? `${firstItem.sku && firstItem.sku !== '-' ? `[${firstItem.sku}] ` : ''}${firstItem.name} (x${firstItem.qty})${r.items.length > 1 ? ` +${r.items.length - 1}` : ''}`
+            : r.reason;
+          const badges = [`<span class="lm-tag ${caseCls}">${esc(r.caseType)}</span>`];
+          if (due.badge) badges.push(`<span class="lm-tag ${due.level === 'urgent' ? 'sla-red' : 'sla-amber'}">${esc(due.badge)}</span>`);
+          if (r.evidenceImgs?.length) badges.push(`<span class="lm-tag remark">📷 ${r.evidenceImgs.length} foto</span>`);
+          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(r.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(r.storeCode)}" alt=""><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.returnId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.buyerName)} • ${esc(r.reason)}</div><div class="lm-ord-badges">${badges.join('')}</div></div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;"><span class="lm-tag store" style="background:${stColor};">${esc(r.storeLabel)}</span><span class="lm-tag status ${r.needsAction ? 'toship' : 'cancel'}">${esc(r.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#b91c1c; white-space:nowrap;">${esc(r.refundAmount)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(r.createTimeMs))}</div></div></div>`;
+        }).join('');
       }
       box.scrollTop = prevScrollTop;
     }
@@ -24608,14 +25870,16 @@
       const wasNearBottom = (contentEl.scrollHeight - contentEl.scrollTop - contentEl.clientHeight) < 85;
       const prevTop = contentEl.scrollTop;
 
+      renderBuyerOrdersPanel();
+
       if (!state.selectedKey) {
         state.lastRoomRenderSig = '';
         if (avEl) avEl.style.display = 'none';
-        if (titleEl) titleEl.innerText = 'Pilih percakapan atau pesanan di sebelah kiri';
+        if (titleEl) titleEl.innerText = 'Pilih percakapan, pesanan, atau retur di sebelah kiri';
         if (metaEl) metaEl.innerText = '';
         if (reloadBtn) reloadBtn.style.display = 'none';
         if (footerEl) footerEl.style.display = 'none';
-        contentEl.innerHTML = '<div class="lm-empty">⚡ <b>Mode Lite Realtime (Pure API • 0 Webview)</b> aktif.<br>Pilih percakapan atau pesanan di daftar kiri.<br><br>Chat masuk muncul instan via <b>WebSocket Push + Delta Sync 1 detik</b>.<br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>';
+        contentEl.innerHTML = '<div class="lm-empty">⚡ <b>Mode Lite Pro (Pure API • 0 Webview)</b> aktif.<br>Pilih percakapan, pesanan, atau pengajuan retur di daftar kiri.<br><br>Chat masuk instan via <b>WebSocket Push + Delta Sync 1 detik</b>.<br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>';
         return;
       }
 
@@ -24639,6 +25903,7 @@
         if (metaEl) metaEl.innerText = `${conv.shopName} • Room #${conv.conversationId}`;
         if (reloadBtn) reloadBtn.style.display = 'inline-block';
         if (footerEl) footerEl.style.display = 'flex';
+        renderQuickReplyStrip();
 
         if (state.roomLoading && !state.roomMessages.length) {
           contentEl.innerHTML = '<div class="lm-empty">⏳ Memuat riwayat pesan Pure API...</div>';
@@ -24725,7 +25990,7 @@
         } else {
           contentEl.scrollTop = prevTop;
         }
-      } else {
+      } else if (state.tab === 'ORDER') {
         const ord = state.orders.find((o) => o.key === state.selectedKey);
         if (!ord) {
           state.selectedKey = '';
@@ -24870,6 +26135,86 @@
             ${timelineHtml}
           </div>
         `;
+      } else {
+        const ret = state.returns.find((r) => r.key === state.selectedKey);
+        if (!ret) {
+          state.selectedKey = '';
+          renderRightDetail(false);
+          return;
+        }
+        const stColor = getStoreColor(ret.storeCode);
+        const due = computeReturnDueMeta(ret);
+        const caseCls = ret.caseType === 'Pembatalan' ? 'case-cancel' : (ret.caseType === 'Pengiriman Gagal' ? 'case-fail' : 'case-ret');
+        if (avEl) avEl.style.display = 'none';
+        if (titleEl) {
+          titleEl.innerHTML = `${esc(ret.caseType)} ${esc(ret.returnId)} <img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(ret.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(ret.storeLabel)}</span>`;
+        }
+        if (metaEl) metaEl.innerText = `${ret.status} • ${ret.shopName}`;
+        if (reloadBtn) reloadBtn.style.display = 'inline-block';
+        if (footerEl) footerEl.style.display = 'none';
+
+        const dueBannerHtml = due.banner ? `<div class="lm-sla-banner ${due.level}"><span>${esc(due.banner)}</span></div>` : '';
+        const evidenceHtml = (ret.evidenceImgs && ret.evidenceImgs.length)
+          ? `<div class="lm-evidence-grid">${ret.evidenceImgs.map((u) => `<img class="lm-evidence-img" src="${esc(u)}" alt="Bukti" onclick="openImgZoomLightbox(this.src)" onerror="this.style.display='none'">`).join('')}</div>`
+          : `<div style="font-size:11.6px; color:#94a3b8; margin-top:6px;">Tidak ada foto bukti yang dilampirkan pembeli.</div>`;
+
+        const itemsHtml = (ret.items || []).map((it) => `
+          <div class="lm-ord-item">
+            ${it.img ? `<img class="lm-ord-img" src="${esc(it.img)}" alt="" onclick="openImgZoomLightbox(this.src)" onerror="this.style.display='none'">` : '<div class="lm-ord-img"></div>'}
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; color:#0f172a; line-height:1.35;">${esc(it.name)}</div>
+              ${it.variation ? `<div style="font-size:11.3px; color:#475569; margin-top:2px;">Variasi: <b>${esc(it.variation)}</b></div>` : ''}
+              <div style="font-size:11.4px; color:#64748b; margin-top:2px;">SKU: <b>${esc(it.sku)}</b></div>
+              ${renderAccurateStockStripHtml(it.sku, it.name, Number(it.qty || 1), ret.storeCode, ret.shopName)}
+            </div>
+            <div style="text-align:right; white-space:nowrap;">
+              <div style="font-weight:800; color:#0f172a;">x${esc(it.qty)}</div>
+              ${it.price && it.price !== '-' ? `<div style="font-size:11.5px; color:#64748b;">${esc(it.price)}</div>` : ''}
+            </div>
+          </div>
+        `).join('') || '<div style="color:#94a3b8;">Detail produk tidak tersedia.</div>';
+
+        contentEl.innerHTML = `
+          ${dueBannerHtml}
+          <div class="lm-ord-actions-bar">
+            <button type="button" class="lm-btn-copy-sales" onclick="LiteModeEngine.openBuyerChatFromReturn('${esc(ret.key)}')">💬 Chat Pembeli</button>
+            <button type="button" class="lm-btn-secondary" onclick="writeTextToHostClipboard('${esc(ret.returnId)}'); showToast('No. Pengajuan disalin!');">📋 Salin No. Pengajuan</button>
+            <button type="button" class="lm-btn-secondary" onclick="writeTextToHostClipboard('${esc(ret.orderId)}'); showToast('No. Pesanan disalin!');">📋 Salin No. Pesanan</button>
+            ${ret.detailUrl ? `<button type="button" class="lm-btn-secondary" onclick="LiteModeEngine.openExternalUrl('${esc(ret.detailUrl)}')">🔗 Proses di Browser ↗</button>` : ''}
+          </div>
+          <div class="lm-card">
+            <div class="lm-card-title">
+              <span>⚠️ Alasan &amp; Bukti Pembeli</span>
+              <span class="lm-tag ${caseCls}">${esc(ret.caseType)}</span>
+            </div>
+            <div class="lm-remark-box">
+              <div><b>Alasan:</b> ${esc(ret.reason || '-')}</div>
+              ${ret.buyerNote ? `<div style="margin-top:4px;"><b>Keterangan Pembeli:</b> ${esc(ret.buyerNote)}</div>` : ''}
+            </div>
+            ${evidenceHtml}
+          </div>
+          <div class="lm-card">
+            <div class="lm-card-title">
+              <span>📋 Info Pengajuan &amp; Logistik Balik</span>
+              <span class="lm-tag status ${ret.needsAction ? 'toship' : 'cancel'}">${esc(ret.status)}</span>
+            </div>
+            <div class="lm-kv-grid">
+              <div class="lm-kv-k">No. Pengajuan</div><div class="lm-kv-v">${esc(ret.returnId)}</div>
+              <div class="lm-kv-k">No. Pesanan</div><div class="lm-kv-v">${esc(ret.orderId)}</div>
+              <div class="lm-kv-k">Lapak / Toko</div><div class="lm-kv-v">${esc(ret.storeLabel)} (${esc(ret.shopName)})</div>
+              <div class="lm-kv-k">Pembeli</div><div class="lm-kv-v">${esc(ret.buyerName)}</div>
+              <div class="lm-kv-k">Dana Pengembalian</div><div class="lm-kv-v" style="color:#b91c1c; font-size:14px;">${esc(ret.refundAmount)}</div>
+              <div class="lm-kv-k">Waktu Pengajuan</div><div class="lm-kv-v">${esc(formatFullDateTime(ret.createTimeMs))}</div>
+              ${ret.dueDateMs ? `<div class="lm-kv-k">Batas Respon</div><div class="lm-kv-v" style="color:#dc2626;">${esc(formatFullDateTime(ret.dueDateMs))}</div>` : ''}
+              <div class="lm-kv-k">Kurir Balik</div><div class="lm-kv-v">${esc(ret.returnCourier || '-')}</div>
+              <div class="lm-kv-k">No. Resi Balik</div><div class="lm-kv-v">${esc(ret.returnTrackingNo || '-')}${ret.returnTrackingNo && ret.returnTrackingNo !== '-' ? ` <button type="button" class="lm-btn-secondary" style="height:22px; padding:0 8px; font-size:11px; margin-left:6px;" onclick="writeTextToHostClipboard('${esc(ret.returnTrackingNo)}'); showToast('Resi balik disalin!');">Salin</button>` : ''}</div>
+            </div>
+          </div>
+          <div class="lm-card">
+            <div class="lm-card-title"><span>📦 Produk Diajukan (${(ret.items || []).length} item)</span></div>
+            ${itemsHtml}
+          </div>
+        `;
       }
     }
 
@@ -24884,6 +26229,11 @@
         loadOrderDetailPro(key, false);
         return;
       }
+      if (state.tab === 'RETURN') {
+        renderRightDetail(false);
+        return;
+      }
+      clearPendingImage();
       const conv = state.conversations.find((c) => c.key === key);
       if (!conv) return;
       const acc = state.accounts.find((a) => a.code === conv.storeCode);
@@ -24892,6 +26242,8 @@
       state.roomLoading = true;
       state.roomMessages = [];
       renderRightDetail(false);
+      // Tarik pesanan aktif pembeli di background (non-blocking)
+      fetchBuyerOrdersForChat(acc, conv, false).catch(() => {});
 
       try {
         const msgs = conv.platform === 'SHOPEE'
@@ -25101,12 +26453,14 @@
     async function reloadSelectedDetail() {
       if (!state.selectedKey) return;
       if (state.tab === 'CHAT') await selectItem(state.selectedKey);
-      else await loadOrderDetailPro(state.selectedKey, true);
+      else if (state.tab === 'ORDER') await loadOrderDetailPro(state.selectedKey, true);
+      else await syncReturnsNow(true);
     }
 
     function clearReplyBox() {
       const box = document.getElementById('lmReplyBox');
       if (box) { box.value = ''; box.focus(); }
+      clearPendingImage();
       setSendHint('Pure API • Realtime Push + 1d Delta', false);
     }
 
@@ -25122,8 +26476,9 @@
       const box = document.getElementById('lmReplyBox');
       const btn = document.getElementById('lmSendBtn');
       const text = (box?.value || '').trim();
-      if (!text) {
-        setSendHint('Tulis pesan terlebih dahulu sebelum mengirim.', true);
+      const pendingImg = state.pendingImage ? { ...state.pendingImage } : null;
+      if (!text && !pendingImg) {
+        setSendHint('Tulis pesan atau pilih gambar terlebih dahulu.', true);
         box?.focus();
         return;
       }
@@ -25136,29 +26491,49 @@
       }
 
       state.sendingReply = true;
-      if (btn) { btn.disabled = true; btn.innerText = '⏳ Mengirim...'; }
-      setSendHint(`⏳ Mengirim balasan ke ${conv.buyerName}...`, false);
+      if (btn) { btn.disabled = true; btn.innerText = pendingImg ? '⏳ Upload & Kirim...' : '⏳ Mengirim...'; }
+      setSendHint(pendingImg ? `⏳ Mengunggah gambar ke ${conv.buyerName}...` : `⏳ Mengirim balasan ke ${conv.buyerName}...`, false);
 
       try {
-        if (conv.platform === 'SHOPEE') await sendShopeeMessage(acc, conv, text);
-        else await sendTikTokMessage(acc, conv, text);
+        if (pendingImg) {
+          const imgRes = conv.platform === 'SHOPEE'
+            ? await sendShopeeImageMessage(acc, conv, pendingImg)
+            : await sendTikTokImageMessage(acc, conv, pendingImg);
+          clearPendingImage();
+          const imgLocalId = 'local_img_' + Date.now();
+          state.roomMessages.push({
+            id: imgLocalId, platform: conv.platform, role: 'SELLER',
+            senderName: acc.shopName, type: 'image',
+            content: { resolvedImg: imgRes?.url || pendingImg.dataUrl },
+            text: '', timeMs: Date.now()
+          });
+          state.lastRoomTopId = imgLocalId;
+          conv.preview = '🖼️ [Gambar]';
+          conv.lastTimeMs = Date.now();
+          conv.unreadCount = 0;
+        }
 
-        if (box) box.value = '';
-        const localId = 'local_' + Date.now();
-        state.roomMessages.push({
-          id: localId, platform: conv.platform, role: 'SELLER',
-          senderName: acc.shopName, type: 'text', content: { text }, text, timeMs: Date.now()
-        });
-        state.lastRoomTopId = localId;
-        conv.preview = text;
-        conv.lastTimeMs = Date.now();
-        conv.unreadCount = 0;
+        if (text) {
+          if (conv.platform === 'SHOPEE') await sendShopeeMessage(acc, conv, text);
+          else await sendTikTokMessage(acc, conv, text);
+          if (box) box.value = '';
+          const localId = 'local_' + Date.now();
+          state.roomMessages.push({
+            id: localId, platform: conv.platform, role: 'SELLER',
+            senderName: acc.shopName, type: 'text', content: { text }, text, timeMs: Date.now()
+          });
+          state.lastRoomTopId = localId;
+          conv.preview = text;
+          conv.lastTimeMs = Date.now();
+          conv.unreadCount = 0;
+        }
+
         renderRightDetail(false);
         renderList(true);
         updateHeaderMetrics();
         const tsStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         setSendHint(`✅ Terkirim (${tsStr})`, false);
-        showToast(`✅ Balasan terkirim ke ${conv.buyerName} (${conv.storeLabel})`);
+        showToast(`✅ ${pendingImg ? 'Gambar' : 'Balasan'} terkirim ke ${conv.buyerName} (${conv.storeLabel})`);
       } catch (err) {
         const msg = String(err?.message || err);
         setSendHint(`❌ Gagal kirim: ${msg}`, true);
@@ -25223,9 +26598,48 @@
       }
     }
 
+    async function syncReturnsNow(manual = false) {
+      if (!state.active || state.returnSyncing) return;
+      state.returnSyncing = true;
+      const btn = document.getElementById('lmSyncBtn');
+      if (btn && manual) btn.innerText = '⏳ Sync...';
+      updateNoticeBar();
+
+      const allRet = [];
+      await Promise.all(state.accounts.map(async (acc) => {
+        try {
+          const rList = acc.platform === 'SHOPEE'
+            ? await fetchShopeeReturns(acc)
+            : await fetchTikTokReturns(acc);
+          rList.forEach((r) => allRet.push(r));
+          acc.returnStatus = 'ok';
+        } catch (err) {
+          acc.returnStatus = 'error';
+          acc.error = String(err?.message || err);
+        }
+      }));
+
+      allRet.sort((a, b) => {
+        if (a.needsAction !== b.needsAction) return a.needsAction ? -1 : 1;
+        return (b.createTimeMs || 0) - (a.createTimeMs || 0);
+      });
+      state.returns = allRet;
+      state.returnSyncing = false;
+      if (btn) btn.innerText = '↻ Sync';
+      populateStoreSelect();
+      updateNoticeBar();
+      updateHeaderMetrics();
+      if (state.tab === 'RETURN') {
+        renderList(true);
+        if (state.selectedKey) renderRightDetail(false);
+      }
+    }
+
     async function syncAll(manual = false) {
       if (state.tab === 'ORDER') {
         await syncOrdersNow(manual);
+      } else if (state.tab === 'RETURN') {
+        await syncReturnsNow(manual);
       } else {
         await syncChatsNow(manual);
         if (manual && state.selectedKey) await pollActiveRoomFast();
@@ -25233,20 +26647,23 @@
     }
 
     function switchMainTab(tab) {
-      state.tab = tab === 'ORDER' ? 'ORDER' : 'CHAT';
+      state.tab = tab === 'ORDER' ? 'ORDER' : (tab === 'RETURN' ? 'RETURN' : 'CHAT');
       state.selectedKey = '';
       state.roomMessages = [];
       state.lastListRenderSig = '';
       state.lastRoomRenderSig = '';
+      clearPendingImage();
       document.getElementById('lmTabChatBtn')?.classList.toggle('active', state.tab === 'CHAT');
       document.getElementById('lmTabOrderBtn')?.classList.toggle('active', state.tab === 'ORDER');
-      document.getElementById('lmBodyGrid')?.classList.toggle('order-mode', state.tab === 'ORDER');
+      document.getElementById('lmTabReturnBtn')?.classList.toggle('active', state.tab === 'RETURN');
+      document.getElementById('lmBodyGrid')?.classList.toggle('order-mode', state.tab === 'ORDER' || state.tab === 'RETURN');
       updateStatusFilterOptions();
       updateNoticeBar();
       updateHeaderMetrics();
       renderList(true);
       renderRightDetail(false);
       if (state.tab === 'ORDER') syncOrdersNow(true);
+      else if (state.tab === 'RETURN') syncReturnsNow(true);
       else if (!state.conversations.length) syncChatsNow(true);
     }
 
@@ -25283,8 +26700,11 @@
       state.lastRoomTopId = '';
       state.lastListRenderSig = '';
       state.lastRoomRenderSig = '';
+      loadQuickReplies();
+      renderQuickReplyStrip();
       document.getElementById('lmTabChatBtn')?.classList.add('active');
       document.getElementById('lmTabOrderBtn')?.classList.remove('active');
+      document.getElementById('lmTabReturnBtn')?.classList.remove('active');
       document.getElementById('lmBodyGrid')?.classList.remove('order-mode');
       updateStatusFilterOptions();
       populateStoreSelect();
@@ -25319,7 +26739,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Mode Lite Realtime v2.10.25 (Detail Pesanan Pro) AKTIF! Tekan Ctrl+Shift+N untuk Mode Normal.');
+      showToast('⚡ Mode Lite Pro v2.10.21 (Chat Pro + Detail Pesanan + Retur/Batal) AKTIF! Tekan Ctrl+Shift+N untuk Mode Normal.');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -25365,6 +26785,7 @@
       setPlatformFilter,
       onFilterChange,
       onStatusFilterChange,
+      onChatSortChange,
       renderList,
       selectItem,
       reloadSelectedDetail,
@@ -25382,6 +26803,22 @@
       saveOrderSellerNote,
       armUnlockCampaign,
       loadOrderDetailPro,
+      toggleTemplateManager,
+      applyQuickReply,
+      addQuickReplyTemplate,
+      deleteQuickReplyTemplate,
+      onImageFileSelected,
+      onReplyPaste,
+      onFooterDragOver,
+      onFooterDragLeave,
+      onFooterDrop,
+      clearPendingImage,
+      toggleBuyerOrdersPanel,
+      refreshActiveBuyerOrders,
+      insertOrderInfoToChat,
+      openOrderFromChatContext,
+      openBuyerChatFromReturn,
+      syncReturnsNow,
       liteFetch,
       liteGetCookies,
       getState: () => state
