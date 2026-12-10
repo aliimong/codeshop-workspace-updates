@@ -1,9 +1,9 @@
 {
-  "version": "3.1.2",
+  "version": "3.1.3",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "02077bd4020c64e271caa6d75f68a160a1cbb18f7e3d53340d5ad6a078d6ebca",
-  "notes": "v3.1.2 (Hotfix Kritis SyntaxError v3.1.1 + Mode Lite Pro Lengkap): Memperbaiki 2 regex alamat terpotong newline di normalizeShopeeFullOrderDetail & normalizeTikTokFullOrderDetail yang membuat skrip v3.1.1 gagal dijalankan. Seluruh fitur Tahap 1, Tahap 2, dan Sort Chat Prioritas Belum Dibaca kini aktif 100%.",
-  "releasedAt": "10 Des 2026 20:50 WIB",
+  "sha256": "a2966e71544c253a50381ddab9c66245244a8c7d83c4107d13bafcb5df54d680",
+  "notes": "v3.1.3 (Codeshop Desk / Lite Switcher + Lite Sidebar & Task Manager + Logo Platform Lapak): (1) Badge lapak kini tampil dengan Logo Shopee / Tokopedia-TikTok + Nama Cabang (contoh: [Logo] CSS, [Logo] COS \u2014 tanpa akhiran '(TT)'). (2) Judul Codeshop Desk kini berupa dropdown switcher untuk berpindah langsung antara Codeshop Desk (Normal) dan Codeshop Lite. (3) Panel Kiri di Mode Lite menampilkan status login/online/sync, switch ON/OFF lapak, daftar toko lengkap dengan badge notif Chat/Pesanan/Retur tanpa tombol AI, Lite Task Manager dengan tombol Push Sync & Login, serta bisa di-minimize menjadi rail ramping.",
+  "releasedAt": "10 Des 2026 21:05 WIB",
   "installerUrl": ""
 }

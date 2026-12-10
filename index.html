@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.2</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3382,13 +3382,154 @@
     background: rgba(15, 23, 42, 0.08); color: inherit; flex-shrink: 0;
   }
   .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
+
+  /* === v3.1.3: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
+  .cs-brand-dd { position: relative; display: inline-flex; align-items: center; min-width: 0; }
+  .cs-brand-btn {
+    border: 1px solid transparent; background: transparent; color: var(--text);
+    font-size: 15.2px; font-weight: 800; letter-spacing: -0.3px;
+    padding: 4px 8px 4px 5px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .cs-brand-btn:hover { background: #f1f5f9; border-color: var(--border); }
+  .cs-brand-dd.open .cs-brand-btn { background: #f1f5f9; border-color: #cbd5e1; }
+  .cs-brand-btn.lite { color: #0f172a; }
+  .cs-brand-caret { font-size: 11px; color: #64748b; transition: transform 0.15s; }
+  .cs-brand-dd.open .cs-brand-caret { transform: rotate(180deg); color: var(--text); }
+  .cs-brand-menu {
+    position: absolute; top: calc(100% + 5px); left: 0; z-index: 1200000;
+    min-width: 226px; background: #ffffff; border: 1px solid #cbd5e1;
+    border-radius: 10px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    padding: 5px; display: none; flex-direction: column; gap: 3px;
+  }
+  .cs-brand-dd.open .cs-brand-menu { display: flex; }
+  .cs-brand-opt {
+    border: 1px solid transparent; background: transparent; text-align: left;
+    padding: 8px 10px; border-radius: 7px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px; transition: all 0.1s;
+  }
+  .cs-brand-opt:hover { background: #f1f5f9; }
+  .cs-brand-opt.active { background: #f0f9ff; border-color: #bae6fd; }
+  .cs-bo-main { font-size: 12.6px; font-weight: 800; color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .cs-bo-sub { font-size: 10.6px; color: #64748b; font-weight: 500; }
+  .cs-bo-check { font-size: 11px; color: #0284c7; font-weight: 800; }
+
+  /* === v3.1.3: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
+  .lm-store-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    vertical-align: middle; flex-shrink: 0;
+  }
+  .lm-plat-ico {
+    width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; display: inline-block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  /* === v3.1.3: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
+  #lite-mode-root.active { display: flex; flex-direction: row; }
+  #lmSidebar {
+    width: 258px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
+    padding: 13px 10px 11px; display: flex; flex-direction: column; gap: 7px;
+    overflow-y: auto; overflow-x: hidden; user-select: none; transition: width 0.16s ease, padding 0.16s ease;
+  }
+  .lm-sb-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 1px 2px 5px;
+  }
+  .lm-sb-min-btn {
+    border: 1px solid var(--border); background: #ffffff; color: #475569;
+    width: 26px; height: 26px; border-radius: 7px; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.12s;
+  }
+  .lm-sb-min-btn:hover { background: #111827; color: #ffffff; border-color: #111827; }
+  #lmStoreList {
+    flex: 1 0 90px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; min-height: 90px;
+  }
+  .lm-sb-login-btn {
+    border: none; background: #f59e0b; color: #ffffff; border-radius: 4px;
+    padding: 1px 5px; font-size: 9.6px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .lm-sb-login-btn:hover { background: #d97706; }
+
+  /* Minimized Sidebar Rail (58px) */
+  #lmSidebar.minimized {
+    width: 58px; padding: 10px 6px; align-items: center; gap: 6px;
+  }
+  #lmSidebar.minimized .lm-sb-full-only { display: none !important; }
+  #lmSidebar:not(.minimized) .lm-sb-mini-only { display: none !important; }
+  .lm-mini-btn {
+    width: 40px; height: 36px; border-radius: 9px; border: 1px solid var(--border);
+    background: #f8fafc; color: #334155; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    position: relative; flex-shrink: 0; transition: all 0.12s;
+  }
+  .lm-mini-btn:hover { background: #e2e8f0; color: var(--text); }
+  .lm-mini-btn.active { background: #111827; color: #ffffff; border-color: #111827; }
+  .lm-mini-btn.tm-mini { background: #eff6ff; border-color: #dbeafe; color: #1d4ed8; }
+  .lm-mini-btn.tm-mini.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+  .lm-mini-btn.stock-mini { background: #f0fdfa; border-color: #d1fae5; color: #0f766e; }
+  .lm-mini-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px;
+    padding: 0 4px; border-radius: 99px; background: var(--brand); color: #ffffff;
+    font-size: 9.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid #ffffff;
+  }
+  .lm-mini-store-item {
+    width: 42px; height: 42px; border-radius: 9px; border: 1.5px solid transparent;
+    background: transparent; cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: all 0.1s; padding: 0;
+  }
+  .lm-mini-store-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .lm-mini-store-item.active { background: #111827; border-color: #111827; }
+  .lm-mini-store-item.inactive { opacity: 0.45; filter: grayscale(85%); }
+  .lm-mini-dot {
+    position: absolute; left: 2px; bottom: 2px; width: 8px; height: 8px;
+    border-radius: 50%; border: 1.5px solid #ffffff; background: #cbd5e1;
+  }
+  .lm-mini-dot.loaded { background: #22c55e; }
+  .lm-mini-dot.login { background: #f59e0b; }
+  .lm-mini-dot.loading { background: #3b82f6; }
+  .lm-mini-plat {
+    position: absolute; right: 2px; bottom: 2px; width: 13px; height: 13px;
+    border-radius: 50%; background: #ffffff; border: 1px solid #e2e8f0; object-fit: contain;
+  }
+
+  /* Lite Task Manager Column */
+  #lmTaskManagerCol {
+    width: 276px; flex-shrink: 0; background: #f8fafc; border-right: 1px solid var(--border);
+    display: none; flex-direction: column; min-height: 0; overflow: hidden; user-select: text;
+  }
+  #lmTaskManagerCol.open { display: flex; }
+  #lmTaskManagerList {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 8px 9px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  #lmWorkspace {
+    flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  }
 </style>
 </head>
 <body>
 
 <div id="sidebar">
   <div class="sb-header">
-    <div class="sb-title">Codeshop Desk</div>
+    <div class="cs-brand-dd" id="normalBrandDd">
+      <button type="button" class="cs-brand-btn" onclick="toggleBrandModeMenu('normalBrandDd', event)" title="Pilih Mode Aplikasi: Codeshop Desk (Normal) atau Codeshop Lite">
+        <span>Codeshop Desk</span>
+        <span class="cs-brand-caret">▾</span>
+      </button>
+      <div class="cs-brand-menu">
+        <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('NORMAL')">
+          <span class="cs-bo-main"><span>🖥 Codeshop Desk</span><span class="cs-bo-check">✓</span></span>
+          <span class="cs-bo-sub">Mode Normal • Webview Lengkap &amp; AI</span>
+        </button>
+        <button type="button" class="cs-brand-opt" onclick="selectAppModeFromDropdown('LITE')">
+          <span class="cs-bo-main"><span>⚡ Codeshop Lite</span></span>
+          <span class="cs-bo-sub">Pure API • 0 Webview • Super Hemat RAM</span>
+        </button>
+      </div>
+    </div>
     <button class="btn-add-store" title="Tambah Lapak Baru" onclick="addStore()">+</button>
   </div>
 
@@ -3446,7 +3587,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.2</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.3</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -4281,7 +4422,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.2</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.3</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4292,7 +4433,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.2 → Terbaru: v3.1.2</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.3 → Terbaru: v3.1.3</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -4465,7 +4606,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.2</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.3</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4688,9 +4829,136 @@
 </div>
 
 <div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
+  <aside id="lmSidebar" aria-label="Panel Lapak Mode Lite">
+    <div class="lm-sb-header lm-sb-full-only">
+      <div class="cs-brand-dd" id="liteBrandDd">
+        <button type="button" class="cs-brand-btn lite" onclick="toggleBrandModeMenu('liteBrandDd', event)" title="Pilih Mode Aplikasi: Codeshop Desk (Normal) atau Codeshop Lite">
+          <span>⚡ Codeshop Lite</span>
+          <span class="cs-brand-caret">▾</span>
+        </button>
+        <div class="cs-brand-menu">
+          <button type="button" class="cs-brand-opt" onclick="selectAppModeFromDropdown('NORMAL')">
+            <span class="cs-bo-main"><span>🖥 Codeshop Desk</span></span>
+            <span class="cs-bo-sub">Mode Normal • Webview Lengkap &amp; AI</span>
+          </button>
+          <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('LITE')">
+            <span class="cs-bo-main"><span>⚡ Codeshop Lite</span><span class="cs-bo-check">✓</span></span>
+            <span class="cs-bo-sub">Pure API • 0 Webview • Super Hemat RAM</span>
+          </button>
+        </div>
+      </div>
+      <button type="button" id="lmSidebarMinBtn" class="lm-sb-min-btn" title="Minimize panel daftar lapak kiri" onclick="LiteModeEngine.toggleLiteSidebar(true)">◀</button>
+    </div>
+
+    <!-- Header mini saat panel diminimize -->
+    <div class="lm-sb-mini-only" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:100%;">
+      <button type="button" class="lm-mini-btn" title="Perluas panel daftar lapak kiri" onclick="LiteModeEngine.toggleLiteSidebar(false)">▶</button>
+      <div class="cs-brand-dd" id="liteBrandMiniDd">
+        <button type="button" class="lm-mini-btn active" onclick="toggleBrandModeMenu('liteBrandMiniDd', event)" title="Ganti Mode: Codeshop Desk / Codeshop Lite">⚡</button>
+        <div class="cs-brand-menu" style="left:46px; top:0;">
+          <button type="button" class="cs-brand-opt" onclick="selectAppModeFromDropdown('NORMAL')">
+            <span class="cs-bo-main"><span>🖥 Codeshop Desk</span></span>
+            <span class="cs-bo-sub">Mode Normal • Webview Lengkap &amp; AI</span>
+          </button>
+          <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('LITE')">
+            <span class="cs-bo-main"><span>⚡ Codeshop Lite</span><span class="cs-bo-check">✓</span></span>
+            <span class="cs-bo-sub">Pure API • 0 Webview • Super Hemat RAM</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="lmBtnAllStores" class="unified-btn active lm-sb-full-only" onclick="LiteModeEngine.selectStoreFromSidebar('ALL')">
+      <span>SEMUA LAPAK</span>
+      <span class="st-badges">
+        <span id="lmTotalOrdBadge" class="st-badge ord" style="display:none;" title="Total Pesanan Perlu Dikirim">0</span>
+        <span id="lmTotalRetBadge" class="st-badge ret" style="display:none;" title="Total Retur/Batal Perlu Aksi">0</span>
+        <span id="lmTotalUnreadBadge" class="st-badge chat" style="display:none;" title="Total Chat Belum Dibaca">0</span>
+      </span>
+    </button>
+
+    <button type="button" id="lmBtnAllStoresMini" class="lm-mini-btn active lm-sb-mini-only" title="SEMUA LAPAK" onclick="LiteModeEngine.selectStoreFromSidebar('ALL')">
+      <span style="font-size:10.5px; font-weight:800;">ALL</span>
+      <span id="lmMiniAllUnreadBadge" class="lm-mini-badge" style="display:none;">0</span>
+    </button>
+
+    <div class="sb-divider lm-sb-full-only">
+      <span>Lapak Aktif</span>
+      <span class="sb-div-actions">
+        <button type="button" class="btn-activate-all" title="Aktifkan semua toko sekaligus" onclick="LiteModeEngine.activateAllStoresLite()">Aktifkan Semua</button>
+        <button type="button" class="btn-load-all" title="Sync ulang semua lapak aktif" onclick="LiteModeEngine.syncAll(true)">Sync</button>
+      </span>
+    </div>
+
+    <div class="sb-plat-filter lm-sb-full-only" title="Filter platform di Mode Lite">
+      <button type="button" id="lmSbPfAll" class="sb-pf-btn active" onclick="LiteModeEngine.setPlatformFilter('ALL')">Semua</button>
+      <button type="button" id="lmSbPfShopee" class="sb-pf-btn" onclick="LiteModeEngine.setPlatformFilter('SHOPEE')">Shopee</button>
+      <button type="button" id="lmSbPfTiktok" class="sb-pf-btn" onclick="LiteModeEngine.setPlatformFilter('TIKTOK')">Tokped/TT</button>
+    </div>
+
+    <div id="lmStoreList"></div>
+
+    <div class="sb-local-section lm-sb-full-only">
+      <button type="button" id="lmBtnTaskManager" class="local-tool-btn tm-btn" onclick="LiteModeEngine.toggleLiteTaskManager()" title="Buka/Tutup Lite Task Manager (pantau status API & push sync per toko)">
+        <span class="lt-left"><span>⚡</span><span>Task Manager</span></span>
+        <span id="lmTmQuickBadge" class="lt-badge">0%</span>
+      </button>
+      <button type="button" id="lmBtnStockLocal" class="local-tool-btn" onclick="toggleStockAccuratePopup()" title="Buka/Tutup Pop-up Stock Accurate Lokal (Alt+5)">
+        <span class="lt-left"><span>📦</span><span>Stock Accurate</span></span>
+        <span id="lmStockSkuBadge" class="lt-badge" style="display:none;">0</span>
+      </button>
+      <div class="sb-mini-hint">
+        <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
+        <span style="display:inline-flex; align-items:center; gap:4px;">
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.3</span>
+          <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="lm-sb-mini-only" style="display:flex; flex-direction:column; align-items:center; gap:6px; border-top:1px solid var(--border); padding-top:7px; width:100%;">
+      <button type="button" id="lmBtnTaskManagerMini" class="lm-mini-btn tm-mini" title="Buka/Tutup Lite Task Manager" onclick="LiteModeEngine.toggleLiteTaskManager()">⚡</button>
+      <button type="button" class="lm-mini-btn stock-mini" title="Stock Accurate Lokal (Alt+5)" onclick="toggleStockAccuratePopup()">📦</button>
+    </div>
+  </aside>
+
+  <section id="lmTaskManagerCol" aria-label="Lite Task Manager">
+    <div class="tm-head">
+      <div class="tm-head-top">
+        <span class="tm-title">⚡ Lite Task Manager</span>
+        <button type="button" class="ual-mini-btn" title="Tutup Task Manager" onclick="LiteModeEngine.toggleLiteTaskManager(false)">✕</button>
+      </div>
+      <div class="tm-summary-bar">
+        <div class="tm-stat">
+          <div class="tm-stat-lbl">Toko ON</div>
+          <div class="tm-stat-val" id="lmTmStatOn">0</div>
+        </div>
+        <div class="tm-stat">
+          <div class="tm-stat-lbl">API Online</div>
+          <div class="tm-stat-val" id="lmTmStatOk">0</div>
+        </div>
+        <div class="tm-stat">
+          <div class="tm-stat-lbl">Health</div>
+          <div class="tm-stat-val" id="lmTmStatAvg">0%</div>
+        </div>
+      </div>
+      <div class="tm-head-actions">
+        <select id="lmTmTargetTabSel" class="tm-tab-sel" onchange="LiteModeEngine.renderLiteTaskManager()" title="Pilih modul API yang dipantau">
+          <option value="CURRENT">Modul Aktif</option>
+          <option value="CHAT">Chat API</option>
+          <option value="ORDER">Pesanan API</option>
+          <option value="RETURN">Retur API</option>
+        </select>
+        <button type="button" class="tm-btn-push-all" onclick="LiteModeEngine.pushSyncAllOnStoresLite()" title="Paksa refresh &amp; sinkronisasi API semua toko ON">▶ Push Semua ON</button>
+      </div>
+    </div>
+    <div id="lmTaskManagerList"></div>
+  </section>
+
+  <div id="lmWorkspace">
   <div class="lm-header">
     <div class="lm-header-left">
-      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v3.1.2</span></span>
+      <button type="button" id="lmExpandSbHeaderBtn" class="lm-header-btn" style="display:none;" onclick="LiteModeEngine.toggleLiteSidebar(false)" title="Tampilkan panel daftar lapak kiri">☰ Lapak</button>
       <div class="lm-pill-tabs">
         <button type="button" id="lmTabChatBtn" class="lm-tab-btn active" onclick="LiteModeEngine.switchMainTab('CHAT')">
           Chat <span id="lmChatUnreadPill" class="lm-tab-pill">0</span>
@@ -4708,9 +4976,8 @@
       <span id="lmRamStatPill" class="lm-ram-pill" title="Mode Lite Realtime — 0 webview menetap di RAM, WebSocket Push + Delta Sync 1 detik">
         <span class="lm-live-dot"></span><span id="lmRamStatTxt">0 Webview • Realtime</span>
       </span>
-      <button type="button" class="lm-header-btn" onclick="toggleStockAccuratePopup()" title="Buka / Upload Stock Accurate Lokal (Alt+5)">📦 Stok Accurate</button>
       <button type="button" id="lmSyncBtn" class="lm-header-btn" onclick="LiteModeEngine.syncAll(true)">↻ Sync</button>
-      <button type="button" class="lm-header-btn primary" onclick="LiteModeEngine.exitLiteMode()" title="Kembali ke Mode Normal (Ctrl + Shift + N)">🖥 Mode Normal</button>
+      <button type="button" class="lm-header-btn primary" onclick="LiteModeEngine.exitLiteMode()" title="Kembali ke Mode Normal (Ctrl + Shift + N)">🖥 Codeshop Desk</button>
     </div>
   </div>
 
@@ -4813,6 +5080,7 @@
         </aside>
       </div>
     </div>
+  </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -4988,6 +5256,44 @@
   function getStoreLabel(code) {
     return isTikTokStore(code) ? `${getStoreBaseCode(code)} (TT)` : String(code || '');
   }
+
+  function renderStoreChipHtml(code, extraStyle = '') {
+    const disp = getStoreDisplayCode(code);
+    const stColor = getStoreColor(code);
+    const platLogo = getPlatformLogo(code);
+    const platName = getStorePlatformName(code);
+    return `<span class="lm-store-chip" style="${extraStyle}" title="${esc(disp)} • ${esc(platName)}"><img class="lm-plat-ico" src="${platLogo}" alt="${esc(platName)}"><span class="lm-tag store" style="background:${stColor};">${esc(disp)}</span></span>`;
+  }
+
+  function closeAllBrandModeMenus() {
+    document.querySelectorAll('.cs-brand-dd.open').forEach((el) => el.classList.remove('open'));
+  }
+
+  function toggleBrandModeMenu(ddId, ev) {
+    if (ev) ev.stopPropagation();
+    const el = document.getElementById(ddId);
+    if (!el) return;
+    const wasOpen = el.classList.contains('open');
+    closeAllBrandModeMenus();
+    if (!wasOpen) el.classList.add('open');
+  }
+
+  function selectAppModeFromDropdown(mode) {
+    closeAllBrandModeMenus();
+    if (mode === 'LITE') {
+      if (window.LiteModeEngine && !window.__csLiteModeActive) {
+        window.LiteModeEngine.enterLiteMode();
+      }
+    } else {
+      if (window.LiteModeEngine && window.__csLiteModeActive) {
+        window.LiteModeEngine.exitLiteMode();
+      }
+    }
+  }
+
+  document.addEventListener('click', (ev) => {
+    if (!ev.target?.closest?.('.cs-brand-dd')) closeAllBrandModeMenus();
+  });
 
   function getStorePlatformName(code) {
     return isTikTokStore(code) ? 'Tokopedia / TikTok Shop' : 'Shopee';
@@ -7110,7 +7416,7 @@
         <div class="ro-float-title">
           <span class="ro-float-grip">⋮⋮</span>
           <img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(store)}" alt="">
-          <span class="store-tag" style="margin:0; background:${getStoreColor(store)};">${esc(getStoreLabel(store))}</span>
+          <span class="store-tag" style="margin:0; background:${getStoreColor(store)};">${esc(getStoreDisplayCode(store))}</span>
           <span>Chatroom • ${esc(buyerName)}</span>
         </div>
         <div class="ro-float-actions">
@@ -9855,7 +10161,7 @@
           <div class="ms-head">
             <div class="ms-head-left">
               <img class="st-plat-icon" src="${getPlatformLogo(code)}" alt="">
-              <span class="store-tag" style="background:${color}; margin:0;">${esc(getStoreLabel(code))}</span>
+              <span class="store-tag" style="background:${color}; margin:0;">${esc(getStoreDisplayCode(code))}</span>
               ${ms.gudang ? `<span class="ms-gudang">Gudang: ${esc(ms.gudang)}</span>` : ''}
               ${statusPill}
             </div>
@@ -10381,7 +10687,7 @@
               <span class="lm-grp-left">
                 ${isUnread ? '<span>🔴 BELUM DIBACA •</span>' : ''}
                 <img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.store)}" alt="">
-                <span>${esc(getStoreLabel(c.store))}</span>
+                <span>${esc(getStoreDisplayCode(c.store))}</span>
               </span>
               <span class="lm-grp-cnt">${cnt}</span>
             </div>
@@ -17597,7 +17903,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.2'
+        version: '3.1.3'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -18641,7 +18947,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.2', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.3', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -18668,6 +18974,10 @@
         const badge = document.getElementById('appVersionBadge');
         if (badge && !badge.classList.contains('has-update')) {
           badge.innerText = `v${info.activeVersion}`;
+        }
+        const lmBadge = document.getElementById('lmAppVersionBadge');
+        if (lmBadge && !lmBadge.classList.contains('has-update')) {
+          lmBadge.innerText = `v${info.activeVersion}`;
         }
       }
     } catch (_) {}
@@ -20334,7 +20644,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.2)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.3)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -21944,6 +22254,12 @@
       platformFilter: 'ALL',
       sortMode: unifiedChatSortMode || 'LATEST',
       listHidden: false,
+      sidebarMinimized: (() => {
+        try { return localStorage.getItem('CODESHOP_LITE_SIDEBAR_MIN_V1') === '1'; } catch { return false; }
+      })(),
+      tmOpen: (() => {
+        try { return localStorage.getItem('CODESHOP_LITE_TM_OPEN_V1') === '1'; } catch { return false; }
+      })(),
       accounts: [],
       conversations: [],
       orders: [],
@@ -25621,6 +25937,495 @@
       disconnectAllRealtimeSockets();
     }
 
+    // === v3.1.3: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
+    function applyLiteSidebarUiState() {
+      const sb = document.getElementById('lmSidebar');
+      const expBtn = document.getElementById('lmExpandSbHeaderBtn');
+      if (sb) sb.classList.toggle('minimized', Boolean(state.sidebarMinimized));
+      if (expBtn) expBtn.style.display = state.sidebarMinimized ? 'inline-flex' : 'none';
+    }
+
+    function toggleLiteSidebar(forceVal = null) {
+      state.sidebarMinimized = typeof forceVal === 'boolean' ? forceVal : !state.sidebarMinimized;
+      try { localStorage.setItem('CODESHOP_LITE_SIDEBAR_MIN_V1', state.sidebarMinimized ? '1' : '0'); } catch (_) {}
+      applyLiteSidebarUiState();
+      renderLiteSidebar();
+    }
+
+    function toggleLiteTaskManager(forceVal = null) {
+      state.tmOpen = typeof forceVal === 'boolean' ? forceVal : !state.tmOpen;
+      try { localStorage.setItem('CODESHOP_LITE_TM_OPEN_V1', state.tmOpen ? '1' : '0'); } catch (_) {}
+      document.getElementById('lmTaskManagerCol')?.classList.toggle('open', state.tmOpen);
+      document.getElementById('lmBtnTaskManager')?.classList.toggle('active', state.tmOpen);
+      document.getElementById('lmBtnTaskManagerMini')?.classList.toggle('active', state.tmOpen);
+      if (state.tmOpen) renderLiteTaskManager();
+    }
+
+    function selectStoreFromSidebar(code) {
+      if (code !== 'ALL' && !isStoreActive(code)) {
+        showToast(`Toko ${getStoreDisplayCode(code)} sedang NONAKTIF. Geser switch hijau untuk mengaktifkan.`);
+        return;
+      }
+      const sel = document.getElementById('lmStoreFilter');
+      if (sel) {
+        if (code === 'ALL') {
+          sel.value = 'ALL';
+        } else {
+          if (!Array.from(sel.options).some((o) => o.value === code)) {
+            setPlatformFilter('ALL');
+          }
+          sel.value = code;
+        }
+      }
+      renderLiteSidebar();
+      renderList(true);
+    }
+
+    function createSingleLiteAccount(code) {
+      const platform = getStorePlatform(code);
+      const partition = getStorePartition(code);
+      const cached = state.authCache[code] || {};
+      if (cached.cookies) mergeCookieJar(partition, cached.cookies);
+      if (cached.buyerCache && typeof cached.buyerCache === 'object') {
+        Object.entries(cached.buyerCache).forEach(([bid, info]) => {
+          if (bid && info) state.buyerCache.set(`${code}:${bid}`, info);
+        });
+      }
+      const ttConvMap = new Map();
+      if (Array.isArray(cached.tiktokConvs)) {
+        cached.tiktokConvs.forEach((c) => {
+          if (c && c.conversationId) ttConvMap.set(String(c.conversationId), c);
+        });
+      }
+      return {
+        code,
+        label: getStoreLabel(code),
+        platform,
+        partition,
+        shopName: cached.shopName || getStoreDisplayCode(code),
+        status: 'idle',
+        orderStatus: 'idle',
+        returnStatus: 'idle',
+        error: '',
+        unreadCount: 0,
+        shopeeAuth: cached.shopeeAuth || null,
+        tiktokAuth: cached.tiktokAuth || null,
+        tiktokCursor: cached.tiktokCursor ? String(cached.tiktokCursor) : '0',
+        tiktokInitDone: Boolean(cached.tiktokInitDone && ttConvMap.size > 0),
+        tiktokConvMap: ttConvMap,
+        conversations: Array.from(ttConvMap.values()),
+        cachedOrders: Array.isArray(cached.cachedOrders) ? cached.cachedOrders : [],
+        busy: false,
+        enriching: false,
+        wsConnected: false,
+        lastSyncAt: 0
+      };
+    }
+
+    function toggleStoreActiveLite(ev, code) {
+      if (ev) ev.stopPropagation();
+      const disp = getStoreDisplayCode(code);
+      if (inactiveStores.has(code)) {
+        inactiveStores.delete(code);
+        saveInactiveStores();
+        populateStoreFilterDropdowns();
+        let acc = state.accounts.find((a) => a.code === code);
+        if (!acc) {
+          acc = createSingleLiteAccount(code);
+          state.accounts.push(acc);
+          state.accounts.sort((a, b) => getStoreSortRank(a.code) - getStoreSortRank(b.code));
+        }
+        populateStoreSelect();
+        renderLiteSidebar();
+        renderLiteTaskManager();
+        syncSingleAccountChat(acc, true).then(() => {
+          if (state.active) scheduleAccountRealtimeLoop(acc, 1800);
+        });
+        if (state.tab === 'ORDER') syncOrdersNow(false);
+        else if (state.tab === 'RETURN') syncReturnsNow(false);
+        showToast(`✅ Toko ${disp} DIAKTIFKAN di Mode Lite.`);
+      } else {
+        inactiveStores.add(code);
+        saveInactiveStores();
+        populateStoreFilterDropdowns();
+        const tid = state.accountTimers.get(code);
+        if (tid) { clearTimeout(tid); state.accountTimers.delete(code); }
+        const wsEntry = state.shopeeSockets.get(code);
+        if (wsEntry) {
+          try { clearInterval(wsEntry.hbTimer); } catch (_) {}
+          try { clearTimeout(wsEntry.reconnectTimer); } catch (_) {}
+          try { if (wsEntry.ws) wsEntry.ws.close(); } catch (_) {}
+          state.shopeeSockets.delete(code);
+        }
+        state.accounts = state.accounts.filter((a) => a.code !== code);
+        state.conversations = state.conversations.filter((c) => c.storeCode !== code);
+        state.orders = state.orders.filter((o) => o.storeCode !== code);
+        state.returns = state.returns.filter((r) => r.storeCode !== code);
+        if (state.selectedKey && state.selectedKey.startsWith(`${code}::`)) {
+          state.selectedKey = '';
+          renderRightDetail(false);
+        }
+        const sel = document.getElementById('lmStoreFilter');
+        if (sel && sel.value === code) sel.value = 'ALL';
+        populateStoreSelect();
+        updateHeaderMetrics();
+        updateNoticeBar();
+        renderList(true);
+        showToast(`Toko ${disp} DINONAKTIFKAN.`);
+      }
+    }
+
+    function activateAllStoresLite() {
+      const toEnable = stores.filter((c) => inactiveStores.has(c));
+      if (!toEnable.length) {
+        showToast(`Semua ${stores.length} toko sudah aktif.`);
+        return;
+      }
+      inactiveStores.clear();
+      saveInactiveStores();
+      populateStoreFilterDropdowns();
+      toEnable.forEach((code, idx) => {
+        if (!state.accounts.some((a) => a.code === code)) {
+          const acc = createSingleLiteAccount(code);
+          state.accounts.push(acc);
+          setTimeout(() => {
+            if (!state.active) return;
+            syncSingleAccountChat(acc, true).then(() => {
+              if (state.active) scheduleAccountRealtimeLoop(acc, 1800 + idx * 180);
+            });
+          }, idx * 250);
+        }
+      });
+      state.accounts.sort((a, b) => getStoreSortRank(a.code) - getStoreSortRank(b.code));
+      populateStoreSelect();
+      updateHeaderMetrics();
+      renderLiteSidebar();
+      renderLiteTaskManager();
+      showToast(`✅ ${toEnable.length} toko diaktifkan & sedang disinkronkan.`);
+    }
+
+    function openStoreLoginInNormal(ev, code) {
+      if (ev) ev.stopPropagation();
+      const targetTab = state.tab === 'ORDER' ? 'ORDER' : (state.tab === 'RETURN' ? 'RETURN' : 'CHAT');
+      state.normalSnapshot = {
+        selectedStore: code,
+        activeTab: targetTab,
+        openKeys: [`${code}:${targetTab}`]
+      };
+      exitLiteMode();
+      setTimeout(() => {
+        selectStore(code, targetTab);
+        showToast(`Silakan login ${getStoreDisplayCode(code)} (${getStorePlatformName(code)}), lalu klik dropdown Codeshop Desk → Codeshop Lite.`);
+      }, 250);
+    }
+
+    function getLiteStoreStatusInfo(code, targetTab = 'CURRENT') {
+      const storeOn = isStoreActive(code);
+      if (!storeOn) return { dot: 'idle', pct: 0, badgeCls: '', barCls: '', text: 'Nonaktif (OFF)', needLogin: false };
+      const acc = state.accounts.find((a) => a.code === code);
+      if (!acc) return { dot: 'idle', pct: 0, badgeCls: '', barCls: '', text: 'Belum termuat', needLogin: false };
+
+      const tabUse = targetTab === 'CURRENT' ? state.tab : targetTab;
+      const isBusy = tabUse === 'ORDER' ? state.orderSyncing : (tabUse === 'RETURN' ? state.returnSyncing : Boolean(acc.busy));
+      const st = tabUse === 'ORDER' ? acc.orderStatus : (tabUse === 'RETURN' ? acc.returnStatus : acc.status);
+
+      if (st === 'error') {
+        const errLow = String(acc.error || '').toLowerCase();
+        const isAuthErr = errLow.includes('login') || errLow.includes('auth') || errLow.includes('cookie') || errLow.includes('token') || errLow.includes('401') || errLow.includes('403') || errLow.includes('sesi');
+        return {
+          dot: 'login',
+          pct: 0,
+          badgeCls: isAuthErr ? 'login' : 'err',
+          barCls: isAuthErr ? 'login' : 'err',
+          text: isAuthErr ? 'Perlu Login' : (acc.error ? acc.error.slice(0, 36) : 'Gagal Sync'),
+          needLogin: true
+        };
+      }
+      if (isBusy && st !== 'ok') {
+        return { dot: 'loading', pct: 55, badgeCls: 'loading', barCls: 'loading', text: 'Menyinkronkan API...', needLogin: false };
+      }
+      if (st === 'ok') {
+        const chatCnt = (acc.conversations || []).length;
+        const ordCnt = state.orders.filter((o) => o.storeCode === code).length;
+        const retCnt = state.returns.filter((r) => r.storeCode === code).length;
+        const wsTxt = acc.wsConnected ? 'WS Live' : 'Online';
+        const infoTxt = tabUse === 'ORDER'
+          ? `Online • ${ordCnt} pesanan`
+          : (tabUse === 'RETURN' ? `Online • ${retCnt} retur` : `${wsTxt} • ${chatCnt} chat`);
+        return { dot: 'loaded', pct: 100, badgeCls: 'ok', barCls: 'ok', text: infoTxt, needLogin: false };
+      }
+      if (acc.status === 'ok') {
+        return { dot: 'loaded', pct: 80, badgeCls: 'ok', barCls: 'ok', text: 'Chat Online • Siap Sync', needLogin: false };
+      }
+      return { dot: 'loading', pct: 25, badgeCls: 'loading', barCls: 'loading', text: 'Menunggu antrean sync...', needLogin: false };
+    }
+
+    async function pushSyncSingleStoreLite(code) {
+      if (!isStoreActive(code)) {
+        toggleStoreActiveLite(null, code);
+        return;
+      }
+      const acc = state.accounts.find((a) => a.code === code);
+      if (!acc) return;
+      const targetSel = document.getElementById('lmTmTargetTabSel')?.value || 'CURRENT';
+      const tabUse = targetSel === 'CURRENT' ? state.tab : targetSel;
+      showToast(`▶ Push Sync ${getStoreDisplayCode(code)} (${tabUse})...`);
+      if (tabUse === 'ORDER') {
+        try {
+          const statusFilter = document.getElementById('lmStatusFilter')?.value || 'ALL';
+          const shTab = SHOPEE_ORDER_TAB_MAP[statusFilter] || 100;
+          const ttTab = TT_ORDER_TAB_MAP[statusFilter] || '0';
+          acc.orderStatus = 'idle';
+          renderLiteSidebar();
+          renderLiteTaskManager();
+          const oList = acc.platform === 'SHOPEE'
+            ? await fetchShopeeOrders(acc, shTab, true)
+            : await fetchTikTokOrders(acc, ttTab, true);
+          state.orders = [...state.orders.filter((o) => o.storeCode !== code), ...oList]
+            .sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
+          acc.orderStatus = 'ok';
+          acc.error = '';
+        } catch (err) {
+          acc.orderStatus = 'error';
+          acc.error = String(err?.message || err);
+        }
+        updateHeaderMetrics();
+        if (state.tab === 'ORDER') renderList(true);
+      } else if (tabUse === 'RETURN') {
+        try {
+          acc.returnStatus = 'idle';
+          renderLiteSidebar();
+          renderLiteTaskManager();
+          const rList = acc.platform === 'SHOPEE'
+            ? await fetchShopeeReturns(acc)
+            : await fetchTikTokReturns(acc);
+          state.returns = [...state.returns.filter((r) => r.storeCode !== code), ...rList]
+            .sort((a, b) => (a.needsAction !== b.needsAction ? (a.needsAction ? -1 : 1) : ((b.createTimeMs || 0) - (a.createTimeMs || 0))));
+          acc.returnStatus = 'ok';
+        } catch (err) {
+          acc.returnStatus = 'error';
+          acc.error = String(err?.message || err);
+        }
+        updateHeaderMetrics();
+        if (state.tab === 'RETURN') renderList(true);
+      } else {
+        acc.status = 'idle';
+        renderLiteSidebar();
+        renderLiteTaskManager();
+        await syncSingleAccountChat(acc, true);
+      }
+      renderLiteSidebar();
+      renderLiteTaskManager();
+    }
+
+    async function pushSyncAllOnStoresLite() {
+      const targetSel = document.getElementById('lmTmTargetTabSel')?.value || 'CURRENT';
+      const tabUse = targetSel === 'CURRENT' ? state.tab : targetSel;
+      showToast(`▶ Push Sync semua toko ON (${tabUse})...`);
+      if (tabUse === 'ORDER') await syncOrdersNow(true);
+      else if (tabUse === 'RETURN') await syncReturnsNow(true);
+      else await syncChatsNow(true);
+      renderLiteSidebar();
+      renderLiteTaskManager();
+    }
+
+    function renderLiteSidebar() {
+      const listEl = document.getElementById('lmStoreList');
+      if (!listEl) return;
+      applyLiteSidebarUiState();
+
+      const selStore = document.getElementById('lmStoreFilter')?.value || 'ALL';
+      const pf = state.platformFilter || 'ALL';
+      document.getElementById('lmSbPfAll')?.classList.toggle('active', pf === 'ALL');
+      document.getElementById('lmSbPfShopee')?.classList.toggle('active', pf === 'SHOPEE');
+      document.getElementById('lmSbPfTiktok')?.classList.toggle('active', pf === 'TIKTOK');
+
+      const chatUnreadByStore = new Map();
+      const ordCountByStore = new Map();
+      const retCountByStore = new Map();
+      let grandUnread = 0;
+      let grandOrd = 0;
+      let grandRet = 0;
+
+      state.conversations.forEach((c) => {
+        if (c.unreadCount > 0) {
+          grandUnread += 1;
+          chatUnreadByStore.set(c.storeCode, (chatUnreadByStore.get(c.storeCode) || 0) + 1);
+        }
+      });
+      state.orders.forEach((o) => {
+        const stLow = String(o.status || '').toLowerCase();
+        if (stLow.includes('perlu dikirim') || stLow.includes('to ship') || stLow.includes('belum diproses') || stLow.includes('siap kirim')) {
+          grandOrd += 1;
+          ordCountByStore.set(o.storeCode, (ordCountByStore.get(o.storeCode) || 0) + 1);
+        }
+      });
+      state.returns.forEach((r) => {
+        if (r.needsAction) {
+          grandRet += 1;
+          retCountByStore.set(r.storeCode, (retCountByStore.get(r.storeCode) || 0) + 1);
+        }
+      });
+
+      const setB = (id, n) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = n > 0 ? 'inline-block' : 'none';
+        el.innerText = String(n);
+      };
+      setB('lmTotalOrdBadge', grandOrd);
+      setB('lmTotalRetBadge', grandRet);
+      setB('lmTotalUnreadBadge', grandUnread);
+
+      const miniAllBadge = document.getElementById('lmMiniAllUnreadBadge');
+      if (miniAllBadge) {
+        const totMini = grandUnread > 0 ? grandUnread : grandOrd;
+        miniAllBadge.style.display = totMini > 0 ? 'inline-flex' : 'none';
+        miniAllBadge.innerText = String(totMini);
+      }
+
+      document.getElementById('lmBtnAllStores')?.classList.toggle('active', selStore === 'ALL');
+      document.getElementById('lmBtnAllStoresMini')?.classList.toggle('active', selStore === 'ALL');
+
+      const stB = document.getElementById('lmStockSkuBadge');
+      if (stB) {
+        const sc = saState?.items?.length || 0;
+        stB.style.display = sc > 0 ? 'inline-block' : 'none';
+        stB.innerText = sc.toLocaleString('id-ID');
+      }
+
+      const activeList = getActiveStores();
+      const targetTab = document.getElementById('lmTmTargetTabSel')?.value || 'CURRENT';
+      let sumPct = 0;
+      activeList.forEach((c) => { sumPct += getLiteStoreStatusInfo(c, targetTab).pct; });
+      const avgPct = activeList.length ? Math.round(sumPct / activeList.length) : 0;
+      const tmQb = document.getElementById('lmTmQuickBadge');
+      if (tmQb) tmQb.innerText = `${avgPct}%`;
+
+      const visibleStores = stores.filter((code) => {
+        if (pf === 'SHOPEE') return !isTikTokStore(code);
+        if (pf === 'TIKTOK') return isTikTokStore(code);
+        return true;
+      });
+
+      if (state.sidebarMinimized) {
+        listEl.style.alignItems = 'center';
+        listEl.innerHTML = visibleStores.map((code) => {
+          const storeOn = isStoreActive(code);
+          const isAct = storeOn && selStore === code;
+          const info = getLiteStoreStatusInfo(code, 'CURRENT');
+          const disp = getStoreDisplayCode(code);
+          const platLogo = getPlatformLogo(code);
+          const branchLogo = getStoreLogo(code);
+          const unr = chatUnreadByStore.get(code) || 0;
+          const ordC = ordCountByStore.get(code) || 0;
+          const badgeVal = unr > 0 ? unr : ordC;
+          return `<button type="button" class="lm-mini-store-item ${isAct ? 'active' : ''} ${storeOn ? '' : 'inactive'}" title="${esc(disp)} • ${esc(getStorePlatformName(code))} (${esc(info.text)})" onclick="LiteModeEngine.selectStoreFromSidebar('${esc(code)}')">
+            ${branchLogo
+              ? `<img class="st-logo" style="width:24px; height:24px;" src="${branchLogo}" alt="${esc(disp)}">`
+              : `<span class="st-logo-fallback" style="width:24px; height:24px; background:${getStoreColor(code)};">${esc(disp.slice(0, 2))}</span>`}
+            <span class="lm-mini-dot ${info.dot}"></span>
+            <img class="lm-mini-plat" src="${platLogo}" alt="">
+            ${badgeVal > 0 ? `<span class="lm-mini-badge" style="background:${unr > 0 ? 'var(--brand)' : '#334155'};">${badgeVal}</span>` : ''}
+          </button>`;
+        }).join('');
+        return;
+      }
+
+      listEl.style.alignItems = 'stretch';
+      listEl.innerHTML = visibleStores.map((code) => {
+        const storeOn = isStoreActive(code);
+        const isAct = storeOn && selStore === code;
+        const info = getLiteStoreStatusInfo(code, 'CURRENT');
+        const disp = getStoreDisplayCode(code);
+        const platName = getStorePlatformName(code);
+        const platLogo = getPlatformLogo(code);
+        const branchLogo = getStoreLogo(code);
+        const unr = chatUnreadByStore.get(code) || 0;
+        const ordC = ordCountByStore.get(code) || 0;
+        const retC = retCountByStore.get(code) || 0;
+        const tip = `${disp} • ${platName} (${info.text})`;
+        const powerTip = storeOn ? `${disp} (${platName}) AKTIF — Klik untuk nonaktifkan` : `${disp} (${platName}) INAKTIF — Klik untuk aktifkan`;
+
+        return `<div class="store-item ${isAct ? 'active' : ''} ${storeOn ? '' : 'inactive'}" title="${esc(tip)}" onclick="LiteModeEngine.selectStoreFromSidebar('${esc(code)}')">
+          <div class="st-left">
+            <button type="button" class="st-power-switch ${storeOn ? 'on' : ''}" title="${esc(powerTip)}" onclick="LiteModeEngine.toggleStoreActiveLite(event, '${esc(code)}')"></button>
+            <span class="st-dot-single ${info.dot}" title="${esc(info.text)}"></span>
+            <img class="st-plat-icon" src="${platLogo}" alt="${esc(platName)}" title="${esc(platName)}">
+            ${branchLogo
+              ? `<img class="st-logo" src="${branchLogo}" alt="${esc(disp)}">`
+              : `<span class="st-logo-fallback" style="background:${getStoreColor(code)};">${esc(disp.slice(0, 2))}</span>`}
+            <span class="st-code-lbl">${esc(disp)}</span>
+          </div>
+          <div class="st-badges">
+            ${storeOn && info.needLogin ? `<button type="button" class="lm-sb-login-btn" title="Login ${esc(disp)} di Mode Normal" onclick="LiteModeEngine.openStoreLoginInNormal(event, '${esc(code)}')">Login</button>` : ''}
+            ${ordC > 0 ? `<span class="st-badge ord" title="${ordC} Pesanan Perlu Dikirim">${ordC}</span>` : ''}
+            ${retC > 0 ? `<span class="st-badge ret" title="${retC} Retur/Batal Perlu Aksi">${retC}</span>` : ''}
+            ${unr > 0 ? `<span class="st-badge chat" title="${unr} Chat Belum Dibaca">${unr}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderLiteTaskManager() {
+      const box = document.getElementById('lmTaskManagerList');
+      if (!box) return;
+      const activeList = getActiveStores();
+      const targetSel = document.getElementById('lmTmTargetTabSel')?.value || 'CURRENT';
+      const tabUse = targetSel === 'CURRENT' ? state.tab : targetSel;
+
+      let okCount = 0;
+      let sumPct = 0;
+      const rows = activeList.map((code) => {
+        const info = getLiteStoreStatusInfo(code, tabUse);
+        if (info.dot === 'loaded') okCount++;
+        sumPct += info.pct;
+        return { code, info };
+      });
+      const avgPct = activeList.length ? Math.round(sumPct / activeList.length) : 0;
+
+      const sOn = document.getElementById('lmTmStatOn'); if (sOn) sOn.innerText = String(activeList.length);
+      const sOk = document.getElementById('lmTmStatOk'); if (sOk) sOk.innerText = String(okCount);
+      const sAvg = document.getElementById('lmTmStatAvg'); if (sAvg) sAvg.innerText = `${avgPct}%`;
+      const tmQb = document.getElementById('lmTmQuickBadge'); if (tmQb) tmQb.innerText = `${avgPct}%`;
+
+      if (!state.tmOpen) return;
+
+      if (!rows.length) {
+        box.innerHTML = `<div style="text-align:center; color:#64748b; font-size:12px; padding:24px 10px;">Belum ada toko ON.<br>Aktifkan switch toko di sidebar kiri.</div>`;
+        return;
+      }
+
+      box.innerHTML = rows.map(({ code, info }) => {
+        const disp = getStoreDisplayCode(code);
+        const branchLogo = getStoreLogo(code);
+        const platLogo = getPlatformLogo(code);
+        const pctLabel = info.needLogin ? 'Login' : `${info.pct}%`;
+        return `<div class="tm-card">
+          <div class="tm-card-top">
+            <div class="tm-store-info">
+              <img class="st-plat-icon" style="width:15px; height:15px;" src="${platLogo}" alt="">
+              ${branchLogo
+                ? `<img class="st-logo" style="width:17px; height:17px;" src="${branchLogo}" alt="">`
+                : `<span class="st-logo-fallback" style="width:17px; height:17px; font-size:8px; background:${getStoreColor(code)};">${esc(disp.slice(0, 2))}</span>`}
+              <span class="tm-store-name" title="${esc(disp)} • ${esc(getStorePlatformName(code))}">${esc(disp)}</span>
+            </div>
+            <span class="tm-pct-badge ${info.badgeCls}">${esc(pctLabel)}</span>
+          </div>
+          <div class="tm-bar-track"><div class="tm-bar-fill ${info.barCls}" style="width:${info.pct}%;"></div></div>
+          <div class="tm-card-foot">
+            <span class="tm-status-txt" title="${esc(info.text)}">${esc(info.text)}</span>
+            <div class="tm-card-btns">
+              ${info.needLogin
+                ? `<button type="button" class="tm-push-btn" style="border-color:#d97706; background:#fffbeb; color:#b45309;" onclick="LiteModeEngine.openStoreLoginInNormal(event, '${esc(code)}')">Login ↗</button>`
+                : `<button type="button" class="tm-push-btn" title="Push Sync API toko ini" onclick="LiteModeEngine.pushSyncSingleStoreLite('${esc(code)}')">▶ Sync</button>`}
+              <button type="button" class="tm-open-btn" title="Filter daftar ke toko ini" onclick="LiteModeEngine.selectStoreFromSidebar('${esc(code)}')">Buka</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function toggleLeftList() {
       state.listHidden = !state.listHidden;
       const grid = document.getElementById('lmBodyGrid');
@@ -25635,6 +26440,7 @@
       document.getElementById('lmPfShopee')?.classList.toggle('active', state.platformFilter === 'SHOPEE');
       document.getElementById('lmPfTiktok')?.classList.toggle('active', state.platformFilter === 'TIKTOK');
       populateStoreSelect();
+      renderLiteSidebar();
       renderList(true);
     }
 
@@ -25738,6 +26544,8 @@
         rp.innerText = String(val);
         rp.classList.toggle('show', val > 0);
       }
+      renderLiteSidebar();
+      renderLiteTaskManager();
     }
 
     function getFilteredList() {
@@ -25868,7 +26676,7 @@
             if (gk !== lastGk) {
               lastGk = gk;
               const gCnt = grpCounts.get(gk) || 0;
-              htmlParts.push(`<div class="lm-group-hdr ${unr ? 'unread-grp' : ''}" style="border-left-color:${unr ? 'var(--brand)' : stColor};"><span class="lm-grp-left">${unr ? '<span>🔴 BELUM DIBACA •</span>' : ''}<img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${esc(c.storeLabel)}</span></span><span class="lm-grp-cnt">${gCnt}</span></div>`);
+              htmlParts.push(`<div class="lm-group-hdr ${unr ? 'unread-grp' : ''}" style="border-left-color:${unr ? 'var(--brand)' : stColor};"><span class="lm-grp-left">${unr ? '<span>🔴 BELUM DIBACA •</span>' : ''}<img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${esc(getStoreDisplayCode(c.storeCode))}</span></span><span class="lm-grp-cnt">${gCnt}</span></div>`);
             }
           } else if (totalUnr > 0 && totalRead > 0) {
             if (lastGk === '' && unr) {
@@ -25903,7 +26711,7 @@
           const prodLine = firstItem
             ? `${firstItem.sku && firstItem.sku !== '-' ? `[${firstItem.sku}] ` : ''}${firstItem.name} (x${firstItem.qty})${o.items.length > 1 ? ` +${o.items.length - 1} lain` : ''}`
             : (o.buyerName || '-');
-          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(o.storeCode)}" alt=""><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(o.orderId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${esc(o.buyerName)} • ${esc(o.courier)}</div>${badges.length ? `<div class="lm-ord-badges">${badges.join('')}</div>` : ''}</div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;"><span class="lm-tag store" style="background:${stColor};">${esc(o.storeLabel)}</span><span class="lm-tag status ${stCls}">${esc(o.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div></div></div>`;
+          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(o.orderId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${esc(o.buyerName)} • ${esc(o.courier)}</div>${badges.length ? `<div class="lm-ord-badges">${badges.join('')}</div>` : ''}</div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;">${renderStoreChipHtml(o.storeCode)}<span class="lm-tag status ${stCls}">${esc(o.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div></div></div>`;
         }).join('');
       } else {
         box.innerHTML = items.map((r) => {
@@ -25918,7 +26726,7 @@
           const badges = [`<span class="lm-tag ${caseCls}">${esc(r.caseType)}</span>`];
           if (due.badge) badges.push(`<span class="lm-tag ${due.level === 'urgent' ? 'sla-red' : 'sla-amber'}">${esc(due.badge)}</span>`);
           if (r.evidenceImgs?.length) badges.push(`<span class="lm-tag remark">📷 ${r.evidenceImgs.length} foto</span>`);
-          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(r.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(r.storeCode)}" alt=""><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.returnId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.buyerName)} • ${esc(r.reason)}</div><div class="lm-ord-badges">${badges.join('')}</div></div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;"><span class="lm-tag store" style="background:${stColor};">${esc(r.storeLabel)}</span><span class="lm-tag status ${r.needsAction ? 'toship' : 'cancel'}">${esc(r.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#b91c1c; white-space:nowrap;">${esc(r.refundAmount)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(r.createTimeMs))}</div></div></div>`;
+          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(r.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.returnId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.buyerName)} • ${esc(r.reason)}</div><div class="lm-ord-badges">${badges.join('')}</div></div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;">${renderStoreChipHtml(r.storeCode)}<span class="lm-tag status ${r.needsAction ? 'toship' : 'cancel'}">${esc(r.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#b91c1c; white-space:nowrap;">${esc(r.refundAmount)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(r.createTimeMs))}</div></div></div>`;
         }).join('');
       }
       box.scrollTop = prevScrollTop;
@@ -25964,7 +26772,7 @@
           avEl.innerHTML = conv.buyerAvatar ? `<img src="${esc(conv.buyerAvatar)}" alt="" onerror="this.remove()">` : init;
         }
         if (titleEl) {
-          titleEl.innerHTML = `${esc(conv.buyerName)} <img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(conv.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(conv.storeLabel)}</span>`;
+          titleEl.innerHTML = `${esc(conv.buyerName)} ${renderStoreChipHtml(conv.storeCode)}`;
         }
         if (metaEl) metaEl.innerText = `${conv.shopName} • Room #${conv.conversationId}`;
         if (reloadBtn) reloadBtn.style.display = 'inline-block';
@@ -26066,7 +26874,7 @@
         const stColor = getStoreColor(ord.storeCode);
         if (avEl) avEl.style.display = 'none';
         if (titleEl) {
-          titleEl.innerHTML = `Pesanan ${esc(ord.orderId)} <img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(ord.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(ord.storeLabel)}</span>`;
+          titleEl.innerHTML = `Pesanan ${esc(ord.orderId)} ${renderStoreChipHtml(ord.storeCode)}`;
         }
         if (metaEl) metaEl.innerText = `${ord.status} • ${ord.shopName}`;
         if (reloadBtn) reloadBtn.style.display = 'inline-block';
@@ -26169,7 +26977,7 @@
             </div>
             <div class="lm-kv-grid">
               <div class="lm-kv-k">No. Pesanan</div><div class="lm-kv-v">${esc(ord.orderId)} <button type="button" class="lm-btn-secondary" style="height:22px; padding:0 8px; font-size:11px; margin-left:6px;" onclick="writeTextToHostClipboard('${esc(ord.orderId)}'); showToast('No. Pesanan disalin!');">Salin</button></div>
-              <div class="lm-kv-k">Lapak / Gudang</div><div class="lm-kv-v">${esc(ord.storeLabel)} • ${esc(warehouseUse)}</div>
+              <div class="lm-kv-k">Lapak / Gudang</div><div class="lm-kv-v" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">${renderStoreChipHtml(ord.storeCode)} <span>• ${esc(warehouseUse)}</span></div>
               <div class="lm-kv-k">Username Pembeli</div><div class="lm-kv-v">${esc(buyerUserUse)}</div>
               <div class="lm-kv-k">Nama Penerima</div><div class="lm-kv-v">${esc(recNameUse)}${recPhoneUse && recPhoneUse !== '-' ? ` • <span style="color:#0284c7; cursor:pointer;" title="Klik salin No. HP" onclick="writeTextToHostClipboard('${esc(recPhoneUse)}'); showToast('No. HP disalin!');">${esc(recPhoneUse)}</span>` : ''}</div>
               <div class="lm-kv-k">Alamat Kirim</div><div class="lm-kv-v" style="line-height:1.42;">${esc(fullAddrUse)}</div>
@@ -26213,7 +27021,7 @@
         const caseCls = ret.caseType === 'Pembatalan' ? 'case-cancel' : (ret.caseType === 'Pengiriman Gagal' ? 'case-fail' : 'case-ret');
         if (avEl) avEl.style.display = 'none';
         if (titleEl) {
-          titleEl.innerHTML = `${esc(ret.caseType)} ${esc(ret.returnId)} <img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(ret.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(ret.storeLabel)}</span>`;
+          titleEl.innerHTML = `${esc(ret.caseType)} ${esc(ret.returnId)} ${renderStoreChipHtml(ret.storeCode)}`;
         }
         if (metaEl) metaEl.innerText = `${ret.status} • ${ret.shopName}`;
         if (reloadBtn) reloadBtn.style.display = 'inline-block';
@@ -26267,7 +27075,7 @@
             <div class="lm-kv-grid">
               <div class="lm-kv-k">No. Pengajuan</div><div class="lm-kv-v">${esc(ret.returnId)}</div>
               <div class="lm-kv-k">No. Pesanan</div><div class="lm-kv-v">${esc(ret.orderId)}</div>
-              <div class="lm-kv-k">Lapak / Toko</div><div class="lm-kv-v">${esc(ret.storeLabel)} (${esc(ret.shopName)})</div>
+              <div class="lm-kv-k">Lapak / Toko</div><div class="lm-kv-v" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">${renderStoreChipHtml(ret.storeCode)} <span>(${esc(ret.shopName)})</span></div>
               <div class="lm-kv-k">Pembeli</div><div class="lm-kv-v">${esc(ret.buyerName)}</div>
               <div class="lm-kv-k">Dana Pengembalian</div><div class="lm-kv-v" style="color:#b91c1c; font-size:14px;">${esc(ret.refundAmount)}</div>
               <div class="lm-kv-k">Waktu Pengajuan</div><div class="lm-kv-v">${esc(formatFullDateTime(ret.createTimeMs))}</div>
@@ -26734,6 +27542,7 @@
     }
 
     function onFilterChange() {
+      renderLiteSidebar();
       renderList(true);
     }
 
@@ -26800,6 +27609,10 @@
       document.getElementById('lmTabOrderBtn')?.classList.remove('active');
       document.getElementById('lmTabReturnBtn')?.classList.remove('active');
       document.getElementById('lmBodyGrid')?.classList.remove('order-mode');
+      applyLiteSidebarUiState();
+      document.getElementById('lmTaskManagerCol')?.classList.toggle('open', Boolean(state.tmOpen));
+      document.getElementById('lmBtnTaskManager')?.classList.toggle('active', Boolean(state.tmOpen));
+      document.getElementById('lmBtnTaskManagerMini')?.classList.toggle('active', Boolean(state.tmOpen));
       updateStatusFilterOptions();
       populateStoreSelect();
       rebuildMergedConversations();
@@ -26833,7 +27646,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Mode Lite Pro v3.1.2 (Sort Chat by Toko / Terbaru • Prioritas Belum Dibaca) AKTIF! Tekan Ctrl+Shift+N untuk Mode Normal.');
+      showToast('⚡ Codeshop Lite v3.1.3 AKTIF! Sidebar Status & Task Manager siap digunakan.');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -26876,6 +27689,16 @@
       exitLiteMode,
       switchMainTab,
       toggleLeftList,
+      toggleLiteSidebar,
+      toggleLiteTaskManager,
+      selectStoreFromSidebar,
+      toggleStoreActiveLite,
+      activateAllStoresLite,
+      openStoreLoginInNormal,
+      renderLiteSidebar,
+      renderLiteTaskManager,
+      pushSyncSingleStoreLite,
+      pushSyncAllOnStoresLite,
       setPlatformFilter,
       onFilterChange,
       onSortModeChange,
