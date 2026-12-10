@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.21</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.22</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3361,18 +3361,27 @@
   .lm-tag.case-cancel { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
   .lm-tag.case-fail { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
 
-  .lm-group-hdr, .uc-group-hdr {
-    position: sticky; top: 0; z-index: 3;
+  /* === v2.10.22: CHAT SORT GROUP HEADERS (MODE NORMAL & MODE LITE) === */
+  .uc-group-hdr, .lm-group-hdr {
+    position: sticky; top: 0; z-index: 4;
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 5px 12px; font-size: 10.6px; font-weight: 800; letter-spacing: 0.25px;
+    padding: 5px 11px; font-size: 10.6px; font-weight: 800; letter-spacing: 0.25px;
     background: #f1f5f9; color: #334155; border-bottom: 1px solid #e2e8f0;
-    border-top: 1px solid #e2e8f0;
+    border-left: 3.5px solid #94a3b8; user-select: none;
   }
-  .lm-group-hdr:first-child, .uc-group-hdr:first-child { border-top: none; }
-  .lm-group-hdr.unread, .uc-group-hdr.unread {
-    background: #fff1ee; color: #c2410c; border-bottom-color: #fed7cc; border-top-color: #fed7cc;
+  .uc-group-hdr.unread-grp, .lm-group-hdr.unread-grp {
+    background: #fff1ee; color: #c2410c; border-bottom-color: #fed7cc;
+    border-left-color: var(--brand);
   }
-  .lm-group-hdr-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .uc-group-hdr.read-div, .lm-group-hdr.read-div {
+    background: #f8fafc; color: #64748b; border-left-color: #cbd5e1;
+  }
+  .lm-grp-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .lm-grp-cnt {
+    font-size: 10px; font-weight: 800; padding: 0.5px 6px; border-radius: 99px;
+    background: rgba(15, 23, 42, 0.08); color: inherit; flex-shrink: 0;
+  }
+  .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
 </style>
 </head>
 <body>
@@ -3437,7 +3446,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.21</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.22</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -4172,9 +4181,9 @@
           <select id="uiStoreFilter" class="ui-chip" style="padding:3.5px 6px;" onchange="renderUnifiedChatList(true)">
             <option value="ALL">Semua Lapak</option>
           </select>
-          <select id="uiChatSortSelect" class="ui-chip" style="padding:3.5px 6px;" onchange="onUnifiedChatSortChange(this.value)" title="Urutkan daftar chat (Belum Dibaca selalu paling atas)">
-            <option value="TIME">Urut: Terbaru</option>
-            <option value="STORE">Urut: Per Toko</option>
+          <select id="uiChatSortSelect" class="ui-chip" style="padding:3.5px 7px;" onchange="setUnifiedChatSort(this.value)" title="Urutkan chat (Belum Dibaca selalu diprioritaskan paling atas)">
+            <option value="LATEST">🕒 Terbaru</option>
+            <option value="STORE">🏪 Per Toko</option>
           </select>
         </div>
       </div>
@@ -4272,7 +4281,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.21</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.22</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4283,7 +4292,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.21 → Terbaru: v2.10.21</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.22 → Terbaru: v2.10.22</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -4456,7 +4465,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.21</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.22</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4681,7 +4690,7 @@
 <div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
   <div class="lm-header">
     <div class="lm-header-left">
-      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v2.10.21</span></span>
+      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v2.10.22</span></span>
       <div class="lm-pill-tabs">
         <button type="button" id="lmTabChatBtn" class="lm-tab-btn active" onclick="LiteModeEngine.switchMainTab('CHAT')">
           Chat <span id="lmChatUnreadPill" class="lm-tab-pill">0</span>
@@ -4727,9 +4736,9 @@
             <option value="UNREAD">Belum Dibaca</option>
             <option value="PINNED">Disematkan (Pin)</option>
           </select>
-          <select id="lmChatSortSelect" class="lm-select" onchange="LiteModeEngine.onChatSortChange()" title="Urutkan daftar chat (Belum Dibaca selalu prioritas paling atas)">
-            <option value="TIME">Urut: Terbaru</option>
-            <option value="STORE">Urut: Per Toko</option>
+          <select id="lmSortSelect" class="lm-select" onchange="LiteModeEngine.onSortModeChange()" title="Urutkan daftar (Chat Belum Dibaca selalu di paling atas)">
+            <option value="LATEST">🕒 Terbaru</option>
+            <option value="STORE">🏪 Per Toko</option>
           </select>
           <span id="lmCountBadge" class="lm-count-badge">0</span>
         </div>
@@ -7518,15 +7527,29 @@
   let desiredReturnFlowTab = '';
   let unifiedActiveChat = null;
   let unifiedChatFilter = 'ALL';
-  const STORAGE_UNIFIED_CHAT_SORT_KEY = 'CODESHOP_UNIFIED_CHAT_SORT_V1';
-  let unifiedChatSort = (() => {
-    try { return localStorage.getItem(STORAGE_UNIFIED_CHAT_SORT_KEY) === 'STORE' ? 'STORE' : 'TIME'; } catch { return 'TIME'; }
+  const STORAGE_CHAT_SORT_KEY = 'CODESHOP_CHAT_SORT_MODE_V1';
+  let unifiedChatSortMode = (() => {
+    try {
+      const v = localStorage.getItem(STORAGE_CHAT_SORT_KEY);
+      return v === 'STORE' ? 'STORE' : 'LATEST';
+    } catch { return 'LATEST'; }
   })();
-  function onUnifiedChatSortChange(mode) {
-    unifiedChatSort = mode === 'STORE' ? 'STORE' : 'TIME';
-    try { localStorage.setItem(STORAGE_UNIFIED_CHAT_SORT_KEY, unifiedChatSort); } catch (_) {}
-    const sel = document.getElementById('uiChatSortSelect');
-    if (sel && sel.value !== unifiedChatSort) sel.value = unifiedChatSort;
+
+  function getStoreSortRank(code) {
+    const idx = stores.indexOf(code);
+    return idx >= 0 ? idx : 9999;
+  }
+
+  function setUnifiedChatSort(mode) {
+    unifiedChatSortMode = mode === 'STORE' ? 'STORE' : 'LATEST';
+    try { localStorage.setItem(STORAGE_CHAT_SORT_KEY, unifiedChatSortMode); } catch (_) {}
+    const nSel = document.getElementById('uiChatSortSelect');
+    if (nSel && nSel.value !== unifiedChatSortMode) nSel.value = unifiedChatSortMode;
+    const lSel = document.getElementById('lmSortSelect');
+    if (lSel && lSel.value !== unifiedChatSortMode) lSel.value = unifiedChatSortMode;
+    if (window.LiteModeEngine && typeof window.LiteModeEngine.onSortModeExternalSync === 'function') {
+      window.LiteModeEngine.onSortModeExternalSync(unifiedChatSortMode);
+    }
     renderUnifiedChatList(true);
   }
   let showNativeListInUnified = false;
@@ -10286,31 +10309,32 @@
     else if (unifiedChatFilter === 'REPLIED') merged = merged.filter((c) => !isTikTokStore(c.store) || (!c.isUnreplied && c.unreadNum === 0));
     if (q) merged = merged.filter((c) => `${c.store} ${c.buyerName} ${c.lastMsg} ${c.statusLabel || ''}`.toLowerCase().includes(q));
 
-    const uiSortSel = document.getElementById('uiChatSortSelect');
-    if (uiSortSel && uiSortSel.value !== unifiedChatSort) uiSortSel.value = unifiedChatSort;
+    const sortSel = document.getElementById('uiChatSortSelect');
+    if (sortSel && sortSel.value !== unifiedChatSortMode) sortSel.value = unifiedChatSortMode;
 
+    // v2.10.22: Prioritas #1 SELALU Belum Dibaca (unreadNum > 0) di paling atas,
+    // lalu urut berdasarkan Waktu Terbaru (LATEST) atau Per Toko (STORE)
     merged.sort((a, b) => {
-      // Prioritas #1 MUTLAK: Belum Dibaca SELALU paling atas
       const ua = a.unreadNum > 0 ? 1 : 0;
       const ub = b.unreadNum > 0 ? 1 : 0;
       if (ub !== ua) return ub - ua;
 
-      // Prioritas #2: Belum Dibalas di atas yang sudah dibalas
-      const ura = a.isUnreplied ? 1 : 0;
-      const urb = b.isUnreplied ? 1 : 0;
-      if (urb !== ura) return urb - ura;
-
-      if (unifiedChatSort === 'STORE') {
-        const cmp = getStoreLabel(a.store).localeCompare(getStoreLabel(b.store), 'id', { sensitivity: 'base' });
-        if (cmp !== 0) return cmp;
+      if (unifiedChatSortMode === 'STORE') {
+        const sr = getStoreSortRank(a.store) - getStoreSortRank(b.store);
+        if (sr !== 0) return sr;
+        const sc = String(a.store || '').localeCompare(String(b.store || ''));
+        if (sc !== 0) return sc;
       }
 
       const ra = parseTimeRank(a.time);
       const rb = parseTimeRank(b.time);
-      return rb - ra;
+      if (rb !== ra) return rb - ra;
+      const unrepDiff = (b.isUnreplied ? 1 : 0) - (a.isUnreplied ? 1 : 0);
+      if (unrepDiff !== 0) return unrepDiff;
+      return String(a.buyerName || '').localeCompare(String(b.buyerName || ''));
     });
 
-    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedChatSort, unifiedActiveChat, merged });
+    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedChatSortMode, unifiedActiveChat, merged });
     if (!forceRender && sig === lastUnifiedChatsSig) {
       if (isUnifiedChatActive() && !unifiedActiveChat) renderChatStageOverview();
       return;
@@ -10329,31 +10353,54 @@
       return;
     }
 
-    const ucGroupCounts = new Map();
-    if (unifiedChatSort === 'STORE') {
-      merged.forEach((c) => {
-        const gk = `${c.unreadNum > 0 ? 'U' : 'R'}::${c.store}`;
-        ucGroupCounts.set(gk, (ucGroupCounts.get(gk) || 0) + 1);
+    const totalUnreadNormal = merged.filter((x) => x.unreadNum > 0).length;
+    const totalReadNormal = merged.length - totalUnreadNormal;
+    const storeGroupCountsNormal = new Map();
+    if (unifiedChatSortMode === 'STORE') {
+      merged.forEach((x) => {
+        const gk = `${x.unreadNum > 0 ? 'U' : 'R'}::${x.store}`;
+        storeGroupCountsNormal.set(gk, (storeGroupCountsNormal.get(gk) || 0) + 1);
       });
     }
-    let lastUcGroup = '';
 
-    box.innerHTML = merged.map((c) => {
-      const isAct = unifiedActiveChat && unifiedActiveChat.store === c.store && unifiedActiveChat.buyerName === c.buyerName;
+    let lastGroupKeyNormal = '';
+    let shownReadDividerNormal = false;
+    const partsNormal = [];
+
+    merged.forEach((c) => {
       const isUnread = c.unreadNum > 0;
       const color = getStoreColor(c.store);
-      const avatarHtml = c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : esc((c.buyerName || '?').charAt(0).toUpperCase());
-      let grpHdrHtml = '';
-      if (unifiedChatSort === 'STORE') {
+
+      if (unifiedChatSortMode === 'STORE') {
         const gk = `${isUnread ? 'U' : 'R'}::${c.store}`;
-        if (gk !== lastUcGroup) {
-          lastUcGroup = gk;
-          const gCnt = ucGroupCounts.get(gk) || 0;
-          grpHdrHtml = `<div class="uc-group-hdr ${isUnread ? 'unread' : ''}"><span class="lm-group-hdr-left"><img class="uc-plat-icon" style="margin:0;width:13px;height:13px;" src="${getPlatformLogo(c.store)}" alt=""><span>${isUnread ? '🔴 BELUM DIBACA • ' : ''}${esc(getStoreLabel(c.store))}</span></span><span>${gCnt} chat</span></div>`;
+        if (gk !== lastGroupKeyNormal) {
+          lastGroupKeyNormal = gk;
+          const cnt = storeGroupCountsNormal.get(gk) || 0;
+          partsNormal.push(`
+            <div class="uc-group-hdr ${isUnread ? 'unread-grp' : ''}" style="border-left-color:${isUnread ? 'var(--brand)' : color};">
+              <span class="lm-grp-left">
+                ${isUnread ? '<span>🔴 BELUM DIBACA •</span>' : ''}
+                <img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.store)}" alt="">
+                <span>${esc(getStoreLabel(c.store))}</span>
+              </span>
+              <span class="lm-grp-cnt">${cnt}</span>
+            </div>
+          `);
+        }
+      } else if (totalUnreadNormal > 0 && totalReadNormal > 0) {
+        if (lastGroupKeyNormal === '' && isUnread) {
+          lastGroupKeyNormal = 'U';
+          partsNormal.push(`<div class="uc-group-hdr unread-grp"><span class="lm-grp-left"><span>🔴 BELUM DIBACA (PRIORITAS)</span></span><span class="lm-grp-cnt">${totalUnreadNormal}</span></div>`);
+        } else if (!isUnread && !shownReadDividerNormal) {
+          shownReadDividerNormal = true;
+          partsNormal.push(`<div class="uc-group-hdr read-div"><span class="lm-grp-left"><span>✓ SUDAH DIBACA</span></span><span class="lm-grp-cnt">${totalReadNormal}</span></div>`);
         }
       }
 
-      return `${grpHdrHtml}
+      const isAct = unifiedActiveChat && unifiedActiveChat.store === c.store && unifiedActiveChat.buyerName === c.buyerName;
+      const avatarHtml = c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : esc((c.buyerName || '?').charAt(0).toUpperCase());
+
+      partsNormal.push(`
         <div class="uc-cell ${isAct ? 'active' : ''} ${isUnread ? 'unread' : ''}" data-store="${esc(c.store)}" data-buyer="${esc(c.buyerName)}">
           <div class="uc-avatar">${avatarHtml}</div>
           <div class="uc-body">
@@ -10374,8 +10421,9 @@
             </div>
           </div>
         </div>
-      `;
-    }).join('');
+      `);
+    });
+    box.innerHTML = partsNormal.join('');
 
     if (!forceRender) box.scrollTop = prevScroll;
     if (isUnifiedChatActive() && !unifiedActiveChat) renderChatStageOverview();
@@ -17549,7 +17597,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '2.10.21'
+        version: '2.10.22'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -18593,7 +18641,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.21', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.22', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -20286,7 +20334,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.21)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.22)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -21894,9 +21942,7 @@
       sendingReply: false,
       tab: 'CHAT',
       platformFilter: 'ALL',
-      chatSort: (() => {
-        try { return localStorage.getItem('CODESHOP_LITE_CHAT_SORT_V1') === 'STORE' ? 'STORE' : 'TIME'; } catch { return 'TIME'; }
-      })(),
+      sortMode: unifiedChatSortMode || 'LATEST',
       listHidden: false,
       accounts: [],
       conversations: [],
@@ -25456,24 +25502,29 @@
     // =========================================================================
     // C. REALTIME PER-ACCOUNT SYNC ENGINE + UI RENDERING (ZERO-FLICKER DIRTY CHECK)
     // =========================================================================
-    function sortLiteConversations(list) {
-      const mode = state.chatSort === 'STORE' ? 'STORE' : 'TIME';
-      return [...list].sort((a, b) => {
-        // Prioritas #1 MUTLAK: Chat Belum Dibaca SELALU paling atas
-        const ua = a.unreadCount > 0 ? 1 : 0;
-        const ub = b.unreadCount > 0 ? 1 : 0;
+    function sortLiteConversationsArray(arr, mode = state.sortMode) {
+      const sortMode = mode === 'STORE' ? 'STORE' : 'LATEST';
+      return arr.sort((a, b) => {
+        // PRIORITAS MUTLAK #1: Belum dibaca (unreadCount > 0) SELALU paling atas
+        const ua = (a.unreadCount || 0) > 0 ? 1 : 0;
+        const ub = (b.unreadCount || 0) > 0 ? 1 : 0;
         if (ub !== ua) return ub - ua;
 
-        if (mode === 'STORE') {
-          const sa = String(a.storeLabel || a.storeCode || '');
-          const sb = String(b.storeLabel || b.storeCode || '');
-          const cmp = sa.localeCompare(sb, 'id', { sensitivity: 'base' });
-          if (cmp !== 0) return cmp;
-          return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+        // PRIORITAS #2: Jika mode Per Toko -> kelompokkan & urutkan sesuai urutan toko
+        if (sortMode === 'STORE') {
+          const sr = getStoreSortRank(a.storeCode) - getStoreSortRank(b.storeCode);
+          if (sr !== 0) return sr;
+          const sc = String(a.storeLabel || a.storeCode || '').localeCompare(String(b.storeLabel || b.storeCode || ''));
+          if (sc !== 0) return sc;
         }
 
-        // Mode TIME: Waktu terbaru paling atas (di dalam grup Unread maupun grup Sudah Dibaca)
-        return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+        // PRIORITAS #3: Waktu pesan terbaru paling atas
+        const td = (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+        if (td !== 0) return td;
+
+        // Tie-breaker: pinned, lalu nama pembeli
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+        return String(a.buyerName || '').localeCompare(String(b.buyerName || ''));
       });
     }
 
@@ -25484,9 +25535,7 @@
           acc.conversations.forEach((c) => merged.push(c));
         }
       });
-      const sorted = sortLiteConversations(merged);
-      merged.length = 0;
-      sorted.forEach((c) => merged.push(c));
+      sortLiteConversationsArray(merged, state.sortMode);
 
       const unreadSig = merged.filter((c) => c.unreadCount > 0).map((c) => `${c.key}:${c.unreadCount}:${c.lastTimeMs}`).join('|');
       if (state.lastUnreadSig && unreadSig && unreadSig !== state.lastUnreadSig) {
@@ -25607,11 +25656,6 @@
     }
 
     function updateStatusFilterOptions() {
-      const sortSel = document.getElementById('lmChatSortSelect');
-      if (sortSel) {
-        sortSel.style.display = state.tab === 'CHAT' ? '' : 'none';
-        sortSel.value = state.chatSort === 'STORE' ? 'STORE' : 'TIME';
-      }
       const sel = document.getElementById('lmStatusFilter');
       if (!sel) return;
       if (state.tab === 'CHAT') {
@@ -25644,14 +25688,6 @@
     function onStatusFilterChange() {
       renderList(true);
       if (state.tab === 'ORDER') syncOrdersNow(true);
-    }
-
-    function onChatSortChange() {
-      const sel = document.getElementById('lmChatSortSelect');
-      state.chatSort = (sel && sel.value === 'STORE') ? 'STORE' : 'TIME';
-      try { localStorage.setItem('CODESHOP_LITE_CHAT_SORT_V1', state.chatSort); } catch (_) {}
-      rebuildMergedConversations();
-      renderList(true);
     }
 
     function updateNoticeBar() {
@@ -25713,7 +25749,7 @@
       const fl = document.getElementById('lmStatusFilter')?.value || 'ALL';
 
       if (state.tab === 'CHAT') {
-        const filtered = state.conversations.filter((c) => {
+        const list = state.conversations.filter((c) => {
           if (pf !== 'ALL' && c.platform !== pf) return false;
           if (st !== 'ALL' && c.storeCode !== st) return false;
           if (fl === 'UNREAD' && !(c.unreadCount > 0)) return false;
@@ -25724,11 +25760,11 @@
           }
           return true;
         });
-        return sortLiteConversations(filtered);
+        return sortLiteConversationsArray(list, state.sortMode);
       }
 
       if (state.tab === 'ORDER') {
-        return state.orders.filter((o) => {
+        const list = state.orders.filter((o) => {
           if (pf !== 'ALL' && o.platform !== pf) return false;
           if (st !== 'ALL' && o.storeCode !== st) return false;
           if (fl === 'URGENT_INSTANT') {
@@ -25744,9 +25780,18 @@
           }
           return true;
         });
+        return list.sort((a, b) => {
+          if (state.sortMode === 'STORE') {
+            const sr = getStoreSortRank(a.storeCode) - getStoreSortRank(b.storeCode);
+            if (sr !== 0) return sr;
+            const sc = String(a.storeLabel || a.storeCode || '').localeCompare(String(b.storeLabel || b.storeCode || ''));
+            if (sc !== 0) return sc;
+          }
+          return (b.createTimeMs || 0) - (a.createTimeMs || 0);
+        });
       }
 
-      return state.returns.filter((r) => {
+      const retList = state.returns.filter((r) => {
         if (pf !== 'ALL' && r.platform !== pf) return false;
         if (st !== 'ALL' && r.storeCode !== st) return false;
         if (fl === 'NEED_ACTION' && !r.needsAction) return false;
@@ -25757,6 +25802,14 @@
           if (!hay.includes(q)) return false;
         }
         return true;
+      });
+      return retList.sort((a, b) => {
+        if (Boolean(a.needsAction) !== Boolean(b.needsAction)) return a.needsAction ? -1 : 1;
+        if (state.sortMode === 'STORE') {
+          const sr = getStoreSortRank(a.storeCode) - getStoreSortRank(b.storeCode);
+          if (sr !== 0) return sr;
+        }
+        return (b.createTimeMs || 0) - (a.createTimeMs || 0);
       });
     }
 
@@ -25778,7 +25831,7 @@
         }
       }
 
-      const sig = state.tab + '|' + state.chatSort + '|' + state.selectedKey + '|' + items.map((x) =>
+      const sig = state.tab + '|' + state.sortMode + '|' + state.selectedKey + '|' + items.map((x) =>
         state.tab === 'CHAT'
           ? `${x.key}:${x.unreadCount}:${x.lastTimeMs}:${x.buyerName}:${x.buyerAvatar}:${x.preview}`
           : (state.tab === 'ORDER' ? `${x.key}:${x.status}:${x.totalPrice}` : `${x.key}:${x.status}:${x.refundAmount}:${x.dueDateMs}`)
@@ -25794,29 +25847,44 @@
 
       const prevScrollTop = box.scrollTop;
       if (state.tab === 'CHAT') {
+        const totalUnr = items.filter((c) => c.unreadCount > 0).length;
+        const totalRead = items.length - totalUnr;
         const grpCounts = new Map();
-        if (state.chatSort === 'STORE') {
+        if (state.sortMode === 'STORE') {
           items.forEach((c) => {
             const gk = `${c.unreadCount > 0 ? 'U' : 'R'}::${c.storeCode}`;
             grpCounts.set(gk, (grpCounts.get(gk) || 0) + 1);
           });
         }
-        let lastGrp = '';
-        box.innerHTML = items.map((c) => {
+
+        let lastGk = '';
+        let shownReadDiv = false;
+        const htmlParts = [];
+        items.forEach((c) => {
           const sel = state.selectedKey === c.key;
           const unr = c.unreadCount > 0;
           const stColor = getStoreColor(c.storeCode);
-          let hdrHtml = '';
-          if (state.chatSort === 'STORE') {
+
+          if (state.sortMode === 'STORE') {
             const gk = `${unr ? 'U' : 'R'}::${c.storeCode}`;
-            if (gk !== lastGrp) {
-              lastGrp = gk;
+            if (gk !== lastGk) {
+              lastGk = gk;
               const gCnt = grpCounts.get(gk) || 0;
-              hdrHtml = `<div class="lm-group-hdr ${unr ? 'unread' : ''}"><span class="lm-group-hdr-left"><img class="uc-plat-icon" style="margin:0;width:13px;height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${unr ? '🔴 BELUM DIBACA • ' : ''}${esc(c.storeLabel)}</span></span><span>${gCnt} chat</span></div>`;
+              htmlParts.push(`<div class="lm-group-hdr ${unr ? 'unread-grp' : ''}" style="border-left-color:${unr ? 'var(--brand)' : stColor};"><span class="lm-grp-left">${unr ? '<span>🔴 BELUM DIBACA •</span>' : ''}<img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${esc(c.storeLabel)}</span></span><span class="lm-grp-cnt">${gCnt}</span></div>`);
+            }
+          } else if (totalUnr > 0 && totalRead > 0) {
+            if (lastGk === '' && unr) {
+              lastGk = 'U';
+              htmlParts.push(`<div class="lm-group-hdr unread-grp"><span class="lm-grp-left"><span>🔴 BELUM DIBACA (PRIORITAS)</span></span><span class="lm-grp-cnt">${totalUnr}</span></div>`);
+            } else if (!unr && !shownReadDiv) {
+              shownReadDiv = true;
+              htmlParts.push(`<div class="lm-group-hdr read-div"><span class="lm-grp-left"><span>✓ SUDAH DIBACA</span></span><span class="lm-grp-cnt">${totalRead}</span></div>`);
             }
           }
-          return `${hdrHtml}<div class="lm-chat-row ${unr ? 'unread' : ''} ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(c.key)}')">${renderAvatarHtml(c.buyerName, c.buyerAvatar, c.storeCode, false)}<div class="lm-chat-body"><div class="lm-chat-r1"><div class="lm-chat-namewrap"><img class="uc-plat-icon" src="${getPlatformLogo(c.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(getStoreDisplayCode(c.storeCode))}</span>${c.pinned ? '<span class="lm-tag pinned">PIN</span>' : ''}<span class="lm-chat-name">${esc(c.buyerName)}</span></div><span class="lm-chat-time">${esc(formatShortTime(c.lastTimeMs))}</span></div><div class="lm-chat-r2"><span class="lm-chat-preview">${esc(c.preview || '-')}</span>${unr ? `<span class="lm-tag unread">${c.unreadCount}</span>` : ''}</div></div></div>`;
-        }).join('');
+
+          htmlParts.push(`<div class="lm-chat-row ${unr ? 'unread' : ''} ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(c.key)}')">${renderAvatarHtml(c.buyerName, c.buyerAvatar, c.storeCode, false)}<div class="lm-chat-body"><div class="lm-chat-r1"><div class="lm-chat-namewrap"><img class="uc-plat-icon" src="${getPlatformLogo(c.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(getStoreDisplayCode(c.storeCode))}</span>${c.pinned ? '<span class="lm-tag pinned">PIN</span>' : ''}<span class="lm-chat-name">${esc(c.buyerName)}</span></div><span class="lm-chat-time">${esc(formatShortTime(c.lastTimeMs))}</span></div><div class="lm-chat-r2"><span class="lm-chat-preview">${esc(c.preview || '-')}</span>${unr ? `<span class="lm-tag unread">${c.unreadCount}</span>` : ''}</div></div></div>`);
+        });
+        box.innerHTML = htmlParts.join('');
       } else if (state.tab === 'ORDER') {
         box.innerHTML = items.map((o) => {
           const sel = state.selectedKey === o.key;
@@ -26671,6 +26739,31 @@
       renderList(true);
     }
 
+    function onSortModeChange() {
+      const sel = document.getElementById('lmSortSelect');
+      const val = sel?.value === 'STORE' ? 'STORE' : 'LATEST';
+      state.sortMode = val;
+      unifiedChatSortMode = val;
+      try { localStorage.setItem(STORAGE_CHAT_SORT_KEY, val); } catch (_) {}
+      const nSel = document.getElementById('uiChatSortSelect');
+      if (nSel) nSel.value = val;
+      rebuildMergedConversations();
+      renderList(true);
+      showToast(val === 'STORE'
+        ? '🏪 Urutan: Per Toko (Belum Dibaca tetap prioritas paling atas)'
+        : '🕒 Urutan: Waktu Terbaru (Belum Dibaca tetap prioritas paling atas)');
+    }
+
+    function onSortModeExternalSync(val) {
+      state.sortMode = val === 'STORE' ? 'STORE' : 'LATEST';
+      const lSel = document.getElementById('lmSortSelect');
+      if (lSel && lSel.value !== state.sortMode) lSel.value = state.sortMode;
+      if (state.active) {
+        rebuildMergedConversations();
+        renderList(true);
+      }
+    }
+
     // === MASUK MODE LITE (Ctrl + Shift + L) ===
     async function enterLiteMode() {
       if (state.active || state.entering) return;
@@ -26700,6 +26793,9 @@
       state.lastRoomTopId = '';
       state.lastListRenderSig = '';
       state.lastRoomRenderSig = '';
+      state.sortMode = unifiedChatSortMode || 'LATEST';
+      const lSortSel = document.getElementById('lmSortSelect');
+      if (lSortSel) lSortSel.value = state.sortMode;
       loadQuickReplies();
       renderQuickReplyStrip();
       document.getElementById('lmTabChatBtn')?.classList.add('active');
@@ -26739,7 +26835,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Mode Lite Pro v2.10.21 (Chat Pro + Detail Pesanan + Retur/Batal) AKTIF! Tekan Ctrl+Shift+N untuk Mode Normal.');
+      showToast('⚡ Mode Lite Pro v2.10.22 (Sort Chat by Toko / Terbaru • Prioritas Belum Dibaca) AKTIF! Tekan Ctrl+Shift+N untuk Mode Normal.');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -26784,8 +26880,9 @@
       toggleLeftList,
       setPlatformFilter,
       onFilterChange,
+      onSortModeChange,
+      onSortModeExternalSync,
       onStatusFilterChange,
-      onChatSortChange,
       renderList,
       selectItem,
       reloadSelectedDetail,
