@@ -1,9 +1,9 @@
 {
-  "version": "2.10.18",
+  "version": "2.10.19",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f953093c660d96011e1fb54edb6d8d410ed993cec4b79a0125cca30d515f04c5",
-  "notes": "v2.10.18: Upgrade Mode Lite Realtime & Media: (1) Chat masuk instan tanpa delay via Shopee Native WebSocket Push (wss://chat-ws.shopee.co.id) + Per-Account Non-Blocking Delta Loop (1.0 dtk room aktif, 1.5\u20131.8 dtk daftar chat; akun belum login otomatis backoff 45 dtk agar tidak menghambat akun aktif) + dirty-check anti-kedip. (2) Render media lengkap di bubble chat: Gambar (klik zoom), Stiker Shopee/TikTok, dan pemutar Video inline (<video controls> + tombol buka video). (3) Perbaikan total TikTok/Tokopedia IMCloud: filter 100% pesan sistem command_type:7/added_participant, fast-forward cursor ke pesan TERBARU (bukan stuck cursor 0), serta batch resolve nama & foto profil pembeli asli.",
-  "releasedAt": "10 Des 2026 15:52 WIB",
+  "sha256": "d9d60eea01a4c3e36a3a6876a2856127b4d7601e8ca71dbc4458bf8f7ba86540",
+  "notes": "v2.10.19: Hotfix kritis Mode Lite: (1) Perbaikan kirim pesan Shopee (tambah x-csrftoken + Referer + auto-fallback ephemeral 1KB same-origin dengan HttpOnly cookie & auto-refresh JWT + status kirim inline + fix z-index toast & lightbox di atas Mode Lite). (2) Perbaikan total TikTok/Tokopedia IMCloud: koreksi bug nomor field Protobuf MessageBody (f=5 conversation_short_id bukan message_type yang sebelumnya memfilter 100% pesan!), ganti crawl 28-loop lambat dengan InitV2 (v2/message/get_by_user_init) & get_list_by_user untuk langsung ambil chat terbaru (<1 dtk), fallback auth HttpOnly otomatis, serta enrich nama/foto pembeli secara non-blocking di background.",
+  "releasedAt": "10 Des 2026 16:02 WIB",
   "installerUrl": ""
 }
