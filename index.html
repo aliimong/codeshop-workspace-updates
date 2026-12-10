@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.17</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.18</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3105,6 +3105,24 @@
   .lm-prod-link:hover { background: var(--blue); color: #ffffff; border-color: var(--blue); }
   .lm-msg-card { padding: 6px 9px; border-radius: 7px; background: #f1f5f9; font-size: 11.8px; color: #334155; border: 1px solid #e2e8f0; }
   .lm-msg-img { display: block; max-width: 230px; max-height: 230px; border-radius: 7px; border: 1px solid #e2e8f0; cursor: zoom-in; object-fit: cover; }
+  .lm-msg-sticker {
+    display: block; max-width: 120px; max-height: 120px; object-fit: contain;
+    background: transparent; border: none; border-radius: 6px;
+  }
+  .lm-msg-video-wrap {
+    display: flex; flex-direction: column; gap: 5px; max-width: 280px;
+  }
+  .lm-msg-video {
+    display: block; width: 100%; max-width: 270px; max-height: 260px;
+    border-radius: 8px; background: #0f172a; border: 1px solid #cbd5e1;
+  }
+  .lm-media-actions {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .lm-msg.media-only {
+    background: transparent; border: none; box-shadow: none; padding: 2px 4px;
+  }
+
 
   .lm-card { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; flex-shrink: 0; }
   .lm-card-title { font-weight: 800; font-size: 13px; color: var(--text); margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -3191,7 +3209,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.17</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.18</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -4022,7 +4040,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.17</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.18</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4033,7 +4051,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.17 → Terbaru: v2.10.17</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.18 → Terbaru: v2.10.18</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -4206,7 +4224,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.17</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.18</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4431,7 +4449,7 @@
 <div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
   <div class="lm-header">
     <div class="lm-header-left">
-      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v2.10.17</span></span>
+      <span class="lm-title">Codeshop Desk <span class="lm-lite-chip">⚡ LITE v2.10.18</span></span>
       <div class="lm-pill-tabs">
         <button type="button" id="lmTabChatBtn" class="lm-tab-btn active" onclick="LiteModeEngine.switchMainTab('CHAT')">
           Chat <span id="lmChatUnreadPill" class="lm-tab-pill">0</span>
@@ -4443,8 +4461,8 @@
       <button type="button" id="lmToggleListBtn" class="lm-header-btn" onclick="LiteModeEngine.toggleLeftList()" title="Sembunyikan/Tampilkan panel daftar kiri">◀ Lipat Daftar</button>
     </div>
     <div class="lm-header-right">
-      <span id="lmRamStatPill" class="lm-ram-pill" title="Mode Lite aktif — 0 webview menetap di RAM, auto-sync cepat tiap 3–5 detik">
-        <span class="lm-live-dot"></span><span id="lmRamStatTxt">0 Webview • Live 3d</span>
+      <span id="lmRamStatPill" class="lm-ram-pill" title="Mode Lite Realtime — 0 webview menetap di RAM, WebSocket Push + Delta Sync 1 detik">
+        <span class="lm-live-dot"></span><span id="lmRamStatTxt">0 Webview • Realtime</span>
       </span>
       <button type="button" id="lmSyncBtn" class="lm-header-btn" onclick="LiteModeEngine.syncAll(true)">↻ Sync</button>
       <button type="button" class="lm-header-btn primary" onclick="LiteModeEngine.exitLiteMode()" title="Kembali ke Mode Normal (Ctrl + Shift + N)">🖥 Mode Normal</button>
@@ -4502,7 +4520,7 @@
         <textarea id="lmReplyBox" class="lm-reply-box" placeholder="Tulis balasan teks di sini... (Enter untuk kirim, Shift+Enter baris baru)" onkeydown="LiteModeEngine.onReplyKeydown(event)"></textarea>
         <div class="lm-footer-actions">
           <button type="button" class="lm-btn-danger-outline" onclick="LiteModeEngine.clearReplyBox()">Bersihkan</button>
-          <span id="lmSendHint" style="font-size:11.2px; color:#64748b;">Pure API • Auto-sync 3 detik</span>
+          <span id="lmSendHint" style="font-size:11.2px; color:#64748b;">Pure API • Realtime Push + 1d Delta</span>
           <button type="button" id="lmSendBtn" class="lm-btn-send" onclick="LiteModeEngine.sendCurrentReply()">Kirim Balasan ➤</button>
         </div>
       </div>
@@ -17213,7 +17231,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '2.10.17'
+        version: '2.10.18'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -18257,7 +18275,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.17', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.18', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -19940,7 +19958,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.17)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.18)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -21222,7 +21240,7 @@
      ========================================================================= */
   window.__csLiteModeActive = false;
 
-  // === PROTOBUF PURE-JS (Uint8Array, 0 Dependency) ===
+  // === PROTOBUF PURE-JS (Uint8Array, 0 Dependency — v2.10.18 Enhanced) ===
   const LiteProto = (() => {
     const te = new TextEncoder();
     const td = new TextDecoder('utf-8');
@@ -21269,6 +21287,53 @@
       return out;
     };
 
+    const isByteDanceCommandContent = (contentStr, msgType, ext) => {
+      if (msgType >= 50000) return true;
+      if (ext && (ext['s:is_command'] === 'true' || ext['s:command_type'])) return true;
+      const s = String(contentStr || '').trim();
+      if (s.startsWith('{') && s.endsWith('}')) {
+        if (/"command_type"\s*:|"added_participant"|"removed_participant"|"conversation_setting"|"mark_read"|"conversation_core_info"|"read_index"/i.test(s)) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    const parseMsgBodyEntry = (u8Slice) => {
+      const msg = {
+        conversationId: '', serverMessageId: '', messageType: 0, indexInConv: 0n,
+        sender: '', content: '', createTimeMs: 0, ext: {}
+      };
+      for (const it of decWire(u8Slice)) {
+        if (it.f === 1 && it.wt === 2) msg.conversationId = td.decode(it.v);
+        else if (it.f === 3 && it.wt === 0) msg.serverMessageId = it.v.toString();
+        else if (it.f === 5 && it.wt === 0) msg.messageType = Number(it.v);
+        else if (it.f === 6 && it.wt === 0) msg.indexInConv = it.v;
+        else if (it.f === 7 && it.wt === 0) msg.sender = it.v.toString();
+        else if (it.f === 8 && it.wt === 2) msg.content = td.decode(it.v);
+        else if (it.f === 9 && it.wt === 2) {
+          let k = '', v = '';
+          for (const kv of decWire(it.v)) {
+            if (kv.f === 1 && kv.wt === 2) k = td.decode(kv.v);
+            else if (kv.f === 2 && kv.wt === 2) v = td.decode(kv.v);
+          }
+          if (k) msg.ext[k] = v;
+        } else if (it.f === 10 && it.wt === 0) msg.createTimeMs = Number(it.v);
+      }
+      const rc = String(msg.ext.sender_role || '');
+      msg.senderRole = rc === '1' ? 'BUYER' : (rc === '2' ? 'SELLER' : (rc === '4' ? 'AUTO' : 'SYSTEM'));
+      msg.isCommand = isByteDanceCommandContent(msg.content, msg.messageType, msg.ext);
+      msg.buyerId = msg.ext['a:im_buyer_id']
+        || msg.ext.buyer_id
+        || msg.ext.pigeon_buyer_id
+        || msg.ext.receiver_id
+        || (msg.senderRole === 'BUYER' ? msg.sender : '')
+        || '';
+      msg.orderId = msg.ext.order_id || '';
+      msg.msgSubType = msg.ext.type || 'text';
+      return msg;
+    };
+
     let seq = 10000;
     const wrap = ({ cmd, token, csId, bodyField, bodyU8 }) => concat([
       pbV(1, cmd), pbV(2, ++seq), pbB(3, '1.2.2'), pbB(4, token),
@@ -21277,10 +21342,10 @@
     ]);
 
     return {
-      buildGetByUser({ token, csId, cursor = 0, limit = 80 }) {
+      buildGetByUser({ token, csId, cursor = 0, limit = 100 }) {
         return wrap({ cmd: 200, token, csId, bodyField: 200, bodyU8: concat([pbV(1, BigInt(cursor || 0)), pbV(2, limit)]) });
       },
-      buildGetByConversation({ token, csId, conversationId, anchorIndex = 0, limit = 30 }) {
+      buildGetByConversation({ token, csId, conversationId, anchorIndex = 0, limit = 40 }) {
         const p = [pbB(1, String(conversationId)), pbV(2, 2), pbV(3, BigInt(conversationId)), pbV(4, 1)];
         if (anchorIndex && BigInt(anchorIndex) > 0n) p.push(pbV(5, BigInt(anchorIndex)));
         p.push(pbV(6, limit));
@@ -21300,6 +21365,27 @@
         p.push(pbV(6, 1000), pbB(8, clientMessageId));
         return wrap({ cmd: 100, token, csId, bodyField: 100, bodyU8: concat(p) });
       },
+      parseGetByUserResp(u8) {
+        const bodyEntry = decWire(u8).find((x) => x.f === 6 && x.wt === 2);
+        if (!bodyEntry) return { messages: [], nextCursor: 0n, hasMore: false };
+        const bFields = decWire(bodyEntry.v);
+        const inner = bFields.find((x) => x.f === 200 && x.wt === 2) || bFields.find((x) => x.wt === 2);
+        if (!inner) return { messages: [], nextCursor: 0n, hasMore: false };
+        const messages = [];
+        let nextCursor = 0n;
+        let hasMore = false;
+        for (const f of decWire(inner.v)) {
+          if (f.f === 1 && f.wt === 2) {
+            const msg = parseMsgBodyEntry(f.v);
+            if (msg.conversationId || msg.content) messages.push(msg);
+          } else if (f.f === 2 && f.wt === 0) {
+            nextCursor = f.v;
+          } else if (f.f === 3 && f.wt === 0) {
+            hasMore = f.v !== 0n;
+          }
+        }
+        return { messages, nextCursor, hasMore };
+      },
       parseMessagesResp(u8, expectedField) {
         const bodyEntry = decWire(u8).find((x) => x.f === 6 && x.wt === 2);
         if (!bodyEntry) return [];
@@ -21309,26 +21395,7 @@
         const msgs = [];
         for (const f of decWire(inner.v)) {
           if (f.f !== 1 || f.wt !== 2) continue;
-          const msg = { conversationId: '', serverMessageId: '', sender: '', content: '', createTimeMs: 0, ext: {} };
-          for (const it of decWire(f.v)) {
-            if (it.f === 1 && it.wt === 2) msg.conversationId = td.decode(it.v);
-            else if (it.f === 3 && it.wt === 0) msg.serverMessageId = it.v.toString();
-            else if (it.f === 7 && it.wt === 0) msg.sender = it.v.toString();
-            else if (it.f === 8 && it.wt === 2) msg.content = td.decode(it.v);
-            else if (it.f === 9 && it.wt === 2) {
-              let k = '', v = '';
-              for (const kv of decWire(it.v)) {
-                if (kv.f === 1 && kv.wt === 2) k = td.decode(kv.v);
-                else if (kv.f === 2 && kv.wt === 2) v = td.decode(kv.v);
-              }
-              if (k) msg.ext[k] = v;
-            } else if (it.f === 10 && it.wt === 0) msg.createTimeMs = Number(it.v);
-          }
-          const rc = String(msg.ext.sender_role || '');
-          msg.senderRole = rc === '1' ? 'BUYER' : (rc === '2' ? 'SELLER' : (rc === '4' ? 'AUTO' : 'SYSTEM'));
-          msg.buyerId = msg.ext['a:im_buyer_id'] || msg.ext.receiver_id || '';
-          msg.orderId = msg.ext.order_id || '';
-          msg.msgSubType = msg.ext.type || 'text';
+          const msg = parseMsgBodyEntry(f.v);
           if (msg.conversationId || msg.content) msgs.push(msg);
         }
         return msgs;
@@ -21336,9 +21403,9 @@
     };
   })();
 
-  // === ENGINE MODE LITE v2.10.17 (PURE API + EPHEMERAL 1KB HTTPONLY BRIDGE + REALTIME POLLING) ===
+  // === ENGINE MODE LITE v2.10.18 (TRUE REALTIME PUSH + DELTA + FULL MEDIA + TIKTOK FIXED) ===
   const LiteModeEngine = (() => {
-    const STORAGE_LITE_CACHE_KEY = 'CODESHOP_LITE_AUTH_CACHE_V21017';
+    const STORAGE_LITE_CACHE_KEY = 'CODESHOP_LITE_AUTH_CACHE_V21018';
     const SHOPEE_BASE = 'https://seller.shopee.co.id';
     const TIKTOK_BASE = 'https://seller-id.tokopedia.com';
     const TIKTOK_IM_FALLBACK = 'https://oec-im-tt-sg.tiktokglobalshopv.com/';
@@ -21372,8 +21439,8 @@
     const state = {
       active: false,
       entering: false,
-      tab: 'CHAT',           // 'CHAT' | 'ORDER'
-      platformFilter: 'ALL', // 'ALL' | 'SHOPEE' | 'TIKTOK'
+      tab: 'CHAT',
+      platformFilter: 'ALL',
       listHidden: false,
       accounts: [],
       conversations: [],
@@ -21383,15 +21450,17 @@
       roomLoading: false,
       syncing: false,
       orderSyncing: false,
-      listPollTimer: null,
-      roomPollTimer: null,
+      roomLoopTimer: null,
       orderPollTimer: null,
+      accountTimers: new Map(),     // code -> timeoutId (independent non-blocking realtime loop per account)
+      shopeeSockets: new Map(),     // code -> { ws, hbTimer, reconnectTimer, connected }
+      lastListRenderSig: '',
+      lastRoomRenderSig: '',
       lastUnreadSig: '',
       lastRoomTopId: '',
       normalSnapshot: null,
       buyerCache: new Map(),
       convInfoCache: new Map(),
-      shopeeProductCache: new Map(),
       cookieJar: new Map(),
       authCache: (() => {
         const fromDisk = loadJsonSafe(liteAuthCachePath, null);
@@ -21432,6 +21501,34 @@
       return `https://cf.shopee.co.id/file/${s.replace(/^\/+/, '')}`;
     }
 
+    function resolveShopeeVideoUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      if (s.startsWith('//')) return 'https:' + s;
+      return `https://cvf.shopee.co.id/file/${s.replace(/^\/+/, '')}`;
+    }
+
+    function resolveShopeeStickerUrls(c) {
+      if (!c) return { primary: '', fallbacks: [] };
+      const direct = c.sticker_url || c.url || c.image_url || c.thumb_url || '';
+      if (direct) return { primary: resolveShopeeImgUrl(direct), fallbacks: [] };
+      const pkg = String(c.sticker_package_id || c.package_id || '').trim();
+      const sid = String(c.sticker_id || c.id || '').trim();
+      if (pkg && sid) {
+        const cleanSid = sid.replace(/\.(png|webp|gif)$/i, '');
+        return {
+          primary: `https://deo.shopeemobile.com/shopee/shopee-sticker-live-id/packs/${encodeURIComponent(pkg)}/${encodeURIComponent(cleanSid)}@1x.png`,
+          fallbacks: [
+            `https://deo.shopeemobile.com/shopee/shopee-sticker-live-id/packs/${encodeURIComponent(pkg)}/${encodeURIComponent(cleanSid)}@2x.png`,
+            `https://cf.shopee.co.id/file/${encodeURIComponent(sid)}`
+          ]
+        };
+      }
+      if (sid) return { primary: resolveShopeeImgUrl(sid), fallbacks: [] };
+      return { primary: '', fallbacks: [] };
+    }
+
     function resolveAvatarUrl(platform, raw) {
       const s = String(raw || '').trim();
       if (!s) return '';
@@ -21449,6 +21546,21 @@
         return `<div class="${cls}" style="background:${bg};"><img src="${esc(avatarUrl)}" alt="" onerror="this.remove()"></div>`;
       }
       return `<div class="${cls}" style="background:${bg};">${initial}</div>`;
+    }
+
+    function onStickerImgError(imgEl) {
+      if (!imgEl) return;
+      const list = (imgEl.dataset.fallbacks || '').split('||').filter(Boolean);
+      const next = list.shift();
+      if (next) {
+        imgEl.dataset.fallbacks = list.join('||');
+        imgEl.src = next;
+      } else {
+        const ph = document.createElement('span');
+        ph.className = 'lm-msg-card';
+        ph.textContent = '🎭 Stiker';
+        imgEl.replaceWith(ph);
+      }
     }
 
     function mergeCookieJar(partition, cookieObj) {
@@ -21484,7 +21596,6 @@
       return null;
     }
 
-    // === ADAPTER 1: liteGetCookies(partition, url) ===
     async function liteGetCookies(partition, url) {
       try {
         if (window.electronAPI && typeof window.electronAPI.getCookies === 'function') {
@@ -21564,7 +21675,7 @@
             path: u.pathname + u.search,
             method: String(options.method || 'GET').toUpperCase(),
             headers,
-            timeout: Number(options.timeout) || 20000
+            timeout: Number(options.timeout) || 15000
           }, (res) => {
             const code = res.statusCode || 0;
             const setCookies = res.headers && res.headers['set-cookie'];
@@ -21617,7 +21728,6 @@
       });
     }
 
-    // === ADAPTER 2: liteFetch(partition, url, options) ===
     async function liteFetch(partition, url, options = {}) {
       try {
         if (window.electronAPI && typeof window.electronAPI.liteFetch === 'function') {
@@ -21656,9 +21766,7 @@
       return await _liteNodeHttpRequest(partition, url, options);
     }
 
-    // === EPHEMERAL 1KB SAME-ORIGIN HTTPONLY RUNNER (LANGSUNG STOP & REMOVE -> 0 WEBVIEW DI RAM) ===
-    // Dipakai HANYA jika Electron renderer tidak punya akses session.fromPartition sehingga HttpOnly cookies
-    // (SPC_EC / sessionid) tidak terbaca dari document.cookie untuk endpoint Pesanan / Login Token.
+    // Ephemeral 1KB Same-Origin Runner (/robots.txt) — langsung stop() & remove() -> 0 webview menetap di RAM
     function runEphemeralSameOriginTask(partition, originUrl, asyncJsBody, timeoutMs = 8000) {
       return new Promise((resolve) => {
         let done = false;
@@ -21679,7 +21787,6 @@
         };
 
         const timer = setTimeout(() => cleanup(null), timeoutMs);
-
         wv.addEventListener('dom-ready', async () => {
           if (done) return;
           try {
@@ -21694,7 +21801,6 @@
             cleanup({ _error: String(err?.message || err) });
           }
         }, { once: true });
-
         wv.addEventListener('did-fail-load', (ev) => {
           if (ev && ev.isMainFrame && ev.errorCode !== -3) cleanup(null);
         }, { once: true });
@@ -21746,7 +21852,6 @@
       return formatRp(num > 1e9 ? Math.round(num / 1e5) : Math.round(num));
     }
 
-    // === DISCOVER AKUN & PARTITIONS DARI v2.10.15/16 ===
     function discoverAccountsFromApp() {
       const partitionByCode = {};
       views.forEach((rec, key) => {
@@ -21767,6 +21872,17 @@
         const partition = partitionByCode[code] || getStorePartition(code);
         const cached = state.authCache[code] || {};
         if (cached.cookies) mergeCookieJar(partition, cached.cookies);
+        if (cached.buyerCache && typeof cached.buyerCache === 'object') {
+          Object.entries(cached.buyerCache).forEach(([bid, info]) => {
+            if (bid && info) state.buyerCache.set(`${code}:${bid}`, info);
+          });
+        }
+        const ttConvMap = new Map();
+        if (Array.isArray(cached.tiktokConvs)) {
+          cached.tiktokConvs.forEach((c) => {
+            if (c && c.conversationId) ttConvMap.set(String(c.conversationId), c);
+          });
+        }
         return {
           code,
           label: getStoreLabel(code),
@@ -21779,12 +21895,16 @@
           unreadCount: 0,
           shopeeAuth: cached.shopeeAuth || null,
           tiktokAuth: cached.tiktokAuth || null,
-          cachedOrders: Array.isArray(cached.cachedOrders) ? cached.cachedOrders : []
+          tiktokCursor: cached.tiktokCursor ? String(cached.tiktokCursor) : '0',
+          tiktokConvMap: ttConvMap,
+          conversations: [],
+          cachedOrders: Array.isArray(cached.cachedOrders) ? cached.cachedOrders : [],
+          busy: false,
+          wsConnected: false
         };
       });
     }
 
-    // Script JS untuk dijalankan same-origin (di dalam webview aktif ATAU ephemeral 1KB robots.txt)
     function buildShopeeSameOriginOrdersJs(tabCode = 100) {
       return `(async () => {
         const map = {};
@@ -21819,9 +21939,7 @@
         if (!r1 || !r1.ok || (j1 && j1.code && j1.code !== 0)) {
           return { ok: false, step: 'index', status: r1?.status || 0, code: j1?.code, msg: j1?.message || j1?.user_message || '', cookies: map };
         }
-        if (!ids.length) {
-          return { ok: true, orders: [], cookies: map };
-        }
+        if (!ids.length) return { ok: true, orders: [], cookies: map };
 
         const extractCards = (j) => j?.data?.list || j?.data?.order_list || j?.data?.orders || j?.data?.order_cards || [];
         let cards = [];
@@ -21889,7 +22007,6 @@
       })()`;
     }
 
-    // Panen cookie, token webchat/IMCloud & orders secara paralel dari webview aktif sebelum ditutup
     async function harvestAuthFromActiveWebviews(accounts) {
       const jobs = accounts.map(async (acc) => {
         const chatRec = views.get(`${acc.code}:CHAT`);
@@ -21943,13 +22060,11 @@
                   fetchedAt: Date.now()
                 };
               }
-              if (Array.isArray(res.ordersCards) && res.ordersCards.length) {
-                acc.cachedOrders = res.ordersCards;
-              }
-              state.authCache[acc.code] = {
+              if (Array.isArray(res.ordersCards) && res.ordersCards.length) acc.cachedOrders = res.ordersCards;
+              state.authCache[acc.code] = Object.assign(state.authCache[acc.code] || {}, {
                 partition: acc.partition, cookies: res.cookies, shopName: acc.shopName,
                 shopeeAuth: acc.shopeeAuth, cachedOrders: acc.cachedOrders, updatedAt: Date.now()
-              };
+              });
             }
           } else {
             const res = await Promise.race([
@@ -21992,13 +22107,11 @@
               }
               const liveUnread = res.metricsInfo?.data?.shop_live_metrics?.[0]?.unread_count;
               if (typeof liveUnread === 'number') acc.unreadCount = liveUnread;
-              if (Array.isArray(res.ordersList) && res.ordersList.length) {
-                acc.cachedOrders = res.ordersList;
-              }
-              state.authCache[acc.code] = {
+              if (Array.isArray(res.ordersList) && res.ordersList.length) acc.cachedOrders = res.ordersList;
+              state.authCache[acc.code] = Object.assign(state.authCache[acc.code] || {}, {
                 partition: acc.partition, cookies: res.cookies, shopName: acc.shopName,
                 tiktokAuth: acc.tiktokAuth, cachedOrders: acc.cachedOrders, updatedAt: Date.now()
-              };
+              });
             }
           }
         } catch (_) {}
@@ -22007,7 +22120,6 @@
       saveAuthCache();
     }
 
-    // === PAKSA STOP & TUTUP 100% SEMUA <webview> (0 WEBVIEW AKTIF) ===
     function stopAndDestroyAllWebviews() {
       try { if (typeof closeOrderDetailModal === 'function') closeOrderDetailModal(); } catch (_) {}
       try {
@@ -22048,7 +22160,7 @@
     }
 
     // =========================================================================
-    // A. SHOPEE PURE API CLIENT
+    // A. SHOPEE PURE API CLIENT + WEBSOCKET REALTIME PUSH
     // =========================================================================
     function buildShopeeChatQuery(auth) {
       return `_uid=${encodeURIComponent(auth.uid)}&_v=9.1.17&csrf_token=${encodeURIComponent(auth.csrf || '')}&SPC_CDS_CHAT=${encodeURIComponent(auth.spcCdsChat || '')}&x-shop-region=ID&_api_source=webchat`;
@@ -22060,6 +22172,78 @@
         'x-shop-region': 'ID',
         Accept: 'application/json'
       };
+    }
+
+    function disconnectAllRealtimeSockets() {
+      state.shopeeSockets.forEach((entry) => {
+        try { clearInterval(entry.hbTimer); } catch (_) {}
+        try { clearTimeout(entry.reconnectTimer); } catch (_) {}
+        try { if (entry.ws) entry.ws.close(); } catch (_) {}
+      });
+      state.shopeeSockets.clear();
+      state.accounts.forEach((a) => { a.wsConnected = false; });
+    }
+
+    // Native Socket.IO Push WebSocket untuk Shopee (0 Webview, trigger refresh instan <150ms saat pesan masuk!)
+    function connectShopeeRealtimeWs(acc) {
+      if (!state.active || acc.platform !== 'SHOPEE' || !acc.shopeeAuth?.token) return;
+      const existing = state.shopeeSockets.get(acc.code);
+      if (existing && existing.ws && (existing.ws.readyState === WebSocket.OPEN || existing.ws.readyState === WebSocket.CONNECTING)) {
+        return;
+      }
+      if (existing) {
+        try { clearInterval(existing.hbTimer); } catch (_) {}
+        try { clearTimeout(existing.reconnectTimer); } catch (_) {}
+      }
+
+      const auth = acc.shopeeAuth;
+      const wsUrl = `wss://chat-ws.shopee.co.id/socket.io/?_uid=${encodeURIComponent(auth.uid)}&token=${encodeURIComponent(auth.token)}&x-shop-region=ID&EIO=3&transport=websocket`;
+      try {
+        const ws = new WebSocket(wsUrl);
+        const entry = { ws, hbTimer: null, reconnectTimer: null, connected: false };
+        state.shopeeSockets.set(acc.code, entry);
+
+        ws.onopen = () => {
+          entry.connected = true;
+          acc.wsConnected = true;
+          updateHeaderMetrics();
+          entry.hbTimer = setInterval(() => {
+            if (ws.readyState === WebSocket.OPEN) {
+              try { ws.send('2'); } catch (_) {}
+            }
+          }, 24000);
+        };
+
+        ws.onmessage = (ev) => {
+          const data = String(ev.data || '');
+          if (data.startsWith('0')) {
+            // Engine.IO handshake open -> kirim auth/login packet
+            try {
+              ws.send(`42["login",{"token":${JSON.stringify(auth.token)},"uid":${JSON.stringify(auth.uid)}}]`);
+            } catch (_) {}
+            return;
+          }
+          if (data === '3' || data === '40') return;
+          // Setiap push event dari server chat langsung memicu instant refresh tanpa menunggu interval!
+          if (data.startsWith('42') || data.includes('message') || data.includes('conversation')) {
+            syncSingleAccountChat(acc, true);
+            if (state.tab === 'CHAT' && state.selectedKey && state.selectedKey.startsWith(`${acc.code}::`)) {
+              pollActiveRoomFast();
+            }
+          }
+        };
+
+        ws.onerror = () => {};
+        ws.onclose = () => {
+          entry.connected = false;
+          acc.wsConnected = false;
+          try { clearInterval(entry.hbTimer); } catch (_) {}
+          if (state.active && acc.status === 'ok') {
+            entry.reconnectTimer = setTimeout(() => connectShopeeRealtimeWs(acc), 12000);
+          }
+          updateHeaderMetrics();
+        };
+      } catch (_) {}
     }
 
     async function ensureShopeeAuth(acc, forceLogin = false) {
@@ -22120,11 +22304,13 @@
     function formatShopeePreviewText(type, content) {
       const t = String(type || 'text').toLowerCase();
       if (t === 'text' && content?.text) return String(content.text);
-      if (t === 'image') return '[Gambar]';
-      if (t === 'image_with_text') return content?.text ? `[Gambar] ${content.text}` : '[Gambar + Teks]';
-      if (t === 'product') return `[Produk] ${content?.product_name || content?.name || content?.title || ''}`.trim();
-      if (t === 'order') return `[Pesanan] ${content?.order_sn || content?.order_id || ''}`.trim();
-      if (t === 'new_voucher') return '[Voucher]';
+      if (t === 'image') return '🖼️ [Gambar]';
+      if (t === 'image_with_text') return content?.text ? `🖼️ ${content.text}` : '🖼️ [Gambar + Teks]';
+      if (t === 'video') return '🎬 [Video]';
+      if (t === 'sticker') return '🎭 [Stiker]';
+      if (t === 'product') return `🛍️ ${content?.product_name || content?.name || content?.title || '[Produk]'}`.trim();
+      if (t === 'order') return `📦 Pesanan ${content?.order_sn || content?.order_id || ''}`.trim();
+      if (t === 'new_voucher') return '🎟️ [Voucher]';
       if (t === 'extended_markdown') return content?.text || content?.markdown || '[Info Sistem]';
       if (t === 'notification') return content?.text || '[Notifikasi]';
       return content?.text || `[${type || 'Pesan'}]`;
@@ -22143,6 +22329,9 @@
         });
       }
       if (!convRes.ok) throw new Error(`Shopee conversations HTTP ${convRes.status}`);
+
+      // Pastikan WebSocket Push aktif untuk akun Shopee online ini
+      connectShopeeRealtimeWs(acc);
 
       const qNow = buildShopeeChatQuery(auth);
       const hdrNow = buildShopeeChatHeaders(auth);
@@ -22219,7 +22408,15 @@
         const prodImg = resolveShopeeImgUrl(c.image || c.image_url || c.thumb_url || c.product_image || (Array.isArray(c.images) ? c.images[0] : ''));
         const prodUrl = c.url || c.product_url || (shopId && prodId ? `https://shopee.co.id/product/${shopId}/${prodId}` : (prodId ? `https://seller.shopee.co.id/portal/product/${prodId}` : ''));
         const sellerEditUrl = prodId ? `https://seller.shopee.co.id/portal/product/${prodId}` : '';
-        const imgUrl = resolveShopeeImgUrl(c.url || c.image_url || c.thumb_url || c.image || '');
+
+        // Gambar, Stiker, Video Shopee
+        const imgRaw = c.url || c.image_url || c.origin_url || c.thumb_url || c.image || c.file_id || (Array.isArray(c.images) ? c.images[0] : '');
+        const resolvedImg = (type === 'image' || type === 'image_with_text') ? resolveShopeeImgUrl(imgRaw) : '';
+        const stickerInfo = (type === 'sticker') ? resolveShopeeStickerUrls(c) : { primary: '', fallbacks: [] };
+        const videoRaw = c.video_url || c.play_url || c.mp4_url || (type === 'video' ? (c.url || c.file_url || c.vid || '') : '');
+        const videoUrl = videoRaw ? resolveShopeeVideoUrl(videoRaw) : '';
+        const videoPoster = resolveShopeeImgUrl(c.thumb_url || c.cover_url || c.thumbnail_url || c.poster || c.image_url || '');
+
         return {
           id: String(m.id || ''),
           platform: 'SHOPEE',
@@ -22227,7 +22424,11 @@
           senderName: m.from_user_name || (isSeller ? acc.shopName : 'Pembeli'),
           type,
           content: Object.assign({}, c, {
-            resolvedImg: imgUrl,
+            resolvedImg,
+            stickerUrl: stickerInfo.primary,
+            stickerFallbacks: stickerInfo.fallbacks,
+            videoUrl,
+            videoPoster,
             prodId,
             shopId,
             prodImg,
@@ -22314,7 +22515,6 @@
       const spcCds = cookies.SPC_CDS || acc.shopeeAuth?.spcCds || '';
       const csrf = cookies.csrftoken || acc.shopeeAuth?.csrf || '';
 
-      // 1. Coba Pure API langsung via liteFetch (berhasil otomatis bila session.fromPartition tersedia)
       if (spcCds) {
         try {
           const hdrs = { 'Content-Type': 'application/json', Accept: 'application/json', 'x-shop-region': 'ID' };
@@ -22357,14 +22557,8 @@
         } catch (_) {}
       }
 
-      // 2. Fallback cerdas: Ephemeral 1KB Same-Origin Runner (/robots.txt) agar Chromium menyertakan HttpOnly cookie (SPC_EC) lalu langsung dihapus (0 webview menetap)
       if (allowEphemeral && (acc.shopeeAuth || spcCds)) {
-        const eph = await runEphemeralSameOriginTask(
-          acc.partition,
-          `${SHOPEE_BASE}/robots.txt`,
-          buildShopeeSameOriginOrdersJs(tabCode),
-          7500
-        );
+        const eph = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, buildShopeeSameOriginOrdersJs(tabCode), 7500);
         if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
         if (eph && eph.ok && Array.isArray(eph.orders)) {
           acc.cachedOrders = eph.orders;
@@ -22377,16 +22571,14 @@
         }
       }
 
-      // 3. Fallback cache hasil harvest jika baru saja masuk Mode Lite
       if (acc.cachedOrders && acc.cachedOrders.length) {
         return acc.cachedOrders.map((o) => normalizeShopeeOrderCard(acc, o));
       }
-
       throw new Error('Belum ada sesi login aktif Shopee');
     }
 
     // =========================================================================
-    // B. TIKTOK / TOKOPEDIA PURE API + BYTEDANCE IMCLOUD BINARY PROTOBUF CLIENT
+    // B. TIKTOK / TOKOPEDIA PURE API + IMCLOUD PROTOBUF (CURSOR TERBARU + NO COMMAND SPAM + NAMA ASLI)
     // =========================================================================
     function buildTikTokShopImQuery(sellerId, fp) {
       return `PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=${encodeURIComponent(sellerId || '')}&im_req_timestamp=${Date.now()}&device_platform=pc&im_version_code=5971&fp=${encodeURIComponent(fp || '')}`;
@@ -22459,154 +22651,358 @@
 
     function parseTikTokMessageContent(rawStr, subType) {
       const s = String(rawStr || '').trim();
-      if (!s) return { text: '', imageUrl: '', product: null, orderId: '', cardText: '' };
+      const sub = String(subType || '').toLowerCase();
+      const empty = { text: '', imageUrl: '', stickerUrl: '', videoUrl: '', videoPoster: '', product: null, orderId: '', cardText: '', isCommand: false };
+      if (!s) return empty;
       if (s.startsWith('{') && s.endsWith('}')) {
         try {
           const j = JSON.parse(s);
-          if (typeof j.content === 'string') return { text: j.content, imageUrl: '', product: null, orderId: '', cardText: '' };
-          if (typeof j.text === 'string') return { text: j.text, imageUrl: '', product: null, orderId: '', cardText: '' };
+          // Filter 100% ByteDance internal system command payloads (command_type: 7, added_participant, mark_read, dll)
+          if (
+            j.command_type !== undefined ||
+            j.added_participant !== undefined ||
+            j.removed_participant !== undefined ||
+            j.conversation_setting !== undefined ||
+            j.conversation_core_info !== undefined ||
+            j.read_index !== undefined
+          ) {
+            return Object.assign({}, empty, { isCommand: true });
+          }
+
+          // Video payload
+          const vidUrl = j.video_url || j.play_url || j.mp4_url || j.video?.play_addr?.url_list?.[0] || j.play_addr?.url_list?.[0] || (sub === 'video' ? (j.url || '') : '');
+          if (vidUrl || sub === 'video') {
+            return Object.assign({}, empty, {
+              videoUrl: vidUrl || '',
+              videoPoster: j.cover_url || j.thumb_url || j.poster || j.video?.cover?.url_list?.[0] || '',
+              cardText: '🎬 [Video]'
+            });
+          }
+
+          // Sticker / Emoticon payload
+          const stkUrl = j.sticker_url || j.animate_url || j.static_url || ((sub === 'sticker' || sub === 'emoticon') ? (j.url || j.img_url || j.image_url || j.thumb_url || '') : '');
+          if (stkUrl || sub === 'sticker' || sub === 'emoticon') {
+            return Object.assign({}, empty, {
+              stickerUrl: stkUrl || '',
+              cardText: '🎭 [Stiker]'
+            });
+          }
+
+          // Product card payload
           if (j.product_name || j.title || j.product_id) {
             const pid = j.product_id || j.id || '';
-            return {
-              text: '',
-              imageUrl: '',
+            return Object.assign({}, empty, {
               product: {
                 title: j.product_name || j.title || `Produk #${pid}`,
                 price: j.price || j.sale_price || j.format_price || '',
-                img: j.product_img || j.img_url || j.image_url || j.image || '',
+                img: j.product_img || j.img_url || j.image_url || j.image || j.cover_url || '',
                 url: j.url || j.product_url || (pid ? `https://shop-id.tokopedia.com/pdp/${pid}` : ''),
                 id: pid
               },
-              orderId: '',
-              cardText: `[Produk] ${j.product_name || j.title || pid}`
-            };
+              cardText: `🛍️ ${j.product_name || j.title || pid}`
+            });
           }
-          if (j.url || j.img_url || j.image_url) {
-            return { text: '', imageUrl: j.url || j.img_url || j.image_url, product: null, orderId: '', cardText: '' };
+
+          // Image payload
+          const imgUrl = j.img_url || j.image_url || j.origin_url || j.display_url || j.resource_url || j.image?.url_list?.[0] || j.thumb_url || ((sub === 'image' || sub === 'photo') ? (j.url || '') : '') || (typeof j.url === 'string' && /\.(png|jpe?g|webp|gif)|image|tos-/i.test(j.url) ? j.url : '');
+          if (imgUrl) {
+            return Object.assign({}, empty, {
+              imageUrl: imgUrl,
+              text: typeof j.text === 'string' ? j.text : (typeof j.content === 'string' ? j.content : ''),
+              cardText: '🖼️ [Gambar]'
+            });
           }
+
+          // Order card payload
           if (j.order_id || j.main_order_id) {
             const oid = String(j.order_id || j.main_order_id);
-            return { text: '', imageUrl: '', product: null, orderId: oid, cardText: `[Pesanan] ${oid}` };
+            return Object.assign({}, empty, { orderId: oid, cardText: `📦 Pesanan ${oid}` });
           }
-          return { text: s.slice(0, 300), imageUrl: '', product: null, orderId: '', cardText: '' };
+
+          if (typeof j.content === 'string') return Object.assign({}, empty, { text: j.content });
+          if (typeof j.text === 'string') return Object.assign({}, empty, { text: j.text });
+          if (typeof j.message === 'string') return Object.assign({}, empty, { text: j.message });
+          // JSON internal tak dikenal yang hanya berisi metadata teknis -> sembunyikan sebagai command
+          if (!j.content && !j.text && (j.conversation_id || j.ticket_id || j.type_id)) {
+            return Object.assign({}, empty, { isCommand: true });
+          }
+          return Object.assign({}, empty, { text: s.slice(0, 260) });
         } catch (_) {}
       }
-      return { text: s, imageUrl: '', product: null, orderId: '', cardText: subType && subType !== 'text' ? `[${subType}]` : '' };
+      return Object.assign({}, empty, { text: s, cardText: sub && sub !== 'text' ? `[${sub}]` : '' });
     }
 
-    async function fetchTikTokBuyerInfo(acc, buyerId) {
-      if (!buyerId) return null;
-      const ck = `${acc.code}:${buyerId}`;
-      if (state.buyerCache.has(ck)) return state.buyerCache.get(ck);
+    function guessBuyerIdFromConversationId(cid, auth) {
+      const s = String(cid || '');
+      if (!s.includes(':')) return '';
+      const parts = s.split(':').filter((p) => /^\d{6,}$/.test(p));
+      const skip = new Set([String(auth?.csId || ''), String(auth?.imShopId || ''), String(auth?.oecShopId || ''), String(auth?.sellerId || '')]);
+      return parts.find((p) => !skip.has(p)) || '';
+    }
+
+    // Resolve nama & avatar pembeli TikTok secara batch (coba liteFetch dulu, fallback 1x ephemeral same-origin agar HttpOnly cookie ikut!)
+    async function enrichTikTokBuyersBatch(acc, convList) {
       const auth = acc.tiktokAuth;
-      if (!auth) return null;
-      try {
-        const q = buildTikTokShopImQuery(auth.sellerId, auth.fp);
-        const res = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_user_info_workbench?im_buyer_id=${encodeURIComponent(buyerId)}&${q}`, {
-          method: 'GET', headers: buildTikTokRestHeaders()
-        });
-        const d = res.json()?.data;
-        if (d && d.user_info) {
-          const info = {
-            name: d.user_info.screen_name || `Buyer ${buyerId}`,
-            avatar: resolveAvatarUrl('TIKTOK', d.user_info.avatar_url || ''),
-            tag: d.user_tag || ''
-          };
-          state.buyerCache.set(ck, info);
-          return info;
-        }
-      } catch (_) {}
-      return null;
-    }
+      if (!auth || !convList.length) return;
 
-    async function fetchTikTokConversationInfo(acc, cid) {
-      if (!cid || !acc.tiktokAuth) return null;
-      const ck = `${acc.code}:${cid}`;
-      if (state.convInfoCache.has(ck)) return state.convInfoCache.get(ck);
-      try {
-        const q = buildTikTokShopImQuery(acc.tiktokAuth.sellerId, acc.tiktokAuth.fp);
-        const res = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/conversation/get_conversation_info_v2?${q}`, {
-          method: 'POST',
-          headers: Object.assign({ 'Content-Type': 'application/json' }, buildTikTokRestHeaders()),
-          body: JSON.stringify({ need_no_response_needed_status: true, imcloud_conversation_id: String(cid), need_is_blocked: true })
-        });
-        const d = res.json()?.data || null;
-        if (d) state.convInfoCache.set(ck, d);
-        return d;
-      } catch (_) {}
-      return null;
+      const needBuyers = [];
+      const needConvLookup = [];
+
+      convList.forEach((conv) => {
+        if (!conv.buyerId) {
+          const guessed = guessBuyerIdFromConversationId(conv.conversationId, auth);
+          if (guessed) conv.buyerId = guessed;
+        }
+        if (conv.buyerId) {
+          const cached = state.buyerCache.get(`${acc.code}:${conv.buyerId}`);
+          if (cached && cached.name) {
+            conv.buyerName = cached.name;
+            conv.buyerAvatar = cached.avatar || conv.buyerAvatar;
+          } else if (!needBuyers.includes(conv.buyerId)) {
+            needBuyers.push(conv.buyerId);
+          }
+        } else if (!state.convInfoCache.has(`${acc.code}:${conv.conversationId}`)) {
+          needConvLookup.push(conv.conversationId);
+        }
+      });
+
+      if (!needBuyers.length && !needConvLookup.length) return;
+
+      // Tier 1: Coba langsung via liteFetch untuk 1 buyer dulu untuk uji apakah cookie HttpOnly tersedia
+      let directWorked = false;
+      if (needBuyers.length) {
+        const testBid = needBuyers[0];
+        try {
+          const q = buildTikTokShopImQuery(auth.sellerId, auth.fp);
+          const res = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_user_info_workbench?im_buyer_id=${encodeURIComponent(testBid)}&${q}`, {
+            method: 'GET', headers: buildTikTokRestHeaders()
+          });
+          const uInfo = res.json()?.data?.user_info;
+          if (uInfo && uInfo.screen_name) {
+            directWorked = true;
+            state.buyerCache.set(`${acc.code}:${testBid}`, {
+              name: uInfo.screen_name,
+              avatar: resolveAvatarUrl('TIKTOK', uInfo.avatar_url || ''),
+              tag: res.json()?.data?.user_tag || ''
+            });
+          }
+        } catch (_) {}
+      }
+
+      if (directWorked) {
+        await Promise.all(needBuyers.slice(1, 20).map(async (bid) => {
+          try {
+            const q = buildTikTokShopImQuery(auth.sellerId, auth.fp);
+            const res = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_user_info_workbench?im_buyer_id=${encodeURIComponent(bid)}&${q}`, {
+              method: 'GET', headers: buildTikTokRestHeaders()
+            });
+            const uInfo = res.json()?.data?.user_info;
+            if (uInfo && uInfo.screen_name) {
+              state.buyerCache.set(`${acc.code}:${bid}`, {
+                name: uInfo.screen_name,
+                avatar: resolveAvatarUrl('TIKTOK', uInfo.avatar_url || ''),
+                tag: res.json()?.data?.user_tag || ''
+              });
+            }
+          } catch (_) {}
+        }));
+      } else {
+        // Tier 2: 1x Ephemeral 1KB Same-Origin Batch (mengambil semua nama & avatar pembeli sekaligus dengan HttpOnly cookie lalu langsung tutup!)
+        const batchBuyers = needBuyers.slice(0, 25);
+        const batchCids = needConvLookup.slice(0, 15);
+        const js = `(async () => {
+          const map = {};
+          (document.cookie || '').split(';').forEach((p) => {
+            const i = p.indexOf('=');
+            if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+          });
+          const sellerId = map.oec_seller_id_unified_seller_env || map.oec_seller_id || ${JSON.stringify(auth.sellerId || '')};
+          const fp = map.s_v_web_id || ${JSON.stringify(auth.fp || '')};
+          const hdrs = { 'x-tt-oec-region': 'ID', 'Accept': 'application/json, text/plain, */*' };
+          const mkQ = () => 'PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=' + encodeURIComponent(sellerId) + '&im_req_timestamp=' + Date.now() + '&device_platform=pc&im_version_code=5971&fp=' + encodeURIComponent(fp);
+
+          const buyerIds = new Set(${JSON.stringify(batchBuyers)});
+          const cidToBuyer = {};
+
+          await Promise.all(${JSON.stringify(batchCids)}.map(async (cid) => {
+            try {
+              const r = await fetch('https://seller-id.tokopedia.com/api/v1/shop_im/shop/conversation/get_conversation_info_v2?' + mkQ(), {
+                method: 'POST', credentials: 'include',
+                headers: Object.assign({ 'Content-Type': 'application/json' }, hdrs),
+                body: JSON.stringify({ need_no_response_needed_status: true, imcloud_conversation_id: String(cid), need_is_blocked: true })
+              });
+              if (r.ok) {
+                const j = await r.json();
+                const d = j?.data || {};
+                const bid = d.im_buyer_id || d.buyer_id || d.user_info?.im_user_id || d.conversation_info?.im_buyer_id || '';
+                if (bid) {
+                  cidToBuyer[cid] = String(bid);
+                  buyerIds.add(String(bid));
+                }
+              }
+            } catch (_) {}
+          }));
+
+          const buyers = {};
+          await Promise.all(Array.from(buyerIds).slice(0, 30).map(async (bid) => {
+            try {
+              const r = await fetch('https://seller-id.tokopedia.com/api/v1/shop_im/shop/user/get_user_info_workbench?im_buyer_id=' + encodeURIComponent(bid) + '&' + mkQ(), {
+                credentials: 'include', headers: hdrs
+              });
+              if (r.ok) {
+                const j = await r.json();
+                const u = j?.data?.user_info;
+                if (u && (u.screen_name || u.nick_name)) {
+                  buyers[bid] = { name: u.screen_name || u.nick_name, avatar: u.avatar_url || '', tag: j?.data?.user_tag || '' };
+                }
+              }
+            } catch (_) {}
+          }));
+          return { buyers, cidToBuyer };
+        })()`;
+        const eph = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, js, 8500);
+        if (eph && eph.cidToBuyer) {
+          Object.entries(eph.cidToBuyer).forEach(([cid, bid]) => {
+            state.convInfoCache.set(`${acc.code}:${cid}`, { im_buyer_id: bid });
+            const c = convList.find((x) => x.conversationId === cid);
+            if (c) c.buyerId = bid;
+          });
+        }
+        if (eph && eph.buyers) {
+          const diskBuyers = (state.authCache[acc.code]?.buyerCache) || {};
+          Object.entries(eph.buyers).forEach(([bid, info]) => {
+            const normInfo = { name: info.name, avatar: resolveAvatarUrl('TIKTOK', info.avatar || ''), tag: info.tag || '' };
+            state.buyerCache.set(`${acc.code}:${bid}`, normInfo);
+            diskBuyers[bid] = normInfo;
+          });
+          state.authCache[acc.code] = Object.assign(state.authCache[acc.code] || {}, { buyerCache: diskBuyers, updatedAt: Date.now() });
+          saveAuthCache();
+        }
+      }
+
+      // Terapkan hasil nama & avatar ke semua percakapan
+      convList.forEach((conv) => {
+        if (conv.buyerId) {
+          const info = state.buyerCache.get(`${acc.code}:${conv.buyerId}`);
+          if (info && info.name) {
+            conv.buyerName = info.name;
+            conv.buyerAvatar = info.avatar || conv.buyerAvatar;
+          }
+        }
+      });
     }
 
     async function fetchTikTokConversations(acc) {
       const auth = await ensureTikTokAuth(acc, false);
-      try {
-        const qm = buildTikTokShopImQuery(auth.sellerId, auth.fp);
-        const mRes = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_shop_live_metrics?need_notice=true&need_queue_length=true&need_unread_count=true&${qm}`, {
-          method: 'GET', headers: buildTikTokRestHeaders()
-        });
-        const unreadVal = mRes.json()?.data?.shop_live_metrics?.[0]?.unread_count;
-        if (typeof unreadVal === 'number') acc.unreadCount = unreadVal;
-      } catch (_) {}
 
-      const reqU8 = LiteProto.buildGetByUser({ token: auth.token, csId: auth.csId, cursor: 0, limit: 80 });
-      const respU8 = await tiktokProtoPost(acc, 'v1/message/get_by_user', reqU8);
-      const msgs = LiteProto.parseMessagesResp(respU8, 200);
+      // Ambil unread count live (non-blocking)
+      liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_shop_live_metrics?need_notice=true&need_queue_length=true&need_unread_count=true&${buildTikTokShopImQuery(auth.sellerId, auth.fp)}`, {
+        method: 'GET', headers: buildTikTokRestHeaders()
+      }).then((mRes) => {
+        const uv = mRes.json()?.data?.shop_live_metrics?.[0]?.unread_count;
+        if (typeof uv === 'number') acc.unreadCount = uv;
+      }).catch(() => {});
 
-      const byCid = new Map();
-      msgs.forEach((m) => {
-        if (!m.conversationId) return;
-        const prev = byCid.get(m.conversationId);
-        if (!prev || m.createTimeMs >= prev.lastTimeMs) {
+      // Rolling Cursor Maju: melompat sampai ujung cursor TERBARU (bukan stuck di cursor 0 Mei-Juli!)
+      let cursorBig = BigInt(acc.tiktokCursor || '0');
+      const isInitialCatchup = cursorBig === 0n;
+      const maxPages = isInitialCatchup ? 28 : 4;
+      let pagesFetched = 0;
+      let highestCursor = cursorBig;
+
+      while (pagesFetched < maxPages) {
+        const reqU8 = LiteProto.buildGetByUser({ token: auth.token, csId: auth.csId, cursor: cursorBig, limit: 100 });
+        const respU8 = await tiktokProtoPost(acc, 'v1/message/get_by_user', reqU8);
+        const parsedResp = LiteProto.parseGetByUserResp(respU8);
+        pagesFetched++;
+
+        parsedResp.messages.forEach((m) => {
+          if (!m.conversationId || m.isCommand) return;
           const parsed = parseTikTokMessageContent(m.content, m.msgSubType);
-          const preview = parsed.text || parsed.cardText || (parsed.imageUrl ? '[Gambar]' : `[${m.msgSubType || 'Pesan'}]`);
-          const isUnread = m.senderRole === 'BUYER';
-          byCid.set(m.conversationId, {
-            key: `${acc.code}::${m.conversationId}`,
-            platform: 'TIKTOK',
-            storeCode: acc.code,
-            storeLabel: acc.label,
-            shopName: acc.shopName,
-            conversationId: String(m.conversationId),
-            buyerId: m.buyerId || prev?.buyerId || '',
-            buyerName: prev?.buyerName || (m.buyerId ? `Pembeli #${String(m.buyerId).slice(-6)}` : `Room #${String(m.conversationId).slice(-6)}`),
-            buyerAvatar: prev?.buyerAvatar || '',
-            unreadCount: isUnread ? 1 : 0,
-            pinned: false,
-            lastTimeMs: m.createTimeMs || 0,
-            preview,
-            lastSenderRole: m.senderRole,
-            orderId: m.orderId || prev?.orderId || '',
-            raw: m
-          });
-        } else if (m.buyerId && !prev.buyerId) {
-          prev.buyerId = m.buyerId;
-        }
-      });
+          if (parsed.isCommand) return;
 
-      const list = Array.from(byCid.values()).sort((a, b) => b.lastTimeMs - a.lastTimeMs);
-      await Promise.all(list.slice(0, 20).map(async (conv) => {
-        if (conv.buyerId) {
-          const bInfo = await fetchTikTokBuyerInfo(acc, conv.buyerId);
-          if (bInfo) {
-            conv.buyerName = bInfo.name;
-            conv.buyerAvatar = bInfo.avatar;
+          const cid = String(m.conversationId);
+          const prev = acc.tiktokConvMap.get(cid);
+          const buyerId = m.buyerId || prev?.buyerId || guessBuyerIdFromConversationId(cid, auth) || '';
+          const cachedBuyer = buyerId ? state.buyerCache.get(`${acc.code}:${buyerId}`) : null;
+          const preview = parsed.text || parsed.cardText || (parsed.imageUrl ? '🖼️ [Gambar]' : (parsed.videoUrl ? '🎬 [Video]' : (parsed.stickerUrl ? '🎭 [Stiker]' : `[${m.msgSubType || 'Pesan'}]`)));
+
+          if (!prev || m.createTimeMs >= prev.lastTimeMs) {
+            acc.tiktokConvMap.set(cid, {
+              key: `${acc.code}::${cid}`,
+              platform: 'TIKTOK',
+              storeCode: acc.code,
+              storeLabel: acc.label,
+              shopName: acc.shopName,
+              conversationId: cid,
+              buyerId,
+              buyerName: cachedBuyer?.name || prev?.buyerName || (buyerId ? `Pembeli #${buyerId.slice(-6)}` : `Room #${cid.slice(-6)}`),
+              buyerAvatar: cachedBuyer?.avatar || prev?.buyerAvatar || '',
+              unreadCount: m.senderRole === 'BUYER' ? Math.max(1, prev?.unreadCount || 0) : 0,
+              pinned: false,
+              lastTimeMs: m.createTimeMs || 0,
+              preview,
+              lastSenderRole: m.senderRole,
+              orderId: m.orderId || prev?.orderId || ''
+            });
+          } else if (buyerId && !prev.buyerId) {
+            prev.buyerId = buyerId;
           }
+        });
+
+        if (parsedResp.nextCursor > highestCursor) {
+          highestCursor = parsedResp.nextCursor;
+          cursorBig = parsedResp.nextCursor;
+        } else {
+          break;
         }
-      }));
+        if (!parsedResp.hasMore) break;
+      }
+
+      if (highestCursor > BigInt(acc.tiktokCursor || '0')) {
+        acc.tiktokCursor = highestCursor.toString();
+      }
+
+      const list = Array.from(acc.tiktokConvMap.values())
+        .sort((a, b) => (b.lastTimeMs || 0) - (a.lastTimeMs || 0))
+        .slice(0, 60);
+
+      // Enrich nama & foto profil pembeli untuk 25 percakapan terbaru
+      await enrichTikTokBuyersBatch(acc, list.slice(0, 25));
+
+      // Simpan cursor & ringkasan percakapan ke cache lokal agar masuk Mode Lite berikutnya langsung instan
+      state.authCache[acc.code] = Object.assign(state.authCache[acc.code] || {}, {
+        tiktokCursor: acc.tiktokCursor,
+        tiktokConvs: list.slice(0, 45),
+        updatedAt: Date.now()
+      });
+      saveAuthCache();
+
       return list;
     }
 
     async function fetchTikTokMessages(acc, convId) {
       const auth = await ensureTikTokAuth(acc, false);
-      const reqU8 = LiteProto.buildGetByConversation({ token: auth.token, csId: auth.csId, conversationId: convId, anchorIndex: 0, limit: 35 });
+      const reqU8 = LiteProto.buildGetByConversation({ token: auth.token, csId: auth.csId, conversationId: convId, anchorIndex: 0, limit: 40 });
       const respU8 = await tiktokProtoPost(acc, 'v1/message/get_by_conversation', reqU8);
       const msgs = LiteProto.parseMessagesResp(respU8, 301);
-      fetchTikTokConversationInfo(acc, convId).catch(() => {});
 
-      const normalized = msgs.map((m) => {
+      const normalized = [];
+      let discoveredBuyerId = '';
+
+      msgs.forEach((m) => {
+        if (m.buyerId && !discoveredBuyerId) discoveredBuyerId = m.buyerId;
+        if (m.isCommand) return;
         const parsed = parseTikTokMessageContent(m.content, m.msgSubType);
-        const type = parsed.product ? 'product' : (parsed.imageUrl ? 'image' : (parsed.orderId ? 'order' : (m.msgSubType || 'text')));
-        return {
+        if (parsed.isCommand) return;
+
+        const type = parsed.product ? 'product'
+          : (parsed.videoUrl || m.msgSubType === 'video' ? 'video'
+            : (parsed.stickerUrl || m.msgSubType === 'sticker' ? 'sticker'
+              : (parsed.imageUrl ? 'image'
+                : (parsed.orderId ? 'order' : (m.msgSubType || 'text')))));
+
+        normalized.push({
           id: m.serverMessageId || String(m.createTimeMs),
           platform: 'TIKTOK',
           role: m.senderRole,
@@ -22614,6 +23010,10 @@
           type,
           content: {
             resolvedImg: parsed.imageUrl,
+            stickerUrl: parsed.stickerUrl,
+            stickerFallbacks: [],
+            videoUrl: parsed.videoUrl,
+            videoPoster: parsed.videoPoster,
             product_name: parsed.product?.title || '',
             prodPrice: parsed.product?.price || '',
             prodImg: parsed.product?.img || '',
@@ -22624,8 +23024,22 @@
           },
           text: parsed.text || '',
           timeMs: m.createTimeMs || 0
-        };
+        });
       });
+
+      // Jika baru menemukan buyerId saat membuka room, langsung enrich nama & avatar pembeli di background!
+      if (discoveredBuyerId) {
+        const conv = acc.tiktokConvMap.get(String(convId));
+        if (conv && (!conv.buyerId || /^Room #|^Pembeli #/.test(conv.buyerName))) {
+          conv.buyerId = discoveredBuyerId;
+          enrichTikTokBuyersBatch(acc, [conv]).then(() => {
+            rebuildMergedConversations();
+            renderList();
+            if (state.selectedKey === conv.key) renderRightDetail(true);
+          }).catch(() => {});
+        }
+      }
+
       normalized.sort((a, b) => a.timeMs - b.timeMs);
       return normalized;
     }
@@ -22680,7 +23094,6 @@
       const cookies = await liteGetCookies(acc.partition, TIKTOK_BASE);
       const sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || acc.tiktokAuth?.sellerId || '';
 
-      // 1. Coba Pure API langsung via liteFetch
       if (sellerId) {
         try {
           const url = `${TIKTOK_BASE}/api/fulfillment/order/list?aid=4068&locale=id-ID&oec_seller_id=${encodeURIComponent(sellerId)}&seller_id=${encodeURIComponent(sellerId)}`;
@@ -22703,14 +23116,8 @@
         } catch (_) {}
       }
 
-      // 2. Fallback cerdas: Ephemeral 1KB Same-Origin Runner (/robots.txt) agar HttpOnly cookie dikirim otomatis, lalu langsung dihapus (0 webview)
       if (allowEphemeral && (acc.tiktokAuth || sellerId)) {
-        const eph = await runEphemeralSameOriginTask(
-          acc.partition,
-          `${TIKTOK_BASE}/robots.txt`,
-          buildTikTokSameOriginOrdersJs(tabVal),
-          7500
-        );
+        const eph = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, buildTikTokSameOriginOrdersJs(tabVal), 7500);
         if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
         if (eph && eph.ok && Array.isArray(eph.orders)) {
           acc.cachedOrders = eph.orders;
@@ -22726,13 +23133,114 @@
       if (acc.cachedOrders && acc.cachedOrders.length) {
         return acc.cachedOrders.map((o) => normalizeTikTokOrder(acc, o));
       }
-
       throw new Error('Belum ada sesi login aktif TikTok/Tokopedia');
     }
 
     // =========================================================================
-    // C. UI RENDERING, REALTIME POLLING & CONTROLS
+    // C. REALTIME PER-ACCOUNT SYNC ENGINE + UI RENDERING (ZERO-FLICKER DIRTY CHECK)
     // =========================================================================
+    function rebuildMergedConversations() {
+      const merged = [];
+      state.accounts.forEach((acc) => {
+        if (Array.isArray(acc.conversations)) {
+          acc.conversations.forEach((c) => merged.push(c));
+        }
+      });
+      merged.sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        if ((a.unreadCount > 0) !== (b.unreadCount > 0)) return a.unreadCount > 0 ? -1 : 1;
+        return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+      });
+
+      const unreadSig = merged.filter((c) => c.unreadCount > 0).map((c) => `${c.key}:${c.unreadCount}:${c.lastTimeMs}`).join('|');
+      if (state.lastUnreadSig && unreadSig && unreadSig !== state.lastUnreadSig) {
+        const prevMap = new Map(state.conversations.map((x) => [x.key, x]));
+        const hasNew = merged.some((c) => {
+          const old = prevMap.get(c.key);
+          return c.unreadCount > 0 && (!old || c.lastTimeMs > old.lastTimeMs || c.unreadCount > old.unreadCount);
+        });
+        if (hasNew && soundEnabled) playBeep();
+      }
+      state.lastUnreadSig = unreadSig;
+      state.conversations = merged;
+    }
+
+    async function syncSingleAccountChat(acc, triggeredByPush = false) {
+      if (!state.active || !acc || acc.busy) return;
+      acc.busy = true;
+      try {
+        const list = acc.platform === 'SHOPEE'
+          ? await fetchShopeeConversations(acc)
+          : await fetchTikTokConversations(acc);
+        acc.conversations = list;
+        acc.status = 'ok';
+        acc.error = '';
+        rebuildMergedConversations();
+        updateHeaderMetrics();
+        updateNoticeBar();
+        if (state.tab === 'CHAT') renderList(false);
+
+        // Jika room chat yang sedang dibuka berasal dari toko ini dan lastTimeMs bertambah, langsung refresh room!
+        if (state.tab === 'CHAT' && state.selectedKey && state.selectedKey.startsWith(`${acc.code}::`)) {
+          const cur = list.find((c) => c.key === state.selectedKey);
+          if (cur && (triggeredByPush || cur.unreadCount > 0)) {
+            pollActiveRoomFast();
+          }
+        }
+      } catch (err) {
+        acc.status = 'error';
+        acc.error = String(err?.message || err);
+        updateNoticeBar();
+        updateHeaderMetrics();
+      } finally {
+        acc.busy = false;
+      }
+    }
+
+    function scheduleAccountRealtimeLoop(acc, initialDelayMs = 0) {
+      if (!state.active || !acc) return;
+      const oldT = state.accountTimers.get(acc.code);
+      if (oldT) clearTimeout(oldT);
+
+      const t = setTimeout(async () => {
+        if (!state.active) return;
+        if (state.tab === 'CHAT') {
+          await syncSingleAccountChat(acc, false);
+        }
+        if (!state.active) return;
+        // Akun online -> ultra-fast 1.5s (Shopee WS-backed 2.5s / non-WS 1.5s, TikTok incremental cursor 1.8s)
+        // Akun belum login (error) -> backoff 45s agar tidak membebani akun online
+        let nextDelay = 1800;
+        if (acc.status === 'error') nextDelay = 45000;
+        else if (acc.platform === 'SHOPEE') nextDelay = acc.wsConnected ? 2200 : 1500;
+        else nextDelay = 1800;
+        scheduleAccountRealtimeLoop(acc, nextDelay);
+      }, initialDelayMs);
+      state.accountTimers.set(acc.code, t);
+    }
+
+    function scheduleActiveRoomLoop() {
+      clearTimeout(state.roomLoopTimer);
+      if (!state.active) return;
+      state.roomLoopTimer = setTimeout(async () => {
+        if (!state.active) return;
+        if (state.tab === 'CHAT' && state.selectedKey && !state.roomLoading) {
+          await pollActiveRoomFast();
+        }
+        scheduleActiveRoomLoop();
+      }, 1000); // Room aktif: 1.0 detik!
+    }
+
+    function stopAllRealtimeLoops() {
+      clearTimeout(state.roomLoopTimer);
+      clearInterval(state.orderPollTimer);
+      state.roomLoopTimer = null;
+      state.orderPollTimer = null;
+      state.accountTimers.forEach((tid) => clearTimeout(tid));
+      state.accountTimers.clear();
+      disconnectAllRealtimeSockets();
+    }
+
     function toggleLeftList() {
       state.listHidden = !state.listHidden;
       const grid = document.getElementById('lmBodyGrid');
@@ -22747,7 +23255,7 @@
       document.getElementById('lmPfShopee')?.classList.toggle('active', state.platformFilter === 'SHOPEE');
       document.getElementById('lmPfTiktok')?.classList.toggle('active', state.platformFilter === 'TIKTOK');
       populateStoreSelect();
-      renderList();
+      renderList(true);
     }
 
     function populateStoreSelect() {
@@ -22787,10 +23295,8 @@
     }
 
     function onStatusFilterChange() {
-      renderList();
-      if (state.tab === 'ORDER') {
-        syncOrdersNow(true);
-      }
+      renderList(true);
+      if (state.tab === 'ORDER') syncOrdersNow(true);
     }
 
     function updateNoticeBar() {
@@ -22820,7 +23326,8 @@
       if (txtEl) {
         const field = state.tab === 'ORDER' ? 'orderStatus' : 'status';
         const okCnt = state.accounts.filter((a) => a[field] === 'ok').length;
-        txtEl.innerText = `${wvCount} Webview • ${okCnt}/${state.accounts.length} Online • Live 3d`;
+        const wsCnt = state.accounts.filter((a) => a.wsConnected).length;
+        txtEl.innerText = `${wvCount} Webview • ${okCnt}/${state.accounts.length} Online${wsCnt > 0 ? ' • WS Live' : ' • Realtime'}`;
       }
       const totalUnread = state.conversations.reduce((s, c) => s + (c.unreadCount > 0 ? 1 : 0), 0);
       const cp = document.getElementById('lmChatUnreadPill');
@@ -22868,7 +23375,7 @@
       });
     }
 
-    function renderList() {
+    function renderList(force = true) {
       const box = document.getElementById('lmListScroll');
       const cntEl = document.getElementById('lmCountBadge');
       if (!box) return;
@@ -22883,11 +23390,20 @@
         }
       }
 
+      const sig = state.tab + '|' + state.selectedKey + '|' + items.map((x) =>
+        state.tab === 'CHAT'
+          ? `${x.key}:${x.unreadCount}:${x.lastTimeMs}:${x.buyerName}:${x.buyerAvatar}:${x.preview}`
+          : `${x.key}:${x.status}:${x.totalPrice}`
+      ).join('~');
+      if (!force && sig === state.lastListRenderSig) return;
+      state.lastListRenderSig = sig;
+
       if (!items.length) {
         box.innerHTML = `<div class="lm-empty">${(state.syncing || state.orderSyncing) ? '⏳ Mengambil data Pure API...' : (state.tab === 'CHAT' ? 'Belum ada percakapan cocok dengan filter.' : 'Belum ada pesanan pada tab/filter ini.')}</div>`;
         return;
       }
 
+      const prevScrollTop = box.scrollTop;
       if (state.tab === 'CHAT') {
         box.innerHTML = items.map((c) => {
           const sel = state.selectedKey === c.key;
@@ -22908,6 +23424,7 @@
           return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><img class="uc-plat-icon" style="margin:0;" src="${getPlatformLogo(o.storeCode)}" alt=""><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(o.orderId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${esc(o.buyerName)} • ${esc(o.courier)}</div></div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;"><span class="lm-tag store" style="background:${stColor};">${esc(o.storeLabel)}</span><span class="lm-tag status ${stCls}">${esc(o.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div></div></div>`;
         }).join('');
       }
+      box.scrollTop = prevScrollTop;
     }
 
     function renderRightDetail(preserveScroll = false) {
@@ -22919,16 +23436,17 @@
       const footerEl = document.getElementById('lmRightFooter');
       if (!contentEl) return;
 
-      const wasNearBottom = (contentEl.scrollHeight - contentEl.scrollTop - contentEl.clientHeight) < 80;
+      const wasNearBottom = (contentEl.scrollHeight - contentEl.scrollTop - contentEl.clientHeight) < 85;
       const prevTop = contentEl.scrollTop;
 
       if (!state.selectedKey) {
+        state.lastRoomRenderSig = '';
         if (avEl) avEl.style.display = 'none';
         if (titleEl) titleEl.innerText = 'Pilih percakapan atau pesanan di sebelah kiri';
         if (metaEl) metaEl.innerText = '';
         if (reloadBtn) reloadBtn.style.display = 'none';
         if (footerEl) footerEl.style.display = 'none';
-        contentEl.innerHTML = '<div class="lm-empty">⚡ <b>Mode Lite (Pure API • 0 Webview)</b> aktif.<br>Pilih percakapan atau pesanan di daftar kiri.<br><br>Auto-sync cepat aktif (<b>3 detik</b> untuk room terbuka • <b>5 detik</b> untuk daftar chat).<br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>';
+        contentEl.innerHTML = '<div class="lm-empty">⚡ <b>Mode Lite Realtime (Pure API • 0 Webview)</b> aktif.<br>Pilih percakapan atau pesanan di daftar kiri.<br><br>Chat masuk muncul instan via <b>WebSocket Push + Delta Sync 1 detik</b>.<br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>';
         return;
       }
 
@@ -22936,7 +23454,7 @@
         const conv = state.conversations.find((c) => c.key === state.selectedKey);
         if (!conv) {
           state.selectedKey = '';
-          renderRightDetail();
+          renderRightDetail(false);
           return;
         }
         const stColor = getStoreColor(conv.storeCode);
@@ -22962,19 +23480,44 @@
           return;
         }
 
+        const rSig = state.selectedKey + '|' + state.roomMessages.map((m) => `${m.id}:${m.timeMs}:${m.type}:${m.text}`).join('|');
+        if (preserveScroll && rSig === state.lastRoomRenderSig) return;
+        state.lastRoomRenderSig = rSig;
+
         contentEl.innerHTML = state.roomMessages.map((m) => {
           const isSeller = m.role === 'SELLER';
           const isTT = m.platform === 'TIKTOK';
           const roleCls = isSeller ? `seller${isTT ? ' tiktok' : ''}` : (m.role === 'AUTO' ? 'auto' : (m.role === 'SYSTEM' ? 'system' : ''));
-          if (m.role === 'SYSTEM' && !m.content?.prodUrl && !m.content?.resolvedImg) {
+          if (m.role === 'SYSTEM' && !m.content?.prodUrl && !m.content?.resolvedImg && !m.content?.videoUrl && !m.content?.stickerUrl) {
             return `<div class="lm-msg system">${esc(m.text || m.content?.cardText || '[Notifikasi]')}</div>`;
           }
           const c = m.content || {};
           let extraHtml = '';
+
           if (m.type === 'image' || m.type === 'image_with_text') {
             const imgUrl = c.resolvedImg || c.url || c.image_url || c.thumb_url || '';
             if (imgUrl) {
-              extraHtml += `<img class="lm-msg-img" src="${esc(imgUrl)}" alt="Gambar" onclick="openImgZoomLightbox(this.src)">`;
+              extraHtml += `<img class="lm-msg-img" src="${esc(imgUrl)}" alt="Gambar" onclick="openImgZoomLightbox(this.src)" onerror="this.outerHTML='<div class=\\'lm-msg-card\\'>🖼️ Gambar gagal dimuat</div>'">`;
+            } else {
+              extraHtml += `<div class="lm-msg-card">🖼️ [Gambar]</div>`;
+            }
+          } else if (m.type === 'sticker' || m.type === 'emoticon') {
+            const sUrl = c.stickerUrl || '';
+            const fbStr = Array.isArray(c.stickerFallbacks) ? c.stickerFallbacks.join('||') : '';
+            if (sUrl) {
+              extraHtml += `<img class="lm-msg-sticker" src="${esc(sUrl)}" data-fallbacks="${esc(fbStr)}" alt="Stiker" onerror="LiteModeEngine.onStickerImgError(this)">`;
+            } else {
+              extraHtml += `<div class="lm-msg-card">🎭 [Stiker]</div>`;
+            }
+          } else if (m.type === 'video') {
+            const vUrl = c.videoUrl || '';
+            const vPoster = c.videoPoster || '';
+            if (vUrl) {
+              extraHtml += `<div class="lm-msg-video-wrap"><video class="lm-msg-video" controls preload="metadata"${vPoster ? ` poster="${esc(vPoster)}"` : ''} src="${esc(vUrl)}"></video><div class="lm-media-actions"><a class="lm-prod-link" href="#" onclick="event.preventDefault(); LiteModeEngine.openExternalUrl('${esc(vUrl)}')">▶ Buka Video ↗</a></div></div>`;
+            } else if (vPoster) {
+              extraHtml += `<div class="lm-msg-video-wrap"><img class="lm-msg-img" src="${esc(vPoster)}" alt="Thumbnail Video" onclick="openImgZoomLightbox(this.src)"><span style="font-size:11px; color:#64748b;">🎬 Video (stream hanya tersedia di Mode Normal)</span></div>`;
+            } else {
+              extraHtml += `<div class="lm-msg-card">🎬 [Video]</div>`;
             }
           } else if (m.type === 'product') {
             const pname = c.product_name || c.name || c.title || (c.prodId ? `Produk #${c.prodId}` : 'Produk');
@@ -23017,7 +23560,7 @@
         const ord = state.orders.find((o) => o.key === state.selectedKey);
         if (!ord) {
           state.selectedKey = '';
-          renderRightDetail();
+          renderRightDetail(false);
           return;
         }
         const stColor = getStoreColor(ord.storeCode);
@@ -23074,7 +23617,8 @@
     async function selectItem(key) {
       state.selectedKey = key;
       state.lastRoomTopId = '';
-      renderList();
+      state.lastRoomRenderSig = '';
+      renderList(true);
       if (state.tab === 'ORDER') {
         renderRightDetail(false);
         return;
@@ -23108,11 +23652,13 @@
       }
     }
 
+    let _roomPollInFlight = false;
     async function pollActiveRoomFast() {
-      if (!state.active || state.tab !== 'CHAT' || !state.selectedKey || state.roomLoading) return;
+      if (!state.active || state.tab !== 'CHAT' || !state.selectedKey || state.roomLoading || _roomPollInFlight) return;
       const conv = state.conversations.find((c) => c.key === state.selectedKey);
       const acc = conv ? state.accounts.find((a) => a.code === conv.storeCode) : null;
       if (!conv || !acc || acc.status !== 'ok') return;
+      _roomPollInFlight = true;
       try {
         const fresh = conv.platform === 'SHOPEE'
           ? await fetchShopeeMessages(acc, conv.conversationId)
@@ -23126,16 +23672,16 @@
           renderRightDetail(true);
           if (hadNewBuyer && soundEnabled) playBeep();
         }
-      } catch (_) {}
+      } catch (_) {
+      } finally {
+        _roomPollInFlight = false;
+      }
     }
 
     async function reloadSelectedDetail() {
       if (!state.selectedKey) return;
-      if (state.tab === 'CHAT') {
-        await selectItem(state.selectedKey);
-      } else {
-        await syncOrdersNow(true);
-      }
+      if (state.tab === 'CHAT') await selectItem(state.selectedKey);
+      else await syncOrdersNow(true);
     }
 
     function clearReplyBox() {
@@ -23163,29 +23709,21 @@
 
       if (btn) { btn.disabled = true; btn.innerText = 'Mengirim...'; }
       try {
-        if (conv.platform === 'SHOPEE') {
-          await sendShopeeMessage(acc, conv, text);
-        } else {
-          await sendTikTokMessage(acc, conv, text);
-        }
+        if (conv.platform === 'SHOPEE') await sendShopeeMessage(acc, conv, text);
+        else await sendTikTokMessage(acc, conv, text);
+
         if (box) box.value = '';
         const localId = 'local_' + Date.now();
         state.roomMessages.push({
-          id: localId,
-          platform: conv.platform,
-          role: 'SELLER',
-          senderName: acc.shopName,
-          type: 'text',
-          content: { text },
-          text,
-          timeMs: Date.now()
+          id: localId, platform: conv.platform, role: 'SELLER',
+          senderName: acc.shopName, type: 'text', content: { text }, text, timeMs: Date.now()
         });
         state.lastRoomTopId = localId;
         conv.preview = text;
         conv.lastTimeMs = Date.now();
         conv.unreadCount = 0;
         renderRightDetail(false);
-        renderList();
+        renderList(true);
         updateHeaderMetrics();
         showToast(`✅ Balasan terkirim ke ${conv.buyerName} (${conv.storeLabel})`);
       } catch (err) {
@@ -23200,41 +23738,13 @@
       state.syncing = true;
       const btn = document.getElementById('lmSyncBtn');
       if (btn && manual) btn.innerText = '⏳ Sync...';
-
-      const allConvs = [];
-      await Promise.all(state.accounts.map(async (acc) => {
-        try {
-          const list = acc.platform === 'SHOPEE'
-            ? await fetchShopeeConversations(acc)
-            : await fetchTikTokConversations(acc);
-          list.forEach((c) => allConvs.push(c));
-          acc.status = 'ok';
-          acc.error = '';
-        } catch (err) {
-          acc.status = 'error';
-          acc.error = String(err?.message || err);
-        }
-      }));
-
-      allConvs.sort((a, b) => {
-        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-        if ((a.unreadCount > 0) !== (b.unreadCount > 0)) return a.unreadCount > 0 ? -1 : 1;
-        return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
-      });
-
-      const unreadSig = allConvs.filter((c) => c.unreadCount > 0).map((c) => `${c.key}:${c.unreadCount}:${c.lastTimeMs}`).join('|');
-      if (state.lastUnreadSig && unreadSig && unreadSig !== state.lastUnreadSig && allConvs.some((c) => c.unreadCount > 0)) {
-        if (soundEnabled) playBeep();
-      }
-      state.lastUnreadSig = unreadSig;
-      state.conversations = allConvs;
-
+      await Promise.all(state.accounts.map((acc) => syncSingleAccountChat(acc, manual)));
       state.syncing = false;
       if (btn) btn.innerText = '↻ Sync';
       populateStoreSelect();
       updateNoticeBar();
       updateHeaderMetrics();
-      if (state.tab === 'CHAT') renderList();
+      if (state.tab === 'CHAT') renderList(true);
     }
 
     async function syncOrdersNow(manual = false) {
@@ -23271,7 +23781,7 @@
       updateNoticeBar();
       updateHeaderMetrics();
       if (state.tab === 'ORDER') {
-        renderList();
+        renderList(true);
         if (state.selectedKey) renderRightDetail(true);
       }
     }
@@ -23289,30 +23799,29 @@
       state.tab = tab === 'ORDER' ? 'ORDER' : 'CHAT';
       state.selectedKey = '';
       state.roomMessages = [];
+      state.lastListRenderSig = '';
+      state.lastRoomRenderSig = '';
       document.getElementById('lmTabChatBtn')?.classList.toggle('active', state.tab === 'CHAT');
       document.getElementById('lmTabOrderBtn')?.classList.toggle('active', state.tab === 'ORDER');
       document.getElementById('lmBodyGrid')?.classList.toggle('order-mode', state.tab === 'ORDER');
       updateStatusFilterOptions();
       updateNoticeBar();
       updateHeaderMetrics();
-      renderList();
+      renderList(true);
       renderRightDetail(false);
-      if (state.tab === 'ORDER') {
-        syncOrdersNow(true);
-      } else if (!state.conversations.length) {
-        syncChatsNow(true);
-      }
+      if (state.tab === 'ORDER') syncOrdersNow(true);
+      else if (!state.conversations.length) syncChatsNow(true);
     }
 
     function onFilterChange() {
-      renderList();
+      renderList(true);
     }
 
     // === MASUK MODE LITE (Ctrl + Shift + L) ===
     async function enterLiteMode() {
       if (state.active || state.entering) return;
       state.entering = true;
-      showToast('⚡ Masuk Mode Lite: mengambil sesi login & menutup semua Webview...');
+      showToast('⚡ Masuk Mode Lite Realtime: mengambil sesi login & menutup semua Webview...');
 
       state.normalSnapshot = {
         selectedStore,
@@ -23335,16 +23844,18 @@
       state.roomMessages = [];
       state.lastUnreadSig = '';
       state.lastRoomTopId = '';
+      state.lastListRenderSig = '';
+      state.lastRoomRenderSig = '';
       document.getElementById('lmTabChatBtn')?.classList.add('active');
       document.getElementById('lmTabOrderBtn')?.classList.remove('active');
       document.getElementById('lmBodyGrid')?.classList.remove('order-mode');
       updateStatusFilterOptions();
       populateStoreSelect();
       updateHeaderMetrics();
-      renderList();
+      renderList(true);
       renderRightDetail(false);
 
-      // Seed orders yang sudah dipanen saat harvest agar tab Pesanan langsung berisi instan
+      // Seed orders yang sudah dipanen agar tab Pesanan langsung terisi instan
       const seededOrders = [];
       state.accounts.forEach((acc) => {
         if (acc.cachedOrders && acc.cachedOrders.length) {
@@ -23360,34 +23871,24 @@
         updateHeaderMetrics();
       }
 
+      // Jalankan sync awal + aktifkan per-account independent realtime loops + room 1s loop!
       await syncChatsNow(true);
-
-      // Fast Live Polling: Room aktif tiap 3 detik, Daftar chat tiap 5 detik, Pesanan tiap 20 detik saat di tab Pesanan
-      clearInterval(state.roomPollTimer);
-      clearInterval(state.listPollTimer);
-      clearInterval(state.orderPollTimer);
-      state.roomPollTimer = setInterval(() => {
-        if (state.active && state.tab === 'CHAT' && state.selectedKey) pollActiveRoomFast();
-      }, 3000);
-      state.listPollTimer = setInterval(() => {
-        if (state.active && state.tab === 'CHAT') syncChatsNow(false);
-      }, 5000);
+      state.accounts.forEach((acc, idx) => {
+        const initDelay = acc.status === 'error' ? 45000 : (1200 + idx * 140);
+        scheduleAccountRealtimeLoop(acc, initDelay);
+      });
+      scheduleActiveRoomLoop();
       state.orderPollTimer = setInterval(() => {
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
-      }, 20000);
+      }, 15000);
 
-      showToast('⚡ Mode Lite (0 Webview • Live Sync 3d) AKTIF! Tekan Ctrl+Shift+N untuk kembali ke Mode Normal.');
+      showToast('⚡ Mode Lite Realtime (0 Webview • WS Push + Delta 1d) AKTIF! Tekan Ctrl+Shift+N untuk Mode Normal.');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
     function exitLiteMode() {
       if (!state.active) return;
-      clearInterval(state.roomPollTimer);
-      clearInterval(state.listPollTimer);
-      clearInterval(state.orderPollTimer);
-      state.roomPollTimer = null;
-      state.listPollTimer = null;
-      state.orderPollTimer = null;
+      stopAllRealtimeLoops();
       state.active = false;
       state.syncing = false;
       state.orderSyncing = false;
@@ -23436,6 +23937,7 @@
       syncChatsNow,
       syncOrdersNow,
       openExternalUrl,
+      onStickerImgError,
       liteFetch,
       liteGetCookies,
       getState: () => state

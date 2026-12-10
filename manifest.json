@@ -1,9 +1,9 @@
 {
-  "version": "2.10.17",
+  "version": "2.10.18",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "930c51dfc2a078ca61e1fe764779851c4ef8d31ce3cfd3abbda164a2f54cc7d8",
-  "notes": "v2.10.17: Penyempurnaan Mode Lite (Pure API): (1) Tema warna disamakan persis dengan Mode Normal (header putih, panel bersih, badge toko & logo platform). (2) Avatar foto profil pembeli kini tampil di daftar chat & header room. (3) Kartu produk menampilkan thumbnail, harga, dan tautan klik (Buka Produk / Seller Centre / Salin Link). (4) Bubble chat kini fit-content pas mengikuti isi pesan (tidak melar/kosong). (5) Live Sync cepat tiap 3 detik untuk room aktif & 5 detik untuk daftar chat + notifikasi suara. (6) Perbaikan total tab Pesanan Shopee & TikTok/Tokopedia (parsing data.list + ephemeral 1KB same-origin HttpOnly runner yang langsung tutup ke 0 webview).",
-  "releasedAt": "10 Des 2026 15:28 WIB",
+  "sha256": "f953093c660d96011e1fb54edb6d8d410ed993cec4b79a0125cca30d515f04c5",
+  "notes": "v2.10.18: Upgrade Mode Lite Realtime & Media: (1) Chat masuk instan tanpa delay via Shopee Native WebSocket Push (wss://chat-ws.shopee.co.id) + Per-Account Non-Blocking Delta Loop (1.0 dtk room aktif, 1.5\u20131.8 dtk daftar chat; akun belum login otomatis backoff 45 dtk agar tidak menghambat akun aktif) + dirty-check anti-kedip. (2) Render media lengkap di bubble chat: Gambar (klik zoom), Stiker Shopee/TikTok, dan pemutar Video inline (<video controls> + tombol buka video). (3) Perbaikan total TikTok/Tokopedia IMCloud: filter 100% pesan sistem command_type:7/added_participant, fast-forward cursor ke pesan TERBARU (bukan stuck cursor 0), serta batch resolve nama & foto profil pembeli asli.",
+  "releasedAt": "10 Des 2026 15:52 WIB",
   "installerUrl": ""
 }
