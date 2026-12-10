@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.4</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3383,7 +3383,7 @@
   }
   .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
 
-  /* === v3.1.4: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
+  /* === v3.1.5: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
   .cs-brand-dd { position: relative; display: inline-flex; align-items: center; min-width: 0; }
   .cs-brand-btn {
     border: 1px solid transparent; background: transparent; color: var(--text);
@@ -3415,7 +3415,7 @@
   .cs-bo-sub { font-size: 10.6px; color: #64748b; font-weight: 500; }
   .cs-bo-check { font-size: 11px; color: #0284c7; font-weight: 800; }
 
-  /* === v3.1.4: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
+  /* === v3.1.5: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
   .lm-store-chip {
     display: inline-flex; align-items: center; gap: 4px;
     vertical-align: middle; flex-shrink: 0;
@@ -3425,7 +3425,7 @@
     image-rendering: -webkit-optimize-contrast;
   }
 
-  /* === v3.1.4: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
+  /* === v3.1.5: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
   #lite-mode-root.active { display: flex; flex-direction: row; }
   #lmSidebar {
     width: 258px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
@@ -3509,7 +3509,7 @@
     flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   }
 
-  /* === v3.1.4: MODE MARKETING BADGE & TABS === */
+  /* === v3.1.5: MODE MARKETING BADGE & TABS === */
   .lm-tab-btn.mkt-shopee { color: #c2410c; display: none; }
   .lm-tab-btn.mkt-shopee.show { display: inline-flex; }
   .lm-tab-btn.mkt-shopee.active { background: #FFF5F2; color: #EE4D2D; box-shadow: inset 0 0 0 1px #FFD6C9; }
@@ -3524,7 +3524,7 @@
   .lm-mkt-pill.show { display: inline-flex; }
   .lm-mkt-pill:hover { background: #fde68a; }
 
-  /* === v3.1.4: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
+  /* === v3.1.5: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
   #lmProductUpdaterStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3574,8 +3574,17 @@
   .pu-sb-chip.selected { border-color: var(--pu-pri); background: var(--pu-soft); color: var(--pu-accent-txt); }
   .pu-sb-chip input { margin: 0; width: 13px; height: 13px; accent-color: var(--pu-pri); cursor: pointer; }
   .pu-sb-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
-  .pu-sb-dot.ok { background: #22c55e; }
+  .pu-sb-dot.ok { background: #22c55e; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22); }
+  .pu-sb-dot.checking { background: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22); }
   .pu-sb-dot.err { background: #f59e0b; }
+  .pu-sb-chip.not-logged { opacity: 0.62; background: #f8fafc; border-style: dashed; }
+  .pu-sb-chip.not-logged:hover { opacity: 0.95; }
+  .pu-chip-login-btn {
+    border: none; background: #f59e0b; color: #ffffff; border-radius: 4px;
+    padding: 0 5px; height: 16px; font-size: 9.2px; font-weight: 800; cursor: pointer;
+    margin-left: 1px; line-height: 16px;
+  }
+  .pu-chip-login-btn:hover { background: #d97706; }
   .pu-sb-actions { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
   .pu-mini-btn {
     height: 26px; padding: 0 9px; border-radius: 6px; border: 1px solid #cbd5e1;
@@ -3931,7 +3940,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.4</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.5</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -4766,7 +4775,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.4</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.5</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -4777,7 +4786,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.4 → Terbaru: v3.1.4</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.5 → Terbaru: v3.1.5</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -4950,7 +4959,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.4</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.5</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -5254,7 +5263,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.4</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.5</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -5333,14 +5342,20 @@
   </div>
 
 
-  <!-- === v3.1.4: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
+  <!-- === v3.1.5: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
   <div id="lmProductUpdaterStage" class="pu-theme-shopee" aria-label="Kelola Produk Multi-Lapak v6.6.0">
     <div class="pu-store-bar">
       <span id="puStoreBarTitle" class="pu-sb-lbl">🎯 Target Lapak Shopee (0/0):</span>
       <div id="puStoreChips" class="pu-sb-chips"></div>
       <div class="pu-sb-actions">
-        <button type="button" class="pu-mini-btn" onclick="LiteProductUpdater.selectAllStores(true)">Pilih Semua</button>
+        <label class="pu-chk-lbl" style="padding:0 4px;" title="Urutkan otomatis lapak yang sudah login di sebelah kiri, dan yang belum login di sebelah kanan">
+          <input type="checkbox" id="puPrioLoginLeftChk" checked onchange="LiteProductUpdater.togglePrioritizeLoginLeft(this.checked)">
+          <span>Login di Kiri</span>
+        </label>
+        <button type="button" class="pu-mini-btn pri" onclick="LiteProductUpdater.selectLoggedInStoresOnly()" title="Centang semua lapak yang sudah login saja">Pilih yg Login</button>
+        <button type="button" class="pu-mini-btn" onclick="LiteProductUpdater.selectAllStores(true)">Semua</button>
         <button type="button" class="pu-mini-btn" onclick="LiteProductUpdater.selectAllStores(false)">Kosongkan</button>
+        <button type="button" class="pu-mini-btn" onclick="LiteProductUpdater.probeAllPlatformStores(true, true)" title="Cek ulang status login & gudang semua lapak">↻ Cek Login</button>
         <button type="button" id="puHeaderToggleListBtn" class="pu-mini-btn teal" onclick="LiteProductUpdater.toggleLeftPanel()">Sembunyikan Daftar</button>
       </div>
     </div>
@@ -18577,7 +18592,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.4'
+        version: '3.1.5'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -19621,7 +19636,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.4', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.5', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -21320,7 +21335,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.4)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.5)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -26616,7 +26631,7 @@
       disconnectAllRealtimeSockets();
     }
 
-    // === v3.1.4: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
+    // === v3.1.5: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
     function applyLiteSidebarUiState() {
       const sb = document.getElementById('lmSidebar');
       const expBtn = document.getElementById('lmExpandSbHeaderBtn');
@@ -28394,7 +28409,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.4 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.5 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -28487,10 +28502,9 @@
       syncReturnsNow,
       liteFetch,
       liteGetCookies,
+      runEphemeralSameOriginTask,
       toggleMarketingMode,
       isMarketingMode: () => Boolean(state.marketingMode),
-      liteFetch,
-      liteGetCookies,
       getAccounts: () => state.accounts,
       getState: () => state
     };
@@ -28498,9 +28512,11 @@
   window.LiteModeEngine = LiteModeEngine;
 
 
+
   // ============================================================================
-  // v3.1.4: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API ENGINE)
-  // Shopee Seller Center + Tokopedia / TikTok Shop Seller Center
+  // v3.1.5: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
+  // Shopee Seller Center (12 Lapak) + Tokopedia / TikTok Shop (14 Lapak)
+  // Menggunakan Ephemeral 1KB Same-Origin Runner -> 100% HttpOnly Cookies + 0 Webview RAM
   // ============================================================================
   const LiteProductUpdater = (() => {
     const SHOPEE_ORIGIN = 'https://seller.shopee.co.id';
@@ -28508,6 +28524,7 @@
     const LS_SPLIT_KEY = 'CODESHOP_PU_SPLIT_PCT_V66';
     const LS_COLLAPSED_KEY = 'CODESHOP_PU_LEFT_COLLAPSED_V66';
     const LS_TARGETS_PREFIX = 'CODESHOP_PU_TARGETS_V66_';
+    const LS_PRIO_LOGIN_KEY = 'CODESHOP_PU_PRIO_LOGIN_LEFT_V66';
 
     let nodeCrypto = null;
     try { nodeCrypto = require('crypto'); } catch (_) {}
@@ -28515,8 +28532,13 @@
     const puState = {
       platform: 'SHOPEE', // 'SHOPEE' | 'TIKTOK'
       selectedStores: { SHOPEE: new Set(), TIKTOK: new Set() },
-      storeStatus: new Map(), // code -> { ok, label, shopId, sellerId, baseUrl, warehouses: [] }
-      rows: [],               // flat items (each item = 1 variant or 1 single product of 1 store)
+      manualSelectionTouched: { SHOPEE: false, TIKTOK: false },
+      prioritizeLoginLeft: (() => {
+        try { return localStorage.getItem(LS_PRIO_LOGIN_KEY) !== '0'; } catch { return true; }
+      })(),
+      probing: false,
+      storeStatus: new Map(), // code -> { state: 'checking'|'ok'|'err', ok, label, shopId, sellerId, shopName, spcCds, csrf, baseUrl, warehouses: [] }
+      rows: [],
       expandedGroups: new Set(),
       checkedItemKeys: new Set(),
       searching: false,
@@ -28531,18 +28553,18 @@
           return (!isNaN(v) && v >= 32 && v <= 68) ? v : 52;
         } catch { return 52; }
       })(),
-      warehousesMerged: [], // [{ key, name, isHoliday, stores: Map<code, {id, name, isHoliday}> }]
+      warehousesMerged: [],
       excelQueue: [],
       excelQueueOpen: false,
-      photos: [], // [{ id, file, bytes, name, mime, previewUrl, uploadedByStore: Map<code, any>, status, err }]
-      video: null, // { file, bytes, name, sizeBytes, durationSec, uploadedByStore: Map<code, any>, status, progressText }
+      photos: [],
+      video: null,
       variation: {
         hasTier2: false,
         tier1Name: '',
         tier1Opts: [{ name: '', desc: '', file: null, bytes: null, previewUrl: '', uploadedByStore: new Map() }],
         tier2Name: '',
         tier2Opts: [{ name: '' }],
-        matrix: new Map(), // `${i1}_${i2}` -> { price, sku, poDays, stocks: {} }
+        matrix: new Map(),
         activeImgOptIdx: -1
       }
     };
@@ -28581,18 +28603,27 @@
       const t = String(raw || '').trim();
       if (!t) return '';
       if (/<(p|div|br|ul|ol|li|h[1-6]|img|table)\b/i.test(t)) return t;
-      const paras = t.split(/\r?\n\r?\n+/).map((p) => {
-        const safe = esc(p).replace(/\r?\n/g, '<br>');
-        return `<p>${safe}</p>`;
-      });
-      return paras.join('');
+      return t.split(/\r?\n\r?\n+/).map((p) => `<p>${esc(p).replace(/\r?\n/g, '<br>')}</p>`).join('');
     }
 
     function sleepPu(ms) {
       return new Promise((r) => setTimeout(r, ms));
     }
 
-    // === CRC32 (for Pure JS ZIP & ByteDance TOS Upload) ===
+    async function runWithPool(items, concurrency, workerFn) {
+      const results = new Array(items.length);
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+        while (cursor < items.length) {
+          const i = cursor++;
+          results[i] = await workerFn(items[i], i);
+        }
+      });
+      await Promise.all(workers);
+      return results;
+    }
+
+    // === CRC32 (Pure JS ZIP & ByteDance TOS Upload) ===
     const CRC32_TABLE = (() => {
       const t = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -28605,9 +28636,7 @@
 
     function crc32Bytes(u8) {
       let c = 0xFFFFFFFF;
-      for (let i = 0; i < u8.length; i++) {
-        c = CRC32_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
-      }
+      for (let i = 0; i < u8.length; i++) c = CRC32_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
       return (c ^ 0xFFFFFFFF) >>> 0;
     }
 
@@ -28615,14 +28644,18 @@
       return crc32Bytes(u8).toString(16).padStart(8, '0');
     }
 
-    // === LOW-LEVEL HTTP WRAPPER (uses LiteModeEngine.liteFetch + Node HTTPS for external SigV4/VOD) ===
-    async function puFetch(code, url, options = {}) {
-      const acc = getAccountByCode(code);
-      const part = acc?.partition || getStorePartition(code);
-      if (options.noCookies) {
-        return await rawExternalHttp(url, options);
-      }
-      return await LiteModeEngine.liteFetch(part, url, options);
+    function bytesToBase64(u8) {
+      try { return Buffer.from(u8.buffer, u8.byteOffset, u8.byteLength).toString('base64'); } catch (_) {}
+      let bin = '';
+      for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+      return btoa(bin);
+    }
+
+    // === SAME-ORIGIN CHROMIUM PARTITION RUNNER (100% HttpOnly Cookies, 0 Webview Menetap) ===
+    async function puSameOriginRun(code, origin, asyncJsBody, timeoutMs = 18000) {
+      const part = getStorePartition(code);
+      const targetUrl = String(origin).replace(/\/+$/, '') + '/robots.txt';
+      return await LiteModeEngine.runEphemeralSameOriginTask(part, targetUrl, asyncJsBody, timeoutMs);
     }
 
     function rawExternalHttp(urlStr, options = {}) {
@@ -28670,27 +28703,6 @@
           req.end();
         } catch (err) { reject(err); }
       });
-    }
-
-    function buildMultipartBody(fields, filePart) {
-      const boundary = '----CodeshopPU' + Date.now().toString(16) + Math.random().toString(16).slice(2, 8);
-      const chunks = [];
-      Object.entries(fields || {}).forEach(([k, v]) => {
-        chunks.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`, 'utf8'));
-      });
-      if (filePart) {
-        chunks.push(Buffer.from(
-          `--${boundary}\r\nContent-Disposition: form-data; name="${filePart.fieldName || 'file'}"; filename="${filePart.filename || 'upload.jpg'}"\r\nContent-Type: ${filePart.contentType || 'application/octet-stream'}\r\n\r\n`,
-          'utf8'
-        ));
-        chunks.push(Buffer.from(filePart.bytes));
-        chunks.push(Buffer.from('\r\n', 'utf8'));
-      }
-      chunks.push(Buffer.from(`--${boundary}--\r\n`, 'utf8'));
-      return {
-        contentType: `multipart/form-data; boundary=${boundary}`,
-        body: Buffer.concat(chunks)
-      };
     }
 
     // === AWS SIGV4 SIGNING FOR BYTEDANCE VOD / IMAGEX ===
@@ -28759,22 +28771,30 @@
       return outHeaders;
     }
 
-    // === MULTI-LAPAK STORE HELPERS ===
-    function getPlatformActiveStores(plat = puState.platform) {
-      return getActiveStores().filter((c) => getStorePlatform(c) === plat);
+    // === ALL STORES FOR PLATFORM (12 SHOPEE + 14 TOKOPEDIA/TIKTOK — TIDAK TERPOTONG SWITCH SIDEBAR) ===
+    function getPlatformAllStores(plat = puState.platform) {
+      return stores.filter((c) => getStorePlatform(c) === plat);
     }
 
-    function getAccountByCode(code) {
-      const list = LiteModeEngine.getAccounts ? LiteModeEngine.getAccounts() : [];
-      return list.find((a) => a.code === code) || null;
+    function getSortedPlatformStores(plat = puState.platform) {
+      const list = getPlatformAllStores(plat);
+      if (!puState.prioritizeLoginLeft) {
+        return list.sort((a, b) => getStoreSortRank(a) - getStoreSortRank(b));
+      }
+      return list.sort((a, b) => {
+        const sa = puState.storeStatus.get(a);
+        const sb = puState.storeStatus.get(b);
+        const ra = sa?.ok ? 0 : ((!sa || sa.state === 'checking') ? 1 : 2);
+        const rb = sb?.ok ? 0 : ((!sb || sb.state === 'checking') ? 1 : 2);
+        if (ra !== rb) return ra - rb;
+        return getStoreSortRank(a) - getStoreSortRank(b);
+      });
     }
 
     function loadSavedStoreTargets(plat) {
-      const available = getPlatformActiveStores(plat);
+      const available = getPlatformAllStores(plat);
       let saved = null;
-      try {
-        saved = JSON.parse(localStorage.getItem(LS_TARGETS_PREFIX + plat) || 'null');
-      } catch (_) {}
+      try { saved = JSON.parse(localStorage.getItem(LS_TARGETS_PREFIX + plat) || 'null'); } catch (_) {}
       const set = new Set();
       if (Array.isArray(saved) && saved.length) {
         saved.forEach((c) => { if (available.includes(c)) set.add(c); });
@@ -28790,7 +28810,7 @@
     }
 
     function getTargetStores() {
-      const available = getPlatformActiveStores(puState.platform);
+      const available = getSortedPlatformStores(puState.platform);
       const sel = puState.selectedStores[puState.platform];
       if (!sel || !sel.size) return [];
       return available.filter((c) => sel.has(c));
@@ -28798,35 +28818,59 @@
 
     function renderStoreSelectorBar() {
       const plat = puState.platform;
-      const available = getPlatformActiveStores(plat);
+      const sorted = getSortedPlatformStores(plat);
       const sel = puState.selectedStores[plat] || new Set();
+      const onlineCnt = sorted.filter((c) => puState.storeStatus.get(c)?.ok).length;
       const titleEl = document.getElementById('puStoreBarTitle');
       const chipsEl = document.getElementById('puStoreChips');
+      const prioChk = document.getElementById('puPrioLoginLeftChk');
+      if (prioChk) prioChk.checked = Boolean(puState.prioritizeLoginLeft);
+
       if (titleEl) {
         const pName = plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia/TikTok';
-        titleEl.innerHTML = `<img class="lm-plat-ico" src="${plat === 'SHOPEE' ? PLATFORM_LOGOS.SHOPEE : PLATFORM_LOGOS.TIKTOK}" alt=""> <span>Target Lapak ${pName} (${sel.size}/${available.length}):</span>`;
+        titleEl.innerHTML = `<img class="lm-plat-ico" src="${plat === 'SHOPEE' ? PLATFORM_LOGOS.SHOPEE : PLATFORM_LOGOS.TIKTOK}" alt=""> <span>Target Lapak ${pName} (${sel.size}/${sorted.length} • ${onlineCnt} Login):</span>`;
       }
       if (!chipsEl) return;
-      if (!available.length) {
-        chipsEl.innerHTML = `<span style="font-size:11.4px; color:#b91c1c; font-weight:700;">Belum ada lapak ${plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia/TikTok'} yang ON di sidebar kiri.</span>`;
+      if (!sorted.length) {
+        chipsEl.innerHTML = `<span style="font-size:11.4px; color:#b91c1c; font-weight:700;">Belum ada lapak ${plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia/TikTok'}.</span>`;
         return;
       }
-      chipsEl.innerHTML = available.map((code) => {
+
+      chipsEl.innerHTML = sorted.map((code) => {
         const checked = sel.has(code);
         const disp = getStoreDisplayCode(code);
         const stInfo = puState.storeStatus.get(code);
-        const dotCls = stInfo ? (stInfo.ok ? 'ok' : 'err') : '';
+        const isOk = Boolean(stInfo?.ok);
+        const isChecking = !stInfo || stInfo.state === 'checking';
+        const dotCls = isOk ? 'ok' : (isChecking ? 'checking' : 'err');
+        const chipCls = `${checked ? 'selected' : ''} ${isOk ? 'logged-in' : (isChecking ? '' : 'not-logged')}`;
         const branchLogo = getStoreLogo(code);
-        return `<label class="pu-sb-chip ${checked ? 'selected' : ''}" title="${esc(disp)} • ${esc(stInfo?.label || 'Siap')}">
+        const tip = isOk
+          ? `${disp} • Sudah Login (${stInfo.shopName || stInfo.label || 'Online'}) • ${(stInfo.warehouses || []).length} gudang`
+          : (isChecking ? `${disp} • Memeriksa status login...` : `${disp} • Belum Login (${stInfo.label || 'Sesi tidak aktif'})`);
+        return `<label class="pu-sb-chip ${chipCls}" title="${esc(tip)}">
           <input type="checkbox" ${checked ? 'checked' : ''} onchange="LiteProductUpdater.toggleStoreTarget('${esc(code)}', this.checked)">
           <span class="pu-sb-dot ${dotCls}"></span>
           ${branchLogo ? `<img class="st-logo" style="width:15px; height:15px;" src="${branchLogo}" alt="">` : ''}
           <span>${esc(disp)}</span>
+          ${!isOk && !isChecking ? `<button type="button" class="pu-chip-login-btn" title="Buka halaman login ${esc(disp)} di Codeshop Desk" onclick="LiteProductUpdater.jumpLoginStore(event, '${esc(code)}')">Login</button>` : ''}
         </label>`;
       }).join('');
     }
 
+    function jumpLoginStore(ev, code) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      LiteModeEngine.openStoreLoginInNormal(ev, code);
+    }
+
+    function togglePrioritizeLoginLeft(isChecked) {
+      puState.prioritizeLoginLeft = Boolean(isChecked);
+      try { localStorage.setItem(LS_PRIO_LOGIN_KEY, puState.prioritizeLoginLeft ? '1' : '0'); } catch (_) {}
+      renderStoreSelectorBar();
+    }
+
     function toggleStoreTarget(code, isChecked) {
+      puState.manualSelectionTouched[puState.platform] = true;
       const set = puState.selectedStores[puState.platform];
       if (!set) return;
       if (isChecked) set.add(code);
@@ -28838,7 +28882,8 @@
     }
 
     function selectAllStores(all) {
-      const available = getPlatformActiveStores(puState.platform);
+      puState.manualSelectionTouched[puState.platform] = true;
+      const available = getPlatformAllStores(puState.platform);
       const set = puState.selectedStores[puState.platform];
       set.clear();
       if (all) available.forEach((c) => set.add(c));
@@ -28848,13 +28893,27 @@
       updateExecButtonLabel();
     }
 
+    function selectLoggedInStoresOnly() {
+      puState.manualSelectionTouched[puState.platform] = true;
+      const available = getPlatformAllStores(puState.platform);
+      const set = puState.selectedStores[puState.platform];
+      set.clear();
+      available.forEach((c) => { if (puState.storeStatus.get(c)?.ok) set.add(c); });
+      saveStoreTargets();
+      renderStoreSelectorBar();
+      rebuildMergedWarehouses();
+      updateExecButtonLabel();
+      showToast(`✅ ${set.size} lapak yang sudah login dipilih.`);
+    }
+
     function selectSingleStoreFromSidebar(code) {
       if (code === 'ALL') {
-        selectAllStores(true);
+        selectLoggedInStoresOnly();
         return;
       }
       const plat = getStorePlatform(code);
       if (plat !== puState.platform) return;
+      puState.manualSelectionTouched[plat] = true;
       puState.selectedStores[plat] = new Set([code]);
       saveStoreTargets(plat);
       renderStoreSelectorBar();
@@ -28862,176 +28921,276 @@
     }
 
 
-    // === SHOPEE OFFICIAL API CLIENT (v2/v3) ===
-    async function ensureShopeeStoreContext(code) {
-      const acc = getAccountByCode(code);
-      const part = acc?.partition || getStorePartition(code);
-      const cookies = await LiteModeEngine.liteGetCookies(part, SHOPEE_ORIGIN);
-      const spcCds = cookies.SPC_CDS || acc?.shopeeAuth?.spcCds || '';
-      const csrf = cookies.csrftoken || acc?.shopeeAuth?.csrf || '';
-      if (!spcCds) {
-        puState.storeStatus.set(code, { ok: false, label: 'Perlu Login (SPC_CDS kosong)', warehouses: [] });
-        throw new Error(`${getStoreDisplayCode(code)}: Cookie SPC_CDS tidak ditemukan (perlu login)`);
+    // === SHOPEE SAME-ORIGIN API CLIENT (100% HttpOnly Cookies via Ephemeral 1KB Runner) ===
+    async function shopeeProbeStore(code) {
+      const res = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        const spcCds = cm.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const csrf = cm.csrftoken || '';
+        const qs = 'SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2';
+        const hdrs = { Accept: 'application/json' };
+        if (csrf) hdrs['x-csrftoken'] = csrf;
+
+        let shopId = '';
+        let shopName = '';
+        let loggedIn = false;
+        let errReason = 'Belum Login';
+
+        try {
+          const r1 = await fetch('/api/v2/login/?' + qs, { credentials: 'include', headers: hdrs });
+          const j1 = await r1.json().catch(() => null);
+          if (r1.ok && j1 && (j1.shopid || j1.shop_id || j1.id || j1.username) && (!j1.errcode || j1.errcode === 0)) {
+            shopId = String(j1.shopid || j1.shop_id || j1.id || '');
+            shopName = String(j1.username || j1.shop_name || '');
+            loggedIn = true;
+          } else if (j1 && j1.errcode) {
+            errReason = 'Login code ' + j1.errcode;
+          }
+        } catch (e) { errReason = String(e?.message || e); }
+
+        if (!loggedIn) {
+          try {
+            const r2 = await fetch('/api/selleraccount/shop_info/?' + qs, { credentials: 'include', headers: hdrs });
+            const j2 = await r2.json().catch(() => null);
+            if (r2.ok && j2 && j2.data && (j2.data.shop_id || j2.data.name)) {
+              shopId = String(j2.data.shop_id || '');
+              shopName = String(j2.data.name || '');
+              loggedIn = true;
+            }
+          } catch (_) {}
+        }
+
+        if (!loggedIn) return { ok: false, reason: errReason };
+
+        let warehouses = [];
+        try {
+          const rw = await fetch('/api/v3/product/get_shop_warehouse/?' + qs, { credentials: 'include', headers: hdrs });
+          const jw = await rw.json().catch(() => null);
+          const rawW = jw?.data?.warehouse_list || jw?.data?.list || jw?.data?.shop_warehouse_list || [];
+          if (Array.isArray(rawW)) {
+            warehouses = rawW.map((w) => ({
+              id: String(w.location_id || w.warehouse_id || w.id || ''),
+              name: String(w.warehouse_name || w.name || w.location_id || 'Gudang Utama').trim(),
+              isHoliday: Boolean(w.in_holiday_mode || w.is_holiday_mode || w.holiday_mode_on || w.status === 2)
+            })).filter((w) => w.id);
+          }
+        } catch (_) {}
+
+        return { ok: true, shopId, shopName, spcCds, csrf, warehouses };
+      })()`, 14000);
+
+      if (res && res.ok) {
+        const ctx = {
+          state: 'ok',
+          ok: true,
+          label: res.shopName || `Shop #${res.shopId}`,
+          shopId: res.shopId,
+          shopName: res.shopName || getStoreDisplayCode(code),
+          spcCds: res.spcCds,
+          csrf: res.csrf || '',
+          warehouses: res.warehouses || []
+        };
+        puState.storeStatus.set(code, ctx);
+        return ctx;
       }
-      const existing = puState.storeStatus.get(code);
-      if (existing && existing.ok && existing.spcCds === spcCds && existing.shopId) {
-        return existing;
-      }
-      const qs = `SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
-      const hdrs = { Accept: 'application/json', 'x-shop-region': 'ID' };
-      if (csrf) hdrs['x-csrftoken'] = csrf;
-      const res = await puFetch(code, `${SHOPEE_ORIGIN}/api/v2/login/?${qs}`, { method: 'GET', headers: hdrs });
-      const j = res.json();
-      const shopId = j?.shopid || j?.shop_id || j?.data?.shop_id || acc?.shopeeAuth?.shopId || '';
-      if (!res.ok || (!shopId && j?.errcode && j.errcode !== 0)) {
-        puState.storeStatus.set(code, { ok: false, label: 'Sesi Shopee kedaluwarsa', warehouses: [] });
-        throw new Error(`${getStoreDisplayCode(code)}: Sesi login Shopee tidak valid (HTTP ${res.status})`);
-      }
-      const ctx = {
-        ok: true,
-        label: `Shop #${shopId}`,
-        shopId: String(shopId),
-        spcCds,
-        csrf,
-        warehouses: existing?.warehouses || []
+      const errCtx = {
+        state: 'err',
+        ok: false,
+        label: res?._loginRedirect ? 'Perlu Login' : (res?.reason || 'Belum Login'),
+        warehouses: []
       };
-      puState.storeStatus.set(code, ctx);
-      return ctx;
+      puState.storeStatus.set(code, errCtx);
+      return errCtx;
     }
 
-    async function shopeeGetWarehouses(code) {
-      const ctx = await ensureShopeeStoreContext(code);
-      const qs = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
-      const hdrs = { Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
-      const res = await puFetch(code, `${SHOPEE_ORIGIN}/api/v3/product/get_shop_warehouse/?${qs}`, { method: 'GET', headers: hdrs });
-      const j = res.json();
-      const rawList = j?.data?.warehouse_list || j?.data?.list || j?.data?.shop_warehouse_list || [];
-      const list = (Array.isArray(rawList) ? rawList : []).map((w) => ({
-        id: String(w.location_id || w.warehouse_id || w.id || ''),
-        name: String(w.warehouse_name || w.name || w.location_id || 'Gudang Utama').trim(),
-        isHoliday: Boolean(w.in_holiday_mode || w.is_holiday_mode || w.holiday_mode_on || w.status === 2)
-      })).filter((w) => w.id);
-      ctx.warehouses = list;
-      puState.storeStatus.set(code, ctx);
-      return list;
+    async function ensureShopeeStoreContext(code) {
+      const existing = puState.storeStatus.get(code);
+      if (existing && existing.ok && existing.spcCds) return existing;
+      const probed = await shopeeProbeStore(code);
+      if (!probed.ok) throw new Error(`${getStoreDisplayCode(code)}: ${probed.label}`);
+      return probed;
     }
 
-    async function shopeeSearchProducts(code, keyword, listType = 'live_all', maxPages = 6) {
-      const ctx = await ensureShopeeStoreContext(code);
-      const qsBase = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
-      const hdrs = { Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
+    async function shopeeSearchAndStockSameOrigin(code, keyword, listType = 'live_all', maxPages = 5) {
+      const safeKw = JSON.stringify(String(keyword || ''));
+      const safeLt = JSON.stringify(String(listType || 'live_all'));
+      const res = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        const spcCds = cm.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const csrf = cm.csrftoken || '';
+        const qsBase = 'SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2';
+        const hdrs = { Accept: 'application/json' };
+        if (csrf) hdrs['x-csrftoken'] = csrf;
 
-      const allProds = [];
-      let cursor = '';
-      for (let page = 0; page < maxPages; page++) {
-        const url = `${SHOPEE_ORIGIN}/api/v3/opt/mpsku/list/v2/search_product_list?${qsBase}&page_size=24&list_type=${encodeURIComponent(listType)}&keyword=${encodeURIComponent(keyword)}&cursor=${encodeURIComponent(cursor)}`;
-        const res = await puFetch(code, url, { method: 'GET', headers: hdrs });
-        const j = res.json();
-        if (!res.ok || (j && j.code && j.code !== 0)) {
-          throw new Error(j?.message || `Shopee search HTTP ${res.status}`);
+        // Verify login quickly
+        const rl = await fetch('/api/v2/login/?' + qsBase, { credentials: 'include', headers: hdrs });
+        const jl = await rl.json().catch(() => null);
+        if (!rl.ok || !jl || (jl.errcode && jl.errcode !== 0) || (!jl.shopid && !jl.shop_id && !jl.id && !jl.username)) {
+          return { ok: false, notLoggedIn: true, reason: 'Perlu Login Shopee' };
         }
-        const batch = j?.data?.products || j?.data?.list || [];
-        if (Array.isArray(batch)) allProds.push(...batch);
-        const nextCursor = j?.data?.page_info?.cursor || '';
-        const hasNext = Boolean(j?.data?.page_info?.has_next && nextCursor && nextCursor !== cursor);
-        if (!hasNext || !batch.length) break;
-        cursor = String(nextCursor);
+        const shopId = String(jl.shopid || jl.shop_id || jl.id || '');
+        const shopName = String(jl.username || jl.shop_name || '');
+
+        let warehouses = [];
+        try {
+          const rw = await fetch('/api/v3/product/get_shop_warehouse/?' + qsBase, { credentials: 'include', headers: hdrs });
+          const jw = await rw.json().catch(() => null);
+          const rawW = jw?.data?.warehouse_list || jw?.data?.list || jw?.data?.shop_warehouse_list || [];
+          if (Array.isArray(rawW)) {
+            warehouses = rawW.map((w) => ({
+              id: String(w.location_id || w.warehouse_id || w.id || ''),
+              name: String(w.warehouse_name || w.name || w.location_id || 'Gudang Utama').trim(),
+              isHoliday: Boolean(w.in_holiday_mode || w.is_holiday_mode || w.holiday_mode_on || w.status === 2)
+            })).filter((w) => w.id);
+          }
+        } catch (_) {}
+
+        const kw = ${safeKw};
+        const fetchPages = async (lt) => {
+          const list = [];
+          let cursor = '';
+          let lastCode = 0;
+          let lastMsg = '';
+          for (let page = 0; page < ${Number(maxPages) || 5}; page++) {
+            const url = '/api/v3/opt/mpsku/list/v2/search_product_list?' + qsBase
+              + '&page_size=24&list_type=' + encodeURIComponent(lt)
+              + '&keyword=' + encodeURIComponent(kw)
+              + '&cursor=' + encodeURIComponent(cursor);
+            const r = await fetch(url, { credentials: 'include', headers: hdrs });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j) { lastCode = r.status || 500; lastMsg = 'HTTP ' + r.status; break; }
+            if (j.code && j.code !== 0) { lastCode = j.code; lastMsg = j.message || j.user_message || ('code ' + j.code); break; }
+            const batch = j?.data?.products || j?.data?.list || j?.data?.product_list || [];
+            if (Array.isArray(batch)) list.push(...batch);
+            const nextCur = j?.data?.page_info?.cursor || '';
+            const hasNext = Boolean(j?.data?.page_info?.has_next && nextCur && nextCur !== cursor);
+            if (!hasNext || !batch.length) break;
+            cursor = String(nextCur);
+          }
+          return { list, lastCode, lastMsg };
+        };
+
+        let out = await fetchPages(${safeLt});
+        if (!out.list.length && ${safeLt} === 'live_all' && out.lastCode !== 0) {
+          out = await fetchPages('all');
+        }
+
+        const pids = out.list.map((p) => String(p.id || p.product_id || '')).filter(Boolean);
+        const stockMap = {};
+        for (let i = 0; i < pids.length; i += 20) {
+          const chunk = pids.slice(i, i + 20).join(',');
+          try {
+            const rs = await fetch('/api/v3/product/get_product_stock/?' + qsBase + '&item_id_list=' + encodeURIComponent(chunk), { credentials: 'include', headers: hdrs });
+            const js = await rs.json().catch(() => null);
+            const sArr = js?.data?.list || js?.data?.product_list || [];
+            if (Array.isArray(sArr)) {
+              sArr.forEach((sp) => {
+                const pid = String(sp.product_id || sp.item_id || sp.id || '');
+                if (pid) stockMap[pid] = sp;
+              });
+            }
+          } catch (_) {}
+        }
+
+        return { ok: true, shopId, shopName, spcCds, csrf, warehouses, products: out.list, stockMap, errMsg: out.lastMsg };
+      })()`, 24000);
+
+      if (!res || !res.ok) {
+        if (res?.notLoggedIn || res?._loginRedirect) {
+          puState.storeStatus.set(code, { state: 'err', ok: false, label: 'Perlu Login Shopee', warehouses: [] });
+        }
+        throw new Error(res?.reason || res?._error || 'Timeout / Gagal akses Shopee');
       }
-      return allProds;
+      puState.storeStatus.set(code, {
+        state: 'ok', ok: true, label: res.shopName || `Shop #${res.shopId}`,
+        shopId: res.shopId, shopName: res.shopName || getStoreDisplayCode(code),
+        spcCds: res.spcCds, csrf: res.csrf || '', warehouses: res.warehouses || []
+      });
+      return res;
     }
 
-    async function shopeeGetProductStockBatch(code, itemIds) {
-      if (!itemIds.length) return {};
+    async function shopeeSameOriginApi(code, pathWithQuery, method = 'GET', jsonBody = null) {
       const ctx = await ensureShopeeStoreContext(code);
-      const qsBase = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
-      const hdrs = { Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
-      const outMap = {};
-      for (let i = 0; i < itemIds.length; i += 20) {
-        const chunk = itemIds.slice(i, i + 20).join(',');
-        const url = `${SHOPEE_ORIGIN}/api/v3/product/get_product_stock/?${qsBase}&item_id_list=${encodeURIComponent(chunk)}`;
-        const res = await puFetch(code, url, { method: 'GET', headers: hdrs });
-        const j = res.json();
-        const list = j?.data?.list || j?.data?.product_list || [];
-        if (Array.isArray(list)) {
-          list.forEach((p) => {
-            const pid = String(p.product_id || p.item_id || p.id || '');
-            if (pid) outMap[pid] = p;
-          });
+      const sep = pathWithQuery.includes('?') ? '&' : '?';
+      const fullPath = `${pathWithQuery}${sep}SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
+      const safePath = JSON.stringify(fullPath);
+      const safeMethod = JSON.stringify(method);
+      const safeBody = jsonBody !== null ? JSON.stringify(JSON.stringify(jsonBody)) : 'null';
+      const res = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const hdrs = { Accept: 'application/json' };
+        if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+        const init = { method: ${safeMethod}, credentials: 'include', headers: hdrs };
+        if (${safeBody} !== null) {
+          hdrs['Content-Type'] = 'application/json';
+          init.body = ${safeBody};
         }
+        const r = await fetch(${safePath}, init);
+        const text = await r.text();
+        let json = null;
+        try { json = JSON.parse(text); } catch (_) {}
+        return { ok: r.ok, status: r.status, json, text: text.slice(0, 400) };
+      })()`, 22000);
+      if (!res) throw new Error('Same-origin Shopee timeout');
+      if (!res.ok || (res.json && res.json.code && res.json.code !== 0)) {
+        throw new Error(res.json?.user_message || res.json?.message || `Shopee API HTTP ${res.status}`);
       }
-      return outMap;
+      return res.json;
     }
 
     async function shopeeGetProductInfo(code, productId) {
-      const ctx = await ensureShopeeStoreContext(code);
-      const qs = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2&product_id=${encodeURIComponent(productId)}&is_draft=false`;
-      const hdrs = { Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
-      const res = await puFetch(code, `${SHOPEE_ORIGIN}/api/v3/product/get_product_info?${qs}`, { method: 'GET', headers: hdrs });
-      const j = res.json();
-      if (!res.ok || (j && j.code && j.code !== 0)) {
-        throw new Error(j?.message || `get_product_info HTTP ${res.status}`);
-      }
+      const j = await shopeeSameOriginApi(code, `/api/v3/product/get_product_info?product_id=${encodeURIComponent(productId)}&is_draft=false`, 'GET');
       return j?.data?.product_info || j?.data || {};
     }
 
     async function shopeeUpdateProductInfo(code, payload) {
-      const ctx = await ensureShopeeStoreContext(code);
-      const qs = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
-      const hdrs = { 'Content-Type': 'application/json', Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
-      const res = await puFetch(code, `${SHOPEE_ORIGIN}/api/v3/product/update_product_info?${qs}`, {
-        method: 'POST', headers: hdrs, body: JSON.stringify(payload)
-      });
-      const j = res.json();
-      if (!res.ok || (j && j.code && j.code !== 0)) {
-        throw new Error(j?.user_message || j?.message || `update_product_info HTTP ${res.status}`);
-      }
+      const j = await shopeeSameOriginApi(code, '/api/v3/product/update_product_info', 'POST', payload);
       return j?.data || j;
     }
 
     async function shopeeQuickEditPrice(code, productId, modelPriceList) {
-      const ctx = await ensureShopeeStoreContext(code);
-      const qs = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
-      const hdrs = { 'Content-Type': 'application/json', Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
       const payload = {
         product_id: Number(productId),
         product_info: {
-          model_list: modelPriceList.map((m) => ({
-            id: Number(m.modelId),
-            price: String(m.price)
-          }))
+          model_list: modelPriceList.map((m) => ({ id: Number(m.modelId), price: String(m.price) }))
         },
         is_draft: false
       };
-      const res = await puFetch(code, `${SHOPEE_ORIGIN}/api/v3/product/update_product_info_for_quick_edit?${qs}`, {
-        method: 'POST', headers: hdrs, body: JSON.stringify(payload)
-      });
-      const j = res.json();
-      if (!res.ok || (j && j.code && j.code !== 0)) {
-        throw new Error(j?.user_message || j?.message || `quick_edit_price HTTP ${res.status}`);
-      }
+      const j = await shopeeSameOriginApi(code, '/api/v3/product/update_product_info_for_quick_edit', 'POST', payload);
       return j?.data || j;
     }
 
     async function shopeeUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg') {
       const ctx = await ensureShopeeStoreContext(code);
-      const qs = `SPC_CDS=${encodeURIComponent(ctx.spcCds)}&SPC_CDS_VER=2`;
-      const mp = buildMultipartBody({}, { fieldName: 'file', filename, contentType: mime, bytes });
-      const hdrs = { 'Content-Type': mp.contentType, Accept: 'application/json' };
-      if (ctx.csrf) hdrs['x-csrftoken'] = ctx.csrf;
-      const res = await puFetch(code, `${SHOPEE_ORIGIN}/api/v3/general/upload_image/?${qs}`, {
-        method: 'POST', headers: hdrs, body: mp.body, timeout: 45000
-      });
-      const j = res.json();
-      const rid = j?.data?.resource_id || j?.data?.image_id || j?.data?.id || '';
-      if (!res.ok || !rid) {
-        throw new Error(j?.message || `Upload foto Shopee gagal (HTTP ${res.status})`);
-      }
+      const b64 = bytesToBase64(bytes);
+      const res = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const spcCds = cm.SPC_CDS || ${JSON.stringify(ctx.spcCds)};
+        const binStr = atob(${JSON.stringify(b64)});
+        const u8 = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) u8[i] = binStr.charCodeAt(i);
+        const fd = new FormData();
+        fd.append('file', new Blob([u8], { type: ${JSON.stringify(mime)} }), ${JSON.stringify(filename)});
+        const hdrs = { Accept: 'application/json' };
+        if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+        const r = await fetch('/api/v3/general/upload_image/?SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2', {
+          method: 'POST', credentials: 'include', headers: hdrs, body: fd
+        });
+        const j = await r.json().catch(() => null);
+        return { ok: r.ok, status: r.status, j };
+      })()`, 45000);
+      const rid = res?.j?.data?.resource_id || res?.j?.data?.image_id || res?.j?.data?.id || '';
+      if (!res?.ok || !rid) throw new Error(res?.j?.message || `Upload foto Shopee gagal (HTTP ${res?.status || 0})`);
       return { resourceId: String(rid), url: `https://down-id.img.susercontent.com/${rid}` };
     }
 
@@ -29045,21 +29204,21 @@
       const chunkCount = Math.ceil(fileSize / CHUNK_SIZE);
 
       if (onProgress) onProgress('1/5 Preupload token...');
-      const preRes = await puFetch(code, 'https://api.mms.shopee.co.id/uploadapi/api/v1/vod/preupload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          business: 2,
-          scene: 1,
-          file_name: filename || 'product.mp4',
-          file_size: fileSize,
-          file_md5: md5Hex,
-          shop_id: Number(ctx.shopId) || 0,
-          duration: Math.round(durationSec || 10)
-        })
-      });
-      const preJson = preRes.json();
-      const preData = preJson?.data || preJson || {};
+      const preBody = {
+        business: 2, scene: 1, file_name: filename || 'product.mp4',
+        file_size: fileSize, file_md5: md5Hex, shop_id: Number(ctx.shopId) || 0,
+        duration: Math.round(durationSec || 10)
+      };
+      const preWrap = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+        const r = await fetch('https://api.mms.shopee.co.id/uploadapi/api/v1/vod/preupload', {
+          method: 'POST', credentials: 'include',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: ${JSON.stringify(JSON.stringify(preBody))}
+        });
+        return { ok: r.ok, status: r.status, j: await r.json().catch(() => null) };
+      })()`, 25000);
+
+      const preData = preWrap?.j?.data || preWrap?.j || {};
       const vid = preData.vid || preData.video_id || '';
       const uploadDomain = preData.upload_domain || preData.uploaddomain || preData.upload_host || '';
       let uploadToken = preData.upload_token || preData.token || '';
@@ -29071,25 +29230,17 @@
           uploadToken = Buffer.concat([dec.update(Buffer.from(preData.encrypted_token, 'base64')), dec.final()]).toString('utf8');
         } catch (_) {}
       }
-      if (!vid || !uploadDomain) {
-        throw new Error(preJson?.message || `Preupload video Shopee gagal (HTTP ${preRes.status})`);
-      }
+      if (!vid || !uploadDomain) throw new Error(preWrap?.j?.message || `Preupload video Shopee gagal (HTTP ${preWrap?.status || 0})`);
 
       const domainClean = String(uploadDomain).startsWith('http') ? String(uploadDomain).replace(/\/+$/, '') : `https://${uploadDomain}`;
       const ctxList = [];
       for (let idx = 0; idx < chunkCount; idx++) {
-        const start = idx * CHUNK_SIZE;
-        const end = Math.min(fileSize, start + CHUNK_SIZE);
-        const partBuf = buf.subarray(start, end);
+        const partBuf = buf.subarray(idx * CHUNK_SIZE, Math.min(fileSize, (idx + 1) * CHUNK_SIZE));
         if (onProgress) onProgress(`2/5 Upload chunk ${idx + 1}/${chunkCount}...`);
         const mkRes = await rawExternalHttp(`${domainClean}/mkblk/${partBuf.length}/${idx}`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/octet-stream',
-            Authorization: uploadToken ? `UpToken ${uploadToken}` : ''
-          },
-          body: partBuf,
-          timeout: 60000
+          headers: { 'Content-Type': 'application/octet-stream', Authorization: uploadToken ? `UpToken ${uploadToken}` : '' },
+          body: partBuf, timeout: 60000
         });
         const mkJ = mkRes.json();
         if (!mkRes.ok || !mkJ?.ctx) throw new Error(`Upload chunk ${idx + 1} gagal (HTTP ${mkRes.status})`);
@@ -29099,35 +29250,34 @@
       if (onProgress) onProgress('3/5 Menggabungkan chunk (mkfile)...');
       const mergeRes = await rawExternalHttp(`${domainClean}/mkfile/${fileSize}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain',
-          Authorization: uploadToken ? `UpToken ${uploadToken}` : ''
-        },
-        body: ctxList.join(','),
-        timeout: 45000
+        headers: { 'Content-Type': 'text/plain', Authorization: uploadToken ? `UpToken ${uploadToken}` : '' },
+        body: ctxList.join(','), timeout: 45000
       });
       if (!mergeRes.ok) throw new Error(`Merge video (mkfile) gagal (HTTP ${mergeRes.status})`);
 
       if (onProgress) onProgress('4/5 Melaporkan selesai upload...');
-      await puFetch(code, 'https://api.mms.shopee.co.id/uploadapi/api/v1/vod/reportupload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ vid, business: 2, scene: 1, file_md5: md5Hex, file_size: fileSize })
-      });
+      await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+        await fetch('https://api.mms.shopee.co.id/uploadapi/api/v1/vod/reportupload', {
+          method: 'POST', credentials: 'include',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: ${JSON.stringify(JSON.stringify({ vid, business: 2, scene: 1, file_md5: md5Hex, file_size: fileSize }))}
+        });
+        return true;
+      })()`, 20000);
 
       if (onProgress) onProgress('5/5 Polling transcode video...');
-      let coverUrl = '';
-      let videoPath = '';
-      let finalDur = Math.round(durationSec || 10);
+      let coverUrl = '', videoPath = '', finalDur = Math.round(durationSec || 10);
       for (let attempt = 0; attempt < 25; attempt++) {
         await sleepPu(2000);
-        const pollRes = await puFetch(code, 'https://api.mms.shopee.co.id/videoapi/api/v1/video/outerbatchgetdispatcherinfo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ vids: [vid], business: 2 })
-        });
-        const pj = pollRes.json();
-        const vInfo = pj?.data?.videos?.[0] || pj?.data?.[0] || pj?.data?.[vid] || null;
+        const pollWrap = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
+          const r = await fetch('https://api.mms.shopee.co.id/videoapi/api/v1/video/outerbatchgetdispatcherinfo', {
+            method: 'POST', credentials: 'include',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: ${JSON.stringify(JSON.stringify({ vids: [vid], business: 2 }))}
+          });
+          return await r.json().catch(() => null);
+        })()`, 15000);
+        const vInfo = pollWrap?.data?.videos?.[0] || pollWrap?.data?.[0] || pollWrap?.data?.[vid] || null;
         if (vInfo) {
           coverUrl = vInfo.cover_url || vInfo.thumb_url || vInfo.default_cover || coverUrl;
           videoPath = vInfo.video_url || vInfo.play_url || vInfo.path || videoPath;
@@ -29135,175 +29285,252 @@
           if (vInfo.status === 2 || vInfo.transcode_status === 2 || (coverUrl && videoPath)) break;
         }
       }
-      return {
-        video_id: String(vid),
-        thumb_url: coverUrl,
-        duration: finalDur,
-        version: 2,
-        vid: String(vid),
-        path: videoPath
-      };
+      return { video_id: String(vid), thumb_url: coverUrl, duration: finalDur, version: 2, vid: String(vid), path: videoPath };
     }
 
-    // === TOKOPEDIA / TIKTOK SHOP OFFICIAL API CLIENT (v1/v3) ===
-    function buildTtsHeaders(extra = {}) {
-      return Object.assign({
-        Accept: 'application/json, text/plain, */*',
-        'X-Tt-Oec-Region': 'ID'
-      }, extra);
+    // === TOKOPEDIA / TIKTOK SHOP SAME-ORIGIN API CLIENT (100% HttpOnly Cookies) ===
+    async function ttsProbeStore(code) {
+      let lastReason = 'Belum Login';
+      for (const origin of TTS_ORIGINS) {
+        const res = await puSameOriginRun(code, origin, `(async () => {
+          const cm = {};
+          (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+          const cookieSeller = cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '';
+          const hdrs = { Accept: 'application/json, text/plain, */*', 'X-Tt-Oec-Region': 'ID' };
+
+          const r1 = await fetch('/api/v3/seller/common/get?locale=id-ID&aid=4068' + (cookieSeller ? '&oec_seller_id=' + encodeURIComponent(cookieSeller) : ''), {
+            credentials: 'include', headers: hdrs
+          });
+          const j1 = await r1.json().catch(() => null);
+          const sid = j1?.data?.seller?.seller_id || j1?.data?.oec_seller_id || j1?.data?.seller_id || j1?.data?.shop?.shop_id || j1?.data?.shop_id || '';
+          const shopName = j1?.data?.shop?.shop_name || j1?.data?.seller?.seller_name || j1?.data?.shop_name || '';
+          const isOk = Boolean(r1.ok && j1 && (!j1.code || j1.code === 0) && (sid || cookieSeller));
+          if (!isOk) return { ok: false, reason: j1?.message || ('HTTP ' + r1.status) };
+
+          const finalSid = String(sid || cookieSeller);
+          const qs = 'oec_seller_id=' + encodeURIComponent(finalSid) + '&locale=id-ID&aid=4068&shop_region=ID';
+          let warehouses = [];
+          try {
+            const rw = await fetch('/api/v1/product/list/seller/warehouses?' + qs, { credentials: 'include', headers: hdrs });
+            const jw = await rw.json().catch(() => null);
+            let rawW = jw?.data?.warehouses || jw?.data?.warehouse_list || jw?.data?.list || [];
+            if (!Array.isArray(rawW) || !rawW.length) {
+              const rfb = await fetch('/api/v1/product/stock/sku/list?' + qs, {
+                method: 'POST', credentials: 'include',
+                headers: Object.assign({ 'Content-Type': 'application/json' }, hdrs),
+                body: JSON.stringify({ page_num: 1, page_size: 10 })
+              });
+              const jfb = await rfb.json().catch(() => null);
+              const wm = new Map();
+              (jfb?.data?.skus || jfb?.data?.list || []).forEach((s) => {
+                (s.warehouse_stocks || s.stock_infos || []).forEach((ws) => {
+                  const wid = String(ws.warehouse_id || ws.id || '');
+                  if (wid && !wm.has(wid)) wm.set(wid, { warehouse_id: wid, warehouse_name: ws.warehouse_name || ws.name || wid, is_holiday: Boolean(ws.is_holiday || ws.holiday_status === 1) });
+                });
+              });
+              rawW = Array.from(wm.values());
+            }
+            warehouses = (Array.isArray(rawW) ? rawW : []).map((w) => ({
+              id: String(w.warehouse_id || w.id || ''),
+              name: String(w.warehouse_name || w.name || w.warehouse_id || 'Gudang Utama').trim(),
+              isHoliday: Boolean(w.is_holiday || w.in_holiday_mode || w.warehouse_status === 2 || w.status === 2)
+            })).filter((w) => w.id);
+          } catch (_) {}
+
+          return { ok: true, sellerId: finalSid, shopId: String(j1?.data?.shop?.shop_id || finalSid), shopName, warehouses };
+        })()`, 14000);
+
+        if (res && res.ok && res.sellerId) {
+          const ctx = {
+            state: 'ok', ok: true,
+            label: res.shopName || `Seller #${res.sellerId}`,
+            sellerId: res.sellerId,
+            shopId: res.shopId || res.sellerId,
+            shopName: res.shopName || getStoreDisplayCode(code),
+            baseUrl: origin,
+            warehouses: res.warehouses || []
+          };
+          puState.storeStatus.set(code, ctx);
+          return ctx;
+        }
+        lastReason = res?._loginRedirect ? 'Perlu Login' : (res?.reason || lastReason);
+      }
+
+      const errCtx = { state: 'err', ok: false, label: lastReason, warehouses: [] };
+      puState.storeStatus.set(code, errCtx);
+      return errCtx;
     }
 
     async function ensureTtsStoreContext(code) {
       const existing = puState.storeStatus.get(code);
       if (existing && existing.ok && existing.sellerId && existing.baseUrl) return existing;
-
-      const acc = getAccountByCode(code);
-      const part = acc?.partition || getStorePartition(code);
-      let sellerId = acc?.tiktokAuth?.sellerId || '';
-      let baseUrl = TTS_ORIGINS[0];
-
-      for (const origin of TTS_ORIGINS) {
-        const cookies = await LiteModeEngine.liteGetCookies(part, origin);
-        if (!sellerId) sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || '';
-        const res = await puFetch(code, `${origin}/api/v3/seller/common/get?locale=id-ID&aid=4068${sellerId ? `&oec_seller_id=${encodeURIComponent(sellerId)}` : ''}`, {
-          method: 'GET', headers: buildTtsHeaders()
-        });
-        const j = res.json();
-        const sid = j?.data?.seller?.seller_id || j?.data?.oec_seller_id || j?.data?.seller_id || j?.data?.shop_id || sellerId;
-        if (res.ok && sid && (!j?.code || j.code === 0)) {
-          baseUrl = origin;
-          sellerId = String(sid);
-          const ctx = {
-            ok: true,
-            label: `Seller #${sellerId}`,
-            sellerId,
-            shopId: String(j?.data?.shop?.shop_id || j?.data?.shop_id || sellerId),
-            baseUrl,
-            warehouses: existing?.warehouses || []
-          };
-          puState.storeStatus.set(code, ctx);
-          return ctx;
-        }
-      }
-
-      puState.storeStatus.set(code, { ok: false, label: 'Perlu Login TTS', warehouses: [] });
-      throw new Error(`${getStoreDisplayCode(code)}: Sesi Tokopedia/TikTok tidak aktif (perlu login)`);
+      const probed = await ttsProbeStore(code);
+      if (!probed.ok) throw new Error(`${getStoreDisplayCode(code)}: ${probed.label}`);
+      return probed;
     }
 
     function ttsQueryBase(ctx, extraObj = {}) {
-      const p = new URLSearchParams(Object.assign({
-        oec_seller_id: ctx.sellerId,
-        locale: 'id-ID',
-        aid: '4068',
-        shop_region: 'ID'
-      }, extraObj));
-      return p.toString();
+      return new URLSearchParams(Object.assign({
+        oec_seller_id: ctx.sellerId, locale: 'id-ID', aid: '4068', shop_region: 'ID'
+      }, extraObj)).toString();
     }
 
-    async function ttsGetWarehouses(code) {
+    async function ttsSameOriginApi(code, pathWithQuery, method = 'GET', jsonBody = null) {
       const ctx = await ensureTtsStoreContext(code);
-      const url1 = `${ctx.baseUrl}/api/v1/product/list/seller/warehouses?${ttsQueryBase(ctx)}`;
-      const res1 = await puFetch(code, url1, { method: 'GET', headers: buildTtsHeaders() });
-      const j1 = res1.json();
-      let rawList = j1?.data?.warehouses || j1?.data?.warehouse_list || j1?.data?.list || [];
-
-      if (!Array.isArray(rawList) || !rawList.length) {
-        const url2 = `${ctx.baseUrl}/api/v1/product/stock/sku/list?${ttsQueryBase(ctx)}`;
-        const res2 = await puFetch(code, url2, {
-          method: 'POST',
-          headers: buildTtsHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ page_num: 1, page_size: 10 })
-        });
-        const j2 = res2.json();
-        const skuArr = j2?.data?.skus || j2?.data?.list || [];
-        const whMap = new Map();
-        (Array.isArray(skuArr) ? skuArr : []).forEach((s) => {
-          (s.warehouse_stocks || s.stock_infos || []).forEach((ws) => {
-            const id = String(ws.warehouse_id || ws.id || '');
-            if (id && !whMap.has(id)) {
-              whMap.set(id, {
-                warehouse_id: id,
-                warehouse_name: ws.warehouse_name || ws.name || id,
-                is_holiday: Boolean(ws.is_holiday || ws.holiday_status === 1)
-              });
-            }
-          });
-        });
-        rawList = Array.from(whMap.values());
-      }
-
-      const list = (Array.isArray(rawList) ? rawList : []).map((w) => ({
-        id: String(w.warehouse_id || w.id || ''),
-        name: String(w.warehouse_name || w.name || w.warehouse_id || 'Gudang Utama').trim(),
-        isHoliday: Boolean(w.is_holiday || w.in_holiday_mode || w.warehouse_status === 2 || w.status === 2)
-      })).filter((w) => w.id);
-      ctx.warehouses = list;
-      puState.storeStatus.set(code, ctx);
-      return list;
-    }
-
-    async function ttsSearchProducts(code, keyword, tabId = 2, maxPages = 5) {
-      const ctx = await ensureTtsStoreContext(code);
-      const all = [];
-      for (let page = 1; page <= maxPages; page++) {
-        const qs = ttsQueryBase(ctx, {
-          tab_id: String(tabId),
-          page_num: String(page),
-          page_size: '20',
-          keyword: String(keyword || ''),
-          search_key: String(keyword || '')
-        });
-        const res = await puFetch(code, `${ctx.baseUrl}/api/v1/product/local/products/list?${qs}`, {
-          method: 'GET', headers: buildTtsHeaders()
-        });
-        const j = res.json();
-        if (!res.ok || (j && j.code && j.code !== 0)) {
-          throw new Error(j?.message || `TTS listProducts HTTP ${res.status}`);
+      const safePath = JSON.stringify(pathWithQuery);
+      const safeMethod = JSON.stringify(method);
+      const safeBody = jsonBody !== null ? JSON.stringify(JSON.stringify(jsonBody)) : 'null';
+      const res = await puSameOriginRun(code, ctx.baseUrl, `(async () => {
+        const hdrs = { Accept: 'application/json, text/plain, */*', 'X-Tt-Oec-Region': 'ID' };
+        const init = { method: ${safeMethod}, credentials: 'include', headers: hdrs };
+        if (${safeBody} !== null) {
+          hdrs['Content-Type'] = 'application/json';
+          init.body = ${safeBody};
         }
-        const arr = j?.data?.products || j?.data?.list || [];
-        if (Array.isArray(arr)) all.push(...arr);
-        const total = Number(j?.data?.total || 0);
-        if (!arr.length || all.length >= total || arr.length < 20) break;
+        const r = await fetch(${safePath}, init);
+        const text = await r.text();
+        let json = null;
+        try { json = JSON.parse(text); } catch (_) {}
+        return { ok: r.ok, status: r.status, json, text: text.slice(0, 400) };
+      })()`, 24000);
+      if (!res) throw new Error('Same-origin TTS timeout');
+      if (!res.ok || (res.json && res.json.code && res.json.code !== 0)) {
+        throw new Error(res.json?.message || `TTS API HTTP ${res.status}`);
       }
-      return all;
+      return res.json;
     }
 
-    async function ttsListProductSkus(code, productId) {
+    async function ttsSearchAndDetailSameOrigin(code, keyword, tabId = 2, searchMode = 'ALL') {
       const ctx = await ensureTtsStoreContext(code);
-      const qs = ttsQueryBase(ctx, { product_id: String(productId), page_num: '1', page_size: '100' });
-      const res = await puFetch(code, `${ctx.baseUrl}/api/v1/product/local/product/skus/list?${qs}`, {
-        method: 'GET', headers: buildTtsHeaders()
-      });
-      const j = res.json();
-      return j?.data?.skus || j?.data?.list || [];
+      const safeKw = JSON.stringify(String(keyword || '').trim());
+      const safeSid = JSON.stringify(ctx.sellerId);
+      const safeMode = JSON.stringify(searchMode || 'ALL');
+
+      const res = await puSameOriginRun(code, ctx.baseUrl, `(async () => {
+        const hdrs = { Accept: 'application/json, text/plain, */*', 'X-Tt-Oec-Region': 'ID' };
+        const sellerId = ${safeSid};
+        const kw = ${safeKw};
+        const tabId = ${Number(tabId) || 2};
+        const mode = ${safeMode};
+
+        const mkQs = (extra) => new URLSearchParams(Object.assign({
+          oec_seller_id: sellerId, locale: 'id-ID', aid: '4068', shop_region: 'ID'
+        }, extra || {})).toString();
+
+        const extractProds = (j) => {
+          const d = j?.data || {};
+          return d.products || d.product_list || d.list || d.items || [];
+        };
+
+        const fetchListGet = async (extraParams, maxPages = 3) => {
+          const acc = [];
+          for (let page = 1; page <= maxPages; page++) {
+            const qs = mkQs(Object.assign({ tab_id: String(tabId), page_num: String(page), page_size: '20' }, extraParams));
+            const r = await fetch('/api/v1/product/local/products/list?' + qs, { credentials: 'include', headers: hdrs });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j || (j.code && j.code !== 0)) break;
+            const arr = extractProds(j);
+            if (Array.isArray(arr) && arr.length) acc.push(...arr);
+            const total = Number(j?.data?.total || j?.data?.total_count || 0);
+            if (!arr.length || (total > 0 && acc.length >= total) || arr.length < 20) break;
+          }
+          return acc;
+        };
+
+        const dedupById = (arr) => {
+          const m = new Map();
+          arr.forEach((p) => {
+            const id = String(p.product_id || p.id || '');
+            if (id && !m.has(id)) m.set(id, p);
+          });
+          return Array.from(m.values());
+        };
+
+        let rawProds = [];
+        if (!kw) {
+          rawProds = await fetchListGet({}, 2);
+        } else if (/^\d{10,}$/.test(kw)) {
+          rawProds = await fetchListGet({ product_id: kw }, 1);
+          if (!rawProds.length) rawProds = await fetchListGet({ keyword: kw }, 2);
+        } else {
+          // 1. Standard keyword param
+          rawProds = await fetchListGet({ keyword: kw }, 3);
+          // 2. Fallback search_key
+          if (!rawProds.length) rawProds = await fetchListGet({ search_key: kw }, 3);
+          // 3. Fallback search_text
+          if (!rawProds.length) rawProds = await fetchListGet({ search_text: kw }, 3);
+          // 4. Fallback product_name & seller_sku separately (avoid AND filter)
+          if (!rawProds.length) {
+            const byName = (mode !== 'EXACT_SKU' && mode !== 'PARTIAL_SKU') ? await fetchListGet({ product_name: kw }, 2) : [];
+            const bySku = (mode !== 'NAME') ? await fetchListGet({ seller_sku: kw }, 2) : [];
+            rawProds = dedupById([...byName, ...bySku]);
+          }
+          // 5. Fallback POST /api/v1/product/local/products/list
+          if (!rawProds.length) {
+            try {
+              const rp = await fetch('/api/v1/product/local/products/list?' + mkQs({}), {
+                method: 'POST', credentials: 'include',
+                headers: Object.assign({ 'Content-Type': 'application/json' }, hdrs),
+                body: JSON.stringify({ tab_id: tabId, page_num: 1, page_size: 20, keyword: kw, search_key: kw })
+              });
+              const jp = await rp.json().catch(() => null);
+              if (rp.ok && jp && (!jp.code || jp.code === 0)) rawProds = extractProds(jp);
+            } catch (_) {}
+          }
+        }
+
+        rawProds = dedupById(rawProds).slice(0, 40);
+
+        const skusByPid = {};
+        const detailsByPid = {};
+        let idx = 0;
+        const workers = Array.from({ length: Math.min(4, rawProds.length) }, async () => {
+          while (idx < rawProds.length) {
+            const p = rawProds[idx++];
+            const pid = String(p.product_id || p.id || '');
+            if (!pid) continue;
+            if (!Array.isArray(p.skus) || !p.skus.length || (p.sku_count && p.sku_count > p.skus.length)) {
+              try {
+                const rs = await fetch('/api/v1/product/local/product/skus/list?' + mkQs({ product_id: pid, page_num: '1', page_size: '100' }), { credentials: 'include', headers: hdrs });
+                const js = await rs.json().catch(() => null);
+                const sArr = js?.data?.skus || js?.data?.list || [];
+                if (Array.isArray(sArr) && sArr.length) skusByPid[pid] = sArr;
+              } catch (_) {}
+            }
+            try {
+              const rd = await fetch('/api/v1/product/local/product/get?' + mkQs({ product_id: pid }), { credentials: 'include', headers: hdrs });
+              const jd = await rd.json().catch(() => null);
+              if (rd.ok && jd && (!jd.code || jd.code === 0)) {
+                detailsByPid[pid] = jd?.data?.product || jd?.data || null;
+              }
+            } catch (_) {}
+          }
+        });
+        await Promise.all(workers);
+
+        return { ok: true, products: rawProds, skusByPid, detailsByPid };
+      })()`, 28000);
+
+      if (!res || !res.ok) {
+        throw new Error(res?.reason || res?._error || 'Timeout / Gagal akses Tokopedia/TikTok');
+      }
+      return res;
     }
 
     async function ttsGetProductDetail(code, productId) {
       const ctx = await ensureTtsStoreContext(code);
-      const qs = ttsQueryBase(ctx, { product_id: String(productId) });
-      const res = await puFetch(code, `${ctx.baseUrl}/api/v1/product/local/product/get?${qs}`, {
-        method: 'GET', headers: buildTtsHeaders()
-      });
-      const j = res.json();
-      if (!res.ok || (j && j.code && j.code !== 0)) {
-        throw new Error(j?.message || `TTS product/get HTTP ${res.status}`);
-      }
+      const j = await ttsSameOriginApi(code, `/api/v1/product/local/product/get?${ttsQueryBase(ctx, { product_id: String(productId) })}`, 'GET');
       return j?.data?.product || j?.data || {};
     }
 
     async function ttsQueryFreshSkuStock(code, skuIds) {
       if (!skuIds.length) return {};
       const ctx = await ensureTtsStoreContext(code);
-      const url = `${ctx.baseUrl}/api/v1/product/stock/query/sku?${ttsQueryBase(ctx)}`;
-      const res = await puFetch(code, url, {
-        method: 'POST',
-        headers: buildTtsHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ sku_ids: skuIds.map((x) => String(x)) })
+      const j = await ttsSameOriginApi(code, `/api/v1/product/stock/query/sku?${ttsQueryBase(ctx)}`, 'POST', {
+        sku_ids: skuIds.map((x) => String(x))
       });
-      const j = res.json();
       const map = {};
-      const list = j?.data?.sku_stocks || j?.data?.skus || j?.data?.list || [];
-      (Array.isArray(list) ? list : []).forEach((s) => {
+      (j?.data?.sku_stocks || j?.data?.skus || j?.data?.list || []).forEach((s) => {
         const sid = String(s.sku_id || s.id || '');
         if (sid) map[sid] = s;
       });
@@ -29312,37 +29539,18 @@
 
     async function ttsQuickEditPriceAndStock(code, payload) {
       const ctx = await ensureTtsStoreContext(code);
-      const url = `${ctx.baseUrl}/api/v1/product/sku/price/stocks/update?${ttsQueryBase(ctx)}`;
-      const res = await puFetch(code, url, {
-        method: 'POST',
-        headers: buildTtsHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(payload)
-      });
-      const j = res.json();
-      if (!res.ok || (j && j.code && j.code !== 0)) {
-        throw new Error(j?.message || `TTS quickEdit HTTP ${res.status}`);
-      }
+      const j = await ttsSameOriginApi(code, `/api/v1/product/sku/price/stocks/update?${ttsQueryBase(ctx)}`, 'POST', payload);
       return j?.data || j;
     }
 
     async function ttsEditProductFull(code, payload) {
       const ctx = await ensureTtsStoreContext(code);
-      const url = `${ctx.baseUrl}/api/v1/product/local/product/edit?${ttsQueryBase(ctx)}`;
-      const res = await puFetch(code, url, {
-        method: 'POST',
-        headers: buildTtsHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(payload)
-      });
-      const j = res.json();
-      if (!res.ok || (j && j.code && j.code !== 0)) {
-        throw new Error(j?.message || `TTS editProduct HTTP ${res.status}`);
-      }
+      const j = await ttsSameOriginApi(code, `/api/v1/product/local/product/edit?${ttsQueryBase(ctx)}`, 'POST', payload);
       return j?.data || j;
     }
 
     // === TTS IMPORTED GOODS (ID 102254 -> 1000059 "Tidak") INSPECTOR & ENFORCER ===
     function inspectTtsImportedGoods(detailObj) {
-      const props = detailObj?.product_properties || detailObj?.product_attributes || [];
       const checkArr = (arr) => {
         if (!Array.isArray(arr)) return null;
         for (const p of arr) {
@@ -29361,28 +29569,21 @@
         }
         return null;
       };
-      const direct = checkArr(props);
+      const direct = checkArr(detailObj?.product_properties || detailObj?.product_attributes || []);
       if (direct) return direct;
-      const comps = detailObj?.components || [];
-      if (Array.isArray(comps)) {
-        for (const c of comps) {
-          if (c?.id === 'product_property_normal' || c?.component_id === 'product_property_normal') {
-            let vData = c.value || c.data || c.properties;
-            if (typeof vData === 'string') { try { vData = JSON.parse(vData); } catch { vData = null; } }
-            const found = checkArr(Array.isArray(vData) ? vData : (vData?.product_properties || vData?.properties || []));
-            if (found) return found;
-          }
+      for (const c of (detailObj?.components || [])) {
+        if (c?.id === 'product_property_normal' || c?.component_id === 'product_property_normal') {
+          let vData = c.value || c.data || c.properties;
+          if (typeof vData === 'string') { try { vData = JSON.parse(vData); } catch { vData = null; } }
+          const found = checkArr(Array.isArray(vData) ? vData : (vData?.product_properties || vData?.properties || []));
+          if (found) return found;
         }
       }
       return 'KOSONG';
     }
 
     function enforceTtsImportedGoodsTidak(detailObj) {
-      const targetProp = {
-        id: '102254',
-        name: 'Imported goods',
-        values: [{ id: '1000059', name: 'Tidak' }]
-      };
+      const targetProp = { id: '102254', name: 'Imported goods', values: [{ id: '1000059', name: 'Tidak' }] };
       const patchPropArray = (arr) => {
         const list = Array.isArray(arr) ? arr.map((x) => Object.assign({}, x)) : [];
         let found = false;
@@ -29390,7 +29591,7 @@
           const pid = String(list[i].id || list[i].property_id || list[i].attribute_id || '');
           const pname = String(list[i].name || list[i].property_name || '').toLowerCase();
           if (pid === '102254' || pname.includes('imported goods') || pname.includes('produk impor')) {
-            list[i].id = list[i].id ? '102254' : list[i].id;
+            if (list[i].id !== undefined) list[i].id = '102254';
             if (list[i].property_id !== undefined) list[i].property_id = '102254';
             list[i].values = [{ id: '1000059', name: 'Tidak' }];
             if (list[i].value_list !== undefined) list[i].value_list = [{ id: '1000059', name: 'Tidak' }];
@@ -29409,19 +29610,13 @@
             let parsed = copy.value;
             const wasString = typeof parsed === 'string';
             if (wasString) { try { parsed = JSON.parse(parsed); } catch { parsed = null; } }
-            if (Array.isArray(parsed)) {
-              parsed = patchPropArray(parsed);
-            } else if (parsed && typeof parsed === 'object') {
+            if (Array.isArray(parsed)) parsed = patchPropArray(parsed);
+            else if (parsed && typeof parsed === 'object') {
               parsed = Object.assign({}, parsed);
-              if (Array.isArray(parsed.product_properties) || !parsed.properties) {
-                parsed.product_properties = patchPropArray(parsed.product_properties);
-              } else {
-                parsed.properties = patchPropArray(parsed.properties);
-              }
+              if (Array.isArray(parsed.product_properties) || !parsed.properties) parsed.product_properties = patchPropArray(parsed.product_properties);
+              else parsed.properties = patchPropArray(parsed.properties);
             }
-            if (parsed !== null && parsed !== undefined) {
-              copy.value = wasString ? JSON.stringify(parsed) : parsed;
-            }
+            if (parsed !== null && parsed !== undefined) copy.value = wasString ? JSON.stringify(parsed) : parsed;
             return copy;
           }
           return comp;
@@ -29430,21 +29625,15 @@
       return detailObj;
     }
 
-    // === TTS PHOTO UPLOAD (STS -> ApplyImageUpload SigV4 -> TOS + CRC32 -> CommitImageUpload -> multimedia/image/get) ===
+    // === TTS PHOTO & VIDEO UPLOAD (Same-Origin Token/Register + SigV4 + ByteDance TOS) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg') {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
       const buf = Buffer.from(bytes);
 
-      let tokRes = await puFetch(code, `${ctx.baseUrl}/api/v1/multimedia/image/upload_token/get?${ttsQueryBase(ctx)}`, {
-        method: 'GET', headers: buildTtsHeaders()
-      });
-      let tokJ = tokRes.json();
-      if (!tokRes.ok || !tokJ?.data?.access_key_id) {
-        tokRes = await puFetch(code, `${ctx.baseUrl}/api/v1/multimedia/video/upload_token/get?${ttsQueryBase(ctx)}`, {
-          method: 'GET', headers: buildTtsHeaders()
-        });
-        tokJ = tokRes.json();
+      let tokJ = await ttsSameOriginApi(code, `/api/v1/multimedia/image/upload_token/get?${ttsQueryBase(ctx)}`, 'GET').catch(() => null);
+      if (!tokJ?.data?.access_key_id) {
+        tokJ = await ttsSameOriginApi(code, `/api/v1/multimedia/video/upload_token/get?${ttsQueryBase(ctx)}`, 'GET');
       }
       const td = tokJ?.data || {};
       const accessKey = td.access_key_id || td.access_key || '';
@@ -29453,50 +29642,39 @@
       const serviceId = td.service_id || td.image_service_id || '';
       const region = td.region || 'ap-singapore-1';
       const imgHost = td.image_host || td.host || 'imagex-va.tiktokv.com';
-      if (!accessKey || !secretKey || !serviceId) {
-        throw new Error(tokJ?.message || 'Gagal mengambil upload token gambar TTS');
-      }
+      if (!accessKey || !secretKey || !serviceId) throw new Error('Gagal mengambil upload token gambar TTS');
 
       const hostBase = String(imgHost).startsWith('http') ? String(imgHost).replace(/\/+$/, '') : `https://${imgHost}`;
       const applyUrl = `${hostBase}/top/v1?Action=ApplyImageUpload&Version=2018-08-01&ServiceId=${encodeURIComponent(serviceId)}&UploadNum=1`;
-      const applyHdrs = signAwsV4Request({ method: 'GET', urlStr: applyUrl, service: 'imagex', region, accessKey, secretKey, sessionToken });
-      const applyRes = await rawExternalHttp(applyUrl, { method: 'GET', headers: applyHdrs });
-      const applyJ = applyRes.json();
-      const uploadAddr = applyJ?.Result?.UploadAddress || {};
+      const applyRes = await rawExternalHttp(applyUrl, {
+        method: 'GET',
+        headers: signAwsV4Request({ method: 'GET', urlStr: applyUrl, service: 'imagex', region, accessKey, secretKey, sessionToken })
+      });
+      const uploadAddr = applyRes.json()?.Result?.UploadAddress || {};
       const storeInfo = uploadAddr.StoreInfos?.[0] || {};
       const uploadHost = uploadAddr.UploadHosts?.[0] || '';
       const sessionKey = uploadAddr.SessionKey || '';
-      if (!storeInfo.StoreUri || !uploadHost) {
-        throw new Error(`ApplyImageUpload gagal (HTTP ${applyRes.status})`);
-      }
+      if (!storeInfo.StoreUri || !uploadHost) throw new Error(`ApplyImageUpload gagal (HTTP ${applyRes.status})`);
 
-      const crcHex = crc32Hex(buf);
-      const tosUrl = `https://${uploadHost}/upload/v1/${storeInfo.StoreUri}`;
-      const tosRes = await rawExternalHttp(tosUrl, {
+      const tosRes = await rawExternalHttp(`https://${uploadHost}/upload/v1/${storeInfo.StoreUri}`, {
         method: 'POST',
-        headers: {
-          Authorization: storeInfo.Auth || '',
-          'Content-CRC32': crcHex,
-          'Content-Type': 'application/octet-stream'
-        },
-        body: buf,
-        timeout: 45000
+        headers: { Authorization: storeInfo.Auth || '', 'Content-CRC32': crc32Hex(buf), 'Content-Type': 'application/octet-stream' },
+        body: buf, timeout: 45000
       });
       if (!tosRes.ok) throw new Error(`TOS upload foto TTS gagal (HTTP ${tosRes.status})`);
 
       const commitUrl = `${hostBase}/top/v1?Action=CommitImageUpload&Version=2018-08-01&ServiceId=${encodeURIComponent(serviceId)}&SkipMeta=true`;
       const commitBody = Buffer.from(JSON.stringify({ SessionKey: sessionKey }), 'utf8');
-      const commitHdrs = signAwsV4Request({
-        method: 'POST', urlStr: commitUrl, service: 'imagex', region, accessKey, secretKey, sessionToken,
-        bodyBytes: commitBody, extraHeaders: { 'Content-Type': 'application/json' }
+      const commitRes = await rawExternalHttp(commitUrl, {
+        method: 'POST',
+        headers: signAwsV4Request({
+          method: 'POST', urlStr: commitUrl, service: 'imagex', region, accessKey, secretKey, sessionToken,
+          bodyBytes: commitBody, extraHeaders: { 'Content-Type': 'application/json' }
+        }),
+        body: commitBody
       });
-      const commitRes = await rawExternalHttp(commitUrl, { method: 'POST', headers: commitHdrs, body: commitBody });
-      const commitJ = commitRes.json();
-      const uri = commitJ?.Result?.Results?.[0]?.Uri || storeInfo.StoreUri;
-
-      const regUrl = `${ctx.baseUrl}/api/v1/multimedia/image/get?${ttsQueryBase(ctx, { uri })}`;
-      const regRes = await puFetch(code, regUrl, { method: 'GET', headers: buildTtsHeaders() });
-      const regJ = regRes.json();
+      const uri = commitRes.json()?.Result?.Results?.[0]?.Uri || storeInfo.StoreUri;
+      const regJ = await ttsSameOriginApi(code, `/api/v1/multimedia/image/get?${ttsQueryBase(ctx, { uri })}`, 'GET').catch(() => null);
       const regImg = regJ?.data?.image || regJ?.data || {};
       return {
         uri: String(regImg.uri || uri),
@@ -29507,7 +29685,6 @@
       };
     }
 
-    // === TTS VIDEO UPLOAD (STS -> ApplyUploadInner SigV4 -> TOS Multipart 5MB -> CommitUploadInner -> Notify) ===
     async function ttsUploadVideo(code, bytes, filename, onProgress = null) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 Video TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -29516,39 +29693,32 @@
       const PART_SIZE = 5 * 1024 * 1024;
 
       if (onProgress) onProgress('1/5 Ambil token STS video TTS...');
-      const tokRes = await puFetch(code, `${ctx.baseUrl}/api/v1/multimedia/video/upload_token/get?${ttsQueryBase(ctx)}`, {
-        method: 'GET', headers: buildTtsHeaders()
-      });
-      const td = tokRes.json()?.data || {};
+      const tokJ = await ttsSameOriginApi(code, `/api/v1/multimedia/video/upload_token/get?${ttsQueryBase(ctx)}`, 'GET');
+      const td = tokJ?.data || {};
       const accessKey = td.access_key_id || td.access_key || '';
       const secretKey = td.secret_access_key || td.secret_key || '';
       const sessionToken = td.session_token || '';
       const spaceName = td.space_name || '';
       const vodHost = td.vod_host || td.host || 'vod-ap-singapore-1.bytevcloudapi.com';
       const region = td.region || 'ap-singapore-1';
-      if (!accessKey || !secretKey || !spaceName) {
-        throw new Error('Gagal mengambil token video TTS');
-      }
+      if (!accessKey || !secretKey || !spaceName) throw new Error('Gagal mengambil token video TTS');
 
       if (onProgress) onProgress('2/5 ApplyUploadInner (SigV4)...');
       const vodBase = String(vodHost).startsWith('http') ? String(vodHost).replace(/\/+$/, '') : `https://${vodHost}`;
       const applyUrl = `${vodBase}/?Action=ApplyUploadInner&Version=2020-11-19&SpaceName=${encodeURIComponent(spaceName)}&FileType=video&IsInner=1&FileSize=${fileSize}`;
-      const applyHdrs = signAwsV4Request({ method: 'GET', urlStr: applyUrl, service: 'vod', region, accessKey, secretKey, sessionToken });
-      const applyRes = await rawExternalHttp(applyUrl, { method: 'GET', headers: applyHdrs });
-      const applyJ = applyRes.json();
-      const node0 = applyJ?.Result?.InnerUploadAddress?.UploadNodes?.[0] || {};
+      const applyRes = await rawExternalHttp(applyUrl, {
+        method: 'GET',
+        headers: signAwsV4Request({ method: 'GET', urlStr: applyUrl, service: 'vod', region, accessKey, secretKey, sessionToken })
+      });
+      const node0 = applyRes.json()?.Result?.InnerUploadAddress?.UploadNodes?.[0] || {};
       const storeInfo = node0.StoreInfos?.[0] || {};
       const uploadHost = node0.UploadHost || '';
       const sessionKey = node0.SessionKey || '';
-      if (!storeInfo.StoreUri || !uploadHost) {
-        throw new Error(`ApplyUploadInner TTS gagal (HTTP ${applyRes.status})`);
-      }
+      if (!storeInfo.StoreUri || !uploadHost) throw new Error(`ApplyUploadInner TTS gagal (HTTP ${applyRes.status})`);
 
       if (onProgress) onProgress('3/5 TOS Multipart init & transfer...');
       const tosBase = `https://${uploadHost}/upload/v1/${storeInfo.StoreUri}`;
-      const initRes = await rawExternalHttp(`${tosBase}?uploadmode=part&phase=init`, {
-        method: 'POST', headers: { Authorization: storeInfo.Auth || '' }
-      });
+      const initRes = await rawExternalHttp(`${tosBase}?uploadmode=part&phase=init`, { method: 'POST', headers: { Authorization: storeInfo.Auth || '' } });
       const uploadId = initRes.json()?.payload?.uploadID || '';
       if (!uploadId) throw new Error(`TOS multipart init gagal (HTTP ${initRes.status})`);
 
@@ -29561,13 +29731,8 @@
         if (onProgress) onProgress(`3/5 Upload part ${partNum}/${totalParts}...`);
         const trRes = await rawExternalHttp(`${tosBase}?uploadid=${encodeURIComponent(uploadId)}&part_number=${partNum}&phase=transfer`, {
           method: 'POST',
-          headers: {
-            Authorization: storeInfo.Auth || '',
-            'Content-CRC32': pCrc,
-            'Content-Type': 'application/octet-stream'
-          },
-          body: partBuf,
-          timeout: 60000
+          headers: { Authorization: storeInfo.Auth || '', 'Content-CRC32': pCrc, 'Content-Type': 'application/octet-stream' },
+          body: partBuf, timeout: 60000
         });
         if (!trRes.ok) throw new Error(`TOS transfer part ${partNum} gagal (HTTP ${trRes.status})`);
         partsMeta.push(`${partNum}:${pCrc}`);
@@ -29583,29 +29748,25 @@
       if (onProgress) onProgress('4/5 CommitUploadInner (SigV4)...');
       const commitUrl = `${vodBase}/?Action=CommitUploadInner&Version=2020-11-19&SpaceName=${encodeURIComponent(spaceName)}`;
       const commitBody = Buffer.from(JSON.stringify({ SessionKey: sessionKey, Functions: [] }), 'utf8');
-      const commitHdrs = signAwsV4Request({
-        method: 'POST', urlStr: commitUrl, service: 'vod', region, accessKey, secretKey, sessionToken,
-        bodyBytes: commitBody, extraHeaders: { 'Content-Type': 'application/json' }
+      const commitRes = await rawExternalHttp(commitUrl, {
+        method: 'POST',
+        headers: signAwsV4Request({
+          method: 'POST', urlStr: commitUrl, service: 'vod', region, accessKey, secretKey, sessionToken,
+          bodyBytes: commitBody, extraHeaders: { 'Content-Type': 'application/json' }
+        }),
+        body: commitBody
       });
-      const commitRes = await rawExternalHttp(commitUrl, { method: 'POST', headers: commitHdrs, body: commitBody });
       const vid = commitRes.json()?.Result?.Results?.[0]?.Vid || '';
       if (!vid) throw new Error(`CommitUploadInner gagal (HTTP ${commitRes.status})`);
 
       if (onProgress) onProgress('5/5 Notify upload completion...');
-      const notRes = await puFetch(code, `${ctx.baseUrl}/api/v1/multimedia/upload_completion/notify?${ttsQueryBase(ctx, { video_id: vid })}`, {
-        method: 'GET', headers: buildTtsHeaders()
-      });
-      const nv = notRes.json()?.data || {};
-      return {
-        id: String(vid),
-        vid: String(vid),
-        url: nv.url || nv.play_url || '',
-        cover_url: nv.cover_url || ''
-      };
+      const notJ = await ttsSameOriginApi(code, `/api/v1/multimedia/upload_completion/notify?${ttsQueryBase(ctx, { video_id: vid })}`, 'GET').catch(() => null);
+      const nv = notJ?.data || {};
+      return { id: String(vid), vid: String(vid), url: nv.url || nv.play_url || '', cover_url: nv.cover_url || '' };
     }
 
 
-    // === MERGED MULTI-LAPAK WAREHOUSES ===
+    // === MERGED MULTI-LAPAK WAREHOUSES & CONCURRENT LOGIN PROBE ===
     function rebuildMergedWarehouses() {
       const targetCodes = getTargetStores();
       const map = new Map();
@@ -29627,27 +29788,60 @@
       renderVariationMatrix();
     }
 
-    async function detectWarehouses(showMsg = true) {
-      const targets = getTargetStores();
-      if (!targets.length) {
-        if (showMsg) setStatus('Pilih minimal 1 lapak target di bar atas terlebih dahulu.');
+    async function probeAllPlatformStores(forceRefresh = false, showMsg = true) {
+      if (puState.probing) return;
+      const plat = puState.platform;
+      const allCodes = getPlatformAllStores(plat);
+      if (!allCodes.length) return;
+
+      const toProbe = forceRefresh
+        ? allCodes
+        : allCodes.filter((c) => {
+            const st = puState.storeStatus.get(c);
+            return !st || st.state === 'checking';
+          });
+      if (!toProbe.length) {
+        renderStoreSelectorBar();
+        rebuildMergedWarehouses();
         return;
       }
-      if (showMsg) setStatus(`Mendeteksi gudang di ${targets.length} lapak...`);
-      let okCnt = 0;
-      await Promise.all(targets.map(async (code) => {
-        try {
-          if (puState.platform === 'SHOPEE') await shopeeGetWarehouses(code);
-          else await ttsGetWarehouses(code);
-          okCnt++;
-        } catch (err) {
-          const prev = puState.storeStatus.get(code) || {};
-          puState.storeStatus.set(code, Object.assign(prev, { ok: false, label: String(err?.message || err).slice(0, 60) }));
-        }
-      }));
+
+      puState.probing = true;
+      toProbe.forEach((c) => {
+        const prev = puState.storeStatus.get(c);
+        if (!prev || forceRefresh) puState.storeStatus.set(c, { state: 'checking', ok: false, label: 'Mengecek...', warehouses: prev?.warehouses || [] });
+      });
       renderStoreSelectorBar();
-      rebuildMergedWarehouses();
-      if (showMsg) setStatus(`Deteksi gudang selesai: ${okCnt}/${targets.length} lapak online, ${puState.warehousesMerged.length} gudang ditemukan.`);
+      if (showMsg) setStatus(`Mengecek sesi login & gudang untuk ${toProbe.length} lapak ${plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia/TikTok'}...`);
+
+      try {
+        await runWithPool(toProbe, 4, async (code) => {
+          if (plat === 'SHOPEE') await shopeeProbeStore(code);
+          else await ttsProbeStore(code);
+          renderStoreSelectorBar();
+        });
+
+        const loggedInCodes = allCodes.filter((c) => puState.storeStatus.get(c)?.ok);
+        const curSel = puState.selectedStores[plat] || new Set();
+        const curSelLoggedIn = Array.from(curSel).filter((c) => puState.storeStatus.get(c)?.ok);
+        if (loggedInCodes.length > 0 && (!puState.manualSelectionTouched[plat] || curSelLoggedIn.length === 0)) {
+          puState.selectedStores[plat] = new Set(loggedInCodes);
+          saveStoreTargets(plat);
+        }
+
+        renderStoreSelectorBar();
+        rebuildMergedWarehouses();
+        updateExecButtonLabel();
+        if (showMsg) {
+          setStatus(`Cek sesi selesai: ${loggedInCodes.length}/${allCodes.length} lapak sudah login (${puState.warehousesMerged.length} gudang terdeteksi).`);
+        }
+      } finally {
+        puState.probing = false;
+      }
+    }
+
+    async function detectWarehouses(showMsg = true) {
+      await probeAllPlatformStores(true, showMsg);
     }
 
     function renderWarehouseInputs() {
@@ -29688,7 +29882,7 @@
       return out;
     }
 
-    // === MULTI-LAPAK SEARCH & NORMALIZATION ===
+    // === MULTI-LAPAK SEARCH & NORMALIZATION (SAME-ORIGIN CHROMIUM RUNNER) ===
     function matchSearchFilter(item, keyword, mode) {
       const q = String(keyword || '').trim().toLowerCase();
       if (!q) return true;
@@ -29699,25 +29893,33 @@
       const pid = String(item.productId || '').toLowerCase();
       if (mode === 'EXACT_SKU') return pSku === q || vSku === q;
       if (mode === 'PARTIAL_SKU') return pSku.includes(q) || vSku.includes(q);
-      if (mode === 'NAME') return title.includes(q) || varName.includes(q);
-      return pSku.includes(q) || vSku.includes(q) || title.includes(q) || varName.includes(q) || pid === q;
+      if (mode === 'NAME') {
+        const tokens = q.split(/\s+/).filter(Boolean);
+        return tokens.every((tk) => title.includes(tk) || varName.includes(tk));
+      }
+      if (pSku.includes(q) || vSku.includes(q) || title.includes(q) || varName.includes(q) || pid === q) return true;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      if (tokens.length > 1) {
+        const hay = `${title} ${varName} ${pSku} ${vSku}`;
+        return tokens.every((tk) => hay.includes(tk));
+      }
+      return false;
     }
 
     async function searchProductsForStores(targetCodes, keyword, mode, listingStatus) {
       const allRows = [];
       const errors = [];
 
-      await Promise.all(targetCodes.map(async (code) => {
+      await runWithPool(targetCodes, 4, async (code) => {
         try {
           if (puState.platform === 'SHOPEE') {
-            const whs = await shopeeGetWarehouses(code).catch(() => []);
-            const whNameMap = new Map(whs.map((w) => [w.id, w]));
             const listType = listingStatus === 'ALL' ? 'all' : 'live_all';
-            const rawProds = await shopeeSearchProducts(code, keyword, listType, 5);
-            const pids = rawProds.map((p) => String(p.id || p.product_id || '')).filter(Boolean);
-            const stockMap = await shopeeGetProductStockBatch(code, pids).catch(() => ({}));
+            const data = await shopeeSearchAndStockSameOrigin(code, keyword, listType, 5);
+            const whs = data.warehouses || [];
+            const whNameMap = new Map(whs.map((w) => [w.id, w]));
+            const stockMap = data.stockMap || {};
 
-            rawProds.forEach((p) => {
+            (data.products || []).forEach((p) => {
               const pid = String(p.id || p.product_id || '');
               if (!pid) return;
               const title = String(p.name || p.title || '-');
@@ -29739,7 +29941,6 @@
                 const dts = Number(m?.pre_order_info?.days_to_ship ?? p.pre_order_info?.days_to_ship ?? (p.is_pre_order ? 7 : 2));
                 const isPo = Boolean(m?.pre_order_info?.pre_order || p.pre_order_info?.pre_order || p.is_pre_order || dts > 2);
 
-                // Extract per-warehouse stock
                 const whStocks = [];
                 const stModel = stDetail?.model_list?.find?.((sm) => String(sm.model_id || sm.id) === modelId) || stDetail?.stock_info_list?.[mIdx] || null;
                 const locDetails = stModel?.stock_detail?.location_detail || stModel?.location_detail || m?.stock_detail?.location_detail || m?.stock_setting_list || [];
@@ -29747,21 +29948,16 @@
                   locDetails.forEach((ld) => {
                     const lid = String(ld.location_id || ld.warehouse_id || '');
                     const wm = whNameMap.get(lid);
-                    const qty = Number(ld.stock ?? ld.sellable_stock ?? ld.normal_stock ?? 0);
                     whStocks.push({
                       id: lid,
                       name: wm?.name || ld.warehouse_name || lid || 'Gudang',
-                      qty,
+                      qty: Number(ld.stock ?? ld.sellable_stock ?? ld.normal_stock ?? 0),
                       isHoliday: Boolean(wm?.isHoliday || ld.in_holiday_mode)
                     });
                   });
                 } else {
                   const totalQty = Number(m?.stock_detail?.total_available_stock ?? m?.stock ?? p.stock_detail?.total_available_stock ?? p.stock ?? 0);
-                  if (whs.length) {
-                    whStocks.push({ id: whs[0].id, name: whs[0].name, qty: totalQty, isHoliday: whs[0].isHoliday });
-                  } else {
-                    whStocks.push({ id: 'default', name: 'Utama', qty: totalQty, isHoliday: false });
-                  }
+                  whStocks.push({ id: whs[0]?.id || 'default', name: whs[0]?.name || 'Utama', qty: totalQty, isHoliday: Boolean(whs[0]?.isHoliday) });
                 }
 
                 const row = {
@@ -29793,39 +29989,29 @@
               });
             });
           } else {
-            // TOKOPEDIA / TIKTOK SHOP
-            const whs = await ttsGetWarehouses(code).catch(() => []);
-            const whNameMap = new Map(whs.map((w) => [w.id, w]));
             const tabId = listingStatus === 'ALL' ? 1 : 2;
-            const rawProds = await ttsSearchProducts(code, keyword, tabId, 4);
+            const data = await ttsSearchAndDetailSameOrigin(code, keyword, tabId, mode);
+            const ctx = puState.storeStatus.get(code) || {};
+            const whs = ctx.warehouses || [];
+            const whNameMap = new Map(whs.map((w) => [w.id, w]));
 
-            for (const p of rawProds) {
+            (data.products || []).forEach((p) => {
               const pid = String(p.product_id || p.id || '');
-              if (!pid) continue;
-              const title = String(p.name || p.title || '-');
-              const imgs = p.images || p.main_images || [];
+              if (!pid) return;
+              const detailObj = data.detailsByPid?.[pid] || null;
+              const title = String(detailObj?.name || p.name || p.title || '-');
+              const imgs = detailObj?.images || p.images || p.main_images || [];
               const firstImg = Array.isArray(imgs) ? imgs[0] : null;
               const thumbUrl = firstImg?.thumb_url_list?.[0] || firstImg?.url_list?.[0] || p.cover_url || '';
               const fullImgUrl = firstImg?.url_list?.[0] || thumbUrl;
               const photoCount = Array.isArray(imgs) ? imgs.length : (thumbUrl ? 1 : 0);
-              const hasVideo = Boolean(p.video?.id || p.video?.vid || p.has_video);
+              const hasVideo = Boolean(detailObj?.video?.id || detailObj?.video?.vid || p.video?.id || p.has_video);
+              const importedStatus = detailObj ? inspectTtsImportedGoods(detailObj) : 'KOSONG';
 
-              let skus = Array.isArray(p.skus) ? p.skus : [];
-              if ((p.sku_count && p.sku_count > skus.length) || !skus.length) {
-                const more = await ttsListProductSkus(code, pid).catch(() => []);
-                if (Array.isArray(more) && more.length) skus = more;
-              }
-              if (!skus.length) skus = [{ id: '0', seller_sku: p.seller_sku || '', price: p.price }];
-
-              // Fetch product detail for real Imported goods status & PO info (lightweight parallel per product)
-              let importedStatus = 'KOSONG';
-              let detailObj = null;
-              try {
-                detailObj = await ttsGetProductDetail(code, pid);
-                importedStatus = inspectTtsImportedGoods(detailObj);
-              } catch (_) {}
-
+              let skus = data.skusByPid?.[pid] || detailObj?.skus || p.skus || [];
+              if (!Array.isArray(skus) || !skus.length) skus = [{ id: '0', seller_sku: p.seller_sku || '', price: p.price }];
               const isVariant = skus.length > 1 || (skus.length === 1 && Array.isArray(skus[0]?.sales_attributes) && skus[0].sales_attributes.length > 0);
+
               skus.forEach((sk) => {
                 const skuId = String(sk.id || sk.sku_id || '0');
                 const detSku = detailObj?.skus?.find?.((ds) => String(ds.id || ds.sku_id) === skuId) || null;
@@ -29834,7 +30020,10 @@
                 const variantName = Array.isArray(attrs) && attrs.length
                   ? attrs.map((a) => a.value_name || a.custom_value || a.name || '').filter(Boolean).join(' / ')
                   : String(sk.sku_name || '');
-                const price = parsePriceNum(sk.price?.sale_price ?? sk.price?.tax_exclusive_price ?? sk.sale_price ?? detSku?.price?.sale_price ?? 0);
+                const price = parsePriceNum(
+                  sk.price?.sale_price ?? sk.price?.tax_exclusive_price ?? sk.sale_price ??
+                  detSku?.price?.sale_price ?? detSku?.price?.original_price ?? p.price?.min_sale_price ?? 0
+                );
                 const poDay = Number(detSku?.pre_order_ship_day ?? sk.pre_order_ship_day ?? detailObj?.pre_order_ship_day ?? 0);
                 const isPo = poDay >= 3;
 
@@ -29852,7 +30041,7 @@
                     });
                   });
                 } else {
-                  const tot = Number(sk.available_stock ?? sk.stock ?? 0);
+                  const tot = Number(sk.available_stock ?? sk.stock ?? p.stock ?? 0);
                   whStocks.push({ id: whs[0]?.id || 'default', name: whs[0]?.name || 'Utama', qty: tot, isHoliday: Boolean(whs[0]?.isHoliday) });
                 }
 
@@ -29883,12 +30072,12 @@
                 };
                 if (matchSearchFilter(row, keyword, mode)) allRows.push(row);
               });
-            }
+            });
           }
         } catch (err) {
           errors.push(`${getStoreDisplayCode(code)}: ${String(err?.message || err)}`);
         }
-      }));
+      });
 
       allRows.sort((a, b) => {
         const sr = getStoreSortRank(a.storeCode) - getStoreSortRank(b.storeCode);
@@ -29918,7 +30107,7 @@
       try {
         const { rows, errors } = await searchProductsForStores(targets, keyword, mode, listingStatus);
         puState.rows = rows;
-        puState.expandedGroups.clear(); // Default CONTRACT (tertutup)
+        puState.expandedGroups.clear();
         puState.checkedItemKeys.clear();
         renderStoreSelectorBar();
         rebuildMergedWarehouses();
@@ -31829,6 +32018,8 @@
       setStatus('Semua form, antrean Excel, dan daftar produk berhasil direset.');
     }
 
+
+
     // === ACTIVATE PLATFORM TAB (PROD_SHOPEE / PROD_TIKTOK) ===
     function activatePlatform(plat) {
       const nextPlat = plat === 'TIKTOK' ? 'TIKTOK' : 'SHOPEE';
@@ -31842,7 +32033,6 @@
         stage.classList.toggle('pu-theme-tts', nextPlat === 'TIKTOK');
       }
 
-      // Platform-specific controls visibility & default delay
       const skuModeSel = document.getElementById('puSkuTargetMode');
       if (skuModeSel) skuModeSel.style.display = nextPlat === 'SHOPEE' ? 'inline-block' : 'none';
       const impCard = document.getElementById('puCardImported');
@@ -31865,7 +32055,7 @@
       renderVariationMatrix();
       renderExcelQueue();
       renderProductTable();
-      detectWarehouses(false);
+      probeAllPlatformStores(false, true);
     }
 
     function deactivate() {
@@ -31878,6 +32068,10 @@
       deactivate,
       toggleStoreTarget,
       selectAllStores,
+      selectLoggedInStoresOnly,
+      togglePrioritizeLoginLeft,
+      jumpLoginStore,
+      probeAllPlatformStores,
       selectSingleStoreFromSidebar,
       searchProducts,
       onSearchModeChange,
@@ -31925,7 +32119,6 @@
       resetAll
     };
   })();
-
   window.LiteProductUpdater = LiteProductUpdater;
   window.LiteModeEngine = LiteModeEngine;
 </script>

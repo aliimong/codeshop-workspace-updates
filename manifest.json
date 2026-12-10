@@ -1,9 +1,9 @@
 {
-  "version": "3.1.4",
+  "version": "3.1.5",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "5aed18b0e3791d8c48173b278038737675be9f7e666ed06ffbdfd10335b1fd25",
-  "notes": "v3.1.4 (Mode Marketing Ctrl+Shift+M \u2014 All-in-One Product Updater v6.6.0 Multi-Lapak Shopee & TikTok): (1) Shortcut Ctrl+Shift+L dihapus; pindah mode Desk/Lite lewat dropdown. (2) Codeshop Lite basic hanya menampilkan Chat, Pesanan, Retur/Batal; tekan Ctrl+Shift+M untuk mengaktifkan Mode Marketing yang memunculkan tab Kelola Produk Shopee (#EE4D2D) & Kelola Produk TikTok (#4FA957). (3) Mendukung pilih 1, beberapa, atau semua lapak sekaligus, logo platform + nama lapak di bawah thumbnail 50x50, grouping varian Contract/Expand, Excel .xlsx 2 sheet zero-dependency, 4 Accordion Strict Opt-In, stok multigudang (delta query di TTS), PO per varian + auto +3%, paksa & verifikasi nyata Imported goods=Tidak di TTS, upload foto 9 slot + video MP4 5-tahap/SigV4, dan timpa variasi 1-2 tingkat.",
-  "releasedAt": "10 Des 2026 21:35 WIB",
+  "sha256": "98f85ba7822b67c876a4efe7bd72efce4c45deb88bfd1dfba26ca4f1d3451fd7",
+  "notes": "v3.1.5 (Perbaikan Search & Auth Kelola Produk Mode Lite + Daftar Penuh 12 Shopee & 14 Tokopedia/TikTok + Prioritas Login di Kiri): (1) Seluruh panggilan API Kelola Produk Shopee & Tokopedia/TikTok kini berjalan melalui Ephemeral 1KB Same-Origin Chromium Runner (membawa 100% cookie HttpOnly sesi login + 0 webview menetap di RAM) dilengkapi fallback parameter pencarian TTS sehingga produk langsung ditemukan sama persis seperti Codeshop Desk. (2) Target Lapak menampilkan seluruh lapak platform (12 Shopee & 14 Tokopedia/TikTok) tanpa terpotong status switch OFF di sidebar. (3) Opsi 'Login di Kiri' (default ON) otomatis mengelompokkan lapak yang sudah login di sisi kiri (titik hijau) dan lapak belum login di sisi kanan (titik oranye + tombol cepat Login), dilengkapi tombol 'Pilih yg Login' dan 'Cek Login'.",
+  "releasedAt": "10 Des 2026 21:55 WIB",
   "installerUrl": ""
 }
