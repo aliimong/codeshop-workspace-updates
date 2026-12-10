@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.14</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -179,27 +179,146 @@
   .tab-btn.secret-kl-shopee.active { background: #fff7ed; color: #c2410c; box-shadow: inset 0 0 0 1px #fdba74; }
   .tab-btn.secret-kl-tts { color: #15803d; }
   .tab-btn.secret-kl-tts.active { background: #f0fdf4; color: #15803d; box-shadow: inset 0 0 0 1px #86efac; }
-  .kl-script-bar {
-    display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    padding: 7px 11px; border-radius: 8px; background: #0f172a; color: #f8fafc;
-    font-size: 11.6px;
+  .tool-btn.us-mgr { background: #0f172a; color: #f8fafc; border-color: #0f172a; }
+  .tool-btn.us-mgr:hover { background: #1e293b; color: #ffffff; border-color: #334155; }
+
+  /* ===== v2.10.15: MULTI-LAPAK CONTROL STRIP (SEMUA LAPAK -> KELOLA LAPAK SHOPEE / TTS) ===== */
+  #klMultiTopBar {
+    display: none; flex-direction: column; gap: 7px; flex-shrink: 0;
+    background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 12px; box-shadow: 0 1px 3px rgba(15,23,42,0.05);
   }
-  .kl-script-bar.show { display: flex; }
-  .kl-script-meta { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .kl-ver-pill {
-    font-size: 10.4px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
-    background: #16a34a; color: #fff;
+  #klMultiTopBar.show { display: flex; }
+  .klm-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .klm-lbl { font-size: 11.4px; font-weight: 800; color: #334155; white-space: nowrap; }
+  .klm-quick-btn {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+    border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
-  .kl-ver-pill.loading { background: #2563eb; }
-  .kl-ver-pill.err { background: #dc2626; }
-  .kl-script-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .kl-bar-btn {
-    border: 1px solid #334155; background: #1e293b; color: #f8fafc;
-    border-radius: 6px; padding: 4px 9px; font-size: 11.2px; font-weight: 700; cursor: pointer;
+  .klm-quick-btn:hover { background: #e2e8f0; color: #0f172a; }
+  .klm-chips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1; }
+  .klm-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px 3px 6px; border-radius: 99px;
+    border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569;
+    font-size: 11.4px; font-weight: 700; cursor: pointer; transition: all 0.12s;
+    user-select: none;
   }
-  .kl-bar-btn:hover { background: #334155; }
-  .kl-bar-btn.primary { background: #0284c7; border-color: #0284c7; }
-  .kl-bar-btn.primary:hover { background: #0369a1; }
+  .klm-chip:hover { border-color: #94a3b8; background: #f8fafc; }
+  .klm-chip.selected { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+  .klm-chip.focused {
+    border-color: #0f172a; background: #0f172a; color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.3);
+  }
+  .klm-chip input[type="checkbox"] {
+    margin: 0; width: 13px; height: 13px; accent-color: #0284c7; cursor: pointer;
+  }
+  .klm-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
+  .klm-dot.loaded { background: #22c55e; }
+  .klm-dot.loading { background: #3b82f6; }
+  .klm-dot.login { background: #f59e0b; }
+  .klm-badge-ok {
+    font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 99px;
+    background: #dcfce7; color: #15803d;
+  }
+  .klm-chip.focused .klm-badge-ok { background: #22c55e; color: #ffffff; }
+  .klm-search-input {
+    flex: 1; min-width: 220px; max-width: 420px; height: 31px; padding: 0 11px;
+    border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.2px; outline: none;
+  }
+  .klm-search-input:focus { border-color: #0284c7; box-shadow: 0 0 0 2.5px rgba(2,132,199,0.12); }
+  .klm-btn-primary {
+    height: 31px; padding: 0 12px; border: 1px solid #0284c7; background: #0284c7; color: #fff;
+    border-radius: 7px; font-size: 11.8px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .klm-btn-primary:hover { background: #0369a1; }
+  .klm-btn-primary:disabled { opacity: 0.6; cursor: wait; }
+  .klm-btn-sec {
+    height: 31px; padding: 0 10px; border: 1px solid #cbd5e1; background: #fff; color: #334155;
+    border-radius: 7px; font-size: 11.6px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .klm-btn-sec:hover { background: #f1f5f9; color: #0f172a; }
+  .klm-status-txt { font-size: 11.4px; font-weight: 700; color: #0369a1; }
+
+  /* ===== v2.10.15: EMPTY STATE + BUILT-IN TAMPERMONKEY JS INSTALLER ===== */
+  #klEmptyInstallerView {
+    position: absolute; inset: 0; z-index: 34; background: #f8fafc;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px; overflow-y: auto; user-select: text;
+  }
+  .us-empty-card {
+    width: 100%; max-width: 580px; background: #ffffff; border: 2px dashed #cbd5e1;
+    border-radius: 16px; padding: 34px 30px; text-align: center;
+    box-shadow: 0 8px 26px rgba(15,23,42,0.06); transition: border-color 0.15s, background 0.15s;
+  }
+  .us-empty-card.dragover { border-color: #0284c7; background: #f0f9ff; }
+  .us-empty-icon { font-size: 40px; margin-bottom: 10px; }
+  .us-empty-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .us-empty-sub { font-size: 12.6px; color: #64748b; line-height: 1.55; margin-bottom: 20px; }
+  .us-empty-actions { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; }
+
+  #usManagerModalBackdrop {
+    position: fixed; inset: 0; z-index: 9720; background: rgba(15, 23, 42, 0.62);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #usManagerModalBackdrop.show { display: flex; }
+  .us-modal {
+    width: 100%; max-width: 820px; height: 84vh; background: #ffffff;
+    border-radius: 14px; border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(15,23,42,0.34);
+    display: flex; flex-direction: column; overflow: hidden; user-select: text;
+  }
+  .us-modal-head {
+    padding: 13px 18px; background: #0f172a; color: #ffffff;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .us-modal-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .us-modal-tabs {
+    display: flex; gap: 6px; padding: 9px 16px; background: #f8fafc;
+    border-bottom: 1px solid var(--border); flex-shrink: 0; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  .us-tab-group { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 8px; gap: 3px; }
+  .us-tab-btn {
+    border: none; background: transparent; color: #475569; font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  }
+  .us-tab-btn.active { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,0.1); }
+  .us-modal-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+  .us-script-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    flex-shrink: 0;
+  }
+  .us-script-card.disabled { opacity: 0.68; background: #fafafa; }
+  .us-sc-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .us-sc-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .us-sc-name { font-size: 13.4px; font-weight: 800; color: #0f172a; }
+  .us-pill {
+    font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    background: #e2e8f0; color: #334155;
+  }
+  .us-pill.shopee { background: #fff1ee; color: #c2410c; border: 1px solid #fdba74; }
+  .us-pill.tts { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+  .us-pill.all { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .us-pill.ver { background: #0f172a; color: #38bdf8; }
+  .us-sc-meta { font-size: 11.4px; color: #64748b; line-height: 1.4; word-break: break-word; }
+  .us-sc-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+  .us-dropzone {
+    border: 2px dashed #94a3b8; border-radius: 10px; padding: 16px;
+    background: #ffffff; text-align: center; cursor: pointer; transition: all 0.12s;
+  }
+  .us-dropzone:hover, .us-dropzone.dragover { border-color: #0284c7; background: #f0f9ff; }
+  .us-code-area {
+    width: 100%; min-height: 220px; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 10px 12px; font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11.6px; line-height: 1.45; color: #0f172a; background: #ffffff;
+    outline: none; resize: vertical;
+  }
+  .us-code-area:focus { border-color: #0284c7; }
+  .us-meta-preview {
+    background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 8px;
+    padding: 9px 12px; font-size: 11.8px; color: #0e7490; line-height: 1.48;
+  }
   .tab-pill {
     font-size: 10.5px; font-weight: 700; background: var(--brand); color: #fff;
     padding: 1px 6px; border-radius: 99px; display: none; line-height: 1.4;
@@ -2774,7 +2893,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.14</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.15</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2848,15 +2967,16 @@
       <button id="tabRatingBtn" class="tab-btn" onclick="switchTab('RATING')" title="Penilaian Toko & Rating Produk (Shopee & Tokopedia/TikTok)">
         Penilaian Toko
       </button>
-      <button id="tabKelolaShopeeBtn" class="tab-btn secret-kl-shopee" style="display:none;" onclick="switchTab('KELOLA_SHOPEE')" title="Kelola Lapak Shopee (Auto-Inject Script Updater)">
+      <button id="tabKelolaShopeeBtn" class="tab-btn secret-kl-shopee" style="display:none;" onclick="switchTab('KELOLA_SHOPEE')" title="Kelola Lapak Shopee (Tampermonkey JS Terinstal)">
         Kelola Lapak Shopee
       </button>
-      <button id="tabKelolaTtsBtn" class="tab-btn secret-kl-tts" style="display:none;" onclick="switchTab('KELOLA_TTS')" title="Kelola Lapak TTS (Auto-Inject Script Updater)">
+      <button id="tabKelolaTtsBtn" class="tab-btn secret-kl-tts" style="display:none;" onclick="switchTab('KELOLA_TTS')" title="Kelola Lapak TTS (Tampermonkey JS Terinstal)">
         Kelola Lapak TTS
       </button>
     </div>
 
     <div class="top-tools">
+      <button id="btnUserscriptMgr" class="tool-btn us-mgr" style="display:none;" title="Tampermonkey JavaScript Installer &amp; Manager (Upload / Kelola File .js)" onclick="openUserscriptManagerModal('LIST')">🧩 JS Installer (<span id="usMgrCountBadge">0</span>)</button>
       <button id="btnFreeRam" class="tool-btn ram" style="display:none;" title="Tutup halaman Pesanan, Pengembalian & Pengiriman Massal untuk mengosongkan RAM (Chat & AI tetap aktif)" onclick="unloadNonChatWebviews()">🧹 RAM (<span id="nonChatCount">0</span>)</button>
       <button id="btnExportCsv" class="tool-btn csv" title="Export rekap CSV" onclick="exportActiveCsv()">Export CSV (<span id="histCount">0</span>)</button>
       <button id="btnEditDashboard" class="tool-btn edit-dash" title="Sembunyikan/tampilkan fitur yang Anda perlukan (tersimpan permanen)" onclick="openEditDashboardModal()">✎ Edit Dashboard</button>
@@ -2879,7 +2999,46 @@
     </div>
   </div>
 
+  <!-- ===== v2.10.15: MULTI-LAPAK SELECTOR & SEARCH BAR (SEMUA LAPAK -> KELOLA LAPAK SHOPEE / TTS) ===== -->
+  <div id="klMultiTopBar">
+    <div class="klm-row">
+      <span id="klmTargetLabel" class="klm-lbl">🎯 Target Lapak (0/0):</span>
+      <button type="button" class="klm-quick-btn" onclick="selectAllKelolaStores()">Semua</button>
+      <button type="button" class="klm-quick-btn" onclick="clearAllKelolaStores()">Kosongkan</button>
+      <div id="klmStoreChips" class="klm-chips"></div>
+    </div>
+    <div class="klm-row">
+      <input type="text" id="klMultiSearchInput" class="klm-search-input" placeholder="Cari SKU / Produk di lapak terpilih (mis. KSN/S4211)..." onkeydown="if(event.key==='Enter') runKelolaMultiStoreSearch()">
+      <button type="button" id="klmBtnSearch" class="klm-btn-primary" onclick="runKelolaMultiStoreSearch()">🔍 Cari di Lapak Terpilih</button>
+      <button type="button" class="klm-btn-sec" onclick="loadSelectedKelolaStores(true)" title="Muat / Re-inject script JS ke semua lapak yang dicentang">↻ Muat &amp; Inject Terpilih</button>
+      <button type="button" class="klm-btn-sec" onclick="openUserscriptManagerModal('LIST')">🧩 Kelola Script JS (<span id="klmScriptCount">0</span>)</button>
+      <span id="klmSearchStatus" class="klm-status-txt"></span>
+    </div>
+  </div>
+
   <div class="frame-card">
+    <!-- ===== OVERLAY 0: KOSONG + TAMPERMONKEY JS INSTALLER (SEBELUM SCRIPT DIINSTAL) ===== -->
+    <div id="klEmptyInstallerView">
+      <input type="file" id="usQuickFileInput" accept=".js,.user.js,.txt" style="display:none;" onchange="handleUserscriptFileInput(event)">
+      <div id="usEmptyDropCard" class="us-empty-card">
+        <div class="us-empty-icon">🧩</div>
+        <div id="usEmptyTitle" class="us-empty-title">Kelola Lapak — Belum Ada Script JS Terinstal</div>
+        <div id="usEmptySub" class="us-empty-sub">
+          Halaman ini sengaja kosong dulu sampai Anda menginstal file <b>JavaScript (.js / .user.js)</b> lewat installer ala Tampermonkey di bawah.<br>
+          Setelah diinstal, UI buatan Anda akan langsung muncul otomatis untuk <b>Semua Lapak</b> maupun <b>masing-masing toko</b>.
+        </div>
+        <div class="us-empty-actions">
+          <button type="button" class="dr-btn-primary" onclick="document.getElementById('usQuickFileInput').click()">📂 Upload &amp; Install File .js</button>
+          <button type="button" class="gm-btn-primary" onclick="openUserscriptManagerModal('INSTALL')">📝 Paste Kode JS / URL</button>
+          <button type="button" class="sa-btn-sec" onclick="openUserscriptManagerModal('LIST')">⚙ Buka Manager (<span id="usEmptyCountBadge">0</span>)</button>
+        </div>
+        <div style="margin-top:14px; font-size:11.4px; color:#94a3b8;">
+          Atau tarik &amp; lepaskan file <b>.user.js / .js</b> langsung ke kotak ini •
+          <a href="#" onclick="event.preventDefault(); bypassEmptyKelolaOnce();" style="color:#0284c7; font-weight:700;">Buka halaman asli tanpa script</a>
+        </div>
+      </div>
+    </div>
+
     <!-- ===== OVERLAY 1: SEMUA PESANAN ===== -->
     <div id="unifiedOrdersView" class="unified-full-view">
       <div class="uo-top">
@@ -3120,7 +3279,6 @@
         <div class="ms-info-note" id="uxSubtitle">
           Pilih salah satu cabang di bawah untuk langsung membuka halaman asli Shopee Seller Centre cabang tersebut.
         </div>
-        <div id="uxKelolaScriptBar" class="kl-script-bar"></div>
       </div>
       <div id="unifiedExtraGrid" class="cards-scroll"></div>
     </div>
@@ -3566,7 +3724,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.14</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.15</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3577,7 +3735,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.14 → Terbaru: v2.10.14</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.15 → Terbaru: v2.10.15</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3616,28 +3774,73 @@
   </div>
 </div>
 
-<div id="klScriptModalBackdrop" style="position:fixed; inset:0; z-index:9670; background:rgba(15,23,42,0.58); display:none; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeKelolaScriptUrlModal()">
-  <div class="gh-modal" style="max-width:520px;">
-    <div class="gh-modal-head">
-      <span class="gh-modal-title">⚙ Sumber Script Kelola Lapak (GitHub Gist Raw)</span>
-      <button class="sa-btn-sec" style="padding:2px 8px; font-size:11.5px;" onclick="closeKelolaScriptUrlModal()">✕</button>
-    </div>
-    <div class="gh-modal-body">
-      <div class="gh-field">
-        <label for="klShopeeUrlInput">URL Script Kelola Lapak Shopee (Raw JS)</label>
-        <input type="text" id="klShopeeUrlInput" placeholder="https://gist.githubusercontent.com/.../shopee-updater.user.js">
+<div id="usManagerModalBackdrop" onclick="if(event.target===this) closeUserscriptManagerModal()">
+  <div class="us-modal">
+    <div class="us-modal-head">
+      <div class="us-modal-title">
+        <span>🧩 Codeshop Tampermonkey — JavaScript Installer &amp; Manager</span>
       </div>
-      <div class="gh-field">
-        <label for="klTtsUrlInput">URL Script Kelola Lapak TTS (Raw JS)</label>
-        <input type="text" id="klTtsUrlInput" placeholder="https://gist.githubusercontent.com/.../tiktok-updater.user.js">
-      </div>
-      <div class="gh-hint">Script otomatis ditarik versi terbaru dari GitHub Gist setiap kali sync &amp; disimpan cache lokal sebagai cadangan offline.</div>
+      <button type="button" class="sa-btn-sec" style="padding:3px 10px; font-size:13px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeUserscriptManagerModal()">✕</button>
     </div>
-    <div class="gh-modal-foot" style="justify-content:space-between;">
-      <button type="button" class="sa-btn-sec" onclick="resetKelolaScriptUrlsDefault()">↺ Reset Default</button>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="sa-btn-sec" onclick="closeKelolaScriptUrlModal()">Batal</button>
-        <button type="button" class="dr-btn-primary" onclick="saveKelolaScriptUrlsModal()">💾 Simpan &amp; Sync</button>
+
+    <div class="us-modal-tabs">
+      <div class="us-tab-group">
+        <button type="button" id="usTabListBtn" class="us-tab-btn active" onclick="switchUserscriptModalTab('LIST')">📋 Script Terinstal (<span id="usModalListCount">0</span>)</button>
+        <button type="button" id="usTabInstallBtn" class="us-tab-btn" onclick="switchUserscriptModalTab('INSTALL')">➕ Install / Upload .js</button>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="sa-btn-sec" onclick="document.getElementById('usQuickFileInput').click()">📂 Pilih File .js</button>
+        <button type="button" class="gm-btn-primary" onclick="reinjectAllUserscriptsNow()">⚡ Re-Inject Semua Tab</button>
+      </div>
+    </div>
+
+    <div id="usPanelList" class="us-modal-body"></div>
+
+    <div id="usPanelInstall" class="us-modal-body" style="display:none;">
+      <div id="usModalDropzone" class="us-dropzone" onclick="document.getElementById('usQuickFileInput').click()">
+        <div style="font-size:13.2px; font-weight:800; color:#0f172a;">📂 Klik di sini atau Tarik &amp; Lepaskan file <code>.js</code> / <code>.user.js</code></div>
+        <div style="font-size:11.4px; color:#64748b; margin-top:3px;">Metadata <code>==UserScript==</code> (@name, @version, @match, @require, @grant) akan terbaca otomatis</div>
+      </div>
+
+      <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
+        <input type="text" id="usImportUrlInput" class="gm-input" style="flex:1; min-width:220px;" placeholder="Opsional: tempel URL Raw JS / GitHub Gist (.user.js) lalu klik Tarik...">
+        <button type="button" class="sa-btn-sec" onclick="fetchUserscriptFromUrl()">🔗 Tarik dari URL</button>
+      </div>
+
+      <div id="usMetaPreviewBox" class="us-meta-preview" style="display:none;"></div>
+
+      <div class="gm-grid-2">
+        <div class="gm-field">
+          <label for="usEditNameInput">Nama Script</label>
+          <input type="text" id="usEditNameInput" class="gm-input" placeholder="Otomatis dari @name atau ketik manual...">
+        </div>
+        <div class="gm-field">
+          <label for="usEditPlatformSelect">Target Platform Lapak</label>
+          <select id="usEditPlatformSelect" class="sf-select" style="width:100%;">
+            <option value="AUTO">Auto Deteksi dari @match / Nama</option>
+            <option value="SHOPEE">Shopee (Kelola Lapak Shopee)</option>
+            <option value="TTS">Tokopedia / TikTok Shop (Kelola Lapak TTS)</option>
+            <option value="ALL">Semua Platform (Shopee + TTS)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="gh-check-row">
+        <input type="checkbox" id="usEditAllTabsCheck" checked>
+        <span>Aktifkan juga di semua tab toko yang cocok dengan <code>@match</code> (mode Tampermonkey penuh)</span>
+      </label>
+
+      <div class="gm-field" style="flex:1; display:flex; flex-direction:column;">
+        <label for="usEditCodeArea">Kode JavaScript (.js / .user.js)</label>
+        <textarea id="usEditCodeArea" class="us-code-area" oninput="previewUserscriptDraftMeta()" placeholder="// ==UserScript==&#10;// @name         Nama Script Anda&#10;// @version      1.0.0&#10;// @match        https://seller.shopee.co.id/*&#10;// ==/UserScript==&#10;&#10;// Tempel kode JS atau upload file .js di atas..."></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:4px;">
+        <button type="button" class="sa-btn-sec" onclick="resetUserscriptDraftForm()">↺ Reset Form</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="sa-btn-sec" onclick="switchUserscriptModalTab('LIST')">Batal</button>
+          <button type="button" id="usConfirmInstallBtn" class="dr-btn-primary" onclick="confirmInstallUserscriptDraft()">✅ Install &amp; Aktifkan Script</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3705,7 +3908,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.14</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.15</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3944,8 +4147,8 @@
   let storesConfigPath = '';
   let aiApiConfigPath = '';
   let geminiStoreConfigPath = '';
-  let kelolaLapakConfigPath = '';
-  let kelolaLapakCacheDir = '';
+  let userscriptsRegistryPath = '';
+  let userscriptsCacheDir = '';
   let productCatalogPath = '';
   let reportSyncConfigPath = '';
   let syncedTeamReportPath = '';
@@ -3974,8 +4177,8 @@
     storesConfigPath = nodePath.join(baseDataDir, 'stores_config.json');
     aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
     geminiStoreConfigPath = nodePath.join(baseDataDir, 'gemini_store_configs.json');
-    kelolaLapakConfigPath = nodePath.join(baseDataDir, 'kelola_lapak_config.json');
-    kelolaLapakCacheDir = baseDataDir;
+    userscriptsRegistryPath = nodePath.join(baseDataDir, 'userscripts_registry.json');
+    userscriptsCacheDir = baseDataDir;
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
     reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
     syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
@@ -5316,7 +5519,7 @@
     if (s.startsWith('__CS_GM_XHR__')) {
       try {
         const reqObj = JSON.parse(s.slice('__CS_GM_XHR__'.length));
-        handleKelolaGmXhrBridge(reqObj, sourceWebview || getActiveWebview());
+        handleUserscriptGmXhrBridge(reqObj, sourceWebview || getActiveWebview());
       } catch (_) {}
       return;
     }
@@ -5435,6 +5638,8 @@
           closeStockAccuratePopup();
         } else if (document.getElementById('orderDetailModalBackdrop')?.classList.contains('show')) {
           closeOrderDetailModal();
+        } else if (document.getElementById('usManagerModalBackdrop')?.classList.contains('show')) {
+          closeUserscriptManagerModal();
         } else if (document.getElementById('branchPickModalBackdrop')?.classList.contains('show')) {
           closeBranchPickerModal();
 
@@ -6924,7 +7129,9 @@
   function isUnifiedReturnActive()   { return selectedStore === 'ALL' && activeTab === 'RETURN'; }
   function isUnifiedMassShipActive() { return selectedStore === 'ALL' && activeTab === 'MASS_SHIP'; }
   function isUnifiedProductActive()  { return selectedStore === 'ALL' && activeTab === 'PRODUCT'; }
-  function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING' || activeTab === 'KELOLA_SHOPEE' || activeTab === 'KELOLA_TTS'); }
+  function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING'); }
+  function isKelolaLapakTab(t = activeTab) { return t === 'KELOLA_SHOPEE' || t === 'KELOLA_TTS'; }
+  function isUnifiedKelolaActive()   { return selectedStore === 'ALL' && isKelolaLapakTab(activeTab); }
 
   // v2.10.13: Smart Auto-Expand HANYA jika tidak sedang dilihat manual & bukan di filter Dibalas (cegah bug auto-dropdown Dibalas/Sudah Dibalas)
   async function ensureShopeeBelumDibalasExpanded(rec, force = false, store = '') {
@@ -7237,10 +7444,8 @@
         injectOrderDetailPopupBridge(wv, store, platform);
         if (platform === 'SHOPEE') injectShopeeCopyInvoiceScript(wv);
         else if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
-        if (currentTab === 'KELOLA_SHOPEE' && kelolaLapakUnlocked) {
-          injectKelolaLapakScriptIntoWebview(wv, 'SHOPEE', store);
-        } else if (currentTab === 'KELOLA_TTS' && kelolaLapakUnlocked) {
-          injectKelolaLapakScriptIntoWebview(wv, 'TTS', store);
+        if (kelolaLapakUnlocked) {
+          injectMatchingUserscriptsIntoWebview(wv, store, currentTab, url, false);
         }
       }
 
@@ -7280,6 +7485,7 @@
       if (isUnifiedMassShipActive()) renderUnifiedMassShip(false);
       if (isUnifiedProductActive()) renderUnifiedProducts(false);
       if (isUnifiedExtraActive()) renderUnifiedExtraView();
+      if (isUnifiedKelolaActive()) renderKelolaMultiTopBar(activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE');
     };
 
     wv.addEventListener('did-start-loading', () => {
@@ -7478,7 +7684,9 @@
       if (selectedStore === 'ALL') {
         if (activeTab === 'CHAT' && isFeatureVisible('CHAT')) bootTabForAllStores('CHAT', false);
       } else {
-        createWebview(selectedStore, activeTab);
+        if (!isKelolaLapakTab(activeTab)) {
+          createWebview(selectedStore, activeTab);
+        }
         if (activeTab !== 'CHAT' && isFeatureVisible('CHAT')) createWebview(selectedStore, 'CHAT');
       }
     }
@@ -7532,28 +7740,19 @@
     if (MAIN_STORE_TABS.has(activeTab)) {
       rememberStoreTab(selectedStore, activeTab);
     }
-    // v2.10.14: Smart cross-platform routing untuk Kelola Lapak Shopee & Kelola Lapak TTS di masing-masing toko
     if (selectedStore !== 'ALL' && tab === 'KELOLA_SHOPEE' && isTikTokStore(selectedStore)) {
       const pairCode = getStoreBaseCode(selectedStore);
-      if (stores.includes(pairCode) && isStoreActive(pairCode)) {
-        selectedStore = pairCode;
-      } else {
-        selectedStore = 'ALL';
-      }
+      selectedStore = (stores.includes(pairCode) && isStoreActive(pairCode)) ? pairCode : 'ALL';
     } else if (selectedStore !== 'ALL' && tab === 'KELOLA_TTS' && !isTikTokStore(selectedStore)) {
       const pairCode = `TK_${getStoreBaseCode(selectedStore)}`;
-      if (stores.includes(pairCode) && isStoreActive(pairCode)) {
-        selectedStore = pairCode;
-      } else {
-        selectedStore = 'ALL';
-      }
+      selectedStore = (stores.includes(pairCode) && isStoreActive(pairCode)) ? pairCode : 'ALL';
     }
     activeTab = tab;
     if (MAIN_STORE_TABS.has(activeTab)) {
       rememberStoreTab(selectedStore, activeTab);
     }
     if (activeTab !== 'STOCK' && activeTab !== 'GEMINI' && activeTab !== 'REPORT') {
-      if (selectedStore !== 'ALL') {
+      if (selectedStore !== 'ALL' && !isKelolaLapakTab(activeTab)) {
         createWebview(selectedStore, activeTab);
       } else if (activeTab === 'CHAT') {
         bootTabForAllStores('CHAT', false);
@@ -7658,6 +7857,11 @@
     if (unifiedAiLogEl) unifiedAiLogEl.style.display = 'none';
     stageOverlay.classList.add('hidden');
 
+    const klMultiBarEl = document.getElementById('klMultiTopBar');
+    const klEmptyEl = document.getElementById('klEmptyInstallerView');
+    if (klMultiBarEl) klMultiBarEl.classList.remove('show');
+    if (klEmptyEl) klEmptyEl.style.display = 'none';
+
     if (isStock) {
       stockViewEl.style.display = 'flex';
     } else if (isReport) {
@@ -7682,6 +7886,24 @@
       } else {
         stageOverlay.classList.remove('hidden');
         renderChatStageOverview();
+      }
+    } else if (isKelolaLapakTab(activeTab)) {
+      const kind = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+      const hasScript = hasEnabledUserscriptForKind(kind);
+      if (!hasScript && !klBypassEmpty[kind]) {
+        if (klEmptyEl) klEmptyEl.style.display = 'flex';
+        renderKelolaEmptyState(kind);
+      } else if (selectedStore === 'ALL') {
+        if (klMultiBarEl) klMultiBarEl.classList.add('show');
+        const focusCode = ensureKelolaFocusStore(kind);
+        renderKelolaMultiTopBar(kind);
+        if (focusCode) {
+          createWebview(focusCode, activeTab);
+          targetWebviewKey = `${focusCode}:${activeTab}`;
+        }
+      } else {
+        createWebview(selectedStore, activeTab);
+        targetWebviewKey = `${selectedStore}:${activeTab}`;
       }
     } else {
       targetWebviewKey = `${selectedStore}:${activeTab}`;
@@ -7896,6 +8118,11 @@
   function getActiveWebview() {
     if (selectedStore !== 'ALL') return views.get(`${selectedStore}:${activeTab}`)?.webview || null;
     if (activeTab === 'CHAT' && unifiedActiveChat) return views.get(`${unifiedActiveChat.store}:CHAT`)?.webview || null;
+    if (isUnifiedKelolaActive()) {
+      const kind = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+      const focusCode = klFocusedStore[kind];
+      if (focusCode) return views.get(`${focusCode}:${activeTab}`)?.webview || null;
+    }
     return null;
   }
 
@@ -15858,7 +16085,7 @@
   const STORAGE_AI_UNLOCKED_KEY = 'CODESHOP_AI_STEALTH_UNLOCKED_V2919';
   const AI_STEALTH_FEATURES = new Set(['GEMINI']);
   const KELOLA_LAPAK_STEALTH_FEATURES = new Set(['KELOLA_SHOPEE', 'KELOLA_TTS']);
-  // Fitur rahasia Kelola Lapak Shopee & TTS selalu tersembunyi setiap startup (hanya muncul via tahan Ctrl+Shift+K+P 3 detik)
+  // Fitur rahasia selalu tersembunyi saat startup; hanya muncul via tahan Ctrl + Shift + K + P selama 3 detik
   let kelolaLapakUnlocked = false;
 
   let aiUnlocked = (() => {
@@ -15894,8 +16121,8 @@
     { id: 'MARKETING',   group: 'main',  domId: 'tabMarketingBtn',   label: 'Pusat Promosi',     desc: 'Promo toko, voucher, iklan & kampanye' },
     { id: 'PERFORMANCE', group: 'main',  domId: 'tabPerformanceBtn', label: 'Performa Toko',     desc: 'Bisnis Saya / Data Center Shopee' },
     { id: 'RATING',        group: 'main',  domId: 'tabRatingBtn',       label: 'Penilaian Toko',      desc: 'Ulasan & rating produk Shopee & Tokopedia/TikTok' },
-    { id: 'KELOLA_SHOPEE', group: 'main',  domId: 'tabKelolaShopeeBtn', label: 'Kelola Lapak Shopee', desc: 'Tools automasi kelola lapak Shopee (Gist Auto-Update)' },
-    { id: 'KELOLA_TTS',    group: 'main',  domId: 'tabKelolaTtsBtn',    label: 'Kelola Lapak TTS',    desc: 'Tools automasi kelola lapak Tokopedia/TikTok (Gist Auto-Update)' },
+    { id: 'KELOLA_SHOPEE', group: 'main',  domId: 'tabKelolaShopeeBtn', label: 'Kelola Lapak Shopee', desc: 'Tampermonkey JS Installer & Multi-Lapak Shopee' },
+    { id: 'KELOLA_TTS',    group: 'main',  domId: 'tabKelolaTtsBtn',    label: 'Kelola Lapak TTS',    desc: 'Tampermonkey JS Installer & Multi-Lapak Tokopedia/TikTok' },
     { id: 'REPORT',      group: 'local', domId: 'btnReportLocal',    label: 'Report Harian',     desc: 'Rangkuman harian chat AI (07:45 WIB)' },
     { id: 'STOCK',       group: 'local', domId: 'btnStockLocal',     label: 'Stock Accurate',    desc: 'Pencarian stok Excel Accurate lokal' },
     { id: 'GEMINI',      group: 'local', domId: 'btnGeminiLocal',    label: 'AI Gemini',         desc: 'Mesin AI auto-reply & log eskalasi' }
@@ -15927,52 +16154,53 @@
   }
 
   /* ===========================================================
-     FITUR RAHASIA (v2.10.14): KELOLA LAPAK SHOPEE & KELOLA LAPAK TTS
+     FITUR RAHASIA (v2.10.15): TAMPERMONKEY JS INSTALLER & MULTI-LAPAK KELOLA
      Trigger: Tahan Ctrl + Shift + K + P selama 3 detik
+     Default: KOSONG dulu sampai user menginstal file .js / .user.js
      =========================================================== */
-  const STORAGE_KELOLA_CFG_KEY = 'CODESHOP_KELOLA_LAPAK_CFG_V1';
-  const DEFAULT_KELOLA_SCRIPT_URLS = {
-    SHOPEE: 'https://gist.githubusercontent.com/aliimong/f0be31b7a84e5a55c2351a57fcd54d3a/raw/shopee-updater.user.js',
-    TTS: 'https://gist.githubusercontent.com/aliimong/f0be31b7a84e5a55c2351a57fcd54d3a/raw/tiktok-updater.user.js'
-  };
+  const STORAGE_USERSCRIPTS_KEY = 'CODESHOP_USERSCRIPTS_REGISTRY_V21015';
+  const userscriptRequireCache = new Map();
+  let klBypassEmpty = { SHOPEE: false, TTS: false };
+  let klSelectedStores = { SHOPEE: new Set(), TTS: new Set() };
+  let klFocusedStore = { SHOPEE: '', TTS: '' };
+  let klSearchDoneMap = { SHOPEE: {}, TTS: {} };
+  let klLastSearchQuery = { SHOPEE: '', TTS: '' };
+  let klMultiSearchBusy = false;
+  let usEditingScriptId = '';
 
-  let kelolaLapakConfig = (() => {
-    const fromDisk = loadJsonSafe(kelolaLapakConfigPath, null);
-    if (fromDisk && typeof fromDisk === 'object') {
-      return {
-        shopeeUrl: String(fromDisk.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE).trim(),
-        ttsUrl: String(fromDisk.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS).trim()
-      };
-    }
+  let installedUserscripts = (() => {
+    const fromDisk = loadJsonSafe(userscriptsRegistryPath, null);
+    if (fromDisk && Array.isArray(fromDisk.scripts)) return fromDisk.scripts;
     try {
-      const ls = JSON.parse(localStorage.getItem(STORAGE_KELOLA_CFG_KEY) || 'null');
-      if (ls && typeof ls === 'object') {
-        return {
-          shopeeUrl: String(ls.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE).trim(),
-          ttsUrl: String(ls.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS).trim()
-        };
-      }
+      const ls = JSON.parse(localStorage.getItem(STORAGE_USERSCRIPTS_KEY) || 'null');
+      if (ls && Array.isArray(ls.scripts)) return ls.scripts;
     } catch (_) {}
-    return {
-      shopeeUrl: DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE,
-      ttsUrl: DEFAULT_KELOLA_SCRIPT_URLS.TTS
-    };
+    return [];
   })();
 
-  function saveKelolaLapakConfig() {
-    try { localStorage.setItem(STORAGE_KELOLA_CFG_KEY, JSON.stringify(kelolaLapakConfig)); } catch (_) {}
-    if (nodeFs && kelolaLapakConfigPath) {
-      try { nodeFs.writeFileSync(kelolaLapakConfigPath, JSON.stringify(kelolaLapakConfig, null, 2), 'utf8'); } catch (_) {}
+  function saveInstalledUserscripts() {
+    const payload = { scripts: installedUserscripts, updatedAt: new Date().toISOString() };
+    try { localStorage.setItem(STORAGE_USERSCRIPTS_KEY, JSON.stringify(payload)); } catch (_) {}
+    if (nodeFs && userscriptsRegistryPath) {
+      try { nodeFs.writeFileSync(userscriptsRegistryPath, JSON.stringify(payload, null, 2), 'utf8'); } catch (_) {}
     }
+    updateUserscriptCountersUi();
   }
 
-  const kelolaScriptRuntime = {
-    SHOPEE: { code: '', version: '', requires: [], status: 'idle', fetchedAt: 0, error: '' },
-    TTS: { code: '', version: '', requires: [], status: 'idle', fetchedAt: 0, error: '' }
-  };
-  const kelolaRequireCache = new Map();
+  function updateUserscriptCountersUi() {
+    const total = installedUserscripts.length;
+    const activeCnt = installedUserscripts.filter((s) => s.enabled !== false).length;
+    const b1 = document.getElementById('usMgrCountBadge');
+    const b2 = document.getElementById('klmScriptCount');
+    const b3 = document.getElementById('usEmptyCountBadge');
+    const b4 = document.getElementById('usModalListCount');
+    if (b1) b1.innerText = activeCnt;
+    if (b2) b2.innerText = activeCnt;
+    if (b3) b3.innerText = total;
+    if (b4) b4.innerText = total;
+  }
 
-  function _kelolaHttpRequestNode(opts, redirectDepth = 0) {
+  function _usHttpRequestNode(opts, redirectDepth = 0) {
     return new Promise((resolve, reject) => {
       if (redirectDepth > 5) return reject(new Error('Terlalu banyak redirect'));
       try {
@@ -16001,7 +16229,7 @@
           if ([301, 302, 303, 307, 308].includes(code) && res.headers && res.headers.location) {
             const nextUrl = new URL(res.headers.location, u.href).href;
             res.resume();
-            _kelolaHttpRequestNode({ ...opts, url: nextUrl }, redirectDepth + 1).then(resolve, reject);
+            _usHttpRequestNode({ ...opts, url: nextUrl }, redirectDepth + 1).then(resolve, reject);
             return;
           }
           const chunks = [];
@@ -16029,7 +16257,7 @@
   }
 
   function parseUserscriptMetadata(code) {
-    const meta = { name: '', version: '', requires: [] };
+    const meta = { name: '', version: '', description: '', author: '', matches: [], requires: [], grants: [] };
     const block = String(code || '').match(/\/\/\s*==UserScript==([\s\S]*?)\/\/\s*==\/UserScript==/);
     if (!block) return meta;
     const lines = block[1].split(/\r?\n/);
@@ -16040,84 +16268,353 @@
       const val = m[2].trim();
       if (key === 'name' && !meta.name) meta.name = val;
       else if (key === 'version' && !meta.version) meta.version = val;
+      else if (key === 'description' && !meta.description) meta.description = val;
+      else if (key === 'author' && !meta.author) meta.author = val;
+      else if ((key === 'match' || key === 'include') && val) meta.matches.push(val);
       else if (key === 'require' && /^https?:\/\//i.test(val)) meta.requires.push(val);
+      else if (key === 'grant' && val) meta.grants.push(val);
     });
     return meta;
   }
 
-  async function ensureKelolaLapakScript(kind, forceRefresh = false) {
-    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
-    const st = kelolaScriptRuntime[K];
-    if (!forceRefresh && st.code && (Date.now() - st.fetchedAt) < 15 * 60 * 1000) {
-      return st;
-    }
-
-    const baseUrl = K === 'TTS'
-      ? (kelolaLapakConfig.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS)
-      : (kelolaLapakConfig.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE);
-    const cacheFile = (nodeFs && kelolaLapakCacheDir)
-      ? require('path').join(kelolaLapakCacheDir, K === 'TTS' ? 'kelola_lapak_cache_tts.js' : 'kelola_lapak_cache_shopee.js')
-      : '';
-
-    st.status = 'loading';
-    st.error = '';
-    if (isUnifiedExtraActive()) renderUnifiedExtraView();
-
-    let rawCode = '';
-    try {
-      const bustUrl = baseUrl + (baseUrl.includes('?') ? '&' : '?') + '_cs_t=' + Date.now();
-      const res = await _kelolaHttpRequestNode({ url: bustUrl, method: 'GET', timeout: 20000 });
-      if (res.status >= 200 && res.status < 300 && res.text && res.text.trim().length > 50) {
-        rawCode = res.text;
-        if (cacheFile) {
-          try { nodeFs.writeFileSync(cacheFile, rawCode, 'utf8'); } catch (_) {}
-        }
-      } else {
-        throw new Error(`HTTP ${res.status}`);
-      }
-    } catch (err) {
-      st.error = String(err?.message || err);
-      if (cacheFile && nodeFs.existsSync(cacheFile)) {
-        try { rawCode = nodeFs.readFileSync(cacheFile, 'utf8'); } catch (_) {}
-      }
-    }
-
-    if (rawCode) {
-      const meta = parseUserscriptMetadata(rawCode);
-      const reqCodes = [];
-      for (const reqUrl of meta.requires) {
-        if (kelolaRequireCache.has(reqUrl)) {
-          reqCodes.push(kelolaRequireCache.get(reqUrl));
-          continue;
-        }
-        try {
-          const r = await _kelolaHttpRequestNode({ url: reqUrl, method: 'GET', timeout: 20000 });
-          if (r.status >= 200 && r.status < 300 && r.text) {
-            kelolaRequireCache.set(reqUrl, r.text);
-            reqCodes.push(r.text);
-          }
-        } catch (_) {}
-      }
-      st.code = rawCode;
-      st.version = meta.version || 'latest';
-      st.name = meta.name || (K === 'TTS' ? 'Kelola Lapak TTS' : 'Kelola Lapak Shopee');
-      st.requires = reqCodes;
-      st.fetchedAt = Date.now();
-      st.status = 'ready';
-    } else {
-      st.status = 'error';
-    }
-
-    if (isUnifiedExtraActive()) renderUnifiedExtraView();
-    return st;
+  function detectUserscriptPlatform(meta, fileName = '') {
+    const hay = `${(meta.matches || []).join(' ')} ${meta.name || ''} ${fileName || ''}`.toLowerCase();
+    const hasShopee = hay.includes('shopee');
+    const hasTts = hay.includes('tokopedia') || hay.includes('tiktok') || /\btts\b/.test(hay);
+    if (hasShopee && hasTts) return 'ALL';
+    if (hasShopee) return 'SHOPEE';
+    if (hasTts) return 'TTS';
+    return 'ALL';
   }
 
-  async function handleKelolaGmXhrBridge(reqObj, targetWv) {
+  function matchUserscriptPattern(pattern, url) {
+    const p = String(pattern || '').trim();
+    const u = String(url || '').trim();
+    if (!p || !u) return false;
+    if (p === '*' || p === '<all_urls>') return true;
+    try {
+      const escaped = p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+      return new RegExp('^' + escaped + '$', 'i').test(u);
+    } catch {
+      return false;
+    }
+  }
+
+  function doesUserscriptApply(script, kindOrTab, url) {
+    if (!script || script.enabled === false) return false;
+    const plat = script.platform || 'ALL';
+    if (kindOrTab === 'KELOLA_SHOPEE' || kindOrTab === 'SHOPEE') {
+      if (plat === 'SHOPEE' || plat === 'ALL') return true;
+      return (script.matches || []).some((m) => matchUserscriptPattern(m, url));
+    }
+    if (kindOrTab === 'KELOLA_TTS' || kindOrTab === 'TTS') {
+      if (plat === 'TTS' || plat === 'ALL') return true;
+      return (script.matches || []).some((m) => matchUserscriptPattern(m, url));
+    }
+    // Tab toko lainnya (Pesanan, Kelola Produk, dll.) -> hanya jika opsi Tampermonkey penuh aktif & @match cocok
+    if (!script.runOnAllMatchingTabs) return false;
+    const ms = script.matches || [];
+    if (!ms.length) return false;
+    return ms.some((m) => matchUserscriptPattern(m, url));
+  }
+
+  function hasEnabledUserscriptForKind(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    return installedUserscripts.some((s) => s.enabled !== false && (s.platform === K || s.platform === 'ALL'));
+  }
+
+  function getPlatformActiveStores(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    return getActiveStores().filter((c) => (K === 'TTS' ? isTikTokStore(c) : !isTikTokStore(c)));
+  }
+
+  function ensureKelolaStoreSelection(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    const valid = getPlatformActiveStores(K);
+    const validSet = new Set(valid);
+    Array.from(klSelectedStores[K]).forEach((c) => {
+      if (!validSet.has(c)) klSelectedStores[K].delete(c);
+    });
+    if (klSelectedStores[K].size === 0 && valid.length > 0 && !klSelectedStores[K]._userCleared) {
+      valid.forEach((c) => klSelectedStores[K].add(c));
+    }
+    return valid;
+  }
+
+  function ensureKelolaFocusStore(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    const valid = ensureKelolaStoreSelection(K);
+    if (klFocusedStore[K] && valid.includes(klFocusedStore[K])) {
+      return klFocusedStore[K];
+    }
+    const firstSel = valid.find((c) => klSelectedStores[K].has(c));
+    klFocusedStore[K] = firstSel || valid[0] || '';
+    return klFocusedStore[K];
+  }
+
+  function renderKelolaEmptyState(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    const titleEl = document.getElementById('usEmptyTitle');
+    const subEl = document.getElementById('usEmptySub');
+    if (titleEl) {
+      titleEl.innerText = `${K === 'TTS' ? 'Kelola Lapak TTS' : 'Kelola Lapak Shopee'} — Belum Ada Script JS Terinstal`;
+    }
+    if (subEl) {
+      subEl.innerHTML = `Halaman ini masih <b>kosong</b> sampai Anda menginstal file <b>JavaScript (.js / .user.js)</b> lewat installer ala Tampermonkey.<br>Setelah diinstal, UI buatan Anda akan langsung muncul otomatis untuk <b>Semua Lapak</b> (bisa pilih 1, beberapa, atau semua lapak) maupun <b>masing-masing toko</b>.`;
+    }
+    updateUserscriptCountersUi();
+  }
+
+  function bypassEmptyKelolaOnce() {
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    klBypassEmpty[K] = true;
+    updateLayoutState();
+  }
+
+  function renderKelolaMultiTopBar(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    const tab = K === 'TTS' ? 'KELOLA_TTS' : 'KELOLA_SHOPEE';
+    const valid = ensureKelolaStoreSelection(K);
+    const focusCode = ensureKelolaFocusStore(K);
+    const selCount = Array.from(klSelectedStores[K]).filter((c) => valid.includes(c)).length;
+
+    const lblEl = document.getElementById('klmTargetLabel');
+    if (lblEl) lblEl.innerText = `🎯 Target ${K === 'TTS' ? 'TTS' : 'Shopee'} (${selCount}/${valid.length}):`;
+
+    const btnSearch = document.getElementById('klmBtnSearch');
+    if (btnSearch && !klMultiSearchBusy) {
+      btnSearch.innerText = selCount > 0 ? `🔍 Cari di ${selCount} Lapak` : '🔍 Pilih Lapak Dulu';
+    }
+
+    const searchInp = document.getElementById('klMultiSearchInput');
+    if (searchInp && document.activeElement !== searchInp && klLastSearchQuery[K]) {
+      searchInp.value = klLastSearchQuery[K];
+    }
+
+    const chipsEl = document.getElementById('klmStoreChips');
+    if (chipsEl) {
+      chipsEl.innerHTML = valid.map((code) => {
+        const isSel = klSelectedStores[K].has(code);
+        const isFoc = focusCode === code;
+        const st = getTabState(code, tab);
+        const dotCls = st === 'loaded' ? 'loaded' : (st === 'login' ? 'login' : (st === 'loading' ? 'loading' : ''));
+        const doneMark = klSearchDoneMap[K]?.[code] ? `<span class="klm-badge-ok" title="Pencarian selesai">✓</span>` : '';
+        return `
+          <div class="klm-chip ${isSel ? 'selected' : ''} ${isFoc ? 'focused' : ''}" onclick="focusKelolaStoreView('${esc(code)}')" title="Klik nama untuk tampilkan UI toko ini • Centang kotak untuk ikutkan dalam pencarian/update multi-lapak">
+            <input type="checkbox" ${isSel ? 'checked' : ''} onclick="event.stopPropagation(); toggleKelolaStoreSelect('${esc(code)}', this.checked)">
+            <span class="klm-dot ${dotCls}"></span>
+            <span>${esc(getStoreDisplayCode(code))}</span>
+            ${doneMark}
+          </div>
+        `;
+      }).join('');
+    }
+    updateUserscriptCountersUi();
+  }
+
+  function toggleKelolaStoreSelect(code, checked) {
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    klSelectedStores[K]._userCleared = false;
+    if (checked) {
+      klSelectedStores[K].add(code);
+      if (!klFocusedStore[K]) klFocusedStore[K] = code;
+    } else {
+      klSelectedStores[K].delete(code);
+      if (klSelectedStores[K].size === 0) klSelectedStores[K]._userCleared = true;
+    }
+    renderKelolaMultiTopBar(K);
+  }
+
+  function selectAllKelolaStores() {
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    klSelectedStores[K]._userCleared = false;
+    getPlatformActiveStores(K).forEach((c) => klSelectedStores[K].add(c));
+    renderKelolaMultiTopBar(K);
+  }
+
+  function clearAllKelolaStores() {
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    klSelectedStores[K].clear();
+    klSelectedStores[K]._userCleared = true;
+    renderKelolaMultiTopBar(K);
+  }
+
+  function focusKelolaStoreView(code) {
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    klFocusedStore[K] = code;
+    if (!klSelectedStores[K].has(code)) {
+      klSelectedStores[K].add(code);
+      klSelectedStores[K]._userCleared = false;
+    }
+    createWebview(code, activeTab);
+    updateLayoutState();
+  }
+
+  function loadSelectedKelolaStores(forceReinject = false) {
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    const tab = activeTab;
+    const targets = getPlatformActiveStores(K).filter((c) => klSelectedStores[K].has(c));
+    if (!targets.length) {
+      showToast('Pilih minimal 1 lapak target terlebih dahulu.');
+      return;
+    }
+    showToast(`⏳ Memuat & menginjeksi script JS ke ${targets.length} lapak terpilih...`);
+    targets.forEach((code, idx) => {
+      setTimeout(() => {
+        const rec = views.get(`${code}:${tab}`) || createWebview(code, tab);
+        if (rec && rec.ready && forceReinject) {
+          const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
+          injectMatchingUserscriptsIntoWebview(rec.webview, code, tab, url, true);
+        }
+      }, idx * 350);
+    });
+    renderKelolaMultiTopBar(K);
+  }
+
+  async function runKelolaMultiStoreSearch() {
+    if (!isUnifiedKelolaActive()) return;
+    const K = activeTab === 'KELOLA_TTS' ? 'TTS' : 'SHOPEE';
+    const tab = activeTab;
+    const inp = document.getElementById('klMultiSearchInput');
+    const query = (inp?.value || '').trim();
+    if (!query) {
+      showToast('Masukkan SKU atau nama produk yang ingin dicari (mis. KSN/S4211).');
+      inp?.focus();
+      return;
+    }
+    const targets = getPlatformActiveStores(K).filter((c) => klSelectedStores[K].has(c));
+    if (!targets.length) {
+      showToast('Pilih minimal 1 lapak target (bisa 1, beberapa, atau Semua Lapak).');
+      return;
+    }
+
+    klMultiSearchBusy = true;
+    klLastSearchQuery[K] = query;
+    klSearchDoneMap[K] = {};
+    if (!targets.includes(klFocusedStore[K])) {
+      klFocusedStore[K] = targets[0];
+    }
+
+    const statusEl = document.getElementById('klmSearchStatus');
+    const btnSearch = document.getElementById('klmBtnSearch');
+    if (btnSearch) { btnSearch.disabled = true; btnSearch.innerText = `⏳ Mencari (${targets.length})...`; }
+    if (statusEl) statusEl.innerText = `Menyiapkan ${targets.length} lapak...`;
+    updateLayoutState();
+
+    // 1. Pastikan webview semua lapak terpilih sudah terbuka
+    targets.forEach((code) => createWebview(code, tab));
+
+    let doneCnt = 0;
+    const safeQuery = JSON.stringify(query);
+    const safeTargets = JSON.stringify(targets);
+
+    await Promise.all(targets.map(async (code) => {
+      const rec = views.get(`${code}:${tab}`);
+      if (!rec) return;
+      let wait = 0;
+      while (!rec.ready && wait < 35) {
+        await sleepMs(350);
+        wait++;
+      }
+      if (!rec.ready) return;
+      const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
+      if (isLoginUrl(url, getStorePlatform(code))) return;
+
+      // Pastikan script user sudah terinjeksi terlebih dahulu
+      await injectMatchingUserscriptsIntoWebview(rec.webview, code, tab, url, false);
+      await sleepMs(550);
+
+      // Jalankan pencarian pintar di UI script user (prioritas) atau search bawaan Seller Center
+      const searchJs = `(async () => {
+        const Q = ${safeQuery};
+        const STORE = ${JSON.stringify(code)};
+        const TARGETS = ${safeTargets};
+        try {
+          window.CS_MULTI_LAPAK = Object.assign(window.CS_MULTI_LAPAK || {}, {
+            store: STORE, selectedStores: TARGETS, lastSearchQuery: Q
+          });
+          window.dispatchEvent(new CustomEvent('codeshop:multi-search', {
+            detail: { query: Q, store: STORE, selectedStores: TARGETS }
+          }));
+        } catch (_) {}
+
+        const setVal = (el, val) => {
+          el.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(el, val);
+          else el.value = val;
+          try { el.dispatchEvent(new InputEvent('input', { bubbles: true, data: val, inputType: 'insertText' })); }
+          catch (_) { el.dispatchEvent(new Event('input', { bubbles: true })); }
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+
+        const isVisible = (el) => {
+          if (!el) return false;
+          const r = el.getBoundingClientRect();
+          if (r.width < 40 || r.height < 14) return false;
+          const cs = window.getComputedStyle(el);
+          return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+        };
+
+        const allInputs = Array.from(document.querySelectorAll('input[type="text"], input[type="search"], input:not([type])')).filter(isVisible);
+        const scoreInput = (el) => {
+          const ph = String(el.getAttribute('placeholder') || '').toLowerCase();
+          const idCls = (String(el.id || '') + ' ' + String(el.className || '')).toLowerCase();
+          let score = 0;
+          // Prioritas 1: Input di dalam panel UI buatan user (fixed / high z-index)
+          let p = el;
+          let inOverlay = false;
+          for (let i = 0; i < 8 && p && p !== document.body; i++) {
+            const cs = window.getComputedStyle(p);
+            const z = parseInt(cs.zIndex || '0', 10) || 0;
+            if ((cs.position === 'fixed' || cs.position === 'sticky') && z >= 999) { inOverlay = true; break; }
+            p = p.parentElement;
+          }
+          if (inOverlay) score += 100;
+          if (/sku|kode\\s*variasi|nama\\s*produk|product|cari|search/.test(ph)) score += 40;
+          if (/sku|search|cari|filter/.test(idCls)) score += 25;
+          return score;
+        };
+
+        const ranked = allInputs.map((el) => ({ el, score: scoreInput(el) })).filter((x) => x.score >= 40).sort((a, b) => b.score - a.score);
+        if (ranked.length > 0) {
+          const targetInp = ranked[0].el;
+          setVal(targetInp, Q);
+          targetInp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+          targetInp.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+
+          // Coba klik tombol Cari / Search / Terapkan di dekat input tersebut
+          const box = targetInp.closest('form, div')?.parentElement || targetInp.parentElement;
+          if (box) {
+            const btn = Array.from(box.querySelectorAll('button')).find((b) =>
+              isVisible(b) && /^(cari|search|terapkan|apply|go|🔍)$/i.test((b.innerText || b.textContent || '').trim())
+            );
+            if (btn) btn.click();
+          }
+          return true;
+        }
+        return false;
+      })()`;
+      await rec.webview.executeJavaScript(searchJs, false).catch(() => false);
+      klSearchDoneMap[K][code] = true;
+      doneCnt++;
+      if (statusEl) statusEl.innerText = `Mencari "${query}" (${doneCnt}/${targets.length} lapak)...`;
+      renderKelolaMultiTopBar(K);
+    }));
+
+    klMultiSearchBusy = false;
+    if (btnSearch) { btnSearch.disabled = false; }
+    if (statusEl) statusEl.innerText = `Selesai: "${query}" di ${doneCnt}/${targets.length} lapak`;
+    renderKelolaMultiTopBar(K);
+    showToast(`✅ Pencarian "${query}" selesai di ${doneCnt}/${targets.length} lapak! Klik chip lapak untuk melihat & update.`);
+  }
+
+  async function handleUserscriptGmXhrBridge(reqObj, targetWv) {
     if (!reqObj || !reqObj.id || !targetWv) return;
     const reqId = reqObj.id;
     const respType = String(reqObj.responseType || 'text').toLowerCase();
     try {
-      const res = await _kelolaHttpRequestNode({
+      const res = await _usHttpRequestNode({
         url: reqObj.url,
         method: reqObj.method || 'GET',
         headers: reqObj.headers || {},
@@ -16145,29 +16642,46 @@
     }
   }
 
-  async function injectKelolaLapakScriptIntoWebview(wv, kind, store, forceReinject = false) {
-    if (!wv || !kelolaLapakUnlocked) return;
-    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
-    const st = await ensureKelolaLapakScript(K, false);
-    if (!st || !st.code) {
-      showToast(`⚠️ Gagal memuat script Kelola Lapak ${K}: ${st?.error || 'cek koneksi internet'}`);
-      return;
+  async function ensureUserscriptRequiresLoaded(requires) {
+    const out = [];
+    for (const reqUrl of (requires || [])) {
+      if (userscriptRequireCache.has(reqUrl)) {
+        out.push(userscriptRequireCache.get(reqUrl));
+        continue;
+      }
+      try {
+        const res = await _usHttpRequestNode({ url: reqUrl, method: 'GET', timeout: 20000 });
+        if (res.status >= 200 && res.status < 300 && res.text) {
+          userscriptRequireCache.set(reqUrl, res.text);
+          out.push(res.text);
+        }
+      } catch (_) {}
     }
+    return out;
+  }
 
-    const gmInfoSafe = JSON.stringify({
-      script: { name: st.name || `Kelola Lapak ${K}`, version: st.version || 'latest' },
-      scriptHandler: 'CodeshopDesk',
-      version: '2.10.14'
+  async function injectMatchingUserscriptsIntoWebview(wv, store, tab, url, forceReinject = false) {
+    if (!wv || !kelolaLapakUnlocked) return;
+    const matching = installedUserscripts.filter((s) => doesUserscriptApply(s, tab, url));
+    if (!matching.length) return;
+
+    const kind = isTikTokStore(store) ? 'TTS' : 'SHOPEE';
+    const ctxSafe = JSON.stringify({
+      store,
+      platform: kind,
+      tab,
+      selectedStores: Array.from(klSelectedStores[kind] || []),
+      allPlatformStores: getPlatformActiveStores(kind),
+      lastSearchQuery: klLastSearchQuery[kind] || ''
     });
-    const safeKind = JSON.stringify(K);
-    const safeVer = JSON.stringify(st.version || 'latest');
 
-    // 1. Pasang Tampermonkey GM_* polyfill shim (sekali per halaman)
+    // 1. Pasang Tampermonkey GM_* polyfill shim + CS_MULTI_LAPAK context (sekali per dokumen)
     await wv.executeJavaScript(`(() => {
+      window.CS_MULTI_LAPAK = ${ctxSafe};
       if (window.__csGmShimReady) return;
       window.__csGmShimReady = true;
       window.unsafeWindow = window;
-      window.GM_info = ${gmInfoSafe};
+      window.__csInjectedUserscripts = {};
       window.GM_addStyle = function(css) {
         const el = document.createElement('style');
         el.textContent = String(css || '');
@@ -16199,11 +16713,11 @@
         return out;
       };
       window.GM_setClipboard = function(txt) {
-        try { console.info('__CS_CLIPBOARD_COPY__' + JSON.stringify({ text: String(txt || ''), platform: ${safeKind} })); } catch (_) {}
+        try { console.info('__CS_CLIPBOARD_COPY__' + JSON.stringify({ text: String(txt || ''), platform: window.CS_MULTI_LAPAK?.platform || '' })); } catch (_) {}
         try { navigator.clipboard.writeText(String(txt || '')); } catch (_) {}
       };
-      window.GM_openInTab = function(url) {
-        try { window.open(url, '_blank'); } catch (_) {}
+      window.GM_openInTab = function(u) {
+        try { window.open(u, '_blank'); } catch (_) {}
       };
       window.GM_notification = function(arg) {
         const msg = typeof arg === 'string' ? arg : (arg && (arg.text || arg.title) ? (arg.text || arg.title) : '');
@@ -16269,7 +16783,6 @@
       };
 
       window.GM = {
-        info: window.GM_info,
         addStyle: window.GM_addStyle,
         getValue: (k, d) => Promise.resolve(window.GM_getValue(k, d)),
         setValue: (k, v) => Promise.resolve(window.GM_setValue(k, v)),
@@ -16280,73 +16793,330 @@
       };
     })()`, false).catch(() => {});
 
-    // 2. Cek apakah script sudah terinjeksi untuk dokumen ini
-    const checkInjectedJs = `Boolean(window.__csKelolaInjectedKind === ${safeKind} && window.__csKelolaInjectedVer === ${safeVer})`;
-    const alreadyInjected = !forceReinject && await wv.executeJavaScript(checkInjectedJs, false).catch(() => false);
-    if (alreadyInjected) return;
+    // 2. Inject tiap script terinstal yang cocok
+    for (const script of matching) {
+      const sig = `${script.id}:${script.updatedAt || script.version || '1'}`;
+      const alreadyJs = `Boolean(window.__csInjectedUserscripts && window.__csInjectedUserscripts[${JSON.stringify(script.id)}] === ${JSON.stringify(sig)})`;
+      const already = !forceReinject && await wv.executeJavaScript(alreadyJs, false).catch(() => false);
+      if (already) continue;
 
-    // 3. Inject @require libraries (jika ada)
-    for (const reqCode of (st.requires || [])) {
-      try { await wv.executeJavaScript(reqCode, false); } catch (_) {}
-    }
+      const reqCodes = await ensureUserscriptRequiresLoaded(script.requires || []);
+      for (const rc of reqCodes) {
+        try { await wv.executeJavaScript(rc, false); } catch (_) {}
+      }
 
-    // 4. Inject main userscript
-    try {
-      const fullUserscriptCode = `(() => { window.__csKelolaInjectedKind = ${safeKind}; window.__csKelolaInjectedVer = ${safeVer}; })();\n` + st.code;
-      await wv.executeJavaScript(fullUserscriptCode, false);
-    } catch (err) {
-      showToast(`⚠️ Error eksekusi script Kelola Lapak ${K}: ${String(err?.message || err).slice(0, 90)}`);
-    }
-  }
-
-  async function syncKelolaLapakScriptNow(kind) {
-    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
-    showToast(`🔄 Mengunduh script terbaru Kelola Lapak ${K} dari GitHub Gist...`);
-    const st = await ensureKelolaLapakScript(K, true);
-    if (st.status === 'ready') {
-      const targetTab = K === 'TTS' ? 'KELOLA_TTS' : 'KELOLA_SHOPEE';
-      views.forEach((rec, key) => {
-        if (key.endsWith(`:${targetTab}`) && rec.ready) {
-          injectKelolaLapakScriptIntoWebview(rec.webview, K, key.split(':')[0], true);
-        }
+      const gmInfoSafe = JSON.stringify({
+        script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
+        scriptHandler: 'CodeshopTampermonkey',
+        version: '2.10.15'
       });
-      showToast(`✅ Script Kelola Lapak ${K} (${st.version}) berhasil diperbarui!`);
-    } else {
-      showToast(`❌ Gagal sync script Kelola Lapak ${K}: ${st.error || 'unknown'}`);
+      const wrapped = `(() => {
+        window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
+        window.__csInjectedUserscripts[${JSON.stringify(script.id)}] = ${JSON.stringify(sig)};
+        window.GM_info = ${gmInfoSafe};
+        if (window.GM) window.GM.info = window.GM_info;
+      })();\n` + String(script.code || '');
+      try {
+        await wv.executeJavaScript(wrapped, false);
+      } catch (err) {
+        showToast(`⚠️ Error script "${script.name}": ${String(err?.message || err).slice(0, 90)}`);
+      }
     }
   }
 
-  function openKelolaScriptUrlModal() {
-    const sInp = document.getElementById('klShopeeUrlInput');
-    const tInp = document.getElementById('klTtsUrlInput');
-    if (sInp) sInp.value = kelolaLapakConfig.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE;
-    if (tInp) tInp.value = kelolaLapakConfig.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS;
-    const bd = document.getElementById('klScriptModalBackdrop');
-    if (bd) bd.style.display = 'flex';
+  function reinjectAllUserscriptsNow() {
+    let cnt = 0;
+    views.forEach((rec, key) => {
+      if (!rec.ready) return;
+      const [st, tb] = key.split(':');
+      const url = (() => { try { return rec.webview.getURL() || ''; } catch { return ''; } })();
+      if (!isLoginUrl(url, getStorePlatform(st))) {
+        injectMatchingUserscriptsIntoWebview(rec.webview, st, tb, url, true);
+        cnt++;
+      }
+    });
+    showToast(`⚡ Re-inject script JS dijalankan ke ${cnt} halaman aktif.`);
   }
 
-  function closeKelolaScriptUrlModal() {
-    const bd = document.getElementById('klScriptModalBackdrop');
-    if (bd) bd.style.display = 'none';
+  // ===== TAMPERMONKEY MANAGER MODAL HANDLERS =====
+  function openUserscriptManagerModal(tab = 'LIST') {
+    document.getElementById('usManagerModalBackdrop')?.classList.add('show');
+    switchUserscriptModalTab(tab);
   }
 
-  function resetKelolaScriptUrlsDefault() {
-    const sInp = document.getElementById('klShopeeUrlInput');
-    const tInp = document.getElementById('klTtsUrlInput');
-    if (sInp) sInp.value = DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE;
-    if (tInp) tInp.value = DEFAULT_KELOLA_SCRIPT_URLS.TTS;
+  function closeUserscriptManagerModal() {
+    document.getElementById('usManagerModalBackdrop')?.classList.remove('show');
   }
 
-  async function saveKelolaScriptUrlsModal() {
-    const sInp = document.getElementById('klShopeeUrlInput');
-    const tInp = document.getElementById('klTtsUrlInput');
-    kelolaLapakConfig.shopeeUrl = (sInp?.value || '').trim() || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE;
-    kelolaLapakConfig.ttsUrl = (tInp?.value || '').trim() || DEFAULT_KELOLA_SCRIPT_URLS.TTS;
-    saveKelolaLapakConfig();
-    closeKelolaScriptUrlModal();
-    await Promise.all([ensureKelolaLapakScript('SHOPEE', true), ensureKelolaLapakScript('TTS', true)]);
-    showToast('✅ URL Script Kelola Lapak disimpan & disinkronkan!');
+  function switchUserscriptModalTab(tab = 'LIST') {
+    const isList = tab !== 'INSTALL';
+    document.getElementById('usTabListBtn')?.classList.toggle('active', isList);
+    document.getElementById('usTabInstallBtn')?.classList.toggle('active', !isList);
+    const pList = document.getElementById('usPanelList');
+    const pInst = document.getElementById('usPanelInstall');
+    if (pList) pList.style.display = isList ? 'flex' : 'none';
+    if (pInst) pInst.style.display = isList ? 'none' : 'flex';
+    if (isList) renderUserscriptManagerList();
   }
+
+  function renderUserscriptManagerList() {
+    const box = document.getElementById('usPanelList');
+    if (!box) return;
+    updateUserscriptCountersUi();
+
+    if (!installedUserscripts.length) {
+      box.innerHTML = `
+        <div class="us-empty-card" style="margin:auto; max-width:520px; padding:28px 24px;">
+          <div style="font-size:32px; margin-bottom:8px;">🧩</div>
+          <div style="font-size:15.5px; font-weight:800; color:#0f172a; margin-bottom:6px;">Belum Ada Script JS Terinstal</div>
+          <div style="font-size:12.2px; color:#64748b; line-height:1.5; margin-bottom:16px;">
+            Upload file <b>.js / .user.js</b> milik Anda (Shopee Updater, TTS Updater, atau script custom lain). Setelah diinstal, script otomatis aktif untuk <b>Semua Lapak</b> &amp; <b>masing-masing toko</b>.
+          </div>
+          <div class="us-empty-actions">
+            <button type="button" class="dr-btn-primary" onclick="document.getElementById('usQuickFileInput').click()">📂 Upload File .js</button>
+            <button type="button" class="gm-btn-primary" onclick="resetUserscriptDraftForm(); switchUserscriptModalTab('INSTALL')">📝 Paste Kode / URL</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = installedUserscripts.map((s) => {
+      const enabled = s.enabled !== false;
+      const platCls = s.platform === 'SHOPEE' ? 'shopee' : (s.platform === 'TTS' ? 'tts' : 'all');
+      const platTxt = s.platform === 'SHOPEE' ? 'Shopee' : (s.platform === 'TTS' ? 'TTS / Tokopedia' : 'Semua Platform');
+      const matchInfo = (s.matches && s.matches.length) ? s.matches.slice(0, 2).join(', ') + (s.matches.length > 2 ? ` (+${s.matches.length - 2})` : '') : 'Auto sesuai target platform';
+      return `
+        <div class="us-script-card ${enabled ? '' : 'disabled'}">
+          <div class="us-sc-left">
+            <div class="us-sc-title-row">
+              <button type="button" class="st-power-switch ${enabled ? 'on' : ''}" title="${enabled ? 'Matikan script ini' : 'Aktifkan script ini'}" onclick="toggleUserscriptEnabled('${esc(s.id)}')"></button>
+              <span class="us-sc-name">${esc(s.name || 'Untitled Script')}</span>
+              <span class="us-pill ver">v${esc(s.version || '1.0')}</span>
+              <span class="us-pill ${platCls}">${esc(platTxt)}</span>
+              ${s.runOnAllMatchingTabs ? '<span class="us-pill">Tampermonkey @match</span>' : '<span class="us-pill">Khusus Kelola Lapak</span>'}
+            </div>
+            ${s.description ? `<div class="us-sc-meta">${esc(s.description)}</div>` : ''}
+            <div class="us-sc-meta"><b>@match:</b> ${esc(matchInfo)} • <b>Ukuran:</b> ${(String(s.code || '').length / 1024).toFixed(1)} KB</div>
+          </div>
+          <div class="us-sc-actions">
+            <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.2px;" onclick="editInstalledUserscript('${esc(s.id)}')">✏️ Edit</button>
+            <button type="button" class="dr-del-btn" onclick="deleteInstalledUserscript('${esc(s.id)}')">🗑️ Hapus</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function resetUserscriptDraftForm() {
+    usEditingScriptId = '';
+    const nEl = document.getElementById('usEditNameInput');
+    const pEl = document.getElementById('usEditPlatformSelect');
+    const cEl = document.getElementById('usEditCodeArea');
+    const uEl = document.getElementById('usImportUrlInput');
+    const aEl = document.getElementById('usEditAllTabsCheck');
+    const mEl = document.getElementById('usMetaPreviewBox');
+    const btn = document.getElementById('usConfirmInstallBtn');
+    if (nEl) nEl.value = '';
+    if (pEl) pEl.value = 'AUTO';
+    if (cEl) cEl.value = '';
+    if (uEl) uEl.value = '';
+    if (aEl) aEl.checked = true;
+    if (mEl) { mEl.style.display = 'none'; mEl.innerHTML = ''; }
+    if (btn) btn.innerText = '✅ Install & Aktifkan Script';
+  }
+
+  function previewUserscriptDraftMeta(fileName = '') {
+    const code = document.getElementById('usEditCodeArea')?.value || '';
+    const mBox = document.getElementById('usMetaPreviewBox');
+    const nEl = document.getElementById('usEditNameInput');
+    const pEl = document.getElementById('usEditPlatformSelect');
+    if (!code.trim()) {
+      if (mBox) mBox.style.display = 'none';
+      return;
+    }
+    const meta = parseUserscriptMetadata(code);
+    const detectedPlat = detectUserscriptPlatform(meta, fileName);
+    if (nEl && (!nEl.value.trim() || fileName)) {
+      nEl.value = meta.name || fileName.replace(/\.user\.js$|\.js$/i, '') || 'Custom Script';
+    }
+    if (pEl && (pEl.value === 'AUTO' || fileName)) {
+      pEl.value = detectedPlat;
+    }
+    if (mBox) {
+      mBox.style.display = 'block';
+      mBox.innerHTML = `<b>Metadata Terdeteksi:</b> ${esc(meta.name || fileName || 'Custom JS')} • <b>Versi:</b> ${esc(meta.version || '1.0')} • <b>Platform:</b> ${esc(detectedPlat)} • <b>@match:</b> ${meta.matches.length} pola • <b>@require:</b> ${meta.requires.length} lib • <b>Ukuran:</b> ${(code.length / 1024).toFixed(1)} KB`;
+    }
+  }
+
+  function loadUserscriptFileObject(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || '');
+      if (!text.trim()) {
+        showToast('File JS kosong.');
+        return;
+      }
+      openUserscriptManagerModal('INSTALL');
+      resetUserscriptDraftForm();
+      const cEl = document.getElementById('usEditCodeArea');
+      if (cEl) cEl.value = text;
+      previewUserscriptDraftMeta(file.name || '');
+      showToast(`📂 File "${file.name}" siap diinstal — klik "✅ Install & Aktifkan Script".`);
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function handleUserscriptFileInput(ev) {
+    const file = ev?.target?.files?.[0];
+    if (ev?.target) ev.target.value = '';
+    if (file) loadUserscriptFileObject(file);
+  }
+
+  async function fetchUserscriptFromUrl() {
+    const url = (document.getElementById('usImportUrlInput')?.value || '').trim();
+    if (!url || !/^https?:\/\//i.test(url)) {
+      showToast('Masukkan URL Raw JS yang valid (diawali https://).');
+      return;
+    }
+    showToast('🔄 Mengunduh script dari URL...');
+    try {
+      const bustUrl = url + (url.includes('?') ? '&' : '?') + '_cs_t=' + Date.now();
+      const res = await _usHttpRequestNode({ url: bustUrl, method: 'GET', timeout: 20000 });
+      if (res.status < 200 || res.status >= 300 || !res.text.trim()) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const cEl = document.getElementById('usEditCodeArea');
+      if (cEl) cEl.value = res.text;
+      const fname = url.split('/').pop()?.split('?')[0] || '';
+      previewUserscriptDraftMeta(fname);
+      showToast('✅ Script berhasil ditarik dari URL — klik "✅ Install & Aktifkan Script".');
+    } catch (err) {
+      showToast(`❌ Gagal menarik URL: ${String(err?.message || err)}`);
+    }
+  }
+
+  function confirmInstallUserscriptDraft() {
+    const code = (document.getElementById('usEditCodeArea')?.value || '').trim();
+    if (!code) {
+      showToast('Kode JavaScript masih kosong. Upload file .js atau tempel kodenya dulu.');
+      return;
+    }
+    const meta = parseUserscriptMetadata(code);
+    const name = (document.getElementById('usEditNameInput')?.value || '').trim() || meta.name || `Script #${installedUserscripts.length + 1}`;
+    let plat = document.getElementById('usEditPlatformSelect')?.value || 'AUTO';
+    if (plat === 'AUTO') plat = detectUserscriptPlatform(meta, name);
+    const runOnAll = Boolean(document.getElementById('usEditAllTabsCheck')?.checked);
+    const nowIso = new Date().toISOString();
+
+    if (usEditingScriptId) {
+      const existing = installedUserscripts.find((s) => s.id === usEditingScriptId);
+      if (existing) {
+        existing.name = name;
+        existing.version = meta.version || existing.version || '1.0.0';
+        existing.description = meta.description || '';
+        existing.platform = plat;
+        existing.matches = meta.matches || [];
+        existing.requires = meta.requires || [];
+        existing.runOnAllMatchingTabs = runOnAll;
+        existing.code = code;
+        existing.updatedAt = nowIso;
+      }
+      showToast(`✅ Script "${name}" berhasil diperbarui!`);
+    } else {
+      const dup = installedUserscripts.find((s) => s.name.toLowerCase() === name.toLowerCase() && s.platform === plat);
+      if (dup) {
+        dup.version = meta.version || dup.version || '1.0.0';
+        dup.description = meta.description || '';
+        dup.matches = meta.matches || [];
+        dup.requires = meta.requires || [];
+        dup.runOnAllMatchingTabs = runOnAll;
+        dup.code = code;
+        dup.enabled = true;
+        dup.updatedAt = nowIso;
+        showToast(`♻️ Script "${name}" (${dup.version}) berhasil di-update & diaktifkan!`);
+      } else {
+        installedUserscripts.push({
+          id: 'us_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          name,
+          version: meta.version || '1.0.0',
+          description: meta.description || '',
+          platform: plat,
+          matches: meta.matches || [],
+          requires: meta.requires || [],
+          runOnAllMatchingTabs: runOnAll,
+          enabled: true,
+          code,
+          updatedAt: nowIso
+        });
+        showToast(`✅ Script "${name}" berhasil diinstal & aktif untuk semua lapak!`);
+      }
+    }
+
+    saveInstalledUserscripts();
+    resetUserscriptDraftForm();
+    closeUserscriptManagerModal();
+    updateLayoutState();
+    reinjectAllUserscriptsNow();
+  }
+
+  function editInstalledUserscript(id) {
+    const s = installedUserscripts.find((x) => x.id === id);
+    if (!s) return;
+    usEditingScriptId = s.id;
+    switchUserscriptModalTab('INSTALL');
+    const nEl = document.getElementById('usEditNameInput');
+    const pEl = document.getElementById('usEditPlatformSelect');
+    const cEl = document.getElementById('usEditCodeArea');
+    const aEl = document.getElementById('usEditAllTabsCheck');
+    const btn = document.getElementById('usConfirmInstallBtn');
+    if (nEl) nEl.value = s.name || '';
+    if (pEl) pEl.value = s.platform || 'ALL';
+    if (cEl) cEl.value = s.code || '';
+    if (aEl) aEl.checked = Boolean(s.runOnAllMatchingTabs);
+    if (btn) btn.innerText = '💾 Simpan Perubahan';
+    previewUserscriptDraftMeta();
+  }
+
+  function toggleUserscriptEnabled(id) {
+    const s = installedUserscripts.find((x) => x.id === id);
+    if (!s) return;
+    s.enabled = s.enabled === false ? true : false;
+    saveInstalledUserscripts();
+    renderUserscriptManagerList();
+    updateLayoutState();
+    if (s.enabled) reinjectAllUserscriptsNow();
+    showToast(`${s.enabled ? '✅ Diaktifkan' : '⏸️ Dinonaktifkan'}: ${s.name}`);
+  }
+
+  function deleteInstalledUserscript(id) {
+    const s = installedUserscripts.find((x) => x.id === id);
+    if (!s) return;
+    openConfirmModal('Hapus Script JS', `Hapus permanen script "${s.name}" dari installer?`, 'Hapus Script', () => {
+      installedUserscripts = installedUserscripts.filter((x) => x.id !== id);
+      saveInstalledUserscripts();
+      renderUserscriptManagerList();
+      updateLayoutState();
+      showToast(`🗑️ Script "${s.name}" dihapus.`);
+    });
+  }
+
+  // Bind Drag & Drop file .js untuk Empty State & Modal Dropzone
+  (function bindUserscriptDropzones() {
+    ['usEmptyDropCard', 'usModalDropzone'].forEach((domId) => {
+      const el = document.getElementById(domId);
+      if (!el) return;
+      el.addEventListener('dragover', (ev) => { ev.preventDefault(); el.classList.add('dragover'); });
+      el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+      el.addEventListener('drop', (ev) => {
+        ev.preventDefault();
+        el.classList.remove('dragover');
+        const file = ev.dataTransfer?.files?.[0];
+        if (file) loadUserscriptFileObject(file);
+      });
+    });
+  })();
 
   function toggleStealthKelolaLapakUnlock() {
     kelolaLapakUnlocked = !kelolaLapakUnlocked;
@@ -16354,10 +17124,15 @@
       hiddenFeatures.delete('KELOLA_SHOPEE');
       hiddenFeatures.delete('KELOLA_TTS');
       applyDashboardVisibility();
-      ensureKelolaLapakScript('SHOPEE', false);
-      ensureKelolaLapakScript('TTS', false);
-      showToast('🔓 Fitur Rahasia "Kelola Lapak Shopee" & "Kelola Lapak TTS" AKTIF!');
+      updateUserscriptCountersUi();
+      const cnt = installedUserscripts.filter((s) => s.enabled !== false).length;
+      showToast(cnt > 0
+        ? `🔓 Mode Rahasia AKTIF ("Kelola Lapak Shopee" & "Kelola Lapak TTS" • ${cnt} script JS siap)!`
+        : '🔓 Mode Rahasia AKTIF! Silakan upload & install file .js lewat installer Tampermonkey.'
+      );
+      if (isKelolaLapakTab(activeTab)) updateLayoutState();
     } else {
+      closeUserscriptManagerModal();
       Array.from(views.entries()).forEach(([key, rec]) => {
         if (key.endsWith(':KELOLA_SHOPEE') || key.endsWith(':KELOLA_TTS')) {
           clearTimeout(rec.watchdogTimer);
@@ -16370,7 +17145,7 @@
         m.kelolaShopeeState = 'idle';
         m.kelolaTtsState = 'idle';
       });
-      if (activeTab === 'KELOLA_SHOPEE' || activeTab === 'KELOLA_TTS') {
+      if (isKelolaLapakTab(activeTab)) {
         activeTab = getFirstVisibleMainTab();
       }
       applyDashboardVisibility();
@@ -16500,6 +17275,9 @@
 
     const fsBtn = document.getElementById('btnForceStopAi');
     if (fsBtn) fsBtn.style.display = isFeatureVisible('GEMINI') ? 'flex' : 'none';
+
+    const usBtn = document.getElementById('btnUserscriptMgr');
+    if (usBtn) usBtn.style.display = kelolaLapakUnlocked ? 'inline-flex' : 'none';
 
     const restoreBtn = document.getElementById('btnRestoreDashboard');
     if (restoreBtn) {
@@ -16856,49 +17634,10 @@
     const titleEl = document.getElementById('uxTitle');
     if (titleEl) titleEl.innerText = `${label} — Semua Lapak`;
 
-    const isKlShopee = tab === 'KELOLA_SHOPEE';
-    const isKlTts = tab === 'KELOLA_TTS';
     const subEl = document.getElementById('uxSubtitle');
-    if (subEl) {
-      subEl.innerHTML = (isKlShopee || isKlTts)
-        ? `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk masuk ke halaman kelola produk dengan script updater otomatis aktif.`
-        : `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk langsung masuk ke halaman asli Shopee / Tokopedia-TikTok cabang tersebut.`;
-    }
+    if (subEl) subEl.innerHTML = `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk langsung masuk ke halaman asli Shopee / Tokopedia-TikTok cabang tersebut.`;
 
-    const activeList = getActiveStores().filter((c) => {
-      if (isKlShopee) return !isTikTokStore(c);
-      if (isKlTts) return isTikTokStore(c);
-      return true;
-    });
-
-    const klBar = document.getElementById('uxKelolaScriptBar');
-    if (klBar) {
-      if (isKlShopee || isKlTts) {
-        const kind = isKlTts ? 'TTS' : 'SHOPEE';
-        const stScript = kelolaScriptRuntime[kind];
-        const verPillCls = stScript.status === 'loading' ? 'loading' : (stScript.status === 'error' ? 'err' : '');
-        const verTxt = stScript.status === 'loading'
-          ? 'Memuat Script...'
-          : (stScript.status === 'ready'
-              ? `Script ${stScript.version || 'OK'}`
-              : (stScript.status === 'error' ? 'Gagal Muat' : 'Siap Sync'));
-        klBar.classList.add('show');
-        klBar.innerHTML = `
-          <div class="kl-script-meta">
-            <span>🧩 <b>Auto-Inject ${esc(label)}</b></span>
-            <span class="kl-ver-pill ${verPillCls}">${esc(verTxt)}</span>
-            ${stScript.error ? `<span style="color:#fca5a5;">(${esc(stScript.error)})</span>` : ''}
-          </div>
-          <div class="kl-script-actions">
-            <button type="button" class="kl-bar-btn primary" onclick="syncKelolaLapakScriptNow('${kind}')">↻ Sync Script Terbaru</button>
-            <button type="button" class="kl-bar-btn" onclick="openKelolaScriptUrlModal()">⚙ Sumber Gist</button>
-          </div>
-        `;
-      } else {
-        klBar.classList.remove('show');
-        klBar.innerHTML = '';
-      }
-    }
+    const activeList = getActiveStores();
     let readyCount = 0;
     const loginStores = [];
     activeList.forEach((c) => {
@@ -16943,7 +17682,7 @@
       return `
         <div class="ex-card">
           <div class="ex-card-head">
-            <div class="ex-card-title">${logoHtml}<span>${esc(getStoreLabel(code))}</span></div>
+            <div class="ex-card-title">${logoHtml}<span>${esc(code)}</span></div>
             ${pill}
           </div>
           <div class="ex-card-foot">
@@ -17112,7 +17851,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.14', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.15', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -18781,7 +19520,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.14)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.15)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

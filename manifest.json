@@ -1,9 +1,9 @@
 {
-  "version": "2.10.14",
+  "version": "2.10.15",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "7feabb407fe07089a9d04f9ec88a8f0b4c63aca6e012b115202ef70206359e49",
-  "notes": "v2.10.14: Fitur rahasia 'Kelola Lapak Shopee' & 'Kelola Lapak TTS' yang tersedia di SEMUA LAPAK maupun masing-masing toko, hanya muncul saat menahan tombol Ctrl + Shift + K + P selama 3 detik (otomatis tersembunyi lagi saat restart / tahan 3 detik lagi). Dilengkapi auto-loader GitHub Gist Raw (shopee-updater.user.js & tiktok-updater.user.js) beserta cache lokal, auto-load @require, dan Tampermonkey GM_* polyfill termasuk GM_xmlhttpRequest anti-CORS via Electron.",
-  "releasedAt": "10 Des 2026 11:12 WIB",
+  "sha256": "0570a8fc6a51bb5b4ae31e47d509dc9a961611cc3076f30059446b0dbc0778ca",
+  "notes": "v2.10.15: Fitur rahasia tahan Ctrl+Shift+K+P (3 detik) kini hadir dengan Built-in JavaScript Installer ala Tampermonkey (mulai kosong dulu \u2014 upload/drag-drop file .js/.user.js, paste kode, atau tarik dari URL). Setelah diinstal, tab Kelola Lapak Shopee & Kelola Lapak TTS langsung menampilkan UI persis buatan Anda di halaman asli untuk masing-masing toko maupun SEMUA LAPAK, lengkap dengan pilihan multi-lapak target (Semua / 1 lapak / beberapa lapak) serta pencarian SKU lintas lapak terpilih.",
+  "releasedAt": "10 Des 2026 12:02 WIB",
   "installerUrl": ""
 }
