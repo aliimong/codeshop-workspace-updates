@@ -1,9 +1,9 @@
 {
-  "version": "3.1.1",
+  "version": "3.1.2",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9eee65a740a4087144340885faef5f0320b8ff61bb38459e8fd65180fe436456",
-  "notes": "v3.1.1 (Mode Lite Pro \u2014 Paket Lengkap Tahap 1 + Tahap 2 + Sort Chat Prioritas): (1) Urutan Chat fleksibel (\ud83d\udd52 Waktu Terbaru / \ud83c\udfea Per Toko) di Mode Lite & Mode Normal dengan Prioritas Mutlak #1 Belum Dibaca di paling atas + header grup sticky. (2) Mode Lite Detail Pesanan Pro: Copy Data Penjualan 1-klik (Shopee & TikTok/Tokopedia + proteksi validasi Campaign), cross-check Stock Accurate per gudang cabang, SLA/Instant countdown, catatan pembeli & edit catatan penjual, rincian keuangan & riwayat tracking. (3) Mode Lite Chat Pro: Panel Mini Pesanan Aktif Pembeli di samping chat, kirim gambar/foto (pilih file, Ctrl+V, drag & drop), Quick Reply / Template balasan cepat permanen ({buyer}, {toko}, {order_id}, {resi}). (4) Tab Retur / Batal lintas semua lapak dengan batas respon SLA, galeri foto bukti pembeli (Virtual Zoom), & tombol Chat Pembeli.",
-  "releasedAt": "10 Des 2026 20:42 WIB",
+  "sha256": "02077bd4020c64e271caa6d75f68a160a1cbb18f7e3d53340d5ad6a078d6ebca",
+  "notes": "v3.1.2 (Hotfix Kritis SyntaxError v3.1.1 + Mode Lite Pro Lengkap): Memperbaiki 2 regex alamat terpotong newline di normalizeShopeeFullOrderDetail & normalizeTikTokFullOrderDetail yang membuat skrip v3.1.1 gagal dijalankan. Seluruh fitur Tahap 1, Tahap 2, dan Sort Chat Prioritas Belum Dibaca kini aktif 100%.",
+  "releasedAt": "10 Des 2026 20:50 WIB",
   "installerUrl": ""
 }
