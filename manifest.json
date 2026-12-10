@@ -1,9 +1,9 @@
 {
-  "version": "2.10.16",
+  "version": "2.10.17",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "bf447556955b15747ae24b5390d411f4ca5408a607e3b4b491a0bb2f44cc2d33",
-  "notes": "v2.10.16: Menambahkan Mode Lite (Pure API \u2014 0 Webview) untuk hemat RAM & CPU secara drastis tanpa mengubah perilaku startup Mode Normal v2.10.15. Tekan Ctrl+Shift+L (terdeteksi juga dari dalam webview) untuk menghentikan & menutup 100% webview dan masuk ke Dashboard Mode Lite (UI All-in-One Updater Hijau Tokopedia & Oranye Shopee) dengan Pure API Shopee Webchat/Orders dan TikTok/Tokopedia REST + ByteDance IMCloud Binary Protobuf (Pure-JS Uint8Array). Tekan Ctrl+Shift+N atau klik 'Mode Normal' untuk kembali ke Mode Normal.",
-  "releasedAt": "10 Des 2026 15:10 WIB",
+  "sha256": "930c51dfc2a078ca61e1fe764779851c4ef8d31ce3cfd3abbda164a2f54cc7d8",
+  "notes": "v2.10.17: Penyempurnaan Mode Lite (Pure API): (1) Tema warna disamakan persis dengan Mode Normal (header putih, panel bersih, badge toko & logo platform). (2) Avatar foto profil pembeli kini tampil di daftar chat & header room. (3) Kartu produk menampilkan thumbnail, harga, dan tautan klik (Buka Produk / Seller Centre / Salin Link). (4) Bubble chat kini fit-content pas mengikuti isi pesan (tidak melar/kosong). (5) Live Sync cepat tiap 3 detik untuk room aktif & 5 detik untuk daftar chat + notifikasi suara. (6) Perbaikan total tab Pesanan Shopee & TikTok/Tokopedia (parsing data.list + ephemeral 1KB same-origin HttpOnly runner yang langsung tutup ke 0 webview).",
+  "releasedAt": "10 Des 2026 15:28 WIB",
   "installerUrl": ""
 }
