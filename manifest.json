@@ -1,9 +1,9 @@
 {
-  "version": "2.10.19",
+  "version": "2.10.21",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "d9d60eea01a4c3e36a3a6876a2856127b4d7601e8ca71dbc4458bf8f7ba86540",
-  "notes": "v2.10.19: Hotfix kritis Mode Lite: (1) Perbaikan kirim pesan Shopee (tambah x-csrftoken + Referer + auto-fallback ephemeral 1KB same-origin dengan HttpOnly cookie & auto-refresh JWT + status kirim inline + fix z-index toast & lightbox di atas Mode Lite). (2) Perbaikan total TikTok/Tokopedia IMCloud: koreksi bug nomor field Protobuf MessageBody (f=5 conversation_short_id bukan message_type yang sebelumnya memfilter 100% pesan!), ganti crawl 28-loop lambat dengan InitV2 (v2/message/get_by_user_init) & get_list_by_user untuk langsung ambil chat terbaru (<1 dtk), fallback auth HttpOnly otomatis, serta enrich nama/foto pembeli secara non-blocking di background.",
-  "releasedAt": "10 Des 2026 16:02 WIB",
+  "sha256": "56d46350bb4e74d31928bf7369e54dd7f2d7c9e7dddd25b363a77a5a0928679c",
+  "notes": "v2.10.21: Mode Lite Tahap 1 & 2 (Detail Pesanan Pro + Chat Pro + Tab Retur/Batal) + Sort Chat fleksibel (Urut: Terbaru / Urut: Per Toko) dengan prioritas mutlak chat Belum Dibaca selalu di paling atas (berlaku di Mode Lite & Mode Normal SEMUA LAPAK -> Chat, lengkap dengan header pemisah per toko saat sort Per Toko).",
+  "releasedAt": "10 Des 2026 20:25 WIB",
   "installerUrl": ""
 }
