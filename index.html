@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.12</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.13</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -621,6 +621,47 @@
   .st-ai-btn:hover { background: rgba(148,163,184,0.18); transform: scale(1.08); }
   .st-ai-btn svg { width: 16px; height: 16px; fill: #94a3b8; transition: fill 0.15s, filter 0.15s; }
   .st-ai-btn.on svg { fill: #06b6d4; filter: drop-shadow(0 0 4px rgba(6,182,212,0.75)); }
+  .st-ai-btn.standby svg { fill: #f59e0b; filter: drop-shadow(0 0 4px rgba(245,158,11,0.65)); }
+  .gm-sched-toolbar {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    padding: 7px 10px; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 11.6px; color: #334155;
+  }
+  .gm-sched-toolbar input[type="time"] {
+    border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 6px;
+    font-size: 11.6px; font-weight: 700; color: var(--text); background: #fff;
+  }
+  .gm-sched-list {
+    max-height: 250px; overflow-y: auto; border: 1px solid var(--border);
+    border-radius: 8px; background: #fff; display: flex; flex-direction: column;
+  }
+  .gm-sched-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 6.5px 10px; border-bottom: 1px solid #f1f5f9; font-size: 11.8px;
+  }
+  .gm-sched-row:last-child { border-bottom: none; }
+  .gm-sched-row:hover { background: #f8fafc; }
+  .gm-sched-store {
+    display: inline-flex; align-items: center; gap: 6px; min-width: 145px; font-weight: 700; color: var(--text);
+  }
+  .gm-sched-ctrl {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .gm-sched-ctrl input[type="time"] {
+    border: 1px solid #cbd5e1; border-radius: 5px; padding: 2.5px 6px;
+    font-size: 11.4px; font-weight: 700; color: var(--text); background: #fff;
+  }
+  .gm-sched-ctrl input[type="time"]:disabled {
+    opacity: 0.45; background: #f1f5f9; cursor: not-allowed;
+  }
+  .gm-sched-pill {
+    font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    white-space: nowrap; min-width: 78px; text-align: center;
+  }
+  .gm-sched-pill.active { background: #dcfce7; color: #15803d; }
+  .gm-sched-pill.standby { background: #fef3c7; color: #b45309; }
+  .gm-sched-pill.always { background: #e0f2fe; color: #0369a1; }
+  .gm-sched-pill.off { background: #f1f5f9; color: #64748b; }
   .st-gear {
     display: none; border: none; background: transparent; color: #94a3b8;
     font-size: 11.5px; cursor: pointer; padding: 0 2px;
@@ -2708,7 +2749,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.12</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.13</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3143,6 +3184,26 @@
 
           <div class="gm-card">
             <div class="gm-card-title">
+              <span>⏰ Jadwal Aktif AI Per Cabang (Jam Mulai – Jam Selesai)</span>
+              <span id="gmSchedSummaryBadge" class="gm-api-status">0 aktif • 0 standby</span>
+            </div>
+            <div class="gm-sched-toolbar">
+              <span style="font-weight:700;">Atur Massal:</span>
+              <input type="time" id="gmBulkSchedStart" value="17:00" title="Jam mulai aktif AI (bisa lintas malam, mis. 17:00 s/d 08:00)">
+              <span>s/d</span>
+              <input type="time" id="gmBulkSchedEnd" value="08:00" title="Jam selesai aktif AI">
+              <button type="button" class="gm-btn-primary" style="padding:4px 10px; font-size:11.4px;" onclick="applyBulkAiSchedule(true)">Terapkan ke Semua Cabang</button>
+              <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="applyBulkAiSchedule(false)">Matikan Jadwal (24 Jam)</button>
+              <input type="text" id="gmSchedFilterInput" class="gm-input" style="padding:4px 8px; width:145px; font-size:11.4px; margin-left:auto;" placeholder="Cari cabang..." oninput="renderGeminiScheduleTable()">
+            </div>
+            <div style="font-size:11.2px; color:#64748b; line-height:1.4;">
+              Setiap cabang lapak (Shopee &amp; Tokped/TT) dapat diatur jam aktif berbeda-beda. Mendukung jadwal siang (mis. <b>08:00–17:00</b>) maupun shift malam lintas hari (mis. <b>17:00–08:00</b>). Ikon bintang AI di sidebar menyala <b>biru</b> saat aktif dan <b>kuning</b> saat standby di luar jam jadwal.
+            </div>
+            <div id="gmScheduleList" class="gm-sched-list"></div>
+          </div>
+
+          <div class="gm-card">
+            <div class="gm-card-title">
               <span>📚 Database Spesifikasi Produk Lokal (Mini-RAG — Anti Halusinasi untuk Flash Lite)</span>
               <span id="gmCatalogStatusBadge" class="gm-api-status ok">198 produk siap (Built-in)</span>
             </div>
@@ -3473,7 +3534,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.12</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.13</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3484,7 +3545,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.12 → Terbaru: v2.10.12</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.13 → Terbaru: v2.10.13</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3585,7 +3646,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.12</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.13</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3823,6 +3884,7 @@
   let dashboardConfigPath = '';
   let storesConfigPath = '';
   let aiApiConfigPath = '';
+  let geminiStoreConfigPath = '';
   let productCatalogPath = '';
   let reportSyncConfigPath = '';
   let syncedTeamReportPath = '';
@@ -3850,6 +3912,7 @@
     dashboardConfigPath = nodePath.join(baseDataDir, 'dashboard_config.json');
     storesConfigPath = nodePath.join(baseDataDir, 'stores_config.json');
     aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
+    geminiStoreConfigPath = nodePath.join(baseDataDir, 'gemini_store_configs.json');
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
     reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
     syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
@@ -6757,9 +6820,11 @@
   function isUnifiedProductActive()  { return selectedStore === 'ALL' && activeTab === 'PRODUCT'; }
   function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING'); }
 
-  // Smart Auto-Expand: deteksi "Belum Dibalas (N)" > 0 yang terlipat (misal saat tampilan aktif di "Dibalas"), lalu otomatis buka agar langsung di-scan AI
-  async function ensureShopeeBelumDibalasExpanded(rec, force = false) {
+  // v2.10.13: Smart Auto-Expand HANYA jika tidak sedang dilihat manual & bukan di filter Dibalas (cegah bug auto-dropdown Dibalas/Sudah Dibalas)
+  async function ensureShopeeBelumDibalasExpanded(rec, force = false, store = '') {
     if (!rec || !rec.ready) return false;
+    if (unifiedChatFilter === 'REPLIED') return false;
+    if (store && selectedStore === store && activeTab === 'CHAT') return false;
     const now = Date.now();
     if (!force && rec._lastBelumDibalasCheck && (now - rec._lastBelumDibalasCheck < 2500)) return false;
     rec._lastBelumDibalasCheck = now;
@@ -7073,9 +7138,9 @@
           try { await wv.insertCSS(UNIFIED_INJECT_CSS); record.cssInjected = true; } catch (_) {}
         }
         applyUnifiedClassToWebview(record, isUnifiedChatActive());
-        if (platform === 'SHOPEE' && !onLogin) {
-          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 900);
-          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, true), 2400);
+        if (platform === 'SHOPEE' && !onLogin && !record._didInitialExpand && selectedStore === 'ALL' && unifiedChatFilter !== 'REPLIED') {
+          record._didInitialExpand = true;
+          setTimeout(() => ensureShopeeBelumDibalasExpanded(record, false, store), 1400);
         }
       } else if (platform === 'SHOPEE' && currentTab === 'MASS_SHIP' && !onLogin && !record.massShipAutoSwitched && url.includes('mass_shipment_tab=201')) {
         record.massShipAutoSwitched = true;
@@ -8933,10 +8998,53 @@
 
   function parseTimeRank(t) {
     const s = String(t || '').trim();
+    if (!s) return 0;
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    // 1. Format relatif (Tokped/TT): "Just now", "5m ago", "2h ago", "3d ago", "5 mnt lalu", "2 jam lalu"
+    if (/^(baru\s*saja|just\s*now|now|sekarang)$/i.test(s)) return 400000 + nowMin;
+    const relMin = s.match(/^(\d+)\s*(m|min|mnt|menit)\s*(ago|lalu)?$/i);
+    if (relMin) {
+      const mins = Math.max(0, nowMin - (parseInt(relMin[1], 10) || 0));
+      return 400000 + mins;
+    }
+    const relHr = s.match(/^(\d+)\s*(h|hr|jam)\s*(ago|lalu)?$/i);
+    if (relHr) {
+      const mins = nowMin - (parseInt(relHr[1], 10) || 0) * 60;
+      return 400000 + mins;
+    }
+    const relDay = s.match(/^(\d+)\s*(d|hari)\s*(ago|lalu)?$/i);
+    if (relDay) {
+      return Math.max(1, 300000 - (parseInt(relDay[1], 10) || 1) * 1440);
+    }
+
+    // 2. Format jam 12-jam AM/PM (mis. "09:15 AM", "5:42 PM")
+    const hmAmPm = s.match(/^(\d{1,2}):(\d{2})\s*([ap]m)$/i);
+    if (hmAmPm) {
+      let hh = parseInt(hmAmPm[1], 10) % 12;
+      if (hmAmPm[3].toLowerCase() === 'pm') hh += 12;
+      return 400000 + hh * 60 + parseInt(hmAmPm[2], 10);
+    }
+
+    // 3. Format jam 24-jam (mis. "14:25")
     const hm = s.match(/^(\d{1,2}):(\d{2})$/);
-    if (hm) return 300000 + parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
-    if (/kemarin|yesterday/i.test(s)) return 200000;
-    if (/senin|selasa|rabu|kamis|jumat|sabtu|minggu/i.test(s)) return 150000;
+    if (hm) return 400000 + parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
+
+    // 4. Hari ini / Kemarin / Hari dalam seminggu
+    if (/^(hari\s*ini|today)$/i.test(s)) return 400000;
+    if (/kemarin|yesterday/i.test(s)) return 300000;
+    if (/senin|selasa|rabu|kamis|jumat|sabtu|minggu|mon|tue|wed|thu|fri|sat|sun/i.test(s)) return 250000;
+
+    // 5. Format tanggal YYYY-MM-DD / DD/MM/YYYY / DD/MM
+    const ymd = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (ymd) return 100000 + (parseInt(ymd[1], 10) - 2020) * 10000 + parseInt(ymd[2], 10) * 100 + parseInt(ymd[3], 10);
+    const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    if (dmy) {
+      let yr = parseInt(dmy[3], 10);
+      if (yr < 100) yr += 2000;
+      return 100000 + (yr - 2020) * 10000 + parseInt(dmy[2], 10) * 100 + parseInt(dmy[1], 10);
+    }
     const dm = s.match(/^(\d{1,2})\/(\d{1,2})$/);
     if (dm) return 100000 + parseInt(dm[2], 10) * 100 + parseInt(dm[1], 10);
     return 0;
@@ -8971,7 +9079,13 @@
       });
     });
 
-    unreadItems.sort((a, b) => parseTimeRank(b.time) - parseTimeRank(a.time));
+    unreadItems.sort((a, b) => {
+      const ra = parseTimeRank(a.time);
+      const rb = parseTimeRank(b.time);
+      if (ra === 0 && rb > 0) return 1;
+      if (rb === 0 && ra > 0) return -1;
+      return ra - rb;
+    });
     const topUnread = unreadItems.slice(0, 8);
     const first = topUnread[0];
 
@@ -9095,10 +9209,19 @@
     if (q) merged = merged.filter((c) => `${c.store} ${c.buyerName} ${c.lastMsg} ${c.statusLabel || ''}`.toLowerCase().includes(q));
 
     merged.sort((a, b) => {
-      const ua = a.unreadNum > 0 ? 1 : 0;
-      const ub = b.unreadNum > 0 ? 1 : 0;
-      if (ub !== ua) return ub - ua;
-      return parseTimeRank(b.time) - parseTimeRank(a.time);
+      const pa = (a.unreadNum > 0 || a.isUnreplied) ? 1 : 0;
+      const pb = (b.unreadNum > 0 || b.isUnreplied) ? 1 : 0;
+      if (pb !== pa) return pb - pa;
+      const ra = parseTimeRank(a.time);
+      const rb = parseTimeRank(b.time);
+      // v2.10.13: Belum dibalas/belum dibaca -> urut TERLAMA di atas (tunggu paling lama dilayani duluan)
+      if (pa === 1) {
+        if (ra === 0 && rb > 0) return 1;
+        if (rb === 0 && ra > 0) return -1;
+        return ra - rb;
+      }
+      // Sudah dibaca / dibalas -> urut TERBARU di atas
+      return rb - ra;
     });
 
     const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedActiveChat, merged });
@@ -9235,17 +9358,22 @@
       const tooltip = `${dispCode} • ${platName} (${stLabel})`;
       const chatTip = `${m.unreadChatCount || 0} chat belum dibaca (${m.unreadMsgCount || 0} pesan)`;
       const targetInfo = (aiApiConfig.targetUsernames || '').trim() ? `Khusus: ${aiApiConfig.targetUsernames.trim()}` : 'Semua Belum Dibalas';
+      const aiInSched = aiCfg.enabled ? isStoreWithinAiSchedule(code) : false;
+      const aiStandby = Boolean(storeOn && aiCfg.enabled && aiCfg.scheduleEnabled && !aiInSched);
+      const schedTxt = aiCfg.scheduleEnabled ? ` • Jadwal ${aiCfg.startTime}–${aiCfg.endTime}` : ' • 24 Jam';
       const aiTip = !storeOn
         ? `Toko ${storeLabel} sedang Inaktif`
         : (aiCfg.enabled
-            ? `AI Gemini AKTIF untuk ${storeLabel} (${targetInfo}) — Klik untuk matikan`
+            ? (aiStandby
+                ? `AI Gemini STANDBY untuk ${storeLabel} (Di luar jadwal ${aiCfg.startTime}–${aiCfg.endTime}) — Klik untuk matikan`
+                : `AI Gemini AKTIF untuk ${storeLabel} (${targetInfo}${schedTxt}) — Klik untuk matikan`)
             : `AI Gemini NONAKTIF untuk ${storeLabel} — Klik untuk aktifkan`);
       const powerTip = storeOn ? `${storeLabel} (${platName}) AKTIF — Klik untuk nonaktifkan` : `${storeLabel} (${platName}) INAKTIF — Klik untuk aktifkan`;
 
       return `
         <div class="store-item ${isAct ? 'active' : ''} ${storeOn ? '' : 'inactive'}" title="${esc(tooltip)}" onclick="selectStore('${code}')">
           <div class="st-left">
-            ${showAi ? `<button class="st-ai-btn ${storeOn && aiCfg.enabled ? 'on' : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>` : ''}
+            ${showAi ? `<button class="st-ai-btn ${storeOn && aiCfg.enabled ? (aiStandby ? 'standby' : 'on') : ''}" title="${esc(aiTip)}" onclick="toggleStoreGemini(event, '${code}')">${GEMINI_STAR_SVG}</button>` : ''}
             <button type="button" class="st-power-switch ${storeOn ? 'on' : ''}" title="${esc(powerTip)}" onclick="toggleStoreActive(event, '${code}')"></button>
             <span class="st-dot-single ${st}"></span>
             <img class="st-plat-icon" src="${platLogo}" alt="${esc(platName)}" title="${esc(platName)}">
@@ -9493,10 +9621,6 @@
 
     if (tab === 'CHAT') {
       applyUnifiedClassToWebview(rec, isUnifiedChatActive());
-      if (!onLogin && unifiedChatFilter !== 'REPLIED') {
-        const didExpand = await ensureShopeeBelumDibalasExpanded(rec, false);
-        if (didExpand) await sleepMs(450);
-      }
     }
     if (onLogin) return false;
 
@@ -9933,7 +10057,6 @@
           m.products = pdata.products || [];
         }
       } else if (tab === 'CHAT') {
-        await ensureShopeeBelumDibalasExpanded(rec, false);
         const res = await rec.webview.executeJavaScript(`(() => {
           const listWrap = document.querySelector('[data-cy="webchat-conversation-list"], [data-cy="webchat-conversation-list-wrapper"]');
           const hasSpinner = Boolean(listWrap && listWrap.querySelector('[class*="loading" i], [class*="spinner" i], [class*="skeleton" i]'));
@@ -9943,6 +10066,18 @@
           const listText = (listWrap?.innerText || '').trim();
           const hasEmptyNotice = /(belum\\s+ada\\s+(chat|percakapan|obrolan)|tidak\\s+ada\\s+(chat|percakapan)|no\\s+conversations?)/i.test(listText);
           const domVerified = Boolean(listWrap && !hasSpinner && (cells.length > 0 || hasEmptyNotice));
+
+          const isRedDotEl = (el) => {
+            if (!el) return false;
+            const r = el.getBoundingClientRect();
+            if (r.width < 5 || r.width > 18 || r.height < 5 || r.height > 18) return false;
+            const st = window.getComputedStyle(el);
+            const bg = String(st.backgroundColor || '');
+            const m = bg.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+            if (!m) return false;
+            const rr = parseInt(m[1], 10), gg = parseInt(m[2], 10), bb = parseInt(m[3], 10);
+            return rr >= 195 && gg <= 105 && bb <= 95;
+          };
 
           cells.sort((a, b) => (parseFloat(a.parentElement?.style?.top || '0') || 0) - (parseFloat(b.parentElement?.style?.top || '0') || 0));
           const seen = new Set();
@@ -9964,6 +10099,15 @@
               unreadNum = parseInt(uTxt, 10) || 1;
               unreadText = uTxt;
               unreadTotal += unreadNum;
+            } else {
+              // v2.10.13: Deteksi bulat merah TANPA angka (hasil "Tandai Belum Dibaca")
+              const dotScope = sib ? [sib, ...Array.from(sib.querySelectorAll('span, div'))] : [];
+              const hasRedDot = dotScope.some((node) => !(node.textContent || '').trim() && isRedDotEl(node));
+              if (hasRedDot) {
+                unreadNum = 1;
+                unreadText = '•';
+                unreadTotal += 1;
+              }
             }
             chats.push({ buyerName, avatar, lastMsg, time, unreadNum, unreadText });
           });
@@ -9989,12 +10133,12 @@
   async function pollAllWebviews() {
     if (window._stRunningGuard) return;
     pollTick++;
-    // Saat user sedang aktif di tab AI Gemini, kurangi frekuensi polling Shopee (tiap 3 siklus) agar ketikan & streaming Gemini mulus
-    if (activeTab === 'GEMINI' && (pollTick % 3 !== 0)) return;
+    // v2.10.13: Polling CHAT tetap berjalan penuh setiap 4,5 dtk meski sedang di tab AI Gemini (hanya tab non-CHAT yang dihemat)
     let anyHistChanged = false;
     for (const [key, rec] of views.entries()) {
       const tab = key.split(':')[1];
       if (!isFeatureVisible(tab)) continue;
+      if (activeTab === 'GEMINI' && tab !== 'CHAT' && (pollTick % 3 !== 0)) continue;
       if (tab !== 'CHAT' && activeTab !== tab && (pollTick % 2 !== 0)) continue;
       const changed = await pollSingleWebview(key, rec);
       if (changed) anyHistChanged = true;
@@ -10910,6 +11054,10 @@
   };
 
   let geminiConfigs = (() => {
+    const fromDisk = loadJsonSafe(geminiStoreConfigPath, null);
+    if (fromDisk && typeof fromDisk === 'object') {
+      return { ...DEFAULT_GEMINI_CFG, ...fromDisk };
+    }
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_GEMINI_CFG_KEY) || 'null');
       return saved && typeof saved === 'object' ? { ...DEFAULT_GEMINI_CFG, ...saved } : { ...DEFAULT_GEMINI_CFG };
@@ -11323,15 +11471,173 @@
   }
 
   function saveGeminiConfigs() {
-    localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(geminiConfigs));
+    try { localStorage.setItem(STORAGE_GEMINI_CFG_KEY, JSON.stringify(geminiConfigs)); } catch (_) {}
+    if (nodeFs && geminiStoreConfigPath) {
+      try { nodeFs.writeFileSync(geminiStoreConfigPath, JSON.stringify(geminiConfigs, null, 2), 'utf8'); } catch (_) {}
+    }
   }
 
   function getGeminiStoreCfg(code) {
     if (!geminiConfigs[code]) {
-      geminiConfigs[code] = { enabled: false, whitelist: '*' };
+      geminiConfigs[code] = { enabled: false, whitelist: '*', scheduleEnabled: false, startTime: '17:00', endTime: '08:00' };
     }
-    if (!geminiConfigs[code].whitelist) geminiConfigs[code].whitelist = '*';
-    return geminiConfigs[code];
+    const c = geminiConfigs[code];
+    if (!c.whitelist) c.whitelist = '*';
+    if (typeof c.scheduleEnabled !== 'boolean') c.scheduleEnabled = false;
+    if (!/^\d{2}:\d{2}$/.test(String(c.startTime || ''))) c.startTime = '17:00';
+    if (!/^\d{2}:\d{2}$/.test(String(c.endTime || ''))) c.endTime = '08:00';
+    return c;
+  }
+
+  function parseHmToMinutes(hmStr, fallbackMin = 0) {
+    const m = String(hmStr || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return fallbackMin;
+    return (parseInt(m[1], 10) % 24) * 60 + (parseInt(m[2], 10) % 60);
+  }
+
+  function isStoreWithinAiSchedule(code, nowDate = new Date()) {
+    const cfg = getGeminiStoreCfg(code);
+    if (!cfg.scheduleEnabled) return true;
+    const startMin = parseHmToMinutes(cfg.startTime, 17 * 60);
+    const endMin = parseHmToMinutes(cfg.endTime, 8 * 60);
+    if (startMin === endMin) return true;
+    const curMin = nowDate.getHours() * 60 + nowDate.getMinutes();
+    if (startMin < endMin) return curMin >= startMin && curMin < endMin;
+    // Lintas tengah malam (contoh 17:00 s/d 08:00)
+    return curMin >= startMin || curMin < endMin;
+  }
+
+  function renderGeminiScheduleTable() {
+    const box = document.getElementById('gmScheduleList');
+    const sumEl = document.getElementById('gmSchedSummaryBadge');
+    if (!box) return;
+    const q = String(document.getElementById('gmSchedFilterInput')?.value || '').trim().toLowerCase();
+    const now = new Date();
+    let activeNowCount = 0;
+    let standbyCount = 0;
+
+    stores.forEach((c) => {
+      const cfg = getGeminiStoreCfg(c);
+      if (isStoreActive(c) && cfg.enabled) {
+        if (isStoreWithinAiSchedule(c, now)) activeNowCount++;
+        else standbyCount++;
+      }
+    });
+
+    if (sumEl) {
+      sumEl.className = `gm-api-status ${activeNowCount > 0 ? 'ok' : ''}`;
+      sumEl.innerText = `${activeNowCount} aktif • ${standbyCount} standby`;
+    }
+
+    const list = stores.filter((c) => {
+      if (!q) return true;
+      return `${c} ${getStoreLabel(c)} ${getStorePlatformName(c)}`.toLowerCase().includes(q);
+    });
+
+    if (list.length === 0) {
+      box.innerHTML = `<div style="padding:14px; text-align:center; color:#94a3b8; font-size:11.6px;">Tidak ada cabang yang cocok.</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map((code) => {
+      const cfg = getGeminiStoreCfg(code);
+      const storeOn = isStoreActive(code);
+      const inSched = isStoreWithinAiSchedule(code, now);
+      let pillCls = 'off', pillTxt = 'AI OFF';
+      if (!storeOn) {
+        pillCls = 'off'; pillTxt = 'Lapak OFF';
+      } else if (cfg.enabled) {
+        if (!cfg.scheduleEnabled) { pillCls = 'always'; pillTxt = '24 Jam ON'; }
+        else if (inSched) { pillCls = 'active'; pillTxt = '🟢 Aktif'; }
+        else { pillCls = 'standby'; pillTxt = '🌙 Standby'; }
+      }
+      const safeCode = esc(code);
+      return `
+        <div class="gm-sched-row">
+          <div class="gm-sched-store">
+            <img class="st-plat-icon" style="width:15px;height:15px;" src="${getPlatformLogo(code)}" alt="">
+            <span>${esc(getStoreLabel(code))}</span>
+          </div>
+          <div class="gm-sched-ctrl">
+            <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-weight:700; color:#0f172a;">
+              <input type="checkbox" ${cfg.enabled ? 'checked' : ''} ${storeOn ? '' : 'disabled'} onchange="onStoreAiEnabledFromSchedule('${safeCode}', this.checked)">
+              <span>AI</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; color:#475569; margin-left:4px;">
+              <input type="checkbox" ${cfg.scheduleEnabled ? 'checked' : ''} onchange="onStoreScheduleToggle('${safeCode}', this.checked)">
+              <span>Jadwal</span>
+            </label>
+            <input type="time" value="${esc(cfg.startTime)}" ${cfg.scheduleEnabled ? '' : 'disabled'} onchange="onStoreScheduleTimeChange('${safeCode}', 'startTime', this.value)">
+            <span>–</span>
+            <input type="time" value="${esc(cfg.endTime)}" ${cfg.scheduleEnabled ? '' : 'disabled'} onchange="onStoreScheduleTimeChange('${safeCode}', 'endTime', this.value)">
+            <span class="gm-sched-pill ${pillCls}">${pillTxt}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function onStoreAiEnabledFromSchedule(code, enabled) {
+    if (!isStoreActive(code)) {
+      showToast(`Aktifkan dulu toko ${getStoreLabel(code)} di sidebar.`);
+      renderGeminiScheduleTable();
+      return;
+    }
+    const cfg = getGeminiStoreCfg(code);
+    if (enabled && !String(aiApiConfig.apiKey || '').trim()) {
+      showToast('Isi API Key Google AI Studio terlebih dahulu!');
+      renderGeminiScheduleTable();
+      return;
+    }
+    cfg.enabled = Boolean(enabled);
+    if (cfg.enabled) createWebview(code, 'CHAT');
+    saveGeminiConfigs();
+    renderGeminiScheduleTable();
+    renderSidebar();
+    updateGeminiBadge();
+  }
+
+  function onStoreScheduleToggle(code, schedEnabled) {
+    const cfg = getGeminiStoreCfg(code);
+    cfg.scheduleEnabled = Boolean(schedEnabled);
+    saveGeminiConfigs();
+    renderGeminiScheduleTable();
+    renderSidebar();
+    updateGeminiBadge();
+  }
+
+  function onStoreScheduleTimeChange(code, field, val) {
+    if (!/^\d{2}:\d{2}$/.test(String(val || ''))) return;
+    const cfg = getGeminiStoreCfg(code);
+    cfg[field] = val;
+    saveGeminiConfigs();
+    renderGeminiScheduleTable();
+    renderSidebar();
+    updateGeminiBadge();
+  }
+
+  function applyBulkAiSchedule(enableSchedule) {
+    const sVal = document.getElementById('gmBulkSchedStart')?.value || '17:00';
+    const eVal = document.getElementById('gmBulkSchedEnd')?.value || '08:00';
+    stores.forEach((code) => {
+      const cfg = getGeminiStoreCfg(code);
+      cfg.scheduleEnabled = Boolean(enableSchedule);
+      if (enableSchedule) {
+        cfg.startTime = sVal;
+        cfg.endTime = eVal;
+      }
+    });
+    saveGeminiConfigs();
+    renderGeminiScheduleTable();
+    renderSidebar();
+    updateGeminiBadge();
+    addAiLog(
+      enableSchedule
+        ? `⏰ Jadwal AI ${sVal}–${eVal} diterapkan ke semua ${stores.length} cabang.`
+        : `⏰ Jadwal AI dimatikan untuk semua cabang (kembali 24 jam selama AI ON).`,
+      'ok'
+    );
+    showToast(enableSchedule ? `Jadwal AI ${sVal}–${eVal} diterapkan ke semua cabang!` : 'Semua jadwal AI dimatikan (24 jam).');
   }
 
   function setAllStoresGemini(enable) {
@@ -11438,10 +11744,12 @@
       badge.innerText = 'JEDA';
       return;
     }
-    const activeCount = stores.filter((c) => getGeminiStoreCfg(c).enabled).length;
+    const enabledStores = stores.filter((c) => isStoreActive(c) && getGeminiStoreCfg(c).enabled);
+    const activeCount = enabledStores.length;
+    const activeNowCount = enabledStores.filter((c) => isStoreWithinAiSchedule(c)).length;
     if (activeCount > 0) {
       badge.style.display = 'inline-block';
-      badge.innerText = `${activeCount} ON`;
+      badge.innerText = activeNowCount < activeCount ? `${activeNowCount}/${activeCount} ON` : `${activeCount} ON`;
     } else if (aiEscalations.length > 0) {
       badge.style.display = 'inline-block';
       badge.innerText = `${aiEscalations.length} !`;
@@ -11503,6 +11811,7 @@
     if (ri) ri.value = aiApiConfig.readyItems || '';
     updateSystemPromptCounter();
     updateReadyItemsCounter();
+    renderGeminiScheduleTable();
 
     if (stBadge) {
       const hasKey = Boolean(String(aiApiConfig.apiKey || '').trim());
@@ -11549,6 +11858,7 @@
     }
     saveGeminiConfigs();
     renderSidebar();
+    if (activeTab === 'GEMINI') renderGeminiScheduleTable();
     if (activeTab === 'GEMINI' && gmSelectedStore === code) openGeminiPanelForStore(code);
   }
 
@@ -12132,6 +12442,7 @@
     if (!s) return true;
     // v2.9.19: [Gambar]/[Foto]/[Image] TIDAK lagi di-skip karena AI sudah mendukung Vision (analisis gambar)
     if (/^\[(video|stiker|sticker|suara|audio|voucher)\]$/i.test(s)) return true;
+    if (/^(\[)?(order\s+confirmation|konfirmasi\s+pesanan)(\])?$/i.test(s)) return true;
     if (/(the chat has been assigned to|obrolan telah dialihkan kepada|waktu obrolan habis|chat ended|session ended|conversation has ended|chat expired|has joined the chat|bergabung dalam obrolan|^.+\s+memulai obrolan)/i.test(s)) return true;
     return false;
   }
@@ -12222,23 +12533,25 @@
 
   // v2.9.10: Refresh webchat setelah AI selesai membaca / SKIP / membalas agar chatroom tertutup,
   // badge merah / status "Belum Dibaca" sinkron sempurna, dan chat susulan tetap terbaca!
-  async function refreshChatWebviewAfterAiAction(store, chatRec, waitBeforeReloadMs = 1400) {
+  async function refreshChatWebviewAfterAiAction(store, chatRec, waitBeforeReloadMs = 900) {
     if (!chatRec || !chatRec.webview) return;
-    await sleepMs(waitBeforeReloadMs);
+    await sleepMs(Math.min(waitBeforeReloadMs, 1000));
     if (unifiedActiveChat && unifiedActiveChat.store === store) {
       unifiedActiveChat = null;
       if (isUnifiedChatActive()) updateLayoutState();
     }
+    // Jika admin sedang membuka cabang ini secara manual, cukup poll ringan tanpa mengganggu layar dengan reload paksa
+    if (selectedStore === store && activeTab === 'CHAT') {
+      await pollSingleWebview(`${store}:CHAT`, chatRec);
+      renderSidebar();
+      return;
+    }
     chatRec.ready = false;
     try { chatRec.webview.reload(); } catch (_) {}
 
-    const reloadDeadline = Date.now() + 14000;
-    while (!chatRec.ready && Date.now() < reloadDeadline) await sleepMs(400);
-    await sleepMs(1200);
-    if (!isTikTokStore(store)) {
-      await ensureShopeeBelumDibalasExpanded(chatRec, true);
-      await sleepMs(900);
-    }
+    const reloadDeadline = Date.now() + 6000;
+    while (!chatRec.ready && Date.now() < reloadDeadline) await sleepMs(350);
+    await sleepMs(800);
     await pollSingleWebview(`${store}:CHAT`, chatRec);
     renderSidebar();
     if (isUnifiedChatActive()) renderUnifiedChatList(true);
@@ -12247,7 +12560,48 @@
   // v2.9.10: Tandai chat Shopee sebagai "Belum Dibaca" (bulat merah TANPA angka) via dropdown (v) pada cell chat
   // Multi-layer: unhide cs-unified-mode sementara + React Fiber hover + Native Electron mouseMove + matcher class obfuscated + native click fallback
   async function markShopeeChatAsUnread(chatRec, buyerName, store) {
-    if (!chatRec || !chatRec.ready || isTikTokStore(store)) return false;
+    if (!chatRec || !chatRec.ready) return false;
+    // v2.10.13: Coba tandai Belum Dibaca pada Tokopedia/TikTok via menu konteks / tombol titik tiga pada card pembeli
+    if (isTikTokStore(store)) {
+      const safeTtBuyer = JSON.stringify(String(buyerName || '').trim().toLowerCase());
+      try {
+        const ttMarked = await chatRec.webview.executeJavaScript(`(async () => {
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const target = String(${safeTtBuyer});
+          const cards = Array.from(document.querySelectorAll('[data-testid="chat.chatroom.conversation_card"]'));
+          const card = cards.find((c) => {
+            const un = (c.querySelector('[data-testid="chat.chatroom.conversation_card_username"]')?.textContent || '').trim().toLowerCase();
+            return un && (un === target || un.includes(target));
+          });
+          if (!card) return false;
+          const r = card.getBoundingClientRect();
+          card.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + 20, clientY: r.top + 20, button: 2 }));
+          await sleep(220);
+          const UNREAD_RE = /(mark\\s+as\\s+unread|tandai\\s+belum\\s+dibaca|belum\\s+dibaca)/i;
+          const findMenu = () => Array.from(document.querySelectorAll('div, span, li, button'))
+            .find((el) => el.children.length <= 2 && el.offsetWidth > 0 && UNREAD_RE.test((el.textContent || '').trim()));
+          let item = findMenu();
+          if (!item) {
+            card.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+            card.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+            await sleep(180);
+            const moreBtn = card.querySelector('button, [role="button"], svg[class*="more" i], [class*="more" i]');
+            if (moreBtn) {
+              (moreBtn.closest('button') || moreBtn).click();
+              await sleep(220);
+              item = findMenu();
+            }
+          }
+          if (item) { item.click(); await sleep(180); return true; }
+          return false;
+        })()`, false);
+        if (ttMarked) {
+          addAiLog(`🔴 [${getStoreLabel(store)}] ${buyerName} ditandai "Belum Dibaca" (Tokped/TT).`, 'ok');
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
     const safeBuyer = JSON.stringify(buyerName);
     const isLayerVisible = Boolean(chatRec.layer && chatRec.layer.classList.contains('active'));
 
@@ -12726,8 +13080,13 @@
           return false;
         })()`, false);
 
-    if (!clicked) {
-      addAiLog(`[${store}] Buyer ${buyerName} sudah bergeser dari daftar chat.`, 'warn');
+    let finalClicked = Boolean(clicked);
+    if (!finalClicked) {
+      addAiLog(`[${store}] Buyer ${buyerName} bergeser dari daftar atas — mencoba auto-search otomatis...`, 'info');
+      finalClicked = await selectBuyerInWebviewWithAutoSearch(chatRec.webview, store, buyerName, true);
+    }
+    if (!finalClicked) {
+      addAiLog(`[${store}] Buyer ${buyerName} tidak ditemukan meski sudah auto-search.`, 'warn');
       return;
     }
 
@@ -13163,8 +13522,11 @@
         aiReply: '',
         summary: `Pembeli mengirim pesan non-teks (stiker/video/audio). Dilewati AI & ditandai Belum Dibaca.`
       });
-      addAiLog(`[${store}] Pesan terakhir ${buyerName} non-teks, ditandai Belum Dibaca & refresh.`, 'warn');
-      await refreshChatWebviewAfterAiAction(store, chatRec, 1200);
+      aiEscalations.unshift({ store, buyerName, lastMsg: `[NON-TEKS] ${buyerObj.lastMsg || '[Media / Stiker / Video]'}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+      renderAiSidePanel();
+      updateGeminiBadge();
+      addAiLog(`[${store}] Pesan terakhir ${buyerName} non-teks, ditandai Belum Dibaca & masuk Perlu Admin.`, 'warn');
+      await refreshChatWebviewAfterAiAction(store, chatRec, 900);
       return;
     }
 
@@ -13252,11 +13614,14 @@
       stockCtx
     ].filter(Boolean).join('\n');
 
-    if (isAborted()) return;
+    if (isAborted()) {
+      addAiLog(`⏹ Proses AI untuk ${tagLabel} dihentikan sebelum panggil API.`, 'warn');
+      await markShopeeChatAsUnread(chatRec, buyerName, store);
+      return;
+    }
 
     // TAHAP 3: TEMBAK DIRECT GEMINI API (TEXT + VISION)
     addAiLog(`Mengirim ${lastTextParts.length} pesan${buyerImages.length ? ` + ${buyerImages.length} foto` : ''} ${tagLabel} ke Gemini API...`, 'info');
-    lastAiReplyAt = Date.now();
     let apiRes;
     try {
       const t0 = Date.now();
@@ -13357,8 +13722,11 @@
         aiReply: '',
         summary: 'Dibatalkan Guard Anti-JSON: Respon AI masih berbentuk JSON mentah, tidak dikirim ke pembeli.'
       });
-      addAiLog(`🛑 Guard Anti-JSON menahan pengiriman mentah ke ${tagLabel} — ditandai Belum Dibaca.`, 'err');
-      await refreshChatWebviewAfterAiAction(store, chatRec, 1100);
+      aiEscalations.unshift({ store, buyerName, lastMsg: `[GUARD ANTI-JSON] ${lastTextParts.join(' ').slice(0, 120)}`, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) });
+      renderAiSidePanel();
+      updateGeminiBadge();
+      addAiLog(`🛑 Guard Anti-JSON menahan pengiriman mentah ke ${tagLabel} — ditandai Belum Dibaca & masuk Perlu Admin.`, 'err');
+      await refreshChatWebviewAfterAiAction(store, chatRec, 900);
       return;
     }
 
@@ -13463,6 +13831,7 @@
     ]);
 
     if (sentShopee && sentShopee.ok) {
+      lastAiReplyAt = Date.now();
       aiProcessedSig[processedKey] = sig;
       const reportType = recordAiDailyReportEntry({
         store,
@@ -13540,9 +13909,15 @@
       if (sinceLast < cooldownMs) return;
     }
 
-    const activeStores = stores.filter((c) => getGeminiStoreCfg(c).enabled);
-    if (manualTrigger && activeStores.length === 0) {
+    const nowDate = new Date();
+    const enabledStores = stores.filter((c) => isStoreActive(c) && getGeminiStoreCfg(c).enabled);
+    const activeStores = enabledStores.filter((c) => isStoreWithinAiSchedule(c, nowDate));
+    if (manualTrigger && enabledStores.length === 0) {
       showToast('Belum ada lapak yang mengaktifkan AI Gemini.');
+      return;
+    }
+    if (manualTrigger && activeStores.length === 0) {
+      showToast(`Semua ${enabledStores.length} lapak AI saat ini sedang STANDBY (di luar jam jadwal).`);
       return;
     }
 
@@ -13561,7 +13936,8 @@
       if (m.chatState !== 'loaded') continue;
 
       const candidates = (m.chats || []).filter((c) => {
-        if (!(c.unreadNum > 0)) return false;
+        const hasPendingSignal = (c.unreadNum > 0) || (isTikTokStore(store) && Boolean(c.isUnreplied));
+        if (!hasPendingSignal) return false;
         const allowed = allowAll || wl.includes(c.buyerName.toLowerCase());
         if (!allowed) return false;
         if (isNonTextPreview(c.lastMsg)) return false;
@@ -13570,6 +13946,13 @@
         const sig = `${c.buyerName}|${c.unreadNum}|${c.lastMsg}|${c.time}`;
         if (aiProcessedSig[kCand] === sig) return false;
         return true;
+      }).sort((a, b) => {
+        // Prioritaskan chat yang menunggu paling lama terlebih dahulu
+        const ra = parseTimeRank(a.time);
+        const rb = parseTimeRank(b.time);
+        if (ra === 0 && rb > 0) return 1;
+        if (rb === 0 && ra > 0) return -1;
+        return ra - rb;
       });
 
       const activeKeys = new Set();
@@ -14827,6 +15210,10 @@
   }
 
   function checkDaily0745Schedule() {
+    // Sinkronkan status jadwal AI per cabang di sidebar & panel AI Gemini tiap 30 detik
+    renderSidebar();
+    updateGeminiBadge();
+    if (activeTab === 'GEMINI') renderGeminiScheduleTable();
     if (!isFeatureVisible('REPORT')) return;
     const now = new Date();
     const todayKey = getLocalDateKey(now);
@@ -16089,7 +16476,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.12', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.13', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -17698,7 +18085,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.12)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.13)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===

@@ -1,9 +1,9 @@
 {
-  "version": "2.10.12",
+  "version": "2.10.13",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "debb963dead2a39568d4de1bfb1f6848c11898748042fc8937c7d3b76dfa5e72",
-  "notes": "v2.10.12 (Hotfix Anti-Macet): Hapus simulasi mengetik 40 WPM & typingHeartbeatTimer yang sebelumnya menipu Watchdog saat webview TikTok menggantung, kembalikan kirim balasan instan dengan timeout keras 15 detik, tampilkan isi teks balasan AI langsung di Log Aktivitas AI, serta perbaiki Watchdog Anti-Stuck berbasis hard-deadline 75 detik + auto-reload webchat + 3-strike escape agar 1 chat macet tidak pernah menyandera 25 lapak lain semalaman.",
-  "releasedAt": "08 Des 2026 17:45 WIB",
+  "sha256": "47feb7f2e4a947fabfe45feeb7393606dbd09d01c28539f667a81a746f18b607",
+  "notes": "v2.10.13: Fix bug Shopee bagian Dibalas/Sudah Dibalas auto-dropdown saat buka chat, Sorting SEMUA LAPAK -> Chat (Belum Dibalas/Belum Dibaca urut waktu TERLAMA di atas; Sudah Dibaca urut waktu TERBARU di atas + dukungan format waktu Tokped/TT), Jadwal Aktif AI per cabang lapak (jam mulai-selesai berbeda tiap cabang, mendukung shift lintas tengah malam + indikator bintang kuning Standby di sidebar), serta perbaikan 8 hambatan AI (deteksi titik merah tanpa angka Shopee, deteksi isUnreplied Tokped/TT, mark-unread Tokped/TT, skip luar Order confirmation, auto-search fallback saat pembeli bergeser, lastAiReplyAt hanya diset saat terkirim, polling CHAT tetap penuh di tab AI Gemini, dan refresh pasca-kirim lebih cepat).",
+  "releasedAt": "10 Des 2026 10:55 WIB",
   "installerUrl": ""
 }
