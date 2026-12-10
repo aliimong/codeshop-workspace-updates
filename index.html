@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.15</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.16</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2829,6 +2829,166 @@
     background: rgba(15, 23, 42, 0.85); flex-shrink: 0;
   }
 
+  /* === STYLE MODE LITE v2.10.16 (All-in-One Updater Theme: Hijau Tokopedia & Oranye Shopee) === */
+  #lite-mode-root {
+    --lm-primary: #388e3c;
+    --lm-primary-dark: #2e7d32;
+    --lm-soft-bg: #f0fdf4;
+    --lm-soft-border: #bbf7d0;
+    --lm-accent-text: #166534;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+    flex-direction: column;
+    background: #f6f7f9;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    user-select: text;
+  }
+  #lite-mode-root.active { display: flex; }
+  #lite-mode-root.theme-shopee {
+    --lm-primary: #ee4d2d;
+    --lm-primary-dark: #d73211;
+    --lm-soft-bg: #fff5f2;
+    --lm-soft-border: #fed7aa;
+    --lm-accent-text: #c2410c;
+  }
+  .lm-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; background: var(--lm-primary); color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.12); flex-shrink: 0; gap: 10px;
+    user-select: none;
+  }
+  .lm-header-left, .lm-header-right, .lm-pill-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lm-title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .lm-header-btn {
+    border: none; background: rgba(255,255,255,.22); color: #fff;
+    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .lm-header-btn:hover { background: rgba(255,255,255,.34); }
+  .lm-header-btn.active { background: #fff; color: var(--lm-primary-dark); }
+  .lm-ram-pill {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    background: rgba(0,0,0,.22); color: #fff; white-space: nowrap;
+  }
+  .lm-body {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: 45% 55%;
+    gap: 12px; padding: 12px; overflow: hidden;
+  }
+  .lm-body.list-hidden { grid-template-columns: 1fr; }
+  .lm-body.list-hidden .lm-left { display: none; }
+  .lm-panel {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .lm-left-top {
+    padding: 12px; background: var(--lm-soft-bg); border-bottom: 1px solid #e5e7eb;
+    display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  }
+  .lm-search-row { display: flex; gap: 8px; }
+  .lm-input {
+    flex: 1; border: 1px solid #d1d5db; border-radius: 6px; padding: 7px 10px;
+    font-size: 12.5px; background: #fff; color: #111827; outline: none;
+  }
+  .lm-input:focus { border-color: var(--lm-primary); }
+  .lm-btn-primary {
+    border: none; background: var(--lm-primary); color: #fff;
+    padding: 7px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .lm-btn-primary:hover { background: var(--lm-primary-dark); }
+  .lm-btn-primary:disabled { opacity: 0.6; cursor: wait; }
+  .lm-btn-secondary {
+    border: 1px solid #d1d5db; background: #fff; color: #374151;
+    padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .lm-btn-secondary:hover { background: #f8fafc; }
+  .lm-btn-danger-outline {
+    border: 1px solid #fca5a5; background: #fff; color: #dc2626;
+    padding: 7px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .lm-btn-danger-outline:hover { background: #fef2f2; }
+  .lm-notice {
+    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+    border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+    display: none; line-height: 1.4;
+  }
+  .lm-notice.show { display: block; }
+  .lm-filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lm-select {
+    border: 1px solid #d1d5db; border-radius: 6px; padding: 5px 8px;
+    font-size: 12px; background: #fff; color: #1f2937; outline: none;
+  }
+  .lm-count-badge { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--lm-accent-text); }
+  .lm-list-header {
+    display: grid; grid-template-columns: 1fr 115px 95px; padding: 8px 12px;
+    background: var(--lm-soft-bg); border-bottom: 1px solid var(--lm-soft-border);
+    font-weight: 700; font-size: 12px; color: var(--lm-accent-text); flex-shrink: 0;
+  }
+  .lm-list-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+  .lm-row {
+    display: grid; grid-template-columns: 1fr 115px 95px; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; align-items: center;
+  }
+  .lm-row:hover { background: #f8fafc; }
+  .lm-row.selected { background: var(--lm-soft-bg); border-left: 3px solid var(--lm-primary); padding-left: 9px; }
+  .lm-row-title { font-weight: 700; color: #111827; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .lm-row-title-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lm-row-sub {
+    font-size: 11.5px; color: #64748b; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lm-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .lm-tag.shopee { background: #ffedd5; color: #c2410c; }
+  .lm-tag.tiktok { background: #dcfce7; color: #166534; }
+  .lm-tag.unread { background: #ef4444; color: #fff; border-radius: 99px; }
+  .lm-tag.pinned { background: #fef3c7; color: #92400e; }
+  .lm-tag.status { background: #e2e8f0; color: #334155; }
+  .lm-right-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--lm-soft-bg); border-bottom: 1px solid var(--lm-soft-border); gap: 8px;
+    flex-shrink: 0; flex-wrap: wrap;
+  }
+  .lm-right-content {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px; background: #fafafa;
+  }
+  .lm-msg {
+    max-width: 78%; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0;
+    background: #fff; align-self: flex-start; line-height: 1.45; white-space: pre-wrap; word-break: break-word;
+    flex-shrink: 0;
+  }
+  .lm-msg.seller { align-self: flex-end; background: var(--lm-soft-bg); border-color: var(--lm-soft-border); }
+  .lm-msg.auto, .lm-msg.system { align-self: center; max-width: 88%; background: #f8fafc; color: #64748b; font-size: 11.5px; }
+  .lm-msg-meta { font-size: 10.5px; color: #64748b; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; }
+  .lm-msg-card { margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: #f1f5f9; font-size: 11.5px; color: #334155; }
+  .lm-msg-img { display: block; max-width: 240px; max-height: 240px; border-radius: 6px; margin-top: 6px; border: 1px solid #e2e8f0; cursor: zoom-in; object-fit: cover; }
+  .lm-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; flex-shrink: 0; }
+  .lm-card-title { font-weight: 700; font-size: 13px; color: #111827; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .lm-kv-grid { display: grid; grid-template-columns: 130px 1fr; gap: 5px 10px; font-size: 12.2px; }
+  .lm-kv-k { color: #64748b; font-weight: 600; }
+  .lm-kv-v { color: #0f172a; font-weight: 600; word-break: break-word; }
+  .lm-ord-item { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid #f1f5f9; }
+  .lm-ord-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .lm-ord-img { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0; background: #f8fafc; }
+  .lm-right-footer {
+    border-top: 1px solid #e5e7eb; background: #fff; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  }
+  .lm-reply-box {
+    width: 100%; min-height: 58px; max-height: 120px; resize: vertical;
+    border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 10px;
+    font-family: inherit; font-size: 12.5px; outline: none; box-sizing: border-box;
+  }
+  .lm-reply-box:focus { border-color: var(--lm-primary); }
+  .lm-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .lm-empty { margin: auto; text-align: center; color: #94a3b8; padding: 40px 20px; line-height: 1.55; }
+
 </style>
 </head>
 <body>
@@ -2893,7 +3053,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.15</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.16</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -3724,7 +3884,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.15</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.16</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3735,7 +3895,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.15 → Terbaru: v2.10.15</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.16 → Terbaru: v2.10.16</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3908,7 +4068,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.15</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.16</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -4130,6 +4290,85 @@
   <div class="iz-hint">Scroll mouse untuk Zoom In / Zoom Out • Klik &amp; geser gambar untuk menggeser tampilan • Tekan Esc untuk menutup</div>
 </div>
 
+<div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
+  <div class="lm-header">
+    <div class="lm-header-left">
+      <span class="lm-title">⚡ Codeshop Mode Lite v2.10.16</span>
+      <button type="button" id="lmToggleListBtn" class="lm-header-btn" onclick="LiteModeEngine.toggleLeftList()" title="Sembunyikan/Tampilkan panel daftar kiri">◀ Sembunyikan Daftar</button>
+      <div class="lm-pill-tabs">
+        <button type="button" id="lmTabChatBtn" class="lm-header-btn active" onclick="LiteModeEngine.switchMainTab('CHAT')">💬 Chat <span id="lmChatUnreadPill"></span></button>
+        <button type="button" id="lmTabOrderBtn" class="lm-header-btn" onclick="LiteModeEngine.switchMainTab('ORDER')">📦 Pesanan <span id="lmOrderCountPill"></span></button>
+      </div>
+    </div>
+    <div class="lm-header-right">
+      <span id="lmRamStatPill" class="lm-ram-pill" title="Semua webview telah dihentikan & dihapus">0 Webview Aktif • Pure API</span>
+      <button type="button" id="lmSyncBtn" class="lm-header-btn" onclick="LiteModeEngine.syncAll(true)">↻ Sync Sekarang</button>
+      <button type="button" id="lmThemeBtn" class="lm-header-btn" onclick="LiteModeEngine.cycleTheme()" title="Ganti tema: Auto / Hijau Tokopedia / Oranye Shopee">🎨 Tema: Auto</button>
+      <button type="button" class="lm-header-btn active" onclick="LiteModeEngine.exitLiteMode()" title="Kembali ke Mode Normal (Ctrl + Shift + N)">🖥 Mode Normal</button>
+    </div>
+  </div>
+
+  <div id="lmBodyGrid" class="lm-body">
+    <div class="lm-panel lm-left">
+      <div class="lm-left-top">
+        <div class="lm-search-row">
+          <input type="text" id="lmSearchInput" class="lm-input" placeholder="Cari pembeli, isi pesan, no. pesanan, SKU, atau kode toko..." oninput="LiteModeEngine.renderList()" onkeydown="if(event.key==='Enter') LiteModeEngine.renderList()">
+          <button type="button" class="lm-btn-primary" onclick="LiteModeEngine.syncAll(true)">Cari / Sync</button>
+        </div>
+        <div id="lmNoticeBar" class="lm-notice"></div>
+        <div class="lm-filter-row">
+          <select id="lmPlatformFilter" class="lm-select" onchange="LiteModeEngine.onFilterChange()">
+            <option value="ALL">Semua Platform</option>
+            <option value="SHOPEE">Shopee</option>
+            <option value="TIKTOK">Tokopedia / TikTok</option>
+          </select>
+          <select id="lmStoreFilter" class="lm-select" onchange="LiteModeEngine.onFilterChange()">
+            <option value="ALL">Semua Toko</option>
+          </select>
+          <select id="lmStatusFilter" class="lm-select" onchange="LiteModeEngine.onFilterChange()">
+            <option value="ALL">Semua Status</option>
+            <option value="UNREAD">Belum Dibaca</option>
+            <option value="PINNED">Disematkan (Pin)</option>
+          </select>
+          <span id="lmCountBadge" class="lm-count-badge">0 item</span>
+        </div>
+      </div>
+
+      <div id="lmListHeader" class="lm-list-header">
+        <span>Pembeli &amp; Pesan Terakhir</span>
+        <span>Lapak</span>
+        <span style="text-align:right;">Waktu</span>
+      </div>
+      <div id="lmListScroll" class="lm-list-scroll"></div>
+    </div>
+
+    <div class="lm-panel lm-right">
+      <div id="lmRightStrip" class="lm-right-strip">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+          <span id="lmRightTitle" style="font-weight:700; font-size:13.5px; color:#111827;">Pilih percakapan atau pesanan di sebelah kiri</span>
+          <span id="lmRightMeta" style="font-size:11.5px; color:#64748b;"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" id="lmReloadRoomBtn" class="lm-btn-secondary" style="display:none;" onclick="LiteModeEngine.reloadSelectedDetail()">↻ Muat Ulang</button>
+        </div>
+      </div>
+
+      <div id="lmRightContent" class="lm-right-content">
+        <div class="lm-empty">⚡ Mode Lite (Pure API) aktif.<br>Pilih salah satu chat atau pesanan di panel kiri untuk melihat detailnya.<br><br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>
+      </div>
+
+      <div id="lmRightFooter" class="lm-right-footer" style="display:none;">
+        <textarea id="lmReplyBox" class="lm-reply-box" placeholder="Tulis balasan teks di sini... (Enter untuk kirim, Shift+Enter baris baru)" onkeydown="LiteModeEngine.onReplyKeydown(event)"></textarea>
+        <div class="lm-footer-actions">
+          <button type="button" class="lm-btn-danger-outline" onclick="LiteModeEngine.clearReplyBox()">Bersihkan</button>
+          <span id="lmSendHint" style="font-size:11.5px; color:#64748b;">Pure API • Bebas Webview</span>
+          <button type="button" id="lmSendBtn" class="lm-btn-primary" onclick="LiteModeEngine.sendCurrentReply()">Kirim Balasan ➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 <div id="zoomHud" aria-live="polite">🔍 100%</div>
 
@@ -4149,6 +4388,7 @@
   let geminiStoreConfigPath = '';
   let userscriptsRegistryPath = '';
   let userscriptsCacheDir = '';
+  let liteAuthCachePath = '';
   let productCatalogPath = '';
   let reportSyncConfigPath = '';
   let syncedTeamReportPath = '';
@@ -4179,6 +4419,7 @@
     geminiStoreConfigPath = nodePath.join(baseDataDir, 'gemini_store_configs.json');
     userscriptsRegistryPath = nodePath.join(baseDataDir, 'userscripts_registry.json');
     userscriptsCacheDir = baseDataDir;
+    liteAuthCachePath = nodePath.join(baseDataDir, 'lite_auth_cache.json');
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
     reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
     syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
@@ -5314,6 +5555,21 @@
           }
           return;
         }
+        if (ev.ctrlKey && ev.shiftKey && !ev.altKey) {
+          const kl = String(ev.key || '').toLowerCase();
+          if (ev.code === 'KeyL' || kl === 'l') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!ev.repeat) console.info('__CS_LITE_MODE__ON');
+            return;
+          }
+          if (ev.code === 'KeyN' || kl === 'n') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!ev.repeat) console.info('__CS_LITE_MODE__OFF');
+            return;
+          }
+        }
         if (!ev.ctrlKey || ev.altKey) return;
         if (ev.key === '+' || ev.key === '=' || ev.code === 'NumpadAdd') {
           ev.preventDefault();
@@ -5514,6 +5770,14 @@
     const s = String(msg || '');
     if (s === '__CS_KELOLA_HOLD__1') {
       toggleStealthKelolaLapakUnlock();
+      return;
+    }
+    if (s === '__CS_LITE_MODE__ON') {
+      if (window.LiteModeEngine) window.LiteModeEngine.enterLiteMode();
+      return;
+    }
+    if (s === '__CS_LITE_MODE__OFF') {
+      if (window.LiteModeEngine) window.LiteModeEngine.exitLiteMode();
       return;
     }
     if (s.startsWith('__CS_GM_XHR__')) {
@@ -7360,6 +7624,7 @@
   }
 
   function createWebview(store, tab) {
+    if (window.__csLiteModeActive) return null;
     const targetUrl = getStoreUrl(store, tab);
     if (!targetUrl || !isFeatureVisible(tab) || !isStoreActive(store)) return null;
     let currentTab = tab;
@@ -10494,7 +10759,7 @@
 
   let pollTick = 0;
   async function pollAllWebviews() {
-    if (window._stRunningGuard) return;
+    if (window._stRunningGuard || window.__csLiteModeActive) return;
     pollTick++;
     // v2.10.13: Polling CHAT tetap berjalan penuh setiap 4,5 dtk meski sedang di tab AI Gemini (hanya tab non-CHAT yang dihemat)
     let anyHistChanged = false;
@@ -14251,7 +14516,7 @@
   }
 
   async function runAiAutoReplyCycle(manualTrigger = false) {
-    if (window._stRunningGuard) return;
+    if (window._stRunningGuard || window.__csLiteModeActive) return;
     if (!isFeatureVisible('GEMINI') || !isFeatureVisible('CHAT')) return;
     if (aiPaused) {
       if (manualTrigger) showToast('Antrean AI sedang dijeda. Klik "Lanjutkan" di panel Log AI.');
@@ -16808,7 +17073,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '2.10.15'
+        version: '2.10.16'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -17790,6 +18055,7 @@
 
   // Strict Sticky Watchdog (cek tiap 10 dtk): jika 1 chat macet >90 dtk tanpa heartbeat, tahan & ulangi chat YANG SAMA
   setInterval(async () => {
+    if (window.__csLiteModeActive) { lastWallClockTick = Date.now(); return; }
     const now = Date.now();
     const wallGap = now - lastWallClockTick;
     lastWallClockTick = now;
@@ -17851,7 +18117,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.15', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.16', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -18346,9 +18612,23 @@
       const isA = code === 'KeyA' || keyLow === 'a';
       const isI = code === 'KeyI' || keyLow === 'i';
       const isK = code === 'KeyK' || keyLow === 'k';
+      const isL = code === 'KeyL' || keyLow === 'l';
+      const isN = code === 'KeyN' || keyLow === 'n';
       const isO = code === 'KeyO' || keyLow === 'o';
       const isP = code === 'KeyP' || keyLow === 'p';
       const now = Date.now();
+
+      // Mode Lite Pure API (Ctrl + Shift + L) & Kembali ke Mode Normal (Ctrl + Shift + N)
+      if (isL && !_stHeldCodes.has('KeyK')) {
+        e.preventDefault(); e.stopPropagation();
+        if (!e.repeat && window.LiteModeEngine) window.LiteModeEngine.enterLiteMode();
+        return;
+      }
+      if (isN) {
+        e.preventDefault(); e.stopPropagation();
+        if (!e.repeat && window.LiteModeEngine) window.LiteModeEngine.exitLiteMode();
+        return;
+      }
 
       // Fitur Rahasia: Tahan Ctrl + Shift + K + P selama 3 detik (tanpa memicu Download Report Ctrl+Shift+P)
       if (isK && _stHeldCodes.has('KeyP')) {
@@ -19520,7 +19800,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.15)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.16)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -20662,6 +20942,7 @@
   }
 
   function renderTaskManager() {
+    if (window.__csLiteModeActive) return;
     const activeList = getActiveStores();
     const targetTab = getTaskManagerTargetTab();
     let sumPct = 0;
@@ -20792,6 +21073,1936 @@
     });
   }
   initPanelResizers();
+
+  /* =========================================================================
+     v2.10.16: MODE LITE (PURE API — 0 WEBVIEW) + PROTOBUF PURE-JS ENGINE
+     - Default Startup = Mode Normal (100% persis v2.10.15)
+     - Ctrl + Shift + L : Hentikan & tutup SEMUA <webview>, masuk Mode Lite
+     - Ctrl + Shift + N : Kembali ke Mode Normal & hidupkan ulang <webview>
+     ========================================================================= */
+  window.__csLiteModeActive = false;
+
+  // === PROTOBUF PURE-JS (Uint8Array, 0 Dependency) ===
+  const LiteProto = (() => {
+    const te = new TextEncoder();
+    const td = new TextDecoder('utf-8');
+    const concat = (arrs) => {
+      const out = new Uint8Array(arrs.reduce((s, a) => s + a.length, 0));
+      let off = 0;
+      for (const a of arrs) { out.set(a, off); off += a.length; }
+      return out;
+    };
+    const encVarint = (val) => {
+      let v = BigInt(val);
+      if (v < 0n) v = BigInt.asUintN(64, v);
+      const b = [];
+      while (v > 0x7fn) { b.push(Number((v & 0x7fn) | 0x80n)); v >>= 7n; }
+      b.push(Number(v));
+      return new Uint8Array(b);
+    };
+    const pbV = (f, val) => concat([encVarint((BigInt(f) << 3n) | 0n), encVarint(val)]);
+    const pbB = (f, data) => {
+      const u8 = data instanceof Uint8Array ? data : te.encode(String(data ?? ''));
+      return concat([encVarint((BigInt(f) << 3n) | 2n), encVarint(u8.length), u8]);
+    };
+    const decWire = (u8) => {
+      const out = []; let pos = 0; const len = u8.length;
+      const rV = () => {
+        let val = 0n, sh = 0n;
+        while (pos < len && sh < 70n) {
+          const b = BigInt(u8[pos++]);
+          val |= (b & 0x7fn) << sh;
+          if ((b & 0x80n) === 0n) return val;
+          sh += 7n;
+        }
+        return null;
+      };
+      while (pos < len) {
+        const tag = rV(); if (tag === null || tag === 0n) break;
+        const f = Number(tag >> 3n), wt = Number(tag & 7n);
+        if (wt === 0) { const v = rV(); if (v === null) break; out.push({ f, wt, v }); }
+        else if (wt === 1) { if (pos + 8 > len) break; out.push({ f, wt, v: u8.subarray(pos, pos + 8) }); pos += 8; }
+        else if (wt === 2) { const l = rV(); if (l === null) break; const n = Number(l); if (n < 0 || pos + n > len) break; out.push({ f, wt, v: u8.subarray(pos, pos + n) }); pos += n; }
+        else if (wt === 5) { if (pos + 4 > len) break; out.push({ f, wt, v: u8.subarray(pos, pos + 4) }); pos += 4; }
+        else break;
+      }
+      return out;
+    };
+
+    let seq = 10000;
+    const wrap = ({ cmd, token, csId, bodyField, bodyU8 }) => concat([
+      pbV(1, cmd), pbV(2, ++seq), pbB(3, '1.2.2'), pbB(4, token),
+      pbV(5, 3), pbV(6, 0), pbB(7, '5dd76f3:master'),
+      pbB(8, pbB(bodyField, bodyU8)), pbB(9, String(csId)), pbB(11, 'web'), pbV(18, 2)
+    ]);
+
+    return {
+      buildGetByUser({ token, csId, cursor = 0, limit = 80 }) {
+        return wrap({ cmd: 200, token, csId, bodyField: 200, bodyU8: concat([pbV(1, BigInt(cursor || 0)), pbV(2, limit)]) });
+      },
+      buildGetByConversation({ token, csId, conversationId, anchorIndex = 0, limit = 30 }) {
+        const p = [pbB(1, String(conversationId)), pbV(2, 2), pbV(3, BigInt(conversationId)), pbV(4, 1)];
+        if (anchorIndex && BigInt(anchorIndex) > 0n) p.push(pbV(5, BigInt(anchorIndex)));
+        p.push(pbV(6, limit));
+        return wrap({ cmd: 301, token, csId, bodyField: 301, bodyU8: concat(p) });
+      },
+      buildSendMessage({ token, csId, shopId, conversationId, text, clientMessageId }) {
+        const ext = {
+          PIGEON_BIZ_TYPE: '1', type: 'text', sender_role: '2',
+          shop_id: String(shopId || ''), shop_region: 'ID', 's:biz_aid': '5341',
+          's:base_scene': 'default', 's:sub_scene': 'default', 's:device_platform': 'web',
+          's:client_message_id': clientMessageId, o_sender: String(csId),
+          src_user_id: String(csId), src_conversation_id: String(conversationId),
+          original_content: text, monitor_send_message_platform: 'pc', 'a:user_language': 'id'
+        };
+        const p = [pbB(1, String(conversationId)), pbV(2, 2), pbV(3, BigInt(conversationId)), pbB(4, text)];
+        for (const [k, v] of Object.entries(ext)) p.push(pbB(5, concat([pbB(1, k), pbB(2, v)])));
+        p.push(pbV(6, 1000), pbB(8, clientMessageId));
+        return wrap({ cmd: 100, token, csId, bodyField: 100, bodyU8: concat(p) });
+      },
+      parseMessagesResp(u8, expectedField) {
+        const bodyEntry = decWire(u8).find((x) => x.f === 6 && x.wt === 2);
+        if (!bodyEntry) return [];
+        const bFields = decWire(bodyEntry.v);
+        const inner = bFields.find((x) => x.f === expectedField && x.wt === 2) || bFields.find((x) => x.wt === 2);
+        if (!inner) return [];
+        const msgs = [];
+        for (const f of decWire(inner.v)) {
+          if (f.f !== 1 || f.wt !== 2) continue;
+          const msg = { conversationId: '', serverMessageId: '', sender: '', content: '', createTimeMs: 0, ext: {} };
+          for (const it of decWire(f.v)) {
+            if (it.f === 1 && it.wt === 2) msg.conversationId = td.decode(it.v);
+            else if (it.f === 3 && it.wt === 0) msg.serverMessageId = it.v.toString();
+            else if (it.f === 7 && it.wt === 0) msg.sender = it.v.toString();
+            else if (it.f === 8 && it.wt === 2) msg.content = td.decode(it.v);
+            else if (it.f === 9 && it.wt === 2) {
+              let k = '', v = '';
+              for (const kv of decWire(it.v)) {
+                if (kv.f === 1 && kv.wt === 2) k = td.decode(kv.v);
+                else if (kv.f === 2 && kv.wt === 2) v = td.decode(kv.v);
+              }
+              if (k) msg.ext[k] = v;
+            } else if (it.f === 10 && it.wt === 0) msg.createTimeMs = Number(it.v);
+          }
+          const rc = String(msg.ext.sender_role || '');
+          msg.senderRole = rc === '1' ? 'BUYER' : (rc === '2' ? 'SELLER' : (rc === '4' ? 'AUTO' : 'SYSTEM'));
+          msg.buyerId = msg.ext['a:im_buyer_id'] || msg.ext.receiver_id || '';
+          msg.orderId = msg.ext.order_id || '';
+          msg.msgSubType = msg.ext.type || 'text';
+          if (msg.conversationId || msg.content) msgs.push(msg);
+        }
+        return msgs;
+      }
+    };
+  })();
+
+  // === ENGINE MODE LITE (PURE API — SHOPEE + TIKTOK/TOKOPEDIA) ===
+  const LiteModeEngine = (() => {
+    const STORAGE_LITE_CACHE_KEY = 'CODESHOP_LITE_AUTH_CACHE_V21016';
+    const SHOPEE_BASE = 'https://seller.shopee.co.id';
+    const TIKTOK_BASE = 'https://seller-id.tokopedia.com';
+    const TIKTOK_IM_FALLBACK = 'https://oec-im-tt-sg.tiktokglobalshopv.com/';
+
+    const TT_STATUS_MAP = {
+      100: 'Belum Bayar',
+      101: 'Perlu Dikirim',
+      102: 'Dikirim',
+      103: 'Selesai',
+      104: 'Dibatalkan'
+    };
+
+    const state = {
+      active: false,
+      entering: false,
+      tab: 'CHAT',          // 'CHAT' | 'ORDER'
+      themeMode: 'AUTO',    // 'AUTO' | 'TIKTOK' | 'SHOPEE'
+      listHidden: false,
+      accounts: [],         // [{ code, label, platform, partition, shopName, status, error, shopeeAuth, tiktokAuth, unreadCount }]
+      conversations: [],    // normalized unified chat list
+      orders: [],           // normalized unified order list
+      selectedKey: '',      // `${code}::${convId}` or `${code}::${orderId}`
+      roomMessages: [],
+      roomLoading: false,
+      syncing: false,
+      pollTimer: null,
+      normalSnapshot: null,
+      buyerCache: new Map(),      // `${code}:${buyerId}` -> { name, avatar, tag }
+      convInfoCache: new Map(),   // `${code}:${cid}` -> info
+      cookieJar: new Map(),       // partition -> { name: value }
+      authCache: (() => {
+        const fromDisk = loadJsonSafe(liteAuthCachePath, null);
+        if (fromDisk && typeof fromDisk === 'object') return fromDisk;
+        try {
+          const ls = JSON.parse(localStorage.getItem(STORAGE_LITE_CACHE_KEY) || '{}');
+          return (ls && typeof ls === 'object') ? ls : {};
+        } catch { return {}; }
+      })()
+    };
+
+    function saveAuthCache() {
+      try { localStorage.setItem(STORAGE_LITE_CACHE_KEY, JSON.stringify(state.authCache)); } catch (_) {}
+      if (nodeFs && liteAuthCachePath) {
+        try { nodeFs.writeFileSync(liteAuthCachePath, JSON.stringify(state.authCache, null, 2), 'utf8'); } catch (_) {}
+      }
+    }
+
+    function mergeCookieJar(partition, cookieObj) {
+      if (!partition || !cookieObj) return;
+      const jar = state.cookieJar.get(partition) || {};
+      Object.entries(cookieObj).forEach(([k, v]) => {
+        if (k && v !== undefined && v !== null) jar[k] = String(v);
+      });
+      state.cookieJar.set(partition, jar);
+    }
+
+    function buildCookieHeader(partition) {
+      const jar = state.cookieJar.get(partition) || {};
+      return Object.entries(jar).filter(([, v]) => v !== '').map(([k, v]) => `${k}=${v}`).join('; ');
+    }
+
+    function getElectronSessionForPartition(partition) {
+      try {
+        const electronMod = require('electron');
+        if (electronMod && electronMod.session && typeof electronMod.session.fromPartition === 'function') {
+          return electronMod.session.fromPartition(partition);
+        }
+        if (electronMod && electronMod.remote && electronMod.remote.session && typeof electronMod.remote.session.fromPartition === 'function') {
+          return electronMod.remote.session.fromPartition(partition);
+        }
+      } catch (_) {}
+      try {
+        const remoteMod = require('@electron/remote');
+        if (remoteMod && remoteMod.session && typeof remoteMod.session.fromPartition === 'function') {
+          return remoteMod.session.fromPartition(partition);
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    // === ADAPTER 1: liteGetCookies(partition, url) ===
+    async function liteGetCookies(partition, url) {
+      // Tier 1: window.electronAPI bridge jika tersedia
+      try {
+        if (window.electronAPI && typeof window.electronAPI.getCookies === 'function') {
+          const list = await window.electronAPI.getCookies(partition, url);
+          const out = {};
+          if (Array.isArray(list)) list.forEach((c) => { if (c && c.name) out[c.name] = c.value; });
+          else if (list && typeof list === 'object') Object.assign(out, list);
+          if (Object.keys(out).length) {
+            mergeCookieJar(partition, out);
+            return out;
+          }
+        }
+      } catch (_) {}
+
+      // Tier 2: Electron session.fromPartition(partition).cookies.get
+      const sess = getElectronSessionForPartition(partition);
+      if (sess && sess.cookies && typeof sess.cookies.get === 'function') {
+        try {
+          const list = await sess.cookies.get({ url });
+          const out = {};
+          (list || []).forEach((c) => { if (c && c.name) out[c.name] = c.value; });
+          if (Object.keys(out).length) {
+            mergeCookieJar(partition, out);
+            return out;
+          }
+        } catch (_) {}
+      }
+
+      // Tier 3: Partition Cookie Jar hasil harvest dari webview / cache lokal
+      const cached = state.cookieJar.get(partition) || {};
+      if (Object.keys(cached).length) return { ...cached };
+      const authEntry = Object.values(state.authCache || {}).find((x) => x && x.partition === partition && x.cookies);
+      if (authEntry && authEntry.cookies) {
+        mergeCookieJar(partition, authEntry.cookies);
+        return { ...authEntry.cookies };
+      }
+      return {};
+    }
+
+    // Node https/http binary-safe request helper (bebas CORS, dukung Uint8Array Protobuf & JSON)
+    function _liteNodeHttpRequest(partition, urlStr, options = {}, redirectDepth = 0) {
+      return new Promise((resolve, reject) => {
+        if (redirectDepth > 5) return reject(new Error('Terlalu banyak redirect'));
+        try {
+          const u = new URL(String(urlStr));
+          const isHttps = u.protocol === 'https:';
+          const mod = require(isHttps ? 'https' : 'http');
+          const headers = Object.assign({
+            'User-Agent': CHROME_UA,
+            'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
+          }, options.headers || {});
+
+          const cookieHdr = buildCookieHeader(partition);
+          if (cookieHdr && !headers.Cookie && !headers.cookie) {
+            headers.Cookie = cookieHdr;
+          }
+          if (!headers.Origin && !headers.origin) {
+            if (u.hostname.includes('shopee')) headers.Origin = SHOPEE_BASE;
+            else if (u.hostname.includes('tokopedia') || u.hostname.includes('tiktok')) headers.Origin = TIKTOK_BASE;
+          }
+          if (!headers.Referer && !headers.referer) {
+            if (u.hostname.includes('shopee')) headers.Referer = SHOPEE_BASE + '/';
+            else if (u.hostname.includes('tokopedia') || u.hostname.includes('tiktok')) headers.Referer = TIKTOK_BASE + '/';
+          }
+
+          let bodyBuf = null;
+          if (options.body !== undefined && options.body !== null) {
+            if (options.body instanceof Uint8Array) bodyBuf = Buffer.from(options.body.buffer, options.body.byteOffset, options.body.byteLength);
+            else if (Buffer.isBuffer(options.body)) bodyBuf = options.body;
+            else if (typeof options.body === 'string') bodyBuf = Buffer.from(options.body, 'utf8');
+            else bodyBuf = Buffer.from(JSON.stringify(options.body), 'utf8');
+            if (!headers['Content-Length'] && !headers['content-length']) {
+              headers['Content-Length'] = Buffer.byteLength(bodyBuf);
+            }
+          }
+
+          const req = mod.request({
+            hostname: u.hostname,
+            port: u.port || (isHttps ? 443 : 80),
+            path: u.pathname + u.search,
+            method: String(options.method || 'GET').toUpperCase(),
+            headers,
+            timeout: Number(options.timeout) || 22000
+          }, (res) => {
+            const code = res.statusCode || 0;
+            const setCookies = res.headers && res.headers['set-cookie'];
+            if (Array.isArray(setCookies) && setCookies.length) {
+              const parsed = {};
+              setCookies.forEach((sc) => {
+                const first = String(sc || '').split(';')[0];
+                const eq = first.indexOf('=');
+                if (eq > 0) parsed[first.slice(0, eq).trim()] = first.slice(eq + 1).trim();
+              });
+              mergeCookieJar(partition, parsed);
+            }
+            if ([301, 302, 303, 307, 308].includes(code) && res.headers && res.headers.location) {
+              const nextUrl = new URL(res.headers.location, u.href).href;
+              res.resume();
+              _liteNodeHttpRequest(partition, nextUrl, { ...options, method: code === 303 ? 'GET' : options.method }, redirectDepth + 1).then(resolve, reject);
+              return;
+            }
+            const chunks = [];
+            res.on('data', (c) => chunks.push(c));
+            res.on('end', () => {
+              const rawBuf = Buffer.concat(chunks);
+              const enc = String(res.headers['content-encoding'] || '').toLowerCase();
+              let finalBuf = rawBuf;
+              try {
+                if (nodeZlib && enc.includes('gzip')) finalBuf = nodeZlib.gunzipSync(rawBuf);
+                else if (nodeZlib && enc.includes('deflate')) finalBuf = nodeZlib.inflateSync(rawBuf);
+                else if (nodeZlib && enc.includes('br') && typeof nodeZlib.brotliDecompressSync === 'function') finalBuf = nodeZlib.brotliDecompressSync(rawBuf);
+              } catch (_) {}
+              const u8 = new Uint8Array(finalBuf.buffer, finalBuf.byteOffset, finalBuf.byteLength);
+              resolve({
+                ok: code >= 200 && code < 300,
+                status: code,
+                headers: res.headers || {},
+                bytes: u8,
+                text: finalBuf.toString('utf8'),
+                json() {
+                  try { return JSON.parse(finalBuf.toString('utf8')); } catch { return null; }
+                }
+              });
+            });
+          });
+          req.on('timeout', () => req.destroy(new Error('Request timeout')));
+          req.on('error', (err) => reject(err));
+          if (bodyBuf) req.write(bodyBuf);
+          req.end();
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    // === ADAPTER 2: liteFetch(partition, url, options) ===
+    async function liteFetch(partition, url, options = {}) {
+      // Tier 1: window.electronAPI.liteFetch jika tersedia
+      try {
+        if (window.electronAPI && typeof window.electronAPI.liteFetch === 'function') {
+          return await window.electronAPI.liteFetch(partition, url, options);
+        }
+      } catch (_) {}
+
+      // Tier 2: Electron session.fromPartition(partition).fetch (Chromium network stack langsung + cookie jar partition)
+      const sess = getElectronSessionForPartition(partition);
+      if (sess && typeof sess.fetch === 'function') {
+        try {
+          const init = {
+            method: String(options.method || 'GET').toUpperCase(),
+            headers: Object.assign({ 'User-Agent': CHROME_UA }, options.headers || {}),
+            credentials: 'include'
+          };
+          if (options.body !== undefined && options.body !== null) {
+            init.body = options.body;
+          }
+          const resp = await sess.fetch(url, init);
+          const ab = await resp.arrayBuffer();
+          const u8 = new Uint8Array(ab);
+          const text = new TextDecoder('utf-8').decode(u8);
+          return {
+            ok: resp.ok,
+            status: resp.status,
+            headers: Object.fromEntries(resp.headers ? resp.headers.entries() : []),
+            bytes: u8,
+            text,
+            json() {
+              try { return JSON.parse(text); } catch { return null; }
+            }
+          };
+        } catch (_) {}
+      }
+
+      // Tier 3: Node https/http + per-partition Cookie Jar (bebas CORS, dukung Protobuf binary & JSON)
+      return await _liteNodeHttpRequest(partition, url, options);
+    }
+
+    function genUuidV4() {
+      try {
+        const cr = require('crypto');
+        if (typeof cr.randomUUID === 'function') return cr.randomUUID();
+      } catch (_) {}
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = Math.random() * 16 | 0;
+        const v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function formatShortTime(tsMs) {
+      const ms = Number(tsMs || 0);
+      if (!ms || Number.isNaN(ms)) return '-';
+      const d = new Date(ms > 1e12 ? ms : ms * 1000);
+      if (Number.isNaN(d.getTime())) return '-';
+      const now = new Date();
+      const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      if (sameDay) return `${hh}:${mm}`;
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      return `${dd}/${mo} ${hh}:${mm}`;
+    }
+
+    // === DISCOVER AKUN & PARTITIONS DARI v2.10.15 + PRE-HARVEST AUTH SEBELUM WEBVIEW DITUTUP ===
+    function discoverAccountsFromApp() {
+      const partitionByCode = {};
+      views.forEach((rec, key) => {
+        const code = key.split(':')[0];
+        const part = rec?.webview?.getAttribute?.('partition');
+        if (code && part && !partitionByCode[code]) partitionByCode[code] = part;
+      });
+      document.querySelectorAll('webview[partition]').forEach((wv) => {
+        const p = wv.getAttribute('partition') || '';
+        const mS = p.match(/^persist:shopee_(.+)$/);
+        const mT = p.match(/^persist:tiktok_(.+)$/);
+        if (mS && !partitionByCode[mS[1]]) partitionByCode[mS[1]] = p;
+        if (mT && !partitionByCode[`TK_${mT[1]}`]) partitionByCode[`TK_${mT[1]}`] = p;
+      });
+
+      const activeList = getActiveStores();
+      return activeList.map((code) => {
+        const platform = getStorePlatform(code);
+        const partition = partitionByCode[code] || getStorePartition(code);
+        const cached = state.authCache[code] || {};
+        if (cached.cookies) mergeCookieJar(partition, cached.cookies);
+        return {
+          code,
+          label: getStoreLabel(code),
+          platform,
+          partition,
+          shopName: cached.shopName || getStoreLabel(code),
+          status: 'idle',
+          error: '',
+          unreadCount: 0,
+          shopeeAuth: cached.shopeeAuth || null,
+          tiktokAuth: cached.tiktokAuth || null,
+          cachedOrders: Array.isArray(cached.cachedOrders) ? cached.cachedOrders : []
+        };
+      });
+    }
+
+    async function harvestAuthFromActiveWebviews(accounts) {
+      const jobs = accounts.map(async (acc) => {
+        const chatRec = views.get(`${acc.code}:CHAT`);
+        const orderRec = views.get(`${acc.code}:ORDER`);
+        const anyRec = (chatRec && chatRec.ready) ? chatRec : ((orderRec && orderRec.ready) ? orderRec : null);
+        if (!anyRec || !anyRec.webview) return;
+
+        const wv = anyRec.webview;
+        const url = (() => { try { return wv.getURL() || ''; } catch { return ''; } })();
+        if (!url || isLoginUrl(url, acc.platform)) return;
+
+        try {
+          if (acc.platform === 'SHOPEE') {
+            const res = await Promise.race([
+              wv.executeJavaScript(`(async () => {
+                const rawCookie = document.cookie || '';
+                const map = {};
+                rawCookie.split(';').forEach((p) => {
+                  const i = p.indexOf('=');
+                  if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+                });
+                const spcCds = map.SPC_CDS || '';
+                const spcChat = map.SPC_CDS_CHAT || spcCds;
+                const csrf = map.csrftoken || '';
+                let shopInfo = null;
+                let loginData = null;
+                let ordersCards = [];
+                try {
+                  const r1 = await fetch('https://seller.shopee.co.id/webchat/api/coreapi/v1.2/login?_v=9.1.17&csrf_token=' + encodeURIComponent(csrf) + '&SPC_CDS_CHAT=' + encodeURIComponent(spcChat) + '&x-shop-region=ID&_api_source=webchat', {
+                    method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-shop-region': 'ID' }, body: '{}'
+                  });
+                  if (r1.ok) loginData = await r1.json();
+                } catch (_) {}
+                try {
+                  if (spcCds) {
+                    const r2 = await fetch('https://seller.shopee.co.id/api/selleraccount/shop_info/?SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2', { credentials: 'include' });
+                    if (r2.ok) shopInfo = await r2.json();
+                  }
+                } catch (_) {}
+                try {
+                  if (spcCds) {
+                    const r3 = await fetch('https://seller.shopee.co.id/api/v3/order/search_order_list_index?SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2', {
+                      method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ order_list_tab: 100, entity_type: 1, filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 }, pagination: { from_page_number: 1, page_number: 1, page_size: 20 }, sort: { sort_type: 3, ascending: false } })
+                    });
+                    if (r3.ok) {
+                      const j3 = await r3.json();
+                      const ids = (j3?.data?.index_list || []).map((x) => x.order_id).filter(Boolean).slice(0, 20);
+                      if (ids.length) {
+                        const r4 = await fetch('https://seller.shopee.co.id/api/v3/order/get_simple_order_card_list?SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2', {
+                          method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ order_ids: ids })
+                        });
+                        if (r4.ok) {
+                          const j4 = await r4.json();
+                          ordersCards = j4?.data?.order_list || j4?.data?.orders || [];
+                        }
+                      }
+                    }
+                  }
+                } catch (_) {}
+                return { cookies: map, shopInfo, loginData, ordersCards };
+              })()`, false),
+              new Promise((r) => setTimeout(() => r(null), 3200))
+            ]);
+            if (res && res.cookies) {
+              mergeCookieJar(acc.partition, res.cookies);
+              const l = res.loginData || {};
+              const sData = res.shopInfo?.data || {};
+              const userId = l.user?.id || '';
+              const uid = l.user?.uid || (userId ? `0-${userId}` : '');
+              const shopId = l.shop?.id || sData.shop_id || '';
+              const shopName = l.shop?.name || sData.name || acc.shopName;
+              acc.shopName = shopName;
+              if (l.token && uid) {
+                acc.shopeeAuth = {
+                  token: l.token,
+                  userId,
+                  uid,
+                  shopId,
+                  shopName,
+                  spcCds: res.cookies.SPC_CDS || '',
+                  spcCdsChat: res.cookies.SPC_CDS_CHAT || res.cookies.SPC_CDS || '',
+                  csrf: res.cookies.csrftoken || '',
+                  fetchedAt: Date.now()
+                };
+              }
+              if (Array.isArray(res.ordersCards) && res.ordersCards.length) {
+                acc.cachedOrders = res.ordersCards;
+              }
+              state.authCache[acc.code] = {
+                partition: acc.partition,
+                cookies: res.cookies,
+                shopName: acc.shopName,
+                shopeeAuth: acc.shopeeAuth,
+                cachedOrders: acc.cachedOrders,
+                updatedAt: Date.now()
+              };
+            }
+          } else {
+            const res = await Promise.race([
+              wv.executeJavaScript(`(async () => {
+                const rawCookie = document.cookie || '';
+                const map = {};
+                rawCookie.split(';').forEach((p) => {
+                  const i = p.indexOf('=');
+                  if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+                });
+                const sellerId = map.oec_seller_id_unified_seller_env || map.oec_seller_id || '';
+                const fp = map.s_v_web_id || '';
+                const q = 'PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=' + encodeURIComponent(sellerId) + '&im_req_timestamp=' + Date.now() + '&device_platform=pc&im_version_code=5971&fp=' + encodeURIComponent(fp);
+                let shopInfo = null;
+                let tokenInfo = null;
+                let metricsInfo = null;
+                let ordersResp = null;
+                const hdrs = { 'x-tt-oec-region': 'ID', 'Accept': 'application/json, text/plain, */*' };
+                try {
+                  const r1 = await fetch('https://seller-id.tokopedia.com/api/v1/shop_im/shop/user/get_shop_and_customer_service_info?' + q, { credentials: 'include', headers: hdrs });
+                  if (r1.ok) shopInfo = await r1.json();
+                } catch (_) {}
+                try {
+                  const r2 = await fetch('https://seller-id.tokopedia.com/api/v1/shop_im/shop/user/get_token?' + q, { credentials: 'include', headers: hdrs });
+                  if (r2.ok) tokenInfo = await r2.json();
+                } catch (_) {}
+                try {
+                  const r3 = await fetch('https://seller-id.tokopedia.com/api/v1/shop_im/shop/user/get_shop_live_metrics?need_notice=true&need_queue_length=true&need_unread_count=true&' + q, { credentials: 'include', headers: hdrs });
+                  if (r3.ok) metricsInfo = await r3.json();
+                } catch (_) {}
+                try {
+                  if (sellerId) {
+                    const r4 = await fetch('https://seller-id.tokopedia.com/api/fulfillment/order/list?aid=4068&locale=id-ID&oec_seller_id=' + encodeURIComponent(sellerId) + '&seller_id=' + encodeURIComponent(sellerId), {
+                      method: 'POST', credentials: 'include', headers: Object.assign({ 'Content-Type': 'application/json' }, hdrs),
+                      body: JSON.stringify({ search_condition: { condition_list: { search_tab: { value: ['0'] } } }, sort_info: '6', count: 20, offset: 0, pagination_type: 0 })
+                    });
+                    if (r4.ok) ordersResp = await r4.json();
+                  }
+                } catch (_) {}
+                return { cookies: map, shopInfo, tokenInfo, metricsInfo, ordersResp };
+              })()`, false),
+              new Promise((r) => setTimeout(() => r(null), 3200))
+            ]);
+            if (res && res.cookies) {
+              mergeCookieJar(acc.partition, res.cookies);
+              const sd = res.shopInfo?.data || {};
+              const td = res.tokenInfo?.data || {};
+              const sellerId = res.cookies.oec_seller_id_unified_seller_env || res.cookies.oec_seller_id || sd.oec_shop_id || '';
+              const fp = res.cookies.s_v_web_id || '';
+              const csId = td.im_customer_service_id || sd.customer_service_info?.im_customer_service_id || '';
+              const shopName = sd.shop_name || acc.shopName;
+              acc.shopName = shopName;
+              if (td.token && csId) {
+                acc.tiktokAuth = {
+                  token: td.token,
+                  csId: String(csId),
+                  apiUrl: (td.api_url || TIKTOK_IM_FALLBACK).replace(/\/?$/, '/'),
+                  userCursor: td.user_cursor || 0,
+                  imShopId: String(sd.im_shop_id || ''),
+                  oecShopId: String(sd.oec_shop_id || ''),
+                  shopName,
+                  sellerId: String(sellerId),
+                  fp: String(fp),
+                  fetchedAt: Date.now()
+                };
+              }
+              const liveUnread = res.metricsInfo?.data?.shop_live_metrics?.[0]?.unread_count;
+              if (typeof liveUnread === 'number') acc.unreadCount = liveUnread;
+              const mainOrders = res.ordersResp?.data?.main_orders;
+              if (Array.isArray(mainOrders) && mainOrders.length) {
+                acc.cachedOrders = mainOrders;
+              }
+              state.authCache[acc.code] = {
+                partition: acc.partition,
+                cookies: res.cookies,
+                shopName: acc.shopName,
+                tiktokAuth: acc.tiktokAuth,
+                cachedOrders: acc.cachedOrders,
+                updatedAt: Date.now()
+              };
+            }
+          }
+        } catch (_) {}
+      });
+      await Promise.all(jobs);
+      saveAuthCache();
+    }
+
+    // === PAKSA STOP & TUTUP 100% SEMUA <webview> (0 WEBVIEW AKTIF) ===
+    function stopAndDestroyAllWebviews() {
+      try { if (typeof closeOrderDetailModal === 'function') closeOrderDetailModal(); } catch (_) {}
+      try {
+        _roFloatWindows.forEach((entry, k) => {
+          if (entry.liveWv) {
+            try { entry.liveWv.stop(); } catch (_) {}
+            try { entry.liveWv.remove(); } catch (_) {}
+            entry.liveWv = null;
+          }
+          closeReadOnlyChatPopup(k);
+        });
+      } catch (_) {}
+
+      Array.from(views.entries()).forEach(([key, rec]) => {
+        try { clearTimeout(rec.watchdogTimer); } catch (_) {}
+        try { if (rec.webview && typeof rec.webview.stop === 'function') rec.webview.stop(); } catch (_) {}
+        try { if (rec.webview) rec.webview.src = 'about:blank'; } catch (_) {}
+        try { if (rec.webview) rec.webview.remove(); } catch (_) {}
+        try { if (rec.layer) rec.layer.remove(); } catch (_) {}
+        views.delete(key);
+      });
+
+      document.querySelectorAll('webview').forEach((wv) => {
+        try { if (typeof wv.stop === 'function') wv.stop(); } catch (_) {}
+        try { wv.src = 'about:blank'; } catch (_) {}
+        try { wv.remove(); } catch (_) {}
+      });
+
+      try { aiForceStopToken++; aiGlobalBusy = false; aiCurrentTask = null; } catch (_) {}
+      stores.forEach((c) => {
+        const m = ensureMeta(c);
+        m.orderState = 'idle'; m.chatState = 'idle'; m.returnState = 'idle';
+        m.massShipState = 'idle'; m.productState = 'idle'; m.marketingState = 'idle';
+        m.performanceState = 'idle'; m.ratingState = 'idle';
+        m.kelolaShopeeState = 'idle'; m.kelolaTtsState = 'idle';
+      });
+      updateRamButton();
+    }
+
+    // =========================================================================
+    // A. SHOPEE PURE API CLIENT
+    // =========================================================================
+    function buildShopeeChatQuery(auth) {
+      return `_uid=${encodeURIComponent(auth.uid)}&_v=9.1.17&csrf_token=${encodeURIComponent(auth.csrf || '')}&SPC_CDS_CHAT=${encodeURIComponent(auth.spcCdsChat || '')}&x-shop-region=ID&_api_source=webchat`;
+    }
+
+    function buildShopeeChatHeaders(auth) {
+      return {
+        Authorization: `Bearer ${auth.token}`,
+        'x-shop-region': 'ID',
+        Accept: 'application/json'
+      };
+    }
+
+    async function ensureShopeeAuth(acc, forceLogin = false) {
+      const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+      const spcCds = cookies.SPC_CDS || acc.shopeeAuth?.spcCds || '';
+      const spcCdsChat = cookies.SPC_CDS_CHAT || spcCds || acc.shopeeAuth?.spcCdsChat || '';
+      const csrf = cookies.csrftoken || acc.shopeeAuth?.csrf || '';
+
+      if (!forceLogin && acc.shopeeAuth && acc.shopeeAuth.token && acc.shopeeAuth.uid && (Date.now() - (acc.shopeeAuth.fetchedAt || 0) < 45 * 60 * 1000)) {
+        acc.shopeeAuth.spcCds = spcCds || acc.shopeeAuth.spcCds;
+        acc.shopeeAuth.spcCdsChat = spcCdsChat || acc.shopeeAuth.spcCdsChat;
+        acc.shopeeAuth.csrf = csrf || acc.shopeeAuth.csrf;
+        return acc.shopeeAuth;
+      }
+
+      let shopName = acc.shopName || acc.label;
+      let shopId = acc.shopeeAuth?.shopId || '';
+      if (spcCds) {
+        try {
+          const infoRes = await liteFetch(acc.partition, `${SHOPEE_BASE}/api/selleraccount/shop_info/?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`, {
+            method: 'GET',
+            headers: { Accept: 'application/json' }
+          });
+          const jInfo = infoRes.json();
+          if (jInfo && jInfo.data) {
+            if (jInfo.data.shop_id) shopId = jInfo.data.shop_id;
+            if (jInfo.data.name) shopName = jInfo.data.name;
+          }
+        } catch (_) {}
+      }
+
+      const loginUrl = `${SHOPEE_BASE}/webchat/api/coreapi/v1.2/login?_v=9.1.17&csrf_token=${encodeURIComponent(csrf)}&SPC_CDS_CHAT=${encodeURIComponent(spcCdsChat)}&x-shop-region=ID&_api_source=webchat`;
+      const loginRes = await liteFetch(acc.partition, loginUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-shop-region': 'ID' },
+        body: '{}'
+      });
+      const lj = loginRes.json();
+      if (!loginRes.ok || !lj || !lj.token) {
+        if (acc.shopeeAuth && acc.shopeeAuth.token) return acc.shopeeAuth;
+        throw new Error(`Shopee login webchat gagal (HTTP ${loginRes.status})`);
+      }
+
+      const userId = lj.user?.id || '';
+      const uid = lj.user?.uid || (userId ? `0-${userId}` : '');
+      acc.shopName = lj.shop?.name || shopName;
+      acc.shopeeAuth = {
+        token: lj.token,
+        userId,
+        uid,
+        shopId: lj.shop?.id || shopId,
+        shopName: acc.shopName,
+        spcCds,
+        spcCdsChat,
+        csrf,
+        fetchedAt: Date.now()
+      };
+      state.authCache[acc.code] = Object.assign(state.authCache[acc.code] || {}, {
+        partition: acc.partition,
+        cookies: state.cookieJar.get(acc.partition) || cookies,
+        shopName: acc.shopName,
+        shopeeAuth: acc.shopeeAuth,
+        updatedAt: Date.now()
+      });
+      saveAuthCache();
+      return acc.shopeeAuth;
+    }
+
+    function formatShopeePreviewText(type, content) {
+      const t = String(type || 'text').toLowerCase();
+      if (t === 'text' && content?.text) return String(content.text);
+      if (t === 'image') return '[Gambar]';
+      if (t === 'image_with_text') return content?.text ? `[Gambar] ${content.text}` : '[Gambar + Teks]';
+      if (t === 'product') return `[Produk] ${content?.product_name || content?.name || ''}`.trim();
+      if (t === 'order') return `[Pesanan] ${content?.order_sn || content?.order_id || ''}`.trim();
+      if (t === 'new_voucher') return '[Voucher]';
+      if (t === 'extended_markdown') return content?.text || content?.markdown || '[Info Sistem]';
+      if (t === 'notification') return content?.text || '[Notifikasi]';
+      return content?.text || `[${type || 'Pesan'}]`;
+    }
+
+    async function fetchShopeeConversations(acc) {
+      let auth = await ensureShopeeAuth(acc, false);
+      const q = buildShopeeChatQuery(auth);
+      const headers = buildShopeeChatHeaders(auth);
+
+      let convRes = await liteFetch(acc.partition, `${SHOPEE_BASE}/webchat/api/v1.2/conversations?${q}`, { method: 'GET', headers });
+      if (convRes.status === 401 || convRes.status === 403) {
+        auth = await ensureShopeeAuth(acc, true);
+        convRes = await liteFetch(acc.partition, `${SHOPEE_BASE}/webchat/api/v1.2/conversations?${buildShopeeChatQuery(auth)}`, {
+          method: 'GET',
+          headers: buildShopeeChatHeaders(auth)
+        });
+      }
+      if (!convRes.ok) throw new Error(`Shopee conversations HTTP ${convRes.status}`);
+
+      const qNow = buildShopeeChatQuery(auth);
+      const hdrNow = buildShopeeChatHeaders(auth);
+      const [pinRes, unreadRes] = await Promise.all([
+        liteFetch(acc.partition, `${SHOPEE_BASE}/webchat/api/v1.2/conversations/pinned/list?${qNow}`, { method: 'GET', headers: hdrNow }).catch(() => null),
+        liteFetch(acc.partition, `${SHOPEE_BASE}/webchat/api/v1.2/conversation/unread-count?biz_id=0&biz_ids=%5B0%2C12%5D&${qNow}`, { method: 'GET', headers: hdrNow }).catch(() => null)
+      ]);
+
+      const rawList = convRes.json();
+      const convArr = Array.isArray(rawList) ? rawList : (Array.isArray(rawList?.conversations) ? rawList.conversations : (Array.isArray(rawList?.data) ? rawList.data : []));
+      const rawPin = pinRes?.json?.();
+      const pinArr = Array.isArray(rawPin) ? rawPin : (Array.isArray(rawPin?.conversations) ? rawPin.conversations : (Array.isArray(rawPin?.data) ? rawPin.data : []));
+      const rawUnread = unreadRes?.json?.();
+      if (rawUnread && typeof rawUnread.total_unread_count === 'number') {
+        acc.unreadCount = rawUnread.total_unread_count;
+      } else if (rawUnread && typeof rawUnread.unread_count === 'number') {
+        acc.unreadCount = rawUnread.unread_count;
+      }
+
+      const byId = new Map();
+      const ingest = (c, forcePinned) => {
+        if (!c || !c.id) return;
+        const tsSec = Number(c.last_message_time || 0);
+        const tsMs = tsSec > 1e12 ? tsSec : (tsSec > 0 ? tsSec * 1000 : (c.last_message_time_nano ? Math.floor(Number(c.last_message_time_nano) / 1e6) : 0));
+        const existing = byId.get(String(c.id));
+        const item = {
+          key: `${acc.code}::${c.id}`,
+          platform: 'SHOPEE',
+          storeCode: acc.code,
+          storeLabel: acc.label,
+          shopName: acc.shopName,
+          conversationId: String(c.id),
+          toId: c.to_id,
+          buyerName: String(c.to_name || `Buyer #${c.to_id || c.id}`),
+          buyerAvatar: c.to_avatar || '',
+          unreadCount: Number(c.unread_count || 0),
+          pinned: Boolean(forcePinned || c.pinned || existing?.pinned),
+          lastTimeMs: tsMs,
+          preview: formatShopeePreviewText(c.latest_message_type, c.latest_message_content),
+          latestFromId: c.latest_message_from_id,
+          raw: c
+        };
+        byId.set(String(c.id), item);
+      };
+      pinArr.forEach((c) => ingest(c, true));
+      convArr.forEach((c) => ingest(c, false));
+      const list = Array.from(byId.values());
+      if (!acc.unreadCount) {
+        acc.unreadCount = list.reduce((s, x) => s + (x.unreadCount > 0 ? 1 : 0), 0);
+      }
+      return list;
+    }
+
+    async function fetchShopeeMessages(acc, convId) {
+      const auth = await ensureShopeeAuth(acc, false);
+      const url = `${SHOPEE_BASE}/webchat/api/v1.2/conversations/${encodeURIComponent(convId)}/messages?limit=40&${buildShopeeChatQuery(auth)}`;
+      const res = await liteFetch(acc.partition, url, { method: 'GET', headers: buildShopeeChatHeaders(auth) });
+      if (!res.ok) throw new Error(`Gagal muat pesan Shopee (HTTP ${res.status})`);
+      const data = res.json();
+      const arr = Array.isArray(data) ? data : (Array.isArray(data?.messages) ? data.messages : (Array.isArray(data?.data) ? data.data : []));
+      const myUidNum = Number(auth.userId || 0);
+      const normalized = arr.map((m) => {
+        const fromId = Number(m.from_id || 0);
+        const isSeller = myUidNum > 0 && fromId === myUidNum;
+        const type = String(m.type || 'text').toLowerCase();
+        const tsRaw = Number(m.created_timestamp || 0);
+        const tsMs = tsRaw > 1e12 ? tsRaw : (tsRaw > 0 ? tsRaw * 1000 : (m.created_at ? Date.parse(m.created_at) : 0));
+        let role = isSeller ? 'SELLER' : 'BUYER';
+        if (type === 'notification') role = 'SYSTEM';
+        return {
+          id: String(m.id || ''),
+          role,
+          senderName: m.from_user_name || (isSeller ? acc.shopName : 'Pembeli'),
+          type,
+          content: m.content || {},
+          text: m.content?.text || m.content?.markdown || '',
+          timeMs: tsMs || 0
+        };
+      });
+      normalized.sort((a, b) => a.timeMs - b.timeMs);
+      return normalized;
+    }
+
+    async function sendShopeeMessage(acc, conv, text) {
+      const auth = await ensureShopeeAuth(acc, false);
+      const url = `${SHOPEE_BASE}/webchat/api/v1.2/messages?${buildShopeeChatQuery(auth)}`;
+      const payload = {
+        request_id: genUuidV4(),
+        to_id: Number(conv.toId),
+        type: 'text',
+        content: { text: String(text) },
+        chat_send_option: { force_send_cancel_order_warning: false, comply_cancel_order_warning: false },
+        biz_id: 0,
+        conversation_id: String(conv.conversationId)
+      };
+      const res = await liteFetch(acc.partition, url, {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, buildShopeeChatHeaders(auth)),
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`Gagal kirim pesan Shopee (HTTP ${res.status})`);
+      return res.json();
+    }
+
+    function normalizeShopeeOrderCard(acc, raw) {
+      const orderId = String(raw.order_id || raw.order_sn || '');
+      const orderSn = String(raw.order_sn || raw.order_id || '');
+      const itemsRaw = raw.order_items || raw.items || raw.item_list || [];
+      const items = itemsRaw.map((it) => ({
+        name: it.product?.name || it.item_name || it.name || 'Produk',
+        sku: it.item_model?.sku || it.model_sku || it.sku || it.item_sku || '-',
+        qty: Number(it.amount || it.quantity || it.qty || 1),
+        price: it.item_price || it.order_price || '',
+        img: it.product?.images?.[0] ? `https://cf.shopee.co.id/file/${it.product.images[0]}` : (it.image || '')
+      }));
+      const statusMap = {
+        1: 'Belum Bayar', 2: 'Perlu Dikirim', 3: 'Dikirim', 4: 'Selesai',
+        5: 'Dibatalkan', 6: 'Pengembalian', 7: 'Perlu Dikirim', 8: 'Dikirim'
+      };
+      const stText = raw.status_text || raw.order_status_text || statusMap[raw.list_type] || statusMap[raw.status] || `Status #${raw.status || '-'}`;
+      const priceVal = raw.total_price || raw.actual_price || raw.escrow_amount || 0;
+      const priceStr = typeof priceVal === 'string' && priceVal.includes('Rp') ? priceVal : formatRp(Number(priceVal) > 1e8 ? Math.round(Number(priceVal) / 1e5) : Number(priceVal));
+      const createTs = Number(raw.create_time || raw.order_create_time || 0);
+      return {
+        key: `${acc.code}::${orderSn || orderId}`,
+        platform: 'SHOPEE',
+        storeCode: acc.code,
+        storeLabel: acc.label,
+        shopName: acc.shopName,
+        orderId: orderSn || orderId,
+        status: stText,
+        buyerName: raw.buyer_user?.user_name || raw.buyer_username || raw.buyer_name || '-',
+        totalPrice: priceStr,
+        courier: raw.shipping_carrier || raw.logistics_channel_name || raw.fulfillment_carrier_name || '-',
+        trackingNo: raw.shipping_traceno || raw.tracking_number || '-',
+        warehouse: raw.warehouse_name || acc.shopName,
+        createTimeMs: createTs > 1e12 ? createTs : createTs * 1000,
+        items,
+        raw
+      };
+    }
+
+    async function fetchShopeeOrders(acc, tabCode = 100) {
+      const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+      const spcCds = cookies.SPC_CDS || acc.shopeeAuth?.spcCds || '';
+      if (!spcCds) {
+        return (acc.cachedOrders || []).map((o) => normalizeShopeeOrderCard(acc, o));
+      }
+      const idxUrl = `${SHOPEE_BASE}/api/v3/order/search_order_list_index?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
+      const idxBody = {
+        order_list_tab: Number(tabCode) || 100,
+        entity_type: 1,
+        filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
+        pagination: { from_page_number: 1, page_number: 1, page_size: 20 },
+        sort: { sort_type: 3, ascending: false }
+      };
+      const r1 = await liteFetch(acc.partition, idxUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(idxBody)
+      });
+      const j1 = r1.json();
+      const ids = (j1?.data?.index_list || []).map((x) => x.order_id).filter(Boolean);
+      if (!r1.ok || !j1 || (j1.code && j1.code !== 0)) {
+        if (acc.cachedOrders && acc.cachedOrders.length) {
+          return acc.cachedOrders.map((o) => normalizeShopeeOrderCard(acc, o));
+        }
+        throw new Error(`Shopee orders HTTP ${r1.status}`);
+      }
+      if (!ids.length) return [];
+
+      const cardUrl = `${SHOPEE_BASE}/api/v3/order/get_simple_order_card_list?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
+      const r2 = await liteFetch(acc.partition, cardUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ order_ids: ids })
+      });
+      const j2 = r2.json();
+      const list = j2?.data?.order_list || j2?.data?.orders || [];
+      if (list.length) {
+        acc.cachedOrders = list;
+        if (state.authCache[acc.code]) {
+          state.authCache[acc.code].cachedOrders = list;
+          saveAuthCache();
+        }
+      }
+      return list.map((o) => normalizeShopeeOrderCard(acc, o));
+    }
+
+    // =========================================================================
+    // B. TIKTOK / TOKOPEDIA PURE API + BYTEDANCE IMCLOUD BINARY PROTOBUF CLIENT
+    // =========================================================================
+    function buildTikTokShopImQuery(sellerId, fp) {
+      return `PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=${encodeURIComponent(sellerId || '')}&im_req_timestamp=${Date.now()}&device_platform=pc&im_version_code=5971&fp=${encodeURIComponent(fp || '')}`;
+    }
+
+    function buildTikTokRestHeaders() {
+      return {
+        'x-tt-oec-region': 'ID',
+        Accept: 'application/json, text/plain, */*'
+      };
+    }
+
+    async function ensureTikTokAuth(acc, forceRefresh = false) {
+      const cookies = await liteGetCookies(acc.partition, TIKTOK_BASE);
+      const sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || acc.tiktokAuth?.sellerId || '';
+      const fp = cookies.s_v_web_id || acc.tiktokAuth?.fp || '';
+
+      if (!forceRefresh && acc.tiktokAuth && acc.tiktokAuth.token && acc.tiktokAuth.csId && (Date.now() - (acc.tiktokAuth.fetchedAt || 0) < 45 * 60 * 1000)) {
+        acc.tiktokAuth.sellerId = sellerId || acc.tiktokAuth.sellerId;
+        acc.tiktokAuth.fp = fp || acc.tiktokAuth.fp;
+        return acc.tiktokAuth;
+      }
+
+      const q1 = buildTikTokShopImQuery(sellerId, fp);
+      const headers = buildTikTokRestHeaders();
+
+      const [shopRes, tokRes] = await Promise.all([
+        liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_shop_and_customer_service_info?${q1}`, { method: 'GET', headers }).catch(() => null),
+        liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_token?${q1}`, { method: 'GET', headers }).catch(() => null)
+      ]);
+
+      const sd = shopRes?.json?.()?.data || {};
+      const td = tokRes?.json?.()?.data || {};
+
+      if (!td.token) {
+        if (acc.tiktokAuth && acc.tiktokAuth.token) return acc.tiktokAuth;
+        throw new Error(`TikTok get_token gagal (HTTP ${tokRes?.status || 0})`);
+      }
+
+      const csId = td.im_customer_service_id || sd.customer_service_info?.im_customer_service_id || acc.tiktokAuth?.csId || '';
+      acc.shopName = sd.shop_name || acc.shopName || acc.label;
+      acc.tiktokAuth = {
+        token: td.token,
+        csId: String(csId),
+        apiUrl: String(td.api_url || TIKTOK_IM_FALLBACK).replace(/\/?$/, '/'),
+        userCursor: td.user_cursor || 0,
+        imShopId: String(sd.im_shop_id || acc.tiktokAuth?.imShopId || ''),
+        oecShopId: String(sd.oec_shop_id || acc.tiktokAuth?.oecShopId || ''),
+        shopName: acc.shopName,
+        sellerId: String(sellerId || sd.oec_shop_id || ''),
+        fp: String(fp),
+        fetchedAt: Date.now()
+      };
+      state.authCache[acc.code] = Object.assign(state.authCache[acc.code] || {}, {
+        partition: acc.partition,
+        cookies: state.cookieJar.get(acc.partition) || cookies,
+        shopName: acc.shopName,
+        tiktokAuth: acc.tiktokAuth,
+        updatedAt: Date.now()
+      });
+      saveAuthCache();
+      return acc.tiktokAuth;
+    }
+
+    async function tiktokProtoPost(acc, path, bodyU8) {
+      const auth = await ensureTikTokAuth(acc, false);
+      const url = `${auth.apiUrl.replace(/\/?$/, '/')}${path.replace(/^\/+/, '')}`;
+      const res = await liteFetch(acc.partition, url, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/x-protobuf',
+          'Content-Type': 'application/x-protobuf'
+        },
+        body: bodyU8
+      });
+      if (!res.ok) throw new Error(`IMCloud ${path} HTTP ${res.status}`);
+      return res.bytes;
+    }
+
+    function parseTikTokMessageContent(rawStr, subType) {
+      const s = String(rawStr || '').trim();
+      if (!s) return { text: '', imageUrl: '', cardText: '' };
+      if (s.startsWith('{') && s.endsWith('}')) {
+        try {
+          const j = JSON.parse(s);
+          if (typeof j.content === 'string') return { text: j.content, imageUrl: '', cardText: '' };
+          if (typeof j.text === 'string') return { text: j.text, imageUrl: '', cardText: '' };
+          if (j.url || j.img_url || j.image_url) {
+            return { text: '', imageUrl: j.url || j.img_url || j.image_url, cardText: '' };
+          }
+          if (j.product_name || j.title) {
+            return { text: '', imageUrl: j.product_img || j.image || '', cardText: `[Produk] ${j.product_name || j.title}${j.price ? ' • ' + j.price : ''}` };
+          }
+          if (j.order_id || j.main_order_id) {
+            return { text: '', imageUrl: '', cardText: `[Pesanan] ${j.order_id || j.main_order_id}` };
+          }
+          return { text: s.slice(0, 300), imageUrl: '', cardText: '' };
+        } catch (_) {}
+      }
+      return { text: s, imageUrl: '', cardText: subType && subType !== 'text' ? `[${subType}]` : '' };
+    }
+
+    async function fetchTikTokBuyerInfo(acc, buyerId) {
+      if (!buyerId) return null;
+      const ck = `${acc.code}:${buyerId}`;
+      if (state.buyerCache.has(ck)) return state.buyerCache.get(ck);
+      const auth = acc.tiktokAuth;
+      if (!auth) return null;
+      try {
+        const q = buildTikTokShopImQuery(auth.sellerId, auth.fp);
+        const res = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_user_info_workbench?im_buyer_id=${encodeURIComponent(buyerId)}&${q}`, {
+          method: 'GET',
+          headers: buildTikTokRestHeaders()
+        });
+        const d = res.json()?.data;
+        if (d && d.user_info) {
+          const info = {
+            name: d.user_info.screen_name || `Buyer ${buyerId}`,
+            avatar: d.user_info.avatar_url || '',
+            tag: d.user_tag || ''
+          };
+          state.buyerCache.set(ck, info);
+          return info;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchTikTokConversationInfo(acc, cid) {
+      if (!cid || !acc.tiktokAuth) return null;
+      const ck = `${acc.code}:${cid}`;
+      if (state.convInfoCache.has(ck)) return state.convInfoCache.get(ck);
+      try {
+        const q = buildTikTokShopImQuery(acc.tiktokAuth.sellerId, acc.tiktokAuth.fp);
+        const res = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/conversation/get_conversation_info_v2?${q}`, {
+          method: 'POST',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, buildTikTokRestHeaders()),
+          body: JSON.stringify({
+            need_no_response_needed_status: true,
+            imcloud_conversation_id: String(cid),
+            need_is_blocked: true
+          })
+        });
+        const d = res.json()?.data || null;
+        if (d) state.convInfoCache.set(ck, d);
+        return d;
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchTikTokConversations(acc) {
+      const auth = await ensureTikTokAuth(acc, false);
+
+      try {
+        const qm = buildTikTokShopImQuery(auth.sellerId, auth.fp);
+        const mRes = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/v1/shop_im/shop/user/get_shop_live_metrics?need_notice=true&need_queue_length=true&need_unread_count=true&${qm}`, {
+          method: 'GET',
+          headers: buildTikTokRestHeaders()
+        });
+        const unreadVal = mRes.json()?.data?.shop_live_metrics?.[0]?.unread_count;
+        if (typeof unreadVal === 'number') acc.unreadCount = unreadVal;
+      } catch (_) {}
+
+      const reqU8 = LiteProto.buildGetByUser({ token: auth.token, csId: auth.csId, cursor: 0, limit: 80 });
+      const respU8 = await tiktokProtoPost(acc, 'v1/message/get_by_user', reqU8);
+      const msgs = LiteProto.parseMessagesResp(respU8, 200);
+
+      const byCid = new Map();
+      msgs.forEach((m) => {
+        if (!m.conversationId) return;
+        const prev = byCid.get(m.conversationId);
+        if (!prev || m.createTimeMs >= prev.lastTimeMs) {
+          const parsed = parseTikTokMessageContent(m.content, m.msgSubType);
+          const preview = parsed.text || parsed.cardText || (parsed.imageUrl ? '[Gambar]' : `[${m.msgSubType || 'Pesan'}]`);
+          const isUnread = m.senderRole === 'BUYER';
+          byCid.set(m.conversationId, {
+            key: `${acc.code}::${m.conversationId}`,
+            platform: 'TIKTOK',
+            storeCode: acc.code,
+            storeLabel: acc.label,
+            shopName: acc.shopName,
+            conversationId: String(m.conversationId),
+            buyerId: m.buyerId || prev?.buyerId || '',
+            buyerName: prev?.buyerName || (m.buyerId ? `Pembeli #${String(m.buyerId).slice(-6)}` : `Room #${String(m.conversationId).slice(-6)}`),
+            buyerAvatar: prev?.buyerAvatar || '',
+            unreadCount: isUnread ? 1 : 0,
+            pinned: false,
+            lastTimeMs: m.createTimeMs || 0,
+            preview,
+            lastSenderRole: m.senderRole,
+            orderId: m.orderId || prev?.orderId || '',
+            raw: m
+          });
+        } else if (m.buyerId && !prev.buyerId) {
+          prev.buyerId = m.buyerId;
+        }
+      });
+
+      const list = Array.from(byCid.values()).sort((a, b) => b.lastTimeMs - a.lastTimeMs);
+
+      await Promise.all(list.slice(0, 15).map(async (conv) => {
+        if (conv.buyerId) {
+          const bInfo = await fetchTikTokBuyerInfo(acc, conv.buyerId);
+          if (bInfo) {
+            conv.buyerName = bInfo.name;
+            conv.buyerAvatar = bInfo.avatar;
+          }
+        }
+      }));
+
+      return list;
+    }
+
+    async function fetchTikTokMessages(acc, convId) {
+      const auth = await ensureTikTokAuth(acc, false);
+      const reqU8 = LiteProto.buildGetByConversation({ token: auth.token, csId: auth.csId, conversationId: convId, anchorIndex: 0, limit: 35 });
+      const respU8 = await tiktokProtoPost(acc, 'v1/message/get_by_conversation', reqU8);
+      const msgs = LiteProto.parseMessagesResp(respU8, 301);
+      fetchTikTokConversationInfo(acc, convId).catch(() => {});
+
+      const normalized = msgs.map((m) => {
+        const parsed = parseTikTokMessageContent(m.content, m.msgSubType);
+        return {
+          id: m.serverMessageId || String(m.createTimeMs),
+          role: m.senderRole,
+          senderName: m.senderRole === 'SELLER' ? acc.shopName : (m.senderRole === 'BUYER' ? 'Pembeli' : m.senderRole),
+          type: parsed.imageUrl ? 'image' : (m.msgSubType || 'text'),
+          content: { url: parsed.imageUrl, cardText: parsed.cardText, orderId: m.orderId },
+          text: parsed.text || parsed.cardText || '',
+          timeMs: m.createTimeMs || 0
+        };
+      });
+      normalized.sort((a, b) => a.timeMs - b.timeMs);
+      return normalized;
+    }
+
+    async function sendTikTokMessage(acc, conv, text) {
+      const auth = await ensureTikTokAuth(acc, false);
+      const clientMessageId = genUuidV4();
+      const bodyU8 = LiteProto.buildSendMessage({
+        token: auth.token,
+        csId: auth.csId,
+        shopId: auth.imShopId || auth.oecShopId || auth.sellerId,
+        conversationId: conv.conversationId,
+        text: String(text),
+        clientMessageId
+      });
+      const respU8 = await tiktokProtoPost(acc, 'v1/message/send', bodyU8);
+      return respU8;
+    }
+
+    function normalizeTikTokOrder(acc, o) {
+      const id = String(o.main_order_id || '');
+      const stCode = Number(o.order_status_module?.[0]?.main_order_status || 0);
+      const stText = TT_STATUS_MAP[stCode] || `Status #${stCode || '-'}`;
+      const deliv = o.delivery_module?.[0] || {};
+      const items = (o.sku_module || []).map((sk) => ({
+        name: sk.product_name || 'Produk',
+        sku: sk.seller_sku_name || sk.sku_name || '-',
+        qty: Number(sk.quantity || 1),
+        price: sk.sale_price?.format_price || '',
+        img: sk.sku_image?.url_list?.[0] || sk.product_image?.url_list?.[0] || ''
+      }));
+      const createSec = Number(o.trade_order_module?.create_time || 0);
+      return {
+        key: `${acc.code}::${id}`,
+        platform: 'TIKTOK',
+        storeCode: acc.code,
+        storeLabel: acc.label,
+        shopName: acc.shopName,
+        orderId: id,
+        status: stText,
+        buyerName: o.buyer_info_module?.buyer_nickname || '-',
+        totalPrice: o.price_module?.grand_total?.format_price || '-',
+        courier: deliv.shipment_provider_info?.name || '-',
+        trackingNo: deliv.tracking_no || '-',
+        warehouse: deliv.warehouse_name || acc.shopName,
+        createTimeMs: createSec > 1e12 ? createSec : createSec * 1000,
+        items,
+        raw: o
+      };
+    }
+
+    async function fetchTikTokOrders(acc, tabVal = '0') {
+      const cookies = await liteGetCookies(acc.partition, TIKTOK_BASE);
+      const sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || acc.tiktokAuth?.sellerId || '';
+      if (!sellerId) {
+        return (acc.cachedOrders || []).map((o) => normalizeTikTokOrder(acc, o));
+      }
+      const url = `${TIKTOK_BASE}/api/fulfillment/order/list?aid=4068&locale=id-ID&oec_seller_id=${encodeURIComponent(sellerId)}&seller_id=${encodeURIComponent(sellerId)}`;
+      const res = await liteFetch(acc.partition, url, {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, buildTikTokRestHeaders()),
+        body: JSON.stringify({
+          search_condition: { condition_list: { search_tab: { value: [String(tabVal)] } } },
+          sort_info: '6',
+          count: 20,
+          offset: 0,
+          pagination_type: 0
+        })
+      });
+      const j = res.json();
+      const arr = j?.data?.main_orders;
+      if (!res.ok || !Array.isArray(arr)) {
+        if (acc.cachedOrders && acc.cachedOrders.length) {
+          return acc.cachedOrders.map((o) => normalizeTikTokOrder(acc, o));
+        }
+        throw new Error(`TikTok orders HTTP ${res.status}`);
+      }
+      if (arr.length) {
+        acc.cachedOrders = arr;
+        if (state.authCache[acc.code]) {
+          state.authCache[acc.code].cachedOrders = arr;
+          saveAuthCache();
+        }
+      }
+      return arr.map((o) => normalizeTikTokOrder(acc, o));
+    }
+
+    // =========================================================================
+    // C. SYNC ORCHESTRATION, UI RENDERING & THEME SWITCHER
+    // =========================================================================
+    function applyTheme() {
+      const root = document.getElementById('lite-mode-root');
+      const btn = document.getElementById('lmThemeBtn');
+      if (!root) return;
+      let useShopee = false;
+      if (state.themeMode === 'SHOPEE') {
+        useShopee = true;
+      } else if (state.themeMode === 'TIKTOK') {
+        useShopee = false;
+      } else {
+        const pf = document.getElementById('lmPlatformFilter')?.value || 'ALL';
+        if (pf === 'SHOPEE') useShopee = true;
+        else if (pf === 'TIKTOK') useShopee = false;
+        else if (state.selectedKey) {
+          const selCode = state.selectedKey.split('::')[0];
+          useShopee = !isTikTokStore(selCode);
+        }
+      }
+      root.classList.toggle('theme-shopee', useShopee);
+      if (btn) {
+        btn.innerText = state.themeMode === 'AUTO' ? '🎨 Tema: Auto' : (state.themeMode === 'SHOPEE' ? '🎨 Tema: Shopee' : '🎨 Tema: Tokped');
+      }
+    }
+
+    function cycleTheme() {
+      state.themeMode = state.themeMode === 'AUTO' ? 'SHOPEE' : (state.themeMode === 'SHOPEE' ? 'TIKTOK' : 'AUTO');
+      applyTheme();
+    }
+
+    function toggleLeftList() {
+      state.listHidden = !state.listHidden;
+      const grid = document.getElementById('lmBodyGrid');
+      const btn = document.getElementById('lmToggleListBtn');
+      if (grid) grid.classList.toggle('list-hidden', state.listHidden);
+      if (btn) btn.innerText = state.listHidden ? '▶ Tampilkan Daftar' : '◀ Sembunyikan Daftar';
+    }
+
+    function populateStoreSelect() {
+      const sel = document.getElementById('lmStoreFilter');
+      if (!sel) return;
+      const cur = sel.value || 'ALL';
+      const pf = document.getElementById('lmPlatformFilter')?.value || 'ALL';
+      const opts = ['<option value="ALL">Semua Toko</option>'];
+      state.accounts.forEach((acc) => {
+        if (pf !== 'ALL' && acc.platform !== pf) return;
+        opts.push(`<option value="${esc(acc.code)}">${esc(acc.label)} — ${esc(acc.shopName)}</option>`);
+      });
+      sel.innerHTML = opts.join('');
+      if (state.accounts.some((a) => a.code === cur)) sel.value = cur;
+      else sel.value = 'ALL';
+    }
+
+    function updateStatusFilterOptions() {
+      const sel = document.getElementById('lmStatusFilter');
+      if (!sel) return;
+      if (state.tab === 'CHAT') {
+        sel.innerHTML = `
+          <option value="ALL">Semua Chat</option>
+          <option value="UNREAD">Belum Dibaca</option>
+          <option value="PINNED">Disematkan (Pin)</option>
+        `;
+      } else {
+        sel.innerHTML = `
+          <option value="ALL">Semua Status</option>
+          <option value="Perlu Dikirim">Perlu Dikirim</option>
+          <option value="Belum Bayar">Belum Bayar</option>
+          <option value="Dikirim">Dikirim</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Dibatalkan">Dibatalkan / Retur</option>
+        `;
+      }
+    }
+
+    function updateNoticeBar() {
+      const el = document.getElementById('lmNoticeBar');
+      if (!el) return;
+      const failed = state.accounts.filter((a) => a.status === 'error');
+      const okCnt = state.accounts.filter((a) => a.status === 'ok').length;
+      if (state.syncing && !state.conversations.length && !state.orders.length) {
+        el.classList.add('show');
+        el.innerText = `⏳ Menyinkronkan data Pure API untuk ${state.accounts.length} lapak aktif...`;
+        return;
+      }
+      if (failed.length > 0) {
+        const names = failed.slice(0, 6).map((a) => `${a.label}`).join(', ') + (failed.length > 6 ? ` (+${failed.length - 6})` : '');
+        el.classList.add('show');
+        el.innerText = `⚠️ ${failed.length}/${state.accounts.length} lapak belum punya sesi login aktif (${names}). Login dulu di Mode Normal (Ctrl+Shift+N) lalu kembali ke Mode Lite.`;
+      } else if (okCnt === 0 && state.accounts.length === 0) {
+        el.classList.add('show');
+        el.innerText = 'Tidak ada toko ON yang aktif di sidebar.';
+      } else {
+        el.classList.remove('show');
+        el.innerText = '';
+      }
+    }
+
+    function updateHeaderMetrics() {
+      const wvCount = document.querySelectorAll('webview').length;
+      const ramPill = document.getElementById('lmRamStatPill');
+      if (ramPill) {
+        const okCnt = state.accounts.filter((a) => a.status === 'ok').length;
+        ramPill.innerText = `${wvCount} Webview • ${okCnt}/${state.accounts.length} Lapak API`;
+      }
+      const totalUnread = state.conversations.reduce((s, c) => s + (c.unreadCount > 0 ? 1 : 0), 0);
+      const cp = document.getElementById('lmChatUnreadPill');
+      if (cp) cp.innerText = totalUnread > 0 ? `(${totalUnread})` : '';
+      const op = document.getElementById('lmOrderCountPill');
+      if (op) op.innerText = state.orders.length > 0 ? `(${state.orders.length})` : '';
+    }
+
+    function getFilteredList() {
+      const q = (document.getElementById('lmSearchInput')?.value || '').trim().toLowerCase();
+      const pf = document.getElementById('lmPlatformFilter')?.value || 'ALL';
+      const st = document.getElementById('lmStoreFilter')?.value || 'ALL';
+      const fl = document.getElementById('lmStatusFilter')?.value || 'ALL';
+
+      if (state.tab === 'CHAT') {
+        return state.conversations.filter((c) => {
+          if (pf !== 'ALL' && c.platform !== pf) return false;
+          if (st !== 'ALL' && c.storeCode !== st) return false;
+          if (fl === 'UNREAD' && !(c.unreadCount > 0)) return false;
+          if (fl === 'PINNED' && !c.pinned) return false;
+          if (q) {
+            const hay = `${c.buyerName} ${c.preview} ${c.storeCode} ${c.storeLabel} ${c.shopName}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      return state.orders.filter((o) => {
+        if (pf !== 'ALL' && o.platform !== pf) return false;
+        if (st !== 'ALL' && o.storeCode !== st) return false;
+        if (fl !== 'ALL' && !String(o.status || '').toLowerCase().includes(fl.toLowerCase())) return false;
+        if (q) {
+          const skuStr = (o.items || []).map((i) => `${i.name} ${i.sku}`).join(' ');
+          const hay = `${o.orderId} ${o.buyerName} ${o.courier} ${o.trackingNo} ${o.storeCode} ${o.storeLabel} ${skuStr}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderList() {
+      const box = document.getElementById('lmListScroll');
+      const hdr = document.getElementById('lmListHeader');
+      const cntEl = document.getElementById('lmCountBadge');
+      if (!box) return;
+
+      if (hdr) {
+        hdr.innerHTML = state.tab === 'CHAT'
+          ? '<span>Pembeli &amp; Pesan Terakhir</span><span>Lapak</span><span style="text-align:right;">Waktu</span>'
+          : '<span>No. Pesanan &amp; Produk</span><span>Lapak / Status</span><span style="text-align:right;">Total</span>';
+      }
+
+      const items = getFilteredList();
+      if (cntEl) {
+        if (state.tab === 'CHAT') {
+          const unr = items.filter((c) => c.unreadCount > 0).length;
+          cntEl.innerText = `${items.length} chat • ${unr} unread`;
+        } else {
+          cntEl.innerText = `${items.length} pesanan`;
+        }
+      }
+
+      if (!items.length) {
+        box.innerHTML = `<div class="lm-empty">${state.syncing ? '⏳ Mengambil data Pure API...' : (state.tab === 'CHAT' ? 'Belum ada percakapan cocok dengan filter.' : 'Belum ada pesanan cocok dengan filter.')}</div>`;
+        return;
+      }
+
+      if (state.tab === 'CHAT') {
+        box.innerHTML = items.map((c) => {
+          const sel = state.selectedKey === c.key;
+          const platCls = c.platform === 'SHOPEE' ? 'shopee' : 'tiktok';
+          const platLbl = c.platform === 'SHOPEE' ? 'Shopee' : 'TT/Tokped';
+          return `
+            <div class="lm-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(c.key)}')">
+              <div style="min-width:0;">
+                <div class="lm-row-title">
+                  ${c.pinned ? '<span class="lm-tag pinned">PIN</span>' : ''}
+                  <span class="lm-row-title-txt">${esc(c.buyerName)}</span>
+                  ${c.unreadCount > 0 ? `<span class="lm-tag unread">${c.unreadCount}</span>` : ''}
+                </div>
+                <div class="lm-row-sub">${esc(c.preview || '-')}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start; min-width:0;">
+                <span class="lm-tag ${platCls}">${esc(platLbl)}</span>
+                <span style="font-size:11.5px; font-weight:700; color:#334155; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">${esc(c.storeLabel)}</span>
+              </div>
+              <div style="text-align:right; font-size:11.2px; color:#64748b; white-space:nowrap;">${esc(formatShortTime(c.lastTimeMs))}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        box.innerHTML = items.map((o) => {
+          const sel = state.selectedKey === o.key;
+          const platCls = o.platform === 'SHOPEE' ? 'shopee' : 'tiktok';
+          const firstItem = o.items?.[0];
+          const prodLine = firstItem
+            ? `${firstItem.sku && firstItem.sku !== '-' ? `[${firstItem.sku}] ` : ''}${firstItem.name} (x${firstItem.qty})${o.items.length > 1 ? ` +${o.items.length - 1} lain` : ''}`
+            : (o.buyerName || '-');
+          return `
+            <div class="lm-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')">
+              <div style="min-width:0;">
+                <div class="lm-row-title">
+                  <span class="lm-row-title-txt">${esc(o.orderId)}</span>
+                </div>
+                <div class="lm-row-sub">${esc(prodLine)}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start; min-width:0;">
+                <span class="lm-tag ${platCls}">${esc(o.storeLabel)}</span>
+                <span class="lm-tag status">${esc(o.status)}</span>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:700; font-size:11.8px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div>
+                <div style="font-size:10.5px; color:#64748b; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderRightDetail() {
+      const titleEl = document.getElementById('lmRightTitle');
+      const metaEl = document.getElementById('lmRightMeta');
+      const reloadBtn = document.getElementById('lmReloadRoomBtn');
+      const contentEl = document.getElementById('lmRightContent');
+      const footerEl = document.getElementById('lmRightFooter');
+      if (!contentEl) return;
+
+      if (!state.selectedKey) {
+        if (titleEl) titleEl.innerText = 'Pilih percakapan atau pesanan di sebelah kiri';
+        if (metaEl) metaEl.innerText = '';
+        if (reloadBtn) reloadBtn.style.display = 'none';
+        if (footerEl) footerEl.style.display = 'none';
+        contentEl.innerHTML = '<div class="lm-empty">⚡ Mode Lite (Pure API) aktif.<br>Pilih salah satu chat atau pesanan di panel kiri untuk melihat detailnya.<br><br>Tekan <b>Ctrl + Shift + N</b> kapan saja untuk kembali ke Mode Normal.</div>';
+        return;
+      }
+
+      if (state.tab === 'CHAT') {
+        const conv = state.conversations.find((c) => c.key === state.selectedKey);
+        if (!conv) {
+          state.selectedKey = '';
+          renderRightDetail();
+          return;
+        }
+        const platCls = conv.platform === 'SHOPEE' ? 'shopee' : 'tiktok';
+        if (titleEl) titleEl.innerHTML = `${esc(conv.buyerName)} <span class="lm-tag ${platCls}" style="margin-left:4px;">${esc(conv.storeLabel)}</span>`;
+        if (metaEl) metaEl.innerText = `Room: ${conv.conversationId}`;
+        if (reloadBtn) reloadBtn.style.display = 'inline-block';
+        if (footerEl) footerEl.style.display = 'flex';
+
+        if (state.roomLoading && !state.roomMessages.length) {
+          contentEl.innerHTML = '<div class="lm-empty">⏳ Memuat riwayat pesan Pure API...</div>';
+          return;
+        }
+        if (!state.roomMessages.length) {
+          contentEl.innerHTML = '<div class="lm-empty">Belum ada pesan di percakapan ini.</div>';
+          return;
+        }
+
+        contentEl.innerHTML = state.roomMessages.map((m) => {
+          const roleCls = m.role === 'SELLER' ? 'seller' : (m.role === 'AUTO' ? 'auto' : (m.role === 'SYSTEM' ? 'system' : ''));
+          let extraHtml = '';
+          const c = m.content || {};
+          if (m.type === 'image' || m.type === 'image_with_text') {
+            const imgUrl = c.url || c.image_url || c.thumb_url || '';
+            if (imgUrl) {
+              extraHtml += `<img class="lm-msg-img" src="${esc(imgUrl)}" alt="Gambar" onclick="openImgZoomLightbox(this.src)">`;
+            }
+          } else if (m.type === 'product') {
+            const pname = c.product_name || c.name || 'Produk';
+            const pprice = c.price || c.price_str || '';
+            extraHtml += `<div class="lm-msg-card">🛍️ <b>${esc(pname)}</b>${pprice ? ` • ${esc(pprice)}` : ''}</div>`;
+          } else if (m.type === 'order') {
+            extraHtml += `<div class="lm-msg-card">📦 Pesanan: <b>${esc(c.order_sn || c.order_id || '-')}</b></div>`;
+          } else if (m.type === 'new_voucher') {
+            extraHtml += `<div class="lm-msg-card">🎟️ Voucher Toko</div>`;
+          } else if (c.cardText && c.cardText !== m.text) {
+            extraHtml += `<div class="lm-msg-card">${esc(c.cardText)}</div>`;
+          }
+          const bodyTxt = m.text ? esc(m.text) : (extraHtml ? '' : `<span style="color:#94a3b8;">[${esc(m.type || 'Pesan')}]</span>`);
+          return `
+            <div class="lm-msg ${roleCls}">
+              <div class="lm-msg-meta">
+                <b>${esc(m.senderName || m.role)}</b>
+                <span>${esc(formatShortTime(m.timeMs))}</span>
+              </div>
+              <div>${bodyTxt}</div>
+              ${extraHtml}
+            </div>
+          `;
+        }).join('');
+        contentEl.scrollTop = contentEl.scrollHeight;
+      } else {
+        const ord = state.orders.find((o) => o.key === state.selectedKey);
+        if (!ord) {
+          state.selectedKey = '';
+          renderRightDetail();
+          return;
+        }
+        const platCls = ord.platform === 'SHOPEE' ? 'shopee' : 'tiktok';
+        if (titleEl) titleEl.innerHTML = `Pesanan ${esc(ord.orderId)} <span class="lm-tag ${platCls}" style="margin-left:4px;">${esc(ord.storeLabel)}</span>`;
+        if (metaEl) metaEl.innerText = ord.status;
+        if (reloadBtn) reloadBtn.style.display = 'inline-block';
+        if (footerEl) footerEl.style.display = 'none';
+
+        const itemsHtml = (ord.items || []).map((it) => `
+          <div class="lm-ord-item">
+            ${it.img ? `<img class="lm-ord-img" src="${esc(it.img)}" alt="">` : '<div class="lm-ord-img"></div>'}
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; color:#111827; line-height:1.35;">${esc(it.name)}</div>
+              <div style="font-size:11.5px; color:#64748b; margin-top:2px;">SKU: <b>${esc(it.sku)}</b></div>
+            </div>
+            <div style="text-align:right; white-space:nowrap;">
+              <div style="font-weight:800; color:#111827;">x${esc(it.qty)}</div>
+              ${it.price ? `<div style="font-size:11.5px; color:#64748b;">${esc(it.price)}</div>` : ''}
+            </div>
+          </div>
+        `).join('') || '<div style="color:#94a3b8;">Detail produk tidak tersedia.</div>';
+
+        contentEl.innerHTML = `
+          <div class="lm-card">
+            <div class="lm-card-title">
+              <span>📋 Ringkasan Pesanan</span>
+              <span class="lm-tag status">${esc(ord.status)}</span>
+            </div>
+            <div class="lm-kv-grid">
+              <div class="lm-kv-k">No. Pesanan</div><div class="lm-kv-v">${esc(ord.orderId)} <button type="button" class="lm-btn-secondary" style="padding:1px 7px; font-size:11px; margin-left:6px;" onclick="writeTextToHostClipboard('${esc(ord.orderId)}'); showToast('No. Pesanan disalin!');">Salin</button></div>
+              <div class="lm-kv-k">Lapak / Toko</div><div class="lm-kv-v">${esc(ord.storeLabel)} (${esc(ord.shopName)})</div>
+              <div class="lm-kv-k">Pembeli</div><div class="lm-kv-v">${esc(ord.buyerName)}</div>
+              <div class="lm-kv-k">Waktu Pesanan</div><div class="lm-kv-v">${esc(formatShortTime(ord.createTimeMs))}</div>
+              <div class="lm-kv-k">Total Nilai</div><div class="lm-kv-v" style="color:var(--lm-accent-text); font-size:14px;">${esc(ord.totalPrice)}</div>
+              <div class="lm-kv-k">Kurir / Ekspedisi</div><div class="lm-kv-v">${esc(ord.courier)}</div>
+              <div class="lm-kv-k">No. Resi</div><div class="lm-kv-v">${esc(ord.trackingNo)}${ord.trackingNo && ord.trackingNo !== '-' ? ` <button type="button" class="lm-btn-secondary" style="padding:1px 7px; font-size:11px; margin-left:6px;" onclick="writeTextToHostClipboard('${esc(ord.trackingNo)}'); showToast('No. Resi disalin!');">Salin</button>` : ''}</div>
+              <div class="lm-kv-k">Gudang</div><div class="lm-kv-v">${esc(ord.warehouse)}</div>
+            </div>
+          </div>
+          <div class="lm-card">
+            <div class="lm-card-title"><span>📦 Daftar Produk (${(ord.items || []).length} item)</span></div>
+            ${itemsHtml}
+          </div>
+        `;
+      }
+    }
+
+    async function selectItem(key) {
+      state.selectedKey = key;
+      applyTheme();
+      renderList();
+      if (state.tab === 'ORDER') {
+        renderRightDetail();
+        return;
+      }
+      const conv = state.conversations.find((c) => c.key === key);
+      if (!conv) return;
+      const acc = state.accounts.find((a) => a.code === conv.storeCode);
+      if (!acc) return;
+
+      state.roomLoading = true;
+      state.roomMessages = [];
+      renderRightDetail();
+
+      try {
+        const msgs = conv.platform === 'SHOPEE'
+          ? await fetchShopeeMessages(acc, conv.conversationId)
+          : await fetchTikTokMessages(acc, conv.conversationId);
+        if (state.selectedKey === key) {
+          state.roomMessages = msgs;
+          state.roomLoading = false;
+          renderRightDetail();
+          setTimeout(() => document.getElementById('lmReplyBox')?.focus(), 40);
+        }
+      } catch (err) {
+        if (state.selectedKey === key) {
+          state.roomLoading = false;
+          const contentEl = document.getElementById('lmRightContent');
+          if (contentEl) contentEl.innerHTML = `<div class="lm-empty">❌ Gagal memuat percakapan:<br>${esc(err?.message || err)}</div>`;
+        }
+      }
+    }
+
+    async function reloadSelectedDetail() {
+      if (!state.selectedKey) return;
+      if (state.tab === 'CHAT') {
+        await selectItem(state.selectedKey);
+      } else {
+        await syncAll(true);
+      }
+    }
+
+    function clearReplyBox() {
+      const box = document.getElementById('lmReplyBox');
+      if (box) { box.value = ''; box.focus(); }
+    }
+
+    function onReplyKeydown(ev) {
+      if (ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        sendCurrentReply();
+      }
+    }
+
+    async function sendCurrentReply() {
+      if (!state.active || state.tab !== 'CHAT' || !state.selectedKey) return;
+      const box = document.getElementById('lmReplyBox');
+      const btn = document.getElementById('lmSendBtn');
+      const text = (box?.value || '').trim();
+      if (!text) return;
+
+      const conv = state.conversations.find((c) => c.key === state.selectedKey);
+      const acc = conv ? state.accounts.find((a) => a.code === conv.storeCode) : null;
+      if (!conv || !acc) return;
+
+      if (btn) { btn.disabled = true; btn.innerText = 'Mengirim...'; }
+      try {
+        if (conv.platform === 'SHOPEE') {
+          await sendShopeeMessage(acc, conv, text);
+        } else {
+          await sendTikTokMessage(acc, conv, text);
+        }
+        if (box) box.value = '';
+        state.roomMessages.push({
+          id: 'local_' + Date.now(),
+          role: 'SELLER',
+          senderName: acc.shopName,
+          type: 'text',
+          content: { text },
+          text,
+          timeMs: Date.now()
+        });
+        conv.preview = text;
+        conv.lastTimeMs = Date.now();
+        conv.unreadCount = 0;
+        renderRightDetail();
+        renderList();
+        updateHeaderMetrics();
+        showToast(`✅ Balasan terkirim ke ${conv.buyerName} (${conv.storeLabel})`);
+      } catch (err) {
+        showToast(`❌ Gagal kirim: ${String(err?.message || err)}`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = 'Kirim Balasan ➤'; }
+      }
+    }
+
+    async function syncAll(manual = false) {
+      if (!state.active || state.syncing) return;
+      state.syncing = true;
+      const btn = document.getElementById('lmSyncBtn');
+      if (btn && manual) btn.innerText = '⏳ Sync...';
+      updateNoticeBar();
+
+      const allConvs = [];
+      const allOrders = [];
+
+      await Promise.all(state.accounts.map(async (acc) => {
+        try {
+          if (state.tab === 'CHAT' || manual) {
+            const list = acc.platform === 'SHOPEE'
+              ? await fetchShopeeConversations(acc)
+              : await fetchTikTokConversations(acc);
+            list.forEach((c) => allConvs.push(c));
+          }
+          if (state.tab === 'ORDER' || manual) {
+            const oList = acc.platform === 'SHOPEE'
+              ? await fetchShopeeOrders(acc, 100)
+              : await fetchTikTokOrders(acc, '0');
+            oList.forEach((o) => allOrders.push(o));
+          }
+          acc.status = 'ok';
+          acc.error = '';
+        } catch (err) {
+          acc.status = 'error';
+          acc.error = String(err?.message || err);
+        }
+      }));
+
+      if (state.tab === 'CHAT' || manual) {
+        allConvs.sort((a, b) => {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          if ((a.unreadCount > 0) !== (b.unreadCount > 0)) return a.unreadCount > 0 ? -1 : 1;
+          return (b.lastTimeMs || 0) - (a.lastTimeMs || 0);
+        });
+        state.conversations = allConvs;
+      }
+      if (state.tab === 'ORDER' || manual) {
+        allOrders.sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
+        state.orders = allOrders;
+      }
+
+      if (state.tab === 'CHAT' && state.selectedKey) {
+        const curConv = state.conversations.find((c) => c.key === state.selectedKey);
+        const curAcc = curConv ? state.accounts.find((a) => a.code === curConv.storeCode) : null;
+        if (curConv && curAcc && curAcc.status === 'ok') {
+          try {
+            const freshMsgs = curConv.platform === 'SHOPEE'
+              ? await fetchShopeeMessages(curAcc, curConv.conversationId)
+              : await fetchTikTokMessages(curAcc, curConv.conversationId);
+            if (freshMsgs.length && state.selectedKey === curConv.key) {
+              state.roomMessages = freshMsgs;
+              renderRightDetail();
+            }
+          } catch (_) {}
+        }
+      }
+
+      state.syncing = false;
+      if (btn) btn.innerText = '↻ Sync Sekarang';
+      populateStoreSelect();
+      updateNoticeBar();
+      updateHeaderMetrics();
+      renderList();
+      if (state.tab === 'ORDER' && state.selectedKey) renderRightDetail();
+    }
+
+    function switchMainTab(tab) {
+      state.tab = tab === 'ORDER' ? 'ORDER' : 'CHAT';
+      state.selectedKey = '';
+      state.roomMessages = [];
+      document.getElementById('lmTabChatBtn')?.classList.toggle('active', state.tab === 'CHAT');
+      document.getElementById('lmTabOrderBtn')?.classList.toggle('active', state.tab === 'ORDER');
+      updateStatusFilterOptions();
+      renderList();
+      renderRightDetail();
+      if ((state.tab === 'ORDER' && !state.orders.length) || (state.tab === 'CHAT' && !state.conversations.length)) {
+        syncAll(true);
+      }
+    }
+
+    function onFilterChange() {
+      populateStoreSelect();
+      applyTheme();
+      renderList();
+    }
+
+    // === MASUK MODE LITE (Ctrl + Shift + L) ===
+    async function enterLiteMode() {
+      if (state.active || state.entering) return;
+      state.entering = true;
+      showToast('⚡ Masuk Mode Lite: mengambil sesi login & mematikan semua Webview...');
+
+      state.normalSnapshot = {
+        selectedStore,
+        activeTab,
+        openKeys: Array.from(views.keys())
+      };
+
+      state.accounts = discoverAccountsFromApp();
+      await harvestAuthFromActiveWebviews(state.accounts);
+
+      window.__csLiteModeActive = true;
+      state.active = true;
+      state.entering = false;
+      stopAndDestroyAllWebviews();
+
+      const root = document.getElementById('lite-mode-root');
+      if (root) root.classList.add('active');
+      state.tab = 'CHAT';
+      state.selectedKey = '';
+      state.roomMessages = [];
+      document.getElementById('lmTabChatBtn')?.classList.add('active');
+      document.getElementById('lmTabOrderBtn')?.classList.remove('active');
+      updateStatusFilterOptions();
+      populateStoreSelect();
+      applyTheme();
+      updateHeaderMetrics();
+      renderList();
+      renderRightDetail();
+
+      await syncAll(true);
+      clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(() => {
+        if (state.active) syncAll(false);
+      }, 12000);
+
+      showToast('⚡ Mode Lite (Pure API • 0 Webview) AKTIF! Tekan Ctrl+Shift+N untuk kembali ke Mode Normal.');
+    }
+
+    // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
+    function exitLiteMode() {
+      if (!state.active) return;
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+      state.active = false;
+      state.syncing = false;
+      window.__csLiteModeActive = false;
+
+      const root = document.getElementById('lite-mode-root');
+      if (root) root.classList.remove('active');
+
+      const snap = state.normalSnapshot || { selectedStore: 'ALL', activeTab: isFeatureVisible('CHAT') ? 'CHAT' : getFirstVisibleTab(), openKeys: [] };
+      state.normalSnapshot = null;
+
+      if (isFeatureVisible('CHAT')) {
+        bootTabForAllStores('CHAT', false);
+      }
+      selectStore(snap.selectedStore || 'ALL', snap.activeTab || (isFeatureVisible('CHAT') ? 'CHAT' : getFirstVisibleTab()));
+
+      const extraKeys = (snap.openKeys || []).filter((k) => !k.endsWith(':CHAT'));
+      extraKeys.forEach((k, idx) => {
+        const [st, tb] = k.split(':');
+        if (st && tb && isStoreActive(st) && isFeatureVisible(tb)) {
+          setTimeout(() => createWebview(st, tb), 500 + idx * 450);
+        }
+      });
+
+      updateRamButton();
+      renderSidebar();
+      updateLayoutState();
+      showToast('🖥 Kembali ke Mode Normal — Webview sedang dihidupkan kembali.');
+    }
+
+    return {
+      enterLiteMode,
+      exitLiteMode,
+      switchMainTab,
+      toggleLeftList,
+      cycleTheme,
+      onFilterChange,
+      renderList,
+      selectItem,
+      reloadSelectedDetail,
+      clearReplyBox,
+      onReplyKeydown,
+      sendCurrentReply,
+      syncAll,
+      liteFetch,
+      liteGetCookies,
+      getState: () => state
+    };
+  })();
+  window.LiteModeEngine = LiteModeEngine;
 
 </script>
 </body>

@@ -1,9 +1,9 @@
 {
-  "version": "2.10.15",
+  "version": "2.10.16",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "0570a8fc6a51bb5b4ae31e47d509dc9a961611cc3076f30059446b0dbc0778ca",
-  "notes": "v2.10.15: Fitur rahasia tahan Ctrl+Shift+K+P (3 detik) kini hadir dengan Built-in JavaScript Installer ala Tampermonkey (mulai kosong dulu \u2014 upload/drag-drop file .js/.user.js, paste kode, atau tarik dari URL). Setelah diinstal, tab Kelola Lapak Shopee & Kelola Lapak TTS langsung menampilkan UI persis buatan Anda di halaman asli untuk masing-masing toko maupun SEMUA LAPAK, lengkap dengan pilihan multi-lapak target (Semua / 1 lapak / beberapa lapak) serta pencarian SKU lintas lapak terpilih.",
-  "releasedAt": "10 Des 2026 12:02 WIB",
+  "sha256": "bf447556955b15747ae24b5390d411f4ca5408a607e3b4b491a0bb2f44cc2d33",
+  "notes": "v2.10.16: Menambahkan Mode Lite (Pure API \u2014 0 Webview) untuk hemat RAM & CPU secara drastis tanpa mengubah perilaku startup Mode Normal v2.10.15. Tekan Ctrl+Shift+L (terdeteksi juga dari dalam webview) untuk menghentikan & menutup 100% webview dan masuk ke Dashboard Mode Lite (UI All-in-One Updater Hijau Tokopedia & Oranye Shopee) dengan Pure API Shopee Webchat/Orders dan TikTok/Tokopedia REST + ByteDance IMCloud Binary Protobuf (Pure-JS Uint8Array). Tekan Ctrl+Shift+N atau klik 'Mode Normal' untuk kembali ke Mode Normal.",
+  "releasedAt": "10 Des 2026 15:10 WIB",
   "installerUrl": ""
 }
