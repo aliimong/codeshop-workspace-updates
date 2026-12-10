@@ -1,9 +1,9 @@
 {
-  "version": "2.10.13",
+  "version": "2.10.14",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "47feb7f2e4a947fabfe45feeb7393606dbd09d01c28539f667a81a746f18b607",
-  "notes": "v2.10.13: Fix bug Shopee bagian Dibalas/Sudah Dibalas auto-dropdown saat buka chat, Sorting SEMUA LAPAK -> Chat (Belum Dibalas/Belum Dibaca urut waktu TERLAMA di atas; Sudah Dibaca urut waktu TERBARU di atas + dukungan format waktu Tokped/TT), Jadwal Aktif AI per cabang lapak (jam mulai-selesai berbeda tiap cabang, mendukung shift lintas tengah malam + indikator bintang kuning Standby di sidebar), serta perbaikan 8 hambatan AI (deteksi titik merah tanpa angka Shopee, deteksi isUnreplied Tokped/TT, mark-unread Tokped/TT, skip luar Order confirmation, auto-search fallback saat pembeli bergeser, lastAiReplyAt hanya diset saat terkirim, polling CHAT tetap penuh di tab AI Gemini, dan refresh pasca-kirim lebih cepat).",
-  "releasedAt": "10 Des 2026 10:55 WIB",
+  "sha256": "7feabb407fe07089a9d04f9ec88a8f0b4c63aca6e012b115202ef70206359e49",
+  "notes": "v2.10.14: Fitur rahasia 'Kelola Lapak Shopee' & 'Kelola Lapak TTS' yang tersedia di SEMUA LAPAK maupun masing-masing toko, hanya muncul saat menahan tombol Ctrl + Shift + K + P selama 3 detik (otomatis tersembunyi lagi saat restart / tahan 3 detik lagi). Dilengkapi auto-loader GitHub Gist Raw (shopee-updater.user.js & tiktok-updater.user.js) beserta cache lokal, auto-load @require, dan Tampermonkey GM_* polyfill termasuk GM_xmlhttpRequest anti-CORS via Electron.",
+  "releasedAt": "10 Des 2026 11:12 WIB",
   "installerUrl": ""
 }

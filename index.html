@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v2.10.13</title>
+<title>Codeshop Multi-Lapak Workspace v2.10.14</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -175,6 +175,31 @@
     background: #ffffff; color: var(--text);
     box-shadow: 0 1px 3px rgba(15,23,42,0.1);
   }
+  .tab-btn.secret-kl-shopee { color: #c2410c; }
+  .tab-btn.secret-kl-shopee.active { background: #fff7ed; color: #c2410c; box-shadow: inset 0 0 0 1px #fdba74; }
+  .tab-btn.secret-kl-tts { color: #15803d; }
+  .tab-btn.secret-kl-tts.active { background: #f0fdf4; color: #15803d; box-shadow: inset 0 0 0 1px #86efac; }
+  .kl-script-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 7px 11px; border-radius: 8px; background: #0f172a; color: #f8fafc;
+    font-size: 11.6px;
+  }
+  .kl-script-bar.show { display: flex; }
+  .kl-script-meta { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .kl-ver-pill {
+    font-size: 10.4px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    background: #16a34a; color: #fff;
+  }
+  .kl-ver-pill.loading { background: #2563eb; }
+  .kl-ver-pill.err { background: #dc2626; }
+  .kl-script-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .kl-bar-btn {
+    border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+    border-radius: 6px; padding: 4px 9px; font-size: 11.2px; font-weight: 700; cursor: pointer;
+  }
+  .kl-bar-btn:hover { background: #334155; }
+  .kl-bar-btn.primary { background: #0284c7; border-color: #0284c7; }
+  .kl-bar-btn.primary:hover { background: #0369a1; }
   .tab-pill {
     font-size: 10.5px; font-weight: 700; background: var(--brand); color: #fff;
     padding: 1px 6px; border-radius: 99px; display: none; line-height: 1.4;
@@ -2749,7 +2774,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.13</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v2.10.14</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -2822,6 +2847,12 @@
       </button>
       <button id="tabRatingBtn" class="tab-btn" onclick="switchTab('RATING')" title="Penilaian Toko & Rating Produk (Shopee & Tokopedia/TikTok)">
         Penilaian Toko
+      </button>
+      <button id="tabKelolaShopeeBtn" class="tab-btn secret-kl-shopee" style="display:none;" onclick="switchTab('KELOLA_SHOPEE')" title="Kelola Lapak Shopee (Auto-Inject Script Updater)">
+        Kelola Lapak Shopee
+      </button>
+      <button id="tabKelolaTtsBtn" class="tab-btn secret-kl-tts" style="display:none;" onclick="switchTab('KELOLA_TTS')" title="Kelola Lapak TTS (Auto-Inject Script Updater)">
+        Kelola Lapak TTS
       </button>
     </div>
 
@@ -3089,6 +3120,7 @@
         <div class="ms-info-note" id="uxSubtitle">
           Pilih salah satu cabang di bawah untuk langsung membuka halaman asli Shopee Seller Centre cabang tersebut.
         </div>
+        <div id="uxKelolaScriptBar" class="kl-script-bar"></div>
       </div>
       <div id="unifiedExtraGrid" class="cards-scroll"></div>
     </div>
@@ -3534,7 +3566,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.13</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 2.10.14</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -3545,7 +3577,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.13 → Terbaru: v2.10.13</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v2.10.14 → Terbaru: v2.10.14</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -3579,6 +3611,33 @@
       <div style="display:flex; gap:8px;">
         <button class="sa-btn-sec" onclick="closeEditDashboardModal()">Batal</button>
         <button class="dr-btn-primary" onclick="saveEditDashboardModal()">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="klScriptModalBackdrop" style="position:fixed; inset:0; z-index:9670; background:rgba(15,23,42,0.58); display:none; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeKelolaScriptUrlModal()">
+  <div class="gh-modal" style="max-width:520px;">
+    <div class="gh-modal-head">
+      <span class="gh-modal-title">⚙ Sumber Script Kelola Lapak (GitHub Gist Raw)</span>
+      <button class="sa-btn-sec" style="padding:2px 8px; font-size:11.5px;" onclick="closeKelolaScriptUrlModal()">✕</button>
+    </div>
+    <div class="gh-modal-body">
+      <div class="gh-field">
+        <label for="klShopeeUrlInput">URL Script Kelola Lapak Shopee (Raw JS)</label>
+        <input type="text" id="klShopeeUrlInput" placeholder="https://gist.githubusercontent.com/.../shopee-updater.user.js">
+      </div>
+      <div class="gh-field">
+        <label for="klTtsUrlInput">URL Script Kelola Lapak TTS (Raw JS)</label>
+        <input type="text" id="klTtsUrlInput" placeholder="https://gist.githubusercontent.com/.../tiktok-updater.user.js">
+      </div>
+      <div class="gh-hint">Script otomatis ditarik versi terbaru dari GitHub Gist setiap kali sync &amp; disimpan cache lokal sebagai cadangan offline.</div>
+    </div>
+    <div class="gh-modal-foot" style="justify-content:space-between;">
+      <button type="button" class="sa-btn-sec" onclick="resetKelolaScriptUrlsDefault()">↺ Reset Default</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="sa-btn-sec" onclick="closeKelolaScriptUrlModal()">Batal</button>
+        <button type="button" class="dr-btn-primary" onclick="saveKelolaScriptUrlsModal()">💾 Simpan &amp; Sync</button>
       </div>
     </div>
   </div>
@@ -3646,7 +3705,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.13</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v2.10.14</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -3885,6 +3944,8 @@
   let storesConfigPath = '';
   let aiApiConfigPath = '';
   let geminiStoreConfigPath = '';
+  let kelolaLapakConfigPath = '';
+  let kelolaLapakCacheDir = '';
   let productCatalogPath = '';
   let reportSyncConfigPath = '';
   let syncedTeamReportPath = '';
@@ -3913,6 +3974,8 @@
     storesConfigPath = nodePath.join(baseDataDir, 'stores_config.json');
     aiApiConfigPath = nodePath.join(baseDataDir, 'ai_api_config.json');
     geminiStoreConfigPath = nodePath.join(baseDataDir, 'gemini_store_configs.json');
+    kelolaLapakConfigPath = nodePath.join(baseDataDir, 'kelola_lapak_config.json');
+    kelolaLapakCacheDir = baseDataDir;
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
     reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
     syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
@@ -3991,7 +4054,8 @@
     PRODUCT: 'https://seller.shopee.co.id/portal/product/list/all?operationSortBy=recommend_v2',
     MARKETING: 'https://seller.shopee.co.id/portal/marketing',
     PERFORMANCE: 'https://seller.shopee.co.id/datacenter/overview?ADTAG=sidebar',
-    RATING: 'https://seller.shopee.co.id/portal/settings/shop/rating'
+    RATING: 'https://seller.shopee.co.id/portal/settings/shop/rating',
+    KELOLA_SHOPEE: 'https://seller.shopee.co.id/portal/product/list/all?operationSortBy=recommend_v2'
   };
 
 
@@ -4009,7 +4073,8 @@
     PRODUCT: 'https://seller-id.tokopedia.com/product/manage',
     MARKETING: 'https://seller-id.tokopedia.com/promotion',
     PERFORMANCE: 'https://seller-id.tokopedia.com/compass/data-overview',
-    RATING: 'https://seller-id.tokopedia.com/product/rating?shop_region=ID&shop_tab=tokopedia'
+    RATING: 'https://seller-id.tokopedia.com/product/rating?shop_region=ID&shop_tab=tokopedia',
+    KELOLA_TTS: 'https://seller-id.tokopedia.com/product/manage'
   };
 
   function isTikTokStore(code) {
@@ -4079,6 +4144,8 @@
     MARKETING: 'Pusat Promosi',
     PERFORMANCE: 'Performa Toko',
     RATING: 'Penilaian Toko',
+    KELOLA_SHOPEE: 'Kelola Lapak Shopee',
+    KELOLA_TTS: 'Kelola Lapak TTS',
     STOCK: 'Stock Accurate',
     GEMINI: 'AI Gemini',
     REPORT: 'Report Harian'
@@ -5021,7 +5088,29 @@
         const delta = ev.deltaY < 0 ? 0.05 : -0.05;
         console.info('__CS_ZOOM_DELTA__' + JSON.stringify({ delta, scope: SCOPE }));
       }, { passive: false, capture: true });
+      const __kpHeld = new Set();
+      let __kpTimer = null;
+      const __cancelKp = () => { if (__kpTimer) { clearTimeout(__kpTimer); __kpTimer = null; } };
+      window.addEventListener('blur', () => { __kpHeld.clear(); __cancelKp(); });
+      window.addEventListener('keyup', (ev) => {
+        if (ev.code) __kpHeld.delete(ev.code);
+        if (!ev.ctrlKey || !ev.shiftKey || !__kpHeld.has('KeyK') || !__kpHeld.has('KeyP')) __cancelKp();
+      }, true);
       window.addEventListener('keydown', (ev) => {
+        if (ev.code) __kpHeld.add(ev.code);
+        if (ev.ctrlKey && ev.shiftKey && !ev.altKey && __kpHeld.has('KeyK') && __kpHeld.has('KeyP')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (!__kpTimer) {
+            __kpTimer = setTimeout(() => {
+              __kpTimer = null;
+              if (__kpHeld.has('KeyK') && __kpHeld.has('KeyP')) {
+                console.info('__CS_KELOLA_HOLD__1');
+              }
+            }, 3000);
+          }
+          return;
+        }
         if (!ev.ctrlKey || ev.altKey) return;
         if (ev.key === '+' || ev.key === '=' || ev.code === 'NumpadAdd') {
           ev.preventDefault();
@@ -5186,7 +5275,7 @@
         setOdModalStatus(`❌ Gagal memuat halaman (${ev.errorDescription || ev.errorCode}). Klik "↻ Coba Lagi" atau "↗ Tab Utama".`, true);
       }
     });
-    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
+    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store, wv));
 
     host.appendChild(wv);
     _odModalWebview = wv;
@@ -5218,8 +5307,19 @@
     _odModalReady = false;
   }
 
-  function handleWebviewBridgeConsole(msg, fallbackStore) {
+  function handleWebviewBridgeConsole(msg, fallbackStore, sourceWebview = null) {
     const s = String(msg || '');
+    if (s === '__CS_KELOLA_HOLD__1') {
+      toggleStealthKelolaLapakUnlock();
+      return;
+    }
+    if (s.startsWith('__CS_GM_XHR__')) {
+      try {
+        const reqObj = JSON.parse(s.slice('__CS_GM_XHR__'.length));
+        handleKelolaGmXhrBridge(reqObj, sourceWebview || getActiveWebview());
+      } catch (_) {}
+      return;
+    }
     if (s.startsWith('__CS_CLIPBOARD_COPY__')) {
       try {
         const data = JSON.parse(s.slice('__CS_CLIPBOARD_COPY__'.length));
@@ -6489,7 +6589,7 @@
   // State utama
   let selectedStore = 'ALL'; // 'ALL' atau kode lapak
   let activeTab = 'ORDER';   // 'ORDER' | 'CHAT' | 'RETURN' | 'MASS_SHIP'
-  const MAIN_STORE_TABS = new Set(['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'RATING']);
+  const MAIN_STORE_TABS = new Set(['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'RATING', 'KELOLA_SHOPEE', 'KELOLA_TTS']);
   const STORAGE_LAST_TAB_BY_STORE_KEY = 'CODESHOP_LAST_TAB_BY_STORE_V1';
   let lastTabByStore = (() => {
     try {
@@ -6686,7 +6786,7 @@
       populateStoreFilterDropdowns();
 
       // Matikan semua webview milik toko ini agar hemat RAM & tidak di-polling
-      ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'RATING'].forEach((tab) => {
+      ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'RATING', 'KELOLA_SHOPEE', 'KELOLA_TTS'].forEach((tab) => {
         const key = `${code}:${tab}`;
         const rec = views.get(key);
         if (rec) {
@@ -6699,7 +6799,7 @@
       // Reset metadata & matikan AI untuk toko inaktif
       const m = ensureMeta(code);
       m.orderState = 'idle'; m.chatState = 'idle'; m.returnState = 'idle';
-      m.massShipState = 'idle'; m.productState = 'idle'; m.marketingState = 'idle'; m.performanceState = 'idle'; m.ratingState = 'idle';
+      m.massShipState = 'idle'; m.productState = 'idle'; m.marketingState = 'idle'; m.performanceState = 'idle'; m.ratingState = 'idle'; m.kelolaShopeeState = 'idle'; m.kelolaTtsState = 'idle';
       m.toshipCount = 0; m.unreadChatCount = 0; m.unreadMsgCount = 0; m.returnPendingCount = 0;
       m.orders = []; m.chats = []; m.returns = []; m.products = []; m.instantAlert = '';
       if (typeof getGeminiStoreCfg === 'function') {
@@ -6742,6 +6842,8 @@
         marketingState: 'idle',
         performanceState: 'idle',
         ratingState: 'idle',
+        kelolaShopeeState: 'idle',
+        kelolaTtsState: 'idle',
         accountName: '',
         toshipCount: 0,
         unreadChatCount: 0,
@@ -6786,6 +6888,8 @@
     else if (tab === 'MARKETING') m.marketingState = state;
     else if (tab === 'PERFORMANCE') m.performanceState = state;
     else if (tab === 'RATING') m.ratingState = state;
+    else if (tab === 'KELOLA_SHOPEE') m.kelolaShopeeState = state;
+    else if (tab === 'KELOLA_TTS') m.kelolaTtsState = state;
     if (tab === 'CHAT' && prev !== state && activeTab === 'REPORT' && typeof syncDailyReportOriginalChatButtons === 'function') {
       syncDailyReportOriginalChatButtons();
     }
@@ -6801,6 +6905,8 @@
     if (tab === 'MARKETING') return m.marketingState;
     if (tab === 'PERFORMANCE') return m.performanceState;
     if (tab === 'RATING') return m.ratingState;
+    if (tab === 'KELOLA_SHOPEE') return m.kelolaShopeeState;
+    if (tab === 'KELOLA_TTS') return m.kelolaTtsState;
     return 'idle';
   }
 
@@ -6818,7 +6924,7 @@
   function isUnifiedReturnActive()   { return selectedStore === 'ALL' && activeTab === 'RETURN'; }
   function isUnifiedMassShipActive() { return selectedStore === 'ALL' && activeTab === 'MASS_SHIP'; }
   function isUnifiedProductActive()  { return selectedStore === 'ALL' && activeTab === 'PRODUCT'; }
-  function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING'); }
+  function isUnifiedExtraActive()    { return selectedStore === 'ALL' && (activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING' || activeTab === 'KELOLA_SHOPEE' || activeTab === 'KELOLA_TTS'); }
 
   // v2.10.13: Smart Auto-Expand HANYA jika tidak sedang dilihat manual & bukan di filter Dibalas (cegah bug auto-dropdown Dibalas/Sudah Dibalas)
   async function ensureShopeeBelumDibalasExpanded(rec, force = false, store = '') {
@@ -7075,6 +7181,7 @@
 
     const syncTopTabIfInternalNav = (navUrl) => {
       if (window._stRunningGuard) return;
+      if (currentTab === 'KELOLA_SHOPEE' || currentTab === 'KELOLA_TTS') return;
       if (selectedStore !== store || activeTab !== currentTab) return;
       const detected = detectTabFromUrl(navUrl, platform);
       if (!detected || detected === currentTab || !isFeatureVisible(detected)) return;
@@ -7130,6 +7237,11 @@
         injectOrderDetailPopupBridge(wv, store, platform);
         if (platform === 'SHOPEE') injectShopeeCopyInvoiceScript(wv);
         else if (platform === 'TIKTOK') injectTikTokCopyInvoiceScript(wv);
+        if (currentTab === 'KELOLA_SHOPEE' && kelolaLapakUnlocked) {
+          injectKelolaLapakScriptIntoWebview(wv, 'SHOPEE', store);
+        } else if (currentTab === 'KELOLA_TTS' && kelolaLapakUnlocked) {
+          injectKelolaLapakScriptIntoWebview(wv, 'TTS', store);
+        }
       }
 
       if (currentTab === 'CHAT') {
@@ -7206,7 +7318,7 @@
       syncTopTabIfInternalNav(ev?.url || '');
       syncReadyState('did-navigate-in-page');
     });
-    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store));
+    wv.addEventListener('console-message', (ev) => handleWebviewBridgeConsole(ev.message, store, wv));
 
     layer.appendChild(wv);
     document.getElementById('webviewStage').appendChild(layer);
@@ -7280,6 +7392,8 @@
       m.marketingState = 'idle';
       m.performanceState = 'idle';
       m.ratingState = 'idle';
+      m.kelolaShopeeState = 'idle';
+      m.kelolaTtsState = 'idle';
       m.orders = [];
       m.returns = [];
       m.products = [];
@@ -7294,7 +7408,7 @@
     });
 
     // Jika sedang buka 1 cabang di tab non-Chat, pindahkan ke SEMUA LAPAK -> CHAT agar tidak kosong
-    if (selectedStore !== 'ALL' && (activeTab === 'ORDER' || activeTab === 'RETURN' || activeTab === 'MASS_SHIP' || activeTab === 'PRODUCT' || activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING')) {
+    if (selectedStore !== 'ALL' && (activeTab === 'ORDER' || activeTab === 'RETURN' || activeTab === 'MASS_SHIP' || activeTab === 'PRODUCT' || activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING' || activeTab === 'KELOLA_SHOPEE' || activeTab === 'KELOLA_TTS')) {
       selectedStore = 'ALL';
       activeTab = isFeatureVisible('CHAT') ? 'CHAT' : getFirstVisibleTab();
     }
@@ -7348,6 +7462,10 @@
           ? lastGlobalMainTab
           : getFirstVisibleMainTab();
       }
+    }
+    if (selectedStore !== 'ALL') {
+      if (activeTab === 'KELOLA_SHOPEE' && isTikTokStore(selectedStore)) activeTab = isFeatureVisible('KELOLA_TTS') ? 'KELOLA_TTS' : getFirstVisibleMainTab();
+      else if (activeTab === 'KELOLA_TTS' && !isTikTokStore(selectedStore)) activeTab = isFeatureVisible('KELOLA_SHOPEE') ? 'KELOLA_SHOPEE' : getFirstVisibleMainTab();
     }
     if (!isFeatureVisible(activeTab)) {
       activeTab = getFirstVisibleTab();
@@ -7414,6 +7532,22 @@
     if (MAIN_STORE_TABS.has(activeTab)) {
       rememberStoreTab(selectedStore, activeTab);
     }
+    // v2.10.14: Smart cross-platform routing untuk Kelola Lapak Shopee & Kelola Lapak TTS di masing-masing toko
+    if (selectedStore !== 'ALL' && tab === 'KELOLA_SHOPEE' && isTikTokStore(selectedStore)) {
+      const pairCode = getStoreBaseCode(selectedStore);
+      if (stores.includes(pairCode) && isStoreActive(pairCode)) {
+        selectedStore = pairCode;
+      } else {
+        selectedStore = 'ALL';
+      }
+    } else if (selectedStore !== 'ALL' && tab === 'KELOLA_TTS' && !isTikTokStore(selectedStore)) {
+      const pairCode = `TK_${getStoreBaseCode(selectedStore)}`;
+      if (stores.includes(pairCode) && isStoreActive(pairCode)) {
+        selectedStore = pairCode;
+      } else {
+        selectedStore = 'ALL';
+      }
+    }
     activeTab = tab;
     if (MAIN_STORE_TABS.has(activeTab)) {
       rememberStoreTab(selectedStore, activeTab);
@@ -7449,7 +7583,7 @@
   function updateCsvButtonLabel() {
     const btn = document.getElementById('btnExportCsv');
     if (!btn) return;
-    if (activeTab === 'CHAT' || activeTab === 'MASS_SHIP' || activeTab === 'GEMINI' || activeTab === 'PRODUCT' || activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING') {
+    if (activeTab === 'CHAT' || activeTab === 'MASS_SHIP' || activeTab === 'GEMINI' || activeTab === 'PRODUCT' || activeTab === 'MARKETING' || activeTab === 'PERFORMANCE' || activeTab === 'RATING' || activeTab === 'KELOLA_SHOPEE' || activeTab === 'KELOLA_TTS') {
       btn.style.display = 'none';
       return;
     }
@@ -7502,6 +7636,8 @@
     document.getElementById('tabMarketingBtn')?.classList.toggle('active', activeTab === 'MARKETING');
     document.getElementById('tabPerformanceBtn')?.classList.toggle('active', activeTab === 'PERFORMANCE');
     document.getElementById('tabRatingBtn')?.classList.toggle('active', activeTab === 'RATING');
+    document.getElementById('tabKelolaShopeeBtn')?.classList.toggle('active', activeTab === 'KELOLA_SHOPEE');
+    document.getElementById('tabKelolaTtsBtn')?.classList.toggle('active', activeTab === 'KELOLA_TTS');
 
     if (navGroup) navGroup.style.display = isLocalTool ? 'none' : 'inline-flex';
     if (zoomGroup) zoomGroup.style.display = 'inline-flex';
@@ -7732,7 +7868,7 @@
       saveInactiveStores();
     }
 
-    ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'RATING'].forEach((tab) => {
+    ['ORDER', 'CHAT', 'RETURN', 'MASS_SHIP', 'PRODUCT', 'MARKETING', 'PERFORMANCE', 'RATING', 'KELOLA_SHOPEE', 'KELOLA_TTS'].forEach((tab) => {
       const key = `${code}:${tab}`;
       const rec = views.get(key);
       if (rec) {
@@ -15721,6 +15857,9 @@
   const STORAGE_DASHBOARD_CFG_KEY = 'CODESHOP_DASHBOARD_CONFIG_V1';
   const STORAGE_AI_UNLOCKED_KEY = 'CODESHOP_AI_STEALTH_UNLOCKED_V2919';
   const AI_STEALTH_FEATURES = new Set(['GEMINI']);
+  const KELOLA_LAPAK_STEALTH_FEATURES = new Set(['KELOLA_SHOPEE', 'KELOLA_TTS']);
+  // Fitur rahasia Kelola Lapak Shopee & TTS selalu tersembunyi setiap startup (hanya muncul via tahan Ctrl+Shift+K+P 3 detik)
+  let kelolaLapakUnlocked = false;
 
   let aiUnlocked = (() => {
     const fromDisk = loadJsonSafe(dashboardConfigPath, null);
@@ -15754,7 +15893,9 @@
     { id: 'PRODUCT',     group: 'main',  domId: 'tabProductBtn',     label: 'Kelola Produk',     desc: 'Daftar & manajemen produk Shopee' },
     { id: 'MARKETING',   group: 'main',  domId: 'tabMarketingBtn',   label: 'Pusat Promosi',     desc: 'Promo toko, voucher, iklan & kampanye' },
     { id: 'PERFORMANCE', group: 'main',  domId: 'tabPerformanceBtn', label: 'Performa Toko',     desc: 'Bisnis Saya / Data Center Shopee' },
-    { id: 'RATING',      group: 'main',  domId: 'tabRatingBtn',      label: 'Penilaian Toko',    desc: 'Ulasan & rating produk Shopee & Tokopedia/TikTok' },
+    { id: 'RATING',        group: 'main',  domId: 'tabRatingBtn',       label: 'Penilaian Toko',      desc: 'Ulasan & rating produk Shopee & Tokopedia/TikTok' },
+    { id: 'KELOLA_SHOPEE', group: 'main',  domId: 'tabKelolaShopeeBtn', label: 'Kelola Lapak Shopee', desc: 'Tools automasi kelola lapak Shopee (Gist Auto-Update)' },
+    { id: 'KELOLA_TTS',    group: 'main',  domId: 'tabKelolaTtsBtn',    label: 'Kelola Lapak TTS',    desc: 'Tools automasi kelola lapak Tokopedia/TikTok (Gist Auto-Update)' },
     { id: 'REPORT',      group: 'local', domId: 'btnReportLocal',    label: 'Report Harian',     desc: 'Rangkuman harian chat AI (07:45 WIB)' },
     { id: 'STOCK',       group: 'local', domId: 'btnStockLocal',     label: 'Stock Accurate',    desc: 'Pencarian stok Excel Accurate lokal' },
     { id: 'GEMINI',      group: 'local', domId: 'btnGeminiLocal',    label: 'AI Gemini',         desc: 'Mesin AI auto-reply & log eskalasi' }
@@ -15781,7 +15922,463 @@
 
   function isFeatureVisible(id) {
     if (AI_STEALTH_FEATURES.has(id) && !aiUnlocked) return false;
+    if (KELOLA_LAPAK_STEALTH_FEATURES.has(id) && !kelolaLapakUnlocked) return false;
     return !hiddenFeatures.has(id);
+  }
+
+  /* ===========================================================
+     FITUR RAHASIA (v2.10.14): KELOLA LAPAK SHOPEE & KELOLA LAPAK TTS
+     Trigger: Tahan Ctrl + Shift + K + P selama 3 detik
+     =========================================================== */
+  const STORAGE_KELOLA_CFG_KEY = 'CODESHOP_KELOLA_LAPAK_CFG_V1';
+  const DEFAULT_KELOLA_SCRIPT_URLS = {
+    SHOPEE: 'https://gist.githubusercontent.com/aliimong/f0be31b7a84e5a55c2351a57fcd54d3a/raw/shopee-updater.user.js',
+    TTS: 'https://gist.githubusercontent.com/aliimong/f0be31b7a84e5a55c2351a57fcd54d3a/raw/tiktok-updater.user.js'
+  };
+
+  let kelolaLapakConfig = (() => {
+    const fromDisk = loadJsonSafe(kelolaLapakConfigPath, null);
+    if (fromDisk && typeof fromDisk === 'object') {
+      return {
+        shopeeUrl: String(fromDisk.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE).trim(),
+        ttsUrl: String(fromDisk.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS).trim()
+      };
+    }
+    try {
+      const ls = JSON.parse(localStorage.getItem(STORAGE_KELOLA_CFG_KEY) || 'null');
+      if (ls && typeof ls === 'object') {
+        return {
+          shopeeUrl: String(ls.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE).trim(),
+          ttsUrl: String(ls.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS).trim()
+        };
+      }
+    } catch (_) {}
+    return {
+      shopeeUrl: DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE,
+      ttsUrl: DEFAULT_KELOLA_SCRIPT_URLS.TTS
+    };
+  })();
+
+  function saveKelolaLapakConfig() {
+    try { localStorage.setItem(STORAGE_KELOLA_CFG_KEY, JSON.stringify(kelolaLapakConfig)); } catch (_) {}
+    if (nodeFs && kelolaLapakConfigPath) {
+      try { nodeFs.writeFileSync(kelolaLapakConfigPath, JSON.stringify(kelolaLapakConfig, null, 2), 'utf8'); } catch (_) {}
+    }
+  }
+
+  const kelolaScriptRuntime = {
+    SHOPEE: { code: '', version: '', requires: [], status: 'idle', fetchedAt: 0, error: '' },
+    TTS: { code: '', version: '', requires: [], status: 'idle', fetchedAt: 0, error: '' }
+  };
+  const kelolaRequireCache = new Map();
+
+  function _kelolaHttpRequestNode(opts, redirectDepth = 0) {
+    return new Promise((resolve, reject) => {
+      if (redirectDepth > 5) return reject(new Error('Terlalu banyak redirect'));
+      try {
+        const u = new URL(String(opts.url || ''));
+        const isHttps = u.protocol === 'https:';
+        const mod = require(isHttps ? 'https' : 'http');
+        const headers = Object.assign({ 'User-Agent': CHROME_UA }, opts.headers || {});
+        let bodyBuf = null;
+        if (opts.data !== undefined && opts.data !== null) {
+          if (typeof opts.data === 'string') bodyBuf = Buffer.from(opts.data, 'utf8');
+          else if (Buffer.isBuffer(opts.data)) bodyBuf = opts.data;
+          else bodyBuf = Buffer.from(JSON.stringify(opts.data), 'utf8');
+          if (!headers['Content-Length'] && !headers['content-length']) {
+            headers['Content-Length'] = Buffer.byteLength(bodyBuf);
+          }
+        }
+        const req = mod.request({
+          hostname: u.hostname,
+          port: u.port || (isHttps ? 443 : 80),
+          path: u.pathname + u.search,
+          method: String(opts.method || 'GET').toUpperCase(),
+          headers,
+          timeout: Number(opts.timeout) || 25000
+        }, (res) => {
+          const code = res.statusCode || 0;
+          if ([301, 302, 303, 307, 308].includes(code) && res.headers && res.headers.location) {
+            const nextUrl = new URL(res.headers.location, u.href).href;
+            res.resume();
+            _kelolaHttpRequestNode({ ...opts, url: nextUrl }, redirectDepth + 1).then(resolve, reject);
+            return;
+          }
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => {
+            const buf = Buffer.concat(chunks);
+            resolve({
+              status: code,
+              statusText: res.statusMessage || '',
+              finalUrl: u.href,
+              responseHeaders: Object.entries(res.headers || {}).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('\r\n'),
+              buffer: buf,
+              text: buf.toString('utf8')
+            });
+          });
+        });
+        req.on('timeout', () => req.destroy(new Error('Request timeout')));
+        req.on('error', (err) => reject(err));
+        if (bodyBuf) req.write(bodyBuf);
+        req.end();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function parseUserscriptMetadata(code) {
+    const meta = { name: '', version: '', requires: [] };
+    const block = String(code || '').match(/\/\/\s*==UserScript==([\s\S]*?)\/\/\s*==\/UserScript==/);
+    if (!block) return meta;
+    const lines = block[1].split(/\r?\n/);
+    lines.forEach((ln) => {
+      const m = ln.match(/^\s*\/\/\s*@([a-zA-Z0-9_-]+)\s+(.+?)\s*$/);
+      if (!m) return;
+      const key = m[1].toLowerCase();
+      const val = m[2].trim();
+      if (key === 'name' && !meta.name) meta.name = val;
+      else if (key === 'version' && !meta.version) meta.version = val;
+      else if (key === 'require' && /^https?:\/\//i.test(val)) meta.requires.push(val);
+    });
+    return meta;
+  }
+
+  async function ensureKelolaLapakScript(kind, forceRefresh = false) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    const st = kelolaScriptRuntime[K];
+    if (!forceRefresh && st.code && (Date.now() - st.fetchedAt) < 15 * 60 * 1000) {
+      return st;
+    }
+
+    const baseUrl = K === 'TTS'
+      ? (kelolaLapakConfig.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS)
+      : (kelolaLapakConfig.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE);
+    const cacheFile = (nodeFs && kelolaLapakCacheDir)
+      ? require('path').join(kelolaLapakCacheDir, K === 'TTS' ? 'kelola_lapak_cache_tts.js' : 'kelola_lapak_cache_shopee.js')
+      : '';
+
+    st.status = 'loading';
+    st.error = '';
+    if (isUnifiedExtraActive()) renderUnifiedExtraView();
+
+    let rawCode = '';
+    try {
+      const bustUrl = baseUrl + (baseUrl.includes('?') ? '&' : '?') + '_cs_t=' + Date.now();
+      const res = await _kelolaHttpRequestNode({ url: bustUrl, method: 'GET', timeout: 20000 });
+      if (res.status >= 200 && res.status < 300 && res.text && res.text.trim().length > 50) {
+        rawCode = res.text;
+        if (cacheFile) {
+          try { nodeFs.writeFileSync(cacheFile, rawCode, 'utf8'); } catch (_) {}
+        }
+      } else {
+        throw new Error(`HTTP ${res.status}`);
+      }
+    } catch (err) {
+      st.error = String(err?.message || err);
+      if (cacheFile && nodeFs.existsSync(cacheFile)) {
+        try { rawCode = nodeFs.readFileSync(cacheFile, 'utf8'); } catch (_) {}
+      }
+    }
+
+    if (rawCode) {
+      const meta = parseUserscriptMetadata(rawCode);
+      const reqCodes = [];
+      for (const reqUrl of meta.requires) {
+        if (kelolaRequireCache.has(reqUrl)) {
+          reqCodes.push(kelolaRequireCache.get(reqUrl));
+          continue;
+        }
+        try {
+          const r = await _kelolaHttpRequestNode({ url: reqUrl, method: 'GET', timeout: 20000 });
+          if (r.status >= 200 && r.status < 300 && r.text) {
+            kelolaRequireCache.set(reqUrl, r.text);
+            reqCodes.push(r.text);
+          }
+        } catch (_) {}
+      }
+      st.code = rawCode;
+      st.version = meta.version || 'latest';
+      st.name = meta.name || (K === 'TTS' ? 'Kelola Lapak TTS' : 'Kelola Lapak Shopee');
+      st.requires = reqCodes;
+      st.fetchedAt = Date.now();
+      st.status = 'ready';
+    } else {
+      st.status = 'error';
+    }
+
+    if (isUnifiedExtraActive()) renderUnifiedExtraView();
+    return st;
+  }
+
+  async function handleKelolaGmXhrBridge(reqObj, targetWv) {
+    if (!reqObj || !reqObj.id || !targetWv) return;
+    const reqId = reqObj.id;
+    const respType = String(reqObj.responseType || 'text').toLowerCase();
+    try {
+      const res = await _kelolaHttpRequestNode({
+        url: reqObj.url,
+        method: reqObj.method || 'GET',
+        headers: reqObj.headers || {},
+        data: reqObj.data,
+        timeout: reqObj.timeout || 30000
+      });
+      const isBinary = respType === 'blob' || respType === 'arraybuffer';
+      const payload = {
+        ok: true,
+        id: reqId,
+        status: res.status,
+        statusText: res.statusText,
+        finalUrl: res.finalUrl,
+        responseHeaders: res.responseHeaders,
+        responseType: respType,
+        responseText: isBinary ? '' : res.text,
+        base64: isBinary ? res.buffer.toString('base64') : ''
+      };
+      const resolveJs = `window.__csGmXhrResolve && window.__csGmXhrResolve(${JSON.stringify(payload)});`;
+      targetWv.executeJavaScript(resolveJs, false).catch(() => {});
+    } catch (err) {
+      const payload = { ok: false, id: reqId, error: String(err?.message || err) };
+      const rejectJs = `window.__csGmXhrResolve && window.__csGmXhrResolve(${JSON.stringify(payload)});`;
+      targetWv.executeJavaScript(rejectJs, false).catch(() => {});
+    }
+  }
+
+  async function injectKelolaLapakScriptIntoWebview(wv, kind, store, forceReinject = false) {
+    if (!wv || !kelolaLapakUnlocked) return;
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    const st = await ensureKelolaLapakScript(K, false);
+    if (!st || !st.code) {
+      showToast(`⚠️ Gagal memuat script Kelola Lapak ${K}: ${st?.error || 'cek koneksi internet'}`);
+      return;
+    }
+
+    const gmInfoSafe = JSON.stringify({
+      script: { name: st.name || `Kelola Lapak ${K}`, version: st.version || 'latest' },
+      scriptHandler: 'CodeshopDesk',
+      version: '2.10.14'
+    });
+    const safeKind = JSON.stringify(K);
+    const safeVer = JSON.stringify(st.version || 'latest');
+
+    // 1. Pasang Tampermonkey GM_* polyfill shim (sekali per halaman)
+    await wv.executeJavaScript(`(() => {
+      if (window.__csGmShimReady) return;
+      window.__csGmShimReady = true;
+      window.unsafeWindow = window;
+      window.GM_info = ${gmInfoSafe};
+      window.GM_addStyle = function(css) {
+        const el = document.createElement('style');
+        el.textContent = String(css || '');
+        (document.head || document.documentElement).appendChild(el);
+        return el;
+      };
+      const PFX = '__CS_GM_VAL__';
+      window.GM_getValue = function(k, def) {
+        try {
+          const raw = localStorage.getItem(PFX + k);
+          if (raw === null) return def;
+          return JSON.parse(raw);
+        } catch { return def; }
+      };
+      window.GM_setValue = function(k, v) {
+        try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (_) {}
+      };
+      window.GM_deleteValue = function(k) {
+        try { localStorage.removeItem(PFX + k); } catch (_) {}
+      };
+      window.GM_listValues = function() {
+        const out = [];
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(PFX)) out.push(k.slice(PFX.length));
+          }
+        } catch (_) {}
+        return out;
+      };
+      window.GM_setClipboard = function(txt) {
+        try { console.info('__CS_CLIPBOARD_COPY__' + JSON.stringify({ text: String(txt || ''), platform: ${safeKind} })); } catch (_) {}
+        try { navigator.clipboard.writeText(String(txt || '')); } catch (_) {}
+      };
+      window.GM_openInTab = function(url) {
+        try { window.open(url, '_blank'); } catch (_) {}
+      };
+      window.GM_notification = function(arg) {
+        const msg = typeof arg === 'string' ? arg : (arg && (arg.text || arg.title) ? (arg.text || arg.title) : '');
+        if (msg) { try { console.info('__CS_TOAST__' + JSON.stringify({ msg })); } catch (_) {} }
+      };
+
+      const xhrCallbacks = new Map();
+      let xhrSeq = 1;
+      window.__csGmXhrResolve = function(payload) {
+        const cb = xhrCallbacks.get(payload && payload.id);
+        if (!cb) return;
+        xhrCallbacks.delete(payload.id);
+        if (!payload.ok) {
+          try { if (typeof cb.onerror === 'function') cb.onerror({ error: payload.error || 'Network error' }); } catch (_) {}
+          return;
+        }
+        let responseVal = payload.responseText || '';
+        const rt = String(payload.responseType || 'text').toLowerCase();
+        if (rt === 'json') {
+          try { responseVal = JSON.parse(payload.responseText || 'null'); } catch (_) { responseVal = null; }
+        } else if ((rt === 'blob' || rt === 'arraybuffer') && payload.base64) {
+          try {
+            const binStr = atob(payload.base64);
+            const len = binStr.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+            if (rt === 'arraybuffer') {
+              responseVal = bytes.buffer;
+            } else {
+              const ctMatch = String(payload.responseHeaders || '').match(/content-type:\\s*([^;\\r\\n]+)/i);
+              responseVal = new Blob([bytes], { type: ctMatch ? ctMatch[1].trim() : 'application/octet-stream' });
+            }
+          } catch (_) {}
+        }
+        const respObj = {
+          readyState: 4,
+          status: payload.status,
+          statusText: payload.statusText || '',
+          finalUrl: payload.finalUrl || '',
+          responseHeaders: payload.responseHeaders || '',
+          responseText: payload.responseText || '',
+          response: responseVal
+        };
+        try { if (typeof cb.onreadystatechange === 'function') cb.onreadystatechange(respObj); } catch (_) {}
+        try { if (typeof cb.onload === 'function') cb.onload(respObj); } catch (_) {}
+      };
+
+      window.GM_xmlhttpRequest = function(details) {
+        if (!details || !details.url) return { abort() {} };
+        const id = 'gmx_' + (xhrSeq++) + '_' + Date.now();
+        xhrCallbacks.set(id, details);
+        const sendObj = {
+          id,
+          url: String(details.url),
+          method: String(details.method || 'GET').toUpperCase(),
+          headers: details.headers || {},
+          data: typeof details.data === 'string' ? details.data : (details.data ? String(details.data) : undefined),
+          responseType: details.responseType || 'text',
+          timeout: details.timeout || 30000
+        };
+        console.info('__CS_GM_XHR__' + JSON.stringify(sendObj));
+        return { abort() { xhrCallbacks.delete(id); } };
+      };
+
+      window.GM = {
+        info: window.GM_info,
+        addStyle: window.GM_addStyle,
+        getValue: (k, d) => Promise.resolve(window.GM_getValue(k, d)),
+        setValue: (k, v) => Promise.resolve(window.GM_setValue(k, v)),
+        deleteValue: (k) => Promise.resolve(window.GM_deleteValue(k)),
+        listValues: () => Promise.resolve(window.GM_listValues()),
+        setClipboard: window.GM_setClipboard,
+        xmlHttpRequest: window.GM_xmlhttpRequest
+      };
+    })()`, false).catch(() => {});
+
+    // 2. Cek apakah script sudah terinjeksi untuk dokumen ini
+    const checkInjectedJs = `Boolean(window.__csKelolaInjectedKind === ${safeKind} && window.__csKelolaInjectedVer === ${safeVer})`;
+    const alreadyInjected = !forceReinject && await wv.executeJavaScript(checkInjectedJs, false).catch(() => false);
+    if (alreadyInjected) return;
+
+    // 3. Inject @require libraries (jika ada)
+    for (const reqCode of (st.requires || [])) {
+      try { await wv.executeJavaScript(reqCode, false); } catch (_) {}
+    }
+
+    // 4. Inject main userscript
+    try {
+      const fullUserscriptCode = `(() => { window.__csKelolaInjectedKind = ${safeKind}; window.__csKelolaInjectedVer = ${safeVer}; })();\n` + st.code;
+      await wv.executeJavaScript(fullUserscriptCode, false);
+    } catch (err) {
+      showToast(`⚠️ Error eksekusi script Kelola Lapak ${K}: ${String(err?.message || err).slice(0, 90)}`);
+    }
+  }
+
+  async function syncKelolaLapakScriptNow(kind) {
+    const K = kind === 'TTS' ? 'TTS' : 'SHOPEE';
+    showToast(`🔄 Mengunduh script terbaru Kelola Lapak ${K} dari GitHub Gist...`);
+    const st = await ensureKelolaLapakScript(K, true);
+    if (st.status === 'ready') {
+      const targetTab = K === 'TTS' ? 'KELOLA_TTS' : 'KELOLA_SHOPEE';
+      views.forEach((rec, key) => {
+        if (key.endsWith(`:${targetTab}`) && rec.ready) {
+          injectKelolaLapakScriptIntoWebview(rec.webview, K, key.split(':')[0], true);
+        }
+      });
+      showToast(`✅ Script Kelola Lapak ${K} (${st.version}) berhasil diperbarui!`);
+    } else {
+      showToast(`❌ Gagal sync script Kelola Lapak ${K}: ${st.error || 'unknown'}`);
+    }
+  }
+
+  function openKelolaScriptUrlModal() {
+    const sInp = document.getElementById('klShopeeUrlInput');
+    const tInp = document.getElementById('klTtsUrlInput');
+    if (sInp) sInp.value = kelolaLapakConfig.shopeeUrl || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE;
+    if (tInp) tInp.value = kelolaLapakConfig.ttsUrl || DEFAULT_KELOLA_SCRIPT_URLS.TTS;
+    const bd = document.getElementById('klScriptModalBackdrop');
+    if (bd) bd.style.display = 'flex';
+  }
+
+  function closeKelolaScriptUrlModal() {
+    const bd = document.getElementById('klScriptModalBackdrop');
+    if (bd) bd.style.display = 'none';
+  }
+
+  function resetKelolaScriptUrlsDefault() {
+    const sInp = document.getElementById('klShopeeUrlInput');
+    const tInp = document.getElementById('klTtsUrlInput');
+    if (sInp) sInp.value = DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE;
+    if (tInp) tInp.value = DEFAULT_KELOLA_SCRIPT_URLS.TTS;
+  }
+
+  async function saveKelolaScriptUrlsModal() {
+    const sInp = document.getElementById('klShopeeUrlInput');
+    const tInp = document.getElementById('klTtsUrlInput');
+    kelolaLapakConfig.shopeeUrl = (sInp?.value || '').trim() || DEFAULT_KELOLA_SCRIPT_URLS.SHOPEE;
+    kelolaLapakConfig.ttsUrl = (tInp?.value || '').trim() || DEFAULT_KELOLA_SCRIPT_URLS.TTS;
+    saveKelolaLapakConfig();
+    closeKelolaScriptUrlModal();
+    await Promise.all([ensureKelolaLapakScript('SHOPEE', true), ensureKelolaLapakScript('TTS', true)]);
+    showToast('✅ URL Script Kelola Lapak disimpan & disinkronkan!');
+  }
+
+  function toggleStealthKelolaLapakUnlock() {
+    kelolaLapakUnlocked = !kelolaLapakUnlocked;
+    if (kelolaLapakUnlocked) {
+      hiddenFeatures.delete('KELOLA_SHOPEE');
+      hiddenFeatures.delete('KELOLA_TTS');
+      applyDashboardVisibility();
+      ensureKelolaLapakScript('SHOPEE', false);
+      ensureKelolaLapakScript('TTS', false);
+      showToast('🔓 Fitur Rahasia "Kelola Lapak Shopee" & "Kelola Lapak TTS" AKTIF!');
+    } else {
+      Array.from(views.entries()).forEach(([key, rec]) => {
+        if (key.endsWith(':KELOLA_SHOPEE') || key.endsWith(':KELOLA_TTS')) {
+          clearTimeout(rec.watchdogTimer);
+          try { rec.layer.remove(); } catch (_) {}
+          views.delete(key);
+        }
+      });
+      stores.forEach((c) => {
+        const m = ensureMeta(c);
+        m.kelolaShopeeState = 'idle';
+        m.kelolaTtsState = 'idle';
+      });
+      if (activeTab === 'KELOLA_SHOPEE' || activeTab === 'KELOLA_TTS') {
+        activeTab = getFirstVisibleMainTab();
+      }
+      applyDashboardVisibility();
+      updateRamButton();
+      updateLayoutState();
+      renderSidebar();
+      showToast('🔒 Fitur Rahasia "Kelola Lapak Shopee" & "Kelola Lapak TTS" disembunyikan.');
+    }
   }
 
   function toggleStealthAiUnlock() {
@@ -15921,7 +16518,7 @@
 
   function openEditDashboardModal() {
     const renderItems = (group) => DASHBOARD_FEATURES
-      .filter((f) => f.group === group && (aiUnlocked || !AI_STEALTH_FEATURES.has(f.id)))
+      .filter((f) => f.group === group && (aiUnlocked || !AI_STEALTH_FEATURES.has(f.id)) && (kelolaLapakUnlocked || !KELOLA_LAPAK_STEALTH_FEATURES.has(f.id)))
       .map((f) => {
         const checked = isFeatureVisible(f.id);
         return `
@@ -16259,10 +16856,49 @@
     const titleEl = document.getElementById('uxTitle');
     if (titleEl) titleEl.innerText = `${label} — Semua Lapak`;
 
+    const isKlShopee = tab === 'KELOLA_SHOPEE';
+    const isKlTts = tab === 'KELOLA_TTS';
     const subEl = document.getElementById('uxSubtitle');
-    if (subEl) subEl.innerHTML = `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk langsung masuk ke halaman asli Shopee / Tokopedia-TikTok cabang tersebut.`;
+    if (subEl) {
+      subEl.innerHTML = (isKlShopee || isKlTts)
+        ? `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk masuk ke halaman kelola produk dengan script updater otomatis aktif.`
+        : `Klik <b>Buka ${esc(label)}</b> pada salah satu cabang di bawah untuk langsung masuk ke halaman asli Shopee / Tokopedia-TikTok cabang tersebut.`;
+    }
 
-    const activeList = getActiveStores();
+    const activeList = getActiveStores().filter((c) => {
+      if (isKlShopee) return !isTikTokStore(c);
+      if (isKlTts) return isTikTokStore(c);
+      return true;
+    });
+
+    const klBar = document.getElementById('uxKelolaScriptBar');
+    if (klBar) {
+      if (isKlShopee || isKlTts) {
+        const kind = isKlTts ? 'TTS' : 'SHOPEE';
+        const stScript = kelolaScriptRuntime[kind];
+        const verPillCls = stScript.status === 'loading' ? 'loading' : (stScript.status === 'error' ? 'err' : '');
+        const verTxt = stScript.status === 'loading'
+          ? 'Memuat Script...'
+          : (stScript.status === 'ready'
+              ? `Script ${stScript.version || 'OK'}`
+              : (stScript.status === 'error' ? 'Gagal Muat' : 'Siap Sync'));
+        klBar.classList.add('show');
+        klBar.innerHTML = `
+          <div class="kl-script-meta">
+            <span>🧩 <b>Auto-Inject ${esc(label)}</b></span>
+            <span class="kl-ver-pill ${verPillCls}">${esc(verTxt)}</span>
+            ${stScript.error ? `<span style="color:#fca5a5;">(${esc(stScript.error)})</span>` : ''}
+          </div>
+          <div class="kl-script-actions">
+            <button type="button" class="kl-bar-btn primary" onclick="syncKelolaLapakScriptNow('${kind}')">↻ Sync Script Terbaru</button>
+            <button type="button" class="kl-bar-btn" onclick="openKelolaScriptUrlModal()">⚙ Sumber Gist</button>
+          </div>
+        `;
+      } else {
+        klBar.classList.remove('show');
+        klBar.innerHTML = '';
+      }
+    }
     let readyCount = 0;
     const loginStores = [];
     activeList.forEach((c) => {
@@ -16307,7 +16943,7 @@
       return `
         <div class="ex-card">
           <div class="ex-card-head">
-            <div class="ex-card-title">${logoHtml}<span>${esc(code)}</span></div>
+            <div class="ex-card-title">${logoHtml}<span>${esc(getStoreLabel(code))}</span></div>
             ${pill}
           </div>
           <div class="ex-card-foot">
@@ -16476,7 +17112,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.13', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '2.10.14', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -16921,11 +17557,46 @@
   const _stHeldCodes = new Set();
   let _stChordSAt = 0;
   let _aiChordAAt = 0;
+  let _kpHoldTimer = null;
+  let _pDownloadDelayTimer = null;
+
+  function _cancelKpHoldTimer() {
+    if (_kpHoldTimer) {
+      clearTimeout(_kpHoldTimer);
+      _kpHoldTimer = null;
+    }
+  }
+
+  function _cancelPDownloadTimer() {
+    if (_pDownloadDelayTimer) {
+      clearTimeout(_pDownloadDelayTimer);
+      _pDownloadDelayTimer = null;
+    }
+  }
+
+  function _tryStartKp3SecHold() {
+    if (_kpHoldTimer) return;
+    _cancelPDownloadTimer();
+    _kpHoldTimer = setTimeout(() => {
+      _kpHoldTimer = null;
+      if (_stHeldCodes.has('KeyK') && _stHeldCodes.has('KeyP')) {
+        toggleStealthKelolaLapakUnlock();
+      }
+    }, 3000);
+  }
+
   window.addEventListener('blur', () => {
     _stHeldCodes.clear();
     _stChordSAt = 0; _aiChordAAt = 0;
+    _cancelKpHoldTimer();
+    _cancelPDownloadTimer();
   });
-  window.addEventListener('keyup', (e) => { _stHeldCodes.delete(e.code); });
+  window.addEventListener('keyup', (e) => {
+    if (e.code) _stHeldCodes.delete(e.code);
+    if (!e.ctrlKey || !e.shiftKey || !_stHeldCodes.has('KeyK') || !_stHeldCodes.has('KeyP')) {
+      _cancelKpHoldTimer();
+    }
+  }, true);
   window.addEventListener('keydown', (e) => {
     if (e.code) _stHeldCodes.add(e.code);
     if (e.ctrlKey && e.shiftKey && !e.altKey) {
@@ -16935,10 +17606,27 @@
       const isT = code === 'KeyT' || keyLow === 't';
       const isA = code === 'KeyA' || keyLow === 'a';
       const isI = code === 'KeyI' || keyLow === 'i';
+      const isK = code === 'KeyK' || keyLow === 'k';
       const isO = code === 'KeyO' || keyLow === 'o';
       const isP = code === 'KeyP' || keyLow === 'p';
       const now = Date.now();
 
+      // Fitur Rahasia: Tahan Ctrl + Shift + K + P selama 3 detik (tanpa memicu Download Report Ctrl+Shift+P)
+      if (isK && _stHeldCodes.has('KeyP')) {
+        e.preventDefault(); e.stopPropagation();
+        _tryStartKp3SecHold();
+        return;
+      }
+      if (isP && _stHeldCodes.has('KeyK')) {
+        e.preventDefault(); e.stopPropagation();
+        _tryStartKp3SecHold();
+        return;
+      }
+      if (isK) {
+        e.preventDefault(); e.stopPropagation();
+        _cancelPDownloadTimer();
+        return;
+      }
       if (isO) {
         e.preventDefault(); e.stopPropagation();
         if (!e.repeat) triggerShortcutUploadFilteredReport();
@@ -16946,7 +17634,15 @@
       }
       if (isP) {
         e.preventDefault(); e.stopPropagation();
-        if (!e.repeat) triggerShortcutDownloadTeamReport();
+        if (!e.repeat) {
+          _cancelPDownloadTimer();
+          _pDownloadDelayTimer = setTimeout(() => {
+            _pDownloadDelayTimer = null;
+            if (!_stHeldCodes.has('KeyK') && !_kpHoldTimer) {
+              triggerShortcutDownloadTeamReport();
+            }
+          }, 260);
+        }
         return;
       }
       if (isA) {
@@ -18085,7 +18781,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.13)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v2.10.14)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
