@@ -1,9 +1,9 @@
 {
-  "version": "3.1.14",
+  "version": "3.1.15",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "dfd0445b6e724e454d5f9042c26ba4ec1358c8641cd4fb3bb28b67755bdce729",
-  "notes": "v3.1.14 (Hotfix Sync Accurate Online API): Perbaiki error 'GUEST_VIEW_MANAGER_CALL: Script failed to execute' saat klik Sync Accurate (penyebab: escape regex di dalam template literal executeJavaScript & pengambilan token _usi), plus tambah unduh biner Excel langsung via cookie partition (0 webview kedua & anti-CORS).",
-  "releasedAt": "11 Des 2026 14:18 WIB",
+  "sha256": "4e7cd1501451ae31fdc874c49c60fbed17c3440e9d923a205757559f2530714e",
+  "notes": "v3.1.15 (Fix SSO Accurate Online & Anti-Abort Fetch): Perbaiki sesi Sync Accurate yang mental ke pop-up login meski sudah login (OAuth redirect /oauth/authorize tidak lagi dianggap belum login) serta perbaiki error 'Failed to fetch' dengan menunggu redirect open.do selesai mendarat stabil di iris.accurate.id/accurate/?_dsi=... sebelum menembak API laporan & mengunduh Excel langsung dari iris-report.accurate.id (0 webview menetap di RAM).",
+  "releasedAt": "11 Des 2026 14:25 WIB",
   "installerUrl": ""
 }
