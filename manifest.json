@@ -1,9 +1,9 @@
 {
-  "version": "3.1.12",
+  "version": "3.1.13",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f751932c31369d1a505abf05e53880b4acd32c6fe83a40b9e67a9365bbc9cac3",
-  "notes": "v3.1.12 (Marketing Mode Stability & Speed Patch): (1) Shared Zero-Webview Pure API Login Prober lintas Kelola Produk, Performa, Kesehatan Toko, dan Iklan \u2014 memperbaiki status login Iklan & Performa Shopee yang sebelumnya tidak konsisten (7/12 vs 10/12) sekaligus mempercepat cek sesi dari ~10 detik menjadi <1 detik. (2) Kelola Produk Tokopedia/TikTok: gunakan endpoint terverifikasi /api/v1/shop_im/shop/product/list_local_products + variasi dimensi otomatis (57x30 <-> 57 x 30) + harvest gudang dari SKU & filter dimensi fleksibel agar produk & stok selalu ditemukan; plus tombol Quick Edit inline tampil langsung pada produk 1 varian. (3) Performa Toko Shopee: dukung rentang tanggal custom (agregasi harian otomatis s/d 31 hari, tidak lagi ditolak), perbaiki endpoint Datacenter (trailing slash + broad discovery + viewport 1280x800). (4) Percepatan load Iklan Shopee, Performa Tokopedia (Direct Pure API 0 webview), dan Kesehatan Toko Shopee & Tokopedia (concurrency 5 + polling lebih responsif).",
-  "releasedAt": "11 Des 2026 13:42 WIB",
+  "sha256": "ef3bafef36257574d6dd89b1bc13ce8af3f8465ef4d3883f6e00abe41be351a8",
+  "notes": "v3.1.13 (1-Click Sync Stock Accurate Online API): Tambah tombol '\u21bb Sync Accurate' & '\ud83d\udd11 Login Accurate' langsung di dalam pop-up Stock Accurate (berjalan di Codeshop Lite & Codeshop Desk). Login Accurate Online 1x saja (tersimpan permanen di partition persist:accurate_online), lalu setiap klik '\u21bb Sync Accurate' langsung menembak API Accurate Online (open-database.do -> init.do -> init-report-input.do -> bg-execute-report.do -> bg-proc-response.do -> export-report.do) untuk laporan stok per gudang tanggal HARI INI (WIB), otomatis mengunduh biner Excel, menggabungkan SKU prefix P/ & C/, dan memperbarui Stock Accurate + cache lokal dengan 0 webview menetap di RAM.",
+  "releasedAt": "11 Des 2026 14:05 WIB",
   "installerUrl": ""
 }
