@@ -1,9 +1,9 @@
 {
-  "version": "3.1.10",
+  "version": "3.1.11",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "13ee03e103fb2fe359e7f6922b9147446ba402dc35f2434a16cfd224345a533d",
-  "notes": "v3.1.10 (Custom Skin Khusus Codeshop Lite \u2014 4 Opsi Geser via Ctrl + Klik Kanan): (1) Tekan Ctrl + Klik Kanan pada dropdown Codeshop Lite untuk memunculkan panel geser rahasia berisi 4 pilihan skin: Polos (Default), Puding Retro (krem hangat, terakota & kuning mentega), Kucing Gendut (kertas washi monokrom Bauhaus + ornamen kucing gemuk), dan Gulali Gemoy (pink pastel, ungu lilac, renda & bunga-bintang). (2) Font dan layout 100% tetap sama \u2014 hanya mengubah palet warna, background, dan ornamen halus non-mengganggu, serta berlaku eksklusif di Codeshop Lite (Codeshop Desk tetap polos). (3) Pilihan skin tersimpan otomatis di perangkat dan langsung aktif kembali saat aplikasi dibuka ulang.",
-  "releasedAt": "11 Des 2026 08:40 WIB",
+  "sha256": "3b687c64f8b022e3c659e5670b0ec5520d0b45919dc69ba809a2d60e2156dde5",
+  "notes": "v3.1.11 (Codeshop Lite Chat Pro + Fast Orders/Returns + Kelola Produk Inline Quick Edit): (1) Balasan cepat diringkas menjadi 1 tombol Template hemat tempat (klik muncul pilihan Ready, PPN, dll. + Kelola). (2) Fix kartu produk TikTok/Tokopedia (goods_card + toko_content + shop_im/product/get_detail) & gambar kartu produk Shopee (bypass anti-bot 90309999 via webchat products/list). (3) Panel kanan Chat kini memiliki 2 tab (Pesanan & Produk) lengkap dengan pencarian produk dan tombol Kirim 1-klik untuk kirim kartu produk Shopee maupun TikTok/Tokopedia. (4) Tombol Chat Pembeli langsung di sebelah nomor invoice untuk konfirmasi pesanan. (5) Percepatan drastis tarik Pesanan & Retur (Direct Pure API + cache instan 0ms + progressive render per lapak) plus thumbnail foto produk di sebelah kiri nomor invoice. (6) Kelola Produk: fix harga Shopee tampil 0 (parse price_detail & desimal akurat), log progres pencarian yang jelas, serta Quick Edit inline Harga & Stok Multigudang langsung di baris hasil pencarian.",
+  "releasedAt": "11 Des 2026 11:42 WIB",
   "installerUrl": ""
 }

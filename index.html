@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.10</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3020,7 +3020,7 @@
     display: flex; flex-direction: column; gap: 7px; background: #f8fafc;
   }
 
-  /* FIT-CONTENT CHAT BUBBLES (No whitespace inflation! + v3.1.10 Readable Typography) */
+  /* FIT-CONTENT CHAT BUBBLES (No whitespace inflation! + v3.1.11 Readable Typography) */
   .lm-msg {
     width: fit-content;
     max-width: 76%;
@@ -3381,7 +3381,138 @@
   }
   #lmEditDashModalBackdrop.show { display: flex; }
 
-  /* === v3.1.10: SECRET SKIN SWITCHER (CTRL + KLIK KANAN DI DROPDOWN CODESHOP LITE) === */
+
+  /* === v3.1.11: COMPACT TEMPLATE POPOVER, ORDER THUMBS, CHAT PRODUCT PANEL, INLINE QUICK EDIT === */
+  .lm-ord-row {
+    grid-template-columns: 48px 1fr 112px 90px;
+    gap: 9px;
+  }
+  .lm-ord-thumb-wrap {
+    position: relative; width: 46px; height: 46px; flex-shrink: 0;
+  }
+  .lm-ord-thumb {
+    width: 46px; height: 46px; border-radius: 7px; object-fit: cover;
+    border: 1px solid #e2e8f0; background: #f8fafc; display: block; cursor: zoom-in;
+  }
+  .lm-ord-thumb-ph {
+    width: 46px; height: 46px; border-radius: 7px; border: 1px solid #e2e8f0;
+    background: #f1f5f9; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #94a3b8;
+  }
+  .lm-ord-more-badge {
+    position: absolute; right: -4px; bottom: -4px; background: #0f172a; color: #ffffff;
+    font-size: 9.5px; font-weight: 800; padding: 1px 4.5px; border-radius: 99px;
+    border: 1.5px solid #ffffff; line-height: 1.25;
+  }
+  .lm-btn-chat-buyer {
+    height: 26px; padding: 0 9px; border-radius: 6px; border: 1px solid #0284c7;
+    background: #f0f9ff; color: #0369a1; font-size: 11.4px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .lm-btn-chat-buyer:hover { background: #0284c7; color: #ffffff; }
+  .lm-btn-chat-buyer.lg { height: 32px; padding: 0 12px; font-size: 12px; }
+
+  /* Compact Template Popup */
+  .lm-tpl-box {
+    max-height: 280px;
+    gap: 8px;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+  }
+  .lm-tpl-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-bottom: 5px; border-bottom: 1px solid var(--border-soft);
+    font-size: 11.4px; font-weight: 800; color: #334155;
+  }
+  .lm-tpl-chips-grid {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .lm-tpl-chip-item {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+    border-radius: 8px; padding: 5px 10px; font-size: 11.6px; font-weight: 700;
+    cursor: pointer; transition: all 0.12s;
+  }
+  .lm-tpl-chip-item:hover { border-color: var(--brand); color: var(--brand); background: #fff5f3; }
+  .lm-tpl-editor-wrap {
+    display: none; flex-direction: column; gap: 6px; padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .lm-tpl-editor-wrap.open { display: flex; }
+
+  /* Right Context Panel: 2 Tabs (Pesanan | Produk) */
+  .lm-ctx-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 6px 9px; background: #f8fafc; border-bottom: 1px solid var(--border-soft);
+    flex-shrink: 0;
+  }
+  .lm-ctx-tab {
+    border: 1px solid transparent; background: transparent; color: #64748b;
+    font-size: 11.4px; font-weight: 800; padding: 5px 6px; border-radius: 7px;
+    cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  }
+  .lm-ctx-tab:hover { color: #0f172a; background: rgba(255,255,255,0.7); }
+  .lm-ctx-tab.active {
+    background: #ffffff; color: var(--brand); border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(15,23,42,0.06);
+  }
+  .lm-ctx-prod-search {
+    display: flex; gap: 5px; padding: 7px 9px; background: #ffffff;
+    border-bottom: 1px solid var(--border-soft); flex-shrink: 0;
+  }
+  .lm-ctx-prod-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px; display: flex; gap: 8px; align-items: flex-start; flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .lm-ctx-prod-img {
+    width: 50px; height: 50px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+    border: 1px solid #e2e8f0; background: #f8fafc; cursor: zoom-in; display: block;
+  }
+  .lm-ctx-prod-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .lm-ctx-prod-name {
+    font-size: 11.5px; font-weight: 700; color: #0f172a; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .lm-ctx-prod-price { font-size: 11.8px; font-weight: 800; color: var(--brand); }
+  .lm-ctx-prod-meta { font-size: 10.4px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Kelola Produk Inline Quick Edit (Harga & Stok Multigudang) */
+  .pu-qe-trigger {
+    border: 1px solid #cbd5e1; background: #ffffff; color: #475569;
+    border-radius: 4px; padding: 0 5px; height: 19px; font-size: 10px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 2px;
+    margin-left: 4px; vertical-align: middle; transition: all 0.1s;
+  }
+  .pu-qe-trigger:hover { border-color: var(--pu-pri); color: var(--pu-pri); background: var(--pu-soft); }
+  .pu-qe-box {
+    display: flex; flex-direction: column; gap: 4px; background: var(--pu-soft);
+    border: 1px solid var(--pu-border-soft); border-radius: 6px; padding: 5px 6px;
+  }
+  .pu-qe-row { display: flex; align-items: center; gap: 4px; justify-content: space-between; }
+  .pu-qe-wh-lbl {
+    font-size: 10.2px; font-weight: 700; color: #334155; max-width: 78px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .pu-qe-inp {
+    width: 76px; height: 23px; border: 1.5px solid var(--pu-pri); border-radius: 4px;
+    padding: 0 5px; font-size: 11px; font-weight: 700; color: #0f172a; background: #ffffff; outline: none;
+  }
+  .pu-qe-inp.qty { width: 58px; text-align: right; }
+  .pu-qe-btns { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+  .pu-qe-save {
+    border: none; background: #16a34a; color: #ffffff; border-radius: 4px;
+    padding: 2px 7px; font-size: 10.4px; font-weight: 800; cursor: pointer;
+  }
+  .pu-qe-save:hover { background: #15803d; }
+  .pu-qe-save:disabled { opacity: 0.6; cursor: wait; }
+  .pu-qe-cancel {
+    border: 1px solid #cbd5e1; background: #ffffff; color: #475569; border-radius: 4px;
+    padding: 1.5px 6px; font-size: 10.4px; font-weight: 700; cursor: pointer;
+  }
+  .pu-qe-cancel:hover { background: #f1f5f9; color: #0f172a; }
+
+  /* === v3.1.11: SECRET SKIN SWITCHER (CTRL + KLIK KANAN DI DROPDOWN CODESHOP LITE) === */
   .cs-skin-panel {
     display: none;
     margin-top: 4px;
@@ -3921,7 +4052,7 @@
   }
   .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
 
-  /* === v3.1.10: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
+  /* === v3.1.11: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
   .cs-brand-dd { position: relative; display: inline-flex; align-items: center; min-width: 0; }
   .cs-brand-btn {
     border: 1px solid transparent; background: transparent; color: var(--text);
@@ -3953,7 +4084,7 @@
   .cs-bo-sub { font-size: 10.6px; color: #64748b; font-weight: 500; }
   .cs-bo-check { font-size: 11px; color: #0284c7; font-weight: 800; }
 
-  /* === v3.1.10: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
+  /* === v3.1.11: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
   .lm-store-chip {
     display: inline-flex; align-items: center; gap: 4px;
     vertical-align: middle; flex-shrink: 0;
@@ -3963,7 +4094,7 @@
     image-rendering: -webkit-optimize-contrast;
   }
 
-  /* === v3.1.10: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
+  /* === v3.1.11: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
   #lite-mode-root.active { display: flex; flex-direction: row; }
   #lmSidebar {
     width: 258px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
@@ -4047,7 +4178,7 @@
     flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   }
 
-  /* === v3.1.10: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
+  /* === v3.1.11: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
   .lm-tab-btn.mkt-tab { color: #0f172a; display: none; }
   .lm-tab-btn.mkt-tab.show { display: inline-flex; }
   .lm-tab-btn.mkt-tab.prod.active { background: #FFF5F2; color: #EE4D2D; box-shadow: inset 0 0 0 1px #FFD6C9; }
@@ -4055,7 +4186,7 @@
   .lm-tab-btn.mkt-tab.health.active { background: #f0fdf4; color: #15803d; box-shadow: inset 0 0 0 1px #bbf7d0; }
   .lm-tab-btn.mkt-tab.ads.active { background: #eff6ff; color: #1d4ed8; box-shadow: inset 0 0 0 1px #bfdbfe; }
 
-  /* === v3.1.10: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
+  /* === v3.1.11: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
   #lmHealthStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4114,7 +4245,7 @@
     border: 1px solid transparent; white-space: nowrap; font-variant-numeric: tabular-nums;
   }
 
-  /* === v3.1.10: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
+  /* === v3.1.11: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
   #lmPerfStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4157,7 +4288,7 @@
     padding: 2px 2px 2px 0; font-family: inherit;
   }
 
-  /* === v3.1.10: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
+  /* === v3.1.11: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
   #lmAdsStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4292,7 +4423,7 @@
   .lm-mkt-pill.show { display: inline-flex; }
   .lm-mkt-pill:hover { background: #fde68a; }
 
-  /* === v3.1.10: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
+  /* === v3.1.11: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
   #lmProductUpdaterStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4708,7 +4839,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.10</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.11</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -5543,7 +5674,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.10</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.11</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5554,7 +5685,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.10 → Terbaru: v3.1.10</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.11 → Terbaru: v3.1.11</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -5727,7 +5858,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.10</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.11</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -6085,7 +6216,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.10</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.11</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -6176,7 +6307,7 @@
   </div>
 
 
-  <!-- === v3.1.10: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
+  <!-- === v3.1.11: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
   <div id="lmProductUpdaterStage" class="pu-theme-shopee" aria-label="Kelola Produk Multi-Lapak v6.6.0">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kelola Produk">
@@ -6511,7 +6642,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.10: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
+  <!-- === v3.1.11: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
   <div id="lmPerfStage" class="perf-theme-shopee" aria-label="Performa Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Performa Toko">
@@ -6609,7 +6740,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.10: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
+  <!-- === v3.1.11: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
   <div id="lmHealthStage" class="hlt-theme-shopee" aria-label="Kesehatan Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kesehatan Toko">
@@ -6682,7 +6813,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.10: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
+  <!-- === v3.1.11: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
   <div id="lmAdsStage" class="ads-theme-shopee" aria-label="Overview Iklan Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Iklan">
@@ -6812,8 +6943,9 @@
             <div id="lmRightMeta" style="font-size:12px; color:#64748b;"></div>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" id="lmToggleBuyerOrdersBtn" class="lm-btn-toggle-ctx" onclick="LiteModeEngine.toggleBuyerOrdersPanel()" title="Tampilkan / sembunyikan panel Pesanan Aktif Pembeli">📦 Pesanan Pembeli</button>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="lmToggleBuyerOrdersBtn" class="lm-btn-toggle-ctx" onclick="LiteModeEngine.openChatContextTab('ORDERS', true)" title="Tampilkan / sembunyikan tab Pesanan Pembeli">📦 Pesanan</button>
+          <button type="button" id="lmToggleChatProdBtn" class="lm-btn-toggle-ctx" onclick="LiteModeEngine.openChatContextTab('PRODUCTS', true)" title="Cari &amp; kirim kartu produk dari panel kanan">🛍️ Produk</button>
           <button type="button" id="lmReloadRoomBtn" class="lm-btn-secondary" style="display:none;" onclick="LiteModeEngine.reloadSelectedDetail()">↻ Muat Ulang</button>
         </div>
       </div>
@@ -6826,15 +6958,23 @@
 
           <div id="lmRightFooter" class="lm-right-footer" style="display:none;" ondragover="LiteModeEngine.onFooterDragOver(event)" ondragleave="LiteModeEngine.onFooterDragLeave(event)" ondrop="LiteModeEngine.onFooterDrop(event)">
             <input type="file" id="lmImgFileInput" accept="image/*" style="display:none;" onchange="LiteModeEngine.onImageFileSelected(event)">
-            <div id="lmQuickReplyStrip" class="lm-quick-bar"></div>
             <div id="lmTplManagerBox" class="lm-tpl-box">
-              <div class="lm-tpl-form">
-                <input type="text" id="lmTplTitleInput" class="lm-input" style="height:29px; max-width:170px; font-size:11.6px;" placeholder="Judul template (mis. Resi)">
-                <input type="text" id="lmTplBodyInput" class="lm-input" style="height:29px; font-size:11.6px;" placeholder="Isi balasan... (bisa pakai {buyer}, {toko}, {order_id}, {resi})" onkeydown="if(event.key==='Enter') LiteModeEngine.addQuickReplyTemplate()">
-                <button type="button" class="lm-btn-primary" style="height:29px; font-size:11.4px; padding:0 10px;" onclick="LiteModeEngine.addQuickReplyTemplate()">+ Tambah</button>
-                <button type="button" class="lm-btn-secondary" style="height:29px; font-size:11.4px;" onclick="LiteModeEngine.toggleTemplateManager(false)">✕ Tutup</button>
+              <div class="lm-tpl-head">
+                <span>⚡ Pilih Template Balasan <span style="font-weight:500; color:#64748b;">(Klik sisip • Shift+Klik langsung kirim)</span></span>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" id="lmTplToggleEditBtn" class="lm-ctx-btn" onclick="LiteModeEngine.toggleTemplateEditor()">+ Kelola</button>
+                  <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.toggleTemplateManager(false)">✕</button>
+                </div>
               </div>
-              <div id="lmTplListBody" style="display:flex; flex-direction:column; gap:5px;"></div>
+              <div id="lmTplChipsGrid" class="lm-tpl-chips-grid"></div>
+              <div id="lmTplEditorWrap" class="lm-tpl-editor-wrap">
+                <div class="lm-tpl-form">
+                  <input type="text" id="lmTplTitleInput" class="lm-input" style="height:29px; max-width:165px; font-size:11.6px;" placeholder="Judul (mis. Ready / PPN)">
+                  <input type="text" id="lmTplBodyInput" class="lm-input" style="height:29px; font-size:11.6px;" placeholder="Isi balasan... ({buyer}, {toko}, {order_id}, {resi})" onkeydown="if(event.key==='Enter') LiteModeEngine.addQuickReplyTemplate()">
+                  <button type="button" class="lm-btn-primary" style="height:29px; font-size:11.4px; padding:0 10px;" onclick="LiteModeEngine.addQuickReplyTemplate()">+ Tambah</button>
+                </div>
+                <div id="lmTplListBody" style="display:flex; flex-direction:column; gap:5px;"></div>
+              </div>
             </div>
             <div id="lmImgPreviewBar" class="lm-img-preview-bar">
               <img id="lmImgPreviewThumb" class="lm-img-preview-thumb" src="" alt="Preview" onclick="openImgZoomLightbox(this.src)">
@@ -6859,11 +6999,19 @@
 
         <aside id="lmBuyerOrdersPanel" class="lm-ctx-panel">
           <div class="lm-ctx-head">
-            <span id="lmCtxPanelTitle">📦 Pesanan Pembeli</span>
+            <span id="lmCtxPanelTitle">Panel Chat</span>
             <div style="display:flex; gap:4px;">
-              <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.refreshActiveBuyerOrders()" title="Refresh pesanan pembeli ini">↻</button>
-              <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.toggleBuyerOrdersPanel(false)" title="Tutup panel">✕</button>
+              <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.refreshActiveContextTab()" title="Muat ulang tab aktif">↻</button>
+              <button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.toggleBuyerOrdersPanel(false)" title="Tutup panel kanan">✕</button>
             </div>
+          </div>
+          <div class="lm-ctx-tabs">
+            <button type="button" id="lmCtxTabOrders" class="lm-ctx-tab active" onclick="LiteModeEngine.openChatContextTab('ORDERS', false)">📦 Pesanan</button>
+            <button type="button" id="lmCtxTabProducts" class="lm-ctx-tab" onclick="LiteModeEngine.openChatContextTab('PRODUCTS', false)">🛍️ Produk</button>
+          </div>
+          <div id="lmCtxProdSearchBar" class="lm-ctx-prod-search" style="display:none;">
+            <input type="text" id="lmCtxProdSearchInput" class="lm-input" style="height:29px; font-size:11.8px;" placeholder="Cari nama produk / SKU..." onkeydown="if(event.key==='Enter') LiteModeEngine.searchChatProducts(true)">
+            <button type="button" class="lm-btn-primary" style="height:29px; padding:0 10px; font-size:11.4px;" onclick="LiteModeEngine.searchChatProducts(true)">Cari</button>
           </div>
           <div id="lmBuyerOrdersScroll" class="lm-ctx-scroll"></div>
         </aside>
@@ -19749,7 +19897,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.10'
+        version: '3.1.11'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -20820,7 +20968,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.10', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.11', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -22519,7 +22667,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.10)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.11)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -23993,6 +24141,23 @@
         p.push(pbV(6, 1000), pbB(8, clientMessageId));
         return wrap({ cmd: 100, token, csId, bodyField: 100, bodyU8: concat(p) });
       },
+      buildSendProductMessage({ token, csId, shopId, conversationId, conversationShortId = '', conversationType = 2, productId, productName = '', productUrl = '', clientMessageId }) {
+        const shortBig = safeBigInt(conversationShortId || conversationId);
+        const pid = String(productId || '').trim();
+        const contentStr = JSON.stringify({ product_id: pid, goods_id: pid });
+        const ext = {
+          PIGEON_BIZ_TYPE: '1', type: 'goods_card', goods_id: pid, product_id: pid,
+          sender_role: '2', shop_id: String(shopId || ''), shop_region: 'ID', 's:biz_aid': '5341',
+          's:base_scene': 'default', 's:sub_scene': 'default', 's:device_platform': 'web',
+          's:client_message_id': clientMessageId, o_sender: String(csId),
+          src_user_id: String(csId), src_conversation_id: String(conversationId),
+          original_content: contentStr, monitor_send_message_platform: 'pc', 'a:user_language': 'id'
+        };
+        const p = [pbB(1, String(conversationId)), pbV(2, Number(conversationType) || 2), pbV(3, shortBig), pbB(4, contentStr)];
+        for (const [k, v] of Object.entries(ext)) p.push(pbB(5, concat([pbB(1, k), pbB(2, v)])));
+        p.push(pbV(6, 1000), pbB(8, clientMessageId));
+        return wrap({ cmd: 100, token, csId, bodyField: 100, bodyU8: concat(p) });
+      },
       parseEnvelopeStatus(u8) {
         let statusCode = 0, errorDesc = '';
         for (const x of decWire(u8)) {
@@ -24184,6 +24349,11 @@
       buyerCache: new Map(),
       convInfoCache: new Map(),
       buyerOrdersCache: new Map(),
+      ctxTab: 'ORDERS',
+      tplEditorOpen: false,
+      chatProductsCache: new Map(),
+      chatProductsLoadingKey: '',
+      chatProductsSendingId: '',
       buyerOrdersLoadingKey: '',
       buyerOrdersOpen: true,
       pendingImage: null,
@@ -25411,15 +25581,18 @@
     }
 
     function renderQuickReplyStrip() {
-      const strip = document.getElementById('lmQuickReplyStrip');
+      const chipsGrid = document.getElementById('lmTplChipsGrid');
       const listEl = document.getElementById('lmTplListBody');
+      const edWrap = document.getElementById('lmTplEditorWrap');
+      const edBtn = document.getElementById('lmTplToggleEditBtn');
       if (!state.quickReplies.length) loadQuickReplies();
-      if (strip) {
-        const chips = state.quickReplies.slice(0, 8).map((qr) =>
-          `<button type="button" class="lm-quick-chip" title="Klik untuk sisipkan ke kotak balas (Shift+Klik langsung kirim)" onclick="LiteModeEngine.applyQuickReply('${esc(qr.id)}', event)">⚡ ${esc(qr.title)}</button>`
-        ).join('');
-        strip.innerHTML = `<button type="button" class="lm-quick-chip mgr" onclick="LiteModeEngine.toggleTemplateManager()">⚙ Atur</button>${chips}`;
+      if (chipsGrid) {
+        chipsGrid.innerHTML = state.quickReplies.map((qr) =>
+          `<button type="button" class="lm-tpl-chip-item" title="${esc(qr.body)}" onclick="LiteModeEngine.applyQuickReply('${esc(qr.id)}', event)">⚡ ${esc(qr.title)}</button>`
+        ).join('') || '<div style="font-size:11.4px; color:#94a3b8;">Belum ada template. Klik <b>+ Kelola</b> untuk menambah.</div>';
       }
+      if (edWrap) edWrap.classList.toggle('open', Boolean(state.tplEditorOpen));
+      if (edBtn) edBtn.innerText = state.tplEditorOpen ? '▴ Tutup Kelola' : '+ Kelola';
       if (listEl) {
         listEl.innerHTML = state.quickReplies.map((qr) => `
           <div class="lm-tpl-row">
@@ -25433,12 +25606,18 @@
       }
     }
 
+    function toggleTemplateEditor(forceVal = null) {
+      state.tplEditorOpen = typeof forceVal === 'boolean' ? forceVal : !state.tplEditorOpen;
+      renderQuickReplyStrip();
+      if (state.tplEditorOpen) setTimeout(() => document.getElementById('lmTplTitleInput')?.focus(), 30);
+    }
+
     function toggleTemplateManager(forceVal = null) {
       state.tplManagerOpen = typeof forceVal === 'boolean' ? forceVal : !state.tplManagerOpen;
+      if (!state.tplManagerOpen) state.tplEditorOpen = false;
       const box = document.getElementById('lmTplManagerBox');
       if (box) box.classList.toggle('open', state.tplManagerOpen);
       renderQuickReplyStrip();
-      if (state.tplManagerOpen) setTimeout(() => document.getElementById('lmTplTitleInput')?.focus(), 30);
     }
 
     function applyQuickReply(id, ev) {
@@ -25448,6 +25627,7 @@
       if (!qr || !box) return;
       const filled = fillTemplatePlaceholders(qr.body, conv);
       box.value = box.value.trim() ? `${box.value.trim()}\n${filled}` : filled;
+      toggleTemplateManager(false);
       box.focus();
       if (ev && ev.shiftKey) {
         sendCurrentReply();
@@ -25864,25 +26044,326 @@
 
     function toggleBuyerOrdersPanel(forceVal = null) {
       state.buyerOrdersOpen = typeof forceVal === 'boolean' ? forceVal : !state.buyerOrdersOpen;
+      try { localStorage.setItem('CODESHOP_LITE_BUYER_ORDERS_OPEN_V1', state.buyerOrdersOpen ? '1' : '0'); } catch (_) {}
       renderBuyerOrdersPanel();
+    }
+
+    function openChatContextTab(tabName, toggleIfSame = false) {
+      const targetTab = tabName === 'PRODUCTS' ? 'PRODUCTS' : 'ORDERS';
+      if (toggleIfSame && state.buyerOrdersOpen && state.ctxTab === targetTab) {
+        toggleBuyerOrdersPanel(false);
+        return;
+      }
+      state.ctxTab = targetTab;
+      state.buyerOrdersOpen = true;
+      try { localStorage.setItem('CODESHOP_LITE_BUYER_ORDERS_OPEN_V1', '1'); } catch (_) {}
+      renderBuyerOrdersPanel();
+      if (targetTab === 'PRODUCTS') {
+        const conv = state.conversations.find((c) => c.key === state.selectedKey);
+        if (conv) {
+          const kw = (document.getElementById('lmCtxProdSearchInput')?.value || '').trim();
+          const ck = `${conv.storeCode}::${kw.toLowerCase()}`;
+          if (!state.chatProductsCache.has(ck)) searchChatProducts(false);
+        }
+        setTimeout(() => document.getElementById('lmCtxProdSearchInput')?.focus(), 40);
+      } else {
+        refreshActiveBuyerOrders();
+      }
+    }
+
+    function refreshActiveContextTab() {
+      if (state.ctxTab === 'PRODUCTS') searchChatProducts(true);
+      else refreshActiveBuyerOrders();
     }
 
     function refreshActiveBuyerOrders() {
       const conv = state.conversations.find((c) => c.key === state.selectedKey);
-      const acc = conv ? state.accounts.find((a) => a.code === conv.storeCode) : null;
-      if (conv && acc) fetchBuyerOrdersForChat(acc, conv, true);
+      if (!conv) return;
+      const acc = state.accounts.find((a) => a.code === conv.storeCode);
+      if (!acc) return;
+      fetchBuyerOrdersForChat(acc, conv, true).catch(() => {});
+    }
+
+    async function searchChatProducts(forceRefresh = false) {
+      const conv = state.conversations.find((c) => c.key === state.selectedKey);
+      if (!conv) return;
+      const acc = state.accounts.find((a) => a.code === conv.storeCode);
+      if (!acc) return;
+      const kw = (document.getElementById('lmCtxProdSearchInput')?.value || '').trim();
+      const cacheKey = `${acc.code}::${kw.toLowerCase()}`;
+      if (!forceRefresh && state.chatProductsCache.has(cacheKey)) {
+        renderBuyerOrdersPanel();
+        return;
+      }
+      state.chatProductsLoadingKey = cacheKey;
+      renderBuyerOrdersPanel();
+
+      try {
+        let list = [];
+        if (acc.platform === 'SHOPEE') {
+          const auth = await ensureShopeeAuth(acc, false);
+          const hdrs = buildShopeeChatHeaders(auth);
+          const q = buildShopeeChatQuery(auth);
+          const shopId = String(auth.shopId || '');
+          const buyerUid = String(conv.toId || conv.raw?.to_id || conv.raw?.user_id || '');
+          const mapShopeeItem = (it) => {
+            const idStr = String(it.id || it.item_id || '');
+            const pArr = it.actual_prices || it.original_prices || [];
+            let priceStr = '';
+            if (Array.isArray(pArr) && pArr.length) {
+              const p0 = Math.round(parseFloat(pArr[0]) || 0);
+              const p1 = Math.round(parseFloat(pArr[pArr.length - 1]) || 0);
+              priceStr = p0 > 0 ? (p1 > p0 ? `Rp${p0.toLocaleString('id-ID')} - Rp${p1.toLocaleString('id-ID')}` : `Rp${p0.toLocaleString('id-ID')}`) : '-';
+            } else if (it.price_detail?.selling_price_min || it.price_detail?.price_min) {
+              const p0 = Math.round(parseFloat(it.price_detail.selling_price_min || it.price_detail.price_min) || 0);
+              priceStr = p0 > 0 ? `Rp${p0.toLocaleString('id-ID')}` : '-';
+            }
+            const img = resolveShopeeImgUrl(it.image || it.image_hash || it.cover_image || it.item_card_v2?.thumb_url || '');
+            const sku = String(it.serial_number || it.parent_sku || '').trim();
+            const stock = Number(it.stock ?? it.stock_detail?.total_available_stock ?? 0);
+            const url = shopId && idStr ? `https://shopee.co.id/product/${shopId}/${idStr}` : '';
+            if (idStr && img) {
+              state.productMetaCache.set(`${acc.code}::${idStr}`, { img, name: String(it.name || ''), price: priceStr, url });
+            }
+            return { id: idStr, shopId, name: String(it.name || '-'), sku, price: priceStr, stock, img, url };
+          };
+
+          const u1 = `${SHOPEE_BASE}/webchat/api/v1.2/products/list?shop_id=${encodeURIComponent(shopId)}&per_page=20&offset=0&source=2&sort_by=sold&status=1&need_cache=1&cache_expires=600${kw ? `&keyword=${encodeURIComponent(kw)}` : (buyerUid ? `&tab_type=0&buyer_user_id=${encodeURIComponent(buyerUid)}` : '&tab_type=0')}&${q}`;
+          try {
+            const r1 = await liteFetch(acc.partition, u1, { method: 'GET', headers: hdrs, timeout: 6500 });
+            const j1 = r1.ok ? r1.json() : null;
+            const raw1 = j1?.items || j1?.data?.items || [];
+            if (Array.isArray(raw1) && raw1.length) list = raw1.map(mapShopeeItem);
+          } catch (_) {}
+
+          if (kw && !list.length) {
+            try {
+              const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+              const spcCds = cookies.SPC_CDS || auth.spcCds || '12345678-1234-4123-8123-123456789012';
+              const h2 = { Accept: 'application/json' };
+              if (cookies.csrftoken || auth.csrf) h2['x-csrftoken'] = cookies.csrftoken || auth.csrf;
+              const u2 = `${SHOPEE_BASE}/api/v3/opt/mpsku/list/v2/search_product_list?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2&page_size=20&list_type=live_all&keyword=${encodeURIComponent(kw)}`;
+              const r2 = await liteFetch(acc.partition, u2, { method: 'GET', headers: h2, timeout: 6500 });
+              const j2 = r2.ok ? r2.json() : null;
+              const raw2 = j2?.data?.products || j2?.data?.list || [];
+              if (Array.isArray(raw2) && raw2.length) list = raw2.map(mapShopeeItem);
+            } catch (_) {}
+          }
+        } else {
+          const auth = await ensureTikTokAuth(acc, false);
+          const buyerId = String(conv.buyerId || '');
+          const uTt = `${TIKTOK_BASE}/api/v1/shop_im/shop/product/list_local_products?page_number=1&page_size=20&search_content=${encodeURIComponent(kw)}&im_buyer_id=${encodeURIComponent(buyerId)}&PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=${encodeURIComponent(auth.sellerId || '')}&device_platform=pc&im_version_code=5971`;
+          const r = await liteFetch(acc.partition, uTt, { method: 'GET', headers: buildTikTokRestHeaders(), timeout: 7000 });
+          const j = r.ok ? r.json() : null;
+          const rawArr = j?.data?.product_list || [];
+          list = rawArr.map((p) => {
+            const idStr = String(p.product_id || p.id || '');
+            const img = p.image?.thumb_url_list?.[0] || p.image?.url_list?.[0] || '';
+            const priceStr = p.sale_price_ranges?.[0]?.price_range || (p.sale_price_ranges?.[0]?.lower_price ? `Rp${Number(p.sale_price_ranges[0].lower_price).toLocaleString('id-ID')}` : '-');
+            const url = p.backend_url || (idStr ? `https://shop-id.tokopedia.com/pdp/${idStr}` : '');
+            if (idStr && img) {
+              state.productMetaCache.set(`${acc.code}::${idStr}`, { img, name: String(p.product_name || ''), price: priceStr, url });
+            }
+            return {
+              id: idStr,
+              shopId: String(auth.sellerId || ''),
+              name: String(p.product_name || '-'),
+              sku: '',
+              price: priceStr,
+              stock: Number(p.total_available_stock || 0),
+              img,
+              url
+            };
+          });
+        }
+        state.chatProductsCache.set(cacheKey, list);
+        saveProductMetaCache();
+      } catch (err) {
+        showToast(`Gagal cari produk: ${String(err?.message || err)}`);
+      } finally {
+        if (state.chatProductsLoadingKey === cacheKey) state.chatProductsLoadingKey = '';
+        renderBuyerOrdersPanel();
+      }
+    }
+
+    async function sendShopeeProductMessage(acc, conv, prod) {
+      let auth = await ensureShopeeAuth(acc, false);
+      const toIdNum = Number(conv.toId || conv.raw?.to_id || conv.raw?.user_id || 0);
+      if (!toIdNum) throw new Error('ID pembeli Shopee tidak ditemukan');
+      const shopIdNum = Number(prod.shopId || auth.shopId || 0);
+      const prodIdNum = Number(prod.id);
+      const uidUuid = genUuidV4();
+      const payload = {
+        request_id: genUuidV4(),
+        to_id: toIdNum,
+        type: 'product',
+        content: {
+          product_id: prodIdNum,
+          shop_id: shopIdNum,
+          product_name: String(prod.name || ''),
+          uid: uidUuid
+        },
+        shop_id: shopIdNum,
+        chat_send_option: { force_send_cancel_order_warning: false, comply_cancel_order_warning: false },
+        biz_id: 0,
+        conversation_id: String(conv.conversationId)
+      };
+      const url = `${SHOPEE_BASE}/webchat/api/v1.2/messages?${buildShopeeChatQuery(auth)}&uuid=${encodeURIComponent(uidUuid)}`;
+      let lastErr = '';
+      try {
+        const res = await liteFetch(acc.partition, url, {
+          method: 'POST',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, buildShopeeChatHeaders(auth)),
+          body: JSON.stringify(payload),
+          timeout: 8000
+        });
+        const j = res.json();
+        if (res.ok && (!j || (!j.error && (!j.code || j.code === 0)))) return j || { ok: true };
+        lastErr = `HTTP ${res.status}${j?.message ? ': ' + j.message : ''}`;
+      } catch (e) { lastErr = String(e?.message || e); }
+
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        let token = ${JSON.stringify(auth.token || '')};
+        let uid = ${JSON.stringify(auth.uid || '')};
+        const csrf = map.csrftoken || ${JSON.stringify(auth.csrf || '')};
+        const spcChat = map.SPC_CDS_CHAT || map.SPC_CDS || ${JSON.stringify(auth.spcCdsChat || '')};
+        const payload = ${JSON.stringify(payload)};
+        const mkUrl = (u) => 'https://seller.shopee.co.id/webchat/api/v1.2/messages?_uid=' + encodeURIComponent(u) + '&_v=9.1.17&csrf_token=' + encodeURIComponent(csrf) + '&SPC_CDS_CHAT=' + encodeURIComponent(spcChat) + '&x-shop-region=ID&_api_source=webchat&uuid=' + encodeURIComponent(${JSON.stringify(uidUuid)});
+        const doPost = async (tk, u) => {
+          const r = await fetch(mkUrl(u), {
+            method: 'POST', credentials: 'include',
+            headers: { 'Authorization': 'Bearer ' + tk, 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-csrftoken': csrf, 'x-shop-region': 'ID' },
+            body: JSON.stringify(payload)
+          });
+          const txt = await r.text();
+          let j = null; try { j = JSON.parse(txt); } catch {}
+          return { ok: r.ok && (!j || (!j.error && (!j.code || j.code === 0))), status: r.status, j, txt };
+        };
+        let res = await doPost(token, uid);
+        if (!res.ok) {
+          const lr = await fetch('https://seller.shopee.co.id/webchat/api/coreapi/v1.2/login?_v=9.1.17&csrf_token=' + encodeURIComponent(csrf) + '&SPC_CDS_CHAT=' + encodeURIComponent(spcChat) + '&x-shop-region=ID&_api_source=webchat', {
+            method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', 'x-csrftoken': csrf }, body: '{}'
+          });
+          const lj = await lr.json().catch(() => null);
+          if (lj && lj.token) {
+            token = lj.token;
+            uid = '0-' + (lj.user?.id || '');
+            res = await doPost(token, uid);
+          }
+        }
+        return { ok: res.ok, status: res.status, error: res.j?.message || res.txt?.slice(0, 140) || '', token, uid, cookies: map };
+      })()`;
+      const eph = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, ephJs, 9000);
+      if (eph?.cookies) mergeCookieJar(acc.partition, eph.cookies);
+      if (eph?.token && acc.shopeeAuth) { acc.shopeeAuth.token = eph.token; if (eph.uid) acc.shopeeAuth.uid = eph.uid; }
+      if (eph?.ok) return eph;
+      throw new Error(eph?.error || lastErr || 'Gagal kirim kartu produk Shopee');
+    }
+
+    async function sendTikTokProductMessage(acc, conv, prod) {
+      let auth = await ensureTikTokAuth(acc, false);
+      const doSend = async (a) => {
+        const clientMessageId = genUuidV4();
+        const bodyU8 = LiteProto.buildSendProductMessage({
+          token: a.token, csId: a.csId,
+          shopId: a.imShopId || a.oecShopId || a.sellerId,
+          conversationId: conv.conversationId,
+          conversationShortId: conv.conversationShortId || '',
+          conversationType: conv.conversationType || 2,
+          productId: prod.id,
+          productName: prod.name,
+          productUrl: prod.url,
+          clientMessageId
+        });
+        const respU8 = await tiktokProtoPost(acc, 'v1/message/send', bodyU8, 8000);
+        return LiteProto.parseEnvelopeStatus(respU8);
+      };
+      let st = await doSend(auth);
+      if (st.statusCode && st.statusCode !== 0 && st.statusCode !== 200) {
+        auth = await ensureTikTokAuth(acc, true);
+        st = await doSend(auth);
+        if (st.statusCode && st.statusCode !== 0 && st.statusCode !== 200) {
+          throw new Error(`IMCloud send product status ${st.statusCode} ${st.errorDesc || ''}`.trim());
+        }
+      }
+      return st;
+    }
+
+    async function sendProductToActiveChat(prodId) {
+      const conv = state.conversations.find((c) => c.key === state.selectedKey);
+      if (!conv) return;
+      const acc = state.accounts.find((a) => a.code === conv.storeCode);
+      if (!acc) return;
+      const kw = (document.getElementById('lmCtxProdSearchInput')?.value || '').trim();
+      const list = state.chatProductsCache.get(`${acc.code}::${kw.toLowerCase()}`) || [];
+      const prod = list.find((p) => String(p.id) === String(prodId));
+      if (!prod || state.chatProductsSendingId) return;
+
+      state.chatProductsSendingId = String(prodId);
+      renderBuyerOrdersPanel();
+      setSendHint(`⏳ Mengirim kartu produk "${prod.name.slice(0, 34)}"...`, false);
+      try {
+        if (acc.platform === 'SHOPEE') await sendShopeeProductMessage(acc, conv, prod);
+        else await sendTikTokProductMessage(acc, conv, prod);
+
+        const nowMs = Date.now();
+        state.roomMessages.push({
+          id: 'local_prod_' + nowMs,
+          platform: acc.platform,
+          role: 'SELLER',
+          senderName: acc.shopName,
+          type: 'product',
+          content: {
+            prodId: prod.id,
+            shopId: prod.shopId,
+            product_name: prod.name,
+            prodPrice: prod.price,
+            prodImg: prod.img,
+            prodUrl: prod.url,
+            sellerEditUrl: acc.platform === 'SHOPEE' ? `https://seller.shopee.co.id/portal/product/${prod.id}` : ''
+          },
+          text: '',
+          timeMs: nowMs
+        });
+        conv.preview = `🛍️ ${prod.name}`;
+        conv.lastTimeMs = nowMs;
+        conv.unreadCount = 0;
+        state.lastRoomRenderSig = '';
+        renderList(true);
+        renderRightDetail(false);
+        setSendHint('✅ Kartu produk berhasil dikirim!', false);
+        showToast('🛍️ Kartu produk terkirim!');
+        setTimeout(() => pollActiveRoomFast(), 1300);
+      } catch (err) {
+        const msg = String(err?.message || err);
+        setSendHint(`❌ Gagal kirim produk: ${msg}`, true);
+        showToast(`Gagal kirim produk: ${msg}`);
+      } finally {
+        state.chatProductsSendingId = '';
+        renderBuyerOrdersPanel();
+      }
     }
 
     function renderBuyerOrdersPanel() {
       const panel = document.getElementById('lmBuyerOrdersPanel');
-      const btn = document.getElementById('lmToggleBuyerOrdersBtn');
+      const btnOrd = document.getElementById('lmToggleBuyerOrdersBtn');
+      const btnProd = document.getElementById('lmToggleChatProdBtn');
       const body = document.getElementById('lmBuyerOrdersScroll');
       const title = document.getElementById('lmCtxPanelTitle');
-      if (!panel || !btn || !body) return;
+      const tabOrd = document.getElementById('lmCtxTabOrders');
+      const tabProd = document.getElementById('lmCtxTabProducts');
+      const prodSearchBar = document.getElementById('lmCtxProdSearchBar');
+      if (!panel || !btnOrd || !body) return;
 
       const isChatSelected = Boolean(state.tab === 'CHAT' && state.selectedKey && isLiteFeatureVisible('BUYER_ORDERS'));
-      btn.classList.toggle('show', isChatSelected);
-      btn.classList.toggle('active', isChatSelected && state.buyerOrdersOpen);
+      btnOrd.classList.toggle('show', isChatSelected);
+      btnOrd.classList.toggle('active', isChatSelected && state.buyerOrdersOpen && state.ctxTab === 'ORDERS');
+      if (btnProd) {
+        btnProd.classList.toggle('show', isChatSelected);
+        btnProd.classList.toggle('active', isChatSelected && state.buyerOrdersOpen && state.ctxTab === 'PRODUCTS');
+      }
       panel.classList.toggle('open', isChatSelected && state.buyerOrdersOpen);
 
       if (!isChatSelected) return;
@@ -25891,9 +26372,52 @@
       if (!conv) return;
 
       const orders = getMergedOrdersForConv(conv);
+      btnOrd.innerText = `📦 Pesanan (${orders.length})`;
+      if (tabOrd) {
+        tabOrd.innerText = `📦 Pesanan (${orders.length})`;
+        tabOrd.classList.toggle('active', state.ctxTab === 'ORDERS');
+      }
+      if (tabProd) tabProd.classList.toggle('active', state.ctxTab === 'PRODUCTS');
+      if (prodSearchBar) prodSearchBar.style.display = state.ctxTab === 'PRODUCTS' ? 'flex' : 'none';
+
+      if (state.ctxTab === 'PRODUCTS') {
+        if (title) title.innerText = `🛍️ Produk • ${getStoreDisplayCode(conv.storeCode)}`;
+        const kw = (document.getElementById('lmCtxProdSearchInput')?.value || '').trim();
+        const ck = `${conv.storeCode}::${kw.toLowerCase()}`;
+        const isLoadingP = state.chatProductsLoadingKey === ck;
+        const list = state.chatProductsCache.get(ck) || [];
+        if (isLoadingP && !list.length) {
+          body.innerHTML = '<div class="lm-empty" style="padding:26px 12px; font-size:12px;">⏳ Mencari produk toko...</div>';
+          return;
+        }
+        if (!list.length) {
+          body.innerHTML = `<div class="lm-empty" style="padding:24px 12px; font-size:11.8px;">${kw ? `Tidak ditemukan produk untuk "<b>${esc(kw)}</b>".` : 'Belum ada produk dimuat.'}<br><br><button type="button" class="lm-ctx-btn primary" onclick="LiteModeEngine.searchChatProducts(true)">↻ Muat Daftar Produk</button></div>`;
+          return;
+        }
+        body.innerHTML = (isLoadingP ? '<div style="font-size:11px; color:#0284c7; font-weight:700; text-align:center;">⏳ Memperbarui daftar produk...</div>' : '') +
+          list.map((p) => {
+            const isSending = state.chatProductsSendingId === String(p.id);
+            const imgHtml = p.img
+              ? `<img class="lm-ctx-prod-img" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" loading="lazy" onclick="openImgZoomLightbox(this.src)" onerror="LiteModeEngine.onProdImgError(this)">`
+              : `<div class="lm-ord-thumb-ph" style="width:50px; height:50px;">🛍️</div>`;
+            return `<div class="lm-ctx-prod-card">
+              ${imgHtml}
+              <div class="lm-ctx-prod-info">
+                <div class="lm-ctx-prod-name" title="${esc(p.name)}">${esc(p.name)}</div>
+                <div class="lm-ctx-prod-price">${esc(p.price || '-')}</div>
+                <div class="lm-ctx-prod-meta">${p.sku ? `SKU: ${esc(p.sku)} • ` : ''}Stok: <b>${Number(p.stock || 0).toLocaleString('id-ID')}</b></div>
+                <div class="lm-ctx-actions">
+                  <button type="button" class="lm-ctx-btn primary" ${isSending ? 'disabled' : ''} onclick="LiteModeEngine.sendProductToActiveChat('${esc(p.id)}')">${isSending ? '⏳ Kirim...' : 'Kirim ➤'}</button>
+                  ${p.url ? `<button type="button" class="lm-ctx-btn" onclick="LiteModeEngine.openExternalUrl('${esc(p.url)}')">🔗 Link</button>` : ''}
+                </div>
+              </div>
+            </div>`;
+          }).join('');
+        return;
+      }
+
       const isLoading = state.buyerOrdersLoadingKey === conv.key;
-      btn.innerText = `📦 Pesanan (${orders.length})`;
-      if (title) title.innerText = `📦 Pesanan ${conv.buyerName} (${orders.length})`;
+      if (title) title.innerText = `📦 Pesanan ${conv.buyerName}`;
 
       if (!orders.length) {
         body.innerHTML = isLoading
@@ -26056,22 +26580,22 @@
     }
 
     async function fetchShopeeReturns(acc) {
-      const ephJs = `(async () => {
-        const map = {};
-        (document.cookie || '').split(';').forEach((p) => {
-          const i = p.indexOf('=');
-          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
-        });
-        const sc = map.SPC_CDS || '';
-        const cs = map.csrftoken || '';
-        const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
-        const h = { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-shop-region': 'ID' };
-        if (cs) h['x-csrftoken'] = cs;
+      const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+      const spcCds = cookies.SPC_CDS || acc.shopeeAuth?.spcCds || '';
+      const csrf = cookies.csrftoken || acc.shopeeAuth?.csrf || '';
 
-        // Primary: Shopee Return/Refund/Cancel v4 API
+      if (!spcCds && !acc.shopeeAuth) {
+        if (acc.cachedReturns?.length) return acc.cachedReturns;
+        throw new Error('Belum ada sesi login Shopee');
+      }
+
+      if (spcCds) {
+        const qs = `SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
+        const h = { 'Content-Type': 'application/json', Accept: 'application/json', 'x-shop-region': 'ID' };
+        if (csrf) h['x-csrftoken'] = csrf;
         try {
-          const r = await fetch('https://seller.shopee.co.id/api/v4/seller/return/return_list/get_exceptional_case_list?' + qs, {
-            method: 'POST', credentials: 'include', headers: h,
+          const r = await liteFetch(acc.partition, `${SHOPEE_BASE}/api/v4/seller/return/return_list/get_exceptional_case_list?${qs}`, {
+            method: 'POST', headers: h, timeout: 5000,
             body: JSON.stringify({
               language: 'id', is_reverse_sorting_order: false,
               page_number: 1, page_size: 25, keyword: '',
@@ -26083,17 +26607,20 @@
               case_tab: 0, flow_tab: 1, case_type: 0
             })
           });
-          const j = r.ok ? await r.json().catch(() => null) : null;
-          const list = j?.data?.exceptional_case_list || j?.data?.return_list || j?.data?.list || [];
-          if (r.ok && Array.isArray(list) && list.length > 0) {
-            return { ok: true, mode: 'return_v4', list, cookies: map };
+          const j = r.ok ? r.json() : null;
+          if (r.ok && j && (!j.code || j.code === 0)) {
+            const list = j?.data?.exceptional_case_list || j?.data?.return_list || j?.data?.list || [];
+            if (Array.isArray(list)) {
+              const out = list.map((raw) => normalizeShopeeReturnCase(acc, raw, false));
+              acc.cachedReturns = out;
+              return out;
+            }
           }
         } catch (_) {}
 
-        // Fallback: Tab Pengembalian / Pembatalan di search_order_list_index (tab 500)
         try {
-          const r1 = await fetch('https://seller.shopee.co.id/api/v3/order/search_order_list_index?' + qs, {
-            method: 'POST', credentials: 'include', headers: h,
+          const r1 = await liteFetch(acc.partition, `${SHOPEE_BASE}/api/v3/order/search_order_list_index?${qs}`, {
+            method: 'POST', headers: h, timeout: 4500,
             body: JSON.stringify({
               order_list_tab: 500, entity_type: 1,
               filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
@@ -26101,27 +26628,57 @@
               sort: { sort_type: 3, ascending: false }
             })
           });
-          const j1 = r1.ok ? await r1.json().catch(() => null) : null;
-          const rawIdx = j1?.data?.index_list || j1?.data?.order_list || j1?.data?.list || [];
-          const ids = rawIdx.map((x) => (typeof x === 'object' ? (x.order_id || x.id) : x)).filter(Boolean).slice(0, 20);
-          if (!ids.length) return { ok: true, mode: 'order_fb', list: [], cookies: map };
-          const r2 = await fetch('https://seller.shopee.co.id/api/v3/order/get_simple_order_card_list?' + qs, {
-            method: 'POST', credentials: 'include', headers: h,
-            body: JSON.stringify({ order_ids: ids })
-          });
-          const j2 = r2.ok ? await r2.json().catch(() => null) : null;
-          const cards = j2?.data?.list || j2?.data?.order_list || j2?.data?.orders || j2?.data?.order_cards || [];
-          return { ok: true, mode: 'order_fb', list: cards, cookies: map };
-        } catch (e) {
-          return { ok: false, error: String(e), cookies: map };
-        }
-      })()`;
-
-      const eph = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, ephJs, 8500);
-      if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
-      if (eph && eph.ok && Array.isArray(eph.list)) {
-        return eph.list.map((raw) => normalizeShopeeReturnCase(acc, raw, eph.mode === 'order_fb'));
+          const j1 = r1.ok ? r1.json() : null;
+          if (r1.ok && j1 && (!j1.code || j1.code === 0)) {
+            const rawIdx = j1?.data?.index_list || j1?.data?.order_list || j1?.data?.list || [];
+            const ids = rawIdx.map((x) => (typeof x === 'object' ? (x.order_id || x.id) : x)).filter(Boolean).slice(0, 20);
+            if (!ids.length) { acc.cachedReturns = []; return []; }
+            const r2 = await liteFetch(acc.partition, `${SHOPEE_BASE}/api/v3/order/get_simple_order_card_list?${qs}`, {
+              method: 'POST', headers: h, timeout: 4500, body: JSON.stringify({ order_ids: ids })
+            });
+            const j2 = r2.ok ? r2.json() : null;
+            const cards = j2?.data?.list || j2?.data?.order_list || j2?.data?.orders || j2?.data?.order_cards || [];
+            const out = cards.map((raw) => normalizeShopeeReturnCase(acc, raw, true));
+            acc.cachedReturns = out;
+            return out;
+          }
+        } catch (_) {}
       }
+
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const sc = map.SPC_CDS || '';
+        const cs = map.csrftoken || '';
+        const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
+        const h = { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-shop-region': 'ID' };
+        if (cs) h['x-csrftoken'] = cs;
+        try {
+          const r = await fetch('https://seller.shopee.co.id/api/v4/seller/return/return_list/get_exceptional_case_list?' + qs, {
+            method: 'POST', credentials: 'include', headers: h,
+            body: JSON.stringify({
+              language: 'id', is_reverse_sorting_order: false, page_number: 1, page_size: 25, keyword: '',
+              pending_action: null, request_solution: null, forward_logistics_statuses: [],
+              reverse_logistics_statuses: [], return_reasons: [], create_time_range: {},
+              compensation_amount_option: null, seller_request_statuses: [], validation_type_option: null,
+              request_adjusted: null, sorting_field: 1, key_action_due_time_range: {}, platform_type: 'sc',
+              case_tab: 0, flow_tab: 1, case_type: 0
+            })
+          });
+          const j = r.ok ? await r.json().catch(() => null) : null;
+          const list = j?.data?.exceptional_case_list || j?.data?.return_list || j?.data?.list || [];
+          if (r.ok && Array.isArray(list)) return { ok: true, mode: 'return_v4', list, cookies: map };
+        } catch (e) { return { ok: false, error: String(e), cookies: map }; }
+        return { ok: false, error: 'Gagal muat retur Shopee', cookies: map };
+      })()`;
+      const eph = await runEphemeralSameOriginTask(acc.partition, `${SHOPEE_BASE}/robots.txt`, ephJs, 6000);
+      if (eph?.cookies) mergeCookieJar(acc.partition, eph.cookies);
+      if (eph?.ok && Array.isArray(eph.list)) {
+        const out = eph.list.map((raw) => normalizeShopeeReturnCase(acc, raw, eph.mode === 'order_fb'));
+        acc.cachedReturns = out;
+        return out;
+      }
+      if (acc.cachedReturns?.length) return acc.cachedReturns;
       throw new Error(eph?.error || 'Belum ada sesi aktif Retur Shopee');
     }
 
@@ -26202,53 +26759,112 @@
     }
 
     async function fetchTikTokReturns(acc) {
-      const ephJs = `(async () => {
-        const map = {};
-        (document.cookie || '').split(';').forEach((p) => {
-          const i = p.indexOf('=');
-          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
-        });
-        const sid = map.oec_seller_id_unified_seller_env || map.oec_seller_id || ${JSON.stringify(acc.tiktokAuth?.sellerId || '')};
-        const q = 'aid=4068&locale=id-ID&oec_seller_id=' + encodeURIComponent(sid) + '&seller_id=' + encodeURIComponent(sid);
-        const h = { 'Content-Type': 'application/json', 'x-tt-oec-region': 'ID', 'Accept': 'application/json' };
+      const cookies = await liteGetCookies(acc.partition, TIKTOK_BASE);
+      const sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || acc.tiktokAuth?.sellerId || '';
 
-        const revEndpoints = [
-          { url: 'https://seller-id.tokopedia.com/api/fulfillment/reverse/list?' + q, body: { offset: 0, size: 20, sort_type: 1 } },
-          { url: 'https://seller-id.tokopedia.com/api/reverse/order/list?' + q, body: { offset: 0, count: 20 } }
-        ];
-        for (const ep of revEndpoints) {
-          try {
-            const r = await fetch(ep.url, { method: 'POST', credentials: 'include', headers: h, body: JSON.stringify(ep.body) });
-            const j = r.ok ? await r.json().catch(() => null) : null;
-            const arr = j?.data?.reverse_orders || j?.data?.return_orders || j?.data?.list || [];
-            if (r.ok && Array.isArray(arr) && arr.length > 0) {
-              return { ok: true, mode: 'reverse', list: arr, cookies: map };
-            }
-          } catch (_) {}
-        }
+      if (!sellerId && !acc.tiktokAuth) {
+        if (acc.cachedReturns?.length) return acc.cachedReturns;
+        throw new Error('Belum ada sesi login TikTok/Tokopedia');
+      }
 
-        // Fallback: tab 5 (Dibatalkan / Retur) dari order/list
+      if (sellerId) {
+        const q = `aid=4068&locale=id-ID&oec_seller_id=${encodeURIComponent(sellerId)}&seller_id=${encodeURIComponent(sellerId)}`;
+        const h = Object.assign({ 'Content-Type': 'application/json' }, buildTikTokRestHeaders());
         try {
-          const r = await fetch('https://seller-id.tokopedia.com/api/fulfillment/order/list?' + q, {
-            method: 'POST', credentials: 'include', headers: h,
+          const r = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/fulfillment/reverse/list?${q}`, {
+            method: 'POST', headers: h, timeout: 5000,
+            body: JSON.stringify({ offset: 0, size: 20, sort_type: 1 })
+          });
+          const j = r.ok ? r.json() : null;
+          if (r.ok && j && (!j.code || j.code === 0)) {
+            const arr = j?.data?.reverse_orders || j?.data?.return_orders || j?.data?.list || [];
+            if (Array.isArray(arr) && arr.length > 0) {
+              const out = arr.map((raw) => normalizeTikTokReturnCase(acc, raw, false));
+              acc.cachedReturns = out;
+              return out;
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const r2 = await liteFetch(acc.partition, `${TIKTOK_BASE}/api/fulfillment/order/list?${q}`, {
+            method: 'POST', headers: h, timeout: 5000,
             body: JSON.stringify({
               search_condition: { condition_list: { search_tab: { value: ['5'] } } },
               sort_info: '6', count: 20, offset: 0, pagination_type: 0
             })
           });
+          const j2 = r2.ok ? r2.json() : null;
+          if (r2.ok && j2 && (!j2.code || j2.code === 0)) {
+            const arr = j2?.data?.main_orders || j2?.data?.orders || [];
+            const out = arr.map((raw) => normalizeTikTokReturnCase(acc, raw, true));
+            acc.cachedReturns = out;
+            return out;
+          }
+        } catch (_) {}
+      }
+
+      const ephJs = `(async () => {
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const sid = map.oec_seller_id_unified_seller_env || map.oec_seller_id || ${JSON.stringify(sellerId)};
+        const q = 'aid=4068&locale=id-ID&oec_seller_id=' + encodeURIComponent(sid) + '&seller_id=' + encodeURIComponent(sid);
+        const h = { 'Content-Type': 'application/json', 'x-tt-oec-region': 'ID', 'Accept': 'application/json' };
+        try {
+          const r = await fetch('https://seller-id.tokopedia.com/api/fulfillment/reverse/list?' + q, {
+            method: 'POST', credentials: 'include', headers: h, body: JSON.stringify({ offset: 0, size: 20, sort_type: 1 })
+          });
+          const j = r.ok ? await r.json().catch(() => null) : null;
+          const arr = j?.data?.reverse_orders || j?.data?.return_orders || j?.data?.list || [];
+          if (r.ok && Array.isArray(arr) && arr.length > 0) return { ok: true, mode: 'reverse', list: arr, cookies: map };
+        } catch (_) {}
+        try {
+          const r = await fetch('https://seller-id.tokopedia.com/api/fulfillment/order/list?' + q, {
+            method: 'POST', credentials: 'include', headers: h,
+            body: JSON.stringify({ search_condition: { condition_list: { search_tab: { value: ['5'] } } }, sort_info: '6', count: 20, offset: 0, pagination_type: 0 })
+          });
           const j = r.ok ? await r.json().catch(() => null) : null;
           return { ok: r.ok, mode: 'order_fb', list: j?.data?.main_orders || j?.data?.orders || [], cookies: map };
-        } catch (e) {
-          return { ok: false, error: String(e), cookies: map };
-        }
+        } catch (e) { return { ok: false, error: String(e), cookies: map }; }
       })()`;
-
-      const eph = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, ephJs, 8500);
-      if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
-      if (eph && eph.ok && Array.isArray(eph.list)) {
-        return eph.list.map((raw) => normalizeTikTokReturnCase(acc, raw, eph.mode === 'order_fb'));
+      const eph = await runEphemeralSameOriginTask(acc.partition, `${TIKTOK_BASE}/robots.txt`, ephJs, 6000);
+      if (eph?.cookies) mergeCookieJar(acc.partition, eph.cookies);
+      if (eph?.ok && Array.isArray(eph.list)) {
+        const out = eph.list.map((raw) => normalizeTikTokReturnCase(acc, raw, eph.mode === 'order_fb'));
+        acc.cachedReturns = out;
+        return out;
       }
+      if (acc.cachedReturns?.length) return acc.cachedReturns;
       throw new Error(eph?.error || 'Belum ada sesi aktif Retur TikTok/Tokopedia');
+    }
+
+    function openBuyerChatFromOrder(orderKey) {
+      const ord = state.orders.find((o) => o.key === orderKey);
+      if (!ord) return;
+      const det = state.orderDetailCache.get(orderKey) || null;
+      const buyerName = String(det?.buyerUsername || ord.buyerName || '').trim();
+      const buyerLow = buyerName.toLowerCase();
+      const buyerIdStr = String(ord.raw?.buyer_user?.user_id || ord.raw?.buyer_id || ord.raw?.buyer_info_module?.buyer_uid || '').trim();
+      const match =
+        (buyerIdStr && state.conversations.find((c) => c.storeCode === ord.storeCode && (String(c.buyerId || '') === buyerIdStr || String(c.toId || '') === buyerIdStr))) ||
+        (buyerLow && buyerLow !== '-' && state.conversations.find((c) => c.storeCode === ord.storeCode && String(c.buyerName || '').trim().toLowerCase() === buyerLow)) ||
+        (buyerLow && buyerLow !== '-' && state.conversations.find((c) => c.storeCode === ord.storeCode && String(c.buyerName || '').toLowerCase().includes(buyerLow)));
+
+      switchMainTab('CHAT');
+      if (match) {
+        setTimeout(() => {
+          selectItem(match.key);
+          setTimeout(() => document.getElementById('lmReplyBox')?.focus(), 120);
+        }, 50);
+        showToast(`💬 Membuka chat ${match.buyerName} (${ord.orderId})`);
+      } else {
+        const sInp = document.getElementById('lmSearchInput');
+        if (sInp && buyerName && buyerName !== '-') {
+          sInp.value = buyerName;
+          renderList(true);
+        }
+        showToast(`Mencari chat "${buyerName || ord.orderId}" di daftar chat...`);
+      }
     }
 
     function openBuyerChatFromReturn(retKey) {
@@ -26465,7 +27081,7 @@
       const orderSn = String(raw.order_sn || raw.order_id || '');
       const itemsRaw = raw.order_items || raw.items || raw.item_list || [];
       const items = itemsRaw.map((it) => {
-        const imgHash = it.product?.images?.[0] || it.item_model?.image || it.image || it.item_image || '';
+        const imgHash = it.product?.images?.[0] || it.product?.cover_image || it.item_model?.image || it.model_image || it.image || it.item_image || it.product_image || '';
         return {
           name: it.product?.name || it.item_name || it.name || 'Produk',
           variation: it.item_model?.name || it.model_name || it.variation || '',
@@ -26730,7 +27346,7 @@
           if (csrf) hdrs['x-csrftoken'] = csrf;
           const qs = `SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
           const r1 = await liteFetch(acc.partition, `${SHOPEE_BASE}/api/v3/order/search_order_list_index?${qs}`, {
-            method: 'POST', headers: hdrs,
+            method: 'POST', headers: hdrs, timeout: 5000,
             body: JSON.stringify({
               order_list_tab: Number(tabCode) || 100,
               entity_type: 1,
@@ -26887,10 +27503,62 @@
       return res.bytes;
     }
 
-    function parseTikTokMessageContent(rawStr, subType) {
+    function parseTikTokMessageContent(rawStr, subType, extObj = null) {
       const s = String(rawStr || '').trim();
       const sub = String(subType || '').toLowerCase();
+      const ext = (extObj && typeof extObj === 'object') ? extObj : {};
       const empty = { text: '', imageUrl: '', stickerUrl: '', videoUrl: '', videoPoster: '', product: null, orderId: '', cardText: '', isCommand: false };
+
+      // 1. Native TikTok / Tokopedia goods_card (verified from pancing_tiktok_v3)
+      const extGoodsId = String(ext.goods_id || ext.product_id || '').trim();
+      const isGoodsCard = sub === 'goods_card' || sub === 'product' || sub === 'product_card' || Boolean(extGoodsId);
+      if (isGoodsCard || ext.toko_content) {
+        let pTitle = '', pPrice = '', pImg = '', pUrl = '', pid = extGoodsId;
+        if (ext.toko_content) {
+          try {
+            const tc = JSON.parse(ext.toko_content);
+            const prof = tc?.attachment?.attributes?.product_profile || tc?.attachment?.product_profile || null;
+            if (prof) {
+              pid = String(prof.tts_pid || tc?.attachment?.attributes?.tts_pid || pid || tc?.attachment?.attributes?.product_id || '');
+              pTitle = String(prof.name || '').trim();
+              pPrice = String(prof.price || (prof.price_int ? `Rp${Number(prof.price_int).toLocaleString('id-ID')}` : '')).trim();
+              pImg = String(prof.image_url || (Array.isArray(prof.list_image_url) ? prof.list_image_url[0] : '') || '').trim();
+              pUrl = String(prof.url || '').trim();
+            }
+          } catch (_) {}
+        }
+        if (s.startsWith('{') && s.endsWith('}')) {
+          try {
+            const j = JSON.parse(s);
+            const po = j.product || j.goods || j.card || j;
+            if (!pid) pid = String(po.product_id || po.goods_id || po.id || j.product_id || j.goods_id || '');
+            if (!pTitle) pTitle = String(po.product_name || po.title || po.name || j.product_name || j.title || '').trim();
+            if (!pPrice) {
+              const rawP = po.sku_min_price_desc || po.format_price || po.sale_price || po.price_str || po.price || j.price || '';
+              pPrice = typeof rawP === 'object' ? (rawP.format_price || rawP.price_range || rawP.sale_price || '') : String(rawP || '');
+            }
+            if (!pImg) {
+              pImg = String(po.img || po.product_img || po.img_url || po.image_url || po.cover_url || po.thumb_url || po.image?.thumb_url_list?.[0] || po.image?.url_list?.[0] || '').trim();
+            }
+            if (!pUrl) pUrl = String(po.backend_url || po.url || po.product_url || j.url || '').trim();
+          } catch (_) {}
+        } else if (s && !pTitle) {
+          const lines = s.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+          const urlLine = lines.find((l) => /^https?:\/\//i.test(l)) || '';
+          const txtLine = lines.find((l) => !/^https?:\/\//i.test(l)) || '';
+          if (txtLine) pTitle = txtLine;
+          if (!pUrl && urlLine) pUrl = urlLine;
+        }
+        if (pid || pTitle) {
+          const finalTitle = pTitle || (pid ? `Produk #${pid}` : 'Produk');
+          const finalUrl = pUrl || (pid ? `https://shop-id.tokopedia.com/pdp/${pid}` : '');
+          return Object.assign({}, empty, {
+            product: { id: pid, title: finalTitle, price: pPrice, img: pImg, url: finalUrl },
+            cardText: `🛍️ ${finalTitle}`
+          });
+        }
+      }
+
       if (!s) return empty;
       if (s.startsWith('{') && s.endsWith('}')) {
         try {
@@ -26988,7 +27656,7 @@
 
     function ingestTikTokMessageToMap(acc, auth, m) {
       if (!m.conversationId || m.isCommand) return false;
-      const parsed = parseTikTokMessageContent(m.content, m.msgSubType);
+      const parsed = parseTikTokMessageContent(m.content, m.msgSubType, m.ext);
       if (parsed.isCommand) return false;
 
       const cid = String(m.conversationId);
@@ -27328,7 +27996,7 @@
       msgs.forEach((m) => {
         if (m.buyerId && !discoveredBuyerId) discoveredBuyerId = m.buyerId;
         if (m.isCommand) return;
-        const parsed = parseTikTokMessageContent(m.content, m.msgSubType);
+        const parsed = parseTikTokMessageContent(m.content, m.msgSubType, m.ext);
         if (parsed.isCommand) return;
 
         const type = parsed.product ? 'product'
@@ -27349,10 +28017,10 @@
             stickerFallbacks: [],
             videoUrl: parsed.videoUrl,
             videoPoster: parsed.videoPoster,
-            product_name: parsed.product?.title || '',
-            prodPrice: parsed.product?.price || '',
-            prodImg: parsed.product?.img || '',
-            prodUrl: parsed.product?.url || '',
+            product_name: parsed.product?.title || (parsed.product?.id ? state.productMetaCache.get(`${acc.code}::${parsed.product.id}`)?.name : '') || '',
+            prodPrice: parsed.product?.price || (parsed.product?.id ? state.productMetaCache.get(`${acc.code}::${parsed.product.id}`)?.price : '') || '',
+            prodImg: parsed.product?.img || (parsed.product?.id ? state.productMetaCache.get(`${acc.code}::${parsed.product.id}`)?.img : '') || '',
+            prodUrl: parsed.product?.url || (parsed.product?.id ? state.productMetaCache.get(`${acc.code}::${parsed.product.id}`)?.url : '') || '',
             prodId: parsed.product?.id || '',
             order_id: parsed.orderId || m.orderId || '',
             cardText: parsed.cardText
@@ -27428,7 +28096,7 @@
         qty: Number(sk.quantity || 1),
         price: sk.sale_price?.format_price || '',
         priceNum: parseRpNumberSmart(sk.sale_price?.format_price || sk.sale_price?.price || 0),
-        img: sk.sku_image?.url_list?.[0] || sk.product_image?.url_list?.[0] || ''
+        img: sk.sku_image?.thumb_url_list?.[0] || sk.sku_image?.url_list?.[0] || sk.product_image?.thumb_url_list?.[0] || sk.product_image?.url_list?.[0] || ''
       }));
       const createMs = toMsTimestamp(o.trade_order_module?.create_time || 0);
       const shipByMs = toMsTimestamp(
@@ -27545,7 +28213,7 @@
             qty: Number(sk.quantity || 1),
             price: sk.sale_price?.format_price || '',
             priceNum: parseRpNumberSmart(sk.sale_price?.format_price || sk.sale_price?.price || 0),
-            img: sk.sku_image?.url_list?.[0] || sk.product_image?.url_list?.[0] || ''
+            img: sk.sku_image?.thumb_url_list?.[0] || sk.sku_image?.url_list?.[0] || sk.product_image?.thumb_url_list?.[0] || sk.product_image?.url_list?.[0] || ''
           }))
         : (ord.items || []);
 
@@ -27726,7 +28394,7 @@
         try {
           const url = `${TIKTOK_BASE}/api/fulfillment/order/list?aid=4068&locale=id-ID&oec_seller_id=${encodeURIComponent(sellerId)}&seller_id=${encodeURIComponent(sellerId)}`;
           const res = await liteFetch(acc.partition, url, {
-            method: 'POST',
+            method: 'POST', timeout: 5000,
             headers: Object.assign({ 'Content-Type': 'application/json' }, buildTikTokRestHeaders()),
             body: JSON.stringify({
               search_condition: { condition_list: { search_tab: { value: [String(tabVal)] } } },
@@ -27888,7 +28556,7 @@
       disconnectAllRealtimeSockets();
     }
 
-    // === v3.1.10: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
+    // === v3.1.11: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
     function applyLiteSidebarUiState() {
       const sb = document.getElementById('lmSidebar');
       const expBtn = document.getElementById('lmExpandSbHeaderBtn');
@@ -28917,7 +29585,10 @@
           const prodLine = firstItem
             ? `${firstItem.sku && firstItem.sku !== '-' ? `[${firstItem.sku}] ` : ''}${firstItem.name} (x${firstItem.qty})${o.items.length > 1 ? ` +${o.items.length - 1} lain` : ''}`
             : (o.buyerName || '-');
-          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(o.orderId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${esc(o.buyerName)} • ${esc(o.courier)}</div>${badges.length ? `<div class="lm-ord-badges">${badges.join('')}</div>` : ''}</div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;">${renderStoreChipHtml(o.storeCode)}<span class="lm-tag status ${stCls}">${esc(o.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div></div></div>`;
+          const thumbSrc = firstItem?.img || detCached?.items?.[0]?.img || '';
+          const moreCnt = Math.max(0, (o.items?.length || 1) - 1);
+          const thumbHtml = `<div class="lm-ord-thumb-wrap">${thumbSrc ? `<img class="lm-ord-thumb" src="${esc(thumbSrc)}" alt="" referrerpolicy="no-referrer" loading="lazy" onclick="event.stopPropagation(); openImgZoomLightbox(this.src)" onerror="this.outerHTML='<div class=\\'lm-ord-thumb-ph\\'>📦</div>'">` : `<div class="lm-ord-thumb-ph">📦</div>`}${moreCnt > 0 ? `<span class="lm-ord-more-badge">+${moreCnt}</span>` : ''}</div>`;
+          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(o.key)}')">${thumbHtml}<div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(o.orderId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${esc(o.buyerName)} • ${esc(o.courier)}</div>${badges.length ? `<div class="lm-ord-badges">${badges.join('')}</div>` : ''}</div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;">${renderStoreChipHtml(o.storeCode)}<span class="lm-tag status ${stCls}">${esc(o.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#0f172a; white-space:nowrap;">${esc(o.totalPrice)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(o.createTimeMs))}</div></div></div>`;
         }).join('');
       } else {
         box.innerHTML = items.map((r) => {
@@ -28932,7 +29603,10 @@
           const badges = [`<span class="lm-tag ${caseCls}">${esc(r.caseType)}</span>`];
           if (due.badge) badges.push(`<span class="lm-tag ${due.level === 'urgent' ? 'sla-red' : 'sla-amber'}">${esc(due.badge)}</span>`);
           if (r.evidenceImgs?.length) badges.push(`<span class="lm-tag remark">📷 ${r.evidenceImgs.length} foto</span>`);
-          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(r.key)}')"><div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.returnId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.buyerName)} • ${esc(r.reason)}</div><div class="lm-ord-badges">${badges.join('')}</div></div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;">${renderStoreChipHtml(r.storeCode)}<span class="lm-tag status ${r.needsAction ? 'toship' : 'cancel'}">${esc(r.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#b91c1c; white-space:nowrap;">${esc(r.refundAmount)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(r.createTimeMs))}</div></div></div>`;
+          const rThumbSrc = firstItem?.img || r.evidenceImgs?.[0] || '';
+          const rMoreCnt = Math.max(0, (r.items?.length || 1) - 1);
+          const rThumbHtml = `<div class="lm-ord-thumb-wrap">${rThumbSrc ? `<img class="lm-ord-thumb" src="${esc(rThumbSrc)}" alt="" referrerpolicy="no-referrer" loading="lazy" onclick="event.stopPropagation(); openImgZoomLightbox(this.src)" onerror="this.outerHTML='<div class=\\'lm-ord-thumb-ph\\'>↩️</div>'">` : `<div class="lm-ord-thumb-ph">↩️</div>`}${rMoreCnt > 0 ? `<span class="lm-ord-more-badge">+${rMoreCnt}</span>` : ''}</div>`;
+          return `<div class="lm-ord-row ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(r.key)}')">${rThumbHtml}<div style="min-width:0;"><div style="display:flex; align-items:center; gap:5px; font-weight:700; color:#0f172a;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.returnId)}</span></div><div class="lm-chat-preview" style="margin-top:3px;">${esc(prodLine)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.buyerName)} • ${esc(r.reason)}</div><div class="lm-ord-badges">${badges.join('')}</div></div><div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;">${renderStoreChipHtml(r.storeCode)}<span class="lm-tag status ${r.needsAction ? 'toship' : 'cancel'}">${esc(r.status)}</span></div><div style="text-align:right;"><div style="font-weight:800; font-size:12px; color:#b91c1c; white-space:nowrap;">${esc(r.refundAmount)}</div><div style="font-size:10.6px; color:#94a3b8; margin-top:2px;">${esc(formatShortTime(r.createTimeMs))}</div></div></div>`;
         }).join('');
       }
       box.scrollTop = prevScrollTop;
@@ -28994,7 +29668,7 @@
           return;
         }
 
-        const rSig = state.selectedKey + '|' + state.roomMessages.map((m) => `${m.id}:${m.timeMs}:${m.type}:${m.text}`).join('|');
+        const rSig = state.selectedKey + '|' + state.roomMessages.map((m) => `${m.id}:${m.timeMs}:${m.type}:${m.text}:${m.content?.prodImg || ''}:${m.content?.product_name || ''}`).join('|');
         if (preserveScroll && rSig === state.lastRoomRenderSig) return;
         state.lastRoomRenderSig = rSig;
 
@@ -29011,7 +29685,7 @@
           if (m.type === 'image' || m.type === 'image_with_text') {
             const imgUrl = c.resolvedImg || c.url || c.image_url || c.thumb_url || '';
             if (imgUrl) {
-              extraHtml += `<img class="lm-msg-img" src="${esc(imgUrl)}" alt="Gambar" onclick="openImgZoomLightbox(this.src)" onerror="this.outerHTML='<div class=\\'lm-msg-card\\'>🖼️ Gambar gagal dimuat</div>'">`;
+              extraHtml += `<img class="lm-msg-img" src="${esc(imgUrl)}" alt="Gambar" referrerpolicy="no-referrer" loading="lazy" onclick="openImgZoomLightbox(this.src)" onerror="this.outerHTML='<div class=\\'lm-msg-card\\'>🖼️ Gambar gagal dimuat</div>'">`;
             } else {
               extraHtml += `<div class="lm-msg-card">🖼️ [Gambar]</div>`;
             }
@@ -29040,7 +29714,7 @@
             const purl = c.prodUrl || '';
             const editUrl = c.sellerEditUrl || '';
             const thumbHtml = pimg
-              ? `<img class="lm-prod-thumb" src="${esc(pimg)}" alt="${esc(pname)}" onclick="event.stopPropagation(); openImgZoomLightbox(this.src)" onerror="LiteModeEngine.onProdImgError(this)">`
+              ? `<img class="lm-prod-thumb" src="${esc(pimg)}" alt="${esc(pname)}" referrerpolicy="no-referrer" loading="lazy" onclick="event.stopPropagation(); openImgZoomLightbox(this.src)" onerror="LiteModeEngine.onProdImgError(this)">`
               : `<div class="lm-prod-thumb-ph" title="Memuat gambar produk...">🛍️</div>`;
             const linkBtns = [
               purl ? `<a class="lm-prod-link" href="#" onclick="event.preventDefault(); LiteModeEngine.openExternalUrl('${esc(purl)}')">🔗 Buka Produk ↗</a>` : '',
@@ -29080,7 +29754,7 @@
         const stColor = getStoreColor(ord.storeCode);
         if (avEl) avEl.style.display = 'none';
         if (titleEl) {
-          titleEl.innerHTML = `Pesanan ${esc(ord.orderId)} ${renderStoreChipHtml(ord.storeCode)}`;
+          titleEl.innerHTML = `Pesanan ${esc(ord.orderId)} ${renderStoreChipHtml(ord.storeCode)} <button type="button" class="lm-btn-chat-buyer" onclick="LiteModeEngine.openBuyerChatFromOrder('${esc(ord.key)}')" title="Langsung menuju chat customer ini untuk konfirmasi pesanan">💬 Chat Pembeli</button>`;
         }
         if (metaEl) metaEl.innerText = `${ord.status} • ${ord.shopName}`;
         if (reloadBtn) reloadBtn.style.display = 'inline-block';
@@ -29113,6 +29787,7 @@
         const actionsHtml = `
           <div class="lm-ord-actions-bar">
             <button type="button" id="lmCopySalesBtn" class="lm-btn-copy-sales" ${copyBlocked ? 'disabled title="Harga Campaign > Rp100/item. Klik 2x kotak kuning di bawah untuk buka kunci manual."' : 'title="Salin format 100%... untuk rekap penjualan (Shortcut: Ctrl+Alt+C)"'} onclick="LiteModeEngine.copyOrderSalesData('${esc(ord.key)}')">📋 Copy Data Penjualan</button>
+            <button type="button" class="lm-btn-chat-buyer lg" onclick="LiteModeEngine.openBuyerChatFromOrder('${esc(ord.key)}')" title="Buka chat pembeli untuk konfirmasi pesanan">💬 Chat Pembeli</button>
             ${fullAddrUse && fullAddrUse !== '-' ? `<button type="button" class="lm-btn-secondary" onclick="LiteModeEngine.copyOrderAddress('${esc(ord.key)}')">📍 Salin Alamat</button>` : ''}
             ${trackingUse && trackingUse !== '-' ? `<button type="button" class="lm-btn-secondary" onclick="writeTextToHostClipboard('${esc(trackingUse)}'); showToast('✅ No. Resi disalin!');">🧾 Salin Resi</button>` : ''}
             ${ord.detailUrl ? `<button type="button" class="lm-btn-secondary" onclick="LiteModeEngine.openExternalUrl('${esc(ord.detailUrl)}')">🔗 Browser ↗</button>` : ''}
@@ -29299,11 +29974,12 @@
     }
 
 
-    // === v3.1.10: ENRICH GAMBAR & HARGA KARTU PRODUK DI CHATROOM (SHOPEE & TOKOPEDIA/TIKTOK) ===
+    // === v3.1.11: ENRICH GAMBAR & HARGA KARTU PRODUK DI CHATROOM (SHOPEE & TOKOPEDIA/TIKTOK) ===
     async function enrichRoomProductCards(acc, msgs, roomKey) {
       if (!acc || !Array.isArray(msgs) || !msgs.length) return;
       const missing = [];
       const seen = new Set();
+      let preFilled = false;
       msgs.forEach((m) => {
         if (m.type !== 'product') return;
         const c = m.content || {};
@@ -29311,119 +29987,203 @@
         if (!pid) return;
         const cacheKey = `${acc.code}::${pid}`;
         const cached = state.productMetaCache.get(cacheKey);
-        if (cached) {
-          if (!c.prodImg && cached.img) c.prodImg = cached.img;
-          if (!c.prodPrice && cached.price) c.prodPrice = cached.price;
-          if ((!c.product_name || /^Produk #/.test(c.product_name)) && cached.name) c.product_name = cached.name;
+        if (cached && cached.img) {
+          if (!c.prodImg) { c.prodImg = cached.img; preFilled = true; }
+          if (!c.prodPrice && cached.price) { c.prodPrice = cached.price; preFilled = true; }
+          if ((!c.product_name || /^Produk #/.test(c.product_name)) && cached.name) { c.product_name = cached.name; preFilled = true; }
+          if (!c.prodUrl && cached.url) { c.prodUrl = cached.url; preFilled = true; }
           return;
         }
-        if (!c.prodImg && !seen.has(pid) && !state.productMetaInFlight.has(cacheKey)) {
+        if ((!c.prodImg || !c.product_name || /^Produk #/.test(c.product_name)) && !seen.has(pid) && !state.productMetaInFlight.has(cacheKey)) {
           seen.add(pid);
           missing.push({ pid, shopId: String(c.shopId || c.shop_id || acc.shopeeAuth?.shopId || ''), cacheKey });
         }
       });
 
+      if (preFilled && state.active && state.tab === 'CHAT' && state.selectedKey === roomKey) {
+        state.lastRoomRenderSig = '';
+        renderRightDetail(true);
+      }
       if (!missing.length) return;
+
+      const conv = state.conversations.find((c) => c.key === roomKey) || null;
       let updatedAny = false;
 
-      for (const item of missing.slice(0, 6)) {
-        state.productMetaInFlight.add(item.cacheKey);
-        try {
-          let meta = null;
-          if (acc.platform === 'SHOPEE') {
-            const auth = await ensureShopeeAuth(acc, false);
-            const hdrs = buildShopeeChatHeaders(auth);
-            const q = buildShopeeChatQuery(auth);
-            // 1. Shopee Webchat Product Info API
+      if (acc.platform === 'SHOPEE') {
+        const auth = await ensureShopeeAuth(acc, false);
+        const hdrs = buildShopeeChatHeaders(auth);
+        const q = buildShopeeChatQuery(auth);
+        const shopIdUse = String(auth.shopId || missing[0]?.shopId || '');
+        const buyerUid = String(conv?.toId || conv?.raw?.to_id || conv?.raw?.user_id || '');
+        const foundMap = new Map();
+
+        const absorbItems = (itemsArr) => {
+          if (!Array.isArray(itemsArr)) return;
+          itemsArr.forEach((it) => {
+            const idStr = String(it.id || it.item_id || it.product_id || '');
+            if (!idStr) return;
+            const imgRaw = it.image || it.image_hash || it.cover_image || it.item_card_v2?.thumb_url || it.images?.[0] || '';
+            if (!imgRaw) return;
+            const pArr = it.actual_prices || it.original_prices || [];
+            let priceStr = '';
+            if (Array.isArray(pArr) && pArr.length) {
+              const p0 = Math.round(parseFloat(pArr[0]) || 0);
+              const p1 = Math.round(parseFloat(pArr[pArr.length - 1]) || 0);
+              if (p0 > 0) priceStr = (p1 > p0) ? `Rp${p0.toLocaleString('id-ID')} - Rp${p1.toLocaleString('id-ID')}` : `Rp${p0.toLocaleString('id-ID')}`;
+            } else if (it.price_detail?.selling_price_min || it.price_detail?.price_min) {
+              const p0 = Math.round(parseFloat(it.price_detail.selling_price_min || it.price_detail.price_min) || 0);
+              if (p0 > 0) priceStr = `Rp${p0.toLocaleString('id-ID')}`;
+            }
+            const meta = {
+              img: resolveShopeeImgUrl(imgRaw),
+              name: String(it.name || it.item_card_v2?.name?.text || ''),
+              price: priceStr,
+              url: shopIdUse ? `https://shopee.co.id/product/${shopIdUse}/${idStr}` : ''
+            };
+            foundMap.set(idStr, meta);
+            state.productMetaCache.set(`${acc.code}::${idStr}`, meta);
+          });
+        };
+
+        const listUrls = [];
+        if (buyerUid) {
+          listUrls.push(`${SHOPEE_BASE}/webchat/api/v1.2/products/list?shop_id=${encodeURIComponent(shopIdUse)}&per_page=20&offset=0&source=2&sort_by=sold&status=1&need_cache=1&cache_expires=600&tab_type=1&buyer_user_id=${encodeURIComponent(buyerUid)}&${q}`);
+        }
+        listUrls.push(`${SHOPEE_BASE}/webchat/api/v1.2/products/list?shop_id=${encodeURIComponent(shopIdUse)}&per_page=20&offset=0&source=2&sort_by=sold&status=1&need_cache=1&cache_expires=600&tab_type=0&${q}`);
+
+        for (const u of listUrls) {
+          if (missing.every((m) => foundMap.has(m.pid))) break;
+          try {
+            const r = await liteFetch(acc.partition, u, { method: 'GET', headers: hdrs, timeout: 5500 });
+            const j = r.ok ? r.json() : null;
+            absorbItems(j?.items || j?.data?.items || []);
+          } catch (_) {}
+        }
+
+        const stillMissing = missing.filter((m) => !foundMap.has(m.pid)).slice(0, 6);
+        if (stillMissing.length) {
+          const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+          const spcCds = cookies.SPC_CDS || auth.spcCds || '12345678-1234-4123-8123-123456789012';
+          const h2 = { Accept: 'application/json', Referer: `${SHOPEE_BASE}/portal/product/list/all` };
+          if (cookies.csrftoken || auth.csrf) h2['x-csrftoken'] = cookies.csrftoken || auth.csrf;
+
+          for (const item of stillMissing) {
+            state.productMetaInFlight.add(item.cacheKey);
             try {
-              const u1 = `${SHOPEE_BASE}/webchat/api/v1.2/products/${encodeURIComponent(item.pid)}?shop_id=${encodeURIComponent(item.shopId || auth.shopId || '')}&${q}`;
-              const r1 = await liteFetch(acc.partition, u1, { method: 'GET', headers: hdrs, timeout: 6500 });
+              try {
+                const uw = `${SHOPEE_BASE}/webchat/api/v1.2/products/list?shop_id=${encodeURIComponent(shopIdUse)}&per_page=10&offset=0&source=2&status=1&keyword=${encodeURIComponent(item.pid)}&${q}`;
+                const rw = await liteFetch(acc.partition, uw, { method: 'GET', headers: hdrs, timeout: 4500 });
+                const jw = rw.ok ? rw.json() : null;
+                absorbItems(jw?.items || jw?.data?.items || []);
+              } catch (_) {}
+
+              if (!foundMap.has(item.pid)) {
+                try {
+                  const us = `${SHOPEE_BASE}/api/v3/opt/mpsku/list/v2/search_product_list?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2&page_size=5&list_type=all&keyword=${encodeURIComponent(item.pid)}`;
+                  const rs = await liteFetch(acc.partition, us, { method: 'GET', headers: h2, timeout: 5000 });
+                  const js = rs.ok ? rs.json() : null;
+                  absorbItems(js?.data?.products || js?.data?.list || []);
+                } catch (_) {}
+              }
+
+              if (!foundMap.has(item.pid)) {
+                try {
+                  const u2 = `${SHOPEE_BASE}/api/v3/product/get_product_info?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2&product_id=${encodeURIComponent(item.pid)}&is_draft=false`;
+                  const r2 = await liteFetch(acc.partition, u2, { method: 'GET', headers: h2, timeout: 5500 });
+                  const j2 = r2.ok ? r2.json() : null;
+                  const p2 = j2?.data?.product_info || j2?.data || null;
+                  const imgRaw = p2?.images?.[0] || p2?.image || p2?.cover_image || '';
+                  if (imgRaw) {
+                    const pMin = p2?.price_detail?.selling_price_min || p2?.price_info?.min_price || p2?.model_list?.[0]?.price_detail?.origin_price || p2?.model_list?.[0]?.price || p2?.price || '';
+                    const pNum = Math.round(parseFloat(pMin) || 0);
+                    const meta = {
+                      img: resolveShopeeImgUrl(imgRaw),
+                      name: p2?.name || '',
+                      price: pNum > 0 ? `Rp${pNum.toLocaleString('id-ID')}` : (pMin ? formatShopeePriceSmart(pMin) : ''),
+                      url: shopIdUse ? `https://shopee.co.id/product/${shopIdUse}/${item.pid}` : ''
+                    };
+                    foundMap.set(item.pid, meta);
+                    state.productMetaCache.set(item.cacheKey, meta);
+                  }
+                } catch (_) {}
+              }
+            } finally {
+              state.productMetaInFlight.delete(item.cacheKey);
+            }
+          }
+        }
+
+        if (foundMap.size > 0) {
+          msgs.forEach((m) => {
+            if (m.type !== 'product') return;
+            const pid = String(m.content?.prodId || m.content?.product_id || m.content?.item_id || '');
+            const meta = foundMap.get(pid);
+            if (!meta) return;
+            if (!m.content.prodImg && meta.img) { m.content.prodImg = meta.img; updatedAny = true; }
+            if (!m.content.prodPrice && meta.price) { m.content.prodPrice = meta.price; updatedAny = true; }
+            if ((!m.content.product_name || /^Produk #/.test(m.content.product_name)) && meta.name) { m.content.product_name = meta.name; updatedAny = true; }
+            if (!m.content.prodUrl && meta.url) { m.content.prodUrl = meta.url; updatedAny = true; }
+          });
+        }
+      } else {
+        const auth = await ensureTikTokAuth(acc, false);
+        const buyerIdUse = String(conv?.buyerId || '');
+        for (const item of missing.slice(0, 8)) {
+          state.productMetaInFlight.add(item.cacheKey);
+          try {
+            let meta = null;
+            const qIm = `product_id=${encodeURIComponent(item.pid)}&im_buyer_id=${encodeURIComponent(buyerIdUse)}&PIGEON_BIZ_TYPE=1&oec_region=ID&aid=4068&oec_seller_id=${encodeURIComponent(auth.sellerId || '')}&device_platform=pc&im_version_code=5971`;
+            const uIm = `${TIKTOK_BASE}/api/v1/shop_im/shop/product/get_detail?${qIm}`;
+            try {
+              const r1 = await liteFetch(acc.partition, uIm, { method: 'GET', headers: buildTikTokRestHeaders(), timeout: 5500 });
               const j1 = r1.ok ? r1.json() : null;
-              const p1 = j1?.product || j1?.data || j1;
-              const imgRaw = p1?.image || p1?.images?.[0] || p1?.thumb_url || p1?.cover || p1?.image_url || '';
-              if (imgRaw) {
+              const p1 = j1?.data?.data || j1?.data || null;
+              if (p1 && (p1.img || p1.product_name)) {
+                const minP = String(p1.sku_min_price_desc || '').trim();
+                const maxP = String(p1.sku_max_price_desc || '').trim();
                 meta = {
-                  img: resolveShopeeImgUrl(imgRaw),
-                  name: p1?.name || p1?.product_name || p1?.title || '',
-                  price: p1?.price_str || (p1?.price ? formatShopeePriceSmart(p1.price) : (p1?.price_min ? formatShopeePriceSmart(p1.price_min) : ''))
+                  img: String(p1.img || ''),
+                  name: String(p1.product_name || ''),
+                  price: (minP && maxP && minP !== maxP) ? `${minP} - ${maxP}` : (minP || maxP || ''),
+                  url: String(p1.backend_url || '')
                 };
               }
             } catch (_) {}
 
-            // 2. Fallback: Seller Centre Product Info API v3
             if (!meta || !meta.img) {
               try {
-                const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
-                const spcCds = cookies.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
-                const h2 = { Accept: 'application/json', Referer: `${SHOPEE_BASE}/portal/product/${item.pid}` };
-                if (cookies.csrftoken) h2['x-csrftoken'] = cookies.csrftoken;
-                const u2 = `${SHOPEE_BASE}/api/v3/product/get_product_info?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2&product_id=${encodeURIComponent(item.pid)}&is_draft=false`;
-                const r2 = await liteFetch(acc.partition, u2, { method: 'GET', headers: h2, timeout: 7000 });
+                const u2 = `${TIKTOK_BASE}/api/v1/product/local/products/get?product_id=${encodeURIComponent(item.pid)}&oec_seller_id=${encodeURIComponent(auth.sellerId || '')}&locale=id-ID&aid=4068&shop_region=ID`;
+                const r2 = await liteFetch(acc.partition, u2, { method: 'GET', headers: buildTikTokRestHeaders(), timeout: 5500 });
                 const j2 = r2.ok ? r2.json() : null;
-                const p2 = j2?.data?.product_info || j2?.data || null;
-                const imgRaw = p2?.images?.[0] || p2?.image || p2?.cover_image || '';
-                if (imgRaw) {
-                  const pMin = p2?.price_info?.min_price || p2?.model_list?.[0]?.price || p2?.price || '';
+                const p2 = j2?.data?.product || j2?.data || null;
+                const imgRaw = p2?.main_images?.[0]?.thumb_url_list?.[0] || p2?.main_images?.[0]?.url_list?.[0] || p2?.images?.[0]?.thumb_url_list?.[0] || '';
+                if (imgRaw || p2?.title) {
+                  const rawP = p2?.skus?.[0]?.price?.sale_price || p2?.skus?.[0]?.price?.original_price || '';
                   meta = {
-                    img: resolveShopeeImgUrl(imgRaw),
-                    name: p2?.name || '',
-                    price: pMin ? formatShopeePriceSmart(pMin) : ''
+                    img: imgRaw,
+                    name: String(p2?.title || p2?.product_name || ''),
+                    price: rawP ? `Rp${Number(rawP).toLocaleString('id-ID')}` : '',
+                    url: `https://shop-id.tokopedia.com/pdp/${item.pid}`
                   };
                 }
               } catch (_) {}
             }
 
-            // 3. Fallback: Shopee Public Mini Item API
-            if ((!meta || !meta.img) && item.shopId) {
-              try {
-                const u3 = `https://shopee.co.id/api/v4/item/get_mini?itemid=${encodeURIComponent(item.pid)}&shopid=${encodeURIComponent(item.shopId)}`;
-                const r3 = await liteFetch(acc.partition, u3, { method: 'GET', headers: { Accept: 'application/json' }, timeout: 6000 });
-                const j3 = r3.ok ? r3.json() : null;
-                const p3 = j3?.data || null;
-                const imgRaw = p3?.image || p3?.images?.[0] || '';
-                if (imgRaw) {
-                  meta = {
-                    img: resolveShopeeImgUrl(imgRaw),
-                    name: p3?.name || '',
-                    price: p3?.price ? formatShopeePriceSmart(p3.price) : ''
-                  };
+            if (meta && (meta.img || meta.name)) {
+              state.productMetaCache.set(item.cacheKey, meta);
+              msgs.forEach((m) => {
+                if (m.type === 'product' && String(m.content?.prodId || m.content?.product_id || '') === item.pid) {
+                  if (!m.content.prodImg && meta.img) { m.content.prodImg = meta.img; updatedAny = true; }
+                  if (!m.content.prodPrice && meta.price) { m.content.prodPrice = meta.price; updatedAny = true; }
+                  if ((!m.content.product_name || /^Produk #/.test(m.content.product_name)) && meta.name) { m.content.product_name = meta.name; updatedAny = true; }
+                  if (!m.content.prodUrl && meta.url) { m.content.prodUrl = meta.url; updatedAny = true; }
                 }
-              } catch (_) {}
+              });
             }
-          } else {
-            // TOKOPEDIA / TIKTOK SHOP PRODUCT INFO
-            try {
-              const auth = await ensureTikTokAuth(acc, false);
-              const u1 = `${TIKTOK_BASE}/api/v1/product/get?product_id=${encodeURIComponent(item.pid)}&oec_seller_id=${encodeURIComponent(auth.sellerId || '')}&locale=id-ID&aid=4068&shop_region=ID`;
-              const r1 = await liteFetch(acc.partition, u1, { method: 'GET', headers: buildTikTokRestHeaders(), timeout: 7000 });
-              const j1 = r1.ok ? r1.json() : null;
-              const p1 = j1?.data?.product || j1?.data || null;
-              const imgRaw = p1?.main_images?.[0]?.thumb_url_list?.[0] || p1?.main_images?.[0]?.url_list?.[0] || p1?.images?.[0]?.thumb_url_list?.[0] || p1?.images?.[0]?.url_list?.[0] || p1?.cover?.url_list?.[0] || '';
-              if (imgRaw) {
-                const rawP = p1?.skus?.[0]?.price?.sale_price || p1?.skus?.[0]?.price?.original_price || p1?.price?.min_price || '';
-                meta = {
-                  img: imgRaw,
-                  name: p1?.title || p1?.product_name || '',
-                  price: rawP ? (`Rp${Number(rawP).toLocaleString('id-ID')}`) : ''
-                };
-              }
-            } catch (_) {}
+          } catch (_) {
+          } finally {
+            state.productMetaInFlight.delete(item.cacheKey);
           }
-
-          if (meta && meta.img) {
-            state.productMetaCache.set(item.cacheKey, meta);
-            msgs.forEach((m) => {
-              if (m.type === 'product' && String(m.content?.prodId || m.content?.product_id || '') === item.pid) {
-                if (!m.content.prodImg) m.content.prodImg = meta.img;
-                if (!m.content.prodPrice && meta.price) m.content.prodPrice = meta.price;
-                if ((!m.content.product_name || /^Produk #/.test(m.content.product_name)) && meta.name) m.content.product_name = meta.name;
-              }
-            });
-            updatedAny = true;
-          }
-        } catch (_) {
-        } finally {
-          state.productMetaInFlight.delete(item.cacheKey);
         }
       }
 
@@ -29462,6 +30222,10 @@
       renderRightDetail(false);
       // Tarik pesanan aktif pembeli di background (non-blocking)
       fetchBuyerOrdersForChat(acc, conv, false).catch(() => {});
+      if (state.buyerOrdersOpen && state.ctxTab === 'PRODUCTS') {
+        const kw = (document.getElementById('lmCtxProdSearchInput')?.value || '').trim();
+        if (!state.chatProductsCache.has(`${acc.code}::${kw.toLowerCase()}`)) searchChatProducts(false).catch(() => {});
+      }
 
       try {
         const msgs = conv.platform === 'SHOPEE'
@@ -29779,36 +30543,12 @@
       if (state.tab === 'CHAT') renderList(true);
     }
 
-    async function syncOrdersNow(manual = false) {
-      if (!state.active || state.orderSyncing) return;
-      state.orderSyncing = true;
-      const btn = document.getElementById('lmSyncBtn');
-      if (btn && manual) btn.innerText = '⏳ Sync...';
-      updateNoticeBar();
-
-      const statusFilter = document.getElementById('lmStatusFilter')?.value || 'ALL';
-      const shTab = SHOPEE_ORDER_TAB_MAP[statusFilter] || 100;
-      const ttTab = TT_ORDER_TAB_MAP[statusFilter] || '0';
-
-      const allOrders = [];
-      await Promise.all(state.accounts.map(async (acc) => {
-        try {
-          const oList = acc.platform === 'SHOPEE'
-            ? await fetchShopeeOrders(acc, shTab, true)
-            : await fetchTikTokOrders(acc, ttTab, true);
-          oList.forEach((o) => allOrders.push(o));
-          acc.orderStatus = 'ok';
-          acc.error = '';
-        } catch (err) {
-          acc.orderStatus = 'error';
-          acc.error = String(err?.message || err);
-        }
-      }));
-
-      allOrders.sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
-      state.orders = allOrders;
-      state.orderSyncing = false;
-      if (btn) btn.innerText = '↻ Sync';
+    let _ordFlushTimer = null;
+    function flushProgressiveOrders(byStoreMap) {
+      const merged = [];
+      byStoreMap.forEach((arr) => { if (Array.isArray(arr)) arr.forEach((o) => merged.push(o)); });
+      merged.sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
+      state.orders = merged;
       populateStoreSelect();
       updateNoticeBar();
       updateHeaderMetrics();
@@ -29818,34 +30558,60 @@
       }
     }
 
-    async function syncReturnsNow(manual = false) {
-      if (!state.active || state.returnSyncing) return;
-      state.returnSyncing = true;
+    async function syncOrdersNow(manual = false) {
+      if (!state.active || state.orderSyncing) return;
+      state.orderSyncing = true;
       const btn = document.getElementById('lmSyncBtn');
       if (btn && manual) btn.innerText = '⏳ Sync...';
+
+      const statusFilter = document.getElementById('lmStatusFilter')?.value || 'ALL';
+      const shTab = SHOPEE_ORDER_TAB_MAP[statusFilter] || 100;
+      const ttTab = TT_ORDER_TAB_MAP[statusFilter] || '0';
+
+      const byStore = new Map();
+      state.accounts.forEach((acc) => {
+        if (Array.isArray(acc.cachedOrders) && acc.cachedOrders.length) {
+          byStore.set(acc.code, acc.cachedOrders.map((raw) => (acc.platform === 'SHOPEE' ? normalizeShopeeOrderCard(acc, raw) : normalizeTikTokOrder(acc, raw))));
+        }
+      });
+      if (byStore.size > 0 && !state.orders.length) flushProgressiveOrders(byStore);
       updateNoticeBar();
 
-      const allRet = [];
+      const scheduleFlush = () => {
+        if (_ordFlushTimer) return;
+        _ordFlushTimer = setTimeout(() => { _ordFlushTimer = null; flushProgressiveOrders(byStore); }, 120);
+      };
+
       await Promise.all(state.accounts.map(async (acc) => {
         try {
-          const rList = acc.platform === 'SHOPEE'
-            ? await fetchShopeeReturns(acc)
-            : await fetchTikTokReturns(acc);
-          rList.forEach((r) => allRet.push(r));
-          acc.returnStatus = 'ok';
+          const oList = acc.platform === 'SHOPEE'
+            ? await fetchShopeeOrders(acc, shTab, true)
+            : await fetchTikTokOrders(acc, ttTab, true);
+          byStore.set(acc.code, oList);
+          acc.orderStatus = 'ok';
+          acc.error = '';
+          scheduleFlush();
         } catch (err) {
-          acc.returnStatus = 'error';
+          acc.orderStatus = 'error';
           acc.error = String(err?.message || err);
         }
       }));
 
-      allRet.sort((a, b) => {
+      if (_ordFlushTimer) { clearTimeout(_ordFlushTimer); _ordFlushTimer = null; }
+      state.orderSyncing = false;
+      if (btn) btn.innerText = '↻ Sync';
+      flushProgressiveOrders(byStore);
+    }
+
+    let _retFlushTimer = null;
+    function flushProgressiveReturns(byStoreMap) {
+      const merged = [];
+      byStoreMap.forEach((arr) => { if (Array.isArray(arr)) arr.forEach((r) => merged.push(r)); });
+      merged.sort((a, b) => {
         if (a.needsAction !== b.needsAction) return a.needsAction ? -1 : 1;
         return (b.createTimeMs || 0) - (a.createTimeMs || 0);
       });
-      state.returns = allRet;
-      state.returnSyncing = false;
-      if (btn) btn.innerText = '↻ Sync';
+      state.returns = merged;
       populateStoreSelect();
       updateNoticeBar();
       updateHeaderMetrics();
@@ -29853,6 +30619,44 @@
         renderList(true);
         if (state.selectedKey) renderRightDetail(false);
       }
+    }
+
+    async function syncReturnsNow(manual = false) {
+      if (!state.active || state.returnSyncing) return;
+      state.returnSyncing = true;
+      const btn = document.getElementById('lmSyncBtn');
+      if (btn && manual) btn.innerText = '⏳ Sync...';
+
+      const byStore = new Map();
+      state.accounts.forEach((acc) => {
+        if (Array.isArray(acc.cachedReturns) && acc.cachedReturns.length) byStore.set(acc.code, acc.cachedReturns);
+      });
+      if (byStore.size > 0 && !state.returns.length) flushProgressiveReturns(byStore);
+      updateNoticeBar();
+
+      const scheduleFlush = () => {
+        if (_retFlushTimer) return;
+        _retFlushTimer = setTimeout(() => { _retFlushTimer = null; flushProgressiveReturns(byStore); }, 120);
+      };
+
+      await Promise.all(state.accounts.map(async (acc) => {
+        try {
+          const rList = acc.platform === 'SHOPEE'
+            ? await fetchShopeeReturns(acc)
+            : await fetchTikTokReturns(acc);
+          byStore.set(acc.code, rList);
+          acc.returnStatus = 'ok';
+          scheduleFlush();
+        } catch (err) {
+          acc.returnStatus = 'error';
+          acc.error = String(err?.message || err);
+        }
+      }));
+
+      if (_retFlushTimer) { clearTimeout(_retFlushTimer); _retFlushTimer = null; }
+      state.returnSyncing = false;
+      if (btn) btn.innerText = '↻ Sync';
+      flushProgressiveReturns(byStore);
     }
 
     async function syncAll(manual = false) {
@@ -30063,7 +30867,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.10 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.11 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -30162,7 +30966,13 @@
       refreshActiveBuyerOrders,
       insertOrderInfoToChat,
       openOrderFromChatContext,
+      openBuyerChatFromOrder,
       openBuyerChatFromReturn,
+      toggleTemplateEditor,
+      openChatContextTab,
+      refreshActiveContextTab,
+      searchChatProducts,
+      sendProductToActiveChat,
       syncReturnsNow,
       liteFetch,
       liteGetCookies,
@@ -30178,7 +30988,7 @@
 
 
   // ============================================================================
-  // v3.1.10: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
+  // v3.1.11: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
   // Shopee Seller Center (12 Lapak) + Tokopedia / TikTok Shop (14 Lapak)
   // Menggunakan Ephemeral 1KB Same-Origin Runner -> 100% HttpOnly Cookies + 0 Webview RAM
   // ============================================================================
@@ -30207,6 +31017,8 @@
       storeStatus: new Map(), // code -> { state: 'checking'|'ok'|'err', ok, label, shopId, sellerId, shopName, spcCds, csrf, baseUrl, warehouses: [] }
       rows: [],
       expandedGroups: new Set(),
+      inlineEdit: null,
+      inlineSavingKey: '',
       checkedItemKeys: new Set(),
       searching: false,
       running: false,
@@ -30256,7 +31068,11 @@
     }
 
     function parsePriceNum(raw) {
-      const s = String(raw ?? '').replace(/[^\d]/g, '');
+      if (typeof raw === 'number' && Number.isFinite(raw)) return Math.round(raw);
+      const t = String(raw ?? '').trim();
+      if (!t) return 0;
+      if (/^\d+\.\d{1,2}$/.test(t)) return Math.round(parseFloat(t));
+      const s = t.replace(/[^\d]/g, '');
       return s ? parseInt(s, 10) : 0;
     }
 
@@ -31578,9 +32394,10 @@
       return false;
     }
 
-    async function searchProductsForStores(targetCodes, keyword, mode, listingStatus) {
+    async function searchProductsForStores(targetCodes, keyword, mode, listingStatus, onStoreProgress = null) {
       const allRows = [];
       const errors = [];
+      let doneCnt = 0;
 
       await runWithPool(targetCodes, 4, async (code) => {
         try {
@@ -31596,9 +32413,9 @@
               if (!pid) return;
               const title = String(p.name || p.title || '-');
               const parentSku = String(p.parent_sku || p.sku || '');
-              const imgId = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : (p.cover_image || '');
-              const thumbUrl = imgId ? (String(imgId).startsWith('http') ? imgId : `https://down-id.img.susercontent.com/${imgId}_tn`) : '';
-              const fullImgUrl = imgId ? (String(imgId).startsWith('http') ? imgId : `https://down-id.img.susercontent.com/${imgId}`) : '';
+              const imgId = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : (p.cover_image || p.image || '');
+              const thumbUrl = imgId ? (String(imgId).startsWith('http') ? imgId : `https://down-id.img.susercontent.com/file/${String(imgId).replace(/^\/+/, '')}_tn`) : '';
+              const fullImgUrl = imgId ? (String(imgId).startsWith('http') ? imgId : `https://down-id.img.susercontent.com/file/${String(imgId).replace(/^\/+/, '')}`) : '';
               const photoCount = Array.isArray(p.images) ? p.images.length : (imgId ? 1 : 0);
               const hasVideo = Boolean((Array.isArray(p.video_list) && p.video_list.length) || p.has_video);
               const models = Array.isArray(p.model_list) && p.model_list.length ? p.model_list : [null];
@@ -31609,7 +32426,14 @@
                 const modelId = String(m?.id || m?.model_id || '0');
                 const variantName = m ? String(m.name || '').trim() : '';
                 const sku = m ? String(m.sku || parentSku || '') : parentSku;
-                const price = parsePriceNum(m?.price_info?.current_price ?? m?.price ?? p.price_info?.current_price ?? p.price ?? 0);
+                const mPromo = parsePriceNum(m?.price_detail?.promotion_price);
+                const mOrig = parsePriceNum(m?.price_detail?.origin_price);
+                const pSell = parsePriceNum(p?.price_detail?.selling_price_min ?? p?.price_detail?.price_min);
+                const price = (mPromo > 0 ? mPromo : 0)
+                  || mOrig
+                  || parsePriceNum(m?.price_info?.current_price ?? m?.price_info?.normal_price ?? m?.price)
+                  || pSell
+                  || parsePriceNum(p?.price_info?.current_price ?? p?.price ?? 0);
                 const dts = Number(m?.pre_order_info?.days_to_ship ?? p.pre_order_info?.days_to_ship ?? (p.is_pre_order ? 7 : 2));
                 const isPo = Boolean(m?.pre_order_info?.pre_order || p.pre_order_info?.pre_order || p.is_pre_order || dts > 2);
 
@@ -31748,6 +32572,11 @@
           }
         } catch (err) {
           errors.push(`${getStoreDisplayCode(code)}: ${String(err?.message || err)}`);
+        } finally {
+          doneCnt++;
+          if (typeof onStoreProgress === 'function') {
+            try { onStoreProgress(doneCnt, targetCodes.length, code, allRows.length, errors.length); } catch (_) {}
+          }
         }
       });
 
@@ -31772,12 +32601,19 @@
       const listingStatus = document.getElementById('puListingStatus')?.value || 'LIVE';
 
       puState.searching = true;
+      puState.inlineEdit = null;
       const btn = document.getElementById('puSearchBtn');
       if (btn) { btn.disabled = true; btn.innerText = 'Mencari...'; }
-      setStatus(`Mencari "${keyword || '(semua)'}" di ${targets.length} lapak (${targets.map(getStoreDisplayCode).join(', ')})...`);
+      const tbodyLoading = document.getElementById('puTableBody');
+      if (tbodyLoading) {
+        tbodyLoading.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:34px 16px; color:#0369a1; font-weight:700;">⏳ Sedang mencari "${esc(keyword || '(semua)')}" di ${targets.length} lapak...</td></tr>`;
+      }
+      setStatus(`[0/${targets.length} lapak] Memulai pencarian "${keyword || '(semua)'}"...`);
 
       try {
-        const { rows, errors } = await searchProductsForStores(targets, keyword, mode, listingStatus);
+        const { rows, errors } = await searchProductsForStores(targets, keyword, mode, listingStatus, (done, total, lastCode, curCount, errCnt) => {
+          setStatus(`[${done}/${total} lapak] Selesai ${getStoreDisplayCode(lastCode)} • sementara ditemukan ${curCount} item${errCnt ? ` (${errCnt} lapak perlu cek)` : ''}...`);
+        });
         puState.rows = rows;
         puState.expandedGroups.clear();
         puState.checkedItemKeys.clear();
@@ -31786,8 +32622,13 @@
         renderProductTable();
 
         const prodCount = new Set(rows.map((r) => r.groupKey)).size;
-        const errPart = errors.length ? ` • ⚠️ ${errors.length} lapak error (${errors[0]})` : '';
-        setStatus(`Ditemukan ${prodCount} produk (${rows.length} item) dari ${targets.length} lapak.${errPart}`);
+        const okStores = Math.max(0, targets.length - errors.length);
+        const errPart = errors.length ? ` • ⚠️ ${errors.length} lapak gagal (${errors[0]})` : '';
+        if (prodCount === 0) {
+          setStatus(`Selesai (${okStores}/${targets.length} lapak): Tidak ditemukan produk untuk "${keyword || '(semua)'}".${errPart}`);
+        } else {
+          setStatus(`Selesai (${okStores}/${targets.length} lapak): Ditemukan ${prodCount} produk (${rows.length} item).${errPart}`);
+        }
       } catch (err) {
         setStatus(`Gagal mencari: ${String(err?.message || err)}`);
       } finally {
@@ -31842,6 +32683,169 @@
       if (status === 'TIDAK') return `<span class="pu-b imp-ok">Impor: Tidak</span>`;
       if (status === 'YA') return `<span class="pu-b imp-warn">Impor: Ya</span>`;
       return `<span class="pu-b imp-warn">Impor: Kosong</span>`;
+    }
+
+    function renderInlinePriceCell(item, prevP) {
+      const ed = puState.inlineEdit;
+      const isEditing = Boolean(ed && ed.key === item.key && ed.type === 'price');
+      const isSaving = puState.inlineSavingKey === `${item.key}::price`;
+      if (isEditing) {
+        return `<div class="pu-qe-box" onclick="event.stopPropagation()">
+          <div class="pu-qe-row">
+            <span style="font-size:10.4px; font-weight:700; color:#475569;">Rp</span>
+            <input type="text" id="puQePriceInp" class="pu-qe-inp" value="${item.price > 0 ? Number(item.price).toLocaleString('id-ID') : ''}" oninput="LiteProductUpdater.onPriceInput(this)" onkeydown="if(event.key==='Enter') LiteProductUpdater.saveInlinePrice('${esc(item.key)}'); if(event.key==='Escape') LiteProductUpdater.cancelInlineEdit();">
+          </div>
+          <div class="pu-qe-btns">
+            <button type="button" class="pu-qe-save" ${isSaving ? 'disabled' : ''} onclick="LiteProductUpdater.saveInlinePrice('${esc(item.key)}')">${isSaving ? '...' : '✓ Simpan'}</button>
+            <button type="button" class="pu-qe-cancel" onclick="LiteProductUpdater.cancelInlineEdit()">✕</button>
+          </div>
+        </div>`;
+      }
+      return `<div class="pu-price-main">${fmtRpClean(item.price)}<button type="button" class="pu-qe-trigger" title="Quick Edit Harga langsung di baris ini" onclick="event.stopPropagation(); LiteProductUpdater.startInlineEdit('${esc(item.key)}', 'price')">✎</button></div>${prevP ? `<div class="pu-price-prev">→ ${fmtRpClean(prevP)}</div>` : ''}`;
+    }
+
+    function renderInlineStockCell(item, whHtml) {
+      const ed = puState.inlineEdit;
+      const isEditing = Boolean(ed && ed.key === item.key && ed.type === 'stock');
+      const isSaving = puState.inlineSavingKey === `${item.key}::stock`;
+      if (isEditing) {
+        const inputsHtml = (item.whStocks || []).map((w, idx) => `
+          <div class="pu-qe-row" title="${esc(w.name)}${w.isHoliday ? ' (Libur)' : ''}">
+            <span class="pu-qe-wh-lbl">${esc(w.name)}</span>
+            <input type="number" min="0" step="1" class="pu-qe-inp qty pu-qe-stk-inp" data-wh-id="${esc(w.id)}" data-wh-name="${esc(w.name)}" value="${Number(w.qty || 0)}" ${idx === 0 ? 'id="puQeStockFirstInp"' : ''} onkeydown="if(event.key==='Enter') LiteProductUpdater.saveInlineStock('${esc(item.key)}'); if(event.key==='Escape') LiteProductUpdater.cancelInlineEdit();">
+          </div>
+        `).join('');
+        return `<div class="pu-qe-box" onclick="event.stopPropagation()">
+          ${inputsHtml}
+          <div class="pu-qe-btns">
+            <button type="button" class="pu-qe-save" ${isSaving ? 'disabled' : ''} onclick="LiteProductUpdater.saveInlineStock('${esc(item.key)}')">${isSaving ? '...' : '✓ Simpan'}</button>
+            <button type="button" class="pu-qe-cancel" onclick="LiteProductUpdater.cancelInlineEdit()">✕</button>
+          </div>
+        </div>`;
+      }
+      return `<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:4px;"><div>${whHtml}</div><button type="button" class="pu-qe-trigger" title="Quick Edit Stok Multigudang langsung di baris ini" onclick="event.stopPropagation(); LiteProductUpdater.startInlineEdit('${esc(item.key)}', 'stock')">✎</button></div>`;
+    }
+
+    function startInlineEdit(itemKey, type) {
+      if (puState.running || puState.inlineSavingKey) return;
+      puState.inlineEdit = { key: itemKey, type };
+      renderProductTable();
+      setTimeout(() => {
+        const el = document.getElementById(type === 'price' ? 'puQePriceInp' : 'puQeStockFirstInp');
+        if (el) { el.focus(); el.select?.(); }
+      }, 25);
+    }
+
+    function cancelInlineEdit() {
+      puState.inlineEdit = null;
+      renderProductTable();
+    }
+
+    async function saveInlinePrice(itemKey) {
+      const item = puState.rows.find((r) => r.key === itemKey);
+      if (!item) return;
+      const newPrice = parsePriceNum(document.getElementById('puQePriceInp')?.value);
+      if (!newPrice || newPrice <= 0) { showToast('Harga baru harus > 0'); return; }
+      puState.inlineSavingKey = `${itemKey}::price`;
+      item.execStatus = 'run';
+      item.execMsg = 'Simpan harga...';
+      renderProductTable();
+      try {
+        if (item.platform === 'SHOPEE') {
+          await shopeeQuickEditPrice(item.storeCode, item.productId, [{ modelId: item.modelId, price: newPrice }]);
+        } else {
+          await ttsQuickEditPriceAndStock(item.storeCode, {
+            product_id: String(item.productId),
+            skus: [{ sku_id: String(item.modelId), price: { sale_price: String(newPrice), currency: 'IDR' } }]
+          });
+        }
+        item.price = newPrice;
+        item.execStatus = 'ok';
+        item.execMsg = `Harga → ${fmtRpClean(newPrice)}`;
+        puState.inlineEdit = null;
+        setStatus(`✅ Quick Edit Harga [${getStoreDisplayCode(item.storeCode)}] ${item.title.slice(0, 38)} → ${fmtRpClean(newPrice)}`);
+        showToast(`✅ Harga diupdate: ${fmtRpClean(newPrice)}`);
+      } catch (err) {
+        const msg = String(err?.message || err);
+        item.execStatus = 'err';
+        item.execMsg = msg.slice(0, 50);
+        setStatus(`❌ Gagal Quick Edit Harga: ${msg}`);
+        showToast(`Gagal update harga: ${msg}`);
+      } finally {
+        puState.inlineSavingKey = '';
+        renderProductTable();
+      }
+    }
+
+    async function saveInlineStock(itemKey) {
+      const item = puState.rows.find((r) => r.key === itemKey);
+      if (!item) return;
+      const inputs = Array.from(document.querySelectorAll('.pu-qe-stk-inp'));
+      const edits = [];
+      inputs.forEach((inp) => {
+        const val = parseInt(inp.value, 10);
+        if (!Number.isNaN(val) && val >= 0) {
+          edits.push({ id: String(inp.dataset.whId || ''), name: String(inp.dataset.whName || ''), qty: val });
+        }
+      });
+      if (!edits.length) return;
+      puState.inlineSavingKey = `${itemKey}::stock`;
+      item.execStatus = 'run';
+      item.execMsg = 'Simpan stok...';
+      renderProductTable();
+      try {
+        if (item.platform === 'SHOPEE') {
+          const info = await shopeeGetProductInfo(item.storeCode, item.productId);
+          const editMap = new Map(edits.map((e) => [e.id, e.qty]));
+          (info.model_list || []).forEach((m) => {
+            if (String(m.id || m.model_id || '0') !== String(item.modelId)) return;
+            const list = Array.isArray(m.stock_setting_list) ? m.stock_setting_list : [];
+            editMap.forEach((targetQty, whId) => {
+              const found = list.find((s) => String(s.location_id || s.warehouse_id) === whId);
+              if (found) found.sellable_stock = targetQty;
+              else if (whId && whId !== 'default') list.push({ location_id: whId, sellable_stock: targetQty });
+              else if (list[0]) list[0].sellable_stock = targetQty;
+            });
+            m.stock_setting_list = list;
+          });
+          await shopeeUpdateProductInfo(item.storeCode, item.productId, info);
+        } else {
+          const freshStocks = await ttsQueryFreshSkuStock(item.storeCode, [item.modelId]);
+          const freshRow = freshStocks[String(item.modelId)] || {};
+          const freshWhs = freshRow.warehouse_stocks || freshRow.stock_infos || [];
+          const stockVars = [];
+          edits.forEach((e) => {
+            const fw = freshWhs.find((x) => String(x.warehouse_id || x.id) === e.id);
+            if (fw?.is_stock_edit_prohibited) return;
+            const curQty = Number(fw?.available_stock ?? fw?.stock ?? item.whStocks.find((x) => x.id === e.id)?.qty ?? 0);
+            stockVars.push({ warehouse_id: e.id, quantity_variation: e.qty - curQty });
+          });
+          if (!stockVars.length) throw new Error('Tidak ada gudang yang diizinkan diedit.');
+          await ttsQuickEditPriceAndStock(item.storeCode, {
+            product_id: String(item.productId),
+            skus: [{ sku_id: String(item.modelId), stock_infos: stockVars }]
+          });
+        }
+        edits.forEach((e) => {
+          const w = item.whStocks.find((x) => x.id === e.id);
+          if (w) w.qty = e.qty;
+        });
+        item.totalStock = item.whStocks.reduce((s, w) => s + Number(w.qty || 0), 0);
+        item.execStatus = 'ok';
+        item.execMsg = `Stok OK (${item.totalStock})`;
+        puState.inlineEdit = null;
+        setStatus(`✅ Quick Edit Stok [${getStoreDisplayCode(item.storeCode)}] ${item.title.slice(0, 38)} (Total: ${item.totalStock})`);
+        showToast(`✅ Stok gudang berhasil disimpan!`);
+      } catch (err) {
+        const msg = String(err?.message || err);
+        item.execStatus = 'err';
+        item.execMsg = msg.slice(0, 50);
+        setStatus(`❌ Gagal Quick Edit Stok: ${msg}`);
+        showToast(`Gagal update stok: ${msg}`);
+      } finally {
+        puState.inlineSavingKey = '';
+        renderProductTable();
+      }
     }
 
     function renderProductTable() {
@@ -31911,11 +32915,8 @@
                 </div>
               </div>
             </td>
-            <td>
-              <div class="pu-price-main">${fmtRpClean(it.price)}</div>
-              ${prevP ? `<div class="pu-price-prev">→ ${fmtRpClean(prevP)}</div>` : ''}
-            </td>
-            <td>${whHtml}</td>
+            <td>${renderInlinePriceCell(it, prevP)}</td>
+            <td>${renderInlineStockCell(it, whHtml)}</td>
             <td><span class="pu-st-pill ${it.execStatus}">${esc(it.execMsg)}</span></td>
           </tr>`);
         } else {
@@ -31981,11 +32982,8 @@
                     <span style="font-size:10.4px; color:#64748b;">SKU: <b>${esc(ch.sku || '-')}</b> • ID: ${esc(ch.modelId)}</span>
                   </div>
                 </td>
-                <td>
-                  <div class="pu-price-main">${fmtRpClean(ch.price)}</div>
-                  ${cPrev ? `<div class="pu-price-prev">→ ${fmtRpClean(cPrev)}</div>` : ''}
-                </td>
-                <td>${cWhHtml}</td>
+                <td>${renderInlinePriceCell(ch, cPrev)}</td>
+                <td>${renderInlineStockCell(ch, cWhHtml)}</td>
                 <td><span class="pu-st-pill ${ch.execStatus}">${esc(ch.execMsg)}</span></td>
               </tr>`);
             });
@@ -33762,6 +34760,10 @@
       onSearchModeChange,
       detectWarehouses,
       renderProductTable,
+      startInlineEdit,
+      cancelInlineEdit,
+      saveInlinePrice,
+      saveInlineStock,
       toggleItemCheck,
       toggleGroupCheck,
       toggleCheckAll,
@@ -33807,7 +34809,7 @@
   window.LiteProductUpdater = LiteProductUpdater;
 
   // ============================================================================
-  // v3.1.10: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
+  // v3.1.11: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
   //         TOKOPEDIA / TIKTOK SHOP 5 METRIK + GRAFIK) — PURE API 0 WEBVIEW RAM
   // ============================================================================
   const LiteAdsDashboard = (() => {
@@ -35287,7 +36289,7 @@
   window.LiteAdsDashboard = LiteAdsDashboard;
 
   // ============================================================================
-  // v3.1.10: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
+  // v3.1.11: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
   //         SHOPEE (10 METRIK) | TOKOPEDIA (9 METRIK) | TIKTOK SHOP (9 METRIK)
   //         PURE API (0 WEBVIEW RAM) + AUTO-DISCOVER ENDPOINT + COPY 5 WAYS
   // ============================================================================
@@ -36709,7 +37711,7 @@
   window.LitePerfDashboard = LitePerfDashboard;
 
   // ============================================================================
-  // v3.1.10: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
+  // v3.1.11: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
   //         SHOPEE (9 METRIK) | TOKOPEDIA & TIKTOK SHOP (12 METRIK)
   //         EPHEMERAL SCRAPER (0 WEBVIEW RAM) + CACHE LOKAL + COPY TSV / CSV
   // ============================================================================
