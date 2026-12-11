@@ -1,9 +1,9 @@
 {
-  "version": "3.1.13",
+  "version": "3.1.14",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "ef3bafef36257574d6dd89b1bc13ce8af3f8465ef4d3883f6e00abe41be351a8",
-  "notes": "v3.1.13 (1-Click Sync Stock Accurate Online API): Tambah tombol '\u21bb Sync Accurate' & '\ud83d\udd11 Login Accurate' langsung di dalam pop-up Stock Accurate (berjalan di Codeshop Lite & Codeshop Desk). Login Accurate Online 1x saja (tersimpan permanen di partition persist:accurate_online), lalu setiap klik '\u21bb Sync Accurate' langsung menembak API Accurate Online (open-database.do -> init.do -> init-report-input.do -> bg-execute-report.do -> bg-proc-response.do -> export-report.do) untuk laporan stok per gudang tanggal HARI INI (WIB), otomatis mengunduh biner Excel, menggabungkan SKU prefix P/ & C/, dan memperbarui Stock Accurate + cache lokal dengan 0 webview menetap di RAM.",
-  "releasedAt": "11 Des 2026 14:05 WIB",
+  "sha256": "dfd0445b6e724e454d5f9042c26ba4ec1358c8641cd4fb3bb28b67755bdce729",
+  "notes": "v3.1.14 (Hotfix Sync Accurate Online API): Perbaiki error 'GUEST_VIEW_MANAGER_CALL: Script failed to execute' saat klik Sync Accurate (penyebab: escape regex di dalam template literal executeJavaScript & pengambilan token _usi), plus tambah unduh biner Excel langsung via cookie partition (0 webview kedua & anti-CORS).",
+  "releasedAt": "11 Des 2026 14:18 WIB",
   "installerUrl": ""
 }
