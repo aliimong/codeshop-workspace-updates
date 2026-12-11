@@ -1,9 +1,9 @@
 {
-  "version": "3.1.8",
+  "version": "3.1.9",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9acac04fe3c0f423a57d00b519ecc4de26014ed3440c72c23a24f428f32b80e3",
-  "notes": "v3.1.8 (Menu Baru Kesehatan Toko Multi-Lapak dengan Skor Pembobotan x/10): (1) Urutan tab atas Mode Marketing kini: Chat, Pesanan, Retur / Batal, Kelola Produk, Performa Toko, Kesehatan Toko, Iklan. (2) Menu Kesehatan Toko otomatis mengekstrak seluruh metrik kesehatan dari Shopee (9 metrik + sub-metrik NFR + Level Star & Poin Penalti) dan Tokopedia/TikTok Shop (12 metrik + Skor AHR & Settlement) secara ephemeral (0 webview menetap di RAM) dan langsung menghitung Skor Overall x/10 beserta Grade (Sangat Sehat / Sehat / Waspada / Kritis). (3) Dilengkapi Ringkasan Skor Gabungan, Prioritas Perbaikan otomatis, tabel perbandingan semua toko (urut skor terendah ke tertinggi agar toko kritis langsung terlihat), cache lokal instan, info Rumus Bobot, Copy Tabel (TSV siap Ctrl+V ke Spreadsheet), dan Export CSV.",
-  "releasedAt": "11 Des 2026 01:12 WIB",
+  "sha256": "cefd07a62e8359e206b9273d9f7bb75cfed0c6ac9c97369bd53335d168daca29",
+  "notes": "v3.1.9 (Revisi UX Codeshop Lite & Mode Marketing): (1) Mode terakhir (Codeshop Lite vs Codeshop Desk) otomatis tersimpan \u2014 saat aplikasi ditutup dan dibuka lagi langsung masuk ke mode terakhir tanpa membuka webview yang tidak perlu. (2) Saat Mode Marketing (Ctrl+Shift+M) aktif, tab Chat, Pesanan & Retur/Batal otomatis disembunyikan dan langsung masuk ke menu Marketing. (3) Kartu produk di ruang chat kini menampilkan gambar produk asli + harga (CDN susercontent + fallback + auto-enrichment API produk & cache lokal). (4) Header grup Belum Dibaca & Sudah Dibaca (termasuk per toko) kini bisa di-Expand / Contract baik di Codeshop Lite maupun Codeshop Desk. (5) Penambahan tombol Edit Dashboard khusus Codeshop Lite (pilih menu operasional, marketing, dan alat/panel + Restore Default). (6) Virtual Zoom lengkap di Codeshop Lite: Ctrl+Scroll, Ctrl+(+/-/0), tombol (- | 100% | +) di header kanan, serta HUD indikator zoom di atas layar Lite. (7) Ukuran font chatroom Mode Lite diperbesar agar lebih nyaman dibaca.",
+  "releasedAt": "11 Des 2026 08:30 WIB",
   "installerUrl": ""
 }

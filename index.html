@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.8</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -746,7 +746,7 @@
 
   #toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 600; display: none; z-index: 2000000; pointer-events: none; box-shadow: 0 6px 18px rgba(15,23,42,0.22); }
   #zoomHud {
-    position: fixed; right: 18px; top: 52px; z-index: 9995;
+    position: fixed; right: 18px; top: 52px; z-index: 1600000;
     background: rgba(15, 23, 42, 0.9); color: #f8fafc;
     border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 99px;
     padding: 5px 13px; font-size: 12px; font-weight: 800; letter-spacing: 0.2px;
@@ -2988,10 +2988,10 @@
   .lm-chat-body { flex: 1; min-width: 0; }
   .lm-chat-r1 { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
   .lm-chat-namewrap { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1; }
-  .lm-chat-name { font-size: 12.8px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lm-chat-time { font-size: 10.8px; color: #94a3b8; flex-shrink: 0; white-space: nowrap; }
+  .lm-chat-name { font-size: 13.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lm-chat-time { font-size: 11px; color: #94a3b8; flex-shrink: 0; white-space: nowrap; }
   .lm-chat-r2 { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .lm-chat-preview { font-size: 11.8px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  .lm-chat-preview { font-size: 12.4px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
   .lm-chat-row.unread .lm-chat-preview { color: #0f172a; font-weight: 600; }
 
   .lm-ord-row {
@@ -3020,19 +3020,19 @@
     display: flex; flex-direction: column; gap: 7px; background: #f8fafc;
   }
 
-  /* FIT-CONTENT CHAT BUBBLES (No whitespace inflation!) */
+  /* FIT-CONTENT CHAT BUBBLES (No whitespace inflation! + v3.1.9 Readable Typography) */
   .lm-msg {
     width: fit-content;
-    max-width: 72%;
-    min-width: 84px;
-    padding: 7px 11px 6px;
-    border-radius: 11px;
+    max-width: 76%;
+    min-width: 92px;
+    padding: 9px 13px 7px;
+    border-radius: 12px;
     border: 1px solid #e2e8f0;
     background: #ffffff;
     align-self: flex-start;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     flex-shrink: 0;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     border-top-left-radius: 3px;
@@ -3041,7 +3041,7 @@
     align-self: flex-end;
     background: #fff2ee;
     border-color: #fed7cc;
-    border-top-left-radius: 11px;
+    border-top-left-radius: 12px;
     border-top-right-radius: 3px;
   }
   .lm-msg.seller.tiktok {
@@ -3054,56 +3054,56 @@
     background: #f1f5f9;
     border-color: #e2e8f0;
     color: #64748b;
-    font-size: 11.4px;
+    font-size: 12.4px;
     border-radius: 99px;
-    padding: 4px 12px;
+    padding: 5px 13px;
     box-shadow: none;
   }
   .lm-msg-text {
     white-space: pre-wrap;
     word-break: break-word;
-    line-height: 1.44;
-    font-size: 12.8px;
+    line-height: 1.52;
+    font-size: 14.6px;
     color: #0f172a;
   }
   .lm-msg-foot {
     display: flex; align-items: center; justify-content: flex-end; gap: 7px;
-    font-size: 10px; color: #94a3b8; line-height: 1.1; margin-top: 1px;
+    font-size: 11px; color: #94a3b8; line-height: 1.15; margin-top: 2px;
   }
   .lm-msg-sender { font-weight: 700; color: #64748b; margin-right: auto; }
 
   /* PRODUCT & ORDER RICH CARDS INSIDE CHAT */
   .lm-prod-card {
-    display: flex; gap: 9px; align-items: center;
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 7px 9px; max-width: 340px; min-width: 230px;
+    display: flex; gap: 11px; align-items: center;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px;
+    padding: 9px 11px; max-width: 400px; min-width: 260px;
     transition: border-color 0.12s, background 0.12s;
   }
   .lm-prod-card:hover { border-color: var(--brand); background: #fffaf8; }
   .lm-prod-thumb {
-    width: 50px; height: 50px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
-    border: 1px solid #e2e8f0; background: #ffffff; cursor: zoom-in;
+    width: 62px; height: 62px; border-radius: 7px; object-fit: cover; flex-shrink: 0;
+    border: 1px solid #e2e8f0; background: #ffffff; cursor: zoom-in; display: block;
   }
   .lm-prod-thumb-ph {
-    width: 50px; height: 50px; border-radius: 6px; flex-shrink: 0;
+    width: 62px; height: 62px; border-radius: 7px; flex-shrink: 0;
     background: #f1f5f9; border: 1px solid #e2e8f0; display: flex; align-items: center;
-    justify-content: center; font-size: 20px;
+    justify-content: center; font-size: 24px;
   }
-  .lm-prod-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .lm-prod-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .lm-prod-title {
-    font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.32;
+    font-size: 13.6px; font-weight: 700; color: #0f172a; line-height: 1.38;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .lm-prod-price { font-size: 12px; font-weight: 800; color: var(--brand); }
+  .lm-prod-price { font-size: 13.4px; font-weight: 800; color: var(--brand); }
   .lm-prod-actions { display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
   .lm-prod-link {
     display: inline-flex; align-items: center; gap: 3px;
-    font-size: 11px; font-weight: 700; color: var(--blue); text-decoration: none;
-    background: #eff6ff; border: 1px solid #bfdbfe; padding: 2px 7px; border-radius: 5px;
+    font-size: 11.6px; font-weight: 700; color: var(--blue); text-decoration: none;
+    background: #eff6ff; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 5px;
     cursor: pointer;
   }
   .lm-prod-link:hover { background: var(--blue); color: #ffffff; border-color: var(--blue); }
-  .lm-msg-card { padding: 6px 9px; border-radius: 7px; background: #f1f5f9; font-size: 11.8px; color: #334155; border: 1px solid #e2e8f0; }
+  .lm-msg-card { padding: 8px 11px; border-radius: 8px; background: #f1f5f9; font-size: 13px; color: #334155; border: 1px solid #e2e8f0; }
   .lm-msg-img { display: block; max-width: 230px; max-height: 230px; border-radius: 7px; border: 1px solid #e2e8f0; cursor: zoom-in; object-fit: cover; }
   .lm-msg-sticker {
     display: block; max-width: 120px; max-height: 120px; object-fit: contain;
@@ -3138,9 +3138,9 @@
     display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
   }
   .lm-reply-box {
-    width: 100%; min-height: 54px; max-height: 120px; resize: vertical;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 11px;
-    font-family: inherit; font-size: 12.6px; outline: none; box-sizing: border-box;
+    width: 100%; min-height: 58px; max-height: 130px; resize: vertical;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px;
+    font-family: inherit; font-size: 14px; line-height: 1.45; outline: none; box-sizing: border-box;
   }
   .lm-reply-box:focus { border-color: var(--brand); }
   .lm-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -3365,10 +3365,21 @@
   .uc-group-hdr, .lm-group-hdr {
     position: sticky; top: 0; z-index: 4;
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 5px 11px; font-size: 10.6px; font-weight: 800; letter-spacing: 0.25px;
+    padding: 6px 11px; font-size: 10.8px; font-weight: 800; letter-spacing: 0.25px;
     background: #f1f5f9; color: #334155; border-bottom: 1px solid #e2e8f0;
     border-left: 3.5px solid #94a3b8; user-select: none;
+    cursor: pointer; transition: filter 0.12s ease, background 0.12s ease;
   }
+  .uc-group-hdr:hover, .lm-group-hdr:hover { filter: brightness(0.96); }
+  .lm-grp-chev {
+    display: inline-block; width: 12px; text-align: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+  #lmEditDashModalBackdrop {
+    position: fixed; inset: 0; z-index: 1250000; background: rgba(15, 23, 42, 0.56);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #lmEditDashModalBackdrop.show { display: flex; }
   .uc-group-hdr.unread-grp, .lm-group-hdr.unread-grp {
     background: #fff1ee; color: #c2410c; border-bottom-color: #fed7cc;
     border-left-color: var(--brand);
@@ -3383,7 +3394,7 @@
   }
   .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
 
-  /* === v3.1.8: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
+  /* === v3.1.9: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
   .cs-brand-dd { position: relative; display: inline-flex; align-items: center; min-width: 0; }
   .cs-brand-btn {
     border: 1px solid transparent; background: transparent; color: var(--text);
@@ -3415,7 +3426,7 @@
   .cs-bo-sub { font-size: 10.6px; color: #64748b; font-weight: 500; }
   .cs-bo-check { font-size: 11px; color: #0284c7; font-weight: 800; }
 
-  /* === v3.1.8: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
+  /* === v3.1.9: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
   .lm-store-chip {
     display: inline-flex; align-items: center; gap: 4px;
     vertical-align: middle; flex-shrink: 0;
@@ -3425,7 +3436,7 @@
     image-rendering: -webkit-optimize-contrast;
   }
 
-  /* === v3.1.8: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
+  /* === v3.1.9: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
   #lite-mode-root.active { display: flex; flex-direction: row; }
   #lmSidebar {
     width: 258px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
@@ -3509,7 +3520,7 @@
     flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   }
 
-  /* === v3.1.8: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
+  /* === v3.1.9: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
   .lm-tab-btn.mkt-tab { color: #0f172a; display: none; }
   .lm-tab-btn.mkt-tab.show { display: inline-flex; }
   .lm-tab-btn.mkt-tab.prod.active { background: #FFF5F2; color: #EE4D2D; box-shadow: inset 0 0 0 1px #FFD6C9; }
@@ -3517,7 +3528,7 @@
   .lm-tab-btn.mkt-tab.health.active { background: #f0fdf4; color: #15803d; box-shadow: inset 0 0 0 1px #bbf7d0; }
   .lm-tab-btn.mkt-tab.ads.active { background: #eff6ff; color: #1d4ed8; box-shadow: inset 0 0 0 1px #bfdbfe; }
 
-  /* === v3.1.8: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
+  /* === v3.1.9: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
   #lmHealthStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3576,7 +3587,7 @@
     border: 1px solid transparent; white-space: nowrap; font-variant-numeric: tabular-nums;
   }
 
-  /* === v3.1.8: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
+  /* === v3.1.9: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
   #lmPerfStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3619,7 +3630,7 @@
     padding: 2px 2px 2px 0; font-family: inherit;
   }
 
-  /* === v3.1.8: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
+  /* === v3.1.9: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
   #lmAdsStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3754,7 +3765,7 @@
   .lm-mkt-pill.show { display: inline-flex; }
   .lm-mkt-pill:hover { background: #fde68a; }
 
-  /* === v3.1.8: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
+  /* === v3.1.9: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
   #lmProductUpdaterStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4170,7 +4181,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.8</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.9</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -5005,7 +5016,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.8</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.9</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5016,7 +5027,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.8 → Terbaru: v3.1.8</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.9 → Terbaru: v3.1.9</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -5189,7 +5200,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.8</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.9</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -5493,7 +5504,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.8</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.9</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -5501,7 +5512,7 @@
 
     <div class="lm-sb-mini-only" style="display:flex; flex-direction:column; align-items:center; gap:6px; border-top:1px solid var(--border); padding-top:7px; width:100%;">
       <button type="button" id="lmBtnTaskManagerMini" class="lm-mini-btn tm-mini" title="Buka/Tutup Lite Task Manager" onclick="LiteModeEngine.toggleLiteTaskManager()">⚡</button>
-      <button type="button" class="lm-mini-btn stock-mini" title="Stock Accurate Lokal (Alt+5)" onclick="toggleStockAccuratePopup()">📦</button>
+      <button type="button" id="lmBtnStockMini" class="lm-mini-btn stock-mini" title="Stock Accurate Lokal (Alt+5)" onclick="toggleStockAccuratePopup()">📦</button>
     </div>
   </aside>
 
@@ -5572,13 +5583,19 @@
       <span id="lmRamStatPill" class="lm-ram-pill" title="Mode Lite Realtime — 0 webview menetap di RAM, WebSocket Push + Delta Sync 1 detik">
         <span class="lm-live-dot"></span><span id="lmRamStatTxt">0 Webview • Realtime</span>
       </span>
+      <button type="button" id="lmEditDashBtn" class="lm-header-btn" onclick="LiteModeEngine.openLiteEditDashboardModal()" title="Atur menu & panel apa saja yang tampil di Codeshop Lite">✎ Edit Dashboard</button>
       <button type="button" id="lmSyncBtn" class="lm-header-btn" onclick="LiteModeEngine.syncAll(true)">↻ Sync</button>
+      <div id="lmZoomGroup" class="tool-group" title="Virtual Zoom Halaman (Ctrl + Scroll / Ctrl + / - / 0)">
+        <button type="button" class="tg-btn" title="Perkecil Tampilan (Ctrl + -)" onclick="wvZoom(-0.1)">−</button>
+        <button type="button" id="lmZoomLabelBtn" class="tg-btn zoom-val" title="Reset Zoom ke 100% (Ctrl + 0)" onclick="wvZoomReset()">100%</button>
+        <button type="button" class="tg-btn" title="Perbesar Tampilan (Ctrl + +)" onclick="wvZoom(0.1)">+</button>
+      </div>
       <button type="button" class="lm-header-btn primary" onclick="LiteModeEngine.exitLiteMode()" title="Kembali ke Mode Normal (Ctrl + Shift + N)">🖥 Codeshop Desk</button>
     </div>
   </div>
 
 
-  <!-- === v3.1.8: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
+  <!-- === v3.1.9: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
   <div id="lmProductUpdaterStage" class="pu-theme-shopee" aria-label="Kelola Produk Multi-Lapak v6.6.0">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kelola Produk">
@@ -5913,7 +5930,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.8: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
+  <!-- === v3.1.9: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
   <div id="lmPerfStage" class="perf-theme-shopee" aria-label="Performa Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Performa Toko">
@@ -6011,7 +6028,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.8: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
+  <!-- === v3.1.9: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
   <div id="lmHealthStage" class="hlt-theme-shopee" aria-label="Kesehatan Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kesehatan Toko">
@@ -6084,7 +6101,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.8: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
+  <!-- === v3.1.9: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
   <div id="lmAdsStage" class="ads-theme-shopee" aria-label="Overview Iklan Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Iklan">
@@ -6210,8 +6227,8 @@
         <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
           <div id="lmRightAvatar" class="lm-avatar sm" style="display:none;"></div>
           <div style="min-width:0; flex:1;">
-            <div id="lmRightTitle" style="font-weight:800; font-size:13.4px; color:#0f172a; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">Pilih percakapan, pesanan, atau retur di sebelah kiri</div>
-            <div id="lmRightMeta" style="font-size:11.2px; color:#64748b;"></div>
+            <div id="lmRightTitle" style="font-weight:800; font-size:15px; color:#0f172a; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">Pilih percakapan, pesanan, atau retur di sebelah kiri</div>
+            <div id="lmRightMeta" style="font-size:12px; color:#64748b;"></div>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
@@ -6272,6 +6289,32 @@
       </div>
     </div>
   </div>
+  </div>
+</div>
+<div id="lmEditDashModalBackdrop" onclick="if(event.target===this) LiteModeEngine.closeLiteEditDashboardModal()">
+  <div class="ed-modal">
+    <div class="gh-modal-head">
+      <span class="gh-modal-title">Edit Dashboard — Codeshop Lite</span>
+      <button type="button" class="sa-btn-sec" style="padding:2px 8px; font-size:11.5px;" onclick="LiteModeEngine.closeLiteEditDashboardModal()">✕</button>
+    </div>
+    <div class="gh-modal-body" style="max-height:70vh; overflow-y:auto;">
+      <div style="font-size:11.8px; color:#475569; line-height:1.45;">
+        Pilih menu &amp; panel yang ingin ditampilkan di <b>Codeshop Lite</b>. Pengaturan tersimpan permanen di perangkat ini.
+      </div>
+      <div class="ed-section-lbl">Menu Operasional (Mode Lite Basic)</div>
+      <div id="lmEdOpsList" class="ed-list"></div>
+      <div class="ed-section-lbl">Menu Marketing (Ctrl + Shift + M)</div>
+      <div id="lmEdMktList" class="ed-list"></div>
+      <div class="ed-section-lbl">Panel &amp; Alat Pendukung</div>
+      <div id="lmEdToolsList" class="ed-list"></div>
+    </div>
+    <div class="gh-modal-foot" style="justify-content:space-between;">
+      <button type="button" class="sa-btn-sec" style="color:#dc2626; border-color:#fecaca;" onclick="LiteModeEngine.restoreLiteDashboardDefault()">↺ Restore Default</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="sa-btn-sec" onclick="LiteModeEngine.closeLiteEditDashboardModal()">Batal</button>
+        <button type="button" class="dr-btn-primary" onclick="LiteModeEngine.saveLiteEditDashboardModal()">Simpan Perubahan</button>
+      </div>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -10445,8 +10488,11 @@
   }
 
   function applyAppZoom() {
+    const pctStr = Math.round(zoomLevel * 100) + '%';
     const lbl = document.getElementById('zoomLabelBtn');
-    if (lbl) lbl.innerText = Math.round(zoomLevel * 100) + '%';
+    if (lbl) lbl.innerText = pctStr;
+    const lmLbl = document.getElementById('lmZoomLabelBtn');
+    if (lmLbl) lmLbl.innerText = pctStr;
     if (electronWebFrame) {
       try { electronWebFrame.setZoomFactor(zoomLevel); } catch (_) {}
     } else {
@@ -10476,6 +10522,7 @@
   let _lastHostWheelZoomAt = 0;
   window.addEventListener('wheel', (e) => {
     if (!e.ctrlKey || !e.deltaY) return;
+    if (document.getElementById('imgZoomLightboxBackdrop')?.classList.contains('show')) return;
     e.preventDefault();
     const now = Date.now();
     if (e.isTrusted && (now - _lastHostWheelZoomAt < 25)) return;
@@ -10487,7 +10534,8 @@
   }, { passive: false, capture: true });
 
   window.addEventListener('keydown', (e) => {
-    if (!e.ctrlKey || e.altKey) return;
+    if (!e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (document.getElementById('imgZoomLightboxBackdrop')?.classList.contains('show')) return;
     const isOdPopupOpen = Boolean(document.getElementById('orderDetailModalBackdrop')?.classList.contains('show') && _odModalWebview);
     if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') {
       e.preventDefault();
@@ -10497,6 +10545,10 @@
       e.preventDefault();
       if (isOdPopupOpen) odModalZoom(-0.1);
       else wvZoom(-0.1);
+    } else if (e.key === '0' || e.code === 'Digit0' || e.code === 'Numpad0') {
+      e.preventDefault();
+      if (isOdPopupOpen) odModalZoomReset();
+      else wvZoomReset();
     }
   });
 
@@ -11831,7 +11883,8 @@
       return String(a.buyerName || '').localeCompare(String(b.buyerName || ''));
     });
 
-    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedChatSortMode, unifiedActiveChat, merged });
+    const collapsedNormalArr = Array.from(window.__csCollapsedNormalChatGroups || []).sort();
+    const sig = JSON.stringify({ storeFilter, q, unifiedChatFilter, unifiedChatPlatformFilter, unifiedChatSortMode, unifiedActiveChat, collapsedNormalArr, merged });
     if (!forceRender && sig === lastUnifiedChatsSig) {
       if (isUnifiedChatActive() && !unifiedActiveChat) renderChatStageOverview();
       return;
@@ -11860,6 +11913,8 @@
       });
     }
 
+    if (!window.__csCollapsedNormalChatGroups) window.__csCollapsedNormalChatGroups = new Set();
+    const colNormalSet = window.__csCollapsedNormalChatGroups;
     let lastGroupKeyNormal = '';
     let shownReadDividerNormal = false;
     const partsNormal = [];
@@ -11867,15 +11922,19 @@
     merged.forEach((c) => {
       const isUnread = c.unreadNum > 0;
       const color = getStoreColor(c.store);
+      let activeGroupKey = isUnread ? 'U' : 'R';
 
       if (unifiedChatSortMode === 'STORE') {
         const gk = `${isUnread ? 'U' : 'R'}::${c.store}`;
+        activeGroupKey = gk;
         if (gk !== lastGroupKeyNormal) {
           lastGroupKeyNormal = gk;
           const cnt = storeGroupCountsNormal.get(gk) || 0;
+          const isCol = colNormalSet.has(gk);
           partsNormal.push(`
-            <div class="uc-group-hdr ${isUnread ? 'unread-grp' : ''}" style="border-left-color:${isUnread ? 'var(--brand)' : color};">
+            <div class="uc-group-hdr ${isUnread ? 'unread-grp' : ''}" data-group-key="${esc(gk)}" style="border-left-color:${isUnread ? 'var(--brand)' : color};" title="Klik untuk lipat/buka grup">
               <span class="lm-grp-left">
+                <span class="lm-grp-chev">${isCol ? '▸' : '▾'}</span>
                 ${isUnread ? '<span>🔴 BELUM DIBACA •</span>' : ''}
                 <img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.store)}" alt="">
                 <span>${esc(getStoreDisplayCode(c.store))}</span>
@@ -11884,15 +11943,18 @@
             </div>
           `);
         }
-      } else if (totalUnreadNormal > 0 && totalReadNormal > 0) {
-        if (lastGroupKeyNormal === '' && isUnread) {
+      } else {
+        if (lastGroupKeyNormal === '' && isUnread && totalUnreadNormal > 0) {
           lastGroupKeyNormal = 'U';
-          partsNormal.push(`<div class="uc-group-hdr unread-grp"><span class="lm-grp-left"><span>🔴 BELUM DIBACA (PRIORITAS)</span></span><span class="lm-grp-cnt">${totalUnreadNormal}</span></div>`);
-        } else if (!isUnread && !shownReadDividerNormal) {
+          const isCol = colNormalSet.has('U');
+          partsNormal.push(`<div class="uc-group-hdr unread-grp" data-group-key="U" title="Klik untuk lipat/buka Belum Dibaca"><span class="lm-grp-left"><span class="lm-grp-chev">${isCol ? '▸' : '▾'}</span><span>🔴 BELUM DIBACA (PRIORITAS)</span></span><span class="lm-grp-cnt">${totalUnreadNormal}</span></div>`);
+        } else if (!isUnread && !shownReadDividerNormal && totalReadNormal > 0) {
           shownReadDividerNormal = true;
-          partsNormal.push(`<div class="uc-group-hdr read-div"><span class="lm-grp-left"><span>✓ SUDAH DIBACA</span></span><span class="lm-grp-cnt">${totalReadNormal}</span></div>`);
+          const isCol = colNormalSet.has('R');
+          partsNormal.push(`<div class="uc-group-hdr read-div" data-group-key="R" title="Klik untuk lipat/buka Sudah Dibaca"><span class="lm-grp-left"><span class="lm-grp-chev">${isCol ? '▸' : '▾'}</span><span>✓ SUDAH DIBACA</span></span><span class="lm-grp-cnt">${totalReadNormal}</span></div>`);
         }
       }
+      if (colNormalSet.has(activeGroupKey)) return;
 
       const isAct = unifiedActiveChat && unifiedActiveChat.store === c.store && unifiedActiveChat.buyerName === c.buyerName;
       const avatarHtml = c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : esc((c.buyerName || '?').charAt(0).toUpperCase());
@@ -11927,6 +11989,15 @@
   }
 
   document.getElementById('unifiedChatList').addEventListener('click', (e) => {
+    const hdr = e.target.closest('.uc-group-hdr[data-group-key]');
+    if (hdr) {
+      const gk = hdr.dataset.groupKey;
+      if (!window.__csCollapsedNormalChatGroups) window.__csCollapsedNormalChatGroups = new Set();
+      if (window.__csCollapsedNormalChatGroups.has(gk)) window.__csCollapsedNormalChatGroups.delete(gk);
+      else window.__csCollapsedNormalChatGroups.add(gk);
+      renderUnifiedChatList(true);
+      return;
+    }
     const cell = e.target.closest('.uc-cell');
     if (cell) openUnifiedBuyer(cell.dataset.store, cell.dataset.buyer);
   });
@@ -19094,7 +19165,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.8'
+        version: '3.1.9'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -19991,11 +20062,38 @@
   setInterval(checkDaily0745Schedule, 30000);
   populateStoreFilterDropdowns();
   setInterval(() => runAiAutoReplyCycle(false), 4000);
-  // Startup Hemat RAM: buka SEMUA LAPAK -> CHAT dan hanya auto-muat CHAT untuk semua cabang.
-  // Pesanan, Pengembalian & Pengiriman Massal dimuat on-demand saat Anda klik Refresh / buka cabang.
+  const STORAGE_APP_MODE_KEY = 'CODESHOP_APP_MODE_V1';
+  function getSavedAppMode() {
+    try {
+      const v = localStorage.getItem(STORAGE_APP_MODE_KEY);
+      if (v === 'LITE' || v === 'NORMAL') return v;
+    } catch (_) {}
+    return 'NORMAL';
+  }
+  function saveAppModePreference(mode) {
+    const norm = mode === 'LITE' ? 'LITE' : 'NORMAL';
+    try { localStorage.setItem(STORAGE_APP_MODE_KEY, norm); } catch (_) {}
+  }
+
+  // Startup Hemat RAM: hormati mode terakhir (Codeshop Lite vs Codeshop Desk)
   applyDashboardVisibility();
   const initialStartupTab = isFeatureVisible('CHAT') ? 'CHAT' : getFirstVisibleTab();
-  selectStore('ALL', initialStartupTab);
+  if (getSavedAppMode() === 'LITE') {
+    window.__csStartupBootLite = true;
+    selectedStore = 'ALL';
+    activeTab = initialStartupTab;
+    renderSidebar();
+    updateLayoutState();
+    setTimeout(() => {
+      if (window.LiteModeEngine) {
+        window.LiteModeEngine.enterLiteMode({ fromStartup: true });
+      } else {
+        selectStore('ALL', initialStartupTab);
+      }
+    }, 50);
+  } else {
+    selectStore('ALL', initialStartupTab);
+  }
   updateRamButton();
   setInterval(pollAllWebviews, 4500);
 
@@ -20138,7 +20236,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.8', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.9', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -21837,7 +21935,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.8)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.9)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -23456,6 +23554,24 @@
       marketingMode: (() => {
         try { return localStorage.getItem('CODESHOP_LITE_MARKETING_MODE_V1') === '1'; } catch { return false; }
       })(),
+      collapsedGroups: new Set(),
+      hiddenFeatures: (() => {
+        try {
+          const arr = JSON.parse(localStorage.getItem('CODESHOP_LITE_HIDDEN_FEATS_V1') || '[]');
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch { return new Set(); }
+      })(),
+      productMetaCache: (() => {
+        const m = new Map();
+        try {
+          const raw = JSON.parse(localStorage.getItem('CODESHOP_LITE_PROD_META_V1') || '{}');
+          if (raw && typeof raw === 'object') {
+            Object.entries(raw).forEach(([k, v]) => { if (v && v.img) m.set(k, v); });
+          }
+        } catch (_) {}
+        return m;
+      })(),
+      productMetaInFlight: new Set(),
       accounts: [],
       conversations: [],
       orders: [],
@@ -23532,7 +23648,36 @@
       if (/^https?:\/\//i.test(s)) return s;
       if (s.startsWith('//')) return 'https:' + s;
       if (s.startsWith('data:')) return s;
-      return `https://cf.shopee.co.id/file/${s.replace(/^\/+/, '')}`;
+      return `https://down-id.img.susercontent.com/file/${s.replace(/^\/+/, '')}`;
+    }
+
+    function onProdImgError(imgEl) {
+      if (!imgEl) return;
+      const src = String(imgEl.getAttribute('src') || '');
+      const tried = Number(imgEl.dataset.retry || 0);
+      if (tried === 0 && src.includes('down-id.img.susercontent.com/file/')) {
+        imgEl.dataset.retry = '1';
+        imgEl.src = src.replace('down-id.img.susercontent.com/file/', 'cf.shopee.co.id/file/');
+        return;
+      }
+      if (tried <= 1 && src.includes('cf.shopee.co.id/file/')) {
+        imgEl.dataset.retry = '2';
+        imgEl.src = src.replace('cf.shopee.co.id/file/', 'down-id.img.susercontent.com/file/');
+        return;
+      }
+      const ph = document.createElement('div');
+      ph.className = 'lm-prod-thumb-ph';
+      ph.textContent = '🛍️';
+      imgEl.replaceWith(ph);
+    }
+
+    function saveProductMetaCache() {
+      try {
+        const entries = Array.from(state.productMetaCache.entries()).slice(-300);
+        const obj = {};
+        entries.forEach(([k, v]) => { obj[k] = v; });
+        localStorage.setItem('CODESHOP_LITE_PROD_META_V1', JSON.stringify(obj));
+      } catch (_) {}
     }
 
     function resolveShopeeVideoUrl(raw) {
@@ -24477,10 +24622,14 @@
         if (type === 'notification') role = 'SYSTEM';
         const c = m.content || {};
         const shopId = c.shop_id || c.shopid || auth.shopId || '';
-        const prodId = c.product_id || c.item_id || c.itemid || '';
-        const prodImg = resolveShopeeImgUrl(c.image || c.image_url || c.thumb_url || c.product_image || (Array.isArray(c.images) ? c.images[0] : ''));
+        const prodId = String(c.product_id || c.item_id || c.itemid || c.product_info?.id || c.item?.itemid || '');
+        const rawProdImg = c.image || c.image_url || c.thumb_url || c.product_image || c.product_img || c.item_image || c.cover || c.cover_url || c.pic_url || c.product_info?.image || c.product_info?.images?.[0] || c.snapshot?.image || (Array.isArray(c.images) ? c.images[0] : '');
+        const cachedMeta = prodId ? state.productMetaCache.get(`${acc.code}::${prodId}`) : null;
+        const prodImg = resolveShopeeImgUrl(rawProdImg || cachedMeta?.img || '');
         const prodUrl = c.url || c.product_url || (shopId && prodId ? `https://shopee.co.id/product/${shopId}/${prodId}` : (prodId ? `https://seller.shopee.co.id/portal/product/${prodId}` : ''));
         const sellerEditUrl = prodId ? `https://seller.shopee.co.id/portal/product/${prodId}` : '';
+        const resolvedProdName = c.product_name || c.name || c.title || cachedMeta?.name || '';
+        const resolvedProdPrice = c.price_str || (c.price ? formatShopeePriceSmart(c.price) : (c.price_min ? formatShopeePriceSmart(c.price_min) : (cachedMeta?.price || '')));
 
         const imgRaw = c.url || c.image_url || c.origin_url || c.thumb_url || c.image || c.file_id || (Array.isArray(c.images) ? c.images[0] : '');
         const resolvedImg = (type === 'image' || type === 'image_with_text') ? resolveShopeeImgUrl(imgRaw) : '';
@@ -24506,7 +24655,8 @@
             prodImg,
             prodUrl,
             sellerEditUrl,
-            prodPrice: c.price_str || (c.price ? formatShopeePriceSmart(c.price) : (c.price_min ? formatShopeePriceSmart(c.price_min) : ''))
+            product_name: resolvedProdName || c.product_name || '',
+            prodPrice: resolvedProdPrice
           }),
           text: c.text || c.markdown || '',
           timeMs: tsMs || 0
@@ -25140,7 +25290,7 @@
       const title = document.getElementById('lmCtxPanelTitle');
       if (!panel || !btn || !body) return;
 
-      const isChatSelected = Boolean(state.tab === 'CHAT' && state.selectedKey);
+      const isChatSelected = Boolean(state.tab === 'CHAT' && state.selectedKey && isLiteFeatureVisible('BUYER_ORDERS'));
       btn.classList.toggle('show', isChatSelected);
       btn.classList.toggle('active', isChatSelected && state.buyerOrdersOpen);
       panel.classList.toggle('open', isChatSelected && state.buyerOrdersOpen);
@@ -26183,17 +26333,32 @@
             });
           }
 
-          if (j.product_name || j.title || j.product_id) {
-            const pid = j.product_id || j.id || '';
+          if (j.product_name || j.title || j.product_id || j.product?.product_id || j.product?.id) {
+            const pObj = j.product || j;
+            const pid = String(pObj.product_id || pObj.id || j.product_id || j.id || '');
+            const pickImg = (o) => {
+              if (!o) return '';
+              const direct = o.product_img || o.img_url || o.image_url || o.cover_url || o.thumb_url || o.pic_url || o.product_pic || o.sku_image || o.item_img || (typeof o.image === 'string' ? o.image : '');
+              if (direct) return direct;
+              if (o.image?.url_list?.[0]) return o.image.url_list[0];
+              if (o.image?.thumb_url_list?.[0]) return o.image.thumb_url_list[0];
+              if (o.cover?.url_list?.[0]) return o.cover.url_list[0];
+              if (Array.isArray(o.images) && o.images[0]) return typeof o.images[0] === 'string' ? o.images[0] : (o.images[0].thumb_url_list?.[0] || o.images[0].url_list?.[0] || o.images[0].url || '');
+              if (Array.isArray(o.main_images) && o.main_images[0]) return o.main_images[0].thumb_url_list?.[0] || o.main_images[0].url_list?.[0] || o.main_images[0].url || '';
+              return '';
+            };
+            const pImg = pickImg(pObj) || pickImg(j);
+            const pTitle = pObj.product_name || pObj.title || pObj.name || j.product_name || j.title || `Produk #${pid}`;
+            const pPrice = pObj.format_price || pObj.sale_price || pObj.price_str || pObj.price || j.price || j.sale_price || j.format_price || '';
             return Object.assign({}, empty, {
               product: {
-                title: j.product_name || j.title || `Produk #${pid}`,
-                price: j.price || j.sale_price || j.format_price || '',
-                img: j.product_img || j.img_url || j.image_url || j.image || j.cover_url || '',
-                url: j.url || j.product_url || (pid ? `https://shop-id.tokopedia.com/pdp/${pid}` : ''),
+                title: pTitle,
+                price: typeof pPrice === 'object' ? (pPrice.format_price || pPrice.sale_price || pPrice.price || '') : pPrice,
+                img: pImg,
+                url: pObj.url || pObj.product_url || j.url || j.product_url || (pid ? `https://shop-id.tokopedia.com/pdp/${pid}` : ''),
                 id: pid
               },
-              cardText: `🛍️ ${j.product_name || j.title || pid}`
+              cardText: `🛍️ ${pTitle || pid}`
             });
           }
 
@@ -27133,7 +27298,7 @@
       disconnectAllRealtimeSockets();
     }
 
-    // === v3.1.8: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
+    // === v3.1.9: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
     function applyLiteSidebarUiState() {
       const sb = document.getElementById('lmSidebar');
       const expBtn = document.getElementById('lmExpandSbHeaderBtn');
@@ -27157,13 +27322,161 @@
       if (state.tmOpen) renderLiteTaskManager();
     }
 
+    const LITE_DASHBOARD_FEATURES = [
+      { id: 'CHAT',         group: 'ops',   label: 'Chat',                  desc: 'Inbox chat pembeli realtime semua lapak' },
+      { id: 'ORDER',        group: 'ops',   label: 'Pesanan',               desc: 'Daftar & rincian pesanan semua lapak' },
+      { id: 'RETURN',       group: 'ops',   label: 'Retur / Batal',         desc: 'Pengembalian barang/dana & pembatalan' },
+      { id: 'PRODUCT',      group: 'mkt',   label: 'Kelola Produk',         desc: 'Mass product updater Shopee & Tokped/TikTok' },
+      { id: 'PERF',         group: 'mkt',   label: 'Performa Toko',         desc: '5 Ways Data Collector lintas lapak' },
+      { id: 'HEALTH',       group: 'mkt',   label: 'Kesehatan Toko',        desc: 'Skor Kesehatan Toko pembobotan x/10' },
+      { id: 'ADS',          group: 'mkt',   label: 'Iklan',                 desc: 'Overview Iklan & Saldo semua lapak' },
+      { id: 'TASK_MANAGER', group: 'tools', label: 'Task Manager',          desc: 'Pantau status API & sync per lapak di sidebar' },
+      { id: 'STOCK',        group: 'tools', label: 'Stock Accurate',        desc: 'Tombol pop-up cek stok Accurate lokal' },
+      { id: 'BUYER_ORDERS', group: 'tools', label: 'Panel Pesanan Pembeli', desc: 'Panel kanan daftar pesanan pembeli di ruang chat' }
+    ];
+
+    function isLiteFeatureVisible(featId) {
+      return !state.hiddenFeatures.has(featId);
+    }
+
+    function saveLiteHiddenFeatures() {
+      try {
+        localStorage.setItem('CODESHOP_LITE_HIDDEN_FEATS_V1', JSON.stringify(Array.from(state.hiddenFeatures)));
+      } catch (_) {}
+    }
+
+    function getFirstVisibleLiteTab(forMarketing = Boolean(state.marketingMode)) {
+      const pool = forMarketing ? ['PRODUCT', 'PERF', 'HEALTH', 'ADS'] : ['CHAT', 'ORDER', 'RETURN'];
+      const found = pool.find((t) => isLiteFeatureVisible(t));
+      if (found) return found;
+      const anyFound = ['CHAT', 'ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'ADS'].find((t) => isLiteFeatureVisible(t));
+      return anyFound || (forMarketing ? 'PRODUCT' : 'CHAT');
+    }
+
+    function toggleChatGroupCollapse(gk) {
+      if (!gk) return;
+      if (state.collapsedGroups.has(gk)) state.collapsedGroups.delete(gk);
+      else state.collapsedGroups.add(gk);
+      renderList(true);
+    }
+
+    function applyLiteDashboardVisibility() {
+      const mkt = Boolean(state.marketingMode);
+
+      const setTabDisplay = (domId, visible, isMktBtn = false) => {
+        const el = document.getElementById(domId);
+        if (!el) return;
+        if (isMktBtn) {
+          el.classList.toggle('show', visible);
+          el.style.display = visible ? 'inline-flex' : 'none';
+        } else {
+          el.style.display = visible ? '' : 'none';
+        }
+      };
+
+      // Mode Marketing aktif -> Chat, Pesanan, Retur/Batal disembunyikan
+      setTabDisplay('lmTabChatBtn', !mkt && isLiteFeatureVisible('CHAT'), false);
+      setTabDisplay('lmTabOrderBtn', !mkt && isLiteFeatureVisible('ORDER'), false);
+      setTabDisplay('lmTabReturnBtn', !mkt && isLiteFeatureVisible('RETURN'), false);
+
+      setTabDisplay('lmTabProductBtn', mkt && isLiteFeatureVisible('PRODUCT'), true);
+      setTabDisplay('lmTabPerfBtn', mkt && isLiteFeatureVisible('PERF'), true);
+      setTabDisplay('lmTabHealthBtn', mkt && isLiteFeatureVisible('HEALTH'), true);
+      setTabDisplay('lmTabAdsBtn', mkt && isLiteFeatureVisible('ADS'), true);
+
+      document.getElementById('lmMarketingPill')?.classList.toggle('show', mkt);
+
+      const showTm = isLiteFeatureVisible('TASK_MANAGER');
+      const tmBtn = document.getElementById('lmBtnTaskManager');
+      const tmMini = document.getElementById('lmBtnTaskManagerMini');
+      if (tmBtn) tmBtn.style.display = showTm ? '' : 'none';
+      if (tmMini) tmMini.style.display = showTm ? '' : 'none';
+      if (!showTm && state.tmOpen) {
+        state.tmOpen = false;
+        document.getElementById('lmTaskManagerCol')?.classList.remove('open');
+      }
+
+      const showStock = isLiteFeatureVisible('STOCK');
+      const stBtn = document.getElementById('lmBtnStockLocal');
+      const stMini = document.getElementById('lmBtnStockMini');
+      if (stBtn) stBtn.style.display = showStock ? '' : 'none';
+      if (stMini) stMini.style.display = showStock ? '' : 'none';
+
+      if (!isLiteFeatureVisible('BUYER_ORDERS')) {
+        document.getElementById('lmBuyerOrdersPanel')?.classList.remove('open');
+        document.getElementById('lmToggleBuyerOrdersBtn')?.classList.remove('show');
+      } else if (state.active && state.tab === 'CHAT' && state.selectedKey) {
+        renderBuyerOrdersPanel();
+      }
+    }
+
     function applyMarketingModeUi() {
-      const on = Boolean(state.marketingMode);
-      document.getElementById('lmTabProductBtn')?.classList.toggle('show', on);
-      document.getElementById('lmTabPerfBtn')?.classList.toggle('show', on);
-      document.getElementById('lmTabHealthBtn')?.classList.toggle('show', on);
-      document.getElementById('lmTabAdsBtn')?.classList.toggle('show', on);
-      document.getElementById('lmMarketingPill')?.classList.toggle('show', on);
+      applyLiteDashboardVisibility();
+    }
+
+    function openLiteEditDashboardModal() {
+      const renderItems = (group) => LITE_DASHBOARD_FEATURES
+        .filter((f) => f.group === group)
+        .map((f) => {
+          const checked = isLiteFeatureVisible(f.id);
+          return `<label class="ed-item ${checked ? '' : 'hidden-feat'}">
+            <div class="ed-item-left">
+              <span class="ed-item-name">${esc(f.label)}</span>
+              <span class="ed-item-desc">${esc(f.desc)}</span>
+            </div>
+            <input type="checkbox" data-lite-feat="${esc(f.id)}" ${checked ? 'checked' : ''} onchange="this.closest('.ed-item').classList.toggle('hidden-feat', !this.checked)">
+          </label>`;
+        }).join('');
+      const opsEl = document.getElementById('lmEdOpsList');
+      const mktEl = document.getElementById('lmEdMktList');
+      const tlsEl = document.getElementById('lmEdToolsList');
+      if (opsEl) opsEl.innerHTML = renderItems('ops');
+      if (mktEl) mktEl.innerHTML = renderItems('mkt');
+      if (tlsEl) tlsEl.innerHTML = renderItems('tools');
+      document.getElementById('lmEditDashModalBackdrop')?.classList.add('show');
+    }
+
+    function closeLiteEditDashboardModal() {
+      document.getElementById('lmEditDashModalBackdrop')?.classList.remove('show');
+    }
+
+    function saveLiteEditDashboardModal() {
+      const boxes = Array.from(document.querySelectorAll('#lmEditDashModalBackdrop input[type="checkbox"][data-lite-feat]'));
+      const nextHidden = new Set();
+      let opsVisible = 0;
+      let mktVisible = 0;
+      boxes.forEach((cb) => {
+        const id = cb.dataset.liteFeat;
+        if (!cb.checked) nextHidden.add(id);
+        else {
+          if (['CHAT', 'ORDER', 'RETURN'].includes(id)) opsVisible++;
+          if (['PRODUCT', 'PERF', 'HEALTH', 'ADS'].includes(id)) mktVisible++;
+        }
+      });
+      if (!state.marketingMode && opsVisible === 0) {
+        showToast('Minimal 1 menu operasional (Chat/Pesanan/Retur) harus tetap aktif.');
+        return;
+      }
+      if (state.marketingMode && mktVisible === 0) {
+        showToast('Minimal 1 menu Marketing harus tetap aktif saat di Mode Marketing.');
+        return;
+      }
+      state.hiddenFeatures = nextHidden;
+      saveLiteHiddenFeatures();
+      applyLiteDashboardVisibility();
+      if (!isLiteFeatureVisible(state.tab)) {
+        switchMainTab(getFirstVisibleLiteTab(Boolean(state.marketingMode)));
+      }
+      closeLiteEditDashboardModal();
+      showToast('Pengaturan Dashboard Codeshop Lite berhasil disimpan!');
+    }
+
+    function restoreLiteDashboardDefault() {
+      state.hiddenFeatures.clear();
+      saveLiteHiddenFeatures();
+      applyLiteDashboardVisibility();
+      closeLiteEditDashboardModal();
+      showToast('Dashboard Codeshop Lite dikembalikan ke default (semua fitur tampil).');
     }
 
     function toggleMarketingMode(forceVal = null) {
@@ -27171,10 +27484,13 @@
       try { localStorage.setItem('CODESHOP_LITE_MARKETING_MODE_V1', state.marketingMode ? '1' : '0'); } catch (_) {}
       applyMarketingModeUi();
       if (state.marketingMode) {
-        showToast('📣 Mode Marketing AKTIF — Menu Kelola Produk, Performa Toko, Kesehatan Toko & Iklan kini tersedia.');
+        if (!['PRODUCT', 'PERF', 'HEALTH', 'ADS'].includes(state.tab) || !isLiteFeatureVisible(state.tab)) {
+          switchMainTab(getFirstVisibleLiteTab(true));
+        }
+        showToast('📣 Mode Marketing AKTIF — Chat, Pesanan & Retur/Batal disembunyikan.');
       } else {
-        if (state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'ADS') {
-          switchMainTab('CHAT');
+        if (!['CHAT', 'ORDER', 'RETURN'].includes(state.tab) || !isLiteFeatureVisible(state.tab)) {
+          switchMainTab(getFirstVisibleLiteTab(false));
         }
         showToast('⚡ Kembali ke Mode Lite Basic (Chat, Pesanan, Retur/Batal).');
       }
@@ -27872,7 +28188,8 @@
         }
       }
 
-      const sig = state.tab + '|' + state.sortMode + '|' + state.selectedKey + '|' + items.map((x) =>
+      const colSig = Array.from(state.collapsedGroups).sort().join(',');
+      const sig = state.tab + '|' + state.sortMode + '|' + state.selectedKey + '|' + colSig + '|' + items.map((x) =>
         state.tab === 'CHAT'
           ? `${x.key}:${x.unreadCount}:${x.lastTimeMs}:${x.buyerName}:${x.buyerAvatar}:${x.preview}`
           : (state.tab === 'ORDER' ? `${x.key}:${x.status}:${x.totalPrice}` : `${x.key}:${x.status}:${x.refundAmount}:${x.dueDateMs}`)
@@ -27905,23 +28222,29 @@
           const sel = state.selectedKey === c.key;
           const unr = c.unreadCount > 0;
           const stColor = getStoreColor(c.storeCode);
+          let activeGk = unr ? 'U' : 'R';
 
           if (state.sortMode === 'STORE') {
             const gk = `${unr ? 'U' : 'R'}::${c.storeCode}`;
+            activeGk = gk;
             if (gk !== lastGk) {
               lastGk = gk;
               const gCnt = grpCounts.get(gk) || 0;
-              htmlParts.push(`<div class="lm-group-hdr ${unr ? 'unread-grp' : ''}" style="border-left-color:${unr ? 'var(--brand)' : stColor};"><span class="lm-grp-left">${unr ? '<span>🔴 BELUM DIBACA •</span>' : ''}<img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${esc(getStoreDisplayCode(c.storeCode))}</span></span><span class="lm-grp-cnt">${gCnt}</span></div>`);
+              const isCol = state.collapsedGroups.has(gk);
+              htmlParts.push(`<div class="lm-group-hdr ${unr ? 'unread-grp' : ''}" style="border-left-color:${unr ? 'var(--brand)' : stColor};" onclick="LiteModeEngine.toggleChatGroupCollapse('${esc(gk)}')" title="Klik untuk lipat/buka grup"><span class="lm-grp-left"><span class="lm-grp-chev">${isCol ? '▸' : '▾'}</span>${unr ? '<span>🔴 BELUM DIBACA •</span>' : ''}<img class="uc-plat-icon" style="margin:0; width:13px; height:13px;" src="${getPlatformLogo(c.storeCode)}" alt=""><span>${esc(getStoreDisplayCode(c.storeCode))}</span></span><span class="lm-grp-cnt">${gCnt}</span></div>`);
             }
-          } else if (totalUnr > 0 && totalRead > 0) {
-            if (lastGk === '' && unr) {
+          } else {
+            if (lastGk === '' && unr && totalUnr > 0) {
               lastGk = 'U';
-              htmlParts.push(`<div class="lm-group-hdr unread-grp"><span class="lm-grp-left"><span>🔴 BELUM DIBACA (PRIORITAS)</span></span><span class="lm-grp-cnt">${totalUnr}</span></div>`);
-            } else if (!unr && !shownReadDiv) {
+              const isCol = state.collapsedGroups.has('U');
+              htmlParts.push(`<div class="lm-group-hdr unread-grp" onclick="LiteModeEngine.toggleChatGroupCollapse('U')" title="Klik untuk lipat/buka Belum Dibaca"><span class="lm-grp-left"><span class="lm-grp-chev">${isCol ? '▸' : '▾'}</span><span>🔴 BELUM DIBACA (PRIORITAS)</span></span><span class="lm-grp-cnt">${totalUnr}</span></div>`);
+            } else if (!unr && !shownReadDiv && totalRead > 0) {
               shownReadDiv = true;
-              htmlParts.push(`<div class="lm-group-hdr read-div"><span class="lm-grp-left"><span>✓ SUDAH DIBACA</span></span><span class="lm-grp-cnt">${totalRead}</span></div>`);
+              const isCol = state.collapsedGroups.has('R');
+              htmlParts.push(`<div class="lm-group-hdr read-div" onclick="LiteModeEngine.toggleChatGroupCollapse('R')" title="Klik untuk lipat/buka Sudah Dibaca"><span class="lm-grp-left"><span class="lm-grp-chev">${isCol ? '▸' : '▾'}</span><span>✓ SUDAH DIBACA</span></span><span class="lm-grp-cnt">${totalRead}</span></div>`);
             }
           }
+          if (state.collapsedGroups.has(activeGk)) return;
 
           htmlParts.push(`<div class="lm-chat-row ${unr ? 'unread' : ''} ${sel ? 'selected' : ''}" onclick="LiteModeEngine.selectItem('${esc(c.key)}')">${renderAvatarHtml(c.buyerName, c.buyerAvatar, c.storeCode, false)}<div class="lm-chat-body"><div class="lm-chat-r1"><div class="lm-chat-namewrap"><img class="uc-plat-icon" src="${getPlatformLogo(c.storeCode)}" alt=""><span class="lm-tag store" style="background:${stColor};">${esc(getStoreDisplayCode(c.storeCode))}</span>${c.pinned ? '<span class="lm-tag pinned">PIN</span>' : ''}<span class="lm-chat-name">${esc(c.buyerName)}</span></div><span class="lm-chat-time">${esc(formatShortTime(c.lastTimeMs))}</span></div><div class="lm-chat-r2"><span class="lm-chat-preview">${esc(c.preview || '-')}</span>${unr ? `<span class="lm-tag unread">${c.unreadCount}</span>` : ''}</div></div></div>`);
         });
@@ -28069,8 +28392,8 @@
             const purl = c.prodUrl || '';
             const editUrl = c.sellerEditUrl || '';
             const thumbHtml = pimg
-              ? `<img class="lm-prod-thumb" src="${esc(pimg)}" alt="" onclick="event.stopPropagation(); openImgZoomLightbox(this.src)" onerror="this.style.display='none'">`
-              : `<div class="lm-prod-thumb-ph">🛍️</div>`;
+              ? `<img class="lm-prod-thumb" src="${esc(pimg)}" alt="${esc(pname)}" onclick="event.stopPropagation(); openImgZoomLightbox(this.src)" onerror="LiteModeEngine.onProdImgError(this)">`
+              : `<div class="lm-prod-thumb-ph" title="Memuat gambar produk...">🛍️</div>`;
             const linkBtns = [
               purl ? `<a class="lm-prod-link" href="#" onclick="event.preventDefault(); LiteModeEngine.openExternalUrl('${esc(purl)}')">🔗 Buka Produk ↗</a>` : '',
               editUrl ? `<a class="lm-prod-link" href="#" onclick="event.preventDefault(); LiteModeEngine.openExternalUrl('${esc(editUrl)}')">✏️ Seller Centre</a>` : '',
@@ -28327,6 +28650,144 @@
       }
     }
 
+
+    // === v3.1.9: ENRICH GAMBAR & HARGA KARTU PRODUK DI CHATROOM (SHOPEE & TOKOPEDIA/TIKTOK) ===
+    async function enrichRoomProductCards(acc, msgs, roomKey) {
+      if (!acc || !Array.isArray(msgs) || !msgs.length) return;
+      const missing = [];
+      const seen = new Set();
+      msgs.forEach((m) => {
+        if (m.type !== 'product') return;
+        const c = m.content || {};
+        const pid = String(c.prodId || c.product_id || c.item_id || '').trim();
+        if (!pid) return;
+        const cacheKey = `${acc.code}::${pid}`;
+        const cached = state.productMetaCache.get(cacheKey);
+        if (cached) {
+          if (!c.prodImg && cached.img) c.prodImg = cached.img;
+          if (!c.prodPrice && cached.price) c.prodPrice = cached.price;
+          if ((!c.product_name || /^Produk #/.test(c.product_name)) && cached.name) c.product_name = cached.name;
+          return;
+        }
+        if (!c.prodImg && !seen.has(pid) && !state.productMetaInFlight.has(cacheKey)) {
+          seen.add(pid);
+          missing.push({ pid, shopId: String(c.shopId || c.shop_id || acc.shopeeAuth?.shopId || ''), cacheKey });
+        }
+      });
+
+      if (!missing.length) return;
+      let updatedAny = false;
+
+      for (const item of missing.slice(0, 6)) {
+        state.productMetaInFlight.add(item.cacheKey);
+        try {
+          let meta = null;
+          if (acc.platform === 'SHOPEE') {
+            const auth = await ensureShopeeAuth(acc, false);
+            const hdrs = buildShopeeChatHeaders(auth);
+            const q = buildShopeeChatQuery(auth);
+            // 1. Shopee Webchat Product Info API
+            try {
+              const u1 = `${SHOPEE_BASE}/webchat/api/v1.2/products/${encodeURIComponent(item.pid)}?shop_id=${encodeURIComponent(item.shopId || auth.shopId || '')}&${q}`;
+              const r1 = await liteFetch(acc.partition, u1, { method: 'GET', headers: hdrs, timeout: 6500 });
+              const j1 = r1.ok ? r1.json() : null;
+              const p1 = j1?.product || j1?.data || j1;
+              const imgRaw = p1?.image || p1?.images?.[0] || p1?.thumb_url || p1?.cover || p1?.image_url || '';
+              if (imgRaw) {
+                meta = {
+                  img: resolveShopeeImgUrl(imgRaw),
+                  name: p1?.name || p1?.product_name || p1?.title || '',
+                  price: p1?.price_str || (p1?.price ? formatShopeePriceSmart(p1.price) : (p1?.price_min ? formatShopeePriceSmart(p1.price_min) : ''))
+                };
+              }
+            } catch (_) {}
+
+            // 2. Fallback: Seller Centre Product Info API v3
+            if (!meta || !meta.img) {
+              try {
+                const cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+                const spcCds = cookies.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+                const h2 = { Accept: 'application/json', Referer: `${SHOPEE_BASE}/portal/product/${item.pid}` };
+                if (cookies.csrftoken) h2['x-csrftoken'] = cookies.csrftoken;
+                const u2 = `${SHOPEE_BASE}/api/v3/product/get_product_info?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2&product_id=${encodeURIComponent(item.pid)}&is_draft=false`;
+                const r2 = await liteFetch(acc.partition, u2, { method: 'GET', headers: h2, timeout: 7000 });
+                const j2 = r2.ok ? r2.json() : null;
+                const p2 = j2?.data?.product_info || j2?.data || null;
+                const imgRaw = p2?.images?.[0] || p2?.image || p2?.cover_image || '';
+                if (imgRaw) {
+                  const pMin = p2?.price_info?.min_price || p2?.model_list?.[0]?.price || p2?.price || '';
+                  meta = {
+                    img: resolveShopeeImgUrl(imgRaw),
+                    name: p2?.name || '',
+                    price: pMin ? formatShopeePriceSmart(pMin) : ''
+                  };
+                }
+              } catch (_) {}
+            }
+
+            // 3. Fallback: Shopee Public Mini Item API
+            if ((!meta || !meta.img) && item.shopId) {
+              try {
+                const u3 = `https://shopee.co.id/api/v4/item/get_mini?itemid=${encodeURIComponent(item.pid)}&shopid=${encodeURIComponent(item.shopId)}`;
+                const r3 = await liteFetch(acc.partition, u3, { method: 'GET', headers: { Accept: 'application/json' }, timeout: 6000 });
+                const j3 = r3.ok ? r3.json() : null;
+                const p3 = j3?.data || null;
+                const imgRaw = p3?.image || p3?.images?.[0] || '';
+                if (imgRaw) {
+                  meta = {
+                    img: resolveShopeeImgUrl(imgRaw),
+                    name: p3?.name || '',
+                    price: p3?.price ? formatShopeePriceSmart(p3.price) : ''
+                  };
+                }
+              } catch (_) {}
+            }
+          } else {
+            // TOKOPEDIA / TIKTOK SHOP PRODUCT INFO
+            try {
+              const auth = await ensureTikTokAuth(acc, false);
+              const u1 = `${TIKTOK_BASE}/api/v1/product/get?product_id=${encodeURIComponent(item.pid)}&oec_seller_id=${encodeURIComponent(auth.sellerId || '')}&locale=id-ID&aid=4068&shop_region=ID`;
+              const r1 = await liteFetch(acc.partition, u1, { method: 'GET', headers: buildTikTokRestHeaders(), timeout: 7000 });
+              const j1 = r1.ok ? r1.json() : null;
+              const p1 = j1?.data?.product || j1?.data || null;
+              const imgRaw = p1?.main_images?.[0]?.thumb_url_list?.[0] || p1?.main_images?.[0]?.url_list?.[0] || p1?.images?.[0]?.thumb_url_list?.[0] || p1?.images?.[0]?.url_list?.[0] || p1?.cover?.url_list?.[0] || '';
+              if (imgRaw) {
+                const rawP = p1?.skus?.[0]?.price?.sale_price || p1?.skus?.[0]?.price?.original_price || p1?.price?.min_price || '';
+                meta = {
+                  img: imgRaw,
+                  name: p1?.title || p1?.product_name || '',
+                  price: rawP ? (`Rp${Number(rawP).toLocaleString('id-ID')}`) : ''
+                };
+              }
+            } catch (_) {}
+          }
+
+          if (meta && meta.img) {
+            state.productMetaCache.set(item.cacheKey, meta);
+            msgs.forEach((m) => {
+              if (m.type === 'product' && String(m.content?.prodId || m.content?.product_id || '') === item.pid) {
+                if (!m.content.prodImg) m.content.prodImg = meta.img;
+                if (!m.content.prodPrice && meta.price) m.content.prodPrice = meta.price;
+                if ((!m.content.product_name || /^Produk #/.test(m.content.product_name)) && meta.name) m.content.product_name = meta.name;
+              }
+            });
+            updatedAny = true;
+          }
+        } catch (_) {
+        } finally {
+          state.productMetaInFlight.delete(item.cacheKey);
+        }
+      }
+
+      if (updatedAny) {
+        saveProductMetaCache();
+        if (state.active && state.tab === 'CHAT' && state.selectedKey === roomKey) {
+          state.lastRoomRenderSig = '';
+          renderRightDetail(true);
+        }
+      }
+    }
+
     async function selectItem(key) {
       state.selectedKey = key;
       state.lastRoomTopId = '';
@@ -28363,6 +28824,7 @@
           state.lastRoomTopId = msgs.length ? msgs[msgs.length - 1].id : '';
           state.roomLoading = false;
           renderRightDetail(false);
+          enrichRoomProductCards(acc, msgs, key).catch(() => {});
           setTimeout(() => document.getElementById('lmReplyBox')?.focus(), 40);
         }
       } catch (err) {
@@ -28392,6 +28854,7 @@
           state.roomMessages = fresh;
           state.lastRoomTopId = newTopId;
           renderRightDetail(true);
+          enrichRoomProductCards(acc, fresh, conv.key).catch(() => {});
           if (hadNewBuyer && soundEnabled) playBeep();
         }
       } catch (_) {
@@ -28757,9 +29220,15 @@
 
     function switchMainTab(tab) {
       const validTabs = ['CHAT', 'ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'ADS'];
-      state.tab = validTabs.includes(tab) ? tab : 'CHAT';
-      if ((state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'ADS') && !state.marketingMode) {
-        state.tab = 'CHAT';
+      state.tab = validTabs.includes(tab) ? tab : getFirstVisibleLiteTab();
+      const isMktTab = ['PRODUCT', 'PERF', 'HEALTH', 'ADS'].includes(state.tab);
+      if (isMktTab && !state.marketingMode) {
+        state.tab = getFirstVisibleLiteTab(false);
+      } else if (!isMktTab && state.marketingMode) {
+        state.tab = getFirstVisibleLiteTab(true);
+      }
+      if (!isLiteFeatureVisible(state.tab)) {
+        state.tab = getFirstVisibleLiteTab(Boolean(state.marketingMode));
       }
       const isCustomStage = state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'ADS';
 
@@ -28863,10 +29332,13 @@
     }
 
     // === MASUK MODE LITE (Ctrl + Shift + L) ===
-    async function enterLiteMode() {
+    async function enterLiteMode(opts = {}) {
       if (state.active || state.entering) return;
       state.entering = true;
-      showToast('⚡ Masuk Mode Lite Realtime: mengambil sesi login & menutup semua Webview...');
+      saveAppModePreference('LITE');
+      if (!opts?.fromStartup) {
+        showToast('⚡ Masuk Mode Lite Realtime: mengambil sesi login & menutup semua Webview...');
+      }
 
       state.normalSnapshot = {
         selectedStore,
@@ -28875,12 +29347,15 @@
       };
 
       state.accounts = discoverAccountsFromApp();
-      await harvestAuthFromActiveWebviews(state.accounts);
+      if (views.size > 0) {
+        await harvestAuthFromActiveWebviews(state.accounts);
+      }
 
       window.__csLiteModeActive = true;
       state.active = true;
       state.entering = false;
       stopAndDestroyAllWebviews();
+      applyAppZoom();
 
       const root = document.getElementById('lite-mode-root');
       if (root) root.classList.add('active');
@@ -28896,17 +29371,12 @@
       if (lSortSel) lSortSel.value = state.sortMode;
       loadQuickReplies();
       renderQuickReplyStrip();
-      document.getElementById('lmTabChatBtn')?.classList.add('active');
-      document.getElementById('lmTabOrderBtn')?.classList.remove('active');
-      document.getElementById('lmTabReturnBtn')?.classList.remove('active');
-      document.getElementById('lmTabProdShopeeBtn')?.classList.remove('active');
-      document.getElementById('lmTabProdTiktokBtn')?.classList.remove('active');
-      const bgEl = document.getElementById('lmBodyGrid');
-      if (bgEl) { bgEl.style.display = ''; bgEl.classList.remove('order-mode'); }
-      const tlBtn = document.getElementById('lmToggleListBtn');
-      if (tlBtn) tlBtn.style.display = '';
       if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
+      if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+      if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
+      if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
       applyMarketingModeUi();
+      switchMainTab(getFirstVisibleLiteTab(Boolean(state.marketingMode)));
       applyLiteSidebarUiState();
       document.getElementById('lmTaskManagerCol')?.classList.toggle('open', Boolean(state.tmOpen));
       document.getElementById('lmBtnTaskManager')?.classList.toggle('active', Boolean(state.tmOpen));
@@ -28944,12 +29414,13 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.8 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.9 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
     function exitLiteMode() {
       if (!state.active) return;
+      saveAppModePreference('NORMAL');
       stopAllRealtimeLoops();
       state.active = false;
       state.syncing = false;
@@ -29013,6 +29484,12 @@
       syncOrdersNow,
       openExternalUrl,
       onStickerImgError,
+      onProdImgError,
+      toggleChatGroupCollapse,
+      openLiteEditDashboardModal,
+      closeLiteEditDashboardModal,
+      saveLiteEditDashboardModal,
+      restoreLiteDashboardDefault,
       copyOrderSalesData,
       copySelectedOrderSalesData,
       copyOrderAddress,
@@ -29049,7 +29526,7 @@
 
 
   // ============================================================================
-  // v3.1.8: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
+  // v3.1.9: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
   // Shopee Seller Center (12 Lapak) + Tokopedia / TikTok Shop (14 Lapak)
   // Menggunakan Ephemeral 1KB Same-Origin Runner -> 100% HttpOnly Cookies + 0 Webview RAM
   // ============================================================================
@@ -32678,7 +33155,7 @@
   window.LiteProductUpdater = LiteProductUpdater;
 
   // ============================================================================
-  // v3.1.8: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
+  // v3.1.9: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
   //         TOKOPEDIA / TIKTOK SHOP 5 METRIK + GRAFIK) — PURE API 0 WEBVIEW RAM
   // ============================================================================
   const LiteAdsDashboard = (() => {
@@ -34158,7 +34635,7 @@
   window.LiteAdsDashboard = LiteAdsDashboard;
 
   // ============================================================================
-  // v3.1.8: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
+  // v3.1.9: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
   //         SHOPEE (10 METRIK) | TOKOPEDIA (9 METRIK) | TIKTOK SHOP (9 METRIK)
   //         PURE API (0 WEBVIEW RAM) + AUTO-DISCOVER ENDPOINT + COPY 5 WAYS
   // ============================================================================
@@ -35580,7 +36057,7 @@
   window.LitePerfDashboard = LitePerfDashboard;
 
   // ============================================================================
-  // v3.1.8: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
+  // v3.1.9: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
   //         SHOPEE (9 METRIK) | TOKOPEDIA & TIKTOK SHOP (12 METRIK)
   //         EPHEMERAL SCRAPER (0 WEBVIEW RAM) + CACHE LOKAL + COPY TSV / CSV
   // ============================================================================
