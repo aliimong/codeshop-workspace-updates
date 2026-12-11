@@ -1,9 +1,9 @@
 {
-  "version": "3.1.11",
+  "version": "3.1.12",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "3b687c64f8b022e3c659e5670b0ec5520d0b45919dc69ba809a2d60e2156dde5",
-  "notes": "v3.1.11 (Codeshop Lite Chat Pro + Fast Orders/Returns + Kelola Produk Inline Quick Edit): (1) Balasan cepat diringkas menjadi 1 tombol Template hemat tempat (klik muncul pilihan Ready, PPN, dll. + Kelola). (2) Fix kartu produk TikTok/Tokopedia (goods_card + toko_content + shop_im/product/get_detail) & gambar kartu produk Shopee (bypass anti-bot 90309999 via webchat products/list). (3) Panel kanan Chat kini memiliki 2 tab (Pesanan & Produk) lengkap dengan pencarian produk dan tombol Kirim 1-klik untuk kirim kartu produk Shopee maupun TikTok/Tokopedia. (4) Tombol Chat Pembeli langsung di sebelah nomor invoice untuk konfirmasi pesanan. (5) Percepatan drastis tarik Pesanan & Retur (Direct Pure API + cache instan 0ms + progressive render per lapak) plus thumbnail foto produk di sebelah kiri nomor invoice. (6) Kelola Produk: fix harga Shopee tampil 0 (parse price_detail & desimal akurat), log progres pencarian yang jelas, serta Quick Edit inline Harga & Stok Multigudang langsung di baris hasil pencarian.",
-  "releasedAt": "11 Des 2026 11:42 WIB",
+  "sha256": "f751932c31369d1a505abf05e53880b4acd32c6fe83a40b9e67a9365bbc9cac3",
+  "notes": "v3.1.12 (Marketing Mode Stability & Speed Patch): (1) Shared Zero-Webview Pure API Login Prober lintas Kelola Produk, Performa, Kesehatan Toko, dan Iklan \u2014 memperbaiki status login Iklan & Performa Shopee yang sebelumnya tidak konsisten (7/12 vs 10/12) sekaligus mempercepat cek sesi dari ~10 detik menjadi <1 detik. (2) Kelola Produk Tokopedia/TikTok: gunakan endpoint terverifikasi /api/v1/shop_im/shop/product/list_local_products + variasi dimensi otomatis (57x30 <-> 57 x 30) + harvest gudang dari SKU & filter dimensi fleksibel agar produk & stok selalu ditemukan; plus tombol Quick Edit inline tampil langsung pada produk 1 varian. (3) Performa Toko Shopee: dukung rentang tanggal custom (agregasi harian otomatis s/d 31 hari, tidak lagi ditolak), perbaiki endpoint Datacenter (trailing slash + broad discovery + viewport 1280x800). (4) Percepatan load Iklan Shopee, Performa Tokopedia (Direct Pure API 0 webview), dan Kesehatan Toko Shopee & Tokopedia (concurrency 5 + polling lebih responsif).",
+  "releasedAt": "11 Des 2026 13:42 WIB",
   "installerUrl": ""
 }
