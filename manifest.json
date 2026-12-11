@@ -1,9 +1,9 @@
 {
-  "version": "3.1.15",
+  "version": "3.1.16",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4e7cd1501451ae31fdc874c49c60fbed17c3440e9d923a205757559f2530714e",
-  "notes": "v3.1.15 (Fix SSO Accurate Online & Anti-Abort Fetch): Perbaiki sesi Sync Accurate yang mental ke pop-up login meski sudah login (OAuth redirect /oauth/authorize tidak lagi dianggap belum login) serta perbaiki error 'Failed to fetch' dengan menunggu redirect open.do selesai mendarat stabil di iris.accurate.id/accurate/?_dsi=... sebelum menembak API laporan & mengunduh Excel langsung dari iris-report.accurate.id (0 webview menetap di RAM).",
-  "releasedAt": "11 Des 2026 14:25 WIB",
+  "sha256": "418da9854762fd29f6e3b1e52e8daa4d0a03acfa16b5e515d5b8cbe433479c2b",
+  "notes": "v3.1.16 (Fix CORS [bg-execute-report] Accurate Online): Pindahkan seluruh eksekusi laporan, polling bg-proc-response.do, dan unduh Excel export-report.do di iris-report.accurate.id ke jalur Node.js HTTPS langsung (0% CORS block, auto-deteksi host report, auto-dekompresi & 0 webview menetap di RAM).",
+  "releasedAt": "11 Des 2026 14:40 WIB",
   "installerUrl": ""
 }
