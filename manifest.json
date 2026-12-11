@@ -1,9 +1,9 @@
 {
-  "version": "3.1.9",
+  "version": "3.1.10",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "cefd07a62e8359e206b9273d9f7bb75cfed0c6ac9c97369bd53335d168daca29",
-  "notes": "v3.1.9 (Revisi UX Codeshop Lite & Mode Marketing): (1) Mode terakhir (Codeshop Lite vs Codeshop Desk) otomatis tersimpan \u2014 saat aplikasi ditutup dan dibuka lagi langsung masuk ke mode terakhir tanpa membuka webview yang tidak perlu. (2) Saat Mode Marketing (Ctrl+Shift+M) aktif, tab Chat, Pesanan & Retur/Batal otomatis disembunyikan dan langsung masuk ke menu Marketing. (3) Kartu produk di ruang chat kini menampilkan gambar produk asli + harga (CDN susercontent + fallback + auto-enrichment API produk & cache lokal). (4) Header grup Belum Dibaca & Sudah Dibaca (termasuk per toko) kini bisa di-Expand / Contract baik di Codeshop Lite maupun Codeshop Desk. (5) Penambahan tombol Edit Dashboard khusus Codeshop Lite (pilih menu operasional, marketing, dan alat/panel + Restore Default). (6) Virtual Zoom lengkap di Codeshop Lite: Ctrl+Scroll, Ctrl+(+/-/0), tombol (- | 100% | +) di header kanan, serta HUD indikator zoom di atas layar Lite. (7) Ukuran font chatroom Mode Lite diperbesar agar lebih nyaman dibaca.",
-  "releasedAt": "11 Des 2026 08:30 WIB",
+  "sha256": "13ee03e103fb2fe359e7f6922b9147446ba402dc35f2434a16cfd224345a533d",
+  "notes": "v3.1.10 (Custom Skin Khusus Codeshop Lite \u2014 4 Opsi Geser via Ctrl + Klik Kanan): (1) Tekan Ctrl + Klik Kanan pada dropdown Codeshop Lite untuk memunculkan panel geser rahasia berisi 4 pilihan skin: Polos (Default), Puding Retro (krem hangat, terakota & kuning mentega), Kucing Gendut (kertas washi monokrom Bauhaus + ornamen kucing gemuk), dan Gulali Gemoy (pink pastel, ungu lilac, renda & bunga-bintang). (2) Font dan layout 100% tetap sama \u2014 hanya mengubah palet warna, background, dan ornamen halus non-mengganggu, serta berlaku eksklusif di Codeshop Lite (Codeshop Desk tetap polos). (3) Pilihan skin tersimpan otomatis di perangkat dan langsung aktif kembali saat aplikasi dibuka ulang.",
+  "releasedAt": "11 Des 2026 08:40 WIB",
   "installerUrl": ""
 }

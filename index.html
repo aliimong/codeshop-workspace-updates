@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.9</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3020,7 +3020,7 @@
     display: flex; flex-direction: column; gap: 7px; background: #f8fafc;
   }
 
-  /* FIT-CONTENT CHAT BUBBLES (No whitespace inflation! + v3.1.9 Readable Typography) */
+  /* FIT-CONTENT CHAT BUBBLES (No whitespace inflation! + v3.1.10 Readable Typography) */
   .lm-msg {
     width: fit-content;
     max-width: 76%;
@@ -3380,6 +3380,533 @@
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   #lmEditDashModalBackdrop.show { display: flex; }
+
+  /* === v3.1.10: SECRET SKIN SWITCHER (CTRL + KLIK KANAN DI DROPDOWN CODESHOP LITE) === */
+  .cs-skin-panel {
+    display: none;
+    margin-top: 4px;
+    padding: 9px 10px 8px;
+    border-top: 1px dashed #cbd5e1;
+    background: #f8fafc;
+    border-radius: 7px;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .cs-brand-dd.skin-unlocked .cs-skin-panel { display: flex; }
+  .cs-brand-dd.skin-unlocked .cs-brand-menu { min-width: 268px; }
+  .cs-skin-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11px; font-weight: 800; color: #334155;
+  }
+  .cs-skin-cur-pill {
+    font-size: 10.2px; font-weight: 800; padding: 1.5px 7px; border-radius: 99px;
+    background: #111827; color: #ffffff; white-space: nowrap;
+  }
+  .cs-skin-slider-wrap {
+    display: flex; align-items: center; padding: 2px 2px 0;
+  }
+  .cs-skin-slider {
+    width: 100%; margin: 0; cursor: pointer;
+    accent-color: #ee4d2d; height: 6px;
+  }
+  .cs-skin-stops {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+  }
+  .cs-skin-stop {
+    border: 1px solid #e2e8f0; background: #ffffff; color: #475569;
+    border-radius: 6px; padding: 4px 2px; font-size: 9.8px; font-weight: 700;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    text-align: center; transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .cs-skin-stop:hover { border-color: #94a3b8; color: #0f172a; }
+  .cs-skin-stop.active { border-color: #0f172a; background: #0f172a; color: #ffffff; }
+  .cs-skin-swatch {
+    width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(15,23,42,0.22);
+    display: inline-block; flex-shrink: 0;
+  }
+  .cs-skin-stop.active .cs-skin-swatch { border-color: #ffffff; }
+
+  /* ============================================================================
+     SKIN 1: PUDING RETRO (Warm Cream, Terracotta, Butter Yellow, Pastel Pink/Blue)
+     ONLY colors, backgrounds & ornaments — ZERO font or layout changes!
+     ============================================================================ */
+  #lite-mode-root.lm-skin-puding {
+    --bg: #FAF3E3;
+    --panel: #FFFDF7;
+    --border: #E8C5B3;
+    --border-soft: #F3DFD2;
+    --text: #4A251B;
+    --muted: #8E5F4D;
+    --brand: #C84B31;
+    background: #FAF3E3;
+    color: #4A251B;
+  }
+  #lite-mode-root.lm-skin-puding #lmSidebar {
+    background: linear-gradient(180deg, #FFFDF7 0%, #FAF1DF 100%);
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%2244%22%20viewBox=%220%200%20120%2044%22%20fill=%22none%22%3E%20%3Ccircle%20cx=%2220%22%20cy=%2224%22%20r=%228%22%20fill=%22%23C84B31%22%20fill-opacity=%220.12%22/%3E%20%3Ccircle%20cx=%2244%22%20cy=%2224%22%20r=%228%22%20fill=%22%23F7D174%22%20fill-opacity=%220.24%22/%3E%20%3Ccircle%20cx=%2268%22%20cy=%2224%22%20r=%228%22%20fill=%22%23F6A5B3%22%20fill-opacity=%220.22%22/%3E%20%3Ccircle%20cx=%2292%22%20cy=%2224%22%20r=%228%22%20fill=%22%23A9C6D9%22%20fill-opacity=%220.22%22/%3E%20%3C/svg%3E"), linear-gradient(180deg, #FFFDF7 0%, #FAF1DF 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center bottom 2px, 0 0;
+    border-right-color: #E4B9A5;
+  }
+  #lite-mode-root.lm-skin-puding .cs-brand-btn.lite { color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .cs-brand-btn:hover,
+  #lite-mode-root.lm-skin-puding .cs-brand-dd.open .cs-brand-btn { background: #FCE9E2; border-color: #E8B8A4; }
+  #lite-mode-root.lm-skin-puding .cs-brand-menu { background: #FFFDF7; border-color: #DFB09C; box-shadow: 0 12px 28px rgba(130, 50, 30, 0.16); }
+  #lite-mode-root.lm-skin-puding .cs-brand-opt:hover { background: #FDF0E4; }
+  #lite-mode-root.lm-skin-puding .cs-brand-opt.active { background: #FCE8E2; border-color: #E8B09E; }
+  #lite-mode-root.lm-skin-puding .cs-skin-panel { background: #FAF2E1; border-top-color: #DFB09C; }
+  #lite-mode-root.lm-skin-puding .cs-skin-slider { accent-color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .cs-skin-cur-pill { background: #C84B31; color: #FFFDF7; }
+
+  #lite-mode-root.lm-skin-puding .unified-btn { background: #FDF3DF; border-color: #E6C1AB; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .unified-btn:hover { background: #FCE8C7; border-color: #D89E82; }
+  #lite-mode-root.lm-skin-puding .unified-btn.active { background: #C84B31; color: #FFFDF7; border-color: #C84B31; box-shadow: 0 2px 0 rgba(169, 59, 36, 0.25); }
+  #lite-mode-root.lm-skin-puding .sb-plat-filter { background: #F4E6CE; }
+  #lite-mode-root.lm-skin-puding .sb-pf-btn { color: #8A5B49; }
+  #lite-mode-root.lm-skin-puding .sb-pf-btn.active { background: #FFFDF7; color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .store-item { color: #5C3326; }
+  #lite-mode-root.lm-skin-puding .store-item:hover { background: #FBEAD8; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .store-item.active { background: #C84B31; color: #FFFDF7; }
+  #lite-mode-root.lm-skin-puding .local-tool-btn { background: #EAF3F8; border-color: #B4CFE0; color: #2D5A74; }
+  #lite-mode-root.lm-skin-puding .local-tool-btn:hover { background: #DCEBF4; border-color: #93B8CF; }
+  #lite-mode-root.lm-skin-puding .local-tool-btn.tm-btn { background: #FFF3CC; border-color: #F2CC75; color: #874C16; }
+  #lite-mode-root.lm-skin-puding .local-tool-btn.tm-btn:hover { background: #FCE9AF; border-color: #E6B54C; }
+  #lite-mode-root.lm-skin-puding .local-tool-btn.tm-btn.active { background: #C84B31; border-color: #C84B31; color: #FFFDF7; }
+  #lite-mode-root.lm-skin-puding .lm-sb-min-btn { background: #FFFDF7; border-color: #E4B9A5; color: #8A4A35; }
+  #lite-mode-root.lm-skin-puding .lm-sb-min-btn:hover { background: #C84B31; border-color: #C84B31; color: #FFFDF7; }
+
+  #lite-mode-root.lm-skin-puding .lm-header {
+    background: #FFFDF7;
+    background-image: linear-gradient(90deg, #F6A5B3 0%, #F7D174 35%, #A9C6D9 70%, #C84B31 100%);
+    background-size: 100% 3px;
+    background-position: bottom left;
+    background-repeat: no-repeat;
+    border-bottom-color: #E8C0AC;
+    color: #4A251B;
+  }
+  #lite-mode-root.lm-skin-puding .lm-pill-tabs { background: #F6E5D4; border: 1px solid #EBCAB8; }
+  #lite-mode-root.lm-skin-puding .lm-tab-btn { color: #7C4B3B; }
+  #lite-mode-root.lm-skin-puding .lm-tab-btn:hover { background: rgba(255, 253, 247, 0.7); color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-tab-btn.active { background: #C84B31; color: #FFFDF7; box-shadow: 0 1px 3px rgba(168, 56, 32, 0.25); }
+  #lite-mode-root.lm-skin-puding .lm-tab-btn.active .lm-tab-pill { background: #F7D174; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .lm-tab-btn.mkt-tab.active { background: #C84B31; color: #FFFDF7; box-shadow: none; }
+  #lite-mode-root.lm-skin-puding .lm-header-btn { background: #FFFDF7; border-color: #E4B9A5; color: #5C3326; }
+  #lite-mode-root.lm-skin-puding .lm-header-btn:hover { background: #FCE9E2; border-color: #C84B31; color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-header-btn.primary { background: #C84B31; border-color: #C84B31; color: #FFFDF7; }
+  #lite-mode-root.lm-skin-puding .lm-header-btn.primary:hover { background: #A93B24; border-color: #A93B24; }
+  #lite-mode-root.lm-skin-puding .lm-ram-pill { background: #EAF3F8; border-color: #B4CFE0; color: #2D5A74; }
+  #lite-mode-root.lm-skin-puding .lm-mkt-pill { background: #F7D174; border-color: #DFAC42; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding #lmZoomGroup { background: #FFFDF7; border-color: #E4B9A5; }
+  #lite-mode-root.lm-skin-puding #lmZoomGroup .tg-btn { color: #5C3326; border-right-color: #F1D5C6; }
+  #lite-mode-root.lm-skin-puding #lmZoomGroup .tg-btn:hover { background: #FCE9E2; color: #C84B31; }
+
+  #lite-mode-root.lm-skin-puding .lm-panel {
+    background: #FFFDF7; border-color: #E4B9A5;
+    box-shadow: 0 2px 0 rgba(200, 75, 49, 0.11);
+  }
+  #lite-mode-root.lm-skin-puding .lm-left-top,
+  #lite-mode-root.lm-skin-puding .lm-right-strip,
+  #lite-mode-root.lm-skin-puding .lm-right-footer,
+  #lite-mode-root.lm-skin-puding .lm-list-scroll { background: #FFFDF7; border-color: #F0D6C6; }
+  #lite-mode-root.lm-skin-puding .lm-input,
+  #lite-mode-root.lm-skin-puding .lm-select,
+  #lite-mode-root.lm-skin-puding .lm-reply-box { background: #FFFDF9; border-color: #E4B9A5; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .lm-input:focus,
+  #lite-mode-root.lm-skin-puding .lm-reply-box:focus { border-color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-plat-seg { background: #F4E6CE; }
+  #lite-mode-root.lm-skin-puding .lm-pf-btn { color: #8A5B49; }
+  #lite-mode-root.lm-skin-puding .lm-pf-btn.active { background: #FFFDF7; color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-btn-primary,
+  #lite-mode-root.lm-skin-puding .lm-btn-send { background: #C84B31; border-color: #C84B31; color: #FFFDF7; }
+  #lite-mode-root.lm-skin-puding .lm-btn-primary:hover,
+  #lite-mode-root.lm-skin-puding .lm-btn-send:hover { background: #A93B24; border-color: #A93B24; }
+  #lite-mode-root.lm-skin-puding .lm-btn-secondary,
+  #lite-mode-root.lm-skin-puding .lm-btn-attach { background: #FFFDF7; border-color: #E4B9A5; color: #5C3326; }
+  #lite-mode-root.lm-skin-puding .lm-btn-secondary:hover,
+  #lite-mode-root.lm-skin-puding .lm-btn-attach:hover { background: #FCE9E2; border-color: #C84B31; color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-group-hdr.unread-grp { background: #FBD9E0; color: #9E2E24; border-left-color: #C84B31; border-bottom-color: #F2BBC6; }
+  #lite-mode-root.lm-skin-puding .lm-group-hdr.read-div { background: #EAF2F7; color: #3A6078; border-left-color: #8EB4CC; border-bottom-color: #D2E3EE; }
+  #lite-mode-root.lm-skin-puding .lm-chat-row { border-bottom-color: #F4E3D6; }
+  #lite-mode-root.lm-skin-puding .lm-chat-row:hover { background: #FDF3E6; }
+  #lite-mode-root.lm-skin-puding .lm-chat-row.unread { background: #FFF5EE; }
+  #lite-mode-root.lm-skin-puding .lm-chat-row.selected { background: #FDE5DC; border-left-color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-chat-name,
+  #lite-mode-root.lm-skin-puding #lmRightTitle { color: #4A251B !important; }
+  #lite-mode-root.lm-skin-puding .lm-chat-preview { color: #8A5B49; }
+
+  #lite-mode-root.lm-skin-puding .lm-right-content {
+    background-color: #FBF4E4;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22210%22%20height=%22170%22%20viewBox=%220%200%20210%20170%22%20fill=%22none%22%3E%20%3Ccircle%20cx=%22152%22%20cy=%2254%22%20r=%2234%22%20fill=%22%23F7D174%22%20fill-opacity=%220.24%22/%3E%20%3Cpath%20d=%22M114%2096%20C114%2068%20134%2052%20156%2052%20C178%2052%20198%2068%20198%2096%20Z%22%20fill=%22%23A9C6D9%22%20fill-opacity=%220.28%22%20stroke=%22%23C84B31%22%20stroke-opacity=%220.20%22%20stroke-width=%222%22/%3E%20%3Cpath%20d=%22M145%2096%20L167%2096%20L173%20144%20C173%20148%20166%20151%20156%20151%20C146%20151%20139%20148%20139%20144%20Z%22%20fill=%22%23F6A5B3%22%20fill-opacity=%220.26%22%20stroke=%22%23C84B31%22%20stroke-opacity=%220.18%22%20stroke-width=%222%22/%3E%20%3Cellipse%20cx=%22156%22%20cy=%2296%22%20rx=%2242%22%20ry=%226%22%20fill=%22%23FFFDF7%22%20fill-opacity=%220.45%22/%3E%20%3Ccircle%20cx=%2288%22%20cy=%22126%22%20r=%2214%22%20fill=%22%23F6A5B3%22%20fill-opacity=%220.22%22/%3E%20%3Ccircle%20cx=%2264%22%20cy=%22144%22%20r=%228%22%20fill=%22%23F7D174%22%20fill-opacity=%220.32%22/%3E%20%3Cpath%20d=%22M98%2044%20L101%2052%20L109%2055%20L101%2058%20L98%2066%20L95%2058%20L87%2055%20L95%2052%20Z%22%20fill=%22%23C84B31%22%20fill-opacity=%220.18%22/%3E%20%3Cpath%20d=%22M188%2030%20L190%2035%20L195%2037%20L190%2039%20L188%2044%20L186%2039%20L181%2037%20L186%2035%20Z%22%20fill=%22%23C84B31%22%20fill-opacity=%220.16%22/%3E%20%3C/svg%3E"), radial-gradient(rgba(200, 75, 49, 0.08) 1px, transparent 1px);
+    background-size: 210px 170px, 22px 22px;
+    background-repeat: no-repeat, repeat;
+    background-position: right 16px bottom 12px, 0 0;
+  }
+  #lite-mode-root.lm-skin-puding .lm-msg {
+    background: #FFFDF7; border-color: #E7C2AE; color: #4A251B;
+    box-shadow: 0 1px 0 rgba(200, 75, 49, 0.09);
+  }
+  #lite-mode-root.lm-skin-puding .lm-msg-text { color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .lm-msg.seller { background: #FFF1C6; border-color: #EAC26B; }
+  #lite-mode-root.lm-skin-puding .lm-msg.seller.tiktok { background: #E5F1F8; border-color: #ADC9DC; }
+  #lite-mode-root.lm-skin-puding .lm-prod-card { background: #FFF8EC; border-color: #E8C0AC; }
+  #lite-mode-root.lm-skin-puding .lm-prod-title { color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .lm-prod-price { color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-prod-link { background: #FCE9E2; border-color: #E9B9A7; color: #B43C23; }
+  #lite-mode-root.lm-skin-puding .lm-prod-link:hover { background: #C84B31; color: #FFFDF7; border-color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .lm-quick-chip { background: #FFF5DD; border-color: #EDD087; color: #6E3E14; }
+  #lite-mode-root.lm-skin-puding .lm-quick-chip:hover { background: #F7D174; border-color: #D9A83E; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .lm-quick-chip.mgr { background: #C84B31; border-color: #C84B31; color: #FFFDF7; }
+  #lite-mode-root.lm-skin-puding .lm-ctx-panel { background: #FFFDF7; border-left-color: #E4B9A5; }
+  #lite-mode-root.lm-skin-puding .lm-ctx-head { background: #FBF1DF; border-bottom-color: #E8C5B3; color: #4A251B; }
+  #lite-mode-root.lm-skin-puding .lm-ctx-scroll { background: #FAF3E3; }
+  #lite-mode-root.lm-skin-puding .lm-ctx-card,
+  #lite-mode-root.lm-skin-puding .lm-card,
+  #lite-mode-root.lm-skin-puding .tm-card { background: #FFFDF7; border-color: #E8C5B3; }
+  #lite-mode-root.lm-skin-puding #lmTaskManagerCol { background: #FAF3E3; border-right-color: #E4B9A5; }
+  #lite-mode-root.lm-skin-puding .tm-head { background: #FFFDF7; border-bottom-color: #E4B9A5; }
+  #lite-mode-root.lm-skin-puding .tm-btn-push-all { background: #C84B31; border-color: #C84B31; }
+  #lite-mode-root.lm-skin-puding .pu-store-bar,
+  #lite-mode-root.lm-skin-puding .pu-split,
+  #lite-mode-root.lm-skin-puding .pu-left,
+  #lite-mode-root.lm-skin-puding .pu-search-bar,
+  #lite-mode-root.lm-skin-puding .pu-table-wrap,
+  #lite-mode-root.lm-skin-puding .pu-acc,
+  #lite-mode-root.lm-skin-puding .pu-acc-head,
+  #lite-mode-root.lm-skin-puding .pu-acc-body,
+  #lite-mode-root.lm-skin-puding .pu-footer,
+  #lite-mode-root.lm-skin-puding .ads-ctrl-bar,
+  #lite-mode-root.lm-skin-puding .ads-kpi-card,
+  #lite-mode-root.lm-skin-puding .ads-chart-card,
+  #lite-mode-root.lm-skin-puding .ads-table-card,
+  #lite-mode-root.lm-skin-puding .hlt-hero-score,
+  #lite-mode-root.lm-skin-puding .hlt-hero-stats,
+  #lite-mode-root.lm-skin-puding .hlt-hero-prio { background: #FFFDF7; border-color: #E8C5B3; }
+  #lite-mode-root.lm-skin-puding .pu-right { background: #FAF3E3; }
+  #lite-mode-root.lm-skin-puding .ads-status-strip,
+  #lite-mode-root.lm-skin-puding .pu-status-inline { background: #FFF2C9; border-color: #E8C268; color: #6E3B16; }
+  #lmEditDashModalBackdrop.lm-skin-puding .ed-modal { background: #FFFDF7; border-color: #E4B9A5; }
+  #lmEditDashModalBackdrop.lm-skin-puding .gh-modal-head,
+  #lmEditDashModalBackdrop.lm-skin-puding .gh-modal-foot { background: #FAF1DF; border-color: #E8C5B3; }
+
+  /* ============================================================================
+     SKIN 2: KUCING GENDUT (Muchineko Japanese Bauhaus Warm Paper Monochrome)
+     Exact palette: #111111, #333333, #777777, #BEB8AD, #E6E1D7, #F6F4EE
+     ONLY colors, backgrounds & ornaments — ZERO font or layout changes!
+     ============================================================================ */
+  #lite-mode-root.lm-skin-kucing {
+    --bg: #E6E1D7;
+    --panel: #F6F4EE;
+    --border: #BEB8AD;
+    --border-soft: #DCD6CA;
+    --text: #111111;
+    --muted: #777777;
+    --brand: #111111;
+    background: #E6E1D7;
+    color: #111111;
+  }
+  #lite-mode-root.lm-skin-kucing #lmSidebar {
+    background: #F6F4EE;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2290%22%20height=%2240%22%20viewBox=%220%200%2090%2040%22%20fill=%22none%22%3E%20%3Cg%20opacity=%220.12%22%20fill=%22%23111111%22%3E%20%3Cellipse%20cx=%2224%22%20cy=%2224%22%20rx=%226%22%20ry=%225%22/%3E%20%3Ccircle%20cx=%2217%22%20cy=%2216%22%20r=%222.6%22/%3E%20%3Ccircle%20cx=%2224%22%20cy=%2213.5%22%20r=%222.6%22/%3E%20%3Ccircle%20cx=%2231%22%20cy=%2216%22%20r=%222.6%22/%3E%20%3Cellipse%20cx=%2264%22%20cy=%2220%22%20rx=%225.5%22%20ry=%224.5%22/%3E%20%3Ccircle%20cx=%2258%22%20cy=%2213%22%20r=%222.3%22/%3E%20%3Ccircle%20cx=%2264%22%20cy=%2210.8%22%20r=%222.3%22/%3E%20%3Ccircle%20cx=%2270%22%20cy=%2213%22%20r=%222.3%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center bottom 2px;
+    border-right-color: #BEB8AD;
+  }
+  #lite-mode-root.lm-skin-kucing .cs-brand-btn.lite { color: #111111; }
+  #lite-mode-root.lm-skin-kucing .cs-brand-btn:hover,
+  #lite-mode-root.lm-skin-kucing .cs-brand-dd.open .cs-brand-btn { background: #E6E1D7; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .cs-brand-menu { background: #F6F4EE; border-color: #333333; box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.16); }
+  #lite-mode-root.lm-skin-kucing .cs-brand-opt:hover { background: #E6E1D7; }
+  #lite-mode-root.lm-skin-kucing .cs-brand-opt.active { background: #E6E1D7; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .cs-skin-panel { background: #E6E1D7; border-top-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .cs-skin-slider { accent-color: #111111; }
+  #lite-mode-root.lm-skin-kucing .cs-skin-cur-pill { background: #111111; color: #F6F4EE; }
+
+  #lite-mode-root.lm-skin-kucing .unified-btn { background: #E6E1D7; border-color: #BEB8AD; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .unified-btn:hover { background: #DBD5C9; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .unified-btn.active { background: #111111; color: #F6F4EE; border-color: #111111; box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.22); }
+  #lite-mode-root.lm-skin-kucing .sb-plat-filter { background: #E6E1D7; }
+  #lite-mode-root.lm-skin-kucing .sb-pf-btn { color: #777777; }
+  #lite-mode-root.lm-skin-kucing .sb-pf-btn.active { background: #F6F4EE; color: #111111; box-shadow: 0 1px 0 rgba(17,17,17,0.18); }
+  #lite-mode-root.lm-skin-kucing .store-item { color: #333333; }
+  #lite-mode-root.lm-skin-kucing .store-item:hover { background: #E6E1D7; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .store-item.active { background: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .local-tool-btn,
+  #lite-mode-root.lm-skin-kucing .local-tool-btn.tm-btn { background: #E6E1D7; border-color: #BEB8AD; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .local-tool-btn:hover,
+  #lite-mode-root.lm-skin-kucing .local-tool-btn.tm-btn:hover { background: #DCD6CA; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .local-tool-btn.active,
+  #lite-mode-root.lm-skin-kucing .local-tool-btn.tm-btn.active { background: #111111; border-color: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .lt-badge { background: rgba(17,17,17,0.12); color: #111111; }
+  #lite-mode-root.lm-skin-kucing .local-tool-btn.active .lt-badge { background: rgba(246,244,238,0.22); color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .lm-sb-min-btn { background: #F6F4EE; border-color: #BEB8AD; color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-sb-min-btn:hover { background: #111111; border-color: #111111; color: #F6F4EE; }
+
+  #lite-mode-root.lm-skin-kucing .lm-header {
+    background: #F6F4EE; border-bottom-color: #BEB8AD; color: #111111;
+    box-shadow: 0 2px 0 rgba(17, 17, 17, 0.06);
+  }
+  #lite-mode-root.lm-skin-kucing .lm-pill-tabs { background: #E6E1D7; border: 1px solid #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .lm-tab-btn { color: #555555; }
+  #lite-mode-root.lm-skin-kucing .lm-tab-btn:hover { background: rgba(246,244,238,0.65); color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-tab-btn.active,
+  #lite-mode-root.lm-skin-kucing .lm-tab-btn.mkt-tab.active { background: #111111; color: #F6F4EE; box-shadow: none; }
+  #lite-mode-root.lm-skin-kucing .lm-tab-btn.active .lm-tab-pill { background: #F6F4EE; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-header-btn { background: #F6F4EE; border-color: #BEB8AD; color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-header-btn:hover { background: #E6E1D7; border-color: #111111; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-header-btn.primary { background: #111111; border-color: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .lm-header-btn.primary:hover { background: #333333; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-ram-pill { background: #E6E1D7; border-color: #BEB8AD; color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-live-dot { background: #111111; box-shadow: 0 0 0 2.5px rgba(17,17,17,0.18); }
+  #lite-mode-root.lm-skin-kucing .lm-mkt-pill { background: #333333; border-color: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing #lmZoomGroup { background: #F6F4EE; border-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing #lmZoomGroup .tg-btn { color: #333333; border-right-color: #DCD6CA; }
+  #lite-mode-root.lm-skin-kucing #lmZoomGroup .tg-btn:hover { background: #E6E1D7; color: #111111; }
+
+  #lite-mode-root.lm-skin-kucing .lm-panel {
+    background: #F6F4EE; border-color: #333333;
+    box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.12);
+  }
+  #lite-mode-root.lm-skin-kucing .lm-left-top,
+  #lite-mode-root.lm-skin-kucing .lm-right-strip,
+  #lite-mode-root.lm-skin-kucing .lm-right-footer,
+  #lite-mode-root.lm-skin-kucing .lm-list-scroll { background: #F6F4EE; border-color: #D5CFC3; }
+  #lite-mode-root.lm-skin-kucing .lm-input,
+  #lite-mode-root.lm-skin-kucing .lm-select,
+  #lite-mode-root.lm-skin-kucing .lm-reply-box { background: #FAF9F5; border-color: #BEB8AD; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-input:focus,
+  #lite-mode-root.lm-skin-kucing .lm-reply-box:focus { border-color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-plat-seg { background: #E6E1D7; }
+  #lite-mode-root.lm-skin-kucing .lm-pf-btn { color: #777777; }
+  #lite-mode-root.lm-skin-kucing .lm-pf-btn.active { background: #F6F4EE; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-btn-primary,
+  #lite-mode-root.lm-skin-kucing .lm-btn-send { background: #111111; border-color: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .lm-btn-primary:hover,
+  #lite-mode-root.lm-skin-kucing .lm-btn-send:hover { background: #333333; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-btn-secondary,
+  #lite-mode-root.lm-skin-kucing .lm-btn-attach { background: #F6F4EE; border-color: #BEB8AD; color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-btn-secondary:hover,
+  #lite-mode-root.lm-skin-kucing .lm-btn-attach:hover { background: #E6E1D7; border-color: #111111; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-group-hdr.unread-grp { background: #333333; color: #F6F4EE; border-left-color: #111111; border-bottom-color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-group-hdr.unread-grp .lm-grp-cnt { background: #F6F4EE; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-group-hdr.read-div { background: #E6E1D7; color: #333333; border-left-color: #777777; border-bottom-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .lm-chat-row { border-bottom-color: #E6E1D7; }
+  #lite-mode-root.lm-skin-kucing .lm-chat-row:hover { background: #EFECE4; }
+  #lite-mode-root.lm-skin-kucing .lm-chat-row.unread { background: #FBF9F4; }
+  #lite-mode-root.lm-skin-kucing .lm-chat-row.selected { background: #E6E1D7; border-left-color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-tag.unread { background: #111111; color: #F6F4EE; }
+
+  #lite-mode-root.lm-skin-kucing .lm-right-content {
+    background-color: #F6F4EE;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22280%22%20height=%22165%22%20viewBox=%220%200%20280%20165%22%20fill=%22none%22%3E%20%3Cg%20opacity=%220.13%22%3E%20%3Crect%20x=%2218%22%20y=%22102%22%20width=%2238%22%20height=%2263%22%20fill=%22%23777777%22/%3E%20%3Crect%20x=%2264%22%20y=%2284%22%20width=%2244%22%20height=%2281%22%20fill=%22%23BEB8AD%22/%3E%20%3Crect%20x=%22116%22%20y=%2272%22%20width=%2248%22%20height=%2293%22%20fill=%22%23333333%22/%3E%20%3Crect%20x=%22172%22%20y=%2290%22%20width=%2242%22%20height=%2275%22%20fill=%22%23777777%22/%3E%20%3Crect%20x=%22220%22%20y=%2264%22%20width=%2248%22%20height=%22101%22%20fill=%22%23111111%22/%3E%20%3Crect%20x=%22125%22%20y=%2284%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22137%22%20y=%2284%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22125%22%20y=%2296%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22137%22%20y=%2296%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22230%22%20y=%2276%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22242%22%20y=%2276%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22230%22%20y=%2288%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Crect%20x=%22242%22%20y=%2288%22%20width=%228%22%20height=%228%22%20fill=%22%23F6F4EE%22/%3E%20%3Cellipse%20cx=%22114%22%20cy=%2248%22%20rx=%2228%22%20ry=%2218%22%20fill=%22%23F6F4EE%22%20stroke=%22%23111111%22%20stroke-width=%223%22/%3E%20%3Cpath%20d=%22M98%2034%20L103%2024%20L112%2031%20Z%22%20fill=%22%23111111%22/%3E%20%3Cpath%20d=%22M120%2031%20L129%2024%20L132%2035%20Z%22%20fill=%22%23111111%22/%3E%20%3Cellipse%20cx=%22102%22%20cy=%2244%22%20rx=%2210%22%20ry=%227%22%20fill=%22%23111111%22/%3E%20%3Ccircle%20cx=%22131%22%20cy=%2244%22%20r=%222.2%22%20fill=%22%23111111%22/%3E%20%3Ccircle%20cx=%22122%22%20cy=%2244%22%20r=%222.2%22%20fill=%22%23111111%22/%3E%20%3Cpath%20d=%22M86%2052%20Q76%2054%2074%2047%22%20stroke=%22%23111111%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%20%3Cpath%20d=%22M72%2060%20L80%2056%20M76%2066%20L84%2062%22%20stroke=%22%23333333%22%20stroke-width=%222%22%20stroke-linecap=%22round%22/%3E%20%3Ccircle%20cx=%22158%22%20cy=%2256%22%20r=%224%22%20fill=%22%23333333%22/%3E%20%3Ccircle%20cx=%22172%22%20cy=%2261%22%20r=%224%22%20fill=%22%23333333%22/%3E%20%3Ccircle%20cx=%22186%22%20cy=%2256%22%20r=%224%22%20fill=%22%23333333%22/%3E%20%3Crect%20x=%22196%22%20y=%2264%22%20width=%2222%22%20height=%2222%22%20rx=%223%22%20fill=%22%23F6F4EE%22%20stroke=%22%23111111%22%20stroke-width=%222.5%22/%3E%20%3Cellipse%20cx=%22207%22%20cy=%2264%22%20rx=%2211%22%20ry=%223.5%22%20fill=%22%23BEB8AD%22%20stroke=%22%23111111%22%20stroke-width=%222%22/%3E%20%3C/g%3E%20%3C/svg%3E"), radial-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px);
+    background-size: 280px 165px, 20px 20px;
+    background-repeat: no-repeat, repeat;
+    background-position: right 14px bottom 6px, 0 0;
+  }
+  #lite-mode-root.lm-skin-kucing .lm-msg {
+    background: #FFFFFF; border-color: #BEB8AD; color: #111111;
+    box-shadow: 1.5px 1.5px 0 rgba(17, 17, 17, 0.09);
+  }
+  #lite-mode-root.lm-skin-kucing .lm-msg.seller { background: #E6E1D7; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-msg.seller.tiktok { background: #DDD7CB; border-color: #333333; }
+  #lite-mode-root.lm-skin-kucing .lm-prod-card { background: #F6F4EE; border-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .lm-prod-price { color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-prod-link { background: #E6E1D7; border-color: #BEB8AD; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-prod-link:hover { background: #111111; border-color: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .lm-quick-chip { background: #E6E1D7; border-color: #BEB8AD; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-quick-chip:hover { background: #333333; border-color: #111111; color: #F6F4EE; }
+  #lite-mode-root.lm-skin-kucing .lm-ctx-panel { background: #F6F4EE; border-left-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .lm-ctx-head { background: #E6E1D7; border-bottom-color: #BEB8AD; color: #111111; }
+  #lite-mode-root.lm-skin-kucing .lm-ctx-scroll { background: #EFECE4; }
+  #lite-mode-root.lm-skin-kucing .lm-ctx-card,
+  #lite-mode-root.lm-skin-kucing .lm-card,
+  #lite-mode-root.lm-skin-kucing .tm-card { background: #F6F4EE; border-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing #lmTaskManagerCol { background: #E6E1D7; border-right-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .tm-head { background: #F6F4EE; border-bottom-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .tm-btn-push-all { background: #111111; border-color: #111111; }
+  #lite-mode-root.lm-skin-kucing .pu-store-bar,
+  #lite-mode-root.lm-skin-kucing .pu-split,
+  #lite-mode-root.lm-skin-kucing .pu-left,
+  #lite-mode-root.lm-skin-kucing .pu-search-bar,
+  #lite-mode-root.lm-skin-kucing .pu-table-wrap,
+  #lite-mode-root.lm-skin-kucing .pu-acc,
+  #lite-mode-root.lm-skin-kucing .pu-acc-head,
+  #lite-mode-root.lm-skin-kucing .pu-acc-body,
+  #lite-mode-root.lm-skin-kucing .pu-footer,
+  #lite-mode-root.lm-skin-kucing .ads-ctrl-bar,
+  #lite-mode-root.lm-skin-kucing .ads-kpi-card,
+  #lite-mode-root.lm-skin-kucing .ads-chart-card,
+  #lite-mode-root.lm-skin-kucing .ads-table-card,
+  #lite-mode-root.lm-skin-kucing .hlt-hero-score,
+  #lite-mode-root.lm-skin-kucing .hlt-hero-stats,
+  #lite-mode-root.lm-skin-kucing .hlt-hero-prio { background: #F6F4EE; border-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-kucing .pu-right { background: #E6E1D7; }
+  #lite-mode-root.lm-skin-kucing .ads-status-strip,
+  #lite-mode-root.lm-skin-kucing .pu-status-inline { background: #E6E1D7; border-color: #BEB8AD; color: #333333; }
+  #lmEditDashModalBackdrop.lm-skin-kucing .ed-modal { background: #F6F4EE; border-color: #333333; }
+  #lmEditDashModalBackdrop.lm-skin-kucing .gh-modal-head,
+  #lmEditDashModalBackdrop.lm-skin-kucing .gh-modal-foot { background: #E6E1D7; border-color: #BEB8AD; }
+
+  /* ============================================================================
+     SKIN 3: GULALI GEMOY (MiniMaisy Pastel Pink, Lilac Lavender & Scallop Lace)
+     ONLY colors, backgrounds & ornaments — ZERO font or layout changes!
+     ============================================================================ */
+  #lite-mode-root.lm-skin-gulali {
+    --bg: #FDE4F0;
+    --panel: #FFF9FC;
+    --border: #F5BED7;
+    --border-soft: #FBE0EC;
+    --text: #45233C;
+    --muted: #8E6583;
+    --brand: #EB74A6;
+    background: linear-gradient(135deg, #FDE2EF 0%, #EFE8FD 55%, #FCE2EE 100%);
+    color: #45233C;
+  }
+  #lite-mode-root.lm-skin-gulali #lmSidebar {
+    background: linear-gradient(180deg, #FFF9FC 0%, #FCEBF4 55%, #F2ECFE 100%);
+    border-right-color: #F3B9D4;
+  }
+  #lite-mode-root.lm-skin-gulali .cs-brand-btn.lite { color: #D85790; }
+  #lite-mode-root.lm-skin-gulali .cs-brand-btn:hover,
+  #lite-mode-root.lm-skin-gulali .cs-brand-dd.open .cs-brand-btn { background: #FDE7F2; border-color: #F3B9D4; }
+  #lite-mode-root.lm-skin-gulali .cs-brand-menu { background: #FFF9FC; border-color: #F0B6D2; box-shadow: 0 12px 28px rgba(214, 92, 149, 0.2); }
+  #lite-mode-root.lm-skin-gulali .cs-brand-opt:hover { background: #FDEBF4; }
+  #lite-mode-root.lm-skin-gulali .cs-brand-opt.active { background: #F2ECFE; border-color: #CFC5FA; }
+  #lite-mode-root.lm-skin-gulali .cs-skin-panel { background: #FDEBF4; border-top-color: #F0B6D2; }
+  #lite-mode-root.lm-skin-gulali .cs-skin-slider { accent-color: #EB74A6; }
+  #lite-mode-root.lm-skin-gulali .cs-skin-cur-pill { background: linear-gradient(135deg, #EB74A6, #9E92E8); color: #FFFFFF; }
+
+  #lite-mode-root.lm-skin-gulali .unified-btn { background: #F5EFFE; border-color: #D8CFFA; color: #45233C; }
+  #lite-mode-root.lm-skin-gulali .unified-btn:hover { background: #ECE3FD; border-color: #BEB2F6; }
+  #lite-mode-root.lm-skin-gulali .unified-btn.active { background: linear-gradient(135deg, #EE79AC, #9E92E8); color: #FFFFFF; border-color: #E36EA2; box-shadow: 0 3px 10px rgba(235, 116, 166, 0.3); }
+  #lite-mode-root.lm-skin-gulali .sb-plat-filter { background: #F5E2F0; }
+  #lite-mode-root.lm-skin-gulali .sb-pf-btn { color: #8B5E7E; }
+  #lite-mode-root.lm-skin-gulali .sb-pf-btn.active { background: #FFF9FC; color: #D85790; }
+  #lite-mode-root.lm-skin-gulali .store-item { color: #5B3350; }
+  #lite-mode-root.lm-skin-gulali .store-item:hover { background: #FDEAF4; color: #45233C; }
+  #lite-mode-root.lm-skin-gulali .store-item.active { background: linear-gradient(135deg, #EE79AC, #A89DF0); color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .local-tool-btn { background: #FFF4D2; border-color: #F5DC93; color: #8A5D18; }
+  #lite-mode-root.lm-skin-gulali .local-tool-btn:hover { background: #FDEBB5; border-color: #EBCA6D; }
+  #lite-mode-root.lm-skin-gulali .local-tool-btn.tm-btn { background: #EFEAFC; border-color: #D2C7FA; color: #5C4BB0; }
+  #lite-mode-root.lm-skin-gulali .local-tool-btn.tm-btn:hover { background: #E3DAFB; border-color: #B8A8F6; }
+  #lite-mode-root.lm-skin-gulali .local-tool-btn.tm-btn.active { background: linear-gradient(135deg, #9E92E8, #EE79AC); border-color: #9E92E8; color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .lm-sb-min-btn { background: #FFF9FC; border-color: #F3B9D4; color: #C24C84; }
+  #lite-mode-root.lm-skin-gulali .lm-sb-min-btn:hover { background: #EB74A6; border-color: #EB74A6; color: #FFFFFF; }
+
+  #lite-mode-root.lm-skin-gulali .lm-header {
+    background-color: #FFF9FC;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2232%22%20height=%228%22%20viewBox=%220%200%2032%208%22%20fill=%22none%22%3E%20%3Cpath%20d=%22M0%200%20Q8%208%2016%200%20Q24%208%2032%200%20L32%208%20L0%208%20Z%22%20fill=%22%23FAD6E8%22/%3E%20%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: bottom left;
+    border-bottom-color: #F3B9D4;
+    color: #45233C;
+  }
+  #lite-mode-root.lm-skin-gulali .lm-pill-tabs { background: #E6DFFC; border: 1px solid #D4C8FA; }
+  #lite-mode-root.lm-skin-gulali .lm-tab-btn { color: #6B4D7A; }
+  #lite-mode-root.lm-skin-gulali .lm-tab-btn:hover { background: rgba(255, 249, 252, 0.72); color: #D85790; }
+  #lite-mode-root.lm-skin-gulali .lm-tab-btn.active,
+  #lite-mode-root.lm-skin-gulali .lm-tab-btn.mkt-tab.active { background: linear-gradient(135deg, #EE79AC, #A89DF0); color: #FFFFFF; box-shadow: 0 2px 6px rgba(235, 116, 166, 0.25); }
+  #lite-mode-root.lm-skin-gulali .lm-tab-btn.active .lm-tab-pill { background: #FFF4CC; color: #6B365A; }
+  #lite-mode-root.lm-skin-gulali .lm-header-btn { background: #FFF9FC; border-color: #F3B9D4; color: #643657; }
+  #lite-mode-root.lm-skin-gulali .lm-header-btn:hover { background: #FDE7F2; border-color: #EB74A6; color: #C7447E; }
+  #lite-mode-root.lm-skin-gulali .lm-header-btn.primary { background: linear-gradient(135deg, #EE79AC, #9E92E8); border-color: #E36EA2; color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .lm-header-btn.primary:hover { filter: brightness(0.95); }
+  #lite-mode-root.lm-skin-gulali .lm-ram-pill { background: #FFF5D4; border-color: #F3DA8D; color: #875C1A; }
+  #lite-mode-root.lm-skin-gulali .lm-live-dot { background: #EB74A6; box-shadow: 0 0 0 2.5px rgba(235, 116, 166, 0.28); }
+  #lite-mode-root.lm-skin-gulali .lm-mkt-pill { background: #E6DFFC; border-color: #C4B7F7; color: #5843A8; }
+  #lite-mode-root.lm-skin-gulali #lmZoomGroup { background: #FFF9FC; border-color: #F3B9D4; }
+  #lite-mode-root.lm-skin-gulali #lmZoomGroup .tg-btn { color: #643657; border-right-color: #FBE0EC; }
+  #lite-mode-root.lm-skin-gulali #lmZoomGroup .tg-btn:hover { background: #FDE7F2; color: #D85790; }
+
+  #lite-mode-root.lm-skin-gulali .lm-panel {
+    background: #FFF9FC; border-color: #F3B9D4;
+    box-shadow: 0 3px 12px rgba(235, 116, 166, 0.12);
+  }
+  #lite-mode-root.lm-skin-gulali .lm-left-top,
+  #lite-mode-root.lm-skin-gulali .lm-right-strip,
+  #lite-mode-root.lm-skin-gulali .lm-right-footer,
+  #lite-mode-root.lm-skin-gulali .lm-list-scroll { background: #FFF9FC; border-color: #F8D3E4; }
+  #lite-mode-root.lm-skin-gulali .lm-input,
+  #lite-mode-root.lm-skin-gulali .lm-select,
+  #lite-mode-root.lm-skin-gulali .lm-reply-box { background: #FFFFFF; border-color: #F3B9D4; color: #45233C; }
+  #lite-mode-root.lm-skin-gulali .lm-input:focus,
+  #lite-mode-root.lm-skin-gulali .lm-reply-box:focus { border-color: #EB74A6; }
+  #lite-mode-root.lm-skin-gulali .lm-plat-seg { background: #EFE7FC; }
+  #lite-mode-root.lm-skin-gulali .lm-pf-btn { color: #7C5B8B; }
+  #lite-mode-root.lm-skin-gulali .lm-pf-btn.active { background: #FFF9FC; color: #D85790; }
+  #lite-mode-root.lm-skin-gulali .lm-btn-primary,
+  #lite-mode-root.lm-skin-gulali .lm-btn-send { background: linear-gradient(135deg, #EE79AC, #9E92E8); border-color: #E36EA2; color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .lm-btn-primary:hover,
+  #lite-mode-root.lm-skin-gulali .lm-btn-send:hover { filter: brightness(0.95); }
+  #lite-mode-root.lm-skin-gulali .lm-btn-secondary,
+  #lite-mode-root.lm-skin-gulali .lm-btn-attach { background: #FFF9FC; border-color: #F3B9D4; color: #643657; }
+  #lite-mode-root.lm-skin-gulali .lm-btn-secondary:hover,
+  #lite-mode-root.lm-skin-gulali .lm-btn-attach:hover { background: #FDE7F2; border-color: #EB74A6; color: #C7447E; }
+  #lite-mode-root.lm-skin-gulali .lm-group-hdr.unread-grp { background: #FCD7E8; color: #A62F67; border-left-color: #EB74A6; border-bottom-color: #F6BCD7; }
+  #lite-mode-root.lm-skin-gulali .lm-group-hdr.unread-grp .lm-grp-cnt { background: #EB74A6; color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .lm-group-hdr.read-div { background: #ECE6FD; color: #5E4EA8; border-left-color: #A89DF0; border-bottom-color: #DAD0FA; }
+  #lite-mode-root.lm-skin-gulali .lm-chat-row { border-bottom-color: #FBE5F0; }
+  #lite-mode-root.lm-skin-gulali .lm-chat-row:hover { background: #FEF0F7; }
+  #lite-mode-root.lm-skin-gulali .lm-chat-row.unread { background: #FFF4F9; }
+  #lite-mode-root.lm-skin-gulali .lm-chat-row.selected { background: #FDE2F0; border-left-color: #EB74A6; }
+  #lite-mode-root.lm-skin-gulali .lm-chat-name,
+  #lite-mode-root.lm-skin-gulali #lmRightTitle { color: #45233C !important; }
+  #lite-mode-root.lm-skin-gulali .lm-chat-preview { color: #8B6280; }
+  #lite-mode-root.lm-skin-gulali .lm-tag.unread { background: #EB74A6; color: #FFFFFF; }
+
+  #lite-mode-root.lm-skin-gulali .lm-right-content {
+    background-color: #FFF3F8;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22250%22%20height=%22190%22%20viewBox=%220%200%20250%20190%22%20fill=%22none%22%3E%20%3Cg%20opacity=%220.45%22%3E%20%3Cg%20transform=%22translate%28185%2C128%29%22%3E%20%3Ccircle%20cx=%220%22%20cy=%22-16%22%20r=%229%22%20fill=%22%23FFFFFF%22/%3E%20%3Ccircle%20cx=%2215%22%20cy=%22-5%22%20r=%229%22%20fill=%22%23FFFFFF%22/%3E%20%3Ccircle%20cx=%229%22%20cy=%2213%22%20r=%229%22%20fill=%22%23FFFFFF%22/%3E%20%3Ccircle%20cx=%22-9%22%20cy=%2213%22%20r=%229%22%20fill=%22%23FFFFFF%22/%3E%20%3Ccircle%20cx=%22-15%22%20cy=%22-5%22%20r=%229%22%20fill=%22%23FFFFFF%22/%3E%20%3Ccircle%20cx=%220%22%20cy=%220%22%20r=%227.5%22%20fill=%22%23F7D57E%22/%3E%20%3C/g%3E%20%3Cg%20transform=%22translate%28122%2C154%29%20scale%280.65%29%22%3E%20%3Ccircle%20cx=%220%22%20cy=%22-16%22%20r=%229%22%20fill=%22%23D6CFF8%22/%3E%20%3Ccircle%20cx=%2215%22%20cy=%22-5%22%20r=%229%22%20fill=%22%23D6CFF8%22/%3E%20%3Ccircle%20cx=%229%22%20cy=%2213%22%20r=%229%22%20fill=%22%23D6CFF8%22/%3E%20%3Ccircle%20cx=%22-9%22%20cy=%2213%22%20r=%229%22%20fill=%22%23D6CFF8%22/%3E%20%3Ccircle%20cx=%22-15%22%20cy=%22-5%22%20r=%229%22%20fill=%22%23D6CFF8%22/%3E%20%3Ccircle%20cx=%220%22%20cy=%220%22%20r=%227.5%22%20fill=%22%23FFFFFF%22/%3E%20%3C/g%3E%20%3Cpath%20d=%22M148%2056%20C134%2038%20112%2046%20118%2064%20C122%2076%20142%2074%20148%2064%20C154%2074%20174%2076%20178%2064%20C184%2046%20162%2038%20148%2056%20Z%22%20fill=%22%23FFF3C9%22%20stroke=%22%23F08EB8%22%20stroke-width=%222%22/%3E%20%3Cpath%20d=%22M148%2064%20C138%2072%20132%2086%20142%2088%20C148%2089%20148%2076%20148%2064%20C148%2076%20148%2089%20154%2088%20C164%2086%20158%2072%20148%2064%20Z%22%20fill=%22%23FAD0E6%22%20stroke=%22%23F08EB8%22%20stroke-width=%221.6%22/%3E%20%3Cpath%20d=%22M214%2054%20L217%2063%20L226%2066%20L217%2069%20L214%2078%20L211%2069%20L202%2066%20L211%2063%20Z%22%20fill=%22%23B5A8F5%22/%3E%20%3Cpath%20d=%22M84%20108%20L86%20114%20L92%20116%20L86%20118%20L84%20124%20L82%20118%20L76%20116%20L82%20114%20Z%22%20fill=%22%23F48FB1%22/%3E%20%3Ccircle%20cx=%22222%22%20cy=%22100%22%20r=%224%22%20fill=%22%23F7B7D2%22/%3E%20%3Ccircle%20cx=%22102%22%20cy=%22132%22%20r=%223.5%22%20fill=%22%23C7BDF9%22/%3E%20%3C/g%3E%20%3C/svg%3E"), radial-gradient(rgba(168, 157, 240, 0.14) 1.5px, transparent 1.5px);
+    background-size: 250px 190px, 24px 24px;
+    background-repeat: no-repeat, repeat;
+    background-position: right 14px bottom 10px, 0 0;
+  }
+  #lite-mode-root.lm-skin-gulali .lm-msg {
+    background: #FFFFFF; border-color: #F6C2DA; color: #45233C;
+    box-shadow: 0 2px 6px rgba(235, 116, 166, 0.08);
+  }
+  #lite-mode-root.lm-skin-gulali .lm-msg-text { color: #45233C; }
+  #lite-mode-root.lm-skin-gulali .lm-msg.seller { background: #F4ECFF; border-color: #D5C8FA; }
+  #lite-mode-root.lm-skin-gulali .lm-msg.seller.tiktok { background: #FFF5D4; border-color: #F3DC92; }
+  #lite-mode-root.lm-skin-gulali .lm-prod-card { background: #FFF8FB; border-color: #F5C3DA; }
+  #lite-mode-root.lm-skin-gulali .lm-prod-title { color: #45233C; }
+  #lite-mode-root.lm-skin-gulali .lm-prod-price { color: #D85790; }
+  #lite-mode-root.lm-skin-gulali .lm-prod-link { background: #F2ECFE; border-color: #D4C8FA; color: #6451B8; }
+  #lite-mode-root.lm-skin-gulali .lm-prod-link:hover { background: #9E92E8; border-color: #9E92E8; color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .lm-quick-chip { background: #F4ECFF; border-color: #D6CBFA; color: #5D4AA8; }
+  #lite-mode-root.lm-skin-gulali .lm-quick-chip:hover { background: #FDE2F0; border-color: #EB74A6; color: #C2447E; }
+  #lite-mode-root.lm-skin-gulali .lm-quick-chip.mgr { background: linear-gradient(135deg, #EE79AC, #9E92E8); border-color: #E36EA2; color: #FFFFFF; }
+  #lite-mode-root.lm-skin-gulali .lm-ctx-panel { background: #FFF9FC; border-left-color: #F3B9D4; }
+  #lite-mode-root.lm-skin-gulali .lm-ctx-head { background: #F5EFFE; border-bottom-color: #E2D9FA; color: #45233C; }
+  #lite-mode-root.lm-skin-gulali .lm-ctx-scroll { background: #FDF0F6; }
+  #lite-mode-root.lm-skin-gulali .lm-ctx-card,
+  #lite-mode-root.lm-skin-gulali .lm-card,
+  #lite-mode-root.lm-skin-gulali .tm-card { background: #FFF9FC; border-color: #F5C3DA; }
+  #lite-mode-root.lm-skin-gulali #lmTaskManagerCol { background: #FDF0F6; border-right-color: #F3B9D4; }
+  #lite-mode-root.lm-skin-gulali .tm-head { background: #FFF9FC; border-bottom-color: #F3B9D4; }
+  #lite-mode-root.lm-skin-gulali .tm-btn-push-all { background: linear-gradient(135deg, #EE79AC, #9E92E8); border-color: #E36EA2; }
+  #lite-mode-root.lm-skin-gulali .pu-store-bar,
+  #lite-mode-root.lm-skin-gulali .pu-split,
+  #lite-mode-root.lm-skin-gulali .pu-left,
+  #lite-mode-root.lm-skin-gulali .pu-search-bar,
+  #lite-mode-root.lm-skin-gulali .pu-table-wrap,
+  #lite-mode-root.lm-skin-gulali .pu-acc,
+  #lite-mode-root.lm-skin-gulali .pu-acc-head,
+  #lite-mode-root.lm-skin-gulali .pu-acc-body,
+  #lite-mode-root.lm-skin-gulali .pu-footer,
+  #lite-mode-root.lm-skin-gulali .ads-ctrl-bar,
+  #lite-mode-root.lm-skin-gulali .ads-kpi-card,
+  #lite-mode-root.lm-skin-gulali .ads-chart-card,
+  #lite-mode-root.lm-skin-gulali .ads-table-card,
+  #lite-mode-root.lm-skin-gulali .hlt-hero-score,
+  #lite-mode-root.lm-skin-gulali .hlt-hero-stats,
+  #lite-mode-root.lm-skin-gulali .hlt-hero-prio { background: #FFF9FC; border-color: #F3B9D4; }
+  #lite-mode-root.lm-skin-gulali .pu-right { background: #FDF0F6; }
+  #lite-mode-root.lm-skin-gulali .ads-status-strip,
+  #lite-mode-root.lm-skin-gulali .pu-status-inline { background: #FFF4D2; border-color: #F3DA8D; color: #825715; }
+  #lmEditDashModalBackdrop.lm-skin-gulali .ed-modal { background: #FFF9FC; border-color: #F3B9D4; }
+  #lmEditDashModalBackdrop.lm-skin-gulali .gh-modal-head,
+  #lmEditDashModalBackdrop.lm-skin-gulali .gh-modal-foot { background: #F5EFFE; border-color: #E2D9FA; }
+
   .uc-group-hdr.unread-grp, .lm-group-hdr.unread-grp {
     background: #fff1ee; color: #c2410c; border-bottom-color: #fed7cc;
     border-left-color: var(--brand);
@@ -3394,7 +3921,7 @@
   }
   .unread-grp .lm-grp-cnt { background: var(--brand); color: #ffffff; }
 
-  /* === v3.1.9: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
+  /* === v3.1.10: BRAND MODE DROPDOWN (CODESHOP DESK / CODESHOP LITE) === */
   .cs-brand-dd { position: relative; display: inline-flex; align-items: center; min-width: 0; }
   .cs-brand-btn {
     border: 1px solid transparent; background: transparent; color: var(--text);
@@ -3426,7 +3953,7 @@
   .cs-bo-sub { font-size: 10.6px; color: #64748b; font-weight: 500; }
   .cs-bo-check { font-size: 11px; color: #0284c7; font-weight: 800; }
 
-  /* === v3.1.9: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
+  /* === v3.1.10: PLATFORM LOGO + STORE NAME CHIP (TANPA "(TT)") === */
   .lm-store-chip {
     display: inline-flex; align-items: center; gap: 4px;
     vertical-align: middle; flex-shrink: 0;
@@ -3436,7 +3963,7 @@
     image-rendering: -webkit-optimize-contrast;
   }
 
-  /* === v3.1.9: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
+  /* === v3.1.10: MODE LITE LEFT SIDEBAR + TASK MANAGER + MINIMIZE === */
   #lite-mode-root.active { display: flex; flex-direction: row; }
   #lmSidebar {
     width: 258px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border);
@@ -3520,7 +4047,7 @@
     flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   }
 
-  /* === v3.1.9: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
+  /* === v3.1.10: MODE MARKETING COMPACT TABS (KELOLA PRODUK + IKLAN) & PLATFORM DROPDOWN === */
   .lm-tab-btn.mkt-tab { color: #0f172a; display: none; }
   .lm-tab-btn.mkt-tab.show { display: inline-flex; }
   .lm-tab-btn.mkt-tab.prod.active { background: #FFF5F2; color: #EE4D2D; box-shadow: inset 0 0 0 1px #FFD6C9; }
@@ -3528,7 +4055,7 @@
   .lm-tab-btn.mkt-tab.health.active { background: #f0fdf4; color: #15803d; box-shadow: inset 0 0 0 1px #bbf7d0; }
   .lm-tab-btn.mkt-tab.ads.active { background: #eff6ff; color: #1d4ed8; box-shadow: inset 0 0 0 1px #bfdbfe; }
 
-  /* === v3.1.9: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
+  /* === v3.1.10: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === */
   #lmHealthStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3587,7 +4114,7 @@
     border: 1px solid transparent; white-space: nowrap; font-variant-numeric: tabular-nums;
   }
 
-  /* === v3.1.9: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
+  /* === v3.1.10: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === */
   #lmPerfStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3630,7 +4157,7 @@
     padding: 2px 2px 2px 0; font-family: inherit;
   }
 
-  /* === v3.1.9: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
+  /* === v3.1.10: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO | TIKTOK 5 METRIK) === */
   #lmAdsStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -3765,7 +4292,7 @@
   .lm-mkt-pill.show { display: inline-flex; }
   .lm-mkt-pill:hover { background: #fde68a; }
 
-  /* === v3.1.9: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
+  /* === v3.1.10: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK PURE API) === */
   #lmProductUpdaterStage {
     --pu-pri: #EE4D2D;
     --pu-pri-dark: #D73211;
@@ -4181,7 +4708,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.9</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.10</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -5016,7 +5543,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.9</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.10</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -5027,7 +5554,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.9 → Terbaru: v3.1.9</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.10 → Terbaru: v3.1.10</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -5200,7 +5727,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.9</span></div>
+        <div class="st-modal-title"><span>🧪 Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.10</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -5425,7 +5952,7 @@
 <div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
   <aside id="lmSidebar" aria-label="Panel Lapak Mode Lite">
     <div class="lm-sb-header lm-sb-full-only">
-      <div class="cs-brand-dd" id="liteBrandDd">
+      <div class="cs-brand-dd" id="liteBrandDd" oncontextmenu="LiteModeEngine.onBrandDropdownContextMenu('liteBrandDd', event)">
         <button type="button" class="cs-brand-btn lite" onclick="toggleBrandModeMenu('liteBrandDd', event)" title="Pilih Mode Aplikasi: Codeshop Desk (Normal) atau Codeshop Lite">
           <span>⚡ Codeshop Lite</span>
           <span class="cs-brand-caret">▾</span>
@@ -5435,10 +5962,37 @@
             <span class="cs-bo-main"><span>🖥 Codeshop Desk</span></span>
             <span class="cs-bo-sub">Mode Normal • Webview Lengkap &amp; AI</span>
           </button>
-          <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('LITE')">
+          <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('LITE')" oncontextmenu="LiteModeEngine.onBrandDropdownContextMenu('liteBrandDd', event)">
             <span class="cs-bo-main"><span>⚡ Codeshop Lite</span><span class="cs-bo-check">✓</span></span>
             <span class="cs-bo-sub">Pure API • 0 Webview • Super Hemat RAM</span>
           </button>
+          <div class="cs-skin-panel" onclick="event.stopPropagation()">
+            <div class="cs-skin-head">
+              <span>🎨 Custom Skin Lite</span>
+              <span id="lmSkinCurPill_full" class="cs-skin-cur-pill">⚡ Polos</span>
+            </div>
+            <div class="cs-skin-slider-wrap">
+              <input type="range" id="lmSkinSlider_full" class="cs-skin-slider" min="0" max="3" step="1" value="0" oninput="LiteModeEngine.setLiteSkinByIndex(this.value)">
+            </div>
+            <div class="cs-skin-stops">
+              <button type="button" class="cs-skin-stop active" data-skin-idx="0" onclick="LiteModeEngine.setLiteSkinByIndex(0)" title="Skin Bawaan Polos">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#f4f5f7 50%,#ee4d2d 50%);"></span>
+                <span>Polos</span>
+              </button>
+              <button type="button" class="cs-skin-stop" data-skin-idx="1" onclick="LiteModeEngine.setLiteSkinByIndex(1)" title="Puding Retro (Krem, Terakota &amp; Kuning Mentega)">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#F7D174 50%,#C84B31 50%);"></span>
+                <span>Puding</span>
+              </button>
+              <button type="button" class="cs-skin-stop" data-skin-idx="2" onclick="LiteModeEngine.setLiteSkinByIndex(2)" title="Kucing Gendut (Kertas Hangat Monokrom Bauhaus)">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#E6E1D7 50%,#111111 50%);"></span>
+                <span>Kucing</span>
+              </button>
+              <button type="button" class="cs-skin-stop" data-skin-idx="3" onclick="LiteModeEngine.setLiteSkinByIndex(3)" title="Gulali Gemoy (Pink Pastel, Lilac &amp; Renda)">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#FDE2EF 50%,#9E92E8 50%);"></span>
+                <span>Gulali</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <button type="button" id="lmSidebarMinBtn" class="lm-sb-min-btn" title="Minimize panel daftar lapak kiri" onclick="LiteModeEngine.toggleLiteSidebar(true)">◀</button>
@@ -5447,17 +6001,44 @@
     <!-- Header mini saat panel diminimize -->
     <div class="lm-sb-mini-only" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:100%;">
       <button type="button" class="lm-mini-btn" title="Perluas panel daftar lapak kiri" onclick="LiteModeEngine.toggleLiteSidebar(false)">▶</button>
-      <div class="cs-brand-dd" id="liteBrandMiniDd">
+      <div class="cs-brand-dd" id="liteBrandMiniDd" oncontextmenu="LiteModeEngine.onBrandDropdownContextMenu('liteBrandMiniDd', event)">
         <button type="button" class="lm-mini-btn active" onclick="toggleBrandModeMenu('liteBrandMiniDd', event)" title="Ganti Mode: Codeshop Desk / Codeshop Lite">⚡</button>
         <div class="cs-brand-menu" style="left:46px; top:0;">
           <button type="button" class="cs-brand-opt" onclick="selectAppModeFromDropdown('NORMAL')">
             <span class="cs-bo-main"><span>🖥 Codeshop Desk</span></span>
             <span class="cs-bo-sub">Mode Normal • Webview Lengkap &amp; AI</span>
           </button>
-          <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('LITE')">
+          <button type="button" class="cs-brand-opt active" onclick="selectAppModeFromDropdown('LITE')" oncontextmenu="LiteModeEngine.onBrandDropdownContextMenu('liteBrandMiniDd', event)">
             <span class="cs-bo-main"><span>⚡ Codeshop Lite</span><span class="cs-bo-check">✓</span></span>
             <span class="cs-bo-sub">Pure API • 0 Webview • Super Hemat RAM</span>
           </button>
+          <div class="cs-skin-panel" onclick="event.stopPropagation()">
+            <div class="cs-skin-head">
+              <span>🎨 Custom Skin Lite</span>
+              <span id="lmSkinCurPill_mini" class="cs-skin-cur-pill">⚡ Polos</span>
+            </div>
+            <div class="cs-skin-slider-wrap">
+              <input type="range" id="lmSkinSlider_mini" class="cs-skin-slider" min="0" max="3" step="1" value="0" oninput="LiteModeEngine.setLiteSkinByIndex(this.value)">
+            </div>
+            <div class="cs-skin-stops">
+              <button type="button" class="cs-skin-stop active" data-skin-idx="0" onclick="LiteModeEngine.setLiteSkinByIndex(0)" title="Skin Bawaan Polos">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#f4f5f7 50%,#ee4d2d 50%);"></span>
+                <span>Polos</span>
+              </button>
+              <button type="button" class="cs-skin-stop" data-skin-idx="1" onclick="LiteModeEngine.setLiteSkinByIndex(1)" title="Puding Retro (Krem, Terakota &amp; Kuning Mentega)">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#F7D174 50%,#C84B31 50%);"></span>
+                <span>Puding</span>
+              </button>
+              <button type="button" class="cs-skin-stop" data-skin-idx="2" onclick="LiteModeEngine.setLiteSkinByIndex(2)" title="Kucing Gendut (Kertas Hangat Monokrom Bauhaus)">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#E6E1D7 50%,#111111 50%);"></span>
+                <span>Kucing</span>
+              </button>
+              <button type="button" class="cs-skin-stop" data-skin-idx="3" onclick="LiteModeEngine.setLiteSkinByIndex(3)" title="Gulali Gemoy (Pink Pastel, Lilac &amp; Renda)">
+                <span class="cs-skin-swatch" style="background:linear-gradient(135deg,#FDE2EF 50%,#9E92E8 50%);"></span>
+                <span>Gulali</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -5504,7 +6085,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.9</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.10</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -5595,7 +6176,7 @@
   </div>
 
 
-  <!-- === v3.1.9: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
+  <!-- === v3.1.10: MODE MARKETING — KELOLA PRODUK SHOPEE & TIKTOK (ALL-IN-ONE UPDATER v6.6.0 MULTI-LAPAK) === -->
   <div id="lmProductUpdaterStage" class="pu-theme-shopee" aria-label="Kelola Produk Multi-Lapak v6.6.0">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kelola Produk">
@@ -5930,7 +6511,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.9: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
+  <!-- === v3.1.10: MODE MARKETING — PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR) === -->
   <div id="lmPerfStage" class="perf-theme-shopee" aria-label="Performa Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Performa Toko">
@@ -6028,7 +6609,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.9: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
+  <!-- === v3.1.10: MODE MARKETING — KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10) === -->
   <div id="lmHealthStage" class="hlt-theme-shopee" aria-label="Kesehatan Toko Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Kesehatan Toko">
@@ -6101,7 +6682,7 @@
     </div>
   </div>
 
-  <!-- === v3.1.9: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
+  <!-- === v3.1.10: MODE MARKETING — OVERVIEW IKLAN MULTI-LAPAK (SHOPEE & TOKOPEDIA/TIKTOK) === -->
   <div id="lmAdsStage" class="ads-theme-shopee" aria-label="Overview Iklan Multi-Lapak">
     <div class="pu-store-bar">
       <div class="pu-plat-wrap" title="Pilih Platform Iklan">
@@ -6500,7 +7081,10 @@
   }
 
   function closeAllBrandModeMenus() {
-    document.querySelectorAll('.cs-brand-dd.open').forEach((el) => el.classList.remove('open'));
+    document.querySelectorAll('.cs-brand-dd.open, .cs-brand-dd.skin-unlocked').forEach((el) => {
+      el.classList.remove('open');
+      el.classList.remove('skin-unlocked');
+    });
   }
 
   function toggleBrandModeMenu(ddId, ev) {
@@ -19165,7 +19749,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.9'
+        version: '3.1.10'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -20236,7 +20820,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.9', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.10', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -21935,7 +22519,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.9)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.10)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -23553,6 +24137,12 @@
       })(),
       marketingMode: (() => {
         try { return localStorage.getItem('CODESHOP_LITE_MARKETING_MODE_V1') === '1'; } catch { return false; }
+      })(),
+      skinId: (() => {
+        try {
+          const v = localStorage.getItem('CODESHOP_LITE_SKIN_V1') || 'default';
+          return ['default', 'puding', 'kucing', 'gulali'].includes(v) ? v : 'default';
+        } catch { return 'default'; }
       })(),
       collapsedGroups: new Set(),
       hiddenFeatures: (() => {
@@ -27298,7 +27888,7 @@
       disconnectAllRealtimeSockets();
     }
 
-    // === v3.1.9: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
+    // === v3.1.10: LITE SIDEBAR (STATUS LOGIN/ONLINE, LIST LAPAK TANPA AI, BADGES) & LITE TASK MANAGER ===
     function applyLiteSidebarUiState() {
       const sb = document.getElementById('lmSidebar');
       const expBtn = document.getElementById('lmExpandSbHeaderBtn');
@@ -27358,6 +27948,64 @@
       if (state.collapsedGroups.has(gk)) state.collapsedGroups.delete(gk);
       else state.collapsedGroups.add(gk);
       renderList(true);
+    }
+
+    const LITE_SKINS = [
+      { id: 'default', label: '⚡ Polos (Default)', short: '⚡ Polos', cls: '' },
+      { id: 'puding',  label: '🍮 Puding Retro',    short: '🍮 Puding Retro', cls: 'lm-skin-puding' },
+      { id: 'kucing',  label: '🐱 Kucing Gendut',   short: '🐱 Kucing Gendut', cls: 'lm-skin-kucing' },
+      { id: 'gulali',  label: '🎀 Gulali Gemoy',    short: '🎀 Gulali Gemoy', cls: 'lm-skin-gulali' }
+    ];
+
+    function applyLiteSkin(skinId = state.skinId, notify = false) {
+      const idx = Math.max(0, LITE_SKINS.findIndex((s) => s.id === skinId));
+      const skin = LITE_SKINS[idx] || LITE_SKINS[0];
+      state.skinId = skin.id;
+      try { localStorage.setItem('CODESHOP_LITE_SKIN_V1', skin.id); } catch (_) {}
+
+      const targets = [
+        document.getElementById('lite-mode-root'),
+        document.getElementById('lmEditDashModalBackdrop')
+      ];
+      const allSkinClasses = LITE_SKINS.map((s) => s.cls).filter(Boolean);
+      targets.forEach((el) => {
+        if (!el) return;
+        allSkinClasses.forEach((c) => el.classList.remove(c));
+        if (skin.cls) el.classList.add(skin.cls);
+      });
+
+      ['full', 'mini'].forEach((sfx) => {
+        const sl = document.getElementById(`lmSkinSlider_${sfx}`);
+        if (sl) sl.value = String(idx);
+        const pill = document.getElementById(`lmSkinCurPill_${sfx}`);
+        if (pill) pill.innerText = skin.short;
+      });
+      document.querySelectorAll('.cs-skin-stop').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.skinIdx) === idx);
+      });
+      if (notify) {
+        showToast(`🎨 Skin Codeshop Lite: ${skin.label}`);
+      }
+    }
+
+    function setLiteSkinByIndex(idxVal) {
+      const i = Math.min(LITE_SKINS.length - 1, Math.max(0, parseInt(idxVal, 10) || 0));
+      applyLiteSkin(LITE_SKINS[i].id, true);
+    }
+
+    function onBrandDropdownContextMenu(ddId, ev) {
+      if (!ev || !ev.ctrlKey) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const el = document.getElementById(ddId);
+      if (!el) return;
+      const alreadyShown = el.classList.contains('open') && el.classList.contains('skin-unlocked');
+      closeAllBrandModeMenus();
+      if (!alreadyShown) {
+        applyLiteSkin(state.skinId, false);
+        el.classList.add('open');
+        el.classList.add('skin-unlocked');
+      }
     }
 
     function applyLiteDashboardVisibility() {
@@ -28651,7 +29299,7 @@
     }
 
 
-    // === v3.1.9: ENRICH GAMBAR & HARGA KARTU PRODUK DI CHATROOM (SHOPEE & TOKOPEDIA/TIKTOK) ===
+    // === v3.1.10: ENRICH GAMBAR & HARGA KARTU PRODUK DI CHATROOM (SHOPEE & TOKOPEDIA/TIKTOK) ===
     async function enrichRoomProductCards(acc, msgs, roomKey) {
       if (!acc || !Array.isArray(msgs) || !msgs.length) return;
       const missing = [];
@@ -29375,6 +30023,7 @@
       if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
       if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
       if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
+      applyLiteSkin(state.skinId, false);
       applyMarketingModeUi();
       switchMainTab(getFirstVisibleLiteTab(Boolean(state.marketingMode)));
       applyLiteSidebarUiState();
@@ -29414,7 +30063,7 @@
         if (state.active && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.9 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.10 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -29490,6 +30139,9 @@
       closeLiteEditDashboardModal,
       saveLiteEditDashboardModal,
       restoreLiteDashboardDefault,
+      applyLiteSkin,
+      setLiteSkinByIndex,
+      onBrandDropdownContextMenu,
       copyOrderSalesData,
       copySelectedOrderSalesData,
       copyOrderAddress,
@@ -29526,7 +30178,7 @@
 
 
   // ============================================================================
-  // v3.1.9: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
+  // v3.1.10: ALL-IN-ONE PRODUCT UPDATER v6.6.0 (MULTI-LAPAK SAME-ORIGIN PURE API)
   // Shopee Seller Center (12 Lapak) + Tokopedia / TikTok Shop (14 Lapak)
   // Menggunakan Ephemeral 1KB Same-Origin Runner -> 100% HttpOnly Cookies + 0 Webview RAM
   // ============================================================================
@@ -33155,7 +33807,7 @@
   window.LiteProductUpdater = LiteProductUpdater;
 
   // ============================================================================
-  // v3.1.9: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
+  // v3.1.10: OVERVIEW IKLAN MULTI-LAPAK (SHOPEE 8 METRIK + SALDO + GRAFIK |
   //         TOKOPEDIA / TIKTOK SHOP 5 METRIK + GRAFIK) — PURE API 0 WEBVIEW RAM
   // ============================================================================
   const LiteAdsDashboard = (() => {
@@ -34635,7 +35287,7 @@
   window.LiteAdsDashboard = LiteAdsDashboard;
 
   // ============================================================================
-  // v3.1.9: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
+  // v3.1.10: PERFORMA TOKO MULTI-LAPAK (5 WAYS DATA COLLECTOR ENGINE)
   //         SHOPEE (10 METRIK) | TOKOPEDIA (9 METRIK) | TIKTOK SHOP (9 METRIK)
   //         PURE API (0 WEBVIEW RAM) + AUTO-DISCOVER ENDPOINT + COPY 5 WAYS
   // ============================================================================
@@ -36057,7 +36709,7 @@
   window.LitePerfDashboard = LitePerfDashboard;
 
   // ============================================================================
-  // v3.1.9: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
+  // v3.1.10: KESEHATAN TOKO MULTI-LAPAK (SKOR PEMBOBOTAN X/10)
   //         SHOPEE (9 METRIK) | TOKOPEDIA & TIKTOK SHOP (12 METRIK)
   //         EPHEMERAL SCRAPER (0 WEBVIEW RAM) + CACHE LOKAL + COPY TSV / CSV
   // ============================================================================
