@@ -1,9 +1,9 @@
 {
-  "version": "3.1.16",
+  "version": "3.1.18",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "418da9854762fd29f6e3b1e52e8daa4d0a03acfa16b5e515d5b8cbe433479c2b",
-  "notes": "v3.1.16 (Fix CORS [bg-execute-report] Accurate Online): Pindahkan seluruh eksekusi laporan, polling bg-proc-response.do, dan unduh Excel export-report.do di iris-report.accurate.id ke jalur Node.js HTTPS langsung (0% CORS block, auto-deteksi host report, auto-dekompresi & 0 webview menetap di RAM).",
-  "releasedAt": "11 Des 2026 14:40 WIB",
+  "sha256": "88d0015389416f5dec7c09f3bb30f9c92efcfa715a98b1c9e10937d5c5c66810",
+  "notes": "v3.1.18 (Tahap 1 \u2014 Aturan SKU Multiplier (N)x & Filter Checkbox -AFFILIATE di Kelola Produk): 1) Pencarian SKU dasar (mis. CDS/PTH/57x30/LES) di semua mode termasuk Exact SKU otomatis memunculkan variasi multiplier (100)xCDS/PTH/57x30/LES beserta badge \u00d7100; 2) Tambah checkbox -AFFILIATE di sebelah kanan kolom Search untuk centang/non-centang pengikutsertaan SKU -AFFILIATE secara instan (0ms tanpa fetch ulang) dan ikut berlaku pada Batch Excel.",
+  "releasedAt": "12 Des 2026 09:42 WIB",
   "installerUrl": ""
 }
