@@ -1,9 +1,9 @@
 {
-  "version": "3.1.21",
+  "version": "3.1.22",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "515fa236ad872fd2813ad4e48fad497059cadec620a6aad403694fa1acbc3613",
-  "notes": "v3.1.21 (Auto Silent-Refresh Sesi Dingin, Semaphore Prioritas, Mode Marketing & Fix Total Pesanan Shopee Lite): 1) Auto Silent-Refresh Sesi Dingin (silentWarmupStoreSession) \u2014 1x handshake latar belakang ke portal Shopee/Tokped-TT bila token semalaman dingin (0 webview menetap di RAM, cooldown 3 menit untuk toko yang belum login); 2) Auto-Retry transparan saat Pencarian Produk (Kelola Produk) & Auth Chat Shopee/Tokped-TT; 3) Antrean Global Semaphore (maks. 4 paralel + jalur prioritas untuk pencarian produk + timer timeout baru jalan setelah slot didapat); 4) Prioritas Mode Marketing (startup tidak ditabrak sync chat 26 lapak, sync chat/pesanan/retur dibatasi maks. 5 paralel, tombol Sync header menyegarkan tab Marketing aktif); 5) Fix total Pesanan Shopee di Codeshop Lite (hapus guard sesi dingin, waterfall 4 endpoint kartu pesanan + fallback silent capture /portal/sale/order?type=... untuk tembus WAF Shopee, fix tab URGENT_INSTANT & Belum Bayar). Kumulatif mencakup seluruh perbaikan v3.1.20 (Upload Video Massal Shopee & Partial Protobuf).",
-  "releasedAt": "12 Des 2026 11:25 WIB",
+  "sha256": "2073d8c5c8074964d0f4dcb8b7b065c1b6a81ce687a3abe30f1d6784e1e18273",
+  "notes": "v3.1.22 (Fix Total Kartu Pesanan Shopee Lite + Deteksi Akurat Level Toko Biasa/Star/Star+/Mall Shopee & Power Shop/Mall Tokopedia): 1) Pesanan Shopee di Codeshop Lite kini divalidasi ketat dengan isRichShopeeOrderCard (auto-purge cache stub Rp0/Status # -), memisahkan pemetaan list_type vs status Shopee, dan auto-hydrate paralel via get_one_order jika batch card kosong sehingga tampil lengkap (No. Pesanan, foto produk, nama barang, pembeli, kurir, status, Rp, jam) identik dengan TikTok; 2) Kesehatan Toko Shopee kini mendeteksi level Toko Biasa / Star / Star+ / Shopee Mall dari kombinasi API resmi (shop_info, login, preferred_seller, accounthealth) + DOM badge/img/class (tidak lagi cuma baca .ps-badge mentah); 3) Kesehatan Toko Tokopedia/TikTok kini mendeteksi & menampilkan kolom Level (Mall / Power Shop / Toko Biasa) dari kombinasi API seller/common/get, power_shop, star_shop, badge/list, mall/status + profil navbar (lengkap di tabel, banner fokus, sort, Copy Tabel TSV & Export CSV). Kumulatif mencakup v3.1.21.",
+  "releasedAt": "12 Des 2026 12:25 WIB",
   "installerUrl": ""
 }
