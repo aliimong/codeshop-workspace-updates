@@ -1,9 +1,9 @@
 {
-  "version": "3.1.18",
+  "version": "3.1.19",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "88d0015389416f5dec7c09f3bb30f9c92efcfa715a98b1c9e10937d5c5c66810",
-  "notes": "v3.1.18 (Tahap 1 \u2014 Aturan SKU Multiplier (N)x & Filter Checkbox -AFFILIATE di Kelola Produk): 1) Pencarian SKU dasar (mis. CDS/PTH/57x30/LES) di semua mode termasuk Exact SKU otomatis memunculkan variasi multiplier (100)xCDS/PTH/57x30/LES beserta badge \u00d7100; 2) Tambah checkbox -AFFILIATE di sebelah kanan kolom Search untuk centang/non-centang pengikutsertaan SKU -AFFILIATE secara instan (0ms tanpa fetch ulang) dan ikut berlaku pada Batch Excel.",
-  "releasedAt": "12 Des 2026 09:42 WIB",
+  "sha256": "554d404f56642297b9af39e9623373c63fbbb95b4766dd95ff0f881c0afc0988",
+  "notes": "v3.1.19 (Tahap 2 \u2014 AI Abaikan Balasan Otomatis (PPN) & Fix Upload Video Shopee HTTP 403): 1) Sistem AI kini mendeteksi & mengabaikan seluruh Balasan Otomatis (termasuk yg mengandung kata \"(PPN)\", Auto-Reply, Pesan Otomatis, & label DOM auto-reply) di Shopee maupun Tokopedia/TikTok \u2014 dianggap belum dibalas CS sehingga AI langsung membalas chat pembeli; 2) Perbaikan total Upload Video Massal Shopee (bebas HTTP 403) menggunakan Native Official Shopee Product-Page Uploader sementara (0 webview menetap di RAM, 1x upload per lapak lalu diterapkan ke semua produk terpilih).",
+  "releasedAt": "12 Des 2026 09:50 WIB",
   "installerUrl": ""
 }
