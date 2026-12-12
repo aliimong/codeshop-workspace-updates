@@ -1,9 +1,9 @@
 {
-  "version": "3.1.19",
+  "version": "3.1.21",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "554d404f56642297b9af39e9623373c63fbbb95b4766dd95ff0f881c0afc0988",
-  "notes": "v3.1.19 (Tahap 2 \u2014 AI Abaikan Balasan Otomatis (PPN) & Fix Upload Video Shopee HTTP 403): 1) Sistem AI kini mendeteksi & mengabaikan seluruh Balasan Otomatis (termasuk yg mengandung kata \"(PPN)\", Auto-Reply, Pesan Otomatis, & label DOM auto-reply) di Shopee maupun Tokopedia/TikTok \u2014 dianggap belum dibalas CS sehingga AI langsung membalas chat pembeli; 2) Perbaikan total Upload Video Massal Shopee (bebas HTTP 403) menggunakan Native Official Shopee Product-Page Uploader sementara (0 webview menetap di RAM, 1x upload per lapak lalu diterapkan ke semua produk terpilih).",
-  "releasedAt": "12 Des 2026 09:50 WIB",
+  "sha256": "515fa236ad872fd2813ad4e48fad497059cadec620a6aad403694fa1acbc3613",
+  "notes": "v3.1.21 (Auto Silent-Refresh Sesi Dingin, Semaphore Prioritas, Mode Marketing & Fix Total Pesanan Shopee Lite): 1) Auto Silent-Refresh Sesi Dingin (silentWarmupStoreSession) \u2014 1x handshake latar belakang ke portal Shopee/Tokped-TT bila token semalaman dingin (0 webview menetap di RAM, cooldown 3 menit untuk toko yang belum login); 2) Auto-Retry transparan saat Pencarian Produk (Kelola Produk) & Auth Chat Shopee/Tokped-TT; 3) Antrean Global Semaphore (maks. 4 paralel + jalur prioritas untuk pencarian produk + timer timeout baru jalan setelah slot didapat); 4) Prioritas Mode Marketing (startup tidak ditabrak sync chat 26 lapak, sync chat/pesanan/retur dibatasi maks. 5 paralel, tombol Sync header menyegarkan tab Marketing aktif); 5) Fix total Pesanan Shopee di Codeshop Lite (hapus guard sesi dingin, waterfall 4 endpoint kartu pesanan + fallback silent capture /portal/sale/order?type=... untuk tembus WAF Shopee, fix tab URGENT_INSTANT & Belum Bayar). Kumulatif mencakup seluruh perbaikan v3.1.20 (Upload Video Massal Shopee & Partial Protobuf).",
+  "releasedAt": "12 Des 2026 11:25 WIB",
   "installerUrl": ""
 }
