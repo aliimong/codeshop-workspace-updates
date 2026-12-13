@@ -1,9 +1,9 @@
 {
-  "version": "3.1.29",
+  "version": "3.1.30",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f8852905bdc310371e4e380b62f930419c86d7492aa9ea9250c20347772569ee",
-  "notes": "v3.1.29 (Fix Gambar Produk Chat Instan + 100% Muncul + Tetap Ringan RAM 4-8GB): 1) Hapus manipulasi akhiran _tn yang membuat gambar Shopee gagal render; 2) Pre-Cache Katalog 0-Webview otomatis 1x per toko Online (top 100 Shopee via webchat/products/list + top 50 Tokped/TT via list_local_products) & panen otomatis gambar dari data Pesanan sehingga mayoritas kartu produk muncul instan 0ms; 3) Enrich Kartu Produk 3-Tingkat: Tier 1 paralel 0-webview (termasuk endpoint native webchat/api/v1.2/products/{id} & mini/products/{id}) dengan render progresif -> Tier 2 /robots.txt 1KB (5 dtk) -> Tier 3 fallback penuh SHOPEE_BASE/TIKTOK_BASE (15 dtk, images=no) bila Tier 2 kosong sehingga 100% pasti muncul; 4) Pertahankan Zero-Webview Fast-Skip toko belum login (cek dual-origin Shopee) & batas adaptif maks 2 webview di perangkat <=8GB RAM. Kumulatif mencakup v3.1.23-v3.1.28.",
-  "releasedAt": "14 Des 2026 03:22 WIB",
+  "sha256": "bee20d2b64b96fbce5f7a2ae4904398c78255ad1b0f02951d595a0f273a810e9",
+  "notes": "v3.1.30 (Fix Total Gambar Produk Chat Shopee): 1) Suntik SPC_CDS, csrftoken, dan Bearer token asli ke runner Chromium Shopee + jalankan 6 endpoint fallback (/webchat/api/v1.2/products/{id}, /mini/products/{id}, /api/v3/product/get_product_info, /api/v3/opt/mpsku/list/v2/search_product_list by product_id & keyword, /api/v3/mpsku/list/get_product_list search_type=product_id, dan /api/v2/item/get); 2) Parser universal extractShopeeImgRaw() mendukung array images, gallery_image_list, objek gambar, & sanitasi otomatis cache localStorage lama yg rusak; 3) Perbaiki onProdImgError agar mencoba 4 jalur CDN Shopee berbeda tanpa looping + perbaiki per_page=20 di pre-cache katalog Shopee; 4) Sinkronisasi update gambar langsung ke state.roomMessages agar tidak tertimpa poll 1 detik. Kumulatif mencakup v3.1.23-v3.1.29.",
+  "releasedAt": "14 Des 2026 03:39 WIB",
   "installerUrl": ""
 }
