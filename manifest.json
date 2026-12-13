@@ -1,9 +1,9 @@
 {
-  "version": "3.1.22",
+  "version": "3.1.26",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "2073d8c5c8074964d0f4dcb8b7b065c1b6a81ce687a3abe30f1d6784e1e18273",
-  "notes": "v3.1.22 (Fix Total Kartu Pesanan Shopee Lite + Deteksi Akurat Level Toko Biasa/Star/Star+/Mall Shopee & Power Shop/Mall Tokopedia): 1) Pesanan Shopee di Codeshop Lite kini divalidasi ketat dengan isRichShopeeOrderCard (auto-purge cache stub Rp0/Status # -), memisahkan pemetaan list_type vs status Shopee, dan auto-hydrate paralel via get_one_order jika batch card kosong sehingga tampil lengkap (No. Pesanan, foto produk, nama barang, pembeli, kurir, status, Rp, jam) identik dengan TikTok; 2) Kesehatan Toko Shopee kini mendeteksi level Toko Biasa / Star / Star+ / Shopee Mall dari kombinasi API resmi (shop_info, login, preferred_seller, accounthealth) + DOM badge/img/class (tidak lagi cuma baca .ps-badge mentah); 3) Kesehatan Toko Tokopedia/TikTok kini mendeteksi & menampilkan kolom Level (Mall / Power Shop / Toko Biasa) dari kombinasi API seller/common/get, power_shop, star_shop, badge/list, mall/status + profil navbar (lengkap di tabel, banner fokus, sort, Copy Tabel TSV & Export CSV). Kumulatif mencakup v3.1.21.",
-  "releasedAt": "12 Des 2026 12:25 WIB",
+  "sha256": "8e9f521d8fbd85462c0b7d6a2fdd8fee12272205b0d4e7e370438ba411186c81",
+  "notes": "v3.1.26 (Rilis Kumulatif Final 3 Tahap): 1) Menu Baru 'Pesanan COS' (Monitor Multigudang Realtime) setelah menu Pesanan \u2014 100% Pure API 0 Webview terikat sesi akun COS, scan paralel multigudang, auto-refresh khusus cabang tercentang, suara notifikasi pesanan baru per cabang, filter multi-cabang/ekspedisi/status/Instant/Mendesak, badge Invoice Merah/Hijau + status Cetak Resi, Export CSV, terdaftar di Edit Dashboard, dan klik kartu langsung membuka panel Detail Pesanan Pro lengkap (Copy Data Penjualan, Chat Pembeli, Catatan, Cek Stok Accurate, Rincian Keuangan, Tracking, plus Buka di Chrome pilih profil); 2) Foto Profil Bulat + Username Pemesan di semua daftar Pesanan, Pesanan COS, dan Retur/Batal (diperkaya otomatis dari cache percakapan); 3) Pemilih Profil Google Chrome Langsung (Buka di Chrome \u25be) auto-scan Local State + simpan default profil Chrome per lapak; 4) Smart Multi-Range (> 1 Bulan hingga 366 hari) otomatis tanpa checkbox di Performa Toko & Overview Iklan (Shopee, Tokopedia, TikTok) lengkap dengan Smart Partitioning, hitung ulang rasio berbobot, grafik tren tersambung, cache potongan sesi & tombol Stop. Kumulatif mencakup v3.1.23\u2013v3.1.25.",
+  "releasedAt": "14 Des 2026 02:18 WIB",
   "installerUrl": ""
 }
