@@ -1,9 +1,9 @@
 {
-  "version": "3.1.27",
+  "version": "3.1.28",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "55d95742428b7429735988e490faeef83f79b8c2831a5ceaf1dbdeea954e8d65",
-  "notes": "v3.1.27: 1) Perbaikan foto, judul asli & harga kartu produk di ruang Chat (Shopee & Tokopedia/TikTok) via Same-Origin Chromium batch hydrator (/api/v3/product/get_product_info & /api/v1/product/local/product/get), termasuk menimpa teks placeholder 'shared a product'; 2) Perbaikan parser chat Tokopedia/TikTok agar pesan teks biasa ('ada stock?') dengan ext.toko_content tidak lagi berubah menjadi kartu produk, serta menyembunyikan box '[card_greeting]' di atas teks sapaan; 3) Perbaikan pencarian produk panel kanan Chat ('Produk \u2022 COS / CSS') menggunakan same-origin search engine yang sama dengan Kelola Produk + normalisasi otomatis tanda kali (\u00d7 -> x, '57x30' & '57 x 30') dan stok akurat. Kumulatif mencakup seluruh fitur v3.1.23\u2013v3.1.26.",
-  "releasedAt": "14 Des 2026 02:48 WIB",
+  "sha256": "680c09a465be16f211544fc0932b0bb308829ccc6ae9f4304c8b559e7943e82d",
+  "notes": "v3.1.28 (Optimasi Ringan & Cepat untuk Laptop Spek Rendah 4-8GB RAM): 1) Zero-Webview Fast-Skip (inspectPartitionAuthCookies) sehingga toko yang belum login tidak pernah lagi membuka webview warmup di belakang layar + backoff 3 menit & cooldown 10 menit; 2) Hardware-Adaptive Webview Limiter (maks 2 webview di perangkat <=8GB RAM / <=4 core, maks 3 di >=16GB RAM); 3) Enrich kartu produk Chat & Pencarian Produk panel kanan kini mencoba direct liteFetch paralel (0 webview) terlebih dahulu, dan fallback memakai 1KB /robots.txt (bukan halaman Seller Centre penuh) sehingga beban RAM/CPU turun drastis & gambar muncul jauh lebih cepat; 4) Thumbnail ringan _tn untuk kartu produk Chat & panel kanan (zoom tetap resolusi penuh) + cache metadata persisten diperbesar ke 600 produk. Kumulatif mencakup seluruh fitur v3.1.23-v3.1.27.",
+  "releasedAt": "14 Des 2026 03:06 WIB",
   "installerUrl": ""
 }
