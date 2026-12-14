@@ -1,9 +1,9 @@
 {
-  "version": "3.1.39",
+  "version": "3.1.40",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "cb3a3b09f20822b329191ae4945b05d455f16e99a272ffb6d8493258f38e0b39",
-  "notes": "v3.1.39 (Compact Multi-Store Dropdown di Semua Menu Marketing + Fix Auto-Boost 'token not found' + Fix Tagihan Iklan HTTP 403 + Jadwal Auto-Boost 08:15 WIB): 1) Seluruh 5 menu Mode Marketing (Kelola Produk, Performa Toko, Kesehatan Toko, Status Toko & Pelanggaran, dan Iklan) kini menggunakan Dropdown Multi-Pilih Toko yang ringkas 1 baris (bisa cari cabang, pilih 1, beberapa, Pilih yg Login, Semua, atau Kosongkan tanpa menutup dropdown); 2) Fix error 'token not found' pada POST /api/v3/opt/product/boost_product/ dengan Same-Origin Seller Centre Runner + auto-fallback halaman produk live; 3) Fix error HTTP 403 pada Tagihan Iklan (/api/pas/v1/wallet/get/ & /transaction_history/get/) dengan Origin header + Same-Origin PAS Runner fallback; 4) Penjadwalan Auto-Boost default jam 08:15 pagi WIB (bisa mode Mulai 08:15 Tiap 4 Jam, Sekali Sehari 08:15, atau 24 Jam Tiap Slot Kosong).",
-  "releasedAt": "14 Des 2026 20:38 WIB",
+  "sha256": "12015d0757a79021c15d156a6dd96f3f401162b483d235a566d8821681de74fc",
+  "notes": "v3.1.40 (Fix CSRF Validation Fail pada Performa & Naikkan Produk + Baris Kompak & Scrollable Eksekusi Star+ + Resizable Column Width di Semua Tabel Data): 1) Fix error 'csrf validation fail' pada toko baru/dingin (seperti CSS) di submenu Performa & Naikkan Produk dengan auto-warmup sesi Shopee Seller Centre + sinkronisasi otomatis cookie SPC_CDS & x-csrftoken; 2) Perkecil tinggi baris tabel Status Toko & Pelanggaran agar muat banyak baris sekaligus, dengan sel teks panjang seperti 'Eksekusi Menuju Star+ (Action Plan)' ikut mengecil dan dapat di-scroll vertikal di dalam sel; 3) Tambah fitur atur lebar kolom (drag tepi kanan header kolom <th>, double-click untuk reset, tersimpan permanen di localStorage) untuk SELURUH tabel tarikan data di aplikasi.",
+  "releasedAt": "14 Des 2026 20:48 WIB",
   "installerUrl": ""
 }
