@@ -1,9 +1,9 @@
 {
-  "version": "3.1.32",
+  "version": "3.1.33",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f62e73df7adba3dfa4809e174cd0835a59b8d3be4cfcc0de0956d4609e8ea698",
-  "notes": "v3.1.32 (Fix Total Login Stuck + Pemanggilan Data Mode Lite + Auto-Save/Auto-Fill Password Accurate & Marketplace): 1) Hapus status 'Belum Login' palsu: error timeout/koneksi lambat tidak lagi memunculkan tombol Login atau masuk banner Login Diperlukan (auto-retry 10 dtk); tombol Push/Sync/Masuk Lite otomatis mereset cooldown & cache error; 2) Fix pemanggilan data toko yg sudah login: Same-Origin HttpOnly Cookie Rescue untuk Chat Shopee, valid SPC_CDS UUID + portal webchat token di Shopee, dual-origin Tokopedia/TikTok (seller-id.tokopedia.com & seller-id.tiktok.com) + auto-resolve oec_seller_id untuk Chat, Pesanan & Retur; 3) Fitur Auto-Save & Auto-Fill Password tersimpan lokal (saved_credentials.json) untuk Accurate Online (termasuk tombol 1-klik Auto-Fill & Login + editor akun di modal Login Accurate) serta halaman login toko Shopee & Tokped/TT. Semua fix v3.1.23-v3.1.31 tetap utuh.",
-  "releasedAt": "14 Des 2026 14:40 WIB",
+  "sha256": "44e0d7f1d93faea6de09495b7260002206468776e1d66fb4f982d8c4dc1bb639",
+  "notes": "v3.1.33 (Fix Total Status 'Perlu Login' Palsu & Pemanggilan Data Marketing Shopee + Tokopedia/TikTok): 1) Sinkronisasi status Online lintas semua tab: jika toko sudah berhasil menarik Chat, Pesanan, atau Retur (mis. COS), otomatis terbaca Online di Kelola Produk, Performa Toko, Kesehatan Toko & Iklan tanpa cek ulang; 2) Performa Toko Shopee kini otomatis pakai Same-Origin 1KB Chromium HttpOnly Cookie Rescue (tidak lagi gagal 401/403 lalu menuduh Perlu Login); 3) Performa Toko Tokopedia/TikTok kini punya jalur Tier-2 Same-Origin 1KB auto-resolve oec_seller_id + Tier-3 fallback Compass untuk 2 origin (seller-id.tokopedia.com & seller-id.tiktok.com); 4) Hapus pagar blokir 'Perlu Login' saat klik Ambil Data di Performa Toko, Kesehatan Toko, Iklan & Kelola Produk (Shopee + Tokped/TT) \u2014 klik Ambil Data selalu mencoba tarik live & langsung ubah chip toko jadi hijau Online saat sukses. Semua fitur & fix v3.1.23\u2013v3.1.32 tetap utuh.",
+  "releasedAt": "14 Des 2026 14:48 WIB",
   "installerUrl": ""
 }
