@@ -1,9 +1,9 @@
 {
-  "version": "3.1.31",
+  "version": "3.1.32",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "62de4554a9e59980c714e5b560e1712fcda07730e3995af22003f0385b2a0e98",
-  "notes": "v3.1.31 (Fix Total AI Auto-Reply Codeshop Desk \u2014 Balasan Otomatis (PPN) / Greeting Tidak Lagi Dianggap Sudah Dibalas): 1) Perluas isShopeeAutoGreeting() untuk menangkap (PPN), include/incl PPN, 'Mau transaksi incl...', 'Hai/Halo Sobat Codeshop/Barcode', serta bubble FAQ lanjutan (isAutoFollowUpFaqBubble); 2) Perbaiki scraper DOM Tokopedia/TikTok agar flag isAutoReply tidak pernah hilang di cabang link/Kartu Produk/gambar/fallback dan membaca sampai 2 level wrapper tanpa memotong teks; 3) Perbaiki scraper DOM Shopee agar membaca semua elemen <pre> dan wrapper hingga 3 level tanpa slice 600 karakter serta mencegah auto-reply bertautan link ditimpa menjadi Kartu Produk; 4) Jaring pengaman berbasis preview luar (isOutsideAutoReply) memastikan bubble SELLER auto-reply terakhir selalu diabaikan sehingga AI tetap membalas pesan pembeli. Kumulatif mencakup v3.1.23-v3.1.30.",
-  "releasedAt": "14 Des 2026 11:36 WIB",
+  "sha256": "f62e73df7adba3dfa4809e174cd0835a59b8d3be4cfcc0de0956d4609e8ea698",
+  "notes": "v3.1.32 (Fix Total Login Stuck + Pemanggilan Data Mode Lite + Auto-Save/Auto-Fill Password Accurate & Marketplace): 1) Hapus status 'Belum Login' palsu: error timeout/koneksi lambat tidak lagi memunculkan tombol Login atau masuk banner Login Diperlukan (auto-retry 10 dtk); tombol Push/Sync/Masuk Lite otomatis mereset cooldown & cache error; 2) Fix pemanggilan data toko yg sudah login: Same-Origin HttpOnly Cookie Rescue untuk Chat Shopee, valid SPC_CDS UUID + portal webchat token di Shopee, dual-origin Tokopedia/TikTok (seller-id.tokopedia.com & seller-id.tiktok.com) + auto-resolve oec_seller_id untuk Chat, Pesanan & Retur; 3) Fitur Auto-Save & Auto-Fill Password tersimpan lokal (saved_credentials.json) untuk Accurate Online (termasuk tombol 1-klik Auto-Fill & Login + editor akun di modal Login Accurate) serta halaman login toko Shopee & Tokped/TT. Semua fix v3.1.23-v3.1.31 tetap utuh.",
+  "releasedAt": "14 Des 2026 14:40 WIB",
   "installerUrl": ""
 }
