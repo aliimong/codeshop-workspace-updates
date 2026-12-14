@@ -1,9 +1,9 @@
 {
-  "version": "3.1.38",
+  "version": "3.1.39",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "822a6b1550c968bf5f8b52b9b22e487fb5f835a0d5147e5029a197035f27c4c8",
-  "notes": "v3.1.38 (Tahap 3/3 — Submenu Performa Produk 30 Hari & Naikkan Produk / Auto-Boost 5 Slot Shopee Multi-Lapak): 1) Tambah submenu baru 'Performa & Naikkan Produk' di dalam Menu Kelola Produk Shopee (Mode Lite Marketing) — Pure API 0-Webview dengan Multi-Lapak selector; 2) Filter performa & sortir langsung via API Shopee (/api/v3/opt/mpsku/list/v2/search_product_list): Penjualan Tertinggi, Penjualan Tinggi tapi Menurun, Kunjungan Tinggi Konversi Rendah, Konversi Tinggi Kunjungan Rendah, dan Peluang Produk Baru; 3) Tarik metrik performa 30 hari (/get_product_performance_info: Terjual 30 Hr, Kunjungan 30 Hr, Konversi %) + Smart Diagnosis & potensi iklan Blue Ocean (/get_smart_diagnosis_info); 4) Pantau live 5 slot Naikkan Produk (/get_bumped_product_list & /get_boost_info) dengan live countdown 4 jam per detik, eksekusi 1-klik (/api/v3/opt/product/boost_product/?version=3.1.0), Antrean Pin per toko (round-robin), serta Auto-Boost otomatis setiap 4 jam di latar belakang; 5) Export Excel (.xlsx) 2 Sheet estetis ('Performa & Boost Produk' & 'Rekap Slot Boost').",
-  "releasedAt": "14 Des 2026 20:18 WIB",
+  "sha256": "cb3a3b09f20822b329191ae4945b05d455f16e99a272ffb6d8493258f38e0b39",
+  "notes": "v3.1.39 (Compact Multi-Store Dropdown di Semua Menu Marketing + Fix Auto-Boost 'token not found' + Fix Tagihan Iklan HTTP 403 + Jadwal Auto-Boost 08:15 WIB): 1) Seluruh 5 menu Mode Marketing (Kelola Produk, Performa Toko, Kesehatan Toko, Status Toko & Pelanggaran, dan Iklan) kini menggunakan Dropdown Multi-Pilih Toko yang ringkas 1 baris (bisa cari cabang, pilih 1, beberapa, Pilih yg Login, Semua, atau Kosongkan tanpa menutup dropdown); 2) Fix error 'token not found' pada POST /api/v3/opt/product/boost_product/ dengan Same-Origin Seller Centre Runner + auto-fallback halaman produk live; 3) Fix error HTTP 403 pada Tagihan Iklan (/api/pas/v1/wallet/get/ & /transaction_history/get/) dengan Origin header + Same-Origin PAS Runner fallback; 4) Penjadwalan Auto-Boost default jam 08:15 pagi WIB (bisa mode Mulai 08:15 Tiap 4 Jam, Sekali Sehari 08:15, atau 24 Jam Tiap Slot Kosong).",
+  "releasedAt": "14 Des 2026 20:38 WIB",
   "installerUrl": ""
 }
