@@ -1,9 +1,9 @@
 {
-  "version": "3.1.30",
+  "version": "3.1.31",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "bee20d2b64b96fbce5f7a2ae4904398c78255ad1b0f02951d595a0f273a810e9",
-  "notes": "v3.1.30 (Fix Total Gambar Produk Chat Shopee): 1) Suntik SPC_CDS, csrftoken, dan Bearer token asli ke runner Chromium Shopee + jalankan 6 endpoint fallback (/webchat/api/v1.2/products/{id}, /mini/products/{id}, /api/v3/product/get_product_info, /api/v3/opt/mpsku/list/v2/search_product_list by product_id & keyword, /api/v3/mpsku/list/get_product_list search_type=product_id, dan /api/v2/item/get); 2) Parser universal extractShopeeImgRaw() mendukung array images, gallery_image_list, objek gambar, & sanitasi otomatis cache localStorage lama yg rusak; 3) Perbaiki onProdImgError agar mencoba 4 jalur CDN Shopee berbeda tanpa looping + perbaiki per_page=20 di pre-cache katalog Shopee; 4) Sinkronisasi update gambar langsung ke state.roomMessages agar tidak tertimpa poll 1 detik. Kumulatif mencakup v3.1.23-v3.1.29.",
-  "releasedAt": "14 Des 2026 03:39 WIB",
+  "sha256": "62de4554a9e59980c714e5b560e1712fcda07730e3995af22003f0385b2a0e98",
+  "notes": "v3.1.31 (Fix Total AI Auto-Reply Codeshop Desk \u2014 Balasan Otomatis (PPN) / Greeting Tidak Lagi Dianggap Sudah Dibalas): 1) Perluas isShopeeAutoGreeting() untuk menangkap (PPN), include/incl PPN, 'Mau transaksi incl...', 'Hai/Halo Sobat Codeshop/Barcode', serta bubble FAQ lanjutan (isAutoFollowUpFaqBubble); 2) Perbaiki scraper DOM Tokopedia/TikTok agar flag isAutoReply tidak pernah hilang di cabang link/Kartu Produk/gambar/fallback dan membaca sampai 2 level wrapper tanpa memotong teks; 3) Perbaiki scraper DOM Shopee agar membaca semua elemen <pre> dan wrapper hingga 3 level tanpa slice 600 karakter serta mencegah auto-reply bertautan link ditimpa menjadi Kartu Produk; 4) Jaring pengaman berbasis preview luar (isOutsideAutoReply) memastikan bubble SELLER auto-reply terakhir selalu diabaikan sehingga AI tetap membalas pesan pembeli. Kumulatif mencakup v3.1.23-v3.1.30.",
+  "releasedAt": "14 Des 2026 11:36 WIB",
   "installerUrl": ""
 }
