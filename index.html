@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.47</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.48</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1940,6 +1940,215 @@
   }
   .gm-sim-send:hover { background: #d73b1d; }
   .gm-sim-send:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ===== v3.1.48: AICO DUAL-ENGINE (GEMINI + CLAUDE HAIKU 5.5) & DROPDOWN ACCORDIONS ===== */
+  .gm-card.gm-acc {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+  .gm-acc-head {
+    padding: 11px 14px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s;
+  }
+  .gm-acc-head:hover { background: #f8fafc; }
+  .gm-card.gm-acc.open .gm-acc-head {
+    border-bottom: 1px solid var(--border-soft);
+    background: #f8fafc;
+  }
+  .gm-acc-title {
+    font-size: 12.6px;
+    font-weight: 800;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .gm-acc-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .gm-acc-chev {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    transition: transform 0.16s ease, background 0.12s;
+  }
+  .gm-card.gm-acc.open .gm-acc-chev {
+    transform: rotate(180deg);
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .gm-acc-body {
+    display: none;
+    padding: 12px 14px;
+    flex-direction: column;
+    gap: 10px;
+    background: #ffffff;
+  }
+  .gm-card.gm-acc.open .gm-acc-body {
+    display: flex;
+  }
+
+  .aico-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 900px) {
+    .aico-mode-grid { grid-template-columns: 1fr; }
+  }
+  .aico-mode-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 9px 11px;
+    background: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: all 0.14s;
+  }
+  .aico-mode-card:hover { border-color: #0284c7; background: #f8fafc; }
+  .aico-mode-card.active {
+    border-color: #0284c7;
+    background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+  }
+  .aico-mode-card.active.haiku {
+    border-color: #7c3aed;
+    background: linear-gradient(135deg, #f5f3ff 0%, #fff7ed 100%);
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.16);
+  }
+  .aico-mode-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .aico-mode-desc {
+    font-size: 10.6px;
+    color: #475569;
+    line-height: 1.38;
+  }
+
+  .aico-prov-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fcfcfd;
+  }
+  .aico-prov-box.gemini { border-left: 3.5px solid #0284c7; }
+  .aico-prov-box.haiku { border-left: 3.5px solid #7c3aed; background: #fdfcff; }
+  .aico-prov-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* Engine Identity Badges (Report Harian, Codeshop Lite, Pop-up Chat, Simulator) */
+  .ai-eng-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9.8px;
+    font-weight: 800;
+    padding: 1.5px 6.5px;
+    border-radius: 99px;
+    white-space: nowrap;
+    letter-spacing: 0.15px;
+    line-height: 1.35;
+    vertical-align: middle;
+  }
+  .ai-eng-badge.gemini {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+  }
+  .ai-eng-badge.haiku {
+    background: #f3e8ff;
+    color: #6d28d9;
+    border: 1px solid #d8b4fe;
+  }
+  .ai-eng-badge.hybrid {
+    background: linear-gradient(90deg, #e0f2fe 0%, #f3e8ff 100%);
+    color: #4c1d95;
+    border: 1px solid #c4b5fd;
+  }
+  .ai-eng-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 9.4px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+  }
+  .ai-eng-meta-pill.search {
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+  }
+
+  .gm-sim-ctrls {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 5px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-soft);
+    flex-shrink: 0;
+  }
+  .gm-sim-sel {
+    height: 27px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #ffffff;
+    outline: none;
+    min-width: 0;
+  }
+  .gm-sim-sel:focus { border-color: #7c3aed; }
+  .gm-sim-bubble.bot.haiku {
+    border-color: #ddd6fe;
+    background: #fdfcff;
+  }
+
 
   /* ===== v2.9.4: MODE SELF-TEST DIAGNOSTIK (CTRL+SHIFT+S+T) ===== */
   #selfTestLiveBar {
@@ -6361,8 +6570,8 @@
       <span class="lt-left"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><span>Stock Accurate</span></span>
       <span id="stockSkuBadge" class="lt-badge" style="display:none;">0</span>
     </button>
-    <button id="btnGeminiLocal" class="local-tool-btn gemini-btn" onclick="switchTab('GEMINI')" title="Buka Mesin AI Gemini & Pengaturan Auto-Reply (Alt+6)">
-      <span class="lt-left"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg></span><span>AI Gemini</span></span>
+    <button id="btnGeminiLocal" class="local-tool-btn gemini-btn" onclick="switchTab('GEMINI')" title="Buka Aico — Dual AI Auto-Reply (Gemini + Claude Haiku 5.5) (Alt+6)">
+      <span class="lt-left"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg></span><span>Aico</span></span>
       <span id="geminiActiveBadge" class="lt-badge" style="display:none;">0 ON</span>
     </button>
     <button id="btnForceStopAi" class="btn-force-stop-ai" onclick="forceStopAllAi()" title="Hentikan paksa SEMUA proses & auto-reply AI seketika">
@@ -6371,7 +6580,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.47</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.48</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -6762,12 +6971,12 @@
     </div>
 
 
-    <!-- ===== OVERLAY 5: AI GEMINI DIRECT API ENGINE & LOG ===== -->
+    <!-- ===== OVERLAY 5: AICO DUAL-ENGINE AI (GEMINI FLASH LITE + CLAUDE HAIKU 5.5) ===== -->
     <div id="geminiEngineView">
       <div class="gm-top">
         <div class="gm-row" style="justify-content:space-between;">
           <div class="gm-row">
-            <span class="gm-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> Mesin AI Gemini (Direct API)</span>
+            <span class="gm-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> Aico — Dual AI Engine</span>
             <button class="sa-btn-sec" onclick="runAiAutoReplyCycle(true)">▶ Scan Sekarang</button>
             <div class="gm-slider-wrap" title="Waktu tunggu sebelum AI membalas chat baru (antisipasi buyer kirim beberapa bubble)">
               <span>Tunggu:</span>
@@ -6781,16 +6990,17 @@
             </div>
           </div>
           <div class="gm-row">
+            <button type="button" class="sa-btn-sec" style="padding:4.5px 9px; font-size:11.4px;" onclick="setAllAicoSections(true)" title="Buka semua dropdown submenu Aico">▾ Buka Semua</button>
+            <button type="button" class="sa-btn-sec" style="padding:4.5px 9px; font-size:11.4px;" onclick="setAllAicoSections(false)" title="Lipat semua dropdown submenu Aico">▸ Lipat Semua</button>
             <button class="sa-btn-sec" style="color:#0f766e; border-color:#99f6e4; background:#f0fdfa;" onclick="setAllStoresGemini(true)">✦ Aktifkan Semua Cabang</button>
             <button class="sa-btn-sec" onclick="setAllStoresGemini(false)">Matikan Semua</button>
-            <button class="gm-btn-primary" onclick="testGeminiApiConnection()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Test API</button>
             <button class="dr-btn-primary" onclick="saveGeminiApiSettings()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Semua</button>
           </div>
         </div>
       </div>
 
       <div id="gmPauseBanner" class="ai-pause-banner">
-        <div class="ai-pause-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg> Antrean AI Dijeda Otomatis</div>
+        <div class="ai-pause-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg> Antrean Aico Dijeda Otomatis</div>
         <div id="gmPauseReason" class="ai-pause-reason"></div>
         <div class="ai-pause-actions">
           <button class="ai-pause-btn-retry" onclick="resumeAiQueue(true)">↻ Coba Ulang Chat Ini</button>
@@ -6800,160 +7010,296 @@
 
       <div class="gm-body">
         <div class="gm-api-main">
-          <div class="gm-card">
-            <div class="gm-card-title">
-              <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Koneksi Google AI Studio (Direct REST API — Tanpa Webview)</span>
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span id="gmApiUsageBadge" class="gm-api-status" title="Jumlah request Gemini API hari ini">Hari ini: 0 req</span><span id="gmApiStatusBadge" class="gm-api-status">Siap dikonfigurasi</span></span>
-            </div>
-            <div class="gm-grid-2">
-              <div class="gm-field">
-                <label for="gmApiKeyInput">API Key Utama (Google AI Studio)</label>
-                <input type="password" id="gmApiKeyInput" class="gm-input" placeholder="Tempel API Key utama Anda di sini...">
-              </div>
-              <div class="gm-field">
-                <label for="gmBackupApiKeyInput">API Key Cadangan / Failover (Opsional — Anti Limit 429)</label>
-                <input type="password" id="gmBackupApiKeyInput" class="gm-input" placeholder="API Key akun Google ke-2 jika Key Utama kena limit...">
-              </div>
-            </div>
-            <div class="gm-grid-2">
-              <div class="gm-field">
-                <label for="gmModelSelect">Nama Model Gemini</label>
-                <select id="gmModelSelect" class="sf-select" onchange="onGeminiModelSelectChange()">
-                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Rekomendasi / Cepat)</option>
-                  <option value="gemini-3.5-flash">gemini-3.5-flash</option>
-                  <option value="gemini-3.0-flash">gemini-3.0-flash</option>
-                  <option value="__CUSTOM__">Custom (ketik manual)...</option>
-                </select>
-                <input type="text" id="gmModelInput" class="gm-input" style="display:none; margin-top:4px;" placeholder="Ketik nama model custom...">
-              </div>
-              <div class="gm-field">
-                <label for="gmWhitelistInput">Username: (Kosongkan = Semua Pembeli | Isi = Khusus Username Ini Saja)</label>
-                <input type="text" id="gmWhitelistInput" class="gm-input" placeholder="Contoh: techpark81, nowages (pisahkan koma jika lebih dari 1)">
-              </div>
-            </div>
-            <div class="gm-row" style="justify-content:space-between; padding-top:2px;">
-              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#0f766e; cursor:pointer;" title="Otomatis mencari & menyisipkan spesifikasi 3-5 produk paling relevan dari Database Katalog 198 Produk ke Gemini (hemat token & akurat)">
-                  <input type="checkbox" id="gmUseCatalogCheck" checked>
-                  <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Pakai Database Spesifikasi Produk (Mini-RAG)</span>
-                </label>
-                <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;" title="AI akan mencari & memverifikasi tipe/spesifikasi produk di Google Search sebelum menjawab (hanya untuk model yang mendukung Search)">
-                  <input type="checkbox" id="gmUseSearchCheck">
-                  <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Cek produk di Internet (Google Search)</span>
-                </label>
-                <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">
-                  <input type="checkbox" id="gmInjectStockCheck">
-                  <span>Sisipkan data Stock Accurate Lokal</span>
-                </label>
-              </div>
-              <span style="font-size:11px; color:#64748b;">Anti Halusinasi • 0% Captcha</span>
-            </div>
-          </div>
 
-          <div class="gm-card">
-            <div class="gm-card-title">
-              <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Jadwal Aktif AI Per Cabang (Jam Mulai – Jam Selesai)</span>
-              <span id="gmSchedSummaryBadge" class="gm-api-status">0 aktif • 0 standby</span>
-            </div>
-            <div class="gm-sched-toolbar">
-              <span style="font-weight:700;">Atur Massal:</span>
-              <input type="time" id="gmBulkSchedStart" value="17:00" title="Jam mulai aktif AI (bisa lintas malam, mis. 17:00 s/d 08:00)">
-              <span>s/d</span>
-              <input type="time" id="gmBulkSchedEnd" value="08:00" title="Jam selesai aktif AI">
-              <button type="button" class="gm-btn-primary" style="padding:4px 10px; font-size:11.4px;" onclick="applyBulkAiSchedule(true)">Terapkan ke Semua Cabang</button>
-              <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="applyBulkAiSchedule(false)">Matikan Jadwal (24 Jam)</button>
-              <input type="text" id="gmSchedFilterInput" class="gm-input" style="padding:4px 8px; width:145px; font-size:11.4px; margin-left:auto;" placeholder="Cari cabang..." oninput="renderGeminiScheduleTable()">
-            </div>
-            <div style="font-size:11.2px; color:#64748b; line-height:1.4;">
-              Setiap cabang lapak (Shopee &amp; Tokped/TT) dapat diatur jam aktif berbeda-beda. Mendukung jadwal siang (mis. <b>08:00–17:00</b>) maupun shift malam lintas hari (mis. <b>17:00–08:00</b>). Ikon bintang AI di sidebar menyala <b>biru</b> saat aktif dan <b>kuning</b> saat standby di luar jam jadwal.
-            </div>
-            <div id="gmScheduleList" class="gm-sched-list"></div>
-          </div>
-
-          <div class="gm-card">
-            <div class="gm-card-title">
-              <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Database Spesifikasi Produk Lokal (Mini-RAG — Anti Halusinasi untuk Flash Lite)</span>
-              <span id="gmCatalogStatusBadge" class="gm-api-status ok">198 produk siap (Built-in)</span>
-            </div>
-            <div class="gm-row" style="justify-content:space-between;">
-              <span style="font-size:11.6px; color:#475569;">AI otomatis mencocokkan produk yang ditautkan customer &amp; riwayat chat ke database ini lalu hanya menyisipkan 3–5 produk paling relevan.</span>
-              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                <input type="file" id="gmCatalogFileInput" accept=".xlsx,.csv,.json" style="display:none;" onchange="handleProductCatalogUpload(event)">
-                <button class="sa-btn-sec" onclick="document.getElementById('gmCatalogFileInput').click()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Upload DB (.xlsx/.csv/.json)</button>
-                <button class="sa-btn-sec" onclick="resetProductCatalogToDefault()">↺ Reset 198 Default</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="gm-card">
-            <div class="gm-card-title">
-              <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Hard-Filter Kata Terlarang (Tahan &amp; Revisi Otomatis Sebelum Kirim)</span>
-            </div>
-            <div class="gm-field">
-              <label for="gmBlacklistInput">Pisahkan dengan koma (jika balasan AI mengandung kata ini, otomatis direvisi / eskalasi)</label>
-              <input type="text" id="gmBlacklistInput" class="gm-input" placeholder="shopee, tokopedia, wa, whatsapp, mindi, cancel">
-            </div>
-          </div>
-
-          <div class="gm-card">
-            <div class="gm-card-title">
-              <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Panduan CS / System Prompt (Tersimpan Lokal — Muat 5+ Halaman)</span>
-              <span id="gmPromptCharCount" style="font-size:11px; color:#64748b; font-weight:600;">0 karakter</span>
-            </div>
-            <textarea id="gmSystemPromptInput" class="gm-textarea" oninput="updateSystemPromptCounter()"
-              placeholder="Tempel seluruh panduan CS, SOP, larangan mutlak, gaya bahasa, dan contoh balasan Anda di sini..."></textarea>
-          </div>
-
-          <div class="gm-card">
-            <div class="gm-card-title">
-              <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Daftar Item Pasti Ready (Update Realtime — Tersimpan Lokal)</span>
-              <span style="display:inline-flex; align-items:center; gap:8px;">
-                <span id="gmReadyItemsCharCount" style="font-size:11px; color:#0f766e; font-weight:700;">0 baris • 0 karakter</span>
-                <button type="button" class="sa-btn-sec" style="padding:2px 9px; font-size:11px; color:#0f766e; border-color:#99f6e4; background:#f0fdfa;" onclick="saveGeminiApiSettings()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan</button>
+          <!-- SUBMENU 1 (DROPDOWN): KONEKSI API & MODE DUAL-ENGINE -->
+          <div id="aicoAcc_conn" class="gm-card gm-acc open">
+            <div class="gm-acc-head" onclick="toggleAicoSection('conn')">
+              <span class="gm-acc-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Koneksi API &amp; Mode Mesin (Gemini Flash Lite + Claude Haiku 5.5)</span>
+              <span class="gm-acc-right">
+                <span id="gmApiUsageBadge" class="gm-api-status" title="Statistik pemakaian Aico hari ini">Hari ini: 0 req</span>
+                <span id="gmApiStatusBadge" class="gm-api-status">Siap dikonfigurasi</span>
+                <span class="gm-acc-chev">▾</span>
               </span>
             </div>
-            <div style="font-size:11.4px; color:#475569; line-height:1.45;">
-              Isi daftar produk/SKU yang <b>pasti ready stok saat ini</b> (update kapan saja sesuai ketersediaan realtime). Daftar ini otomatis dikirim ke AI Gemini sebagai acuan stok prioritas agar item yang tertulis di sini langsung dijawab ready tanpa eskalasi.
+            <div class="gm-acc-body">
+              <div class="gm-field">
+                <label>Mode Mesin Aico (Pilih 1-Klik)</label>
+                <div class="aico-mode-grid">
+                  <button type="button" id="aicoModeBtn_HYBRID" class="aico-mode-card active" onclick="selectAicoEngineMode('HYBRID')">
+                    <span class="aico-mode-title"><span>⇄ Hybrid (Rekomendasi)</span><span class="ai-eng-badge hybrid">Dual</span></span>
+                    <span class="aico-mode-desc"><b>Gemini Lite</b>: Panduan &amp; Daftar Pasti Ready.<br><b>Claude Haiku 5.5</b>: Stock Accurate &amp; Googling / pertanyaan teknis.</span>
+                  </button>
+                  <button type="button" id="aicoModeBtn_HAIKU_ONLY" class="aico-mode-card haiku" onclick="selectAicoEngineMode('HAIKU_ONLY')">
+                    <span class="aico-mode-title"><span>◈ Full Claude Haiku 5.5</span><span class="ai-eng-badge haiku">Haiku</span></span>
+                    <span class="aico-mode-desc">Semua 4 acuan langsung di <b>Claude Haiku 5.5</b> (Prompt Cache 90% + Conditional Web Search).</span>
+                  </button>
+                  <button type="button" id="aicoModeBtn_GEMINI_ONLY" class="aico-mode-card" onclick="selectAicoEngineMode('GEMINI_ONLY')">
+                    <span class="aico-mode-title"><span>✦ Full Gemini</span><span class="ai-eng-badge gemini">Gemini</span></span>
+                    <span class="aico-mode-desc">100% memakai <b>Google Gemini API</b> seperti versi sebelumnya.</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SLOT 1: GOOGLE GEMINI API -->
+              <div class="aico-prov-box gemini">
+                <div class="aico-prov-head">
+                  <span>✦ 1. Google AI Studio — Gemini Flash Lite (Panduan &amp; Daftar Pasti Ready)</span>
+                  <div style="display:inline-flex; align-items:center; gap:6px;">
+                    <span id="gmGeminiStatusPill" class="gm-api-status">Belum diisi</span>
+                    <button type="button" class="gm-btn-primary" style="padding:3.5px 10px; font-size:11.2px;" onclick="testGeminiApiConnection()">⚡ Test Gemini</button>
+                  </div>
+                </div>
+                <div class="gm-grid-2">
+                  <div class="gm-field">
+                    <label for="gmApiKeyInput">API Key Utama (Google AI Studio)</label>
+                    <input type="password" id="gmApiKeyInput" class="gm-input" placeholder="AIzaSy... (API Key utama Gemini)">
+                  </div>
+                  <div class="gm-field">
+                    <label for="gmBackupApiKeyInput">API Key Cadangan Gemini (Opsional — Anti Limit 429)</label>
+                    <input type="password" id="gmBackupApiKeyInput" class="gm-input" placeholder="API Key Google ke-2 untuk failover...">
+                  </div>
+                </div>
+                <div class="gm-grid-2">
+                  <div class="gm-field">
+                    <label for="gmModelSelect">Model Gemini</label>
+                    <select id="gmModelSelect" class="sf-select" onchange="onGeminiModelSelectChange()">
+                      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Rekomendasi / Cepat)</option>
+                      <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                      <option value="gemini-3.0-flash">gemini-3.0-flash</option>
+                      <option value="__CUSTOM__">Custom (ketik manual)...</option>
+                    </select>
+                    <input type="text" id="gmModelInput" class="gm-input" style="display:none; margin-top:4px;" placeholder="Ketik nama model Gemini custom...">
+                  </div>
+                  <div class="gm-field">
+                    <label for="gmWhitelistInput">Target Username (Kosong = Semua Pembeli)</label>
+                    <input type="text" id="gmWhitelistInput" class="gm-input" placeholder="Contoh: techpark81, nowages (pisahkan koma)">
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLOT 2: ANTHROPIC CLAUDE HAIKU 5.5 API -->
+              <div class="aico-prov-box haiku">
+                <div class="aico-prov-head">
+                  <span>◈ 2. Anthropic Claude — Haiku 5.5 (Stock Accurate + Googling + Teknis)</span>
+                  <div style="display:inline-flex; align-items:center; gap:6px;">
+                    <span id="gmHaikuStatusPill" class="gm-api-status" style="background:#f3e8ff; color:#6d28d9; border-color:#d8b4fe;">Belum diisi</span>
+                    <button type="button" class="gm-btn-primary" style="padding:3.5px 10px; font-size:11.2px; background:#7c3aed; border-color:#7c3aed;" onclick="testClaudeHaikuConnection()">⚡ Test Haiku 5.5</button>
+                  </div>
+                </div>
+                <div class="gm-grid-2">
+                  <div class="gm-field">
+                    <label for="gmClaudeApiKeyInput">API Key Utama Anthropic (platform.claude.com)</label>
+                    <input type="password" id="gmClaudeApiKeyInput" class="gm-input" placeholder="sk-ant-api03-... (API Key utama Claude)">
+                  </div>
+                  <div class="gm-field">
+                    <label for="gmClaudeBackupApiKeyInput">API Key Cadangan Anthropic (Opsional)</label>
+                    <input type="password" id="gmClaudeBackupApiKeyInput" class="gm-input" placeholder="sk-ant-api03-... (Cadangan failover)">
+                  </div>
+                </div>
+                <div class="gm-grid-2">
+                  <div class="gm-field">
+                    <label for="gmClaudeModelSelect">Model Claude</label>
+                    <select id="gmClaudeModelSelect" class="sf-select" onchange="onClaudeModelSelectChange()">
+                      <option value="claude-haiku-5-5">claude-haiku-5-5 (Haiku 5.5 — Rekomendasi)</option>
+                      <option value="claude-haiku-4-5">claude-haiku-4-5</option>
+                      <option value="claude-sonnet-4-6">claude-sonnet-4-6</option>
+                      <option value="__CUSTOM__">Custom (ketik manual)...</option>
+                    </select>
+                    <input type="text" id="gmClaudeModelInput" class="gm-input" style="display:none; margin-top:4px;" placeholder="Ketik model ID Claude custom...">
+                  </div>
+                  <div class="gm-field">
+                    <label for="gmClaudeSearchMaxSelect">Batas Googling per Chat (Hemat Biaya)</label>
+                    <select id="gmClaudeSearchMaxSelect" class="sf-select">
+                      <option value="1">Maks 1x Googling / chat (Paling Hemat)</option>
+                      <option value="2">Maks 2x Googling / chat (Seimbang)</option>
+                      <option value="3">Maks 3x Googling / chat (Mendalam)</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:2px;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#6d28d9; cursor:pointer;" title="Haiku 5.5 otomatis membaca stok Stock Accurate sesuai cabang toko pembeli">
+                    <input type="checkbox" id="gmClaudeStockCheck" checked>
+                    <span>📦 Haiku baca Stock Accurate</span>
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#6d28d9; cursor:pointer;" title="Haiku 5.5 hanya akan Googling jika pertanyaan teknis/spek tidak ada di Panduan, Daftar Ready, &amp; Stock Accurate">
+                    <input type="checkbox" id="gmClaudeSearchCheck" checked>
+                    <span>🌐 Haiku Googling Bersyarat (Web Search)</span>
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#047857; cursor:pointer;" title="Simpan Panduan 17RB + Daftar Pasti Ready di Prompt Cache Anthropic (hemat 90% biaya input token)">
+                    <input type="checkbox" id="gmClaudeCacheCheck" checked>
+                    <span>⚡ Prompt Caching (Hemat 90%)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- OPSI GLOBAL & PENANDAAN LINTAS LAPTOP -->
+              <div class="gm-row" style="justify-content:space-between; padding-top:2px;">
+                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#0f766e; cursor:pointer;" title="Otomatis menyisipkan spesifikasi 3-5 produk paling relevan dari Database Katalog 198 Produk">
+                    <input type="checkbox" id="gmUseCatalogCheck" checked>
+                    <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Database Spesifikasi (Mini-RAG)</span>
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;" title="Aktifkan Google Search pada mode Full Gemini (tidak dipakai Gemini saat mode Hybrid)">
+                    <input type="checkbox" id="gmUseSearchCheck">
+                    <span>🌐 Gemini Google Search</span>
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;" title="Sisipkan data Stock Accurate lokal pada mode Full Gemini">
+                    <input type="checkbox" id="gmInjectStockCheck">
+                    <span>📦 Gemini baca Stock Accurate</span>
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;" title="Sematkan penanda tak terlihat + sinkronisasi indeks GitHub agar semua laptop tahu mana balasan Gemini vs Haiku">
+                    <input type="checkbox" id="gmInvisibleMarkerCheck" checked>
+                    <span>🏷️ Tandai Engine Lintas Laptop</span>
+                  </label>
+                </div>
+                <button type="button" class="sa-btn-sec" style="padding:3px 9px; font-size:11px;" onclick="syncAiReplySignaturesWithGitHub(true, true)" title="Sinkronkan daftar tanda balasan AI Gemini / Haiku antar semua laptop lewat GitHub">☁️ Sync Tag AI</button>
+              </div>
             </div>
-            <textarea id="gmReadyItemsInput" class="gm-textarea" style="min-height:165px;" oninput="updateReadyItemsCounter()"
-              placeholder="Contoh:&#10;- Codeshop CB199BT (Ready semua cabang)&#10;- Codeshop CBT80 / CBT58I&#10;- Label Thermal 100x150 isi 500 pcs&#10;- Ribbon Wax 110x300m&#10;(Klik Simpan setelah memperbarui daftar)"></textarea>
+          </div>
+
+          <!-- SUBMENU 2 (DROPDOWN): JADWAL AKTIF AI PER CABANG -->
+          <div id="aicoAcc_sched" class="gm-card gm-acc">
+            <div class="gm-acc-head" onclick="toggleAicoSection('sched')">
+              <span class="gm-acc-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Jadwal Aktif AI Per Cabang (Jam Mulai – Jam Selesai)</span>
+              <span class="gm-acc-right">
+                <span id="gmSchedSummaryBadge" class="gm-api-status">0 aktif • 0 standby</span>
+                <span class="gm-acc-chev">▾</span>
+              </span>
+            </div>
+            <div class="gm-acc-body">
+              <div class="gm-sched-toolbar">
+                <span style="font-weight:700;">Atur Massal:</span>
+                <input type="time" id="gmBulkSchedStart" value="17:00" title="Jam mulai aktif AI (bisa lintas malam, mis. 17:00 s/d 08:00)">
+                <span>s/d</span>
+                <input type="time" id="gmBulkSchedEnd" value="08:00" title="Jam selesai aktif AI">
+                <button type="button" class="gm-btn-primary" style="padding:4px 10px; font-size:11.4px;" onclick="applyBulkAiSchedule(true)">Terapkan ke Semua Cabang</button>
+                <button type="button" class="sa-btn-sec" style="padding:4px 9px; font-size:11.4px;" onclick="applyBulkAiSchedule(false)">Matikan Jadwal (24 Jam)</button>
+                <input type="text" id="gmSchedFilterInput" class="gm-input" style="padding:4px 8px; width:145px; font-size:11.4px; margin-left:auto;" placeholder="Cari cabang..." oninput="renderGeminiScheduleTable()">
+              </div>
+              <div style="font-size:11.2px; color:#64748b; line-height:1.4;">
+                Setiap cabang lapak (Shopee &amp; Tokped/TT) dapat diatur jam aktif berbeda-beda. Mendukung jadwal siang (mis. <b>08:00–17:00</b>) maupun shift malam lintas hari (mis. <b>17:00–08:00</b>). Ikon bintang Aico di sidebar menyala <b>biru</b> saat aktif dan <b>kuning</b> saat standby di luar jam jadwal.
+              </div>
+              <div id="gmScheduleList" class="gm-sched-list"></div>
+            </div>
+          </div>
+
+          <!-- SUBMENU 3 (DROPDOWN): DATABASE SPESIFIKASI PRODUK LOKAL -->
+          <div id="aicoAcc_catalog" class="gm-card gm-acc">
+            <div class="gm-acc-head" onclick="toggleAicoSection('catalog')">
+              <span class="gm-acc-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Database Spesifikasi Produk Lokal (Mini-RAG — Anti Halusinasi)</span>
+              <span class="gm-acc-right">
+                <span id="gmCatalogStatusBadge" class="gm-api-status ok">198 produk siap (Built-in)</span>
+                <span class="gm-acc-chev">▾</span>
+              </span>
+            </div>
+            <div class="gm-acc-body">
+              <div class="gm-row" style="justify-content:space-between;">
+                <span style="font-size:11.6px; color:#475569;">Aico otomatis mencocokkan produk yang ditautkan customer &amp; riwayat chat ke database ini lalu hanya menyisipkan 3–5 produk paling relevan.</span>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <input type="file" id="gmCatalogFileInput" accept=".xlsx,.csv,.json" style="display:none;" onchange="handleProductCatalogUpload(event)">
+                  <button class="sa-btn-sec" onclick="document.getElementById('gmCatalogFileInput').click()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Upload DB (.xlsx/.csv/.json)</button>
+                  <button class="sa-btn-sec" onclick="resetProductCatalogToDefault()">↺ Reset 198 Default</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBMENU 4 (DROPDOWN): HARD-FILTER KATA TERLARANG -->
+          <div id="aicoAcc_blacklist" class="gm-card gm-acc">
+            <div class="gm-acc-head" onclick="toggleAicoSection('blacklist')">
+              <span class="gm-acc-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Hard-Filter Kata Terlarang (Tahan &amp; Revisi Otomatis Sebelum Kirim)</span>
+              <span class="gm-acc-right">
+                <span id="gmBlacklistCountBadge" class="gm-api-status">0 kata</span>
+                <span class="gm-acc-chev">▾</span>
+              </span>
+            </div>
+            <div class="gm-acc-body">
+              <div class="gm-field">
+                <label for="gmBlacklistInput">Pisahkan dengan koma (jika balasan AI mengandung kata ini, otomatis direvisi / eskalasi)</label>
+                <input type="text" id="gmBlacklistInput" class="gm-input" oninput="updateBlacklistCountBadge()" placeholder="shopee, tokopedia, wa, whatsapp, mindi, cancel">
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBMENU 5 (DROPDOWN): PANDUAN CS / SYSTEM PROMPT -->
+          <div id="aicoAcc_prompt" class="gm-card gm-acc">
+            <div class="gm-acc-head" onclick="toggleAicoSection('prompt')">
+              <span class="gm-acc-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Panduan CS / System Prompt (Acuan 1 — Dipakai Gemini &amp; Haiku)</span>
+              <span class="gm-acc-right">
+                <span id="gmPromptCharCount" style="font-size:11px; color:#64748b; font-weight:700;">0 karakter</span>
+                <span class="gm-acc-chev">▾</span>
+              </span>
+            </div>
+            <div class="gm-acc-body">
+              <textarea id="gmSystemPromptInput" class="gm-textarea" oninput="updateSystemPromptCounter()"
+                placeholder="Tempel seluruh panduan CS (~17RB karakter), SOP, larangan mutlak, gaya bahasa, dan contoh balasan Anda di sini..."></textarea>
+            </div>
+          </div>
+
+          <!-- SUBMENU 6 (DROPDOWN): DAFTAR ITEM PASTI READY -->
+          <div id="aicoAcc_ready" class="gm-card gm-acc">
+            <div class="gm-acc-head" onclick="toggleAicoSection('ready')">
+              <span class="gm-acc-title"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Daftar Item Pasti Ready (Acuan 4 — Update Realtime)</span>
+              <span class="gm-acc-right">
+                <span id="gmReadyItemsCharCount" style="font-size:11px; color:#0f766e; font-weight:700;">0 baris • 0 karakter</span>
+                <button type="button" class="sa-btn-sec" style="padding:2px 9px; font-size:11px; color:#0f766e; border-color:#99f6e4; background:#f0fdfa;" onclick="event.stopPropagation(); saveGeminiApiSettings()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan</button>
+                <span class="gm-acc-chev">▾</span>
+              </span>
+            </div>
+            <div class="gm-acc-body">
+              <div style="font-size:11.4px; color:#475569; line-height:1.45;">
+                Isi daftar produk/SKU yang <b>pasti ready stok saat ini</b> (update kapan saja sesuai ketersediaan realtime). Daftar ini otomatis dipakai Aico (Gemini Flash Lite &amp; Claude Haiku 5.5) sebagai acuan stok prioritas agar item di sini langsung dijawab ready tanpa eskalasi.
+              </div>
+              <textarea id="gmReadyItemsInput" class="gm-textarea" style="min-height:165px;" oninput="updateReadyItemsCounter()"
+                placeholder="Contoh:&#10;- Codeshop CB199BT (Ready semua cabang)&#10;- Codeshop CBT80 / CBT58I&#10;- Label Thermal 100x150 isi 500 pcs&#10;- Ribbon Wax 110x300m&#10;(Klik Simpan setelah memperbarui daftar)"></textarea>
+            </div>
           </div>
         </div>
 
-        <div class="panel-resizer" data-resize-target="gmSimCol" data-dir="right" data-min="260" data-max="520" data-default="345" title="Geser untuk atur lebar Simulator AI (klik ganda untuk reset)"></div>
+        <div class="panel-resizer" data-resize-target="gmSimCol" data-dir="right" data-min="270" data-max="560" data-default="360" title="Geser untuk atur lebar Simulator Aico (klik ganda untuk reset)"></div>
         <div id="gmSimCol" class="gm-sim-col">
           <div class="gm-sim-top">
-            <span class="gm-sim-title">Coba Asisten AI Chat</span>
+            <span class="gm-sim-title">Tester Chatroom Aico</span>
             <button class="gm-sim-reset" onclick="resetGeminiSimulator()">↻ Mulai Ulang</button>
           </div>
           <div class="gm-sim-phone">
             <div class="gm-sim-store-head">
               <div id="gmSimAvatar" class="uc-avatar" style="width:32px; height:32px; background:#111827; font-size:12px;">CS</div>
-              <div>
-                <div id="gmSimStoreName" class="gm-sim-store-name">Codeshop Multi-Cabang</div>
-                <div class="gm-sim-store-sub">● Aktif (Simulasi Direct API)</div>
+              <div style="min-width:0; flex:1;">
+                <div id="gmSimStoreName" class="gm-sim-store-name">Simulasi Aico Chat</div>
+                <div id="gmSimStoreSub" class="gm-sim-store-sub">● Aktif (Dual-Engine Direct API)</div>
               </div>
+            </div>
+            <div class="gm-sim-ctrls">
+              <select id="gmSimEngineSelect" class="gm-sim-sel" onchange="onSimControlChange()" title="Pilih mesin AI untuk dites di simulator ini">
+                <option value="AUTO">⚙️ Ikuti Mode Aico</option>
+                <option value="HAIKU">◈ Test Claude Haiku 5.5</option>
+                <option value="GEMINI">✦ Test Gemini Flash Lite</option>
+                <option value="HYBRID">⇄ Test Hybrid (Gemini→Haiku)</option>
+              </select>
+              <select id="gmSimStoreSelect" class="gm-sim-sel" onchange="onSimControlChange()" title="Pilih cabang toko untuk tes Stock Accurate &amp; gudang pengiriman"></select>
             </div>
             <div id="gmSimMessages" class="gm-sim-messages" onclick="document.getElementById('gmSimInput')?.focus()"></div>
             <div class="gm-sim-faq">
               <div class="gm-sim-faq-head">
-                <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> Yang sering ditanyakan</span>
+                <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> Uji 4 Acuan Cepat</span>
               </div>
               <div class="gm-sim-faq-chips">
-                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Kapan Anda mengirim barang?')">Kapan Anda mengirim barang?</button>
-                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Apakah stok masih tersedia kak?')">Apakah stok masih tersedia kak?</button>
-                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Bisa terbit faktur pajak PPN kak?')">Bisa terbit faktur pajak PPN?</button>
-                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Barang yang datang rusak kak, gimana?')">Barang yang datang rusak?</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Kapan barang bisa dikirim kalau pesan sekarang kak?')">Jadwal Kirim (Panduan)</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Halo kak, printer Codeshop CB199BT ready stok?')">CB199BT Ready? (Daftar Ready)</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Cek stok Fargo DTC1250e di cabang ini ada berapa unit kak?')">Stok DTC1250e (Accurate)</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Bedanya printer barcode Zebra ZD220 sama ZD230 apa ya kak?')">Teknis ZD220 vs ZD230 (Haiku/Search)</button>
+                <button class="gm-sim-chip" onclick="sendSimQuickMsg('Bisa terbit faktur pajak PPN kak?')">Faktur Pajak PPN</button>
               </div>
             </div>
             <div class="gm-sim-input-bar">
-              <input type="text" id="gmSimInput" class="gm-sim-input" placeholder="Tanya pertanyaan ke Asisten AI Chat" onkeydown="if(event.key==='Enter') sendGeminiSimMessage()">
+              <input type="text" id="gmSimInput" class="gm-sim-input" placeholder="Ketik pesan uji ke Aico (Gemini / Haiku)..." onkeydown="if(event.key==='Enter') sendGeminiSimMessage()">
               <button id="gmSimSendBtn" class="gm-sim-send" title="Kirim simulasi" onclick="sendGeminiSimMessage()">➤</button>
             </div>
           </div>
         </div>
 
-        <div class="panel-resizer" data-resize-target="gmSideCol" data-dir="right" data-min="220" data-max="480" data-default="315" title="Geser untuk atur lebar Panel Log AI Gemini (klik ganda untuk reset)"></div>
+        <div class="panel-resizer" data-resize-target="gmSideCol" data-dir="right" data-min="220" data-max="480" data-default="315" title="Geser untuk atur lebar Panel Log Aico (klik ganda untuk reset)"></div>
         <div id="gmSideCol" class="gm-side">
           <div class="gm-side-sec esc-sec">
             <div class="gm-side-head">
@@ -6967,11 +7313,11 @@
 
           <div class="gm-side-sec log-sec">
             <div class="gm-side-head">
-              <span>Log Aktivitas AI</span>
+              <span>Log Aktivitas Aico</span>
               <button class="sa-btn-sec" style="padding:2px 7px; font-size:10.5px;" onclick="clearAiLogs()">Clear</button>
             </div>
             <div id="gmLogList" class="gm-side-list">
-              <div style="font-size:11.5px; color:#94a3b8; text-align:center; padding:14px;">Menunggu aktivitas AI...</div>
+              <div style="font-size:11.5px; color:#94a3b8; text-align:center; padding:14px;">Menunggu aktivitas Aico...</div>
             </div>
           </div>
         </div>
@@ -7013,6 +7359,11 @@
               <option value="SKIP">Skip</option>
               <option value="NON_TEKS">Non-Teks</option>
               <option value="ERROR">Gagal / Error / Filter</option>
+            </select>
+            <select id="drEngineFilter" class="sf-select" onchange="renderDailyReport()" title="Filter mesin AI penjawab (Gemini vs Claude Haiku)">
+              <option value="ALL">Semua Engine AI</option>
+              <option value="GEMINI">✦ AI Gemini</option>
+              <option value="HAIKU">◈ AI Haiku 5.5</option>
             </select>
             <button class="dr-btn-primary" onclick="generateDailyReportSnapshot(true)">↻ Buat Rangkuman</button>
             <button class="sa-btn-sec" onclick="copyDailyReportText()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Salin Teks</button>
@@ -7206,7 +7557,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.47</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.48</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7217,7 +7568,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.47 → Terbaru: v3.1.47</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.48 → Terbaru: v3.1.48</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -7390,7 +7741,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.47</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.48</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -7797,7 +8148,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.47</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.48</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -9738,6 +10089,7 @@
   let productCatalogPath = '';
   let reportSyncConfigPath = '';
   let syncedTeamReportPath = '';
+  let aiReplySigPath = '';
   try {
     nodeFs = require('fs');
     nodeZlib = require('zlib');
@@ -9771,6 +10123,7 @@
     productCatalogPath = nodePath.join(baseDataDir, 'product_catalog_db.json');
     reportSyncConfigPath = nodePath.join(baseDataDir, 'report_sync_config.json');
     syncedTeamReportPath = nodePath.join(baseDataDir, 'synced_team_report.json');
+    aiReplySigPath = nodePath.join(baseDataDir, 'ai_reply_signatures.json');
   } catch (_) {}
 
   const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
@@ -9985,7 +10338,7 @@
     KELOLA_SHOPEE: 'Kelola Lapak Shopee',
     KELOLA_TTS: 'Kelola Lapak TTS',
     STOCK: 'Stock Accurate',
-    GEMINI: 'AI Gemini',
+    GEMINI: 'Aico',
     REPORT: 'Report Harian'
   };
 
@@ -12199,11 +12552,16 @@
           <img class="ro-msg-img" src="${esc(src)}" alt="Foto Chat">
           <span class="ro-msg-img-badge">${csIco('search', 'sm')} Zoom</span>
         </div>`).join('');
-      const textHtml = m.text ? `<div class="ro-msg-bubble">${esc(m.text)}</div>` : '';
+      const roAiInfo = (m.role === 'SELLER' && typeof detectAiEngineForSellerBubble === 'function')
+        ? (m.aiEngine ? { engine: m.aiEngine, routedFrom: m.routedFrom || '' } : detectAiEngineForSellerBubble(entry.store, entry.buyerName, m.text))
+        : null;
+      const roAiBadge = roAiInfo ? formatAicoEngineBadgeHtml(roAiInfo.engine, roAiInfo.routedFrom) : '';
+      const cleanRoText = m.text ? (typeof stripAicoEngineMarker === 'function' ? stripAicoEngineMarker(m.text) : m.text) : '';
+      const textHtml = cleanRoText ? `<div class="ro-msg-bubble">${esc(cleanRoText)}</div>` : '';
 
       return `
         <div class="ro-msg-row ${cls}">
-          ${m.sender ? `<div class="ro-msg-sender">${esc(m.sender)}</div>` : ''}
+          ${(m.sender || roAiBadge) ? `<div class="ro-msg-sender" style="display:inline-flex; align-items:center; gap:5px;">${m.sender ? esc(m.sender) : ''}${roAiBadge}</div>` : ''}
           ${prodHtml}
           ${textHtml}
           ${imgsHtml}
@@ -12222,7 +12580,7 @@
     const items = [];
     matched.forEach((r) => {
       if (r.buyerMsg) items.push({ role: 'BUYER', sender: '', text: r.buyerMsg, time: `${r.dateKey || ''} ${r.timeStr || ''}`.trim() });
-      if (r.aiReply) items.push({ role: 'SELLER', sender: 'Balasan AI', text: r.aiReply, time: r.timeStr || '' });
+      if (r.aiReply) items.push({ role: 'SELLER', sender: 'Balasan AI', text: r.aiReply, aiEngine: r.aiEngine || 'GEMINI', routedFrom: r.routedFrom || '', time: r.timeStr || '' });
     });
     return items;
   }
@@ -15764,9 +16122,9 @@
         ? `Toko ${storeLabel} sedang Inaktif`
         : (aiCfg.enabled
             ? (aiStandby
-                ? `AI Gemini STANDBY untuk ${storeLabel} (Di luar jadwal ${aiCfg.startTime}–${aiCfg.endTime}) — Klik untuk matikan`
-                : `AI Gemini AKTIF untuk ${storeLabel} (${targetInfo}${schedTxt}) — Klik untuk matikan`)
-            : `AI Gemini NONAKTIF untuk ${storeLabel} — Klik untuk aktifkan`);
+                ? `Aico STANDBY untuk ${storeLabel} (Di luar jadwal ${aiCfg.startTime}–${aiCfg.endTime}) — Klik untuk matikan`
+                : `Aico AKTIF untuk ${storeLabel} (${targetInfo}${schedTxt}) — Klik untuk matikan`)
+            : `Aico NONAKTIF untuk ${storeLabel} — Klik untuk aktifkan`);
       const powerTip = storeOn ? `${storeLabel} (${platName}) AKTIF — Klik untuk nonaktifkan` : `${storeLabel} (${platName}) INAKTIF — Klik untuk aktifkan`;
 
       return `
@@ -15785,7 +16143,7 @@
             ${showOrd && m.toshipCount > 0 ? `<span class="st-badge ord" title="${m.toshipCount} Pesanan Perlu Dikirim">${m.toshipCount}</span>` : ''}
             ${showRet && m.returnPendingCount > 0 ? `<span class="st-badge ret" title="${m.returnPendingCount} Pengembalian Perlu Dicek">${m.returnPendingCount}</span>` : ''}
             ${showChat && m.unreadChatCount > 0 ? `<span class="st-badge chat" title="${esc(chatTip)}">${m.unreadChatCount}</span>` : ''}
-            ${showAi ? `<button class="st-gear" title="Pengaturan AI Gemini ${esc(storeLabel)}" onclick="openGeminiConfigFromSidebar(event, '${code}')">⚙</button>` : ''}
+            ${showAi ? `<button class="st-gear" title="Pengaturan Aico ${esc(storeLabel)}" onclick="openGeminiConfigFromSidebar(event, '${code}')">⚙</button>` : ''}
             <button class="st-del" title="Hapus lapak" onclick="removeStore(event, '${code}')">✕</button>
           </div>
         </div>
@@ -18167,9 +18525,18 @@
   };
 
   const DEFAULT_AI_API_CFG = {
+    engineMode: 'GEMINI_ONLY',
     apiKey: '',
     backupApiKey: '',
     model: 'gemini-3.5-flash-lite',
+    claudeApiKey: '',
+    claudeBackupApiKey: '',
+    claudeModel: 'claude-haiku-5-5',
+    claudeInjectStock: true,
+    claudeUseSearch: true,
+    claudeSearchMaxUses: 1,
+    claudeUseCache: true,
+    appendInvisibleMarker: true,
     useProductCatalog: true,
     injectStock: false,
     useGoogleSearch: false,
@@ -18258,6 +18625,15 @@
       _migratedV2109 = true;
     }
     if (typeof cfg.useProductCatalog !== 'boolean') cfg.useProductCatalog = true;
+    if (!['HYBRID', 'HAIKU_ONLY', 'GEMINI_ONLY'].includes(cfg.engineMode)) {
+      cfg.engineMode = String(cfg.claudeApiKey || '').trim() ? 'HYBRID' : 'GEMINI_ONLY';
+    }
+    if (!cfg.claudeModel) cfg.claudeModel = 'claude-haiku-5-5';
+    if (typeof cfg.claudeInjectStock !== 'boolean') cfg.claudeInjectStock = true;
+    if (typeof cfg.claudeUseSearch !== 'boolean') cfg.claudeUseSearch = true;
+    if (typeof cfg.claudeUseCache !== 'boolean') cfg.claudeUseCache = true;
+    if (typeof cfg.appendInvisibleMarker !== 'boolean') cfg.appendInvisibleMarker = true;
+    if (!cfg.claudeSearchMaxUses || isNaN(Number(cfg.claudeSearchMaxUses))) cfg.claudeSearchMaxUses = 1;
     cfg._needsSaveV2109 = _migratedV2109;
     return cfg;
   })();
@@ -18329,34 +18705,100 @@
     return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false });
   }
 
+  let gmSimEngineMode = 'AUTO';
+
+  function populateSimStoreSelect() {
+    const sel = document.getElementById('gmSimStoreSelect');
+    if (!sel) return;
+    const prev = sel.value || gmSelectedStore || 'CSB';
+    const list = (Array.isArray(stores) && stores.length) ? stores : ['CSB', 'COS', 'BOS', 'CSJ', 'CST', 'CSM', 'CSS'];
+    sel.innerHTML = list.map((c) => {
+      const plat = isTikTokStore(c) ? 'TT' : 'SP';
+      return `<option value="${esc(c)}">${esc(getStoreDisplayCode(c))} (${plat})</option>`;
+    }).join('');
+    if (list.includes(prev)) sel.value = prev;
+    else if (list.includes(gmSelectedStore)) sel.value = gmSelectedStore;
+    else sel.value = list[0];
+    gmSelectedStore = sel.value || gmSelectedStore || 'CSB';
+  }
+
+  function onSimControlChange() {
+    const engSel = document.getElementById('gmSimEngineSelect');
+    const stSel = document.getElementById('gmSimStoreSelect');
+    if (engSel) gmSimEngineMode = engSel.value || 'AUTO';
+    if (stSel && stSel.value) gmSelectedStore = stSel.value;
+    renderGeminiSimulator();
+  }
+
+  function formatAicoEngineBadgeHtml(engine, routedFrom = '') {
+    const eng = String(engine || '').toUpperCase();
+    if (eng === 'HAIKU') {
+      if (routedFrom === 'GEMINI') {
+        return `<span class="ai-eng-badge hybrid" title="Ditangani Hybrid: Gemini Flash Lite meneruskan ke Claude Haiku 5.5">⇄ Gemini → Haiku</span>`;
+      }
+      return `<span class="ai-eng-badge haiku" title="Dijawab oleh Claude Haiku 5.5">◈ AI Haiku</span>`;
+    }
+    if (eng === 'GEMINI') {
+      return `<span class="ai-eng-badge gemini" title="Dijawab oleh Google Gemini">✦ AI Gemini</span>`;
+    }
+    return '';
+  }
+
   function renderGeminiSimulator() {
+    populateSimStoreSelect();
     const box = document.getElementById('gmSimMessages');
     const nameEl = document.getElementById('gmSimStoreName');
+    const subEl = document.getElementById('gmSimStoreSub');
     const avEl = document.getElementById('gmSimAvatar');
-    if (nameEl) nameEl.innerText = 'Simulasi Asisten AI Chat';
+    const engSel = document.getElementById('gmSimEngineSelect');
+    if (engSel) engSel.value = gmSimEngineMode || 'AUTO';
+
+    const curStore = gmSelectedStore || 'CSB';
+    const effMode = gmSimEngineMode === 'AUTO' ? (aiApiConfig.engineMode || 'GEMINI_ONLY') : gmSimEngineMode;
+    const modeLabelMap = {
+      HYBRID: 'Hybrid (Gemini Lite → Haiku 5.5)',
+      HAIKU_ONLY: `Claude Haiku (${aiApiConfig.claudeModel || 'claude-haiku-5-5'})`,
+      HAIKU: `Claude Haiku (${aiApiConfig.claudeModel || 'claude-haiku-5-5'})`,
+      GEMINI_ONLY: `Gemini (${aiApiConfig.model || 'gemini-3.5-flash-lite'})`,
+      GEMINI: `Gemini (${aiApiConfig.model || 'gemini-3.5-flash-lite'})`
+    };
+    if (nameEl) nameEl.innerText = `Aico • ${getStoreDisplayCode(curStore)} (${isTikTokStore(curStore) ? 'Tokped/TT' : 'Shopee'})`;
+    if (subEl) subEl.innerText = `● ${modeLabelMap[effMode] || effMode}`;
     if (avEl) {
-      const simLogo = getStoreLogo(gmSelectedStore);
+      const simLogo = getStoreLogo(curStore);
       if (simLogo) {
         avEl.innerHTML = `<img src="${simLogo}" alt="">`;
       } else {
-        avEl.style.background = getStoreColor(gmSelectedStore || 'CSB');
-        avEl.innerText = getStoreDisplayCode(gmSelectedStore || 'CS').slice(0, 2);
+        avEl.style.background = getStoreColor(curStore);
+        avEl.innerText = getStoreDisplayCode(curStore).slice(0, 2);
       }
     }
     if (!box) return;
 
-    const welcomeHtml = `<div class="gm-sim-bubble bot"><div class="gm-sim-text">Selamat datang! Ada yang bisa saya bantu hari ini?</div><div class="gm-sim-meta"><span>dikirim oleh Asisten AI Chat</span><span>${getSimTimeNow()}</span></div></div>`;
+    const stockCnt = Array.isArray(saState?.items) ? saState.items.length : 0;
+    const welcomeHtml = `<div class="gm-sim-bubble bot"><div class="gm-sim-text">Halo! Pilih mesin uji di atas (<b>Claude Haiku 5.5</b>, <b>Gemini Lite</b>, atau <b>Hybrid</b>) lalu kirim pertanyaan untuk menguji Panduan, Daftar Pasti Ready, Stock Accurate (${stockCnt.toLocaleString('id-ID')} SKU), &amp; Googling.</div><div class="gm-sim-meta"><span>Tester Chatroom Aico</span><span>${getSimTimeNow()}</span></div></div>`;
 
     const msgsHtml = gmSimHistory.map((m) => {
       if (m.role === 'BUYER') {
-        return `<div class="gm-sim-bubble user"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span>Pembeli (Test)</span><span>${esc(m.time)}</span></div></div>`;
+        return `<div class="gm-sim-bubble user"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span>Pembeli (Test • ${esc(getStoreDisplayCode(m.store || curStore))})</span><span>${esc(m.time)}</span></div></div>`;
       }
       const stCls = String(m.status || 'SEND').toLowerCase();
-      return `<div class="gm-sim-bubble bot"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span><span class="gm-sim-tag ${stCls}">${esc(m.status || 'SEND')}</span>${m.ms ? ` • ${m.ms} ms` : ''}${m.filtered ? ' • 🛡️ Revisi Filter' : ''}</span><span>${esc(m.time)}</span></div></div>`;
+      const engCls = m.aiEngine === 'HAIKU' ? ' haiku' : '';
+      const engBadge = formatAicoEngineBadgeHtml(m.aiEngine, m.routedFrom);
+      const cacheBadge = (m.cacheReadTokens && m.cacheReadTokens > 0)
+        ? ` <span class="ai-eng-meta-pill" title="Prompt Cache Hit: ${m.cacheReadTokens} token hemat 90%">⚡ Cache</span>`
+        : '';
+      const searchBadge = (m.webSearchCount && m.webSearchCount > 0)
+        ? ` <span class="ai-eng-meta-pill search" title="Claude melakukan ${m.webSearchCount}x Web Search">🌐 Search ${m.webSearchCount}x</span>`
+        : '';
+      return `<div class="gm-sim-bubble bot${engCls}"><div class="gm-sim-text">${esc(m.text)}</div><div class="gm-sim-meta"><span style="display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;">${engBadge}<span class="gm-sim-tag ${stCls}">${esc(m.status || 'SEND')}</span>${cacheBadge}${searchBadge}${m.ms ? `<span>• ${m.ms} ms</span>` : ''}${m.filtered ? '<span>• 🛡️ Revisi</span>' : ''}</span><span>${esc(m.time)}</span></div></div>`;
     }).join('');
 
+    const typingLbl = (effMode === 'HAIKU' || effMode === 'HAIKU_ONLY')
+      ? '◈ Claude Haiku 5.5 sedang berpikir...'
+      : (effMode === 'HYBRID' ? '⇄ Aico Hybrid sedang memproses...' : '✦ Gemini sedang mengetik...');
     const typingHtml = gmSimBusy
-      ? `<div class="gm-sim-bubble bot" style="color:#64748b; font-style:italic;">Asisten AI sedang mengetik...</div>`
+      ? `<div class="gm-sim-bubble bot" style="color:#64748b; font-style:italic;">${typingLbl}</div>`
       : '';
 
     box.innerHTML = welcomeHtml + msgsHtml + typingHtml;
@@ -18383,55 +18825,80 @@
     const text = (inp?.value || '').trim();
     if (!text) return;
 
-    // Pastikan setting terbaru di layar langsung tersimpan & dipakai simulasi
     syncGeminiApiConfigFromInputs();
-    if (!String(aiApiConfig.apiKey || '').trim()) {
-      showToast('Isi API Key Google AI Studio dulu sebelum simulasi.');
+    const forceEng = document.getElementById('gmSimEngineSelect')?.value || gmSimEngineMode || 'AUTO';
+    const simStore = document.getElementById('gmSimStoreSelect')?.value || gmSelectedStore || 'CSB';
+    gmSelectedStore = simStore;
+
+    const hasGemini = Boolean(String(aiApiConfig.apiKey || '').trim());
+    const hasClaude = Boolean(String(aiApiConfig.claudeApiKey || '').trim());
+    const effCheck = forceEng === 'AUTO' ? (aiApiConfig.engineMode || 'GEMINI_ONLY') : forceEng;
+    if ((effCheck === 'HAIKU' || effCheck === 'HAIKU_ONLY') && !hasClaude) {
+      showToast('Isi API Key Anthropic Claude dulu di Koneksi API Aico untuk tes Haiku 5.5.');
+      openAicoSection('conn');
+      return;
+    }
+    if ((effCheck === 'GEMINI' || effCheck === 'GEMINI_ONLY') && !hasGemini) {
+      showToast('Isi API Key Google AI Studio dulu di Koneksi API Aico untuk tes Gemini.');
+      openAicoSection('conn');
+      return;
+    }
+    if (!hasGemini && !hasClaude) {
+      showToast('Isi minimal salah satu API Key (Gemini atau Claude Haiku 5.5) dulu.');
+      openAicoSection('conn');
       return;
     }
 
     if (inp) inp.value = '';
-    gmSimHistory.push({ role: 'BUYER', text, time: getSimTimeNow() });
+    gmSimHistory.push({ role: 'BUYER', text, store: simStore, time: getSimTimeNow() });
     gmSimBusy = true;
     if (btn) btn.disabled = true;
     renderGeminiSimulator();
 
     const histLines = gmSimHistory.slice(0, -1).slice(-16).map((m) => `- ${m.role}: ${m.text}`);
     const ragQuerySim = [text, ...gmSimHistory.slice(-6).map((m) => m.text)].join(' ');
-    const catalogCtxSim = buildRelevantProductCatalogContext(ragQuerySim, []);
-    const readyHintSim = buildMatchedReadyItemsHint(ragQuerySim);
-    const stockCtx = buildRelevantStockContext(gmSelectedStore || 'CSB', ragQuerySim);
-    const userPrompt = [
-      `CABANG TOKO: ${gmSelectedStore || 'CSB'}`,
-      `NAMA PEMBELI: buyer_simulasi`,
-      `RIWAYAT CHAT SEBELUMNYA (WAJIB DIBACA AGAR KONTEKS NYAMBUNG):`,
-      histLines.length ? histLines.join('\n') : '(chat baru)',
-      `PESAN TERAKHIR PEMBELI:`,
-      text,
-      readyHintSim,
-      catalogCtxSim.text,
-      stockCtx
-    ].filter(Boolean).join('\n');
 
     try {
       const t0 = Date.now();
-      let apiRes = await callGeminiDirectApi(userPrompt);
+      let apiRes = await callAicoUnifiedApi({
+        store: simStore,
+        buyerName: 'buyer_simulasi',
+        linkedProducts: [],
+        historyLines: histLines,
+        lastTextParts: [text],
+        ragSearchPool: ragQuerySim,
+        buyerImages: [],
+        forceEngine: forceEng
+      });
       let wasFiltered = false;
       let badWord = findForbiddenWordInReply(apiRes.reply);
       if (badWord) {
         wasFiltered = true;
-        const revRes = await callGeminiDirectApi(
-          userPrompt + `\n\nREVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang tanpa kata "${badWord}"!`
-        );
+        const revRes = await callAicoUnifiedApi({
+          store: simStore,
+          buyerName: 'buyer_simulasi',
+          linkedProducts: [],
+          historyLines: histLines,
+          lastTextParts: [text],
+          ragSearchPool: ragQuerySim,
+          buyerImages: [],
+          extraInstruction: `REVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang tanpa menggunakan kata "${badWord}" sama sekali!`,
+          forceEngine: apiRes.aiEngine === 'HAIKU' ? 'HAIKU' : 'GEMINI'
+        });
         if (revRes && revRes.reply) apiRes = revRes;
       }
       const ms = Date.now() - t0;
-      recordAiApiUsage(ms);
+      recordAiApiUsage(ms, apiRes);
       if (apiRes && apiRes.reply) apiRes.reply = sanitizeAiReply(apiRes.reply);
       gmSimHistory.push({
         role: 'SELLER',
         text: apiRes.reply || '(SKIP — tidak dibalas)',
         status: apiRes.status || 'SEND',
+        aiEngine: apiRes.aiEngine || 'GEMINI',
+        aiModel: apiRes.aiModel || '',
+        routedFrom: apiRes.routedFrom || '',
+        cacheReadTokens: apiRes.cacheReadTokens || 0,
+        webSearchCount: apiRes.webSearchCount || 0,
         ms,
         filtered: wasFiltered,
         time: getSimTimeNow()
@@ -18800,9 +19267,18 @@
     showToast(enableSchedule ? `Jadwal AI ${sVal}–${eVal} diterapkan ke semua cabang!` : 'Semua jadwal AI dimatikan (24 jam).');
   }
 
+  function hasAnyConfiguredAiKey() {
+    const g = Boolean(String(aiApiConfig.apiKey || '').trim());
+    const c = Boolean(String(aiApiConfig.claudeApiKey || '').trim());
+    const mode = aiApiConfig.engineMode || 'GEMINI_ONLY';
+    if (mode === 'HAIKU_ONLY') return c || g;
+    if (mode === 'HYBRID') return g || c;
+    return g || c;
+  }
+
   function setAllStoresGemini(enable) {
-    if (enable && !String(aiApiConfig.apiKey || '').trim()) {
-      showToast('Isi API Key Google AI Studio terlebih dahulu!');
+    if (enable && !hasAnyConfiguredAiKey()) {
+      showToast('Isi API Key Gemini atau Claude Haiku 5.5 di menu Aico terlebih dahulu!');
       switchTab('GEMINI');
       return;
     }
@@ -18816,7 +19292,7 @@
     renderSidebar();
     if (activeTab === 'GEMINI') openGeminiPanelForStore(gmSelectedStore);
     addAiLog(enable ? `AI Direct API DIAKTIFKAN untuk SEMUA ${stores.length} cabang.` : 'AI Direct API DIMATIKAN untuk semua cabang.', enable ? 'ok' : 'warn');
-    showToast(enable ? `AI Gemini API AKTIF untuk semua ${stores.length} cabang!` : 'AI Gemini dimatikan untuk semua cabang.');
+    showToast(enable ? `Aico AKTIF untuk semua ${stores.length} cabang!` : 'Aico dimatikan untuk semua cabang.');
   }
 
   function parseWhitelist(str) {
@@ -18925,18 +19401,129 @@
 
   function populateGeminiStoreSelect() {}
 
+  // ===== v3.1.48: AICO DROPDOWN ACCORDION STATE & DUAL-ENGINE CONTROLS =====
+  const STORAGE_AICO_ACC_KEY = 'CODESHOP_AICO_ACC_STATE_V1';
+  const AICO_ACC_IDS = ['conn', 'sched', 'catalog', 'blacklist', 'prompt', 'ready'];
+  let aicoAccState = (() => {
+    const def = { conn: true, sched: false, catalog: false, blacklist: false, prompt: false, ready: false };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_AICO_ACC_KEY) || 'null');
+      if (saved && typeof saved === 'object') return { ...def, ...saved };
+    } catch (_) {}
+    return def;
+  })();
+
+  function applyAicoAccStateDom() {
+    AICO_ACC_IDS.forEach((id) => {
+      const el = document.getElementById(`aicoAcc_${id}`);
+      if (el) el.classList.toggle('open', Boolean(aicoAccState[id]));
+    });
+  }
+
+  function saveAicoAccState() {
+    try { localStorage.setItem(STORAGE_AICO_ACC_KEY, JSON.stringify(aicoAccState)); } catch (_) {}
+  }
+
+  function toggleAicoSection(secId) {
+    if (!AICO_ACC_IDS.includes(secId)) return;
+    aicoAccState[secId] = !aicoAccState[secId];
+    applyAicoAccStateDom();
+    saveAicoAccState();
+  }
+
+  function openAicoSection(secId) {
+    if (!AICO_ACC_IDS.includes(secId)) return;
+    aicoAccState[secId] = true;
+    applyAicoAccStateDom();
+    saveAicoAccState();
+  }
+
+  function setAllAicoSections(openBool) {
+    AICO_ACC_IDS.forEach((id) => { aicoAccState[id] = Boolean(openBool); });
+    applyAicoAccStateDom();
+    saveAicoAccState();
+  }
+
+  function updateBlacklistCountBadge() {
+    const el = document.getElementById('gmBlacklistCountBadge');
+    const inp = document.getElementById('gmBlacklistInput');
+    if (!el || !inp) return;
+    const cnt = String(inp.value || '').split(',').map((s) => s.trim()).filter(Boolean).length;
+    el.innerText = `${cnt} kata terlarang`;
+  }
+
+  function selectAicoEngineMode(mode) {
+    if (!['HYBRID', 'HAIKU_ONLY', 'GEMINI_ONLY'].includes(mode)) return;
+    aiApiConfig.engineMode = mode;
+    saveAiApiConfig();
+    ['HYBRID', 'HAIKU_ONLY', 'GEMINI_ONLY'].forEach((m) => {
+      document.getElementById(`aicoModeBtn_${m}`)?.classList.toggle('active', m === mode);
+    });
+    updateAicoStatusBadges();
+    renderGeminiSimulator();
+    const lbl = mode === 'HYBRID' ? 'Hybrid (Gemini Lite → Haiku 5.5)' : (mode === 'HAIKU_ONLY' ? 'Full Claude Haiku 5.5' : 'Full Gemini');
+    showToast(`Mode Aico diubah ke: ${lbl}`);
+  }
+
+  function updateAicoStatusBadges() {
+    const hasGem = Boolean(String(aiApiConfig.apiKey || '').trim());
+    const hasHku = Boolean(String(aiApiConfig.claudeApiKey || '').trim());
+    const mode = aiApiConfig.engineMode || 'GEMINI_ONLY';
+    const stBadge = document.getElementById('gmApiStatusBadge');
+    const gPill = document.getElementById('gmGeminiStatusPill');
+    const hPill = document.getElementById('gmHaikuStatusPill');
+
+    if (gPill) {
+      gPill.className = `gm-api-status ${hasGem ? 'ok' : ''}`;
+      gPill.innerText = hasGem ? `Siap (${aiApiConfig.model || 'gemini-3.5-flash-lite'})` : 'Belum diisi';
+    }
+    if (hPill) {
+      hPill.className = `gm-api-status ${hasHku ? 'ok' : ''}`;
+      if (!hasHku) {
+        hPill.style.background = '#f3e8ff'; hPill.style.color = '#6d28d9'; hPill.style.borderColor = '#d8b4fe';
+        hPill.innerText = 'Belum diisi';
+      } else {
+        hPill.style.background = ''; hPill.style.color = ''; hPill.style.borderColor = '';
+        hPill.innerText = `Siap (${aiApiConfig.claudeModel || 'claude-haiku-5-5'})`;
+      }
+    }
+    if (stBadge) {
+      const ready = (mode === 'HYBRID' && (hasGem || hasHku)) || (mode === 'HAIKU_ONLY' && hasHku) || (mode === 'GEMINI_ONLY' && hasGem);
+      stBadge.className = `gm-api-status ${ready ? 'ok' : ''}`;
+      if (mode === 'HYBRID') {
+        stBadge.innerText = (hasGem && hasHku) ? '⇄ Hybrid Siap (Gemini + Haiku)' : (hasHku ? '◈ Haiku Siap (Gemini kosong)' : (hasGem ? '✦ Gemini Siap (Isi Key Haiku)' : 'Isi API Key'));
+      } else if (mode === 'HAIKU_ONLY') {
+        stBadge.innerText = hasHku ? `◈ Haiku Siap (${aiApiConfig.claudeModel || 'claude-haiku-5-5'})` : 'Isi API Key Haiku';
+      } else {
+        stBadge.innerText = hasGem ? `✦ Gemini Siap (${aiApiConfig.model || 'gemini-3.5-flash-lite'})` : 'Isi API Key Gemini';
+      }
+    }
+  }
+
   function openGeminiPanelForStore(code) {
     gmSelectedStore = stores.includes(code) ? code : (stores.includes('CSB') ? 'CSB' : stores[0]);
     populateGeminiStoreSelect();
     syncGeminiDebounceUi();
     syncGeminiCooldownUi();
-    renderGeminiSimulator();
-    const cfg = getGeminiStoreCfg(gmSelectedStore);
+    applyAicoAccStateDom();
+
+    ['HYBRID', 'HAIKU_ONLY', 'GEMINI_ONLY'].forEach((m) => {
+      document.getElementById(`aicoModeBtn_${m}`)?.classList.toggle('active', m === (aiApiConfig.engineMode || 'GEMINI_ONLY'));
+    });
 
     const k1 = document.getElementById('gmApiKeyInput');
     const k2 = document.getElementById('gmBackupApiKeyInput');
     const modSel = document.getElementById('gmModelSelect');
     const mod = document.getElementById('gmModelInput');
+    const ck1 = document.getElementById('gmClaudeApiKeyInput');
+    const ck2 = document.getElementById('gmClaudeBackupApiKeyInput');
+    const cModSel = document.getElementById('gmClaudeModelSelect');
+    const cMod = document.getElementById('gmClaudeModelInput');
+    const cSearchMax = document.getElementById('gmClaudeSearchMaxSelect');
+    const cStockChk = document.getElementById('gmClaudeStockCheck');
+    const cSearchChk = document.getElementById('gmClaudeSearchCheck');
+    const cCacheChk = document.getElementById('gmClaudeCacheCheck');
+    const markerChk = document.getElementById('gmInvisibleMarkerCheck');
     const wl = document.getElementById('gmWhitelistInput');
     const catChk = document.getElementById('gmUseCatalogCheck');
     const inj = document.getElementById('gmInjectStockCheck');
@@ -18944,12 +19531,11 @@
     const bl = document.getElementById('gmBlacklistInput');
     const sp = document.getElementById('gmSystemPromptInput');
     const ri = document.getElementById('gmReadyItemsInput');
-    const stBadge = document.getElementById('gmApiStatusBadge');
 
     if (k1) k1.value = aiApiConfig.apiKey || '';
     if (k2) k2.value = aiApiConfig.backupApiKey || '';
     const curModel = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim();
-    const knownModels = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.0-flash', 'gemini-2.0-flash'];
+    const knownModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.0-flash'];
     if (modSel) {
       if (knownModels.includes(curModel)) {
         modSel.value = curModel;
@@ -18961,6 +19547,28 @@
     } else if (mod) {
       mod.value = curModel;
     }
+
+    if (ck1) ck1.value = aiApiConfig.claudeApiKey || '';
+    if (ck2) ck2.value = aiApiConfig.claudeBackupApiKey || '';
+    const curCModel = String(aiApiConfig.claudeModel || 'claude-haiku-5-5').trim();
+    const knownCModels = ['claude-haiku-5-5', 'claude-haiku-4-5', 'claude-sonnet-4-6'];
+    if (cModSel) {
+      if (knownCModels.includes(curCModel)) {
+        cModSel.value = curCModel;
+        if (cMod) { cMod.style.display = 'none'; cMod.value = curCModel; }
+      } else {
+        cModSel.value = '__CUSTOM__';
+        if (cMod) { cMod.style.display = 'block'; cMod.value = curCModel; }
+      }
+    } else if (cMod) {
+      cMod.value = curCModel;
+    }
+    if (cSearchMax) cSearchMax.value = String(Math.min(3, Math.max(1, Number(aiApiConfig.claudeSearchMaxUses) || 1)));
+    if (cStockChk) cStockChk.checked = aiApiConfig.claudeInjectStock !== false;
+    if (cSearchChk) cSearchChk.checked = aiApiConfig.claudeUseSearch !== false;
+    if (cCacheChk) cCacheChk.checked = aiApiConfig.claudeUseCache !== false;
+    if (markerChk) markerChk.checked = aiApiConfig.appendInvisibleMarker !== false;
+
     if (wl) wl.value = aiApiConfig.targetUsernames || '';
     if (catChk) catChk.checked = aiApiConfig.useProductCatalog !== false;
     if (inj) inj.checked = aiApiConfig.injectStock === true;
@@ -18969,21 +19577,15 @@
     if (bl) bl.value = aiApiConfig.blacklist || '';
     if (sp) sp.value = aiApiConfig.systemPrompt || '';
     if (ri) ri.value = aiApiConfig.readyItems || '';
+    updateBlacklistCountBadge();
     updateSystemPromptCounter();
     updateReadyItemsCounter();
     renderGeminiScheduleTable();
-
-    if (stBadge) {
-      const hasKey = Boolean(String(aiApiConfig.apiKey || '').trim());
-      stBadge.className = `gm-api-status ${hasKey ? 'ok' : ''}`;
-      stBadge.innerText = hasKey ? `API Siap (${aiApiConfig.model || 'gemini-3.5-flash-lite'})` : 'API Key belum diisi';
-    }
-
+    updateAicoStatusBadges();
     updateAiUsageBadge();
+    renderGeminiSimulator();
     renderAiSidePanel();
   }
-
-
 
   function openGeminiConfigFromSidebar(e, code) {
     e.stopPropagation();
@@ -18994,13 +19596,13 @@
   function toggleStoreGemini(e, code) {
     if (e) e.stopPropagation();
     if (!isStoreActive(code)) {
-      showToast(`Aktifkan dulu toko ${code} (switch hijau) sebelum menyalakan AI.`);
+      showToast(`Aktifkan dulu toko ${code} (switch hijau) sebelum menyalakan Aico.`);
       return;
     }
     const cfg = getGeminiStoreCfg(code);
     if (!cfg.enabled) {
-      if (!String(aiApiConfig.apiKey || '').trim()) {
-        showToast(`Isi API Key Google AI Studio di menu AI Gemini terlebih dahulu.`);
+      if (!hasAnyConfiguredAiKey()) {
+        showToast(`Isi API Key Gemini atau Claude Haiku 5.5 di menu Aico terlebih dahulu.`);
         gmSelectedStore = code;
         switchTab('GEMINI');
         return;
@@ -19009,12 +19611,12 @@
       cfg.enabled = true;
       createWebview(code, 'CHAT');
       const targetLabel = (aiApiConfig.targetUsernames || '').trim() ? `Khusus Username: ${aiApiConfig.targetUsernames.trim()}` : 'Semua Pembeli (Belum Dibalas)';
-      addAiLog(`[${code}] AI Direct API DIAKTIFKAN (Target: ${targetLabel}).`, 'ok');
-      showToast(`AI Gemini API ${code} AKTIF (${targetLabel})`);
+      addAiLog(`[${code}] Aico DIAKTIFKAN (Mode: ${aiApiConfig.engineMode} • Target: ${targetLabel}).`, 'ok');
+      showToast(`Aico ${code} AKTIF (${targetLabel})`);
     } else {
       cfg.enabled = false;
-      addAiLog(`[${code}] AI Direct API DIMATIKAN.`, 'warn');
-      showToast(`AI Gemini ${code} DIMATIKAN.`);
+      addAiLog(`[${code}] Aico DIMATIKAN.`, 'warn');
+      showToast(`Aico ${code} DIMATIKAN.`);
     }
     saveGeminiConfigs();
     renderSidebar();
@@ -19022,11 +19624,22 @@
     if (activeTab === 'GEMINI' && gmSelectedStore === code) openGeminiPanelForStore(code);
   }
 
-
-
   function onGeminiModelSelectChange() {
     const sel = document.getElementById('gmModelSelect');
     const inp = document.getElementById('gmModelInput');
+    if (!sel || !inp) return;
+    if (sel.value === '__CUSTOM__') {
+      inp.style.display = 'block';
+      inp.focus();
+    } else {
+      inp.style.display = 'none';
+      inp.value = sel.value;
+    }
+  }
+
+  function onClaudeModelSelectChange() {
+    const sel = document.getElementById('gmClaudeModelSelect');
+    const inp = document.getElementById('gmClaudeModelInput');
     if (!sel || !inp) return;
     if (sel.value === '__CUSTOM__') {
       inp.style.display = 'block';
@@ -19044,17 +19657,32 @@
     return (inp?.value || '').trim() || 'gemini-3.5-flash-lite';
   }
 
+  function readSelectedClaudeModel() {
+    const sel = document.getElementById('gmClaudeModelSelect');
+    const inp = document.getElementById('gmClaudeModelInput');
+    if (sel && sel.value !== '__CUSTOM__') return sel.value;
+    return (inp?.value || '').trim() || 'claude-haiku-5-5';
+  }
+
   function syncGeminiApiConfigFromInputs() {
     aiApiConfig.apiKey = (document.getElementById('gmApiKeyInput')?.value || '').trim();
     aiApiConfig.backupApiKey = (document.getElementById('gmBackupApiKeyInput')?.value || '').trim();
     aiApiConfig.model = readSelectedGeminiModel();
+    aiApiConfig.claudeApiKey = (document.getElementById('gmClaudeApiKeyInput')?.value || '').trim();
+    aiApiConfig.claudeBackupApiKey = (document.getElementById('gmClaudeBackupApiKeyInput')?.value || '').trim();
+    aiApiConfig.claudeModel = readSelectedClaudeModel();
+    aiApiConfig.claudeSearchMaxUses = Math.min(3, Math.max(1, parseInt(document.getElementById('gmClaudeSearchMaxSelect')?.value || '1', 10) || 1));
+    aiApiConfig.claudeInjectStock = document.getElementById('gmClaudeStockCheck')?.checked !== false;
+    aiApiConfig.claudeUseSearch = document.getElementById('gmClaudeSearchCheck')?.checked !== false;
+    aiApiConfig.claudeUseCache = document.getElementById('gmClaudeCacheCheck')?.checked !== false;
+    aiApiConfig.appendInvisibleMarker = document.getElementById('gmInvisibleMarkerCheck')?.checked !== false;
+
     aiApiConfig.useProductCatalog = document.getElementById('gmUseCatalogCheck')?.checked !== false;
     aiApiConfig.injectStock = Boolean(document.getElementById('gmInjectStockCheck')?.checked);
     aiApiConfig.useGoogleSearch = Boolean(document.getElementById('gmUseSearchCheck')?.checked);
     aiApiConfig.blacklist = (document.getElementById('gmBlacklistInput')?.value || '').trim();
     aiApiConfig.systemPrompt = document.getElementById('gmSystemPromptInput')?.value || '';
     aiApiConfig.readyItems = document.getElementById('gmReadyItemsInput')?.value || '';
-    saveAiApiConfig();
 
     const rawUsernames = (document.getElementById('gmWhitelistInput')?.value || '').trim();
     aiApiConfig.targetUsernames = (rawUsernames === '*') ? '' : rawUsernames;
@@ -19064,12 +19692,12 @@
   function saveGeminiApiSettings() {
     syncGeminiApiConfigFromInputs();
     openGeminiPanelForStore(gmSelectedStore);
-    addAiLog(`Pengaturan Direct API & Panduan CS disimpan (Model: ${aiApiConfig.model}).`, 'ok');
-    showToast('Pengaturan AI Gemini API berhasil disimpan!');
+    addAiLog(`Pengaturan Aico disimpan (Mode: ${aiApiConfig.engineMode} | Gemini: ${aiApiConfig.model} | Claude: ${aiApiConfig.claudeModel}).`, 'ok');
+    showToast('Pengaturan Aico berhasil disimpan!');
     renderSidebar();
   }
 
-  function httpsPostJsonClient(urlStr, payloadObj, timeoutMs = 30000) {
+  function httpsPostJsonClient(urlStr, payloadObj, timeoutMs = 30000, extraHeaders = {}) {
     return new Promise((resolve, reject) => {
       const nodeHttps = require('https');
       const bodyStr = JSON.stringify(payloadObj);
@@ -19078,10 +19706,10 @@
         hostname: u.hostname,
         path: u.pathname + u.search,
         method: 'POST',
-        headers: {
+        headers: Object.assign({
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(bodyStr)
-        },
+        }, extraHeaders || {}),
         timeout: timeoutMs
       }, (res) => {
         const chunks = [];
@@ -19091,38 +19719,107 @@
           resolve({ statusCode: res.statusCode || 0, raw });
         });
       });
-      req.on('timeout', () => req.destroy(new Error(`Koneksi ke Gemini API timeout (${Math.round(timeoutMs / 1000)} detik).`)));
+      req.on('timeout', () => req.destroy(new Error(`Koneksi ke API AI timeout (${Math.round(timeoutMs / 1000)} detik).`)));
       req.on('error', reject);
       req.write(bodyStr);
       req.end();
     });
   }
 
-  async function callGeminiDirectApi(userContentText, overrideSystemPrompt = null, imageParts = []) {
-    const keys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
-    if (keys.length === 0) throw new Error('API Key belum diisi.');
-
-    const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
-    const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
-    const readyItemsText = String(aiApiConfig.readyItems || '').trim();
-    const readyItemsInstruction = readyItemsText ? [
+  function buildAicoReadyItemsInstruction(readyItemsText) {
+    const txt = String(readyItemsText || '').trim();
+    if (!txt) return '';
+    return [
       '=== DAFTAR ITEM PASTI READY REALTIME (UPDATE TERBARU ADMIN — PRIORITAS MUTLAK) ===',
-      readyItemsText,
+      txt,
       'ATURAN WAJIB ITEM PASTI READY (TIDAK BOLEH DILANGGAR):',
       '- Jika pembeli menanyakan stok/ketersediaan produk atau varian yang tercantum pada daftar di atas (cocokkan walau beda spasi/strip/huruf besar-kecil, mis. CB199BT = CB-199 BT, CBT80 = CBT-80, 57x30 = 57 X 30, 100x150 = 100 X 150, ZD220 = ZEBRA ZD220), WAJIB LANGSUNG jawab bahwa produk tersebut READY dengan status "SEND" (contoh: "Halo kak, ready stok ya kak\nKebutuhan berapa roll/pcs/unit nih ka?").',
       '- DILARANG KERAS menjawab ragu seperti "akan kami pastikan dulu", "kami bantu cek dulu", "sebentar kami cek stoknya", atau menahan ke ESCALATE untuk produk yang ADA di daftar ini (berlaku untuk SEMUA cabang termasuk COS, CSS, TKS, JBJ). Pengecualian HANYA jika pembeli menanyakan pembelian grosir/partai sangat banyak.',
       '- KHUSUS UNTUK LABEL (WAJIB KETAT): JANGAN hanya menjawab ready berdasarkan ukurannya saja! Pastikan JENIS LABEL (Thermal/Semicoat), JUMLAH LINE (1LN/2LN/3LN), dan ISI PCS per roll HARUS SAMA PERSIS dengan yang tercantum di daftar di atas. Jika cocok persis -> WAJIB langsung jawab READY ("SEND"). Jika tidak cocok persis (misal 33x15 1 Line padahal daftar hanya 2LN & 3LN) -> baru ESCALATE untuk dicek dulu.',
       '- Jika item benar-benar TIDAK ADA di daftar ini, baru ikuti aturan cek stok / ESCALATE normal dari Panduan CS.'
-    ].join('\n') : '';
-    const formatInstruction = [
-      'WAJIB balas HANYA dalam format JSON valid dengan 3 field:',
-      '{"status": "SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP", "reply": "teks balasan untuk pembeli", "summary": "rangkuman singkat 1 kalimat isi/inti percakapan pembeli"}',
-      '- SEND: pertanyaan bisa dijawab langsung.',
+    ].join('\n');
+  }
+
+  function buildAicoFormatInstruction({ allowNeedHaiku = false, isHaiku = false } = {}) {
+    const statuses = allowNeedHaiku
+      ? '"SEND" | "NEED_HAIKU" | "ESCALATE" | "KOMPLAIN" | "SKIP"'
+      : '"SEND" | "ESCALATE" | "KOMPLAIN" | "SKIP"';
+    const lines = [
+      'WAJIB balas HANYA dalam format JSON valid dengan 3 field (tanpa markdown codefence, tanpa teks di luar JSON):',
+      `{"status": ${statuses}, "reply": "teks balasan untuk pembeli", "summary": "rangkuman singkat 1 kalimat isi/inti percakapan pembeli"}`,
+      '- SEND: pertanyaan bisa dijawab langsung dengan akurat.',
       '- ESCALATE: butuh cek stok pasti/jumlah besar, custom, atau kendala teknis/driver; tetap tulis kalimat sopan seolah kamu sendiri yang sedang mengecek (DILARANG bilang diarahkan/disambungkan ke CS kami).',
       '- KOMPLAIN: pembeli komplain barang rusak/salah kirim/retur.',
       '- SKIP: tidak perlu dibalas (misal hanya stiker/terima kasih penutup).',
       '- summary WAJIB diisi ringkas (Bahasa Indonesia, maks 140 karakter) merangkum apa yang ditanyakan/dibahas pembeli.'
-    ].join('\n');
+    ];
+    if (allowNeedHaiku) {
+      lines.push(
+        '- NEED_HAIKU (ROUTING HYBRID): Pilih status "NEED_HAIKU" (boleh kosongkan reply) HANYA JIKA: (1) Pembeli menanyakan stok produk yang TIDAK ADA di Daftar Item Pasti Ready sehingga butuh cek database Stock Accurate; ATAU (2) Pembeli menanyakan spesifikasi teknis mendalam, perbandingan tipe, kompatibilitas driver/OS/ribbon/label, atau info produk yang tidak tertulis di Panduan CS & perlu dicari via Googling. Jangan gunakan NEED_HAIKU untuk pertanyaan umum (jadwal kirim, lokasi gudang, PPN, garansi, item yang ADA di Daftar Pasti Ready, komplain, atau penutup).'
+      );
+    }
+    if (isHaiku) {
+      lines.push(
+        '- ATURAN STOK ACCURATE & GOOGLING (KHUSUS CLAUDE HAIKU): Jika blok DATA STOK ACCURATE RELEVAN tercantum untuk cabang tersebut dan stok > 0 untuk jumlah normal, kamu BOLEH langsung menjawab READY (SEND) sesuai fakta stok. Jika stok 0 / tidak ada di Accurate & Daftar Ready, baru ESCALATE. Gunakan tool web_search HANYA jika pertanyaan pembeli menanyakan spesifikasi teknis/kompatibilitas/perbedaan tipe yang benar-benar tidak ada di Panduan CS, Daftar Ready, Katalog, maupun Stock Accurate (jangan googling untuk pertanyaan umum agar hemat biaya).'
+      );
+    }
+    return lines.join('\n');
+  }
+
+  function parseSafeAiJsonResponse(rawText, allowNeedHaiku = false) {
+    const cleanStr = String(rawText || '').replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\x60{3}$/i, '').trim();
+    const validStatuses = allowNeedHaiku
+      ? ['SEND', 'NEED_HAIKU', 'ESCALATE', 'KOMPLAIN', 'SKIP']
+      : ['SEND', 'ESCALATE', 'KOMPLAIN', 'SKIP'];
+    const tryParse = (s) => {
+      try {
+        const o = JSON.parse(s);
+        return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
+      } catch { return null; }
+    };
+    let obj = tryParse(cleanStr);
+    if (!obj) {
+      const jm = cleanStr.match(/\x7b[\s\S]*\x7d/);
+      if (jm) {
+        obj = tryParse(jm[0]) || tryParse(jm[0].replace(/,\s*\x7d/g, '\x7d').replace(/[\u0000-\u0019]+/g, ' '));
+      }
+    }
+    if (!obj && /"status"\s*:/.test(cleanStr)) {
+      const stM = cleanStr.match(/"status"\s*:\s*"([^"]+)"/i);
+      const rpM = cleanStr.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/i);
+      const smM = cleanStr.match(/"summary"\s*:\s*"((?:[^"\\]|\\.)*)"/i);
+      if (stM) {
+        const unesc = (v) => {
+          if (!v) return '';
+          try { return JSON.parse('"' + v.replace(/\r?\n/g, '\\n') + '"'); } catch { return v.replace(/\\n/g, '\n').replace(/\\"/g, '"'); }
+        };
+        obj = { status: stM[1], reply: unesc(rpM ? rpM[1] : ''), summary: unesc(smM ? smM[1] : '') };
+      }
+    }
+    if (obj) {
+      const st = String(obj.status || 'SEND').toUpperCase().trim();
+      const rp = String(obj.reply || '').trim();
+      const sm = String(obj.summary || '').trim();
+      if (rp && looksLikeRawJsonReply(rp)) {
+        throw new Error('Isi reply mengandung JSON mentah (dibatalkan demi keamanan).');
+      }
+      return { status: validStatuses.includes(st) ? st : 'SEND', reply: rp, summary: sm };
+    }
+    if (looksLikeRawJsonReply(cleanStr)) {
+      throw new Error('Respon AI berupa JSON tidak valid (dibatalkan agar tidak bocor ke pembeli).');
+    }
+    return { status: 'SEND', reply: cleanStr, summary: '' };
+  }
+
+  async function callGeminiDirectApi(userContentText, overrideSystemPrompt = null, imageParts = [], opts = {}) {
+    const keys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
+    if (keys.length === 0) throw new Error('API Key Gemini belum diisi.');
+
+    const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
+    const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
+    const readyItemsInstruction = buildAicoReadyItemsInstruction(aiApiConfig.readyItems || '');
+    const allowNeedHaiku = Boolean(opts.hybridScreening);
+    const formatInstruction = buildAicoFormatInstruction({ allowNeedHaiku, isHaiku: false });
 
     const userParts = [{ text: userContentText }];
     if (Array.isArray(imageParts) && imageParts.length > 0) {
@@ -19133,7 +19830,7 @@
       });
     }
 
-    const useSearch = aiApiConfig.useGoogleSearch === true;
+    const useSearch = opts.disableSearch ? false : (aiApiConfig.useGoogleSearch === true);
     const payload = {
       system_instruction: {
         parts: [{ text: [sysPrompt, readyItemsInstruction, formatInstruction].filter(Boolean).join('\n\n') }]
@@ -19151,48 +19848,6 @@
     } else {
       payload.generationConfig.responseMimeType = 'application/json';
     }
-
-    const parseSafeGeminiJson = (rawText) => {
-      const cleanStr = String(rawText || '').replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\x60{3}$/i, '').trim();
-      const tryParse = (s) => {
-        try {
-          const o = JSON.parse(s);
-          return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
-        } catch { return null; }
-      };
-      let obj = tryParse(cleanStr);
-      if (!obj) {
-        const jm = cleanStr.match(/\x7b[\s\S]*\x7d/);
-        if (jm) {
-          obj = tryParse(jm[0]) || tryParse(jm[0].replace(/,\s*\x7d/g, '\x7d').replace(/[\u0000-\u0019]+/g, ' '));
-        }
-      }
-      if (!obj && /"status"\s*:/.test(cleanStr)) {
-        const stM = cleanStr.match(/"status"\s*:\s*"([^"]+)"/i);
-        const rpM = cleanStr.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/i);
-        const smM = cleanStr.match(/"summary"\s*:\s*"((?:[^"\\]|\\.)*)"/i);
-        if (stM) {
-          const unesc = (v) => {
-            if (!v) return '';
-            try { return JSON.parse('"' + v.replace(/\r?\n/g, '\\n') + '"'); } catch { return v.replace(/\\n/g, '\n').replace(/\\"/g, '"'); }
-          };
-          obj = { status: stM[1], reply: unesc(rpM ? rpM[1] : ''), summary: unesc(smM ? smM[1] : '') };
-        }
-      }
-      if (obj) {
-        const st = String(obj.status || 'SEND').toUpperCase().trim();
-        const rp = String(obj.reply || '').trim();
-        const sm = String(obj.summary || '').trim();
-        if (looksLikeRawJsonReply(rp)) {
-          throw new Error('Isi reply mengandung JSON mentah (dibatalkan demi keamanan).');
-        }
-        return { status: ['SEND', 'ESCALATE', 'KOMPLAIN', 'SKIP'].includes(st) ? st : 'SEND', reply: rp, summary: sm };
-      }
-      if (looksLikeRawJsonReply(cleanStr)) {
-        throw new Error('Respon Gemini berupa JSON tidak valid (dibatalkan agar tidak bocor ke pembeli).');
-      }
-      return { status: 'SEND', reply: cleanStr, summary: '' };
-    };
 
     if (!window._csDeadFallbackModels) window._csDeadFallbackModels = new Set();
     const modelChain = [model];
@@ -19220,8 +19875,14 @@
             const parts = parsed?.candidates?.[0]?.content?.parts || [];
             const textOut = parts.map((p) => p.text || '').join('').trim();
             if (!textOut) throw new Error('Respon Gemini API kosong.');
-            const out = parseSafeGeminiJson(textOut);
-            return { ...out, usedBackup: kIdx > 0, usedFallbackModel: isFallback ? curModel : '' };
+            const out = parseSafeAiJsonResponse(textOut, allowNeedHaiku);
+            return {
+              ...out,
+              aiEngine: 'GEMINI',
+              aiModel: curModel,
+              usedBackup: kIdx > 0,
+              usedFallbackModel: isFallback ? curModel : ''
+            };
           }
 
           let errMsg = `HTTP ${res.statusCode}`;
@@ -19236,7 +19897,7 @@
           if (res.statusCode === 429 || res.statusCode === 503) {
             sawOverloadOrLimit = true;
             if (kIdx + 1 < keys.length) {
-              addAiLog(`⚠️ API Key Utama kena ${res.statusCode} (${curModel}), pindah ke Key Cadangan...`, 'warn');
+              addAiLog(`⚠️ API Key Utama Gemini kena ${res.statusCode} (${curModel}), pindah ke Key Cadangan...`, 'warn');
               break;
             }
             if (attempt + 1 < maxAttempts) {
@@ -19248,7 +19909,7 @@
           } else if (isFallback && (res.statusCode === 404 || res.statusCode === 400 || res.statusCode === 403)) {
             fallbackUnavailable = true;
             if (res.statusCode === 404) window._csDeadFallbackModels.add(curModel);
-            addAiLog(`⚠️ Model cadangan ${curModel} tidak tersedia (HTTP ${res.statusCode}), dilewati tanpa menjeda antrean.`, 'warn');
+            addAiLog(`⚠️ Model cadangan ${curModel} tidak tersedia (HTTP ${res.statusCode}), dilewati.`, 'warn');
           }
           break;
         }
@@ -19257,36 +19918,263 @@
 
       if (!isFallback && !sawOverloadOrLimit) break;
       if (mIdx + 1 < modelChain.length && (sawOverloadOrLimit || fallbackUnavailable)) {
-        addAiLog(`🔄 Mencoba model cadangan ${modelChain[mIdx + 1]} karena ${curModel} padat/tidak tersedia...`, 'warn');
+        addAiLog(`🔄 Mencoba model cadangan Gemini ${modelChain[mIdx + 1]} karena ${curModel} padat/tidak tersedia...`, 'warn');
       }
     }
     throw primaryErr || lastErr || new Error('Gagal menghubungi Gemini API.');
   }
 
-  async function testGeminiApiConnection() {
-    saveGeminiApiSettings();
-    const stBadge = document.getElementById('gmApiStatusBadge');
-    if (stBadge) {
-      stBadge.className = 'gm-api-status';
-      stBadge.innerText = 'Menguji koneksi API...';
+  async function callClaudeHaikuDirectApi(userContentText, overrideSystemPrompt = null, imageParts = [], opts = {}) {
+    const keys = [String(aiApiConfig.claudeApiKey || '').trim(), String(aiApiConfig.claudeBackupApiKey || '').trim()].filter(Boolean);
+    if (keys.length === 0) throw new Error('API Key Anthropic Claude belum diisi.');
+
+    const model = String(opts.model || aiApiConfig.claudeModel || 'claude-haiku-5-5').trim();
+    const sysPrompt = (overrideSystemPrompt !== null ? overrideSystemPrompt : (aiApiConfig.systemPrompt || '')).trim();
+    const readyItemsInstruction = buildAicoReadyItemsInstruction(aiApiConfig.readyItems || '');
+    const formatInstruction = buildAicoFormatInstruction({ allowNeedHaiku: false, isHaiku: true });
+    const useCache = opts.useCache !== undefined ? Boolean(opts.useCache) : (aiApiConfig.claudeUseCache !== false);
+    const useSearch = opts.useSearch !== undefined ? Boolean(opts.useSearch) : (aiApiConfig.claudeUseSearch !== false);
+    const maxSearchUses = Math.min(3, Math.max(1, Number(opts.maxSearchUses || aiApiConfig.claudeSearchMaxUses || 1)));
+
+    const staticSysText = [sysPrompt, readyItemsInstruction, formatInstruction].filter(Boolean).join('\n\n');
+    const systemBlocks = staticSysText
+      ? [useCache ? { type: 'text', text: staticSysText, cache_control: { type: 'ephemeral' } } : { type: 'text', text: staticSysText }]
+      : [];
+
+    const userContent = [];
+    if (Array.isArray(imageParts) && imageParts.length > 0) {
+      imageParts.slice(0, 2).forEach((img) => {
+        if (img && img.data) {
+          userContent.push({
+            type: 'image',
+            source: { type: 'base64', media_type: img.mimeType || 'image/jpeg', data: img.data }
+          });
+        }
+      });
     }
+    userContent.push({ type: 'text', text: userContentText });
+
+    const buildPayload = (searchToolType = null) => {
+      const p = {
+        model,
+        max_tokens: 700,
+        temperature: 0.2,
+        system: systemBlocks,
+        messages: [{ role: 'user', content: userContent }]
+      };
+      if (searchToolType) {
+        p.tools = [{ type: searchToolType, name: 'web_search', max_uses: maxSearchUses }];
+      }
+      return p;
+    };
+
+    const searchToolChain = useSearch ? ['web_search_20260318', 'web_search_20250305', null] : [null];
+    let lastErr = null;
+
+    for (let tIdx = 0; tIdx < searchToolChain.length; tIdx++) {
+      const toolType = searchToolChain[tIdx];
+      const payload = buildPayload(toolType);
+      let toolUnsupported = false;
+
+      for (let kIdx = 0; kIdx < keys.length; kIdx++) {
+        const apiKey = keys[kIdx];
+        const headers = {
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01'
+        };
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const res = await httpsPostJsonClient('https://api.anthropic.com/v1/messages', payload, 55000, headers);
+          if (res.statusCode === 200) {
+            const parsed = JSON.parse(res.raw);
+            const blocks = Array.isArray(parsed?.content) ? parsed.content : [];
+            const textOut = blocks.filter((b) => b && b.type === 'text' && b.text).map((b) => b.text).join('\n').trim();
+            if (!textOut) throw new Error('Respon Claude API kosong.');
+            const out = parseSafeAiJsonResponse(textOut, false);
+            const u = parsed?.usage || {};
+            const searchReqs = Number(u?.server_tool_use?.web_search_requests || 0);
+            return {
+              ...out,
+              aiEngine: 'HAIKU',
+              aiModel: parsed?.model || model,
+              usedBackup: kIdx > 0,
+              inputTokens: Number(u.input_tokens || 0),
+              outputTokens: Number(u.output_tokens || 0),
+              cacheReadTokens: Number(u.cache_read_input_tokens || 0),
+              cacheCreateTokens: Number(u.cache_creation_input_tokens || 0),
+              webSearchCount: searchReqs
+            };
+          }
+
+          let errMsg = `HTTP ${res.statusCode}`;
+          try {
+            const errObj = JSON.parse(res.raw);
+            if (errObj?.error?.message) errMsg += `: ${errObj.error.message}`;
+          } catch (_) {}
+          lastErr = new Error(errMsg);
+
+          if (res.statusCode === 400 && toolType && /web_search|tool|type/i.test(errMsg)) {
+            toolUnsupported = true;
+            addAiLog(`⚠️ Claude tool ${toolType} tidak cocok (${errMsg.slice(0, 75)}), mencoba fallback...`, 'warn');
+            break;
+          }
+          if (res.statusCode === 429 || res.statusCode === 529 || res.statusCode === 503) {
+            if (kIdx + 1 < keys.length) {
+              addAiLog(`⚠️ API Key Utama Claude kena ${res.statusCode}, pindah ke Key Cadangan...`, 'warn');
+              break;
+            }
+            if (attempt === 0) {
+              await sleepMs(4500);
+              continue;
+            }
+          }
+          break;
+        }
+        if (toolUnsupported) break;
+      }
+      if (!toolUnsupported) break;
+    }
+
+    throw lastErr || new Error('Gagal menghubungi Anthropic Claude API.');
+  }
+
+  async function callAicoUnifiedApi({
+    store = 'CSB',
+    buyerName = 'Pembeli',
+    linkedProducts = [],
+    historyLines = [],
+    lastTextParts = [],
+    ragSearchPool = '',
+    buyerImages = [],
+    extraInstruction = '',
+    forceEngine = 'AUTO'
+  }) {
+    const mode = forceEngine === 'AUTO'
+      ? (aiApiConfig.engineMode || 'GEMINI_ONLY')
+      : (forceEngine === 'HAIKU' ? 'HAIKU_ONLY' : (forceEngine === 'GEMINI' ? 'GEMINI_ONLY' : 'HYBRID'));
+
+    const hasGemini = Boolean(String(aiApiConfig.apiKey || '').trim());
+    const hasClaude = Boolean(String(aiApiConfig.claudeApiKey || '').trim());
+
+    const catalogCtx = buildRelevantProductCatalogContext(ragSearchPool, linkedProducts);
+    const readyHintCtx = buildMatchedReadyItemsHint(ragSearchPool);
+    const stockCtxGemini = buildRelevantStockContext(store, ragSearchPool, false);
+    const stockCtxHaiku = aiApiConfig.claudeInjectStock !== false
+      ? buildRelevantStockContext(store, ragSearchPool, true)
+      : '';
+
+    const buildUserPromptText = (includeStockCtx, includeCatalog) => [
+      `CABANG TOKO: ${getStoreDisplayCode(store)} (Platform: ${getStorePlatformName(store)})`,
+      buildOperationalTimeContext(store),
+      `NAMA PEMBELI: ${buyerName}`,
+      `PRODUK YANG SEDANG DITAUTKAN / DITANYAKAN PEMBELI:`,
+      linkedProducts.length ? linkedProducts.map((p) => `- ${p}`).join('\n') : '(tidak ada kartu produk tertaut)',
+      `RIWAYAT CHAT LENGKAP SEBELUMNYA (WAJIB BACA SELURUHNYA AGAR PEMAHAMAN MENYELURUH & TIDAK MENGULANG PERTANYAAN):`,
+      historyLines.length ? historyLines.join('\n') : '(chat baru)',
+      `CATATAN: Balasan otomatis sistem sudah dihapus. Jangan pernah menulis "(PPN)" dengan tanda kurung di balasanmu (tulis "PPN" biasa tanpa kurung jika membahas faktur pajak).`,
+      `PESAN TERAKHIR PEMBELI YANG HARUS DIBALAS:`,
+      lastTextParts.join('\n'),
+      readyHintCtx,
+      includeCatalog ? catalogCtx.text : '',
+      includeStockCtx || '',
+      extraInstruction || ''
+    ].filter(Boolean).join('\n');
+
+    if (mode === 'HAIKU_ONLY') {
+      const haikuPrompt = buildUserPromptText(stockCtxHaiku, true);
+      try {
+        return await callClaudeHaikuDirectApi(haikuPrompt, null, buyerImages);
+      } catch (err) {
+        if (forceEngine === 'AUTO' && hasGemini && !/HTTP 401/i.test(String(err?.message || ''))) {
+          addAiLog(`⚠️ Claude Haiku gagal (${String(err?.message || err).slice(0, 75)}), failover otomatis ke Gemini...`, 'warn');
+          const resG = await callGeminiDirectApi(buildUserPromptText(stockCtxGemini, true), null, buyerImages);
+          return { ...resG, routedFrom: 'HAIKU_FAILOVER' };
+        }
+        throw err;
+      }
+    }
+
+    if (mode === 'GEMINI_ONLY') {
+      const gemPrompt = buildUserPromptText(stockCtxGemini, true);
+      return await callGeminiDirectApi(gemPrompt, null, buyerImages);
+    }
+
+    if (!hasGemini && hasClaude) {
+      const haikuPrompt = buildUserPromptText(stockCtxHaiku, true);
+      return await callClaudeHaikuDirectApi(haikuPrompt, null, buyerImages);
+    }
+
+    const geminiLitePrompt = buildUserPromptText('', false);
+    let gemRes = null;
+    try {
+      gemRes = await callGeminiDirectApi(geminiLitePrompt, null, buyerImages, {
+        hybridScreening: hasClaude,
+        disableSearch: true
+      });
+    } catch (gemErr) {
+      if (hasClaude) {
+        addAiLog(`🔄 [Hybrid] Gemini Flash Lite kendala (${String(gemErr?.message || gemErr).slice(0, 65)}), alihkan ke Claude Haiku 5.5...`, 'warn');
+        const hRes = await callClaudeHaikuDirectApi(buildUserPromptText(stockCtxHaiku, true), null, buyerImages);
+        return { ...hRes, routedFrom: 'GEMINI' };
+      }
+      throw gemErr;
+    }
+
+    if (!hasClaude) return gemRes;
+
+    const buyerJoined = lastTextParts.join(' ');
+    const looksStockOrTech = /stok|stock|ready|tersedia|ada berapa|sisa|cabang|gudang|beda|bedanya|perbedaan|spek|spesifikasi|compatib|kompatibel|cocok|support|bisa buat|bisa untuk|driver|setting|ukuran|ribbon|core|dpi|bluetooth|wifi|lan|ethernet|android|ios|windows|mac/i.test(buyerJoined);
+    const shouldHandoff = gemRes.status === 'NEED_HAIKU'
+      || (gemRes.status === 'ESCALATE' && looksStockOrTech && (Boolean(stockCtxHaiku) || aiApiConfig.claudeUseSearch !== false));
+
+    if (shouldHandoff) {
+      addAiLog(`⇄ [Hybrid] Gemini meneruskan ke Claude Haiku 5.5 (${gemRes.status === 'NEED_HAIKU' ? (gemRes.summary || 'butuh Accurate/Googling') : 'cek Stock Accurate / teknis'})...`, 'info');
+      const haikuRes = await callClaudeHaikuDirectApi(buildUserPromptText(stockCtxHaiku, true), null, buyerImages);
+      return { ...haikuRes, routedFrom: 'GEMINI' };
+    }
+
+    return gemRes;
+  }
+
+  async function testGeminiApiConnection() {
+    syncGeminiApiConfigFromInputs();
+    const gPill = document.getElementById('gmGeminiStatusPill');
+    if (gPill) { gPill.className = 'gm-api-status'; gPill.innerText = 'Menguji Gemini...'; }
     try {
       const t0 = Date.now();
       const res = await callGeminiDirectApi('Pembeli bertanya: "Halo kak, barang ini ready?"');
       const ms = Date.now() - t0;
-      if (stBadge) {
-        stBadge.className = 'gm-api-status ok';
-        stBadge.innerText = `Terhubung! (${ms} ms)`;
-      }
-      addAiLog(`✅ Test API sukses (${ms} ms) — Status: ${res.status} | "${res.reply.slice(0, 80)}"`, 'ok');
-      showToast(`API Gemini terhubung (${ms} ms)!`);
+      if (gPill) { gPill.className = 'gm-api-status ok'; gPill.innerText = `Terhubung! (${ms} ms)`; }
+      updateAicoStatusBadges();
+      addAiLog(`✅ Test Gemini sukses (${ms} ms) — Status: ${res.status} | "${res.reply.slice(0, 80)}"`, 'ok');
+      showToast(`✦ API Gemini terhubung (${ms} ms)!`);
     } catch (err) {
-      if (stBadge) {
-        stBadge.className = 'gm-api-status err';
-        stBadge.innerText = 'Gagal terhubung';
-      }
-      addAiLog(`❌ Test API gagal: ${err?.message || err}`, 'err');
+      if (gPill) { gPill.className = 'gm-api-status err'; gPill.innerText = 'Gagal terhubung'; }
+      addAiLog(`❌ Test Gemini gagal: ${err?.message || err}`, 'err');
       alert('Test Koneksi Gemini API Gagal:\n' + (err?.message || err));
+    }
+  }
+
+  async function testClaudeHaikuConnection() {
+    syncGeminiApiConfigFromInputs();
+    const hPill = document.getElementById('gmHaikuStatusPill');
+    if (hPill) { hPill.className = 'gm-api-status'; hPill.innerText = 'Menguji Haiku 5.5...'; }
+    try {
+      const t0 = Date.now();
+      const res = await callClaudeHaikuDirectApi('Pembeli bertanya: "Halo kak, printer Codeshop CB199BT ready?"', null, [], { useSearch: false });
+      const ms = Date.now() - t0;
+      if (hPill) {
+        hPill.className = 'gm-api-status ok';
+        hPill.style.background = ''; hPill.style.color = ''; hPill.style.borderColor = '';
+        hPill.innerText = `Terhubung! (${ms} ms)`;
+      }
+      updateAicoStatusBadges();
+      recordAiApiUsage(ms, res);
+      addAiLog(`✅ Test Claude Haiku 5.5 sukses (${ms} ms • ${res.aiModel}) — Status: ${res.status}${res.cacheReadTokens ? ` • ⚡ Cache ${res.cacheReadTokens} tok` : ''} | "${res.reply.slice(0, 80)}"`, 'ok');
+      showToast(`◈ Claude Haiku 5.5 terhubung (${ms} ms)!`);
+    } catch (err) {
+      if (hPill) { hPill.className = 'gm-api-status err'; hPill.innerText = 'Gagal terhubung'; }
+      addAiLog(`❌ Test Claude Haiku 5.5 gagal: ${err?.message || err}`, 'err');
+      alert('Test Koneksi Claude Haiku 5.5 Gagal:\n' + (err?.message || err));
     }
   }
 
@@ -19478,8 +20366,8 @@
   }
 
   // Mini-RAG: cari 5 SKU paling relevan dari Stock Accurate Lokal untuk disisipkan ke konteks API
-  function buildRelevantStockContext(store, buyerText) {
-    if (!aiApiConfig.injectStock || !saState.items || !saState.items.length) return '';
+  function buildRelevantStockContext(store, buyerText, forceInclude = false) {
+    if ((!forceInclude && !aiApiConfig.injectStock) || !saState.items || !saState.items.length) return '';
     const qDim = saNormalizeDim(buyerText);
     const tokens = qDim.split(/\s+/)
       .map((t) => t.replace(/[^a-z0-9]+/g, ''))
@@ -19513,16 +20401,35 @@
     const today = new Date().toISOString().slice(0, 10);
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_AI_USAGE_KEY) || 'null');
-      if (saved && saved.date === today) return saved;
+      if (saved && saved.date === today) {
+        return Object.assign({ date: today, count: 0, totalMs: 0, geminiCount: 0, haikuCount: 0, cacheHits: 0, webSearches: 0, estCostUsd: 0 }, saved);
+      }
     } catch (_) {}
-    return { date: today, count: 0, totalMs: 0 };
+    return { date: today, count: 0, totalMs: 0, geminiCount: 0, haikuCount: 0, cacheHits: 0, webSearches: 0, estCostUsd: 0 };
   })();
 
-  function recordAiApiUsage(ms) {
+  function recordAiApiUsage(ms, meta = null) {
     const today = new Date().toISOString().slice(0, 10);
-    if (aiDailyUsage.date !== today) aiDailyUsage = { date: today, count: 0, totalMs: 0 };
+    if (aiDailyUsage.date !== today) {
+      aiDailyUsage = { date: today, count: 0, totalMs: 0, geminiCount: 0, haikuCount: 0, cacheHits: 0, webSearches: 0, estCostUsd: 0 };
+    }
     aiDailyUsage.count += 1;
     aiDailyUsage.totalMs += Math.max(0, Number(ms) || 0);
+    const eng = String(meta?.aiEngine || 'GEMINI').toUpperCase();
+    if (eng === 'HAIKU') {
+      aiDailyUsage.haikuCount = (aiDailyUsage.haikuCount || 0) + 1;
+      const inTok = Number(meta?.inputTokens || 0);
+      const outTok = Number(meta?.outputTokens || 0);
+      const cRead = Number(meta?.cacheReadTokens || 0);
+      const cCreate = Number(meta?.cacheCreateTokens || 0);
+      const wSearch = Number(meta?.webSearchCount || 0);
+      if (cRead > 0) aiDailyUsage.cacheHits = (aiDailyUsage.cacheHits || 0) + 1;
+      if (wSearch > 0) aiDailyUsage.webSearches = (aiDailyUsage.webSearches || 0) + wSearch;
+      const cost = (inTok * 0.10 + outTok * 0.50 + cRead * 0.01 + cCreate * 0.125) / 1e6 + (wSearch * 0.01);
+      aiDailyUsage.estCostUsd = Number(((aiDailyUsage.estCostUsd || 0) + cost).toFixed(5));
+    } else {
+      aiDailyUsage.geminiCount = (aiDailyUsage.geminiCount || 0) + 1;
+    }
     try { localStorage.setItem(STORAGE_AI_USAGE_KEY, JSON.stringify(aiDailyUsage)); } catch (_) {}
     updateAiUsageBadge();
   }
@@ -19530,10 +20437,20 @@
   function updateAiUsageBadge() {
     const el = document.getElementById('gmApiUsageBadge');
     if (!el) return;
-    const avg = aiDailyUsage.count > 0 ? Math.round(aiDailyUsage.totalMs / aiDailyUsage.count) : 0;
-    el.innerText = avg > 0
-      ? `Hari ini: ${aiDailyUsage.count} req (${(avg / 1000).toFixed(1)} dtk)`
-      : `Hari ini: ${aiDailyUsage.count} req`;
+    const g = aiDailyUsage.geminiCount || 0;
+    const h = aiDailyUsage.haikuCount || 0;
+    const s = aiDailyUsage.webSearches || 0;
+    const usd = Number(aiDailyUsage.estCostUsd || 0);
+    if (h > 0) {
+      const rp = Math.round(usd * 16200);
+      el.innerText = `✦${g} • ◈${h}${s ? ` • 🌐${s}` : ''} (~Rp${rp.toLocaleString('id-ID')})`;
+      el.title = `Hari ini: ${g} Gemini, ${h} Claude Haiku (${aiDailyUsage.cacheHits || 0} cache hit, ${s} web search) • Est. $${usd.toFixed(4)}`;
+    } else {
+      const avg = aiDailyUsage.count > 0 ? Math.round(aiDailyUsage.totalMs / aiDailyUsage.count) : 0;
+      el.innerText = avg > 0
+        ? `Hari ini: ${aiDailyUsage.count} req (${(avg / 1000).toFixed(1)} dtk)`
+        : `Hari ini: ${aiDailyUsage.count} req`;
+    }
   }
 
   function sanitizeAiReply(text) {
@@ -20956,19 +21873,35 @@
       return;
     }
 
-    // TAHAP 3: TEMBAK DIRECT GEMINI API (TEXT + VISION)
-    addAiLog(`Mengirim ${lastTextParts.length} pesan${buyerImages.length ? ` + ${buyerImages.length} foto` : ''} ${tagLabel} ke Gemini API...`, 'info');
+    // TAHAP 3: TEMBAK AICO DUAL-ENGINE API (GEMINI FLASH LITE + CLAUDE HAIKU 5.5)
+    addAiLog(`Mengirim ${lastTextParts.length} pesan${buyerImages.length ? ` + ${buyerImages.length} foto` : ''} ${tagLabel} ke Aico (${aiApiConfig.engineMode || 'GEMINI_ONLY'})...`, 'info');
     let apiRes;
     try {
       const t0 = Date.now();
-      apiRes = await callGeminiDirectApi(userPrompt, null, buyerImages);
+      apiRes = await callAicoUnifiedApi({
+        store,
+        buyerName,
+        linkedProducts,
+        historyLines,
+        lastTextParts,
+        ragSearchPool,
+        buyerImages,
+        forceEngine: 'AUTO'
+      });
       const elapsedApiMs = Date.now() - t0;
-      recordAiApiUsage(elapsedApiMs);
+      recordAiApiUsage(elapsedApiMs, apiRes);
       if (apiRes && apiRes.reply) apiRes.reply = sanitizeAiReply(apiRes.reply);
       aiConsecutiveApiErrors = 0;
       aiApiBackoffUntil = 0;
       aiStickyRetryKey = '';
-      addAiLog(`⚡ Gemini API merespon ${tagLabel} dalam ${elapsedApiMs} ms (${apiRes.status})`, 'ok');
+      const engTagTxt = apiRes.aiEngine === 'HAIKU'
+        ? (apiRes.routedFrom === 'GEMINI' ? '⇄ Gemini→Haiku' : '◈ Claude Haiku')
+        : '✦ Gemini';
+      const extraMeta = [
+        apiRes.cacheReadTokens > 0 ? `⚡Cache ${apiRes.cacheReadTokens}` : '',
+        apiRes.webSearchCount > 0 ? `🌐Search ${apiRes.webSearchCount}x` : ''
+      ].filter(Boolean).join(' • ');
+      addAiLog(`⚡ ${engTagTxt} merespon ${tagLabel} dalam ${elapsedApiMs} ms (${apiRes.status}${extraMeta ? ' • ' + extraMeta : ''})`, 'ok');
     } catch (err) {
       const errTxt = String(err?.message || err || 'unknown');
       const isPermanentCfgErr = /HTTP\s+(400|401|403|404)\b/i.test(errTxt) || /API Key belum diisi/i.test(errTxt);
@@ -21017,9 +21950,17 @@
     if (badWord) {
       addAiLog(`🛡️ Hard-Filter menahan kata terlarang "${badWord}" di ${tagLabel}, meminta revisi 1x...`, 'warn');
       try {
-        const revRes = await callGeminiDirectApi(
-          userPrompt + `\n\nREVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang balasan tanpa menggunakan kata "${badWord}" sama sekali!`
-        );
+        const revRes = await callAicoUnifiedApi({
+          store,
+          buyerName,
+          linkedProducts,
+          historyLines,
+          lastTextParts,
+          ragSearchPool,
+          buyerImages: [],
+          extraInstruction: `REVISI WAJIB: Balasan sebelumnya mengandung kata terlarang "${badWord}". Tulis ulang balasan tanpa menggunakan kata "${badWord}" sama sekali!`,
+          forceEngine: apiRes.aiEngine === 'HAIKU' ? 'HAIKU' : 'GEMINI'
+        });
         if (revRes && revRes.reply) {
           revRes.reply = sanitizeAiReply(revRes.reply);
           apiRes = revRes;
@@ -21067,7 +22008,8 @@
     }
 
     // TAHAP 5 (v2.10.12): KIRIM BALASAN LANGSUNG (TANPA 40 WPM / TANPA HEARTBEAT TIMER) + TIMEOUT 15 DTK
-    const safeReplyBody = JSON.stringify(apiRes.reply);
+    const replyWithMarker = appendAicoEngineMarker(apiRes.reply, apiRes.aiEngine || 'GEMINI');
+    const safeReplyBody = JSON.stringify(replyWithMarker);
     const sendPromise = platform === 'TIKTOK'
       ? chatRec.webview.executeJavaScript(`(async () => {
           const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -21177,7 +22119,10 @@
         category: 'REPLIED',
         buyerMsg: lastTextParts.join(' '),
         aiReply: apiRes.reply,
-        summary: apiRes.summary || ''
+        summary: apiRes.summary || '',
+        aiEngine: apiRes.aiEngine || 'GEMINI',
+        aiModel: apiRes.aiModel || '',
+        routedFrom: apiRes.routedFrom || ''
       });
 
       const hasFollowUp = initialBuyerReceiveCount > 0 && (sentShopee.currentBuyerReceives || 0) > initialBuyerReceiveCount;
@@ -21249,7 +22194,7 @@
     const enabledStores = stores.filter((c) => isStoreActive(c) && getGeminiStoreCfg(c).enabled);
     const activeStores = enabledStores.filter((c) => isStoreWithinAiSchedule(c, nowDate));
     if (manualTrigger && enabledStores.length === 0) {
-      showToast('Belum ada lapak yang mengaktifkan AI Gemini.');
+      showToast('Belum ada lapak yang mengaktifkan Aico.');
       return;
     }
     if (manualTrigger && activeStores.length === 0) {
@@ -21389,6 +22334,9 @@
         timeStr: (it.timeStr && it.timeStr.length >= 8) ? it.timeStr : getLocalTimeHMS(d),
         category: cat,
         type: t,
+        aiEngine: it.aiEngine ? String(it.aiEngine).toUpperCase() : ((cat === 'REPLIED' || String(it.aiReply || '').trim()) ? 'GEMINI' : ''),
+        aiModel: it.aiModel || '',
+        routedFrom: it.routedFrom || '',
         summary: it.summary || it.shortDetail || it.buyerMsg || ''
       };
     });
@@ -21503,6 +22451,8 @@
       else if (repliedEntries.length > 0) dominantType = 'SEND';
 
       const category = repliedEntries.length > 0 ? 'REPLIED' : 'READ_ONLY';
+      const usedEngines = Array.from(new Set(repliedEntries.map((e) => String(e.aiEngine || 'GEMINI').toUpperCase()).filter(Boolean)));
+      const dominantEngine = usedEngines.length > 1 ? 'HYBRID' : (usedEngines[0] || '');
       const sig = g.entries.map((e) => e.id).join('|');
       const cachedAi = aiDailyGroupSummaries[g.groupKey];
       const aiSummary = (cachedAi && cachedAi.sig === sig && cachedAi.summary) ? cachedAi.summary : '';
@@ -21516,6 +22466,7 @@
         readOnlyCount: readOnlyEntries.length,
         category,
         dominantType,
+        dominantEngine,
         aiSummary
       };
     });
@@ -21653,7 +22604,281 @@
     }
   }
 
-  function recordAiDailyReportEntry({ store, buyerName, avatar, rawStatus, category, buyerMsg, aiReply, summary }) {
+
+  // ===== v3.1.48: PENANDAAN ENGINE AI (GEMINI vs CLAUDE HAIKU) LINTAS LAPTOP + MIGRASI CHAT LAMA =====
+  const STORAGE_AI_SIGS_KEY = 'CODESHOP_AI_REPLY_SIGS_V1';
+  const AICO_ZWM_GEMINI = '\u200B\u200C';
+  const AICO_ZWM_HAIKU  = '\u200B\u200D';
+
+  function appendAicoEngineMarker(text, engine) {
+    const clean = stripAicoEngineMarker(text);
+    if (!clean || aiApiConfig.appendInvisibleMarker === false) return clean;
+    const eng = String(engine || '').toUpperCase();
+    if (eng === 'HAIKU') return clean + AICO_ZWM_HAIKU;
+    if (eng === 'GEMINI') return clean + AICO_ZWM_GEMINI;
+    return clean;
+  }
+
+  function detectAicoEngineMarker(text) {
+    const s = String(text || '');
+    if (s.includes(AICO_ZWM_HAIKU)) return 'HAIKU';
+    if (s.includes(AICO_ZWM_GEMINI)) return 'GEMINI';
+    return '';
+  }
+
+  function stripAicoEngineMarker(text) {
+    return String(text || '').replace(/[\u200B\u200C\u200D]/g, '');
+  }
+
+  function normalizeAiSigText(text) {
+    return stripAicoEngineMarker(text)
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .replace(/[^a-z0-9\s]/g, '')
+      .trim();
+  }
+
+  function hashAiSigText(normStr) {
+    let h = 2166136261;
+    for (let i = 0; i < normStr.length; i++) {
+      h ^= normStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36) + '_' + normStr.length;
+  }
+
+  let aiReplySignatures = (() => {
+    const fromDisk = loadJsonSafe(aiReplySigPath, null);
+    let arr = Array.isArray(fromDisk) ? fromDisk : (Array.isArray(fromDisk?.items) ? fromDisk.items : null);
+    if (!arr) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_AI_SIGS_KEY) || 'null');
+        arr = Array.isArray(saved) ? saved : (Array.isArray(saved?.items) ? saved.items : []);
+      } catch { arr = []; }
+    }
+    return arr.filter((x) => x && x.h && x.e).slice(0, 4000);
+  })();
+
+  let _aiSigByHash = new Map();
+  let _aiSigDirty = false;
+  let _aiSigSyncTimer = null;
+  let _aiSigSyncBusy = false;
+
+  function rebuildAiReplySigIndex() {
+    const m = new Map();
+    for (let i = 0; i < aiReplySignatures.length; i++) {
+      const it = aiReplySignatures[i];
+      if (!it || !it.h) continue;
+      if (!m.has(it.h)) m.set(it.h, []);
+      m.get(it.h).push(it);
+    }
+    _aiSigByHash = m;
+  }
+  rebuildAiReplySigIndex();
+
+  function saveAiReplySignatures() {
+    if (aiReplySignatures.length > 4000) aiReplySignatures.length = 4000;
+    rebuildAiReplySigIndex();
+    try { localStorage.setItem(STORAGE_AI_SIGS_KEY, JSON.stringify(aiReplySignatures)); } catch (_) {}
+    if (nodeFs && aiReplySigPath) {
+      try { nodeFs.writeFileSync(aiReplySigPath, JSON.stringify({ version: 1, updatedAt: Date.now(), items: aiReplySignatures }, null, 2), 'utf8'); } catch (_) {}
+    }
+  }
+
+  function registerAiReplySignature({ store, buyerName, replyText, aiEngine, aiModel, routedFrom, ts }) {
+    const norm = normalizeAiSigText(replyText);
+    if (!norm || norm.length < 4) return false;
+    const h = hashAiSigText(norm);
+    const eng = String(aiEngine || 'GEMINI').toUpperCase() === 'HAIKU' ? 'HAIKU' : 'GEMINI';
+    const bKey = String(buyerName || '').trim().toLowerCase();
+    const sKey = String(store || '').trim().toUpperCase();
+    const stamp = Number(ts) || Date.now();
+    const existing = aiReplySignatures.find((x) => x.h === h && x.s === sKey && x.b === bKey);
+    if (existing) {
+      if (existing.e !== eng || (!existing.m && aiModel)) {
+        existing.e = eng;
+        if (aiModel) existing.m = String(aiModel);
+        if (routedFrom) existing.rf = String(routedFrom);
+        existing.ts = Math.max(existing.ts || 0, stamp);
+        _aiSigDirty = true;
+        saveAiReplySignatures();
+        return true;
+      }
+      return false;
+    }
+    aiReplySignatures.unshift({
+      h,
+      s: sKey,
+      b: bKey,
+      ts: stamp,
+      e: eng,
+      m: String(aiModel || ''),
+      rf: String(routedFrom || '')
+    });
+    _aiSigDirty = true;
+    saveAiReplySignatures();
+    scheduleAiSigGithubPush();
+    return true;
+  }
+
+  function mergeRemoteAiReplySignatures(remoteArr) {
+    if (!Array.isArray(remoteArr) || !remoteArr.length) return 0;
+    let added = 0;
+    const seen = new Set(aiReplySignatures.map((x) => `${x.h}|${x.s}|${x.b}`));
+    for (const r of remoteArr) {
+      if (!r || !r.h || !r.e) continue;
+      const k = `${r.h}|${r.s || ''}|${r.b || ''}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      aiReplySignatures.push({
+        h: String(r.h),
+        s: String(r.s || '').toUpperCase(),
+        b: String(r.b || '').toLowerCase(),
+        ts: Number(r.ts) || 0,
+        e: String(r.e).toUpperCase() === 'HAIKU' ? 'HAIKU' : 'GEMINI',
+        m: String(r.m || ''),
+        rf: String(r.rf || '')
+      });
+      added++;
+    }
+    if (added > 0) {
+      aiReplySignatures.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveAiReplySignatures();
+    }
+    return added;
+  }
+
+  function detectAiEngineForSellerBubble(storeCode, buyerName, rawText) {
+    const zwm = detectAicoEngineMarker(rawText);
+    if (zwm) return { engine: zwm, model: '', routedFrom: '' };
+    const norm = normalizeAiSigText(rawText);
+    if (!norm || norm.length < 4) return null;
+    const h = hashAiSigText(norm);
+    const list = _aiSigByHash.get(h);
+    if (list && list.length) {
+      const sUp = String(storeCode || '').trim().toUpperCase();
+      const bLow = String(buyerName || '').trim().toLowerCase();
+      const exact = list.find((x) => x.s === sUp && (!bLow || !x.b || x.b === bLow))
+        || list.find((x) => x.s === sUp)
+        || list[0];
+      if (exact) return { engine: exact.e, model: exact.m || '', routedFrom: exact.rf || '' };
+    }
+    if (Array.isArray(aiReportLogs) && aiReportLogs.length) {
+      for (let i = 0; i < aiReportLogs.length; i++) {
+        const it = aiReportLogs[i];
+        if (!it || !it.aiReply) continue;
+        if (normalizeAiSigText(it.aiReply) === norm) {
+          return { engine: it.aiEngine || 'GEMINI', model: it.aiModel || '', routedFrom: it.routedFrom || '' };
+        }
+      }
+    }
+    return null;
+  }
+
+  function scheduleAiSigGithubPush() {
+    if (_aiSigSyncTimer) clearTimeout(_aiSigSyncTimer);
+    _aiSigSyncTimer = setTimeout(() => {
+      _aiSigSyncTimer = null;
+      syncAiReplySignaturesWithGitHub(true, false).catch(() => {});
+    }, 15000);
+  }
+
+  async function syncAiReplySignaturesWithGitHub(allowPush = true, showNotice = false) {
+    if (_aiSigSyncBusy) return false;
+    const gh = resolveEffectiveGhSyncTarget();
+    if (!gh.owner || !gh.repo) {
+      if (showNotice) showToast('Atur sumber GitHub di ikon ⚙ pojok kiri bawah untuk sync tag AI lintas laptop.');
+      return false;
+    }
+    _aiSigSyncBusy = true;
+    const sigFile = 'ai_reply_signatures.json';
+    try {
+      let existingSha = null;
+      let remoteItems = [];
+      if (gh.token) {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${sigFile}?ref=${encodeURIComponent(gh.branch)}`;
+        const gRes = await httpsJsonRequest('GET', apiUrl, { 'Authorization': `Bearer ${gh.token}` }, null, 18000);
+        if (gRes.statusCode === 200) {
+          const obj = JSON.parse(gRes.raw);
+          existingSha = obj?.sha || null;
+          const decoded = JSON.parse(Buffer.from(String(obj.content || '').replace(/\n/g, ''), 'base64').toString('utf8'));
+          remoteItems = Array.isArray(decoded) ? decoded : (Array.isArray(decoded?.items) ? decoded.items : []);
+        }
+      } else {
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/${encodeURIComponent(gh.branch)}/${sigFile}?t=${Date.now()}`;
+        const gRes = await httpsJsonRequest('GET', rawUrl, { 'Accept': 'application/json' }, null, 18000);
+        if (gRes.statusCode === 200) {
+          const decoded = JSON.parse(gRes.raw);
+          remoteItems = Array.isArray(decoded) ? decoded : (Array.isArray(decoded?.items) ? decoded.items : []);
+        }
+      }
+
+      const pulled = mergeRemoteAiReplySignatures(remoteItems);
+      let pushed = false;
+      if (allowPush && gh.token && (_aiSigDirty || aiReplySignatures.length > remoteItems.length)) {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${sigFile}`;
+        const bodyObj = { version: 1, updatedAt: Date.now(), items: aiReplySignatures.slice(0, 4000) };
+        const putBody = {
+          message: `Sync Aico AI Reply Signatures (${bodyObj.items.length} tanda)`,
+          content: Buffer.from(JSON.stringify(bodyObj), 'utf8').toString('base64'),
+          branch: gh.branch
+        };
+        if (existingSha) putBody.sha = existingSha;
+        const pRes = await httpsJsonRequest('PUT', apiUrl, { 'Authorization': `Bearer ${gh.token}` }, putBody, 22000);
+        if (pRes.statusCode === 200 || pRes.statusCode === 201) {
+          _aiSigDirty = false;
+          pushed = true;
+        }
+      }
+      if (pulled > 0 && activeTab === 'REPORT') renderDailyReport();
+      if (showNotice) {
+        showToast(`☁️ Sync Tag AI selesai: +${pulled} dari laptop lain${pushed ? ' • terunggah ke GitHub' : ''} (Total ${aiReplySignatures.length} tanda).`);
+      }
+      return true;
+    } catch (err) {
+      if (showNotice) showToast(`Sync Tag AI: ${err?.message || err}`);
+      return false;
+    } finally {
+      _aiSigSyncBusy = false;
+    }
+  }
+
+  // Migrasi 1x otomatis: semua balasan AI lama (dari laptop ini & syncedTeamReport) yang belum bertanda -> tandai GEMINI
+  function migrateLegacyAiReportsToGemini() {
+    let changedLogs = false;
+    let addedSigs = 0;
+    const processList = (list) => {
+      if (!Array.isArray(list)) return;
+      for (const it of list) {
+        if (!it || typeof it !== 'object') continue;
+        const hasReply = Boolean(String(it.aiReply || '').trim());
+        if (!it.aiEngine && (hasReply || it.category === 'REPLIED')) {
+          it.aiEngine = 'GEMINI';
+          changedLogs = true;
+        }
+        if (hasReply) {
+          const ok = registerAiReplySignature({
+            store: it.store,
+            buyerName: it.buyerName,
+            replyText: it.aiReply,
+            aiEngine: it.aiEngine || 'GEMINI',
+            aiModel: it.aiModel || 'gemini-legacy',
+            routedFrom: it.routedFrom || '',
+            ts: it.ts || Date.now()
+          });
+          if (ok) addedSigs++;
+        }
+      }
+    };
+    processList(aiReportLogs);
+    if (syncedTeamReport && Array.isArray(syncedTeamReport.logs)) {
+      processList(syncedTeamReport.logs);
+    }
+    if (changedLogs) saveAiReportLogs();
+    if (addedSigs > 0) _aiSigDirty = true;
+  }
+
+  function recordAiDailyReportEntry({ store, buyerName, avatar, rawStatus, category, buyerMsg, aiReply, summary, aiEngine = '', aiModel = '', routedFrom = '' }) {
     const now = new Date();
     const type = classifyReportType(rawStatus, buyerMsg, aiReply);
     const cleanBuyer = String(buyerMsg || '').replace(/\s+/g, ' ').trim();
@@ -21689,8 +22914,23 @@
       buyerMsg: cleanBuyer,
       summary: shortDetail,
       shortDetail,
-      aiReply: cleanReply
+      aiReply: cleanReply,
+      aiEngine: aiEngine ? String(aiEngine).toUpperCase() : (cleanReply ? 'GEMINI' : ''),
+      aiModel: String(aiModel || ''),
+      routedFrom: String(routedFrom || '')
     };
+
+    if (cleanReply) {
+      registerAiReplySignature({
+        store,
+        buyerName,
+        replyText: cleanReply,
+        aiEngine: entry.aiEngine || 'GEMINI',
+        aiModel: entry.aiModel,
+        routedFrom: entry.routedFrom,
+        ts: entry.ts
+      });
+    }
 
     aiReportLogs.unshift(entry);
     if (aiReportLogs.length > 1500) aiReportLogs.length = 1500;
@@ -21792,8 +23032,40 @@
 
   // v2.9.11: Helper Gemini REST API (API Key Utama + Failover Cadangan + Model yang SAMA) khusus untuk Generate Laporan AI
   async function callGeminiReportSummarizerApi(promptText) {
-    const keys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
-    if (keys.length === 0) throw new Error('API Key Google AI Studio belum diisi di tab AI Gemini.');
+    const gKeys = [String(aiApiConfig.apiKey || '').trim(), String(aiApiConfig.backupApiKey || '').trim()].filter(Boolean);
+    const cKeys = [String(aiApiConfig.claudeApiKey || '').trim(), String(aiApiConfig.claudeBackupApiKey || '').trim()].filter(Boolean);
+    if (gKeys.length === 0 && cKeys.length === 0) throw new Error('API Key belum diisi di menu Aico.');
+
+    if (cKeys.length > 0 && (aiApiConfig.engineMode === 'HAIKU_ONLY' || gKeys.length === 0)) {
+      const sysTxt = [
+        'Kamu adalah asisten supervisor CS e-commerce yang membuat laporan rangkuman harian percakapan pembeli.',
+        'Tugasmu: baca seluruh rangkaian percakapan (multi-pesan) setiap pembeli yang sudah dibalas AI, lalu rangkum setiap pembeli menjadi SATU ringkasan yang padat, jelas, natural, dan akurat dalam Bahasa Indonesia (1-2 kalimat, maks 220 karakter).',
+        'WAJIB balas HANYA dalam format JSON valid berbentuk array objek:',
+        '[{"key": "groupKey persis seperti input", "summary": "rangkuman 1-2 kalimat utuh"}]'
+      ].join('\n');
+      const res = await httpsPostJsonClient('https://api.anthropic.com/v1/messages', {
+        model: String(aiApiConfig.claudeModel || 'claude-haiku-5-5').trim(),
+        max_tokens: 1800,
+        temperature: 0.2,
+        system: sysTxt,
+        messages: [{ role: 'user', content: promptText }]
+      }, 55000, { 'x-api-key': cKeys[0], 'anthropic-version': '2023-06-01' });
+      if (res.statusCode === 200) {
+        const parsed = JSON.parse(res.raw);
+        const textOut = (parsed?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+        const cleanStr = textOut.replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\x60{3}$/i, '').trim();
+        let arr = null;
+        try { arr = JSON.parse(cleanStr); } catch (_) {
+          const m = cleanStr.match(/\[[\s\S]*\]/);
+          if (m) arr = JSON.parse(m[0]);
+        }
+        if (Array.isArray(arr)) return arr;
+      }
+      if (gKeys.length === 0) throw new Error(`Gagal merangkum via Claude Haiku (HTTP ${res.statusCode}).`);
+    }
+
+    const keys = gKeys;
+    if (keys.length === 0) throw new Error('API Key Google AI Studio belum diisi di tab Aico.');
 
     const model = String(aiApiConfig.model || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '');
     const sysInstruction = [
@@ -21869,8 +23141,8 @@
       showToast('Tidak ada percakapan terbalas AI pada filter ini (hanya Dibaca AI).');
       return;
     }
-    if (!String(aiApiConfig.apiKey || '').trim()) {
-      showToast('API Key Gemini belum diisi. Buka menu AI Gemini untuk mengisi API Key.');
+    if (!hasAnyConfiguredAiKey()) {
+      showToast('API Key belum diisi. Buka menu Aico untuk mengisi API Key Gemini atau Claude Haiku 5.5.');
       return;
     }
 
@@ -22084,9 +23356,14 @@
     const startMinOfDay = parseHM(sTime, 0);
     const endMinOfDay = parseHM(eTime, 1439);
 
+    const engF = document.getElementById('drEngineFilter')?.value || 'ALL';
     return aiReportLogs.filter((it) => {
       if (includePlatform && drPlatformFilter === 'SHOPEE' && isTikTokStore(it.store)) return false;
       if (includePlatform && drPlatformFilter === 'TIKTOK' && !isTikTokStore(it.store)) return false;
+      if (engF !== 'ALL') {
+        const itEng = String(it.aiEngine || ((it.aiReply || it.category === 'REPLIED') ? 'GEMINI' : '')).toUpperCase();
+        if (itEng !== engF) return false;
+      }
 
       if (typeF === 'CAT_REPLIED' && it.category !== 'REPLIED') return false;
       else if (typeF === 'CAT_READ_ONLY' && it.category !== 'READ_ONLY') return false;
@@ -22214,7 +23491,8 @@
           || g.latest;
         sumText = lastMeaningful.summary || lastMeaningful.shortDetail || lastMeaningful.buyerMsg || '(tanpa rangkuman)';
       }
-      return `[${storeDisp}] ${g.buyerName} [${typeLbl}] [${timeRange}]${turnNote}\n${sumText}`;
+      const engTextTag = g.dominantEngine === 'HAIKU' ? ' [AI Haiku]' : (g.dominantEngine === 'HYBRID' ? ' [AI Gemini+Haiku]' : (g.dominantEngine === 'GEMINI' ? ' [AI Gemini]' : ''));
+      return `[${storeDisp}] ${g.buyerName} [${typeLbl}]${engTextTag} [${timeRange}]${turnNote}\n${sumText}`;
     };
 
     lines.push(`Dibaca AI:`);
@@ -22464,7 +23742,7 @@
                 return `
                   <div class="dr-turn-box">
                     <div class="dr-turn-head">
-                      <span><b>#${tIdx + 1}</b> • ${esc(e.dateKey || '')} ${esc(e.timeStr)} • <span class="dr-type-pill ${tTypeCls}" style="padding:1px 6px; font-size:10px; min-width:auto;">${esc(tTypeLbl)}</span></span>
+                      <span><b>#${tIdx + 1}</b> • ${esc(e.dateKey || '')} ${esc(e.timeStr)} • <span class="dr-type-pill ${tTypeCls}" style="padding:1px 6px; font-size:10px; min-width:auto;">${esc(tTypeLbl)}</span> ${e.aiReply ? formatAicoEngineBadgeHtml(e.aiEngine || 'GEMINI', e.routedFrom) : ''}</span>
                       <button type="button" class="dr-turn-del" title="Hapus 1 pesan ini" onclick="deleteDailyReportEntry(event, '${esc(e.id)}')">✕</button>
                     </div>
                     ${e.buyerMsg ? `<div class="dr-turn-bubble buyer"><b>Pembeli:</b> ${highlightDrText(e.buyerMsg, findQ)}</div>` : ''}
@@ -22490,6 +23768,7 @@
                     <span class="up-plat-tag ${platCls}"><img style="width:12px;height:12px;object-fit:contain;" src="${platLogo}" alt="">${platLabel}</span>
                     <span class="dr-buyer">${highlightDrText(g.buyerName, findQ)}</span>
                     <span class="dr-cat-badge ${catCls}">${catLbl}</span>
+                    ${g.dominantEngine === 'HAIKU' ? `<span class="ai-eng-badge haiku">◈ AI Haiku</span>` : (g.dominantEngine === 'HYBRID' ? `<span class="ai-eng-badge hybrid">⇄ Gemini + Haiku</span>` : (g.dominantEngine === 'GEMINI' ? `<span class="ai-eng-badge gemini">✦ AI Gemini</span>` : ''))}
                     <span class="dr-turn-badge">${csIco('message', 'sm')} ${g.entries.length} pesan</span>
                     ${g.aiSummary ? `<span class="dr-ai-badge">${csIco('sparkles', 'sm')} Ringkasan AI</span>` : ''}
                     <span class="dr-time">${esc(g.latest.dateKey || '')} ${esc(g.latest.timeStr)}</span>
@@ -22878,7 +24157,8 @@
       totalInteractions: logsToShare.length,
       summaryText,
       groupSummaries: filteredSummaries,
-      logs: logsToShare
+      logs: logsToShare,
+      aiReplySignatures: aiReplySignatures.slice(0, 1500)
     };
   }
 
@@ -22999,9 +24279,16 @@
       );
 
       if (Array.isArray(payload.logs)) {
-        aiReportLogs = payload.logs.slice(0, 1500).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        aiReportLogs = payload.logs.slice(0, 1500).map((it) => ({
+          ...it,
+          aiEngine: it.aiEngine ? String(it.aiEngine).toUpperCase() : ((it.aiReply || it.category === 'REPLIED') ? 'GEMINI' : '')
+        })).sort((a, b) => (b.ts || 0) - (a.ts || 0));
         saveAiReportLogs();
       }
+      if (Array.isArray(payload.aiReplySignatures)) {
+        mergeRemoteAiReplySignatures(payload.aiReplySignatures);
+      }
+      migrateLegacyAiReportsToGemini();
       if (payload.groupSummaries && typeof payload.groupSummaries === 'object') {
         Object.entries(payload.groupSummaries).forEach(([k, v]) => {
           if (v && v.summary) aiDailyGroupSummaries[k] = v;
@@ -23098,7 +24385,7 @@
     { id: 'KELOLA_TTS',    group: 'main',  domId: 'tabKelolaTtsBtn',    label: 'Kelola Lapak TTS',    desc: 'Tampermonkey JS Installer & Multi-Lapak Tokopedia/TikTok' },
     { id: 'REPORT',      group: 'local', domId: 'btnReportLocal',    label: 'Report Harian',     desc: 'Rangkuman harian chat AI (07:45 WIB)' },
     { id: 'STOCK',       group: 'local', domId: 'btnStockLocal',     label: 'Stock Accurate',    desc: 'Pencarian stok Excel Accurate lokal' },
-    { id: 'GEMINI',      group: 'local', domId: 'btnGeminiLocal',    label: 'AI Gemini',         desc: 'Mesin AI auto-reply & log eskalasi' }
+    { id: 'GEMINI',      group: 'local', domId: 'btnGeminiLocal',    label: 'Aico',              desc: 'Mesin Dual AI Aico (Gemini + Claude Haiku 5.5) & log eskalasi' }
   ];
 
   let hiddenFeatures = (() => {
@@ -23781,7 +25068,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.47'
+        version: '3.1.48'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -24153,7 +25440,7 @@
       if (typeof updateGeminiBadge === 'function') updateGeminiBadge();
       if (selectedStore === 'ALL') selectStore('ALL', activeTab);
       else selectStore(selectedStore, activeTab);
-      showToast('🔒 Mode Stealth AI AKTIF: AI Gemini disembunyikan & dimatikan (Report Harian tetap tersedia untuk CS).');
+      showToast('🔒 Mode Stealth AI AKTIF: Aico disembunyikan & dimatikan (Report Harian tetap tersedia untuk CS).');
     }
   }
 
@@ -24673,9 +25960,12 @@
   syncGeminiCooldownUi();
   syncAiAutoFocusUi();
   loadStockCacheFromDisk();
+  migrateLegacyAiReportsToGemini();
   updateReportBadge();
   checkDaily0745Schedule();
   setInterval(checkDaily0745Schedule, 30000);
+  setTimeout(() => syncAiReplySignaturesWithGitHub(true, false).catch(() => {}), 3500);
+  setInterval(() => syncAiReplySignaturesWithGitHub(true, false).catch(() => {}), 300000);
   populateStoreFilterDropdowns();
   setInterval(() => runAiAutoReplyCycle(false), 4000);
   const STORAGE_APP_MODE_KEY = 'CODESHOP_APP_MODE_V1';
@@ -24852,7 +26142,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.47', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.48', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -26551,7 +27841,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.47)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.48)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -27223,6 +28513,7 @@
           _stRecord('Alat Lokal', 'AI Gemini Engine', 'WARN', 80, 'Disembunyikan via Edit Dashboard.', Date.now() - t0);
         } else {
           document.getElementById('btnGeminiLocal')?.click();
+          if (typeof openAicoSection === 'function') openAicoSection('conn');
           await sleepMs(140);
           const vis = _stIsElementVisible('geminiEngineView');
 
@@ -36388,7 +37679,12 @@
             extraHtml += `<div class="lm-msg-card">${esc(c.cardText)}</div>`;
           }
 
-          const cleanText = String(m.text || '').trim();
+          const rawMsgText = String(m.text || '').trim();
+          const aiBadgeInfo = (isSeller && typeof detectAiEngineForSellerBubble === 'function')
+            ? detectAiEngineForSellerBubble(conv.storeCode, conv.buyerName, rawMsgText)
+            : null;
+          const aiBadgeHtml = aiBadgeInfo ? formatAicoEngineBadgeHtml(aiBadgeInfo.engine, aiBadgeInfo.routedFrom) : '';
+          const cleanText = (typeof stripAicoEngineMarker === 'function' ? stripAicoEngineMarker(rawMsgText) : rawMsgText).trim();
           const textHtml = cleanText
             ? `<div class="lm-msg-text">${esc(cleanText)}</div>`
             : (extraHtml ? '' : `<div class="lm-msg-text" style="color:#94a3b8;">[${esc(m.type || 'Pesan')}]</div>`);
@@ -36404,7 +37700,7 @@ ${esc(transTxt)}</div>`
             ? `<button type="button" class="lm-msg-act-btn" title="Terjemahkan pesan ini ke Bahasa Indonesia" onclick="LiteModeEngine.translateChatMessage('${esc(m.id)}')">${isTranslating ? csIco('clock', 'sm') : csIco('globe', 'sm')}</button>`
             : '';
 
-          return `<div class="lm-msg ${roleCls}">${extraHtml}${textHtml}${transHtml}<div class="lm-msg-foot"><span class="lm-msg-sender">${esc(m.senderName || m.role)}</span>${transBtn}<span>${esc(formatShortTime(m.timeMs))}</span></div></div>`;
+          return `<div class="lm-msg ${roleCls}">${extraHtml}${textHtml}${transHtml}<div class="lm-msg-foot"><span class="lm-msg-sender">${esc(m.senderName || m.role)}</span>${aiBadgeHtml}${transBtn}<span>${esc(formatShortTime(m.timeMs))}</span></div></div>`;
         }).join('');
 
         if (!preserveScroll || wasNearBottom) {
@@ -37999,7 +39295,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.47 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.48 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===

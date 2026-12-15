@@ -1,9 +1,9 @@
 {
-  "version": "3.1.47",
+  "version": "3.1.48",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "6217bfd0fedc71b74013a193738c1dcbbffcd00e9f15af1d8d9bf05117fa79a2",
-  "notes": "v3.1.47 (Fix Simpan Video Produk Tokopedia/TikTok 'Invalid input parameters'): 1) Upgrade ttsSameOriginApi untuk otomatis menyertakan header x-csrftoken dan menampilkan kode/detail error API TTS secara lengkap; 2) Menambah mesin ttsEditProductFullSmart dengan pembersihan skema video ({ id } tanpa field ekstra vid/name, duration integer, URL valid) dan auto-probing 9 skema payload (/product/edit & /product/save, flat vs wrapped { product }, strip read-only, fallback product_properties asli) dengan cache indeks skema pemenang agar produk ke-2 dst langsung sukses di request pertama; 3) Menambah fallback otomatis ttsSaveVideoViaWebview via halaman edit produk resmi Tokopedia/TikTok (ephemeral webview, 0 webview menetap di RAM) jika seluruh skema Direct API ditolak oleh server TTS.",
-  "releasedAt": "15 Des 2026 14:25 WIB",
+  "sha256": "3b79bc8367b58f486d6915bcda260f80c3da530a038feb8b58f3f1136d720ae8",
+  "notes": "v3.1.48 (Aico Dual-AI Engine: Gemini Flash Lite + Claude Haiku 5.5, Dropdown Submenu, Tester Simulasi Haiku, & Tag AI Lintas Laptop): 1) Menu AI Gemini berganti nama menjadi Aico dengan seluruh submenu berbentuk dropdown accordion (Koneksi API, Jadwal Aktif Per Cabang, Database Mini-RAG, Hard-Filter, Panduan CS, Daftar Item Pasti Ready) + tombol Buka Semua/Lipat Semua yang tersimpan otomatis; 2) Dukungan Dual API Direct REST: Google Gemini Flash Lite (Panduan & Daftar Pasti Ready) + Anthropic Claude Haiku 5.5 (Stock Accurate per cabang + Conditional Web Search/Googling + Prompt Caching 90% hemat token) dengan 3 Mode 1-Klik: Hybrid (Gemini->Haiku), Full Claude Haiku 5.5, & Full Gemini + pelacak biaya harian realtime; 3) Tester Chatroom Simulasi Aico kini mendukung pilihan engine (Ikuti Mode / Claude Haiku 5.5 / Gemini Flash Lite / Hybrid), pemilih cabang untuk uji Stock Accurate, tombol uji 4 acuan cepat, dan badge engine/cache/search di setiap bubble; 4) Penandaan otomatis AI Gemini vs AI Haiku lintas laptop via sinkronisasi indeks GitHub (ai_reply_signatures.json) + penanda tak terlihat + migrasi otomatis semua chat/report lama menjadi AI Gemini saat laptop lain update — tampil di Codeshop Lite, Pop-up Chat Read-Only, Report Harian (+ filter engine), & Simulator.",
+  "releasedAt": "15 Des 2026 14:55 WIB",
   "installerUrl": ""
 }
