@@ -1,9 +1,9 @@
 {
-  "version": "3.1.46",
+  "version": "3.1.47",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "066dd4c68520eecbf9f400c869808461bb5b89b29bbef4441b085e78eac79ce9",
-  "notes": "v3.1.46 (Fix Upload Video Tokopedia/TikTok 'TOS multipart init gagal HTTP 200'): 1) Perbaikan rawExternalHttp agar POST/PUT tanpa body selalu menyertakan Content-Length: 0 (anti ditolak gateway ByteDance TOS); 2) Upgrade ttsUploadVideo ke jalur multi-protokol: Direct Single-Shot Upload (<=25 MB langsung 1x POST/PUT tanpa multipart init), auto-deteksi TOS Multipart '?uploads' (Volcengine/TikTok VOD v2) & '?uploadmode=part&phase=init' (v1), ekstraksi uploadID/uploadid lintas format (payload/data/XML), forward UploadHeader dari ApplyUploadInner, validasi kode JSON TOS (code=2000/success=0), serta failover multi-UploadNodes; 3) Auto-fallback ke SDK uploader resmi Tokopedia/TikTok via ephemeral webview (langsung dihancurkan setelah selesai, 0 webview menetap di RAM) bila jalur API TOS ditolak; 4) Sinkronisasi metadata video penuh (width/height/duration/size) ke detail.video, detail.main_video, & detail.components + cache fail-fast per toko agar tidak mengulang 33x.",
-  "releasedAt": "15 Des 2026 14:10 WIB",
+  "sha256": "6217bfd0fedc71b74013a193738c1dcbbffcd00e9f15af1d8d9bf05117fa79a2",
+  "notes": "v3.1.47 (Fix Simpan Video Produk Tokopedia/TikTok 'Invalid input parameters'): 1) Upgrade ttsSameOriginApi untuk otomatis menyertakan header x-csrftoken dan menampilkan kode/detail error API TTS secara lengkap; 2) Menambah mesin ttsEditProductFullSmart dengan pembersihan skema video ({ id } tanpa field ekstra vid/name, duration integer, URL valid) dan auto-probing 9 skema payload (/product/edit & /product/save, flat vs wrapped { product }, strip read-only, fallback product_properties asli) dengan cache indeks skema pemenang agar produk ke-2 dst langsung sukses di request pertama; 3) Menambah fallback otomatis ttsSaveVideoViaWebview via halaman edit produk resmi Tokopedia/TikTok (ephemeral webview, 0 webview menetap di RAM) jika seluruh skema Direct API ditolak oleh server TTS.",
+  "releasedAt": "15 Des 2026 14:25 WIB",
   "installerUrl": ""
 }

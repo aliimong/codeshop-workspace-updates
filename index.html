@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.46</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.47</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -6371,7 +6371,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.46</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.47</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -7206,7 +7206,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.46</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.47</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7217,7 +7217,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.46 → Terbaru: v3.1.46</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.47 → Terbaru: v3.1.47</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -7390,7 +7390,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.46</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.47</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -7797,7 +7797,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.46</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.47</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -23781,7 +23781,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.46'
+        version: '3.1.47'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -24852,7 +24852,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.46', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.47', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -26551,7 +26551,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.46)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.47)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -37999,7 +37999,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.46 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.47 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -38812,7 +38812,9 @@ ${esc(transTxt)}</div>`
       photos: [],
       video: null,
       runVideoFailByStore: new Map(),
+      runTtsWebviewVideoStores: new Set(),
       shopeeVideoSchemaIdx: 0,
+      ttsEditSchemaIdx: 0,
       variation: {
         hasTier2: false,
         tier1Name: '',
@@ -40078,7 +40080,11 @@ ${esc(transTxt)}</div>`
       const safeMethod = JSON.stringify(method);
       const safeBody = jsonBody !== null ? JSON.stringify(JSON.stringify(jsonBody)) : 'null';
       const res = await puSameOriginRun(code, ctx.baseUrl, `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const csrf = cm.csrftoken || cm.csrf_token || '';
         const hdrs = { Accept: 'application/json, text/plain, */*', 'X-Tt-Oec-Region': 'ID' };
+        if (csrf) hdrs['x-csrftoken'] = csrf;
         const init = { method: ${safeMethod}, credentials: 'include', headers: hdrs };
         if (${safeBody} !== null) {
           hdrs['Content-Type'] = 'application/json';
@@ -40088,11 +40094,20 @@ ${esc(transTxt)}</div>`
         const text = await r.text();
         let json = null;
         try { json = JSON.parse(text); } catch (_) {}
-        return { ok: r.ok, status: r.status, json, text: text.slice(0, 400) };
+        return { ok: r.ok, status: r.status, json, text: text.slice(0, 500) };
       })()`, 24000);
       if (!res) throw new Error('Same-origin TTS timeout');
       if (!res.ok || (res.json && res.json.code && res.json.code !== 0)) {
-        throw new Error(res.json?.message || `TTS API HTTP ${res.status}`);
+        const j = res.json || {};
+        const cStr = j.code !== undefined ? `[code=${j.code}]` : `[HTTP ${res.status}]`;
+        let extra = '';
+        if (typeof j.detail === 'string' && j.detail) extra = j.detail;
+        else if (Array.isArray(j.errors) && j.errors.length) extra = JSON.stringify(j.errors[0]).slice(0, 120);
+        else if (j.data && typeof j.data === 'object' && (j.data.message || j.data.reason || j.data.err_msg)) {
+          extra = String(j.data.message || j.data.reason || j.data.err_msg);
+        }
+        const baseMsg = j.message || j.msg || `TTS API HTTP ${res.status}`;
+        throw new Error(`${baseMsg} ${cStr}${extra ? ' • ' + extra : ''}`);
       }
       return res.json;
     }
@@ -40396,10 +40411,460 @@ ${esc(transTxt)}</div>`
       return j?.price_stocks_data || j?.data || j;
     }
 
-    async function ttsEditProductFull(code, payload) {
+    function buildCleanTtsVideo(vObj, style = 'id_only') {
+      if (!vObj || !vObj.id) return null;
+      const vid = String(vObj.id).trim();
+      if (!vid) return null;
+      if (style === 'id_only') return { id: vid };
+      if (style === 'video_id') return { video_id: vid };
+      const isHttp = (u) => typeof u === 'string' && /^https?:\/\//i.test(u.trim());
+      const out = { id: vid };
+      if (isHttp(vObj.url)) out.url = vObj.url.trim();
+      if (isHttp(vObj.cover_url)) out.cover_url = vObj.cover_url.trim();
+      if (style === 'rich_int') {
+        if (vObj.width && Number(vObj.width) > 0) out.width = Math.round(Number(vObj.width));
+        if (vObj.height && Number(vObj.height) > 0) out.height = Math.round(Number(vObj.height));
+        if (vObj.duration && Number(vObj.duration) > 0) out.duration = Math.max(1, Math.round(Number(vObj.duration)));
+        if (vObj.size && Number(vObj.size) > 0) out.size = Math.round(Number(vObj.size));
+        out.format = String(vObj.format || 'mp4');
+      }
+      return out;
+    }
+
+    function applyVideoToTtsDetailClone(detailObj, productId, videoVal, opts = {}) {
+      const d = JSON.parse(JSON.stringify(detailObj || {}));
+      if (opts.addProductId !== false) {
+        d.product_id = String(d.product_id || d.id || productId);
+      }
+      if (opts.stripReadOnly) {
+        ['create_time', 'update_time', 'audit_status', 'status', 'audit_failed_reasons', 'qc_reasons', 'sales_count', 'quality_diagnose', 'product_status'].forEach((k) => {
+          delete d[k];
+        });
+      }
+      if (opts.origPropsSnapshot) {
+        if (opts.origPropsSnapshot.hasProps) d.product_properties = JSON.parse(JSON.stringify(opts.origPropsSnapshot.props));
+        else delete d.product_properties;
+      }
+      if (opts.hasVideoChange) {
+        if (videoVal === null) {
+          d.video = null;
+          if ('main_video' in d) d.main_video = null;
+        } else {
+          d.video = videoVal;
+          if ('main_video' in d) d.main_video = videoVal;
+        }
+        if (Array.isArray(d.components)) {
+          d.components = d.components.map((comp) => {
+            const cid = String(comp?.id || comp?.component_id || '').toLowerCase();
+            if (cid === 'video' || cid === 'product_video' || cid === 'main_video') {
+              const copy = Object.assign({}, comp);
+              const wasStr = typeof copy.value === 'string';
+              let parsed = copy.value;
+              if (wasStr) { try { parsed = JSON.parse(parsed); } catch { parsed = null; } }
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                parsed = Object.assign({}, parsed);
+                if ('video' in parsed) parsed.video = videoVal;
+                else if ('main_video' in parsed) parsed.main_video = videoVal;
+                else if ('video_id' in parsed) parsed.video_id = videoVal ? String(videoVal.id || videoVal.video_id || '') : '';
+                else if ('id' in parsed) parsed.id = videoVal ? String(videoVal.id || videoVal.video_id || '') : '';
+                else parsed = videoVal;
+                copy.value = wasStr ? JSON.stringify(parsed) : parsed;
+              } else {
+                copy.value = wasStr ? JSON.stringify(videoVal) : videoVal;
+              }
+              return copy;
+            }
+            return comp;
+          });
+        }
+      }
+      return d;
+    }
+
+    async function ttsEditProductFull(code, payload, endpointPath = '/api/v1/product/local/product/edit') {
       const ctx = await ensureTtsStoreContext(code);
-      const j = await ttsSameOriginApi(code, `/api/v1/product/local/product/edit?${ttsQueryBase(ctx)}`, 'POST', payload);
+      const j = await ttsSameOriginApi(code, `${endpointPath}?${ttsQueryBase(ctx)}`, 'POST', payload);
       return j?.data || j;
+    }
+
+    async function ttsEditProductFullSmart(code, productId, detailObj, opts = {}) {
+      const hasVideoChange = Boolean(opts.hasVideoChange);
+      const isVideoDelete = Boolean(opts.isVideoDelete);
+      const vObj = opts.videoObj || null;
+      const origPropsSnapshot = opts.origPropsSnapshot || null;
+
+      const vIdOnly = isVideoDelete ? null : buildCleanTtsVideo(vObj, 'id_only');
+      const vRich   = isVideoDelete ? null : buildCleanTtsVideo(vObj, 'rich_int');
+
+      const candidates = [
+        {
+          label: 'edit:flat+id_only',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange })
+        },
+        {
+          label: 'edit:wrapped_product+id_only',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => ({ product: applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange }) })
+        },
+        {
+          label: 'edit:wrapped_pid_product+id_only',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => ({ product_id: String(productId), product: applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange }) })
+        },
+        {
+          label: 'edit:flat_clean+orig_props',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange, stripReadOnly: true, origPropsSnapshot })
+        },
+        {
+          label: 'edit:wrapped_clean+orig_props',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => ({ product: applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange, stripReadOnly: true, origPropsSnapshot }) })
+        },
+        {
+          label: 'edit:flat+rich_video',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => applyVideoToTtsDetailClone(detailObj, productId, vRich, { hasVideoChange, stripReadOnly: true })
+        },
+        {
+          label: 'save:flat+id_only',
+          ep: '/api/v1/product/local/product/save',
+          build: () => applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange })
+        },
+        {
+          label: 'save:wrapped_product+id_only',
+          ep: '/api/v1/product/local/product/save',
+          build: () => ({ product: applyVideoToTtsDetailClone(detailObj, productId, vIdOnly, { hasVideoChange }) })
+        }
+      ];
+      if (hasVideoChange && opts.isVideoOnlyPlan) {
+        candidates.push({
+          label: 'edit:partial_video_only',
+          ep: '/api/v1/product/local/product/edit',
+          build: () => ({ product_id: String(productId), video: vIdOnly })
+        });
+      }
+
+      const prefIdx = Math.min(candidates.length - 1, Math.max(0, Number(puState.ttsEditSchemaIdx) || 0));
+      const order = [prefIdx, ...candidates.map((_, i) => i).filter((i) => i !== prefIdx)];
+      let lastErr = null;
+
+      for (const idx of order) {
+        if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+        const cand = candidates[idx];
+        try {
+          const res = await ttsEditProductFull(code, cand.build(), cand.ep);
+          puState.ttsEditSchemaIdx = idx;
+          return res;
+        } catch (err) {
+          lastErr = err;
+          const em = String(err?.message || err).toLowerCase();
+          // Hanya coba skema lain jika error memang parameter/validasi/404
+          if (!/invalid|param|schema|404|400|field|format|required|not found|video|parse/i.test(em)) {
+            break;
+          }
+        }
+      }
+      throw lastErr || new Error('Gagal menyimpan perubahan produk Tokopedia/TikTok');
+    }
+
+    // === FALLBACK RESMI: SIMPAN VIDEO PRODUK LEWAT HALAMAN EDIT RESMI TOKOPEDIA/TIKTOK (EPHEMERAL WEBVIEW, 0 RAM MENETAP) ===
+    async function ttsSaveVideoViaWebview(code, productId, bytes, filename, videoMode = 'REPLACE', onProgress = null) {
+      const ctx = await ensureTtsStoreContext(code);
+      const part = getStorePartition(code);
+      const safeName = String(filename || 'product.mp4').trim() || 'product.mp4';
+      const targetUrl = `${ctx.baseUrl}/product/edit/${encodeURIComponent(String(productId))}`;
+
+      if (onProgress) onProgress('Mode Resmi 1/5 Membuka halaman edit produk TTS...');
+      const wv = document.createElement('webview');
+      wv.setAttribute('partition', part);
+      wv.setAttribute('useragent', CHROME_UA);
+      wv.setAttribute('webpreferences', 'contextIsolation=yes');
+      wv.style.cssText = 'position:fixed; left:-9999px; top:-9999px; width:1360px; height:960px; opacity:0; pointer-events:none;';
+
+      const cleanupWv = () => {
+        try { if (typeof wv.stop === 'function') wv.stop(); } catch (_) {}
+        try { wv.src = 'about:blank'; } catch (_) {}
+        try { wv.remove(); } catch (_) {}
+      };
+
+      try {
+        await new Promise((resolve, reject) => {
+          let settled = false;
+          const finish = (err) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(tm);
+            if (err) reject(err);
+            else resolve();
+          };
+          const tm = setTimeout(() => finish(new Error('Timeout buka halaman edit produk TTS (25 dtk)')), 25000);
+          wv.addEventListener('dom-ready', () => {
+            const cur = String(wv.getURL() || '');
+            if (isLoginUrl(cur, 'TIKTOK')) { finish(new Error('Sesi Tokopedia/TikTok perlu login ulang')); return; }
+            finish(null);
+          }, { once: true });
+          wv.addEventListener('did-fail-load', (ev) => {
+            if (ev && ev.isMainFrame && ev.errorCode !== -3) finish(new Error(`Gagal muat halaman edit TTS (${ev.errorDescription || ev.errorCode})`));
+          }, { once: true });
+          document.body.appendChild(wv);
+          wv.setAttribute('src', targetUrl);
+        });
+
+        // 1. Pasang sniffer upload video + sniffer save API resmi
+        await wv.executeJavaScript(`(() => {
+          if (window.__csTtsEditSniff) return true;
+          window.__csTtsEditSniff = true;
+          window.__csTtsVidChunks = [];
+          window.__csTtsVidFile = null;
+          window.__csTtsEditState = {
+            uploadArmed: false,
+            uploadDone: false,
+            vid: '',
+            saveArmed: false,
+            saveOk: false,
+            saveErr: '',
+            saveUrl: '',
+            saveRespCode: null
+          };
+
+          const inspectResp = (obj, uStr, httpStatus) => {
+            const u = String(uStr || '').toLowerCase();
+            const s = window.__csTtsEditState;
+            if (s.uploadArmed && /vod|upload|video|multimedia|tos|bytevcloud/i.test(u)) {
+              try {
+                const walk = (n, d) => {
+                  if (!n || typeof n !== 'object' || d > 7) return;
+                  if (Array.isArray(n)) { for (let i = 0; i < n.length; i++) walk(n[i], d + 1); return; }
+                  const cv = n.Vid || n.vid || n.video_id || '';
+                  if (typeof cv === 'string' && cv.length >= 8 && !cv.includes(' ') && !cv.startsWith('http')) s.vid = cv;
+                  if ((u.includes('upload_completion') || u.includes('commit')) && s.vid) s.uploadDone = true;
+                  Object.keys(n).forEach((k) => { if (n[k] && typeof n[k] === 'object') walk(n[k], d + 1); });
+                };
+                if (obj) walk(obj, 0);
+              } catch (_) {}
+            }
+            if (s.saveArmed && /\/api\/v\d+\/product\//i.test(u) && /(edit|save|update|publish|submit)/i.test(u) && !/check|draft|validate|get|list/i.test(u)) {
+              s.saveUrl = uStr;
+              if (obj && typeof obj === 'object' && obj.code !== undefined) {
+                s.saveRespCode = Number(obj.code);
+                if (Number(obj.code) === 0) s.saveOk = true;
+                else s.saveErr = String(obj.message || obj.msg || ('Code ' + obj.code));
+              } else if (httpStatus >= 200 && httpStatus < 300) {
+                s.saveOk = true;
+              }
+            }
+          };
+
+          const origFetch = window.fetch;
+          if (typeof origFetch === 'function') {
+            window.fetch = function(...args) {
+              const reqUrl = typeof args[0] === 'string' ? args[0] : (args[0]?.url || '');
+              return origFetch.apply(this, args).then((resp) => {
+                try {
+                  const u = String(reqUrl || resp.url || '');
+                  if (/product|vod|upload|video|multimedia/i.test(u)) {
+                    resp.clone().json().then((j) => inspectResp(j, u, resp.status)).catch(() => inspectResp(null, u, resp.status));
+                  }
+                } catch (_) {}
+                return resp;
+              });
+            };
+          }
+          const origOpen = XMLHttpRequest.prototype.open;
+          const origSend = XMLHttpRequest.prototype.send;
+          XMLHttpRequest.prototype.open = function(m, u, ...rest) {
+            this.__csU = String(u || '');
+            return origOpen.call(this, m, u, ...rest);
+          };
+          XMLHttpRequest.prototype.send = function(...args) {
+            this.addEventListener('load', () => {
+              try {
+                const u = String(this.responseURL || this.__csU || '');
+                if (/product|vod|upload|video|multimedia/i.test(u) && (!this.responseType || this.responseType === 'text')) {
+                  let j = null; try { j = JSON.parse(this.responseText || '{}'); } catch (_) {}
+                  inspectResp(j, u, this.status);
+                }
+              } catch (_) {}
+            });
+            return origSend.apply(this, args);
+          };
+          return true;
+        })()`, true);
+
+        // 2. Tunggu form edit produk TTS selesai render
+        if (onProgress) onProgress('Mode Resmi 2/5 Menunggu form produk TTS siap...');
+        let formReady = false;
+        let hadVideoDom = false;
+        for (let i = 0; i < 30; i++) {
+          if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+          const chk = await wv.executeJavaScript(`(() => {
+            const inputs = Array.from(document.querySelectorAll('input[type="file"]'));
+            const btns = Array.from(document.querySelectorAll('button'));
+            const hasSubmit = btns.some((b) => /^(perbarui|update|kirim|simpan|submit|publish)$/i.test(String(b.innerText || '').trim()));
+            const hasVidInput = inputs.some((el) => /video|mp4|mov/i.test(String(el.accept || '')) || Boolean(el.closest('[class*="video" i], [id*="video" i], [data-testid*="video" i]')));
+            const hasVidPreview = Boolean(document.querySelector('[class*="video" i] video, [data-testid*="video" i] video, [class*="product-video" i] video'));
+            return { ready: Boolean(hasSubmit && (hasVidInput || hasVidPreview || inputs.length >= 2)), hasVidPreview };
+          })()`, true);
+          if (chk?.ready) {
+            formReady = true;
+            hadVideoDom = Boolean(chk.hasVidPreview);
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 700));
+        }
+        if (!formReady) throw new Error('Form edit produk Tokopedia/TikTok tidak selesai dimuat');
+
+        const shouldDeleteOnly = videoMode === 'DELETE' || (videoMode === 'TOGGLE' && hadVideoDom);
+
+        // 3. Jika ada video lama & mode DELETE / TOGGLE / REPLACE -> hapus preview video lama dulu
+        if (hadVideoDom) {
+          await wv.executeJavaScript(`(() => {
+            const vid = document.querySelector('[class*="video" i] video, [data-testid*="video" i] video, video');
+            if (!vid) return false;
+            const wrap = vid.closest('[class*="video" i], [data-testid*="video" i]') || vid.parentElement;
+            if (!wrap) return false;
+            const delBtns = Array.from(wrap.querySelectorAll('button, [role="button"], svg, span, i')).filter((el) => {
+              const s = (String(el.className || '') + ' ' + String(el.getAttribute?.('aria-label') || '') + ' ' + String(el.getAttribute?.('data-testid') || '') + ' ' + String(el.innerText || '')).toLowerCase();
+              return /delete|remove|trash|close|clear|hapus/.test(s);
+            });
+            if (delBtns.length) {
+              const target = delBtns[delBtns.length - 1];
+              (target.closest('button, [role="button"]') || target).click();
+              return true;
+            }
+            return false;
+          })()`, true);
+          await new Promise((r) => setTimeout(r, 900));
+        }
+
+        // 4. Jika menambah/mengganti video -> transfer MP4 & inject ke input video resmi
+        if (!shouldDeleteOnly && bytes && bytes.length) {
+          if (onProgress) onProgress('Mode Resmi 3/5 Mengunggah MP4 ke editor TTS...');
+          const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+          const CHUNK_LEN = 384 * 1024;
+          for (let off = 0; off < u8.length; off += CHUNK_LEN) {
+            if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+            const b64 = bytesToBase64(u8.subarray(off, Math.min(u8.length, off + CHUNK_LEN)));
+            await wv.executeJavaScript(`window.__csTtsVidChunks.push(${JSON.stringify(b64)}); true;`, true);
+          }
+          await wv.executeJavaScript(`(() => {
+            const parts = window.__csTtsVidChunks.map((b64) => {
+              const bin = atob(b64); const a = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+              return a;
+            });
+            window.__csTtsVidChunks = [];
+            window.__csTtsVidFile = new File([new Blob(parts, { type: 'video/mp4' })], ${JSON.stringify(safeName)}, { type: 'video/mp4', lastModified: Date.now() });
+            return true;
+          })()`, true);
+
+          let injected = false;
+          for (let attempt = 0; attempt < 15; attempt++) {
+            const rInj = await wv.executeJavaScript(`(() => {
+              if (!window.__csTtsVidFile) return { ok: false, fatal: true };
+              const inputs = Array.from(document.querySelectorAll('input[type="file"]'));
+              let inp = inputs.find((el) => /video|mp4|mov/i.test(String(el.accept || '')));
+              if (!inp) {
+                inp = inputs.find((el) => {
+                  const acc = String(el.accept || '').toLowerCase();
+                  if (acc.includes('image') && !acc.includes('video')) return false;
+                  return Boolean(el.closest('[class*="video" i], [id*="video" i], [data-testid*="video" i]'));
+                });
+              }
+              if (!inp) return { ok: false };
+              window.__csTtsEditState.uploadArmed = true;
+              const dt = new DataTransfer();
+              dt.items.add(window.__csTtsVidFile);
+              const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'files');
+              if (desc && desc.set) desc.set.call(inp, dt.files); else inp.files = dt.files;
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+              inp.dispatchEvent(new Event('change', { bubbles: true }));
+              return { ok: true };
+            })()`, true);
+            if (rInj?.fatal) throw new Error('Buffer video hilang');
+            if (rInj?.ok) { injected = true; break; }
+            await new Promise((r) => setTimeout(r, 600));
+          }
+          if (!injected) throw new Error('Slot upload video di halaman edit TTS tidak ditemukan');
+
+          // Tunggu upload selesai (uploadDone atau <video> preview muncul & tidak ada loading progress)
+          const upDeadline = Date.now() + 95000;
+          let uploadedOk = false;
+          while (Date.now() < upDeadline) {
+            if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+            await new Promise((r) => setTimeout(r, 1000));
+            const st = await wv.executeJavaScript(`(() => {
+              const s = window.__csTtsEditState || {};
+              const hasVidEl = Boolean(document.querySelector('[class*="video" i] video, [data-testid*="video" i] video'));
+              const uploadingText = Array.from(document.querySelectorAll('[class*="video" i] *')).some((el) => /mengunggah|uploading|processing|memproses|%/i.test(String(el.innerText || '').trim()) && String(el.innerText || '').trim().length < 24);
+              return { uploadDone: Boolean(s.uploadDone), vid: s.vid || '', hasVidEl, uploadingText };
+            })()`, true);
+            if ((st?.uploadDone || (st?.vid && !st?.uploadingText)) && !st?.uploadingText) {
+              uploadedOk = true;
+              break;
+            }
+            if (st?.hasVidEl && !st?.uploadingText && Date.now() > upDeadline - 85000) {
+              uploadedOk = true;
+              break;
+            }
+          }
+          if (!uploadedOk) throw new Error('Timeout menunggu unggah video selesai di editor TTS');
+          await new Promise((r) => setTimeout(r, 1200));
+        }
+
+        // 5. Klik tombol Perbarui / Update resmi di halaman edit produk TTS
+        if (onProgress) onProgress('Mode Resmi 4/5 Menyimpan perubahan produk...');
+        const clickRes = await wv.executeJavaScript(`(() => {
+          window.__csTtsEditState.saveArmed = true;
+          const btns = Array.from(document.querySelectorAll('button')).filter((b) => {
+            if (b.disabled) return false;
+            const r = b.getBoundingClientRect();
+            return r.width > 30 && r.height > 20;
+          });
+          let target = btns.find((b) => /^(perbarui|update|simpan perubahan|kirim untuk ditinjau|kirim|submit|publish)$/i.test(String(b.innerText || '').trim()));
+          if (!target) target = btns.find((b) => /(perbarui|update)/i.test(String(b.innerText || '').trim()) && !/batal|cancel|draft|draf/i.test(String(b.innerText || '').trim()));
+          if (!target) return { ok: false };
+          target.scrollIntoView({ block: 'center' });
+          target.click();
+          return { ok: true, label: String(target.innerText || '').trim() };
+        })()`, true);
+        if (!clickRes?.ok) throw new Error('Tombol Perbarui/Update tidak ditemukan di halaman edit TTS');
+
+        // 6. Tunggu konfirmasi modal (jika ada) & respons save sukses / redirect
+        if (onProgress) onProgress('Mode Resmi 5/5 Verifikasi simpan ke server TTS...');
+        const saveDeadline = Date.now() + 30000;
+        let savedOk = false;
+        let lastSaveErr = '';
+        while (Date.now() < saveDeadline) {
+          if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+          await new Promise((r) => setTimeout(r, 800));
+          const curUrl = String(wv.getURL() || '');
+          if (curUrl.includes('/product/manage')) { savedOk = true; break; }
+          const st = await wv.executeJavaScript(`(() => {
+            // Jika muncul modal konfirmasi, klik tombol konfirmasi
+            const modals = Array.from(document.querySelectorAll('[role="dialog"], .arco-modal, .pulse-modal, [class*="modal" i]')).filter((m) => {
+              const r = m.getBoundingClientRect(); return r.width > 120 && r.height > 80;
+            });
+            for (const m of modals) {
+              const cBtn = Array.from(m.querySelectorAll('button')).find((b) => !b.disabled && /^(perbarui|update|konfirmasi|confirm|lanjutkan|ya|ok|kirim|submit)$/i.test(String(b.innerText || '').trim()));
+              if (cBtn) { cBtn.click(); break; }
+            }
+            const s = window.__csTtsEditState || {};
+            const errToast = Array.from(document.querySelectorAll('.arco-message-error, [class*="error" i][class*="message" i], [class*="toast" i]')).map((n) => String(n.innerText || '').trim()).find((t) => t && t.length > 4 && t.length < 180 && !/berhasil|sukses|success/i.test(t)) || '';
+            const okToast = Array.from(document.querySelectorAll('.arco-message-success, [class*="success" i][class*="message" i], [class*="toast" i]')).map((n) => String(n.innerText || '').trim()).find((t) => /berhasil|sukses|updated|saved|terkirim|ditinjau/i.test(t)) || '';
+            return { saveOk: Boolean(s.saveOk), saveErr: s.saveErr || '', errToast, okToast };
+          })()`, true);
+          if (st?.saveOk || st?.okToast) { savedOk = true; break; }
+          if (st?.saveErr) { lastSaveErr = st.saveErr; break; }
+          if (st?.errToast) lastSaveErr = st.errToast;
+        }
+        if (!savedOk) throw new Error(lastSaveErr || 'Gagal verifikasi simpan video di halaman edit resmi TTS');
+        return { ok: true, hadVideoAfter: !shouldDeleteOnly };
+      } finally {
+        cleanupWv();
+      }
     }
 
     // === TTS IMPORTED GOODS (ID 102254 -> 1000059 "Tidak") INSPECTOR & ENFORCER ===
@@ -42415,7 +42880,7 @@ ${esc(transTxt)}</div>`
         status: 'ready',
         progressText: 'Siap diupload saat eksekusi'
       };
-      puState.runVideoFailByStore.clear();
+      puState.runVideoFailByStore.clear(); puState.runTtsWebviewVideoStores.clear();
       if (durationExact > 60.05) {
         showToast(`⚠️ Durasi video ${durationExact.toFixed(1)} dtk (> 60 dtk). Shopee mungkin memotong/menolak video > 60 dtk.`);
       }
@@ -42424,7 +42889,7 @@ ${esc(transTxt)}</div>`
 
     function clearVideo() {
       puState.video = null;
-      puState.runVideoFailByStore.clear();
+      puState.runVideoFailByStore.clear(); puState.runTtsWebviewVideoStores.clear();
       renderVideoInfo();
     }
 
@@ -43528,8 +43993,25 @@ ${esc(transTxt)}</div>`
       const storeWhs = ctx.warehouses || [];
       let impNote = '';
 
+      const isVideoOnlyPlan = plan.doVideo && !plan.doDesc && !plan.doMinOrder && !plan.doWeight && !plan.doSku && !plan.doPo && !plan.doPhotos && !plan.doVariation && !plan.doImportedOnly;
+
       if (needFullEdit) {
+        // Jika toko ini sudah terbukti butuh Mode Resmi Editor TTS untuk video-only, langsung pakai tanpa buang request API
+        if (isVideoOnlyPlan && puState.runTtsWebviewVideoStores.has(code)) {
+          const wvRes = await ttsSaveVideoViaWebview(code, productId, puState.video?.bytes, puState.video?.name, plan.videoMode, (pt) => {
+            if (puState.video) {
+              puState.video.progressText = `[${getStoreDisplayCode(code)}] ${pt}`;
+              renderVideoInfo();
+            }
+          });
+          selectedRows.forEach((r) => { r.hasVideo = Boolean(wvRes.hadVideoAfter); });
+          impNote = 'Video(Resmi OK)';
+        } else {
         const detail = await ttsGetProductDetail(code, productId);
+        const origPropsSnapshot = {
+          hasProps: Array.isArray(detail.product_properties),
+          props: Array.isArray(detail.product_properties) ? JSON.parse(JSON.stringify(detail.product_properties)) : []
+        };
         // WAJIB: Paksa Imported goods (102254 -> 1000059 "Tidak") di product_properties & components
         enforceTtsImportedGoodsTidak(detail);
 
@@ -43572,35 +44054,12 @@ ${esc(transTxt)}</div>`
           detail.images = plan.photoMode === 'REPLACE' ? upImgs.slice(0, 9) : [...oldImgs, ...upImgs].slice(0, 9);
         }
         let ttsNextHasVideo = null;
+        let ttsVideoUploadObj = null;
+        let ttsIsVideoDelete = false;
         if (plan.doVideo) {
           const hadVideo = Boolean(detail.video?.id || detail.video?.vid || detail.main_video?.id || detail.main_video?.vid);
-          const syncVideoIntoComponents = (valObj) => {
-            if (!Array.isArray(detail.components)) return;
-            detail.components = detail.components.map((comp) => {
-              const cid = String(comp?.id || comp?.component_id || '').toLowerCase();
-              if (cid === 'video' || cid === 'product_video' || cid === 'main_video') {
-                const copy = Object.assign({}, comp);
-                const wasStr = typeof copy.value === 'string';
-                let parsed = copy.value;
-                if (wasStr) { try { parsed = JSON.parse(parsed); } catch { parsed = null; } }
-                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && ('video' in parsed || 'main_video' in parsed)) {
-                  parsed = Object.assign({}, parsed);
-                  if ('video' in parsed) parsed.video = valObj;
-                  if ('main_video' in parsed) parsed.main_video = valObj;
-                  copy.value = wasStr ? JSON.stringify(parsed) : parsed;
-                } else {
-                  copy.value = wasStr ? JSON.stringify(valObj) : valObj;
-                }
-                return copy;
-              }
-              return comp;
-            });
-          };
-
           if (plan.videoMode === 'DELETE' || (plan.videoMode === 'TOGGLE' && hadVideo)) {
-            detail.video = null;
-            if ('main_video' in detail) detail.main_video = null;
-            syncVideoIntoComponents(null);
+            ttsIsVideoDelete = true;
             ttsNextHasVideo = false;
           } else if (puState.video) {
             if (puState.runVideoFailByStore.has(code)) {
@@ -43620,9 +44079,7 @@ ${esc(transTxt)}</div>`
                 throw upErr;
               }
             }
-            detail.video = vObj;
-            if ('main_video' in detail) detail.main_video = vObj;
-            syncVideoIntoComponents(vObj);
+            ttsVideoUploadObj = vObj;
             ttsNextHasVideo = true;
           }
         }
@@ -43683,22 +44140,46 @@ ${esc(transTxt)}</div>`
           detail.skus = newSkus;
         }
 
-        await ttsEditProductFull(code, detail);
-        if (ttsNextHasVideo !== null) {
-          selectedRows.forEach((r) => { r.hasVideo = ttsNextHasVideo; });
-        }
+        try {
+          await ttsEditProductFullSmart(code, productId, detail, {
+            hasVideoChange: Boolean(plan.doVideo && (ttsIsVideoDelete || ttsVideoUploadObj)),
+            isVideoDelete: ttsIsVideoDelete,
+            videoObj: ttsVideoUploadObj,
+            origPropsSnapshot,
+            isVideoOnlyPlan
+          });
+          if (ttsNextHasVideo !== null) {
+            selectedRows.forEach((r) => { r.hasVideo = ttsNextHasVideo; });
+          }
 
-        // WAJIB VERIFIKASI NYATA DARI SERVER SETELAH POST EDIT
-        const verified = await ttsGetProductDetail(code, productId).catch(() => null);
-        if (verified) {
-          const realImp = inspectTtsImportedGoods(verified);
-          selectedRows.forEach((r) => { r.importedStatus = realImp; });
-          const auditSt = Number(verified.audit_status || verified.status || 0);
-          impNote = realImp === 'TIDAK'
-            ? (auditSt === 2 ? 'Impor=Tidak(Audit)' : 'Impor=Tidak(OK)')
-            : `⚠️ Impor masih ${realImp}!`;
-        } else {
-          impNote = 'Impor=Tidak(Unverified)';
+          // WAJIB VERIFIKASI NYATA DARI SERVER SETELAH POST EDIT
+          const verified = await ttsGetProductDetail(code, productId).catch(() => null);
+          if (verified) {
+            const realImp = inspectTtsImportedGoods(verified);
+            selectedRows.forEach((r) => { r.importedStatus = realImp; });
+            const auditSt = Number(verified.audit_status || verified.status || 0);
+            impNote = realImp === 'TIDAK'
+              ? (auditSt === 2 ? 'Impor=Tidak(Audit)' : 'Impor=Tidak(OK)')
+              : `⚠️ Impor masih ${realImp}!`;
+          } else {
+            impNote = 'Impor=Tidak(Unverified)';
+          }
+        } catch (editErr) {
+          const em = String(editErr?.message || editErr).toLowerCase();
+          if (isVideoOnlyPlan && !puState.stopRequested && /invalid|param|schema|404|400|field|format|video/i.test(em)) {
+            const wvRes = await ttsSaveVideoViaWebview(code, productId, puState.video?.bytes, puState.video?.name, plan.videoMode, (pt) => {
+              if (puState.video) {
+                puState.video.progressText = `[${getStoreDisplayCode(code)}] ${pt}`;
+                renderVideoInfo();
+              }
+            });
+            puState.runTtsWebviewVideoStores.add(code);
+            selectedRows.forEach((r) => { r.hasVideo = Boolean(wvRes.hadVideoAfter); });
+            impNote = 'Video(Resmi OK)';
+          } else {
+            throw editErr;
+          }
+        }
         }
       }
 
@@ -43766,7 +44247,7 @@ ${esc(transTxt)}</div>`
       if (!confirm(summary)) return;
 
       const plan = collectCurrentFormPlan();
-      puState.runVideoFailByStore.clear();
+      puState.runVideoFailByStore.clear(); puState.runTtsWebviewVideoStores.clear();
       puState.running = true;
       puState.stopRequested = false;
       document.getElementById('puStopBtn')?.classList.add('show');
@@ -43820,7 +44301,7 @@ ${esc(transTxt)}</div>`
       const delayMs = Math.max(300, parseInt(document.getElementById('puDelayMs')?.value || (puState.platform === 'SHOPEE' ? '800' : '1000'), 10) || 800);
       if (!confirm(`Jalankan Batch Excel sebanyak ${puState.excelQueue.length} baris ke ${targets.length} lapak (${targets.map(getStoreDisplayCode).join(', ')})?`)) return;
 
-      puState.runVideoFailByStore.clear();
+      puState.runVideoFailByStore.clear(); puState.runTtsWebviewVideoStores.clear();
       puState.running = true;
       puState.stopRequested = false;
       document.getElementById('puStopBtn')?.classList.add('show');
