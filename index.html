@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.45</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.46</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -6371,7 +6371,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.45</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.46</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -7206,7 +7206,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.45</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.46</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7217,7 +7217,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.45 → Terbaru: v3.1.45</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.46 → Terbaru: v3.1.46</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -7390,7 +7390,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.45</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.46</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -7797,7 +7797,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.45</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.46</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -23781,7 +23781,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.45'
+        version: '3.1.46'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -24852,7 +24852,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.45', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.46', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -26551,7 +26551,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.45)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.46)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -37999,7 +37999,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.45 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.46 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -38929,8 +38929,12 @@ ${esc(transTxt)}</div>`
             else if (Buffer.isBuffer(options.body)) bodyBuf = options.body;
             else if (typeof options.body === 'string') bodyBuf = Buffer.from(options.body, 'utf8');
             else bodyBuf = Buffer.from(JSON.stringify(options.body), 'utf8');
-            if (!headers['Content-Length'] && !headers['content-length']) {
+            if (headers['Content-Length'] === undefined && headers['content-length'] === undefined) {
               headers['Content-Length'] = Buffer.byteLength(bodyBuf);
+            }
+          } else if (/^(POST|PUT)$/i.test(String(options.method || 'GET'))) {
+            if (headers['Content-Length'] === undefined && headers['content-length'] === undefined) {
+              headers['Content-Length'] = 0;
             }
           }
           const req = mod.request({
@@ -40534,84 +40538,493 @@ ${esc(transTxt)}</div>`
       };
     }
 
-    async function ttsUploadVideo(code, bytes, filename, onProgress = null) {
+    function isTosResponseOk(res) {
+      if (!res || !res.ok) return false;
+      const j = res.json();
+      if (!j) return res.status >= 200 && res.status < 300;
+      if (j.code !== undefined) return Number(j.code) === 2000 || Number(j.code) === 0;
+      if (j.success !== undefined) return Number(j.success) === 0 || j.success === true;
+      if (j.error || j.err_code || j.Error) return false;
+      return true;
+    }
+
+    function extractTosUploadId(res) {
+      const j = res?.json ? res.json() : null;
+      if (j) {
+        const cand = j.payload?.uploadID || j.payload?.uploadid || j.payload?.UploadID
+          || j.data?.uploadid || j.data?.uploadID || j.data?.UploadID
+          || j.Result?.UploadID || j.uploadID || j.uploadid || j.UploadID || '';
+        if (cand) return String(cand).trim();
+      }
+      const txt = String(res?.text || '');
+      const mXml = txt.match(/<UploadId>([^<]+)<\/UploadId>/i);
+      if (mXml && mXml[1]) return mXml[1].trim();
+      return '';
+    }
+
+    function summarizeTosErr(res, fallback) {
+      const j = res?.json ? res.json() : null;
+      const msg = j?.message || j?.msg || j?.error?.message || j?.Error?.Message || j?.payload?.message || '';
+      const code = j?.code !== undefined ? `code=${j.code}` : (j?.success !== undefined ? `success=${j.success}` : '');
+      const raw = !msg && res?.text ? String(res.text).replace(/\s+/g, ' ').slice(0, 90) : '';
+      const det = [code, msg || raw].filter(Boolean).join(' ');
+      return `${fallback} (HTTP ${res?.status || 0}${det ? ': ' + det : ''})`;
+    }
+
+    async function ttsUploadVideoToTosNode(node, buf, onProgress = null) {
+      const storeInfo = node?.StoreInfos?.[0] || {};
+      const uploadHost = String(node?.UploadHost || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      const storeUri = String(storeInfo.StoreUri || '').replace(/^\/+/, '');
+      const auth = String(storeInfo.Auth || '');
+      if (!uploadHost || !storeUri) throw new Error('Node TOS tidak memiliki UploadHost / StoreUri');
+
+      const extraHdrs = {};
+      if (node?.UploadHeader && typeof node.UploadHeader === 'object') {
+        Object.entries(node.UploadHeader).forEach(([k, v]) => {
+          if (k && v !== undefined && v !== null && String(v) !== '') extraHdrs[k] = String(v);
+        });
+      }
+      const baseHeaders = Object.assign({ Authorization: auth }, extraHdrs);
+      const fileSize = buf.length;
+      const fullCrc = crc32Hex(buf);
+      const tosBaseV1 = `https://${uploadHost}/upload/v1/${storeUri}`;
+      const tosBaseRaw = `https://${uploadHost}/${storeUri}`;
+      const errs = [];
+
+      // JALUR A (PALING CEPAT & STABIL): Direct Single-Shot Upload untuk file <= 25 MB (tanpa multipart init)
+      if (fileSize <= 25 * 1024 * 1024) {
+        if (onProgress) onProgress(`3/5 Mengunggah video langsung (${(fileSize / 1048576).toFixed(1)} MB)...`);
+        for (const [label, url, method] of [
+          ['Direct POST v1', tosBaseV1, 'POST'],
+          ['Direct PUT v1', tosBaseV1, 'PUT']
+        ]) {
+          try {
+            const upRes = await rawExternalHttp(url, {
+              method,
+              headers: Object.assign({}, baseHeaders, {
+                'Content-CRC32': fullCrc,
+                'Content-Type': 'application/octet-stream',
+                'Content-Length': fileSize
+              }),
+              body: buf,
+              timeout: 120000
+            });
+            if (isTosResponseOk(upRes)) return { mode: label };
+            errs.push(summarizeTosErr(upRes, label));
+          } catch (e) {
+            errs.push(`${label}: ${e?.message || e}`);
+          }
+        }
+      }
+
+      // JALUR B: ByteDance TOS Multipart — auto-deteksi ?uploads (TOS v2 / Volcengine) & ?uploadmode=part&phase=init (TOS v1)
+      const PART_SIZE = 5 * 1024 * 1024;
+      const totalParts = Math.ceil(fileSize / PART_SIZE);
+      const multipartSpecs = [
+        {
+          name: 'TOS ?uploads',
+          initUrl: `${tosBaseV1}?uploads`,
+          partUrl: (uid, pn) => `${tosBaseV1}?partNumber=${pn}&uploadID=${encodeURIComponent(uid)}`,
+          finishUrl: (uid) => `${tosBaseV1}?uploadID=${encodeURIComponent(uid)}`,
+          zeroBased: false
+        },
+        {
+          name: 'TOS part&init',
+          initUrl: `${tosBaseV1}?uploadmode=part&phase=init`,
+          partUrl: (uid, pn) => `${tosBaseV1}?uploadid=${encodeURIComponent(uid)}&part_number=${pn}&phase=transfer`,
+          finishUrl: (uid) => `${tosBaseV1}?uploadmode=part&phase=finish&uploadid=${encodeURIComponent(uid)}`,
+          zeroBased: false
+        },
+        {
+          name: 'TOS raw ?uploads',
+          initUrl: `${tosBaseRaw}?uploads`,
+          partUrl: (uid, pn) => `${tosBaseRaw}?partNumber=${pn}&uploadID=${encodeURIComponent(uid)}`,
+          finishUrl: (uid) => `${tosBaseRaw}?uploadID=${encodeURIComponent(uid)}`,
+          zeroBased: false
+        }
+      ];
+
+      for (const spec of multipartSpecs) {
+        if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+        if (onProgress) onProgress(`3/5 ${spec.name} init...`);
+        let uploadId = String(storeInfo.UploadID || '').trim();
+        let initRes = null;
+        if (!uploadId) {
+          try {
+            initRes = await rawExternalHttp(spec.initUrl, {
+              method: 'POST',
+              headers: Object.assign({}, baseHeaders, { 'Content-Length': 0 }),
+              body: Buffer.alloc(0),
+              timeout: 30000
+            });
+            uploadId = isTosResponseOk(initRes) ? extractTosUploadId(initRes) : '';
+            if (!uploadId) {
+              errs.push(summarizeTosErr(initRes, `${spec.name} init`));
+              continue;
+            }
+          } catch (e) {
+            errs.push(`${spec.name} init: ${e?.message || e}`);
+            continue;
+          }
+        }
+
+        try {
+          const partsMeta = [];
+          let idxOffset = spec.zeroBased ? 0 : 1;
+          for (let i = 0; i < totalParts; i++) {
+            if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+            let partNum = i + idxOffset;
+            const partBuf = buf.subarray(i * PART_SIZE, Math.min(fileSize, (i + 1) * PART_SIZE));
+            const pCrc = crc32Hex(partBuf);
+            if (onProgress) onProgress(`3/5 Upload part ${i + 1}/${totalParts} (${spec.name})...`);
+            let trRes = await rawExternalHttp(spec.partUrl(uploadId, partNum), {
+              method: 'POST',
+              headers: Object.assign({}, baseHeaders, {
+                'Content-CRC32': pCrc,
+                'Content-Type': 'application/octet-stream',
+                'Content-Length': partBuf.length
+              }),
+              body: partBuf,
+              timeout: 90000
+            });
+            // Beberapa node TOS lama pakai part_number 0-based (0,1,2...) alih-alih 1-based
+            if (!isTosResponseOk(trRes) && i === 0 && idxOffset === 1) {
+              const retry0 = await rawExternalHttp(spec.partUrl(uploadId, 0), {
+                method: 'POST',
+                headers: Object.assign({}, baseHeaders, {
+                  'Content-CRC32': pCrc,
+                  'Content-Type': 'application/octet-stream',
+                  'Content-Length': partBuf.length
+                }),
+                body: partBuf,
+                timeout: 90000
+              });
+              if (isTosResponseOk(retry0)) {
+                idxOffset = 0;
+                partNum = 0;
+                trRes = retry0;
+              }
+            }
+            if (!isTosResponseOk(trRes)) {
+              throw new Error(summarizeTosErr(trRes, `${spec.name} part ${partNum}`));
+            }
+            partsMeta.push(`${partNum}:${pCrc}`);
+          }
+
+          const finBody = Buffer.from(partsMeta.join(','), 'utf8');
+          const finRes = await rawExternalHttp(spec.finishUrl(uploadId), {
+            method: 'POST',
+            headers: Object.assign({}, baseHeaders, {
+              'Content-Type': 'text/plain',
+              'Content-Length': finBody.length
+            }),
+            body: finBody,
+            timeout: 45000
+          });
+          if (!isTosResponseOk(finRes)) {
+            throw new Error(summarizeTosErr(finRes, `${spec.name} finish`));
+          }
+          return { mode: spec.name };
+        } catch (partErr) {
+          errs.push(String(partErr?.message || partErr));
+        }
+      }
+
+      throw new Error(errs[errs.length - 1] || 'Semua jalur TOS upload video TTS gagal');
+    }
+
+    async function ttsUploadVideoViaWebview(code, bytes, filename, onProgress = null, sampleProductId = '') {
+      const ctx = await ensureTtsStoreContext(code);
+      const part = getStorePartition(code);
+      const safeName = String(filename || 'product.mp4').trim() || 'product.mp4';
+      const targetUrl = sampleProductId
+        ? `${ctx.baseUrl}/product/edit/${encodeURIComponent(String(sampleProductId))}`
+        : `${ctx.baseUrl}/product/create`;
+
+      if (onProgress) onProgress('Fallback 1/4 Membuka uploader resmi Tokopedia/TikTok...');
+      const wv = document.createElement('webview');
+      wv.setAttribute('partition', part);
+      wv.setAttribute('useragent', CHROME_UA);
+      wv.setAttribute('webpreferences', 'contextIsolation=yes');
+      wv.style.cssText = 'position:fixed; left:-9999px; top:-9999px; width:1280px; height:900px; opacity:0; pointer-events:none;';
+
+      const cleanupWv = () => {
+        try { if (typeof wv.stop === 'function') wv.stop(); } catch (_) {}
+        try { wv.src = 'about:blank'; } catch (_) {}
+        try { wv.remove(); } catch (_) {}
+      };
+
+      try {
+        await new Promise((resolve, reject) => {
+          let settled = false;
+          const finish = (err) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(tm);
+            if (err) reject(err);
+            else resolve();
+          };
+          const tm = setTimeout(() => finish(new Error('Timeout membuka uploader video TTS (25 dtk)')), 25000);
+          wv.addEventListener('dom-ready', () => {
+            const cur = String(wv.getURL() || '');
+            if (isLoginUrl(cur, 'TIKTOK')) { finish(new Error('Sesi Tokopedia/TikTok perlu login ulang')); return; }
+            finish(null);
+          }, { once: true });
+          wv.addEventListener('did-fail-load', (ev) => {
+            if (ev && ev.isMainFrame && ev.errorCode !== -3) finish(new Error(`Gagal buka uploader TTS (${ev.errorDescription || ev.errorCode})`));
+          }, { once: true });
+          document.body.appendChild(wv);
+          wv.setAttribute('src', targetUrl);
+        });
+
+        await wv.executeJavaScript(`(() => {
+          if (window.__csTtsVidSniff) return true;
+          window.__csTtsVidSniff = true;
+          window.__csTtsVidArmed = false;
+          window.__csTtsVidChunks = [];
+          window.__csTtsVidFile = null;
+          window.__csTtsVidState = { vid: '', url: '', coverUrl: '', width: 0, height: 0, duration: 0, size: 0, format: 'mp4', notified: false, lastErr: '' };
+
+          const inspect = (obj, uStr) => {
+            if (!window.__csTtsVidArmed || !obj || typeof obj !== 'object') return;
+            const u = String(uStr || '').toLowerCase();
+            if (!/vod|upload|video|multimedia|tos|bytevcloud/i.test(u)) return;
+            const s = window.__csTtsVidState;
+            const walk = (n, d) => {
+              if (!n || typeof n !== 'object' || d > 8) return;
+              if (Array.isArray(n)) { for (let i = 0; i < n.length; i++) walk(n[i], d + 1); return; }
+              const candVid = n.Vid || n.vid || n.video_id || (u.includes('upload_completion') ? n.id : '') || '';
+              if (typeof candVid === 'string' && candVid.length >= 8 && !candVid.includes(' ') && !candVid.startsWith('http')) {
+                s.vid = candVid;
+              }
+              const candUrl = n.play_url || n.url || n.video_url || '';
+              if (typeof candUrl === 'string' && /^https?:\/\//i.test(candUrl) && /video|vod|mp4|tiktok|byte/i.test(candUrl)) {
+                s.url = candUrl;
+              }
+              const candCov = n.cover_url || n.poster_url || n.PosterUri || '';
+              if (typeof candCov === 'string' && candCov.length > 6 && !candCov.startsWith('blob:')) {
+                if (!s.coverUrl || candCov.startsWith('http')) s.coverUrl = candCov;
+              }
+              if (n.Width || n.width) s.width = Number(n.Width || n.width) || s.width;
+              if (n.Height || n.height) s.height = Number(n.Height || n.height) || s.height;
+              if (n.Duration || n.duration) s.duration = Number(n.Duration || n.duration) || s.duration;
+              if (n.Size || n.size) s.size = Number(n.Size || n.size) || s.size;
+              if (u.includes('upload_completion') && s.vid) s.notified = true;
+              const ks = Object.keys(n);
+              for (let i = 0; i < ks.length; i++) {
+                const v = n[ks[i]];
+                if (v && typeof v === 'object') walk(v, d + 1);
+              }
+            };
+            try { walk(obj, 0); } catch (_) {}
+          };
+
+          const origFetch = window.fetch;
+          if (typeof origFetch === 'function') {
+            window.fetch = function(...args) {
+              const reqUrl = typeof args[0] === 'string' ? args[0] : (args[0]?.url || '');
+              return origFetch.apply(this, args).then((resp) => {
+                try {
+                  const u = String(reqUrl || resp.url || '');
+                  if (/vod|upload|video|multimedia|tos|bytevcloud/i.test(u)) {
+                    resp.clone().json().then((j) => inspect(j, u)).catch(() => {});
+                  }
+                } catch (_) {}
+                return resp;
+              });
+            };
+          }
+          const origOpen = XMLHttpRequest.prototype.open;
+          const origSend = XMLHttpRequest.prototype.send;
+          XMLHttpRequest.prototype.open = function(m, u, ...rest) {
+            this.__csU = String(u || '');
+            return origOpen.call(this, m, u, ...rest);
+          };
+          XMLHttpRequest.prototype.send = function(...args) {
+            this.addEventListener('load', () => {
+              try {
+                const u = String(this.responseURL || this.__csU || '');
+                if (/vod|upload|video|multimedia|tos|bytevcloud/i.test(u) && (!this.responseType || this.responseType === 'text')) {
+                  inspect(JSON.parse(this.responseText || '{}'), u);
+                }
+              } catch (_) {}
+            });
+            return origSend.apply(this, args);
+          };
+          return true;
+        })()`, true);
+
+        if (onProgress) onProgress('Fallback 2/4 Transfer MP4 ke uploader TTS...');
+        const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+        const CHUNK_LEN = 384 * 1024;
+        for (let off = 0; off < u8.length; off += CHUNK_LEN) {
+          if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+          const b64 = bytesToBase64(u8.subarray(off, Math.min(u8.length, off + CHUNK_LEN)));
+          await wv.executeJavaScript(`window.__csTtsVidChunks.push(${JSON.stringify(b64)}); true;`, true);
+        }
+        await wv.executeJavaScript(`(() => {
+          const parts = window.__csTtsVidChunks.map((b64) => {
+            const bin = atob(b64); const a = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+            return a;
+          });
+          window.__csTtsVidChunks = [];
+          window.__csTtsVidFile = new File([new Blob(parts, { type: 'video/mp4' })], ${JSON.stringify(safeName)}, { type: 'video/mp4', lastModified: Date.now() });
+          return true;
+        })()`, true);
+
+        if (onProgress) onProgress('Fallback 3/4 Mengunggah lewat SDK resmi TTS...');
+        let injected = false;
+        for (let attempt = 0; attempt < 24; attempt++) {
+          if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+          const rInj = await wv.executeJavaScript(`(() => {
+            if (!window.__csTtsVidFile) return { ok: false, fatal: true };
+            const inputs = Array.from(document.querySelectorAll('input[type="file"]'));
+            let inp = inputs.find((el) => /video|mp4|mov/i.test(String(el.accept || '')));
+            if (!inp) {
+              inp = inputs.find((el) => {
+                const acc = String(el.accept || '').toLowerCase();
+                if (acc.includes('image') && !acc.includes('video')) return false;
+                return Boolean(el.closest('[class*="video" i], [id*="video" i], [data-testid*="video" i]'));
+              });
+            }
+            if (!inp) return { ok: false, count: inputs.length };
+            window.__csTtsVidArmed = true;
+            const dt = new DataTransfer();
+            dt.items.add(window.__csTtsVidFile);
+            const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'files');
+            if (desc && desc.set) desc.set.call(inp, dt.files); else inp.files = dt.files;
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
+            return { ok: true };
+          })()`, true);
+          if (rInj?.fatal) throw new Error('Buffer video fallback TTS tidak siap');
+          if (rInj?.ok) { injected = true; break; }
+          await new Promise((r) => setTimeout(r, 700));
+        }
+        if (!injected) throw new Error('Slot upload video di halaman Tokopedia/TikTok tidak ditemukan');
+
+        const deadline = Date.now() + 90000;
+        let finalSt = null;
+        while (Date.now() < deadline) {
+          if (puState.stopRequested) throw new Error('Dihentikan oleh user');
+          await new Promise((r) => setTimeout(r, 900));
+          const st = await wv.executeJavaScript(`(() => Object.assign({}, window.__csTtsVidState || {}))()`, true);
+          if (st?.vid && (st.notified || st.url || st.coverUrl)) { finalSt = st; break; }
+          if (st?.vid && !finalSt) finalSt = st;
+        }
+        if (!finalSt?.vid) throw new Error('Fallback uploader resmi TTS tidak mengembalikan Video ID');
+
+        if (onProgress) onProgress('Fallback 4/4 Sinkronisasi metadata video...');
+        const notJ = await ttsSameOriginApi(code, `/api/v1/multimedia/upload_completion/notify?${ttsQueryBase(ctx, { video_id: finalSt.vid })}`, 'GET').catch(() => null);
+        const nv = notJ?.data || {};
+        return {
+          id: String(finalSt.vid),
+          vid: String(finalSt.vid),
+          url: nv.url || nv.play_url || finalSt.url || '',
+          cover_url: nv.cover_url || finalSt.coverUrl || '',
+          width: Number(nv.width || finalSt.width || puState.video?.width || 0) || undefined,
+          height: Number(nv.height || finalSt.height || puState.video?.height || 0) || undefined,
+          duration: Number(nv.duration || finalSt.duration || puState.video?.durationSec || 0) || undefined,
+          size: Number(nv.size || finalSt.size || bytes.length) || undefined,
+          format: 'mp4',
+          name: safeName
+        };
+      } finally {
+        cleanupWv();
+      }
+    }
+
+    async function ttsUploadVideo(code, bytes, filename, onProgress = null, sampleProductId = '') {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 Video TTS');
       const ctx = await ensureTtsStoreContext(code);
       const buf = Buffer.from(bytes);
       const fileSize = buf.length;
-      const PART_SIZE = 5 * 1024 * 1024;
+      const safeName = String(filename || 'product.mp4').trim() || 'product.mp4';
 
-      if (onProgress) onProgress('1/5 Ambil token STS video TTS...');
-      const tokJ = await ttsSameOriginApi(code, `/api/v1/multimedia/video/upload_token/get?${ttsQueryBase(ctx)}`, 'GET');
-      const td = tokJ?.data || {};
-      const accessKey = td.access_key_id || td.access_key || '';
-      const secretKey = td.secret_access_key || td.secret_key || '';
-      const sessionToken = td.session_token || '';
-      const spaceName = td.space_name || '';
-      const vodHost = td.vod_host || td.host || 'vod-ap-singapore-1.bytevcloudapi.com';
-      const region = td.region || 'ap-singapore-1';
-      if (!accessKey || !secretKey || !spaceName) throw new Error('Gagal mengambil token video TTS');
+      try {
+        if (onProgress) onProgress('1/5 Ambil token STS video TTS...');
+        const tokJ = await ttsSameOriginApi(code, `/api/v1/multimedia/video/upload_token/get?${ttsQueryBase(ctx)}`, 'GET');
+        const td = tokJ?.data || {};
+        const accessKey = td.access_key_id || td.access_key || '';
+        const secretKey = td.secret_access_key || td.secret_key || '';
+        const sessionToken = td.session_token || '';
+        const spaceName = td.space_name || '';
+        const vodHost = td.vod_host || td.host || 'vod-ap-singapore-1.bytevcloudapi.com';
+        const region = td.region || 'ap-singapore-1';
+        if (!accessKey || !secretKey || !spaceName) throw new Error('Gagal mengambil token video TTS');
 
-      if (onProgress) onProgress('2/5 ApplyUploadInner (SigV4)...');
-      const vodBase = String(vodHost).startsWith('http') ? String(vodHost).replace(/\/+$/, '') : `https://${vodHost}`;
-      const applyUrl = `${vodBase}/?Action=ApplyUploadInner&Version=2020-11-19&SpaceName=${encodeURIComponent(spaceName)}&FileType=video&IsInner=1&FileSize=${fileSize}`;
-      const applyRes = await rawExternalHttp(applyUrl, {
-        method: 'GET',
-        headers: signAwsV4Request({ method: 'GET', urlStr: applyUrl, service: 'vod', region, accessKey, secretKey, sessionToken })
-      });
-      const node0 = applyRes.json()?.Result?.InnerUploadAddress?.UploadNodes?.[0] || {};
-      const storeInfo = node0.StoreInfos?.[0] || {};
-      const uploadHost = node0.UploadHost || '';
-      const sessionKey = node0.SessionKey || '';
-      if (!storeInfo.StoreUri || !uploadHost) throw new Error(`ApplyUploadInner TTS gagal (HTTP ${applyRes.status})`);
-
-      if (onProgress) onProgress('3/5 TOS Multipart init & transfer...');
-      const tosBase = `https://${uploadHost}/upload/v1/${storeInfo.StoreUri}`;
-      const initRes = await rawExternalHttp(`${tosBase}?uploadmode=part&phase=init`, { method: 'POST', headers: { Authorization: storeInfo.Auth || '' } });
-      const uploadId = initRes.json()?.payload?.uploadID || '';
-      if (!uploadId) throw new Error(`TOS multipart init gagal (HTTP ${initRes.status})`);
-
-      const partsMeta = [];
-      const totalParts = Math.ceil(fileSize / PART_SIZE);
-      for (let i = 0; i < totalParts; i++) {
-        const partNum = i + 1;
-        const partBuf = buf.subarray(i * PART_SIZE, Math.min(fileSize, (i + 1) * PART_SIZE));
-        const pCrc = crc32Hex(partBuf);
-        if (onProgress) onProgress(`3/5 Upload part ${partNum}/${totalParts}...`);
-        const trRes = await rawExternalHttp(`${tosBase}?uploadid=${encodeURIComponent(uploadId)}&part_number=${partNum}&phase=transfer`, {
-          method: 'POST',
-          headers: { Authorization: storeInfo.Auth || '', 'Content-CRC32': pCrc, 'Content-Type': 'application/octet-stream' },
-          body: partBuf, timeout: 60000
+        if (onProgress) onProgress('2/5 ApplyUploadInner (SigV4)...');
+        const vodBase = String(vodHost).startsWith('http') ? String(vodHost).replace(/\/+$/, '') : `https://${vodHost}`;
+        const applyUrl = `${vodBase}/?Action=ApplyUploadInner&Version=2020-11-19&SpaceName=${encodeURIComponent(spaceName)}&FileType=video&IsInner=1&FileSize=${fileSize}`;
+        const applyRes = await rawExternalHttp(applyUrl, {
+          method: 'GET',
+          headers: signAwsV4Request({ method: 'GET', urlStr: applyUrl, service: 'vod', region, accessKey, secretKey, sessionToken })
         });
-        if (!trRes.ok) throw new Error(`TOS transfer part ${partNum} gagal (HTTP ${trRes.status})`);
-        partsMeta.push(`${partNum}:${pCrc}`);
+        const nodes = applyRes.json()?.Result?.InnerUploadAddress?.UploadNodes || [];
+        if (!nodes.length || !nodes[0]?.StoreInfos?.[0]?.StoreUri || !nodes[0]?.UploadHost) {
+          throw new Error(summarizeTosErr(applyRes, 'ApplyUploadInner TTS gagal'));
+        }
+
+        let uploadedNode = null;
+        let lastTosErr = null;
+        for (let ni = 0; ni < nodes.length; ni++) {
+          try {
+            await ttsUploadVideoToTosNode(nodes[ni], buf, onProgress);
+            uploadedNode = nodes[ni];
+            break;
+          } catch (e) {
+            lastTosErr = e;
+          }
+        }
+        if (!uploadedNode) throw lastTosErr || new Error('Upload video ke ByteDance TOS gagal');
+
+        const sessionKey = uploadedNode.SessionKey || nodes[0].SessionKey || '';
+        if (onProgress) onProgress('4/5 CommitUploadInner (SigV4)...');
+        const commitUrl = `${vodBase}/?Action=CommitUploadInner&Version=2020-11-19&SpaceName=${encodeURIComponent(spaceName)}`;
+        const commitBody = Buffer.from(JSON.stringify({ SessionKey: sessionKey, Functions: [] }), 'utf8');
+        const commitRes = await rawExternalHttp(commitUrl, {
+          method: 'POST',
+          headers: signAwsV4Request({
+            method: 'POST', urlStr: commitUrl, service: 'vod', region, accessKey, secretKey, sessionToken,
+            bodyBytes: commitBody, extraHeaders: { 'Content-Type': 'application/json' }
+          }),
+          body: commitBody
+        });
+        const commitRes0 = commitRes.json()?.Result?.Results?.[0] || {};
+        const vid = String(commitRes0.Vid || '').trim();
+        if (!vid) throw new Error(summarizeTosErr(commitRes, 'CommitUploadInner gagal'));
+
+        if (onProgress) onProgress('5/5 Notify upload completion...');
+        let notJ = await ttsSameOriginApi(code, `/api/v1/multimedia/upload_completion/notify?${ttsQueryBase(ctx, { video_id: vid })}`, 'GET').catch(() => null);
+        if (!notJ?.data) {
+          notJ = await ttsSameOriginApi(code, `/api/v1/multimedia/upload_completion/notify?${ttsQueryBase(ctx)}`, 'POST', {
+            video_id: vid, vid, file_name: safeName, size: fileSize
+          }).catch(() => null);
+        }
+        const nv = notJ?.data?.video || notJ?.data || {};
+        const vm = commitRes0.VideoMeta || {};
+        return {
+          id: vid,
+          vid,
+          url: nv.url || nv.play_url || nv.video_url || '',
+          cover_url: nv.cover_url || nv.poster_url || commitRes0.PosterUri || '',
+          width: Number(nv.width || vm.Width || puState.video?.width || 0) || undefined,
+          height: Number(nv.height || vm.Height || puState.video?.height || 0) || undefined,
+          duration: Number(nv.duration || vm.Duration || puState.video?.durationSec || 0) || undefined,
+          size: Number(nv.size || vm.Size || fileSize) || undefined,
+          format: String(nv.format || vm.Format || 'mp4'),
+          name: safeName
+        };
+      } catch (apiErr) {
+        if (puState.stopRequested) throw apiErr;
+        // Auto-fallback ke SDK uploader resmi Tokopedia/TikTok via ephemeral webview (langsung dihancurkan setelah selesai)
+        try {
+          return await ttsUploadVideoViaWebview(code, bytes, safeName, onProgress, sampleProductId);
+        } catch (fbErr) {
+          throw new Error(`${apiErr?.message || apiErr} | Fallback: ${fbErr?.message || fbErr}`);
+        }
       }
-
-      const finRes = await rawExternalHttp(`${tosBase}?uploadmode=part&phase=finish&uploadid=${encodeURIComponent(uploadId)}`, {
-        method: 'POST',
-        headers: { Authorization: storeInfo.Auth || '', 'Content-Type': 'text/plain' },
-        body: partsMeta.join(',')
-      });
-      if (!finRes.ok) throw new Error(`TOS finish gagal (HTTP ${finRes.status})`);
-
-      if (onProgress) onProgress('4/5 CommitUploadInner (SigV4)...');
-      const commitUrl = `${vodBase}/?Action=CommitUploadInner&Version=2020-11-19&SpaceName=${encodeURIComponent(spaceName)}`;
-      const commitBody = Buffer.from(JSON.stringify({ SessionKey: sessionKey, Functions: [] }), 'utf8');
-      const commitRes = await rawExternalHttp(commitUrl, {
-        method: 'POST',
-        headers: signAwsV4Request({
-          method: 'POST', urlStr: commitUrl, service: 'vod', region, accessKey, secretKey, sessionToken,
-          bodyBytes: commitBody, extraHeaders: { 'Content-Type': 'application/json' }
-        }),
-        body: commitBody
-      });
-      const vid = commitRes.json()?.Result?.Results?.[0]?.Vid || '';
-      if (!vid) throw new Error(`CommitUploadInner gagal (HTTP ${commitRes.status})`);
-
-      if (onProgress) onProgress('5/5 Notify upload completion...');
-      const notJ = await ttsSameOriginApi(code, `/api/v1/multimedia/upload_completion/notify?${ttsQueryBase(ctx, { video_id: vid })}`, 'GET').catch(() => null);
-      const nv = notJ?.data || {};
-      return { id: String(vid), vid: String(vid), url: nv.url || nv.play_url || '', cover_url: nv.cover_url || '' };
     }
 
 
@@ -41933,6 +42346,8 @@ ${esc(transTxt)}</div>`
       const ab = await file.arrayBuffer();
       let durationExact = 10;
       let thumbJpegBytes = null;
+      let videoWidth = 0;
+      let videoHeight = 0;
       try {
         const meta = await new Promise((resolve) => {
           const v = document.createElement('video');
@@ -41941,12 +42356,12 @@ ${esc(transTxt)}</div>`
           v.preload = 'auto';
           const u = URL.createObjectURL(file);
           let done = false;
-          const finish = (dur, jpegU8) => {
+          const finish = (dur, jpegU8, vw = 0, vh = 0) => {
             if (done) return;
             done = true;
             clearTimeout(tm);
             try { URL.revokeObjectURL(u); } catch (_) {}
-            resolve({ dur, jpegU8 });
+            resolve({ dur, jpegU8, vw: Number(vw) || 0, vh: Number(vh) || 0 });
           };
           const tm = setTimeout(() => finish(Number(v.duration) || 10, null), 6000);
           v.onloadedmetadata = () => {
@@ -41968,13 +42383,13 @@ ${esc(transTxt)}</div>`
               cv.toBlob(async (blob) => {
                 if (blob && blob.size > 500) {
                   const jb = await blob.arrayBuffer();
-                  finish(d, new Uint8Array(jb));
+                  finish(d, new Uint8Array(jb), vw, vh);
                 } else {
-                  finish(d, null);
+                  finish(d, null, vw, vh);
                 }
               }, 'image/jpeg', 0.84);
             } catch (_) {
-              finish(d, null);
+              finish(d, null, v.videoWidth || 0, v.videoHeight || 0);
             }
           };
           v.onerror = () => finish(10, null);
@@ -41982,6 +42397,8 @@ ${esc(transTxt)}</div>`
         });
         durationExact = Number(meta?.dur) || 10;
         thumbJpegBytes = meta?.jpegU8 || null;
+        videoWidth = Number(meta?.vw) || 0;
+        videoHeight = Number(meta?.vh) || 0;
       } catch (_) {}
       const durationSec = Math.min(60, Math.max(10, Math.floor(durationExact)));
       puState.video = {
@@ -41990,6 +42407,8 @@ ${esc(transTxt)}</div>`
         thumbJpegBytes,
         name: file.name,
         sizeBytes: file.size,
+        width: videoWidth,
+        height: videoHeight,
         durationExact,
         durationSec,
         uploadedByStore: new Map(),
@@ -43152,20 +43571,59 @@ ${esc(transTxt)}</div>`
           const oldImgs = Array.isArray(detail.images) ? detail.images : [];
           detail.images = plan.photoMode === 'REPLACE' ? upImgs.slice(0, 9) : [...oldImgs, ...upImgs].slice(0, 9);
         }
+        let ttsNextHasVideo = null;
         if (plan.doVideo) {
-          const hadVideo = Boolean(detail.video?.id || detail.video?.vid);
+          const hadVideo = Boolean(detail.video?.id || detail.video?.vid || detail.main_video?.id || detail.main_video?.vid);
+          const syncVideoIntoComponents = (valObj) => {
+            if (!Array.isArray(detail.components)) return;
+            detail.components = detail.components.map((comp) => {
+              const cid = String(comp?.id || comp?.component_id || '').toLowerCase();
+              if (cid === 'video' || cid === 'product_video' || cid === 'main_video') {
+                const copy = Object.assign({}, comp);
+                const wasStr = typeof copy.value === 'string';
+                let parsed = copy.value;
+                if (wasStr) { try { parsed = JSON.parse(parsed); } catch { parsed = null; } }
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && ('video' in parsed || 'main_video' in parsed)) {
+                  parsed = Object.assign({}, parsed);
+                  if ('video' in parsed) parsed.video = valObj;
+                  if ('main_video' in parsed) parsed.main_video = valObj;
+                  copy.value = wasStr ? JSON.stringify(parsed) : parsed;
+                } else {
+                  copy.value = wasStr ? JSON.stringify(valObj) : valObj;
+                }
+                return copy;
+              }
+              return comp;
+            });
+          };
+
           if (plan.videoMode === 'DELETE' || (plan.videoMode === 'TOGGLE' && hadVideo)) {
             detail.video = null;
+            if ('main_video' in detail) detail.main_video = null;
+            syncVideoIntoComponents(null);
+            ttsNextHasVideo = false;
           } else if (puState.video) {
+            if (puState.runVideoFailByStore.has(code)) {
+              throw new Error(puState.runVideoFailByStore.get(code));
+            }
             let vObj = puState.video.uploadedByStore.get(code);
             if (!vObj) {
-              vObj = await ttsUploadVideo(code, puState.video.bytes, puState.video.name, (pt) => {
-                puState.video.progressText = `[${getStoreDisplayCode(code)}] ${pt}`;
-                renderVideoInfo();
-              });
-              puState.video.uploadedByStore.set(code, vObj);
+              try {
+                vObj = await ttsUploadVideo(code, puState.video.bytes, puState.video.name, (pt) => {
+                  puState.video.progressText = `[${getStoreDisplayCode(code)}] ${pt}`;
+                  renderVideoInfo();
+                }, productId);
+                puState.video.uploadedByStore.set(code, vObj);
+              } catch (upErr) {
+                const em = String(upErr?.message || upErr);
+                puState.runVideoFailByStore.set(code, em);
+                throw upErr;
+              }
             }
             detail.video = vObj;
+            if ('main_video' in detail) detail.main_video = vObj;
+            syncVideoIntoComponents(vObj);
+            ttsNextHasVideo = true;
           }
         }
         if (plan.doVariation) {
@@ -43226,6 +43684,9 @@ ${esc(transTxt)}</div>`
         }
 
         await ttsEditProductFull(code, detail);
+        if (ttsNextHasVideo !== null) {
+          selectedRows.forEach((r) => { r.hasVideo = ttsNextHasVideo; });
+        }
 
         // WAJIB VERIFIKASI NYATA DARI SERVER SETELAH POST EDIT
         const verified = await ttsGetProductDetail(code, productId).catch(() => null);

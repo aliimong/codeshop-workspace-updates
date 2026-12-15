@@ -1,9 +1,9 @@
 {
-  "version": "3.1.45",
+  "version": "3.1.46",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "82fddfe8fca6f88dc0872858db796cfd2bcb9413e54abb25b6aaab5ad72f7a33",
-  "notes": "v3.1.45 (Auto-Refresh Badge Profil di Ambil Data / Ambil Data Live + Universal Section Resizer Lebar & Tinggi Semua Menu): 1) Klik 'Ambil Data' di Kesehatan Toko dan 'Ambil Data Live' di Status Toko & Pelanggaran kini otomatis memaksa refresh badge profil publik (Mall / Power Shop / Star+ / Star / Reguler) secara paralel untuk seluruh toko terpilih dan langsung menyinkronkan ke kedua menu tanpa perlu klik satu per satu; 2) Menambah mesin UniversalSectionResizer untuk mengatur LEBAR (X), TINGGI (Y), dan SUDUT (XY) di setiap section seluruh menu (Sidebar Lite, Task Manager, Daftar Kiri Chat/Pesanan, Panel Konteks Kanan, Kotak Balasan Chat, Pesanan COS, Kelola Produk & Auto-Boost, Performa Toko, Kesehatan Toko, Status Toko & Pelanggaran, Iklan & Tagihan FIFO, Broadcast CRM, Mode Desk, serta semua Pop-up Modal); 3) Setiap garis tarik menampilkan indikator dimensi live (px), tersimpan otomatis di localStorage, klik 2x pada garis tarik untuk reset section tsb, dan tombol '↺ Layout' di header Mode Lite untuk reset semua ukuran sekaligus.",
-  "releasedAt": "15 Des 2026 13:55 WIB",
+  "sha256": "066dd4c68520eecbf9f400c869808461bb5b89b29bbef4441b085e78eac79ce9",
+  "notes": "v3.1.46 (Fix Upload Video Tokopedia/TikTok 'TOS multipart init gagal HTTP 200'): 1) Perbaikan rawExternalHttp agar POST/PUT tanpa body selalu menyertakan Content-Length: 0 (anti ditolak gateway ByteDance TOS); 2) Upgrade ttsUploadVideo ke jalur multi-protokol: Direct Single-Shot Upload (<=25 MB langsung 1x POST/PUT tanpa multipart init), auto-deteksi TOS Multipart '?uploads' (Volcengine/TikTok VOD v2) & '?uploadmode=part&phase=init' (v1), ekstraksi uploadID/uploadid lintas format (payload/data/XML), forward UploadHeader dari ApplyUploadInner, validasi kode JSON TOS (code=2000/success=0), serta failover multi-UploadNodes; 3) Auto-fallback ke SDK uploader resmi Tokopedia/TikTok via ephemeral webview (langsung dihancurkan setelah selesai, 0 webview menetap di RAM) bila jalur API TOS ditolak; 4) Sinkronisasi metadata video penuh (width/height/duration/size) ke detail.video, detail.main_video, & detail.components + cache fail-fast per toko agar tidak mengulang 33x.",
+  "releasedAt": "15 Des 2026 14:10 WIB",
   "installerUrl": ""
 }
