@@ -1,9 +1,9 @@
 {
-  "version": "3.1.43",
+  "version": "3.1.45",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "3dd8fdde9d72abf7e9a65846fa263ed210bf361e4f2ab166ceffc78320960bdb",
-  "notes": "v3.1.43 (Menu Marketing Baru: Broadcast CRM Multi-Lapak Shopee, Tokopedia & TikTok Shop): 1) Menambah tab ke-6 Mode Marketing 'Broadcast CRM' terintegrasi penuh dengan dropdown multi-pilih toko, sidebar, Edit Dashboard, serta ikon SVG monokrom v3.1.42 tanpa mengubah 5 menu Marketing lama; 2) Mendukung eksekusi Broadcast Chat massal Pure Same-Origin API untuk Shopee (Pengingat Keranjang, Update Produk Baru, Promosi Pembeli via /api/crm/v2/create_promotion_plan), Tokopedia (platform_type=2, skenario 20001-20007), dan TikTok Shop (platform_type=1, skenario 10001-10007) via /api/v1/crm/broadcast_plan/submit dengan auto-signing SDK; 3) Dilengkapi Scan Kuota & Estimasi Audiens per segmen, Auto-Lampirkan Voucher Aktif masing-masing toko, Preset 1-klik (Minta Ulasan, Tarik Pembeli Lama, Produk Terlaris, Pengingat Keranjang) + simpan preset kustom, Guardrail jam kirim 10:00-20:00 WIB, mode Uji Validasi (Dry-Run 0 kirim), tombol Stop darurat, popup Riwayat + Batalkan Jadwal langsung per toko, serta Export Rekap CSV/XLSX.",
-  "releasedAt": "15 Des 2026 02:55 WIB",
+  "sha256": "82fddfe8fca6f88dc0872858db796cfd2bcb9413e54abb25b6aaab5ad72f7a33",
+  "notes": "v3.1.45 (Auto-Refresh Badge Profil di Ambil Data / Ambil Data Live + Universal Section Resizer Lebar & Tinggi Semua Menu): 1) Klik 'Ambil Data' di Kesehatan Toko dan 'Ambil Data Live' di Status Toko & Pelanggaran kini otomatis memaksa refresh badge profil publik (Mall / Power Shop / Star+ / Star / Reguler) secara paralel untuk seluruh toko terpilih dan langsung menyinkronkan ke kedua menu tanpa perlu klik satu per satu; 2) Menambah mesin UniversalSectionResizer untuk mengatur LEBAR (X), TINGGI (Y), dan SUDUT (XY) di setiap section seluruh menu (Sidebar Lite, Task Manager, Daftar Kiri Chat/Pesanan, Panel Konteks Kanan, Kotak Balasan Chat, Pesanan COS, Kelola Produk & Auto-Boost, Performa Toko, Kesehatan Toko, Status Toko & Pelanggaran, Iklan & Tagihan FIFO, Broadcast CRM, Mode Desk, serta semua Pop-up Modal); 3) Setiap garis tarik menampilkan indikator dimensi live (px), tersimpan otomatis di localStorage, klik 2x pada garis tarik untuk reset section tsb, dan tombol '↺ Layout' di header Mode Lite untuk reset semua ukuran sekaligus.",
+  "releasedAt": "15 Des 2026 13:55 WIB",
   "installerUrl": ""
 }
