@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.56</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.57</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -5768,6 +5768,120 @@
   #lite-mode-root.lm-skin-gulali .pb-autopilot-card,
   #lite-mode-root.lm-skin-gulali .pb-hist-card { background: #FFF9FC; border-color: #F3B9D4; }
 
+  /* === v3.1.57: LINE-UP AUTO-BOOST 5 SESI (1 KLIK SIAP SEMUA TOKO) + PANEL RESIZE TINGGI === */
+  .pb-ap-slot { cursor: pointer; }
+  .pb-ap-slot:hover { border-color: #2cbeaf; }
+  .pb-ap-slot.selected {
+    border-color: #2cbeaf;
+    box-shadow: 0 0 0 2px rgba(44, 190, 175, 0.22);
+    background: #f0fdfa;
+  }
+  .pb-ap-slot-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    font-size: 10px; font-weight: 700; color: #475569;
+  }
+  .pb-lineup-wrap {
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 8px;
+    display: flex; flex-direction: column; gap: 6px;
+    flex: 1 1 auto; min-height: 0; overflow: hidden;
+  }
+  .pb-lineup-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 11.4px; font-weight: 800; color: #0f172a; flex-shrink: 0;
+  }
+  .pb-lineup-scroll {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; max-height: 310px;
+    display: flex; flex-direction: column; gap: 6px; padding-right: 2px;
+  }
+  .pb-lu-store-row {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 6px 8px; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+  }
+  .pb-lu-store-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .pb-lu-items-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(135px, 1fr)); gap: 5px;
+  }
+  @media (max-width: 1180px) {
+    .pb-lu-items-grid { grid-template-columns: repeat(2, minmax(145px, 1fr)); }
+  }
+  .pb-lu-item {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 7px;
+    padding: 5px 6px; display: flex; align-items: flex-start; gap: 6px; min-width: 0;
+    position: relative;
+  }
+  .pb-lu-item:hover { border-color: #2cbeaf; }
+  .pb-lu-thumb {
+    width: 34px; height: 34px; border-radius: 5px; object-fit: cover; flex-shrink: 0;
+    border: 1px solid #e2e8f0; background: #f1f5f9; cursor: zoom-in; display: block;
+  }
+  .pb-lu-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.5px; }
+  .pb-lu-name {
+    font-size: 10.6px; font-weight: 700; color: #0f172a; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pb-lu-meta {
+    font-size: 9.6px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pb-lu-swap {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #475569;
+    border-radius: 4px; width: 19px; height: 19px; font-size: 10.5px; font-weight: 800;
+    cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; transition: all 0.12s;
+  }
+  .pb-lu-swap:hover { border-color: #2cbeaf; background: #2cbeaf; color: #ffffff; }
+
+  /* Semua panel di dalam #puBoostView mudah dikecilkan / ditinggikan tanpa clipping handle */
+  #puBoostView .pb-autopilot-card,
+  #puBoostView .pb-hist-card,
+  #puBoostView .ads-table-card,
+  #puBoostView .pb-pin-bar,
+  #puBoostView #pbKpiGrid {
+    position: relative;
+    padding-bottom: 13px;
+  }
+  #puBoostView .pb-autopilot-card.cs-rsz-y-applied,
+  #puBoostView .pb-hist-card.cs-rsz-y-applied,
+  #puBoostView .ads-table-card.cs-rsz-y-applied {
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #puBoostView .pb-autopilot-card.cs-rsz-y-applied .pb-lineup-scroll {
+    max-height: none !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+  #puBoostView .pb-hist-card.cs-rsz-y-applied .pb-hist-list {
+    max-height: none !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+  #puBoostView .ads-table-card.cs-rsz-y-applied .ads-table-wrap {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+  }
+  #puBoostView .cs-rsz-handle.edge-bottom {
+    left: 0; right: 0; bottom: 0; height: 10px;
+    background: linear-gradient(180deg, transparent 0%, rgba(148, 163, 184, 0.12) 100%);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+  #puBoostView .cs-rsz-handle.edge-bottom::after {
+    width: 52px; height: 3.5px;
+    background: rgba(100, 116, 139, 0.45);
+  }
+  #puBoostView .cs-rsz-handle.edge-bottom:hover::after,
+  #puBoostView .cs-rsz-handle.edge-bottom.dragging::after {
+    width: 78px; background: #2cbeaf;
+  }
+
+
 
 
   /* === v3.1.42: MENU BARU PESANAN COS (SHOPEE MONITOR MULTIGUDANG REALTIME) === */
@@ -6902,7 +7016,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.56</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.57</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -7808,7 +7922,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.56</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.57</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7819,7 +7933,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.56 → Terbaru: v3.1.56</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.57 → Terbaru: v3.1.57</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -7997,7 +8111,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.56</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.57</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -8067,7 +8181,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.56</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.57</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -8474,7 +8588,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.56</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.57</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -8967,6 +9081,7 @@
           <button type="button" id="pbBoostOpenNowBtn" class="pu-mini-btn teal" style="height:28px;" onclick="LiteShopeeBoost.boostAllEmptySlotsNow()" title="Isi semua slot Naikkan Produk yang masih kosong sekarang"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Isi Slot Kosong</button>
           <button type="button" id="pbAutoBoostToggleBtn" class="pb-btn-auto" onclick="LiteShopeeBoost.toggleAutoBoost()" title="Aktifkan/Matikan Auto-Boost terjadwal"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg> Auto-Boost: OFF</button>
           <button type="button" id="pbLogToggleBtn" class="pu-mini-btn" style="height:28px;" onclick="LiteShopeeBoost.toggleLogPanel()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Log</button>
+          <button type="button" class="pu-mini-btn" style="height:28px;" onclick="LiteShopeeBoost.resetBoostPanelHeights()" title="Kembalikan tinggi semua panel Naikkan Produk ke ukuran default (atau klik 2x tepi bawah panel)">↕ Reset Panel</button>
           <button type="button" id="pbExportXlsxBtn" class="pu-mini-btn xlsx" style="height:28px;" onclick="LiteShopeeBoost.exportExcel()" title="Download Excel (.xlsx) 2 Sheet: Performa Produk & Rekap Slot Boost"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</button>
         </div>
       </div>
@@ -8985,30 +9100,32 @@
         <div id="pbKpiGrid" class="pb-kpi-grid"></div>
         <div id="pbPinQueueBar" class="pb-pin-bar" style="display:none;"></div>
 
-        <!-- v3.1.49: PANEL AUTOPILOT 5 SESI × 5 KATEGORI BERBEDA (100% FILL GUARANTEE) -->
-        <div class="pb-autopilot-card">
+        <!-- v3.1.57: PANEL AUTOPILOT 5 SESI + LINE-UP OTOMATIS SEMUA TOKO -->
+        <div id="pbAutopilotCard" class="pb-autopilot-card">
           <div class="pb-ap-head">
             <span class="pb-ap-title">
               <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>
-              Autopilot 5 Sesi Harian — 5 Kategori Berbeda (5 Slot / Sesi • Auto-Fallback 100% Terisi)
+              Autopilot 5 Sesi &amp; Line-up Semua Toko (Klik Sesi 1–5 untuk lihat/ubah line-up)
             </span>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <select id="pbManualSessionPick" class="pu-select" style="height:26px; font-size:11.2px;" title="Pilih sesi untuk uji jalan manual sekarang">
+              <button type="button" id="pbRebuildLineupBtn" class="pu-mini-btn teal" style="height:26px;" onclick="LiteShopeeBoost.rebuildAllLineupsNow()" title="Susun ulang line-up Sesi 1–5 untuk semua toko yang sudah dimuat">↻ Susun Ulang Line-up</button>
+              <select id="pbManualSessionPick" class="pu-select" style="height:26px; font-size:11.2px;" onchange="LiteShopeeBoost.selectPreviewSession(this.value)" title="Pilih sesi yang ingin dilihat atau dijalankan sekarang">
                 <option value="1">Sesi 1</option>
                 <option value="2">Sesi 2</option>
                 <option value="3">Sesi 3</option>
                 <option value="4">Sesi 4</option>
                 <option value="5">Sesi 5</option>
               </select>
-              <button type="button" id="pbRunSessionNowBtn" class="pu-mini-btn pri" style="height:26px;" onclick="LiteShopeeBoost.runManualAutopilotSessionNow()" title="Jalankan 1 sesi Autopilot sekarang untuk semua toko terpilih &amp; simpan ke Kronologi">🚀 Jalankan Sesi Ini Sekarang</button>
-              <button type="button" class="pu-mini-btn" style="height:26px;" onclick="LiteShopeeBoost.resetDefault5Categories()" title="Kembalikan urutan 5 kategori berbeda default">↺ Reset 5 Kategori</button>
+              <button type="button" id="pbRunSessionNowBtn" class="pu-mini-btn pri" style="height:26px;" onclick="LiteShopeeBoost.runManualAutopilotSessionNow()" title="Jalankan Line-up sesi terpilih sekarang untuk semua toko &amp; simpan ke Kronologi">🚀 Jalankan Sesi Ini</button>
+              <button type="button" class="pu-mini-btn" style="height:26px;" onclick="LiteShopeeBoost.resetDefault5Categories()" title="Kembalikan urutan 5 kategori berbeda default">↺ 5 Kategori</button>
             </div>
           </div>
           <div id="pbAutopilotSessionsGrid" class="pb-ap-grid"></div>
+          <div id="pbLineupPreviewWrap" class="pb-lineup-wrap"></div>
         </div>
 
         <!-- v3.1.49: KRONOLOGI & LOG LOKAL BOOST PRODUK (PILIH TANGGAL → PILIH 5 SESI → EXPAND TOKO → KARTU PRODUK GAMBAR & JUDUL) -->
-        <div class="pb-hist-card">
+        <div id="pbHistCard" class="pb-hist-card">
           <div class="pb-hist-head">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong style="font-size:12.4px; color:#0f172a; display:inline-flex; align-items:center; gap:5px;">
@@ -9037,7 +9154,7 @@
         </div>
 
         <!-- Tabel Slot Boost Live Per Toko -->
-        <div class="ads-table-card">
+        <div id="pbSlotTableCard" class="ads-table-card">
           <div class="ads-table-head">
             <span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Status Live 5 Slot Naikkan Produk Per Toko (klik baris untuk fokus 1 toko)</span>
             <span style="font-size:11px; color:#64748b; font-weight:600;">Countdown 4 jam berjalan real-time • Klik "<svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Isi Slot" untuk boost langsung</span>
@@ -9062,7 +9179,7 @@
         </div>
 
         <!-- Tabel Performa Produk & Aksi Naikkan Produk -->
-        <div class="ads-table-card">
+        <div id="pbProdTableCard" class="ads-table-card">
           <div class="ab-sub-tabs-bar">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span style="font-size:12.2px; font-weight:800; color:#0f172a;"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Daftar Performa Produk 30 Hari &amp; Naikkan Produk (<span id="pbProdCountLbl">0</span>)</span>
@@ -25636,7 +25753,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.56'
+        version: '3.1.57'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -26710,7 +26827,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.56', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.57', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -28419,7 +28536,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.56)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.57)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -39882,7 +39999,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.56 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.57 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -47770,6 +47887,7 @@ ${esc(transTxt)}</div>`
     const SHOPEE_ORIGIN = 'https://seller.shopee.co.id';
     const STORAGE_KEY = 'CODESHOP_SHOPEE_BOOST_V1';
     const STORAGE_HIST_KEY = 'CODESHOP_SHOPEE_BOOST_HISTORY_V1';
+    const STORAGE_LINEUP_KEY = 'CODESHOP_SHOPEE_BOOST_LINEUP_V1';
 
     const BOOST_CATEGORIES = [
       { key: 'top_sales', label: 'Penjualan Tertinggi' },
@@ -47818,6 +47936,9 @@ ${esc(transTxt)}</div>`
       pinCursorByStore: {}, // code -> round-robin index
       storeSlots: new Map(), // code -> { totalSlots, cooldownDefault, fetchedAtMs, products: [{ id, cool_down_seconds, expiresAtMs }], err }
       storeProducts: new Map(), // code -> [...]
+      storeCategoryProducts: new Map(), // code -> { [catKey]: [...] }
+      preparedLineup: { dateIso: getTodayWibIsoPb(), createdAt: 0, byStore: {} }, // byStore[code][1..5] = [snapshotCard...]
+      previewSessionNum: 1,
       boostingIds: new Set(),
       historySessions: [], // kronologi lokal tersimpan permanen di boost_history_log.json
       histSelectedDate: getTodayWibIsoPb(),
@@ -47896,9 +48017,26 @@ ${esc(transTxt)}</div>`
         }));
       } catch (_) {}
     }
-    loadBoostHistory();
+    function loadPreparedLineup() {
+      try {
+        const raw = localStorage.getItem(STORAGE_LINEUP_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p && p.dateIso === getTodayWibIsoPb() && p.byStore && typeof p.byStore === 'object') {
+          state.preparedLineup = p;
+        }
+      } catch (_) {}
+    }
 
+    function savePreparedLineup() {
+      try {
+        localStorage.setItem(STORAGE_LINEUP_KEY, JSON.stringify(state.preparedLineup));
+      } catch (_) {}
+    }
+
+    loadBoostHistory();
     loadSavedConfig();
+    loadPreparedLineup();
 
     function appendLog(msg) {
       const t = new Date().toLocaleTimeString('id-ID', { hour12: false });
@@ -48452,6 +48590,279 @@ ${esc(transTxt)}</div>`
       showToast(`🚀 Total ${totalBoosted} produk berhasil dinaikkan!`);
     }
 
+    // v3.1.57: Tarik cepat 5 kategori produk per toko (1 halaman ringkas) & langsung susun Line-up Sesi 1–5
+    async function fetchStoreCategoryPoolLight(code) {
+      const mainList = state.storeProducts.get(code) || [];
+      const mainById = new Map(mainList.map((p) => [String(p.id), p]));
+      const catKeys = Array.from(new Set([...state.sessionCategories, ...DEFAULT_5_SESSION_CATS]));
+      const byCat = {};
+
+      const mapRawLight = (p) => {
+        const id = String(p?.id || '');
+        if (!id) return null;
+        if (mainById.has(id)) return mainById.get(id);
+        const imgId = p.cover_image || (Array.isArray(p.images) ? p.images[0] : '') || '';
+        const cleanImg = String(imgId).replace(/^\/+/, '');
+        const thumbUrl = imgId ? (String(imgId).startsWith('http') ? imgId : `https://down-id.img.susercontent.com/file/${cleanImg}_tn`) : '';
+        const fullImgUrl = imgId ? (String(imgId).startsWith('http') ? imgId : `https://down-id.img.susercontent.com/file/${cleanImg}`) : '';
+        const pMin = Number(p.price_detail?.selling_price_min ?? p.price_detail?.price_min ?? 0);
+        const pMax = Number(p.price_detail?.selling_price_max ?? p.price_detail?.price_max ?? pMin);
+        const priceText = pMin === pMax ? fmtRp(pMin) : `${fmtRp(pMin)} - ${fmtRp(pMax)}`;
+        return {
+          store: code,
+          id,
+          name: String(p.name || `Produk #${id}`),
+          sku: String(p.parent_sku || ''),
+          thumbUrl,
+          fullImgUrl,
+          priceMin: pMin,
+          priceMax: pMax,
+          priceText,
+          stock: Number(p.stock_detail?.total_available_stock ?? p.stock_detail?.total_seller_stock ?? 1),
+          soldTotal: Number(p.statistics?.sold_count || 0),
+          viewCount: Number(p.statistics?.view_count || 0),
+          l30dSales: Number(p.statistics?.sold_count || 0),
+          l30dImpression: Number(p.statistics?.view_count || 0),
+          l30dConversion: 0,
+          disabledBoostButton: Boolean(p.boost_info?.disabled_boost_button)
+        };
+      };
+
+      // Tarik paralel 2 batch agar super cepat (~400ms/toko) tanpa membebani rate-limit Shopee
+      for (let i = 0; i < catKeys.length; i += 3) {
+        const chunk = catKeys.slice(i, i + 3);
+        await Promise.all(chunk.map(async (catKey) => {
+          try {
+            const q = {
+              page_size: 15,
+              list_type: 'live_all',
+              request_attribute: '',
+              need_ads: 'false',
+              sort_by: 'sales',
+              is_asc: 'false'
+            };
+            if (catKey && catKey !== 'ALL') q[catKey] = 'true';
+            const data = await shopeeApiReq(code, 'GET', '/api/v3/opt/mpsku/list/v2/search_product_list', q);
+            const arr = Array.isArray(data?.products) ? data.products.map(mapRawLight).filter(Boolean) : [];
+            byCat[catKey] = arr;
+          } catch (_) {
+            byCat[catKey] = [];
+          }
+        }));
+      }
+      state.storeCategoryProducts.set(code, byCat);
+      return byCat;
+    }
+
+    function build5SessionLineupForStore(code, excludeIdsMap = null) {
+      const todayIso = getTodayWibIsoPb();
+      if (!state.preparedLineup || state.preparedLineup.dateIso !== todayIso) {
+        state.preparedLineup = { dateIso: todayIso, createdAt: Date.now(), byStore: {} };
+      }
+
+      const mainList = (state.storeProducts.get(code) || []).filter((p) => !p.disabledBoostButton && (p.stock === undefined || p.stock > 0));
+      const catPools = state.storeCategoryProducts.get(code) || {};
+      const pins = getPinnedList(code);
+      const mainById = new Map((state.storeProducts.get(code) || []).map((p) => [String(p.id), p]));
+
+      const isEligible = (p) => p && p.id && !p.disabledBoostButton && (p.stock === undefined || p.stock > 0);
+      const makeCard = (p, catLabel, catKey) => ({
+        id: String(p.id),
+        name: String(p.name || `Produk #${p.id}`),
+        sku: String(p.sku || '-'),
+        thumbUrl: String(p.thumbUrl || ''),
+        fullImgUrl: String(p.fullImgUrl || p.thumbUrl || ''),
+        priceText: String(p.priceText || '-'),
+        l30dSales: Number(p.l30dSales || 0),
+        l30dImpression: Number(p.l30dImpression || 0),
+        l30dConversion: Number(p.l30dConversion || 0),
+        catKey: String(catKey || 'ALL'),
+        catLabel: String(catLabel || 'Produk Live')
+      });
+
+      const storePlan = {};
+      const usedAcrossDay = new Set();
+
+      // Pre-sort fallback pools berdasarkan metrik performa
+      const bySales = [...mainList].sort((a, b) => (b.l30dSales - a.l30dSales) || (b.l30dImpression - a.l30dImpression));
+      const byImp   = [...mainList].sort((a, b) => (b.l30dImpression - a.l30dImpression) || (b.l30dSales - a.l30dSales));
+      const byConv  = [...mainList].sort((a, b) => (b.l30dConversion - a.l30dConversion) || (b.l30dSales - a.l30dSales));
+
+      let pinCursor = 0;
+
+      for (let sIdx = 0; sIdx < 5; sIdx++) {
+        const sNum = sIdx + 1;
+        const primaryCatKey = state.sessionCategories[sIdx] || DEFAULT_5_SESSION_CATS[sIdx];
+        const primaryCatLbl = getCategoryLabel(primaryCatKey);
+        const sessList = [];
+        const usedInSess = new Set();
+        const extraExclude = excludeIdsMap && excludeIdsMap[sNum] ? excludeIdsMap[sNum] : null;
+
+        const tryTake = (list, catLbl, catKey, allowDayRepeat = false) => {
+          for (const p of (list || [])) {
+            if (sessList.length >= 5) break;
+            if (!isEligible(p)) continue;
+            const id = String(p.id);
+            if (usedInSess.has(id)) continue;
+            if (extraExclude && extraExclude.has(id)) continue;
+            if (!allowDayRepeat && usedAcrossDay.has(id)) continue;
+            usedInSess.add(id);
+            usedAcrossDay.add(id);
+            sessList.push(makeCard(p, catLbl, catKey));
+          }
+        };
+
+        // 1) Antrean Pin jika strategi PIN_FIRST / PIN_ONLY
+        if ((state.autoStrategy === 'PIN_FIRST' || state.autoStrategy === 'PIN_ONLY') && pins.length > 0) {
+          const rotPins = [];
+          for (let step = 0; step < pins.length; step++) {
+            const pin = pins[(pinCursor + step) % pins.length];
+            const full = mainById.get(String(pin.id)) || pin;
+            rotPins.push(full);
+          }
+          const before = sessList.length;
+          tryTake(rotPins, 'Antrean Pin', 'PIN', false);
+          if (sessList.length < 5 && state.autoStrategy === 'PIN_ONLY') {
+            tryTake(rotPins, 'Antrean Pin', 'PIN', true);
+          }
+          pinCursor = (pinCursor + Math.max(1, sessList.length - before)) % pins.length;
+        }
+
+        if (state.autoStrategy !== 'PIN_ONLY') {
+          if (state.autoStrategy === 'TOP_SALES') {
+            tryTake(bySales, 'Top Penjualan', 'top_sales', false);
+            tryTake(byConv, 'Top Konversi', 'high_conv_low_traffic', false);
+          } else {
+            // 2) Kategori utama sesi ini (prioritas belum dipakai sesi lain hari ini)
+            tryTake(catPools[primaryCatKey] || [], primaryCatLbl, primaryCatKey, false);
+
+            // 3) Cascade kategori lain yang belum dipakai
+            for (const altKey of DEFAULT_5_SESSION_CATS) {
+              if (sessList.length >= 5) break;
+              if (altKey === primaryCatKey) continue;
+              tryTake(catPools[altKey] || [], getCategoryLabel(altKey), altKey, false);
+            }
+
+            // 4) Fallback dari katalog utama berdasarkan metrik yang paling cocok dengan kategori sesi
+            const metricPool = primaryCatKey === 'high_traffic_low_conv'
+              ? byImp
+              : (primaryCatKey === 'high_conv_low_traffic' ? byConv : bySales);
+            tryTake(metricPool, primaryCatLbl, primaryCatKey, false);
+          }
+
+          // 5) Jika produk toko sedikit (< 25), izinkan rotasi ulang agar tetap 5/5 penuh
+          if (sessList.length < 5) {
+            tryTake(catPools[primaryCatKey] || [], primaryCatLbl, primaryCatKey, true);
+            tryTake(bySales, 'Produk Live', 'ALL', true);
+          }
+        }
+
+        storePlan[sNum] = sessList;
+      }
+
+      state.preparedLineup.byStore[code] = storePlan;
+      state.preparedLineup.createdAt = Date.now();
+      savePreparedLineup();
+      return storePlan;
+    }
+
+    function rebuildAllLineupsNow(silent = false) {
+      const targets = getTargetStores();
+      let built = 0;
+      targets.forEach((c) => {
+        const hasAny = (state.storeProducts.get(c)?.length || 0) > 0 || Object.keys(state.storeCategoryProducts.get(c) || {}).length > 0;
+        if (hasAny) {
+          build5SessionLineupForStore(c);
+          built++;
+        }
+      });
+      renderAutopilotSessionsGrid();
+      if (!silent) {
+        if (built > 0) showToast(`✅ Line-up Sesi 1–5 disusun ulang untuk ${built} toko!`);
+        else showToast('Klik "⚡ Muat Performa & Slot" terlebih dahulu agar daftar produk tiap toko terisi.');
+      }
+    }
+
+    function selectPreviewSession(sNum) {
+      const n = Math.max(1, Math.min(5, parseInt(sNum || '1', 10) || 1));
+      state.previewSessionNum = n;
+      const pick = document.getElementById('pbManualSessionPick');
+      if (pick) pick.value = String(n);
+      renderAutopilotSessionsGrid();
+    }
+
+    function swapLineupItem(code, sessionNum, slotIdx) {
+      const sNum = Math.max(1, Math.min(5, Number(sessionNum) || 1));
+      const storePlan = state.preparedLineup?.byStore?.[code];
+      if (!storePlan || !Array.isArray(storePlan[sNum]) || !storePlan[sNum][slotIdx]) return;
+
+      const curItem = storePlan[sNum][slotIdx];
+      const usedInThisSess = new Set(storePlan[sNum].map((x) => String(x.id)));
+      const usedInOtherSess = new Set();
+      for (let s = 1; s <= 5; s++) {
+        if (s === sNum) continue;
+        (storePlan[s] || []).forEach((x) => usedInOtherSess.add(String(x.id)));
+      }
+
+      const primaryCatKey = state.sessionCategories[sNum - 1] || DEFAULT_5_SESSION_CATS[sNum - 1];
+      const catPools = state.storeCategoryProducts.get(code) || {};
+      const allCand = [
+        ...(catPools[primaryCatKey] || []).map((p) => ({ p, catKey: primaryCatKey, catLabel: getCategoryLabel(primaryCatKey) })),
+        ...DEFAULT_5_SESSION_CATS.filter((k) => k !== primaryCatKey).flatMap((k) => (catPools[k] || []).map((p) => ({ p, catKey: k, catLabel: getCategoryLabel(k) }))),
+        ...(state.storeProducts.get(code) || []).map((p) => ({ p, catKey: 'ALL', catLabel: 'Produk Live' }))
+      ];
+
+      const seen = new Set();
+      const dedup = [];
+      allCand.forEach((c) => {
+        const id = String(c.p?.id || '');
+        if (!id || seen.has(id) || c.p.disabledBoostButton || (c.p.stock !== undefined && c.p.stock <= 0)) return;
+        seen.add(id);
+        dedup.push(c);
+      });
+
+      let repl = dedup.find((c) => !usedInThisSess.has(String(c.p.id)) && !usedInOtherSess.has(String(c.p.id)));
+      if (!repl) repl = dedup.find((c) => !usedInThisSess.has(String(c.p.id)));
+      if (!repl) {
+        showToast(`Tidak ada produk cadangan lain di ${getStoreDisplayCode(code)}.`);
+        return;
+      }
+
+      storePlan[sNum][slotIdx] = {
+        id: String(repl.p.id),
+        name: String(repl.p.name || `Produk #${repl.p.id}`),
+        sku: String(repl.p.sku || '-'),
+        thumbUrl: String(repl.p.thumbUrl || ''),
+        fullImgUrl: String(repl.p.fullImgUrl || repl.p.thumbUrl || ''),
+        priceText: String(repl.p.priceText || '-'),
+        l30dSales: Number(repl.p.l30dSales || 0),
+        l30dImpression: Number(repl.p.l30dImpression || 0),
+        l30dConversion: Number(repl.p.l30dConversion || 0),
+        catKey: repl.catKey,
+        catLabel: repl.catLabel
+      };
+      savePreparedLineup();
+      renderAutopilotSessionsGrid();
+      showToast(`↻ [${getStoreDisplayCode(code)} Sesi ${sNum}] Diganti ke: ${repl.p.name.slice(0, 38)}...`);
+    }
+
+    function resetBoostPanelHeights() {
+      const keys = ['pb_kpi_h', 'pb_log_h', 'pb_pin_h', 'pb_autopilot_h', 'pb_hist_h', 'pb_slot_tbl_h', 'pb_prod_tbl_h', 'pb_tbl_card_h_0', 'pb_tbl_card_h_1'];
+      try {
+        const raw = JSON.parse(localStorage.getItem('CODESHOP_SECTION_SIZES_V1') || '{}') || {};
+        keys.forEach((k) => { delete raw[k]; });
+        localStorage.setItem('CODESHOP_SECTION_SIZES_V1', JSON.stringify(raw));
+      } catch (_) {}
+      ['#pbKpiGrid', '#pbLogPanel', '#pbPinQueueBar', '#pbAutopilotCard', '#pbHistCard', '#pbSlotTableCard', '#pbProdTableCard'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) {
+          el.style.height = '';
+          el.classList.remove('cs-rsz-y-applied');
+        }
+      });
+      showToast('↕ Tinggi semua panel Naikkan Produk dikembalikan ke default.');
+    }
+
     async function fetchAllSelected() {
       if (state.loading) return;
       const targets = getTargetStores();
@@ -48479,11 +48890,15 @@ ${esc(transTxt)}</div>`
             appendLog(`[${disp}] ⏭ Dilewati (belum login Shopee).`);
             continue;
           }
-          setProgress(Math.round(((i + 0.3) / targets.length) * 100), `[${i + 1}/${targets.length}] ${disp}: Menarik produk, performa 30 hari & slot boost...`);
+          setProgress(Math.round(((i + 0.25) / targets.length) * 100), `[${i + 1}/${targets.length}] ${disp}: Menarik produk, performa 30 hari & slot boost...`);
           try {
             const { slotInfo, products } = await fetchStoreProductsAndPerf(code);
+            setProgress(Math.round(((i + 0.65) / targets.length) * 100), `[${i + 1}/${targets.length}] ${disp}: Menyiapkan Line-up 5 Sesi otomatis...`);
+            await fetchStoreCategoryPoolLight(code);
+            const plan = build5SessionLineupForStore(code);
+            const totalPrepared = [1, 2, 3, 4, 5].reduce((acc, sn) => acc + (plan[sn]?.length || 0), 0);
             okCnt++;
-            appendLog(`[${disp}] ✓ ${products.length} produk termuat | Slot Boost: ${slotInfo.products.length}/${slotInfo.totalSlots}`);
+            appendLog(`[${disp}] ✓ ${products.length} produk • Slot: ${slotInfo.products.length}/${slotInfo.totalSlots} • Line-up 5 Sesi siap (${totalPrepared} item)`);
           } catch (err) {
             errCnt++;
             const msg = String(err?.message || err);
@@ -48492,7 +48907,7 @@ ${esc(transTxt)}</div>`
           }
           renderAll();
         }
-        setProgress(100, `✅ Selesai! ${okCnt}/${targets.length} toko termuat${errCnt ? ` (${errCnt} gagal/belum login)` : ''}. Live countdown aktif.`);
+        setProgress(100, `✅ Selesai! ${okCnt}/${targets.length} toko termuat & Line-up 5 Sesi otomatis siap untuk semua toko${errCnt ? ` (${errCnt} gagal/belum login)` : ''}.`);
       } finally {
         state.loading = false;
         syncControlsUi();
@@ -48709,7 +49124,20 @@ ${esc(transTxt)}</div>`
               poolMap.set(id, { prod, catLabel: catLbl, priority: prioCounter++ });
             };
 
-            // 1. Jika strategi PIN_FIRST / PIN_ONLY, masukkan Pin terlebih dahulu
+            // 0. PRIORITAS UTAMA (v3.1.57): Pakai Line-up Sesi ini yang sudah disiapkan & dicek user!
+            const preparedSessItems = (state.preparedLineup?.dateIso === dateIso && state.preparedLineup?.byStore?.[code]?.[sIdx + 1])
+              ? state.preparedLineup.byStore[code][sIdx + 1]
+              : [];
+            if (preparedSessItems.length > 0) {
+              const cachedById0 = new Map((state.storeProducts.get(code) || []).map((p) => [String(p.id), p]));
+              preparedSessItems.forEach((lu) => {
+                const full = cachedById0.get(String(lu.id)) || lu;
+                addPoolItem(full, lu.catLabel || primaryCatLabel);
+              });
+              appendLog(`[${disp}] 📋 Menggunakan Line-up Sesi ${sIdx + 1} (${preparedSessItems.length} produk siap).`);
+            }
+
+            // 1. Jika strategi PIN_FIRST / PIN_ONLY, masukkan Pin terlebih dahulu (sebagai pelengkap)
             if (state.autoStrategy === 'PIN_FIRST' || state.autoStrategy === 'PIN_ONLY') {
               const pins = getPinnedList(code);
               const cachedList = state.storeProducts.get(code) || [];
@@ -48733,9 +49161,9 @@ ${esc(transTxt)}</div>`
               return c;
             };
 
-            // 2. Tarik produk dari Kategori Sesi + cascade fallback sampai punya cukup kandidat (min openCount + 5 cadangan anti-tolak)
+            // 2. Tarik produk cadangan dari Kategori Sesi + cascade HANYA jika kandidat Line-up belum mencukupi
             if (state.autoStrategy !== 'PIN_ONLY') {
-              const targetCandCount = Math.max(openCount + 5, 8);
+              const targetCandCount = preparedSessItems.length >= openCount ? openCount : Math.max(openCount + 5, 8);
               for (const catKey of fallbackCatChain) {
                 if (countEligibleInPool() >= targetCandCount && (activeBefore.length === 0 || activeBefore.every((a) => poolMap.has(a.id)))) {
                   break;
@@ -48865,15 +49293,17 @@ ${esc(transTxt)}</div>`
       if (idx < 0 || idx > 4) return;
       state.sessionCategories[idx] = catKey;
       saveConfig();
+      rebuildAllLineupsNow(true);
       renderAutopilotSessionsGrid();
-      appendLog(`Kategori Autopilot Sesi ${idx + 1} diubah ke: ${getCategoryLabel(catKey)}`);
+      appendLog(`Kategori Autopilot Sesi ${idx + 1} diubah ke: ${getCategoryLabel(catKey)} (Line-up diperbarui)`);
     }
 
     function resetDefault5Categories() {
       state.sessionCategories = [...DEFAULT_5_SESSION_CATS];
       saveConfig();
+      rebuildAllLineupsNow(true);
       renderAutopilotSessionsGrid();
-      showToast('↺ 5 Kategori berbeda untuk Sesi 1–5 dikembalikan ke default.');
+      showToast('↺ 5 Kategori berbeda & Line-up Sesi 1–5 dikembalikan ke default.');
     }
 
     function renderAutopilotSessionsGrid() {
@@ -48881,6 +49311,9 @@ ${esc(transTxt)}</div>`
       if (!grid) return;
       const { isoDate, nowMin } = getWibClockInfo();
       const sessions = build5DailySessionSchedule();
+      const targets = getTargetStores();
+      const activeStores = state.focusedStore !== 'ALL' ? [state.focusedStore] : targets;
+      const byStore = (state.preparedLineup?.dateIso === isoDate && state.preparedLineup?.byStore) ? state.preparedLineup.byStore : {};
       let foundNext = false;
 
       grid.innerHTML = sessions.map((s, idx) => {
@@ -48888,16 +49321,83 @@ ${esc(transTxt)}</div>`
         const isDone = state.triggeredSessionKeys.includes(key) || state.historySessions.some((h) => h.dateIso === isoDate && h.sessionNum === s.sessionNum);
         const isNext = !isDone && !foundNext && (!s.nextDay ? s.minOfDay >= nowMin : true);
         if (isNext) foundNext = true;
-        const cls = isDone ? 'done' : (isNext ? 'next' : '');
+        const isSel = Number(state.previewSessionNum || 1) === s.sessionNum;
+        const cls = `${isDone ? 'done' : (isNext ? 'next' : '')} ${isSel ? 'selected' : ''}`;
         const optsHtml = BOOST_CATEGORIES.map((c) => `<option value="${esc(c.key)}" ${c.key === s.catKey ? 'selected' : ''}>${esc(c.label)}</option>`).join('');
-        return `<div class="pb-ap-slot ${cls}">
+        const readyStores = activeStores.filter((c) => (byStore[c]?.[s.sessionNum]?.length || 0) > 0).length;
+        return `<div class="pb-ap-slot ${cls}" onclick="LiteShopeeBoost.selectPreviewSession(${s.sessionNum})" title="Klik untuk lihat Line-up Sesi ${s.sessionNum} semua toko">
           <div class="pb-ap-slot-top">
             <span>Sesi ${s.sessionNum} ${isDone ? '✓' : (isNext ? '• Berikutnya' : '')}</span>
             <span class="pb-ap-time">${esc(s.timeStr)}${s.nextDay ? ' (+1)' : ''}</span>
           </div>
-          <select class="pb-ap-sel" onchange="LiteShopeeBoost.onSessionCategoryChange(${idx}, this.value)">${optsHtml}</select>
+          <select class="pb-ap-sel" onclick="event.stopPropagation()" onchange="LiteShopeeBoost.onSessionCategoryChange(${idx}, this.value)">${optsHtml}</select>
+          <div class="pb-ap-slot-foot">
+            <span>${readyStores > 0 ? `✅ ${readyStores}/${activeStores.length} toko siap` : 'Belum dimuat'}</span>
+            <span style="color:#0f766e;">${isSel ? '● Dibuka' : 'Lihat ▾'}</span>
+          </div>
         </div>`;
       }).join('');
+
+      const pick = document.getElementById('pbManualSessionPick');
+      if (pick) pick.value = String(state.previewSessionNum || 1);
+
+      renderPreparedLineupPreview(sessions, activeStores, byStore);
+    }
+
+    function renderPreparedLineupPreview(sessions, activeStores, byStore) {
+      const wrap = document.getElementById('pbLineupPreviewWrap');
+      if (!wrap) return;
+      const sNum = Math.max(1, Math.min(5, Number(state.previewSessionNum) || 1));
+      const sess = sessions[sNum - 1] || sessions[0];
+      const preparedStores = activeStores.filter((c) => Array.isArray(byStore[c]?.[sNum]) && byStore[c][sNum].length > 0);
+
+      if (!preparedStores.length) {
+        wrap.innerHTML = `<div style="font-size:11.4px; color:#64748b; padding:4px 2px;">
+          Klik <b>⚡ Muat Performa &amp; Slot</b> di atas — sistem otomatis menyiapkan <b>Line-up Sesi 1–5</b> untuk semua toko terpilih, lalu tinggal nyalakan <b>Auto-Boost: ON</b>.
+        </div>`;
+        return;
+      }
+
+      const rowsHtml = preparedStores.map((code) => {
+        const items = byStore[code][sNum] || [];
+        const disp = getStoreDisplayCode(code);
+        const cardsHtml = items.map((it, idx) => {
+          const imgHtml = it.thumbUrl
+            ? `<img class="pb-lu-thumb" src="${esc(it.thumbUrl)}" alt="" onclick="openImgZoomLightbox('${esc(it.fullImgUrl || it.thumbUrl)}')" onerror="this.style.display='none'">`
+            : `<div class="pb-lu-thumb" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:#94a3b8;">📦</div>`;
+          return `<div class="pb-lu-item" title="${esc(it.name)}&#10;SKU: ${esc(it.sku || '-')}&#10;Kategori: ${esc(it.catLabel)}">
+            ${imgHtml}
+            <div class="pb-lu-info">
+              <div class="pb-lu-name">${idx + 1}. ${esc(it.name)}</div>
+              <div class="pb-lu-meta">${esc(it.sku && it.sku !== '-' ? it.sku : it.priceText)} • ${esc(it.catLabel)}</div>
+            </div>
+            <button type="button" class="pb-lu-swap" title="Ganti produk ini dengan produk cadangan lain di ${esc(disp)}" onclick="LiteShopeeBoost.swapLineupItem('${esc(code)}', ${sNum}, ${idx})">↻</button>
+          </div>`;
+        }).join('');
+
+        return `<div class="pb-lu-store-row">
+          <div class="pb-lu-store-top">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              ${renderStoreChipHtml(code)}
+              <span class="pb-badge ready">${items.length}/5 Produk Siap</span>
+            </span>
+            <button type="button" class="pu-mini-btn" style="height:22px; font-size:10.4px;" onclick="LiteShopeeBoost.runAutopilotSingleStoreSession('${esc(code)}', ${sNum})" title="Jalankan Line-up Sesi ${sNum} khusus toko ${esc(disp)} sekarang">🚀 Boost ${esc(disp)}</button>
+          </div>
+          <div class="pb-lu-items-grid">${cardsHtml}</div>
+        </div>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="pb-lineup-head">
+          <span>📋 Line-up Sesi ${sNum} (${esc(sess.timeStr)}${sess.nextDay ? ' +1' : ''} WIB • ${esc(sess.catLabel)}) — <b>${preparedStores.length} toko siap</b></span>
+          <span style="font-size:10.6px; font-weight:600; color:#64748b;">Klik <b>↻</b> di produk mana saja untuk ganti item • Otomatis jalan saat <b>Auto-Boost ON</b></span>
+        </div>
+        <div class="pb-lineup-scroll">${rowsHtml}</div>`;
+    }
+
+    async function runAutopilotSingleStoreSession(code, sessionNum) {
+      const sNum = Math.max(1, Math.min(5, Number(sessionNum) || 1));
+      await runAutopilotSession({ sessionNum: sNum, triggerType: 'MANUAL', onlyIfOpen: false, singleStore: code });
     }
 
     function onHistoryDateChange(dateIso) {
@@ -49146,7 +49646,8 @@ ${esc(transTxt)}</div>`
       if (['AUTOPILOT_5CAT', 'PIN_FIRST', 'PIN_ONLY', 'TOP_SALES'].includes(val)) {
         state.autoStrategy = val;
         saveConfig();
-        appendLog(`Strategi Auto-Boost diubah ke: ${val}`);
+        rebuildAllLineupsNow(true);
+        appendLog(`Strategi Auto-Boost diubah ke: ${val} (Line-up diperbarui)`);
       }
     }
 
@@ -49632,6 +50133,11 @@ ${esc(transTxt)}</div>`
       onStoresUpdated,
       fetchAllSelected,
       runManualAutopilotSessionNow,
+      runAutopilotSingleStoreSession,
+      selectPreviewSession,
+      rebuildAllLineupsNow,
+      swapLineupItem,
+      resetBoostPanelHeights,
       onSessionCategoryChange,
       resetDefault5Categories,
       onHistoryDateChange,
@@ -63123,9 +63629,13 @@ ${esc(transTxt)}</div>`
       // === MENU MARKETING 1: KELOLA PRODUK & AUTO-BOOST ===
       { key: 'pu_xlsx_q_h', sel: '#puExcelQueuePanel', axis: 'y', edge: 'bottom', min: 80, max: 480, label: 'Antrean Excel' },
       { key: 'pu_matrix_h', sel: '#puMatrixWrap', axis: 'y', edge: 'bottom', min: 110, max: 580, label: 'Matriks Variasi' },
-      { key: 'pb_kpi_h', sel: '#pbKpiGrid', axis: 'y', edge: 'bottom', min: 64, max: 260, label: 'KPI Auto-Boost' },
-      { key: 'pb_log_h', sel: '#pbLogPanel', axis: 'y', edge: 'bottom', min: 65, max: 380, label: 'Log Auto-Boost' },
-      { key: 'pb_tbl_card_h', sel: '#puBoostView .ads-table-card', axis: 'y', edge: 'bottom', min: 150, max: 880, multi: true, label: 'Tabel Auto-Boost' },
+      { key: 'pb_kpi_h', sel: '#pbKpiGrid', axis: 'y', edge: 'bottom', min: 44, max: 280, label: 'KPI Auto-Boost' },
+      { key: 'pb_log_h', sel: '#pbLogPanel', axis: 'y', edge: 'bottom', min: 52, max: 420, label: 'Log Auto-Boost' },
+      { key: 'pb_pin_h', sel: '#pbPinQueueBar', axis: 'y', edge: 'bottom', min: 36, max: 260, label: 'Antrean Pin' },
+      { key: 'pb_autopilot_h', sel: '#pbAutopilotCard', axis: 'y', edge: 'bottom', min: 82, max: 860, label: 'Panel Autopilot & Line-up 5 Sesi' },
+      { key: 'pb_hist_h', sel: '#pbHistCard', axis: 'y', edge: 'bottom', min: 76, max: 860, label: 'Panel Kronologi Boost' },
+      { key: 'pb_slot_tbl_h', sel: '#pbSlotTableCard', axis: 'y', edge: 'bottom', min: 86, max: 860, label: 'Panel Status 5 Slot Per Toko' },
+      { key: 'pb_prod_tbl_h', sel: '#pbProdTableCard', axis: 'y', edge: 'bottom', min: 95, max: 900, label: 'Panel Daftar Performa Produk' },
 
       // === MENU MARKETING 2: PERFORMA TOKO ===
       { key: 'perf_kpi_h', sel: '#perfKpiGrid', axis: 'y', edge: 'bottom', min: 68, max: 280, label: 'KPI Performa Toko' },
@@ -64360,7 +64870,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.56) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.57) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
