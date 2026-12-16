@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.52</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.53</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -6832,7 +6832,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.52</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.53</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -7735,7 +7735,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.52</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.53</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7746,7 +7746,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.52 → Terbaru: v3.1.52</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.53 → Terbaru: v3.1.53</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -7924,7 +7924,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.52</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.53</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -7994,7 +7994,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.52</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.53</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -8401,7 +8401,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.52</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.53</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -25489,7 +25489,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.52'
+        version: '3.1.53'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -26563,7 +26563,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.52', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.53', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -28272,7 +28272,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.52)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.53)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -39735,7 +39735,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.52 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.53 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -40340,6 +40340,7 @@ ${esc(transTxt)}</div>`
       syncReturnsNow,
       liteFetch,
       liteGetCookies,
+      inspectPartitionAuthCookies,
       runEphemeralSameOriginTask,
       probeStoreSessionFast,
       silentWarmupStoreSession,
@@ -62465,11 +62466,16 @@ ${esc(transTxt)}</div>`
 
 
   // ============================================================================
-  // v3.1.51: SELF-TEST KHUSUS SEMUA API CODESHOP LITE (CTRL + SHIFT + S + A)
-  // 100% Read-Only & Aman — Memancing seluruh endpoint Shopee, Tokped/TT, Gemini & Accurate
+  // v3.1.53: SELF-TEST KHUSUS SEMUA API CODESHOP LITE (CTRL + SHIFT + S + A)
+  // 100% Read-Only, Production-Accurate (POST/CSRF Warmup/WIB/Fallback/Auto-Pick Login)
   // ============================================================================
   const LiteApiSelfTest = (() => {
     const SHOPEE_ORIGIN = 'https://seller.shopee.co.id';
+    const DEFAULT_COS_SHIPPING_METHODS = [
+      80018, 23, 80045, 80040, 80006, 80035, 80088, 80025, 80015, 28,
+      80023, 80033, 80029, 80030, 80016, 80008, 80034, 80031, 80038, 80041,
+      80055, 80021, 80032, 80063, 80064, 80062, 80061, 80053, 80054, 0
+    ];
     let running = false;
     let stopReq = false;
     let filterMode = 'ALL';
@@ -62485,35 +62491,60 @@ ${esc(transTxt)}</div>`
       return list.filter((c) => (plat === 'TIKTOK' ? isTikTokStore(c) : !isTikTokStore(c)));
     }
 
-    function populateStoreSelectors() {
+    async function findStoresWithSessionCookies(plat) {
+      const list = getAllStoresByPlat(plat);
+      const out = [];
+      for (const c of list) {
+        const sharedOk = Boolean(LiteModeEngine?.getSharedSession?.(c)?.ok);
+        let hasCk = sharedOk;
+        if (!hasCk && typeof LiteModeEngine?.inspectPartitionAuthCookies === 'function') {
+          try {
+            const r = await LiteModeEngine.inspectPartitionAuthCookies(getStorePartition(c), plat);
+            if (r && r.inspected && r.hasSession) hasCk = true;
+          } catch (_) {}
+        }
+        out.push({ code: c, sharedOk, hasCk, active: typeof isStoreActive === 'function' && isStoreActive(c) });
+      }
+      return out;
+    }
+
+    async function populateStoreSelectors() {
       const sSel = document.getElementById('latShopeeStoreSel');
       const tSel = document.getElementById('latTtsStoreSel');
-      const shList = getAllStoresByPlat('SHOPEE');
-      const ttList = getAllStoresByPlat('TIKTOK');
+      const [shMeta, ttMeta] = await Promise.all([
+        findStoresWithSessionCookies('SHOPEE'),
+        findStoresWithSessionCookies('TIKTOK')
+      ]);
 
-      const pickBest = (arr) => {
-        const online = arr.find((c) => LiteModeEngine?.getSharedSession?.(c)?.ok);
-        const active = arr.find((c) => typeof isStoreActive === 'function' && isStoreActive(c));
-        return online || active || arr[0] || '';
+      const pickBest = (metaList, prev) => {
+        const prevItem = metaList.find((x) => x.code === prev);
+        if (prevItem && (prevItem.sharedOk || prevItem.hasCk)) return prevItem.code;
+        return (
+          metaList.find((x) => x.sharedOk)?.code
+          || metaList.find((x) => x.hasCk && x.active)?.code
+          || metaList.find((x) => x.hasCk)?.code
+          || (prevItem ? prevItem.code : '')
+          || metaList.find((x) => x.active)?.code
+          || metaList[0]?.code
+          || ''
+        );
       };
 
       if (sSel) {
-        const prev = sSel.value;
-        const best = (prev && shList.includes(prev)) ? prev : pickBest(shList);
-        sSel.innerHTML = shList.length
-          ? shList.map((c) => {
-              const on = LiteModeEngine?.getSharedSession?.(c)?.ok ? ' ●' : '';
-              return `<option value="${escH(c)}" ${c === best ? 'selected' : ''}>${escH(getStoreDisplayCode(c))}${on}</option>`;
+        const best = pickBest(shMeta, sSel.value);
+        sSel.innerHTML = shMeta.length
+          ? shMeta.map((x) => {
+              const mark = x.sharedOk ? ' ●' : (x.hasCk ? ' ○' : '');
+              return `<option value="${escH(x.code)}" ${x.code === best ? 'selected' : ''}>${escH(getStoreDisplayCode(x.code))}${mark}</option>`;
             }).join('')
           : '<option value="">(Tidak ada toko Shopee)</option>';
       }
       if (tSel) {
-        const prev = tSel.value;
-        const best = (prev && ttList.includes(prev)) ? prev : pickBest(ttList);
-        tSel.innerHTML = ttList.length
-          ? ttList.map((c) => {
-              const on = LiteModeEngine?.getSharedSession?.(c)?.ok ? ' ●' : '';
-              return `<option value="${escH(c)}" ${c === best ? 'selected' : ''}>${escH(getStoreDisplayCode(c))}${on}</option>`;
+        const best = pickBest(ttMeta, tSel.value);
+        tSel.innerHTML = ttMeta.length
+          ? ttMeta.map((x) => {
+              const mark = x.sharedOk ? ' ●' : (x.hasCk ? ' ○' : '');
+              return `<option value="${escH(x.code)}" ${x.code === best ? 'selected' : ''}>${escH(getStoreDisplayCode(x.code))}${mark}</option>`;
             }).join('')
           : '<option value="">(Tidak ada toko Tokped/TT)</option>';
       }
@@ -62584,29 +62615,52 @@ ${esc(transTxt)}</div>`
       }).join('');
     }
 
-    async function sameOriginProbe(code, origin, path, method = 'GET', bodyObj = null, extraHdrs = {}, timeoutMs = 15000) {
+    async function sameOriginProbe(code, origin, path, method = 'GET', bodyObj = null, extraHdrs = {}, opts = {}) {
       const part = getStorePartition(code);
       const t0 = Date.now();
+      const timeoutMs = opts.timeoutMs || 15000;
+      const pagePath = opts.pagePath || '/robots.txt';
+      const fallbackCsrf = opts.fallbackCsrf || '';
       const safePath = JSON.stringify(path);
       const safeMethod = JSON.stringify(method);
       const safeBody = bodyObj !== null ? JSON.stringify(JSON.stringify(bodyObj)) : 'null';
       const safeExtra = JSON.stringify(extraHdrs || {});
-      const raw = await LiteModeEngine.runEphemeralSameOriginTask(part, `${origin}/robots.txt`, `(async () => {
+      const safeFallbackCsrf = JSON.stringify(fallbackCsrf);
+      const raw = await LiteModeEngine.runEphemeralSameOriginTask(part, `${origin}${pagePath}`, `(async () => {
         const cm = {};
-        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) {
+            const k = p.slice(0, i).trim();
+            const v = p.slice(i + 1).trim();
+            try { cm[k] = decodeURIComponent(v); } catch (_) { cm[k] = v; }
+          }
+        });
         const hdrs = Object.assign({ Accept: 'application/json, text/plain, */*' }, ${safeExtra});
-        if (cm.csrftoken && !hdrs['x-csrftoken']) hdrs['x-csrftoken'] = cm.csrftoken;
+        const csrfVal = cm.csrftoken || ${safeFallbackCsrf};
+        if (csrfVal && !hdrs['x-csrftoken']) hdrs['x-csrftoken'] = csrfVal;
         const init = { method: ${safeMethod}, credentials: 'include', headers: hdrs };
         if (${safeBody} !== null) {
-          hdrs['Content-Type'] = 'application/json';
+          if (!hdrs['Content-Type']) hdrs['Content-Type'] = 'application/json;charset=utf-8';
           init.body = ${safeBody};
         }
         const r = await fetch(${safePath}, init);
         const text = await r.text();
         let json = null;
         try { json = JSON.parse(text); } catch (_) {}
-        return { ok: r.ok, status: r.status, json, snippet: text.slice(0, 260), cookies: { spc: cm.SPC_CDS || '', csrf: cm.csrftoken || '', sid: cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '', fp: cm.s_v_web_id || '' } };
-      })()`, timeoutMs);
+        return {
+          ok: r.ok,
+          status: r.status,
+          json,
+          snippet: text.slice(0, 260),
+          cookies: {
+            spc: cm.SPC_CDS || '',
+            csrf: cm.csrftoken || '',
+            sid: cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '',
+            fp: cm.s_v_web_id || ''
+          }
+        };
+      })()`, timeoutMs, { priority: true });
       const ms = Date.now() - t0;
       return Object.assign({ ms }, raw || { ok: false, status: 0, snippet: 'Timeout / Ephemeral runner null' });
     }
@@ -62689,6 +62743,26 @@ ${esc(transTxt)}</div>`
       }
     }
 
+    function getWibIsoDate(offsetDays = 0) {
+      const d = new Date(Date.now() + 7 * 3600000 + offsetDays * 86400000);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function toWibDayUnix(isoYmd, endOfDay = false) {
+      return Math.floor(new Date(`${isoYmd}T${endOfDay ? '23:59:59' : '00:00:00'}+07:00`).getTime() / 1000);
+    }
+
+    function getDefaultQuarterCompactRange() {
+      const wib = new Date(Date.now() + 7 * 3600000);
+      const y = wib.getUTCFullYear();
+      const q = Math.floor(wib.getUTCMonth() / 3);
+      const startM = String(q * 3 + 1).padStart(2, '0');
+      const endDate = new Date(Date.UTC(y, q * 3 + 3, 0));
+      const endM = String(endDate.getUTCMonth() + 1).padStart(2, '0');
+      const endD = String(endDate.getUTCDate()).padStart(2, '0');
+      return { start_dt: `${y}${startM}01`, end_dt: `${y}${endM}${endD}` };
+    }
+
     async function runAll() {
       if (running) return;
       running = true;
@@ -62699,8 +62773,8 @@ ${esc(transTxt)}</div>`
       if (runBtn) runBtn.disabled = true;
       if (stopBtn) stopBtn.classList.add('show');
 
-      const shCode = document.getElementById('latShopeeStoreSel')?.value || '';
-      const ttCode = document.getElementById('latTtsStoreSel')?.value || '';
+      let shCode = document.getElementById('latShopeeStoreSel')?.value || '';
+      let ttCode = document.getElementById('latTtsStoreSel')?.value || '';
       lastRunMeta = {
         startedAt: new Date().toLocaleString('id-ID'),
         shopeeStore: shCode ? getStoreDisplayCode(shCode) : '-',
@@ -62715,11 +62789,12 @@ ${esc(transTxt)}</div>`
       };
 
       const nowSec = Math.floor(Date.now() / 1000);
-      const start7dSec = nowSec - 7 * 86400;
-      const todayYmd = new Date().toISOString().slice(0, 10);
-      const start7dYmd = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+      const todayWibIso = getWibIsoDate(0);
+      const start7dWibIso = getWibIsoDate(-6);
+      const start7dWibSec = toWibDayUnix(start7dWibIso, false);
+      const endTodayWibSec = toWibDayUnix(todayWibIso, true);
 
-      // Register all 32 API probes upfront
+      // Register all 33 API probes upfront (methods matched to production v3.1.53)
       const sItems = {
         login: addItem('SHOPEE', 'Shopee Core', 'Cek Sesi Login Seller', 'GET', '/api/v2/login/'),
         shopInfo: addItem('SHOPEE', 'Shopee Core', 'Info Profil Toko', 'GET', '/api/selleraccount/shop_info/'),
@@ -62727,16 +62802,16 @@ ${esc(transTxt)}</div>`
         wcLogin: addItem('SHOPEE', 'Shopee Chat', 'Login Webchat CoreAPI', 'POST', '/webchat/api/coreapi/v1.2/login'),
         wcList: addItem('SHOPEE', 'Shopee Chat', 'Daftar Percakapan Chat', 'GET', '/webchat/api/v1.2/conversations'),
         voucher: addItem('SHOPEE', 'Shopee Chat', 'Daftar Voucher Toko', 'GET', '/api/marketing/v3/voucher/list/'),
-        ordList: addItem('SHOPEE', 'Shopee Order', 'Index Daftar Pesanan', 'GET', '/api/v3/order/search_order_list_index'),
-        cosMeta: addItem('SHOPEE', 'Shopee COS', 'Filter Multigudang Pengiriman Massal', 'GET', '/api/v3/order/get_mass_shipment_filter_meta'),
+        ordList: addItem('SHOPEE', 'Shopee Order', 'Index Daftar Pesanan', 'POST', '/api/v3/order/search_order_list_index'),
+        cosMeta: addItem('SHOPEE', 'Shopee COS', 'Filter Multigudang Pengiriman Massal', 'POST', '/api/v3/order/get_mass_shipment_filter_meta'),
         cosIdx: addItem('SHOPEE', 'Shopee COS', 'Index Pesanan Multigudang COS', 'POST', '/api/v3/order/search_mass_shipment_index'),
-        retList: addItem('SHOPEE', 'Shopee Retur', 'Daftar Retur & Pembatalan', 'POST', '/api/v4/seller/return/return_list/get_exceptional_case_list'),
+        retList: addItem('SHOPEE', 'Shopee Retur', 'Daftar Retur & Pembatalan', 'POST', '/api/v3/order/search_order_list_index (tab=500)'),
         prodSearch: addItem('SHOPEE', 'Shopee Produk', 'Cari Produk MPSKU v2', 'GET', '/api/v3/opt/mpsku/list/v2/search_product_list'),
         prodInfo: addItem('SHOPEE', 'Shopee Produk', 'Detail Produk (Edit/Variasi)', 'GET', '/api/v3/product/get_product_info'),
         prodStock: addItem('SHOPEE', 'Shopee Produk', 'Stok Multigudang Produk', 'GET', '/api/v3/product/get_product_stock/'),
         boostInfo: addItem('SHOPEE', 'Shopee Boost', 'Slot Naikkan Produk (5 Slot)', 'GET', '/api/v3/opt/mpsku/list/get_boost_info'),
         smartDiag: addItem('SHOPEE', 'Shopee Boost', 'Smart Diagnosis Produk', 'GET', '/api/v3/opt/mpsku/list/v2/get_smart_diagnosis_info'),
-        adsHome: addItem('SHOPEE', 'Shopee Iklan', 'Overview Performa Iklan (PAS)', 'POST', '/api/pas/v1/homepage/query/'),
+        adsHome: addItem('SHOPEE', 'Shopee Iklan', 'Overview Performa Iklan (PAS)', 'POST', '/api/pas/v1/report/get_time_graph/'),
         adsWallet: addItem('SHOPEE', 'Shopee Iklan', 'Saldo Dompet Iklan', 'POST', '/api/pas/v1/wallet/get/'),
         adsBill: addItem('SHOPEE', 'Shopee Tagihan', 'Riwayat Tagihan / Top-Up FIFO', 'POST', '/api/pas/v1/transaction_history/get/'),
         perfMetrics: addItem('SHOPEE', 'Shopee Performa', 'Key Metrics Performa Toko', 'GET', '/api/mydata/v2/dashboard/key-metrics/'),
@@ -62768,14 +62843,57 @@ ${esc(transTxt)}</div>`
       if (!shCode) {
         Object.values(sItems).forEach((it) => { it.status = 'SKIP'; it.detail = 'Tidak ada toko Shopee yang dipilih.'; });
       } else {
-        if (stLine) stLine.innerText = `Menguji 22 API Shopee pada lapak ${getStoreDisplayCode(shCode)}...`;
-        let spcCds = '12345678-1234-4123-8123-123456789012';
+        if (stLine) stLine.innerText = `Menyiapkan cookie CSRF & menguji 22 API Shopee pada lapak ${getStoreDisplayCode(shCode)}...`;
+        const shPart = getStorePartition(shCode);
+        const initCk = await LiteModeEngine.liteGetCookies(shPart, SHOPEE_ORIGIN).catch(() => ({}));
+        const cachedUpd = window.LiteProductUpdater?.getStoreStatusInfo ? window.LiteProductUpdater.getStoreStatusInfo(shCode) : null;
+        let spcCds = initCk.SPC_CDS || cachedUpd?.spcCds || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        let csrfToken = initCk.csrftoken || cachedUpd?.csrf || '';
         let shopId = '';
         let shopeeOk = false;
+        let firstWhId = 'IDZ';
+        let warmedCsrf = false;
+
+        const ensureShopeeCsrf = async (force = false) => {
+          if (!force && csrfToken && spcCds && warmedCsrf) return;
+          if (!force && csrfToken && initCk.SPC_CDS) return;
+          warmedCsrf = true;
+          if (typeof LiteModeEngine.silentWarmupStoreSession === 'function') {
+            try {
+              const w = await LiteModeEngine.silentWarmupStoreSession(shCode, { force: true, priority: true });
+              if (w?.spcCds) spcCds = w.spcCds;
+              if (w?.csrf) csrfToken = w.csrf;
+            } catch (_) {}
+          }
+          try {
+            const ck2 = await LiteModeEngine.liteGetCookies(shPart, SHOPEE_ORIGIN);
+            if (ck2.SPC_CDS) spcCds = ck2.SPC_CDS;
+            if (ck2.csrftoken) csrfToken = ck2.csrftoken;
+          } catch (_) {}
+        };
+
+        const shopeeProbeWithCsrf = async (pathFn, method = 'GET', bodyObj = null, extraHdrs = {}, allowWarmRetry = true) => {
+          let r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, pathFn(), method, bodyObj, extraHdrs, { fallbackCsrf: csrfToken });
+          if (r?.cookies?.spc) spcCds = r.cookies.spc;
+          if (r?.cookies?.csrf) csrfToken = r.cookies.csrf;
+          const isCsrfErr = r && (r.status === 403 || /csrf/i.test(String(r.snippet || r.json?.message || '')));
+          if (allowWarmRetry && isCsrfErr) {
+            await ensureShopeeCsrf(true);
+            r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, pathFn(), method, bodyObj, extraHdrs, {
+              fallbackCsrf: csrfToken,
+              pagePath: '/portal/product/list/live/all',
+              timeoutMs: 20000
+            });
+            if (r?.cookies?.spc) spcCds = r.cookies.spc;
+            if (r?.cookies?.csrf) csrfToken = r.cookies.csrf;
+          }
+          return r;
+        };
+
+        const qs = () => `SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
 
         await runProbeItem(sItems.login, async () => {
-          const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v2/login/?SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`, 'GET');
-          if (r?.cookies?.spc) spcCds = r.cookies.spc;
+          const r = await shopeeProbeWithCsrf(() => `/api/v2/login/?${qs()}`, 'GET', null, {}, false);
           const j = r?.json;
           shopId = String(j?.shopid || j?.shop_id || j?.id || '');
           if (r?.ok && shopId) {
@@ -62785,23 +62903,29 @@ ${esc(transTxt)}</div>`
           return { status: 'FAIL', http: r?.status || 0, ms: r?.ms || 0, detail: `Sesi Shopee belum login / expired (${j?.message || r?.snippet?.slice(0, 100) || 'no shopid'})` };
         });
 
-        const qs = () => `SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
-
         if (!shopeeOk) {
           Object.entries(sItems).forEach(([k, it]) => {
             if (k !== 'login') { it.status = 'SKIP'; it.detail = `Dilewati karena ${getStoreDisplayCode(shCode)} belum login Shopee.`; }
           });
           renderResults();
         } else {
+          // Warmup cookie csrftoken & SPC_CDS sekali jika belum lengkap di cookie jar (anti 403 csrf validation fail)
+          if (!csrfToken) {
+            if (stLine) stLine.innerText = `Warmup token CSRF Shopee (${getStoreDisplayCode(shCode)})...`;
+            await ensureShopeeCsrf(true);
+            if (stLine) stLine.innerText = `Menguji 22 API Shopee pada lapak ${getStoreDisplayCode(shCode)}...`;
+          }
+
           await runProbeItem(sItems.shopInfo, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/selleraccount/shop_info/?${qs()}`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/selleraccount/shop_info/?${qs()}`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `Toko: ${j?.data?.name || j?.name || 'OK'}`));
           });
 
           await runProbeItem(sItems.wh, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/product/get_shop_warehouse/?${qs()}`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/product/get_shop_warehouse/?${qs()}`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
               const wl = j?.data?.warehouse_list || j?.data?.list || [];
+              if (wl[0]) firstWhId = String(wl[0].warehouse_id || wl[0].location_id || wl[0].id || 'IDZ');
               const hol = wl.filter((w) => w.in_holiday_mode || w.is_holiday_mode || w.status === 2).length;
               return `${wl.length} gudang ditemukan (${hol} Libur)`;
             }));
@@ -62809,7 +62933,7 @@ ${esc(transTxt)}</div>`
 
           let wcToken = '';
           await runProbeItem(sItems.wcLogin, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/webchat/api/coreapi/v1.2/login?${qs()}`, 'POST', {});
+            const r = await shopeeProbeWithCsrf(() => `/webchat/api/coreapi/v1.2/login?${qs()}`, 'POST', {});
             wcToken = r?.json?.token || r?.json?.data?.token || '';
             if (r?.ok && wcToken) return { status: 'OK', http: r.status, ms: r.ms, detail: `Webchat token diterima (${wcToken.slice(0, 14)}...)` };
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r));
@@ -62817,45 +62941,72 @@ ${esc(transTxt)}</div>`
 
           await runProbeItem(sItems.wcList, async () => {
             const hdrs = wcToken ? { Authorization: `Bearer ${wcToken}` } : {};
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/webchat/api/v1.2/conversations?direction=latest&type=all&limit=5&${qs()}`, 'GET', null, hdrs);
+            const r = await shopeeProbeWithCsrf(() => `/webchat/api/v1.2/conversations?direction=latest&type=all&limit=5&${qs()}`, 'GET', null, hdrs, false);
             if (r?.ok && Array.isArray(r.json)) return { status: 'OK', http: r.status, ms: r.ms, detail: `${r.json.length} percakapan terbaru terbaca` };
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.conversations || j?.conversations || []).length} chat terbaca`));
           });
 
           await runProbeItem(sItems.voucher, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/marketing/v3/voucher/list/?${qs()}&offset=0&limit=5&promotion_type=0`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/marketing/v3/voucher/list/?${qs()}&offset=0&limit=5&promotion_type=0`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.voucher_list || j?.data?.list || []).length} voucher aktif`));
           });
 
+          // FIX #1: Shopee Order menggunakan POST + payload produksi (bukan GET)
           await runProbeItem(sItems.ordList, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/order/search_order_list_index?${qs()}&page_size=5&page_number=1&source=to_process`, 'GET');
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.index_list || j?.data?.list || []).length} index pesanan terbaca`));
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/order/search_order_list_index?${qs()}`, 'POST', {
+              order_list_tab: 100,
+              entity_type: 1,
+              filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
+              pagination: { from_page_number: 1, page_number: 1, page_size: 5 },
+              sort: { sort_type: 3, ascending: false }
+            }, { 'x-shop-region': 'ID' });
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.index_list || j?.data?.order_list || j?.data?.list || []).length} index pesanan terbaca`));
           });
 
+          // FIX #2: Shopee COS Filter Meta menggunakan POST + payload produksi (bukan GET)
           await runProbeItem(sItems.cosMeta, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/order/get_mass_shipment_filter_meta?${qs()}`, 'GET');
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `Filter COS OK (${(j?.data?.warehouse_list || j?.data?.channel_list || []).length} item meta)`));
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/order/get_mass_shipment_filter_meta?${qs()}`, 'POST', {
+              last_selected_filter: 0,
+              tab: 300,
+              product_location_id: firstWhId || 'IDZ',
+              all_shipping_methods: DEFAULT_COS_SHIPPING_METHODS,
+              current_time: nowSec,
+              shipping_method: 0,
+              pre_order: 2,
+              entity_type: 0,
+              need_merged_list: true,
+              shipping_urgency: 1,
+              process_status: 1
+            });
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
+              const smCnt = Object.keys(j?.data?.shipping_method || {}).length;
+              return `Filter COS OK (${smCnt} metode kurir pada gudang ${firstWhId || 'IDZ'})`;
+            }));
           });
 
           await runProbeItem(sItems.cosIdx, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/order/search_mass_shipment_index?${qs()}`, 'POST', { mass_shipment_tab: 301, filter: {}, pagination: { from_page_number: 1, page_number: 1, page_size: 5 }, sort: { sort_type: 2, ascending: true }, entity_type: 0 });
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/order/search_mass_shipment_index?${qs()}`, 'POST', {
+              mass_shipment_tab: 301, filter: {}, pagination: { from_page_number: 1, page_number: 1, page_size: 5 }, sort: { sort_type: 2, ascending: true }, entity_type: 0
+            });
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.index_list || j?.data?.list || []).length} index pengiriman massal`));
           });
 
+          // FIX #3: Shopee Retur menggunakan jalur produksi aktif (POST search_order_list_index tab=500; v4 exceptional_case_list sudah dicabut Shopee)
           await runProbeItem(sItems.retList, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v4/seller/return/return_list/get_exceptional_case_list?${qs()}`, 'POST', {
-              language: 'id', is_reverse_sorting_order: true, page_number: 1, page_size: 5, keyword: null,
-              pending_action: null, request_solution: null, forward_logistics_statuses: [], reverse_logistics_statuses: [],
-              return_reasons: [], create_time_range: { lower_value: null, upper_value: null }, compensation_amount_option: null,
-              seller_request_statuses: [], validation_type_option: null, request_adjusted: null, refund_amount_range: { lower_value: null, upper_value: null },
-              flow_tab: 1, case_tab: 0, sorting_field: 1, key_action_due_time_range: { lower_value: null, upper_value: null }, platform_type: 'sc'
-            });
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.exceptional_case_list || []).length} kasus retur terbaca`));
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/order/search_order_list_index?${qs()}`, 'POST', {
+              order_list_tab: 500,
+              entity_type: 1,
+              filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
+              pagination: { from_page_number: 1, page_number: 1, page_size: 5 },
+              sort: { sort_type: 3, ascending: false }
+            }, { 'x-shop-region': 'ID' });
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.index_list || j?.data?.order_list || j?.data?.list || []).length} kasus retur/batal terbaca (jalur tab 500)`));
           });
 
+          // FIX #4: MPSKU Product Search dengan CSRF Warmup + auto-retry
           let samplePid = '';
           await runProbeItem(sItems.prodSearch, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/opt/mpsku/list/v2/search_product_list?${qs()}&page_size=5&list_type=live_all&cursor=`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/opt/mpsku/list/v2/search_product_list?${qs()}&page_size=5&list_type=live_all&cursor=`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
               const arr = j?.data?.products || j?.data?.list || [];
               if (arr[0]) samplePid = String(arr[0].id || arr[0].product_id || '');
@@ -62865,7 +63016,7 @@ ${esc(transTxt)}</div>`
 
           await runProbeItem(sItems.prodInfo, async () => {
             if (!samplePid) return { status: 'SKIP', http: 0, ms: 0, detail: 'Tidak ada sample PID dari search_product_list.' };
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/product/get_product_info?${qs()}&product_id=${encodeURIComponent(samplePid)}&is_draft=false`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/product/get_product_info?${qs()}&product_id=${encodeURIComponent(samplePid)}&is_draft=false`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
               const pi = j?.data?.product_info || j?.data || {};
               const mCnt = Array.isArray(pi.model_list) ? pi.model_list.length : 0;
@@ -62875,68 +63026,152 @@ ${esc(transTxt)}</div>`
 
           await runProbeItem(sItems.prodStock, async () => {
             if (!samplePid) return { status: 'SKIP', http: 0, ms: 0, detail: 'Tidak ada sample PID.' };
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/product/get_product_stock/?${qs()}&item_id_list=${encodeURIComponent(samplePid)}`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/product/get_product_stock/?${qs()}&item_id_list=${encodeURIComponent(samplePid)}`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `Stok PID ${samplePid} terbaca (${(j?.data?.list || j?.data?.product_list || []).length} item)`));
           });
 
+          // FIX #5: Boost Info pakai parameter product_id_list + CSRF
           await runProbeItem(sItems.boostInfo, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/opt/mpsku/list/get_boost_info?${qs()}`, 'GET');
+            const pParam = samplePid ? `&product_id_list=${encodeURIComponent(samplePid)}` : '';
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/opt/mpsku/list/get_boost_info?${qs()}${pParam}`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
-              const used = (j?.data?.boosted_list || j?.data?.item_list || []).length;
-              return `Info boost OK (${used} slot terpakai)`;
+              const infos = j?.data?.boost_infos || {};
+              const cnt = Object.keys(infos).length || (j?.data?.boosted_list || j?.data?.item_list || []).length;
+              return `Info boost OK (${cnt} item dicek)`;
             }));
           });
 
+          // FIX #6: Smart Diagnosis pakai parameter product_ids + CSRF
           await runProbeItem(sItems.smartDiag, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/v3/opt/mpsku/list/v2/get_smart_diagnosis_info?${qs()}&page_size=5&page_number=1`, 'GET');
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, () => 'Smart Diagnosis API aktif'));
+            if (!samplePid) return { status: 'SKIP', http: 0, ms: 0, detail: 'Tidak ada sample PID.' };
+            const r = await shopeeProbeWithCsrf(() => `/api/v3/opt/mpsku/list/v2/get_smart_diagnosis_info?${qs()}&product_ids=${encodeURIComponent(samplePid)}`, 'GET');
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `Smart Diagnosis OK (${(j?.data?.list || []).length} item)`));
           });
 
+          // FIX #7: Shopee Iklan pakai endpoint utama produksi get_time_graph + timestamp batas hari WIB
           await runProbeItem(sItems.adsHome, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/pas/v1/homepage/query/?${qs()}`, 'POST', {
-              start_time: start7dSec, end_time: nowSec, filter_list: [{ campaign_type: 'all', state: 'all', search_term: '', is_valid_rebate_only: false }], offset: 0, limit: 5
+            let r = await shopeeProbeWithCsrf(() => `/api/pas/v1/report/get_time_graph/?${qs()}`, 'POST', {
+              agg_interval: 4,
+              campaign_type: 'all',
+              start_time: start7dWibSec,
+              end_time: endTodayWibSec,
+              need_roi_target_setting: false,
+              filter_params: { campaign_type: 'all' }
             });
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.entry_list || []).length} kampanye iklan terbaca`));
+            const ev1 = evaluateShopeeJson(r, (j) => {
+              const imp = Number(j?.data?.report_aggregate?.impression || 0).toLocaleString('id-ID');
+              const cost = Math.round(Number(j?.data?.report_aggregate?.cost || 0) / 100000).toLocaleString('id-ID');
+              return `PAS Time Graph 7h WIB OK (Impresi=${imp}, Biaya=Rp${cost})`;
+            });
+            if (ev1.status === 'OK') return Object.assign({ http: r.status, ms: r.ms }, ev1);
+            // Fallback ke homepage/query dengan batas hari WIB
+            sItems.adsHome.endpoint = '/api/pas/v1/homepage/query/';
+            const r2 = await shopeeProbeWithCsrf(() => `/api/pas/v1/homepage/query/?${qs()}`, 'POST', {
+              start_time: start7dWibSec,
+              end_time: endTodayWibSec,
+              filter_list: [{ campaign_type: 'all', state: 'all', search_term: '', is_valid_rebate_only: false }],
+              offset: 0,
+              limit: 5
+            });
+            return Object.assign({ http: r2.status, ms: r2.ms }, evaluateShopeeJson(r2, (j) => `${(j?.data?.entry_list || []).length} kampanye iklan terbaca (7h WIB)`));
           });
 
           await runProbeItem(sItems.adsWallet, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/pas/v1/wallet/get/?${qs()}`, 'POST', {});
+            const r = await shopeeProbeWithCsrf(() => `/api/pas/v1/wallet/get/?${qs()}`, 'POST', { info_type_list: ['ads_credit'] });
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
-              const bal = Number(j?.data?.total_balance ?? j?.data?.paid_credit ?? 0) / 100000;
+              const bal = Number(j?.data?.ads_credit?.total ?? j?.data?.total_balance ?? j?.data?.paid_credit ?? 0) / 100000;
               return `Saldo Iklan terbaca (Rp${Math.round(bal).toLocaleString('id-ID')})`;
             }));
           });
 
+          // FIX #8: Shopee Tagihan FIFO pakai timestamp batas hari WIB (00:00:00+07:00 s/d 23:59:59+07:00)
           await runProbeItem(sItems.adsBill, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/pas/v1/transaction_history/get/?${qs()}`, 'POST', {
-              start_time: start7dSec, end_time: nowSec, transaction_type_list: [], limit: 5, offset: 0, new_transaction_log_flag: true
+            const r = await shopeeProbeWithCsrf(() => `/api/pas/v1/transaction_history/get/?${qs()}`, 'POST', {
+              start_time: start7dWibSec,
+              end_time: endTodayWibSec,
+              transaction_type_list: [],
+              limit: 5,
+              offset: 0,
+              new_transaction_log_flag: true
             });
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.translog_list || j?.data?.entry_list || j?.data?.list || []).length} riwayat transaksi iklan`));
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `${(j?.data?.translog_list || j?.data?.entry_list || j?.data?.list || []).length} riwayat transaksi iklan (${start7dWibIso} s/d ${todayWibIso})`));
           });
 
+          // FIX #9: Shopee Performa — cek endpoint hasil auto-discover tersimpan + seluruh kandidat mydata & sellergrowth produksi
           await runProbeItem(sItems.perfMetrics, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/mydata/v2/dashboard/key-metrics/?${qs()}&period=past7days&start_time=${start7dSec}&end_time=${nowSec}`, 'GET');
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, () => 'Key Metrics Performa OK'));
+            let savedEp = '';
+            try {
+              const saved = JSON.parse(localStorage.getItem('CODESHOP_PERF_SHOPEE_ENDPOINTS_V1') || '{}');
+              savedEp = saved?.keyMetrics || '';
+            } catch (_) {}
+            const cands = Array.from(new Set([
+              savedEp,
+              '/api/mydata/v2/dashboard/key-metrics/',
+              '/api/mydata/v1/dashboard/key-metrics/',
+              '/api/mydata/v2/sales/overview/',
+              '/api/mydata/v1/sales/overview/',
+              '/api/mydata/v2/dashboard/overview/'
+            ].filter(Boolean)));
+            let lastR = null;
+            for (const p of cands) {
+              const sep = p.includes('?') ? '&' : '?';
+              const r = await shopeeProbeWithCsrf(() => `${p}${sep}${qs()}&period=past7days&start_time=${start7dWibSec}&end_time=${endTodayWibSec}`, 'GET', null, {}, false);
+              lastR = r;
+              if (r?.ok && r.json && (r.json.code === 0 || r.json.code === undefined) && (r.json.result || r.json.data)) {
+                sItems.perfMetrics.endpoint = p;
+                return { status: 'OK', http: r.status, ms: r.ms, detail: `Key Metrics Performa OK via ${p}` };
+              }
+            }
+            // Fallback ke Seller Growth Shop Performance Index (endpoint performa toko resmi yang selalu aktif)
+            const rSg = await shopeeProbeWithCsrf(() => `/api/sellergrowth/v1/shop_performance/index/?${qs()}`, 'GET', null, {}, false);
+            if (rSg?.ok && rSg.json && (!rSg.json.code || rSg.json.code === 0)) {
+              sItems.perfMetrics.endpoint = '/api/sellergrowth/v1/shop_performance/index/';
+              return { status: 'OK', http: rSg.status, ms: rSg.ms, detail: 'Seller Growth Performance Index OK (mydata memakai auto-discover saat menu Performa dibuka)' };
+            }
+            return Object.assign({ http: lastR?.status || 0, ms: lastR?.ms || 0 }, evaluateShopeeJson(lastR));
           });
 
           await runProbeItem(sItems.healthOv, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/accounthealth/v1/sc/shops/overview?${qs()}`, 'GET');
+            const r = await shopeeProbeWithCsrf(() => `/api/accounthealth/v1/sc/shops/overview?${qs()}`, 'GET');
             return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, () => 'Account Health Overview OK'));
           });
 
+          // FIX #10: Shopee Pelanggaran — ambil start_dt & end_dt kuartal aktif dulu dari /penalty/seasons
           await runProbeItem(sItems.penaltyPts, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/accounthealth/v1/sc/shops/penalty/points?${qs()}`, 'GET');
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => `Poin penalti: ${j?.data?.total_points ?? j?.data?.points ?? 0}`));
+            let startDt = '';
+            let endDt = '';
+            const rS = await shopeeProbeWithCsrf(() => `/api/accounthealth/v1/sc/penalty/seasons?${qs()}`, 'GET', null, {}, false);
+            const curS = rS?.json?.data?.penalty_season_list?.[0];
+            if (curS?.start_dt && curS?.end_dt) {
+              startDt = String(curS.start_dt);
+              endDt = String(curS.end_dt);
+            } else {
+              const defQ = getDefaultQuarterCompactRange();
+              startDt = defQ.start_dt;
+              endDt = defQ.end_dt;
+            }
+            const r = await shopeeProbeWithCsrf(() => `/api/accounthealth/v1/sc/shops/penalty/points?${qs()}&start_dt=${encodeURIComponent(startDt)}&end_dt=${encodeURIComponent(endDt)}&page_num=1&page_size=20`, 'GET');
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
+              const list = j?.data?.shop_point_list || [];
+              const pts = j?.data?.total_points ?? j?.data?.points ?? list.reduce((a, x) => a + Number(x?.points || 0), 0);
+              return `Poin penalti periode ${startDt}–${endDt}: ${pts} poin (${list.length} catatan)`;
+            }));
           });
 
+          // FIX #11: Shopee Broadcast — sertakan header fe-v: V1.2024.03.v1 + CSRF warmup
           await runProbeItem(sItems.crmRights, async () => {
-            const r = await sameOriginProbe(shCode, SHOPEE_ORIGIN, `/api/crm/v2/query_promotion_rights?${qs()}`, 'POST', {});
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, () => 'Kuota CRM Broadcast terbaca'));
+            const r = await shopeeProbeWithCsrf(() => `/api/crm/v2/query_promotion_rights?${qs()}`, 'POST', {}, { 'fe-v': 'V1.2024.03.v1' });
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateShopeeJson(r, (j) => {
+              const b = j?.body || j?.data || {};
+              const hasRight = b.has_right ?? b.can_broadcast ?? b.eligible;
+              return `Kuota CRM Broadcast terbaca${hasRight !== undefined ? ` (eligible=${hasRight})` : ''}`;
+            }));
           });
         }
       }
 
       // ==================== PHASE 2: TOKOPEDIA / TIKTOK SHOP PROBES ====================
+      // FIX #12: Auto-fallback ke toko Tokped/TT lain yang memiliki sesi login aktif jika sampel awal belum login
       if (!ttCode) {
         Object.values(tItems).forEach((it) => { it.status = 'SKIP'; it.detail = 'Tidak ada toko Tokopedia/TikTok yang dipilih.'; });
       } else {
@@ -62947,18 +63182,52 @@ ${esc(transTxt)}</div>`
         let ttsFp = sharedTts.fp || '';
         let ttsOk = false;
 
-        await runProbeItem(tItems.common, async () => {
-          const r = await sameOriginProbe(ttCode, ttsOrigin, `/api/v3/seller/common/get?locale=id-ID&aid=4068${ttsSid ? `&oec_seller_id=${encodeURIComponent(ttsSid)}` : ''}`, 'GET', null, { 'X-Tt-Oec-Region': 'ID' });
-          if (r?.cookies?.sid) ttsSid = r.cookies.sid;
-          if (r?.cookies?.fp) ttsFp = r.cookies.fp;
+        const tryTtsCommon = async (candCode) => {
+          const sh = LiteModeEngine?.getSharedSession?.(candCode) || {};
+          const orig = sh.baseUrl || 'https://seller-id.tokopedia.com';
+          let sid = sh.sellerId || '';
+          let fp = sh.fp || '';
+          const r = await sameOriginProbe(candCode, orig, `/api/v3/seller/common/get?locale=id-ID&aid=4068${sid ? `&oec_seller_id=${encodeURIComponent(sid)}` : ''}`, 'GET', null, { 'X-Tt-Oec-Region': 'ID' });
+          if (r?.cookies?.sid) sid = r.cookies.sid;
+          if (r?.cookies?.fp) fp = r.cookies.fp;
           const j = r?.json;
-          const sid = String(j?.data?.seller?.seller_id || j?.data?.oec_seller_id || j?.data?.shop?.shop_id || ttsSid || '');
-          if (r?.ok && j && (!j.code || j.code === 0) && sid) {
-            ttsSid = sid;
-            ttsOk = true;
-            return { status: 'OK', http: r.status, ms: r.ms, detail: `Login aktif: ${j?.data?.shop?.shop_name || j?.data?.seller?.seller_name || ''} (seller_id=${sid})` };
+          const finalSid = String(j?.data?.seller?.seller_id || j?.data?.oec_seller_id || j?.data?.shop?.shop_id || sid || '');
+          const ok = Boolean(r?.ok && j && (!j.code || j.code === 0) && finalSid);
+          return { ok, r, j, orig, sid: finalSid, fp };
+        };
+
+        await runProbeItem(tItems.common, async () => {
+          let attempt = await tryTtsCommon(ttCode);
+          let switchedFrom = '';
+          if (!attempt.ok) {
+            // Cari otomatis cabang Tokped/TT lain yang memiliki cookie sesi aktif
+            const ttMeta = await findStoresWithSessionCookies('TIKTOK');
+            const alts = ttMeta.filter((x) => x.code !== ttCode && (x.sharedOk || x.hasCk));
+            for (const alt of alts) {
+              if (stopReq) break;
+              if (stLine) stLine.innerText = `${getStoreDisplayCode(ttCode)} belum login Tokped/TT — mencoba cabang ${getStoreDisplayCode(alt.code)}...`;
+              const altTry = await tryTtsCommon(alt.code);
+              if (altTry.ok) {
+                switchedFrom = getStoreDisplayCode(ttCode);
+                ttCode = alt.code;
+                lastRunMeta.ttsStore = getStoreDisplayCode(ttCode);
+                const tSel = document.getElementById('latTtsStoreSel');
+                if (tSel) tSel.value = ttCode;
+                attempt = altTry;
+                break;
+              }
+            }
           }
-          return { status: 'FAIL', http: r?.status || 0, ms: r?.ms || 0, detail: `Sesi Tokped/TT belum login / expired (${j?.message || r?.snippet?.slice(0, 100) || 'no seller_id'})` };
+          ttsOrigin = attempt.orig;
+          ttsSid = attempt.sid;
+          ttsFp = attempt.fp;
+          if (attempt.ok) {
+            ttsOk = true;
+            const shopNm = attempt.j?.data?.shop?.shop_name || attempt.j?.data?.seller?.seller_name || '';
+            const swNote = switchedFrom ? ` [auto-alih dari ${switchedFrom} → ${getStoreDisplayCode(ttCode)}]` : '';
+            return { status: 'OK', http: attempt.r.status, ms: attempt.r.ms, detail: `Login aktif: ${shopNm} (seller_id=${ttsSid})${swNote}` };
+          }
+          return { status: 'WARN', http: attempt.r?.status || 0, ms: attempt.r?.ms || 0, detail: `Belum ada sesi Tokped/TT login aktif (${attempt.j?.message || attempt.r?.snippet?.slice(0, 90) || 'perlu login dulu'})` };
         });
 
         const tq = () => `locale=id-ID&language=id&aid=4068&oec_region=ID${ttsSid ? `&oec_seller_id=${encodeURIComponent(ttsSid)}&seller_id=${encodeURIComponent(ttsSid)}` : ''}${ttsFp ? `&fp=${encodeURIComponent(ttsFp)}` : ''}`;
@@ -62966,10 +63235,12 @@ ${esc(transTxt)}</div>`
 
         if (!ttsOk) {
           Object.entries(tItems).forEach(([k, it]) => {
-            if (k !== 'common') { it.status = 'SKIP'; it.detail = `Dilewati karena ${getStoreDisplayCode(ttCode)} belum login Tokped/TT.`; }
+            if (k !== 'common') { it.status = 'SKIP'; it.detail = `Dilewati karena belum ada toko Tokped/TT yang login aktif.`; }
           });
           renderResults();
         } else {
+          if (stLine) stLine.innerText = `Menguji 8 API Tokopedia/TikTok pada lapak ${getStoreDisplayCode(ttCode)}...`;
+
           await runProbeItem(tItems.imInfo, async () => {
             const r = await sameOriginProbe(ttCode, ttsOrigin, `/api/v1/shop_im/shop/user/get_shop_and_customer_service_info?PIGEON_BIZ_TYPE=1&im_req_timestamp=${Date.now()}&device_platform=pc&im_version_code=5971&${tq()}`, 'GET', null, tHdr);
             return Object.assign({ http: r.status, ms: r.ms }, evaluateTtsJson(r, (j) => `IM Chat aktif (${j?.data?.shop_name || 'OK'})`));
@@ -62983,8 +63254,8 @@ ${esc(transTxt)}</div>`
           });
 
           await runProbeItem(tItems.revList, async () => {
-            const r = await sameOriginProbe(ttCode, ttsOrigin, `/api/fulfillment/reverse/list?${tq()}`, 'POST', { page_num: 1, page_size: 5 }, tHdr);
-            return Object.assign({ http: r.status, ms: r.ms }, evaluateTtsJson(r, (j) => `${(j?.data?.reverse_main_orders || j?.data?.list || []).length} data retur terbaca`));
+            const r = await sameOriginProbe(ttCode, ttsOrigin, `/api/fulfillment/reverse/list?${tq()}`, 'POST', { offset: 0, size: 5, sort_type: 1 }, tHdr);
+            return Object.assign({ http: r.status, ms: r.ms }, evaluateTtsJson(r, (j) => `${(j?.data?.reverse_orders || j?.data?.reverse_main_orders || j?.data?.list || []).length} data retur terbaca`));
           });
 
           let ttsPid = '';
@@ -63027,7 +63298,7 @@ ${esc(transTxt)}</div>`
           });
 
           await runProbeItem(tItems.crmHdr, async () => {
-            const r = await sameOriginProbe(ttCode, ttsOrigin, `/api/v1/crm/main_page/get_header?${tq()}`, 'GET', null, tHdr);
+            const r = await sameOriginProbe(ttCode, ttsOrigin, `/api/v1/crm/main_page/get_header?platform_type=1&${tq()}`, 'GET', null, tHdr);
             return Object.assign({ http: r.status, ms: r.ms }, evaluateTtsJson(r, () => 'Header CRM Broadcast TTS OK'));
           });
         }
@@ -63105,7 +63376,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.52) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.53) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -63126,14 +63397,14 @@ ${esc(transTxt)}</div>`
       showToast('📋 Laporan API Self-Test berhasil disalin ke clipboard!');
     }
 
-    function open() {
-      populateStoreSelectors();
+    async function open() {
       document.getElementById('liteApiTestModalBackdrop')?.classList.add('show');
       renderResults();
+      await populateStoreSelectors();
     }
 
-    function openAndRun() {
-      open();
+    async function openAndRun() {
+      await open();
       runAll();
     }
 
