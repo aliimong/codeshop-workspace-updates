@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.57</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.58</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -6392,6 +6392,11 @@
     --bc-soft: #FFF5F2;
     --bc-border: #FFD6C9;
     --bc-txt: #9A3412;
+    --pu-pri: var(--bc-pri);
+    --pu-pri-dark: var(--bc-pri-dark);
+    --pu-soft: var(--bc-soft);
+    --pu-border-soft: var(--bc-border);
+    --pu-accent-txt: var(--bc-txt);
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -7016,7 +7021,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.57</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.58</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -7922,7 +7927,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.57</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.58</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7933,7 +7938,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.57 → Terbaru: v3.1.57</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.58 → Terbaru: v3.1.58</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -8111,7 +8116,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.57</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.58</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -8181,7 +8186,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.57</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.58</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -8588,7 +8593,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.57</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.58</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -9714,7 +9719,7 @@
       <div id="bcStoreDdMount" class="mkt-dd-mount"></div>
       <div class="pu-sb-actions" style="margin-left:auto; display:flex; align-items:center; gap:5px;">
         <button type="button" class="pu-mini-btn" onclick="LiteBroadcastDashboard.probeAllStores(true, false)">↻ Cek Login</button>
-        <button type="button" id="bcScanBtn" class="pu-mini-btn pri" onclick="LiteBroadcastDashboard.scanAllSelected(true)">↻ Scan Kuota &amp; Audiens</button>
+        <button type="button" id="bcScanBtn" class="pu-mini-btn pri" onclick="LiteBroadcastDashboard.scanAllSelected(true)">1. Scan Kuota &amp; Audiens</button>
         <button type="button" class="pu-mini-btn" onclick="LiteBroadcastDashboard.exportResultsCsv()" title="Unduh rekap scan & hasil broadcast ke CSV">CSV</button>
         <button type="button" class="pu-mini-btn xlsx" onclick="LiteBroadcastDashboard.exportResultsXlsx()" title="Unduh rekap scan & hasil broadcast ke Excel (.xlsx)">Export XLSX</button>
       </div>
@@ -9844,8 +9849,8 @@
 
         <div class="bc-comp-footer">
           <div style="display:flex; gap:6px;">
-            <button type="button" id="bcDryRunBtn" class="pu-mini-btn" style="flex:1; height:32px; font-weight:800;" onclick="LiteBroadcastDashboard.runBatchBroadcast(true)" title="Uji validasi API & estimasi audiens di semua toko terpilih tanpa mengirim pesan">Uji Validasi (Dry-Run)</button>
-            <button type="button" id="bcSendAllBtn" class="pu-mini-btn pri" style="flex:1.25; height:32px; font-weight:800;" onclick="LiteBroadcastDashboard.runBatchBroadcast(false)" title="Kirim / Jadwalkan Broadcast ke seluruh lapak terpilih">Kirim Broadcast Massal</button>
+            <button type="button" id="bcDryRunBtn" class="pu-mini-btn" style="flex:1; height:32px; font-weight:800;" onclick="LiteBroadcastDashboard.runBatchBroadcast(true)" title="Uji validasi API & estimasi audiens di semua toko terpilih tanpa mengirim pesan">2. Uji Dry-Run</button>
+            <button type="button" id="bcSendAllBtn" class="pu-mini-btn pri" style="flex:1.3; height:32px; font-weight:800;" onclick="LiteBroadcastDashboard.runBatchBroadcast(false)" title="Kirim / Jadwalkan Broadcast ke seluruh lapak terpilih">3. Kirim Broadcast Massal</button>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
             <div class="bc-prog-bar" style="flex:1;"><div id="bcProgressFill" class="bc-prog-fill"></div></div>
@@ -25753,7 +25758,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.57'
+        version: '3.1.58'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -26827,7 +26832,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.57', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.58', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -28536,7 +28541,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.57)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.58)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -39999,7 +40004,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.57 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.58 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -48960,7 +48965,7 @@ ${esc(transTxt)}</div>`
       const sessions = build5DailySessionSchedule();
       for (const s of sessions) {
         const key = `${isoDate}_S${s.sessionNum}`;
-        if (!state.triggeredSessionKeys.includes(key) && (!s.nextDay ? s.minOfDay >= nowMin : false)) {
+        if (!state.triggeredSessionKeys.includes(key) && (!s.nextDay ? (s.minOfDay + 24 >= nowMin) : false)) {
           return `Sesi ${s.sessionNum} • ${s.timeStr} WIB`;
         }
       }
@@ -49124,7 +49129,16 @@ ${esc(transTxt)}</div>`
               poolMap.set(id, { prod, catLabel: catLbl, priority: prioCounter++ });
             };
 
-            // 0. PRIORITAS UTAMA (v3.1.57): Pakai Line-up Sesi ini yang sudah disiapkan & dicek user!
+            // 0. PRIORITAS UTAMA (v3.1.58): Auto-rollover Line-up tiap ganti hari agar jalan nonstop 24/7 setiap hari!
+            if (state.preparedLineup?.dateIso !== dateIso) {
+              if ((state.storeProducts.get(code)?.length || 0) > 0 || Object.keys(state.storeCategoryProducts.get(code) || {}).length > 0) {
+                build5SessionLineupForStore(code);
+              } else if (state.autoStrategy !== 'PIN_ONLY') {
+                await fetchStoreProductsAndPerf(code, { maxPages: 2 }).catch(() => null);
+                await fetchStoreCategoryPoolLight(code).catch(() => null);
+                build5SessionLineupForStore(code);
+              }
+            }
             const preparedSessItems = (state.preparedLineup?.dateIso === dateIso && state.preparedLineup?.byStore?.[code]?.[sIdx + 1])
               ? state.preparedLineup.byStore[code][sIdx + 1]
               : [];
@@ -49313,6 +49327,11 @@ ${esc(transTxt)}</div>`
       const sessions = build5DailySessionSchedule();
       const targets = getTargetStores();
       const activeStores = state.focusedStore !== 'ALL' ? [state.focusedStore] : targets;
+      if (state.preparedLineup?.dateIso !== isoDate && state.storeProducts.size > 0) {
+        targets.forEach((c) => {
+          if ((state.storeProducts.get(c)?.length || 0) > 0) build5SessionLineupForStore(c);
+        });
+      }
       const byStore = (state.preparedLineup?.dateIso === isoDate && state.preparedLineup?.byStore) ? state.preparedLineup.byStore : {};
       let foundNext = false;
 
@@ -62042,9 +62061,38 @@ ${esc(transTxt)}</div>`
     }
 
     // === SAME-ORIGIN RUNNERS ===
-    async function runShopeeTask(code, jsBody, timeoutMs = 20000) {
+    async function runShopeeTask(code, jsBody, timeoutMs = 24000, _didWarmup = false) {
       const part = getStorePartition(code);
-      return await LiteModeEngine.runEphemeralSameOriginTask(part, SHOPEE_ORIGIN + '/robots.txt', jsBody, timeoutMs, { priority: true });
+      const jarCk = await LiteModeEngine.liteGetCookies(part, SHOPEE_ORIGIN).catch(() => ({}));
+      const shared = LiteModeEngine?.getSharedSession?.(code) || {};
+      const fallbackSpc = JSON.stringify(jarCk.SPC_CDS || shared.spcCds || '');
+      const fallbackCsrf = JSON.stringify(jarCk.csrftoken || shared.csrf || '');
+      const targetUrl = _didWarmup
+        ? `${SHOPEE_ORIGIN}/portal/marketing/broadcast/list`
+        : `${SHOPEE_ORIGIN}/robots.txt`;
+
+      const wrappedBody = `(async () => {
+        window.__bcFallbackSpc = ${fallbackSpc};
+        window.__bcFallbackCsrf = ${fallbackCsrf};
+        if (${_didWarmup ? 'true' : 'false'}) {
+          for (let w = 0; w < 10; w++) {
+            if ((document.cookie || '').includes('csrftoken=')) break;
+            await new Promise((r) => setTimeout(r, 250));
+          }
+        }
+        return await (${jsBody});
+      })()`;
+
+      const res = await LiteModeEngine.runEphemeralSameOriginTask(part, targetUrl, wrappedBody, timeoutMs, { priority: true });
+      const errTxt = String(res?.reason || res?.msg || res?._error || '');
+      const isCsrfOr403 = !res || (!res.ok && !res.skipped && !res._loginRedirect && /403|401|csrf/i.test(errTxt));
+      if (isCsrfOr403 && !_didWarmup && typeof LiteModeEngine.silentWarmupStoreSession === 'function') {
+        const warm = await LiteModeEngine.silentWarmupStoreSession(code, { force: true, priority: true });
+        if (warm && warm.ok) {
+          return await runShopeeTask(code, jsBody, Math.max(timeoutMs, 30000), true);
+        }
+      }
+      return res;
     }
 
     async function runTtsFastTask(code, jsBody, timeoutMs = 20000) {
@@ -62079,14 +62127,15 @@ ${esc(transTxt)}</div>`
       const res = await runShopeeTask(code, `(async () => {
         const cm = {};
         (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
-        const spc = cm.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const spc = cm.SPC_CDS || window.__bcFallbackSpc || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const csrf = cm.csrftoken || window.__bcFallbackCsrf || '';
         const qs = 'SPC_CDS=' + encodeURIComponent(spc) + '&SPC_CDS_VER=2';
         const hdrs = {
           Accept: 'application/json, text/plain, */*',
           'Content-Type': 'application/json;charset=utf-8',
           'fe-v': 'V1.2024.03.v1'
         };
-        if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+        if (csrf) hdrs['x-csrftoken'] = csrf;
         const postJ = (u, b) => fetch(u + '?' + qs, {
           method: 'POST', credentials: 'include', headers: hdrs, body: JSON.stringify(b || {})
         }).then(async (r) => ({ ok: r.ok, status: r.status, j: await r.json().catch(() => null) })).catch((e) => ({ ok: false, status: 0, err: String(e) }));
@@ -62197,14 +62246,15 @@ ${esc(transTxt)}</div>`
         const cfg = ${safeCfg};
         const cm = {};
         (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
-        const spc = cm.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const spc = cm.SPC_CDS || window.__bcFallbackSpc || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const csrf = cm.csrftoken || window.__bcFallbackCsrf || '';
         const qs = 'SPC_CDS=' + encodeURIComponent(spc) + '&SPC_CDS_VER=2';
         const hdrs = {
           Accept: 'application/json, text/plain, */*',
           'Content-Type': 'application/json;charset=utf-8',
           'fe-v': 'V1.2024.03.v1'
         };
-        if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+        if (csrf) hdrs['x-csrftoken'] = csrf;
         const postJ = (u, b) => fetch(u + '?' + qs, {
           method: 'POST', credentials: 'include', headers: hdrs, body: JSON.stringify(b || {})
         }).then(async (r) => ({ ok: r.ok, status: r.status, j: await r.json().catch(() => null) })).catch((e) => ({ ok: false, status: 0, err: String(e) }));
@@ -63051,7 +63101,7 @@ ${esc(transTxt)}</div>`
       document.getElementById('bcTimeSchedBtn')?.classList.toggle('active', c.timeMode === 'SCHEDULE');
       const sendBtn = document.getElementById('bcSendAllBtn');
       if (sendBtn && !bcState.busy) {
-        sendBtn.textContent = c.timeMode === 'SCHEDULE' ? '🗓️ Jadwalkan Broadcast Massal' : '🚀 Kirim Broadcast Sekarang';
+        sendBtn.textContent = c.timeMode === 'SCHEDULE' ? '3. Jadwalkan Broadcast Massal' : '3. Kirim Broadcast Sekarang';
       }
 
       const tCnt = document.getElementById('bcTitleCharCnt');
@@ -64870,7 +64920,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.57) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.58) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,

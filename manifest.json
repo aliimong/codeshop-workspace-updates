@@ -1,9 +1,9 @@
 {
-  "version": "3.1.57",
+  "version": "3.1.58",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "5644f88b1b32d094eb7c98dffede4ca0ff1bbeed06742010cdb4f9e3af2b48d6",
-  "notes": "v3.1.57 (Naikkan Produk Autopilot Line-up 1 Klik + Resizable Tinggi Semua Panel): 1) Auto-Prepare Line-up 5 Sesi Semua Toko: Saat klik 'Muat Performa & Slot', sistem langsung menarik performa + 5 kategori produk secara ringan lalu otomatis menyusun Line-up Sesi 1–5 (5 produk/sesi, anti-duplikat lintas sesi, 100% terisi 5/5) untuk seluruh toko terpilih dan menyimpannya; 2) Preview & Kontrol Line-up Super Simpel: Klik kartu Sesi 1–5 untuk langsung melihat daftar 5 produk per toko lengkap dengan gambar & SKU, tombol '↻' untuk ganti 1 produk cadangan secara instan, tombol 'Susun Ulang Line-up', dan 'Jalankan Sesi Ini' — dan saat Auto-Boost ON, jadwal otomatis langsung mengeksekusi Line-up yang sudah Anda lihat; 3) Tinggi Semua Panel Naikkan Produk Bisa Dikecilkan / Ditinggikan: Menambahkan handle tarik tepi bawah (drag up/down + auto-save + double-click reset + tombol '↕ Reset Panel') pada seluruh panel (KPI, Log, Antrean Pin, Panel Autopilot & Line-up, Panel Kronologi, Tabel Slot Per Toko, dan Tabel Performa Produk).",
-  "releasedAt": "16 Des 2026 20:55 WIB",
+  "sha256": "a330e33fd759bab15cd5be729ce4c44278dd0fb12f3fa6b5ed15b441ce999b25",
+  "notes": "v3.1.58 (Fix Broadcast CRM Tombol & Shopee 403 CSRF + Auto-Rollover Naikkan Produk Nonstop Harian): 1) Fix UI Broadcast CRM: Memetakan variabel tema --pu-* ke --bc-* di #lmBroadcastStage sehingga tombol utama '1. Scan Kuota & Audiens' dan '3. Kirim / Jadwalkan Broadcast Massal' tampil tegas berwarna (Oranye Shopee / Hijau Tokped / Teal TikTok) + label urutan langkah 1-2-3 yang jelas; 2) Fix Shopee Broadcast HTTP 403: Meneruskan SPC_CDS & csrftoken dari cookie jar serta menambahkan auto-warmup sesi (/portal/marketing/broadcast/list) + retry otomatis bila Shopee mengembalikan HTTP 403 CSRF; 3) Naikkan Produk Nonstop Setiap Hari: Line-up 5 Sesi otomatis diperbarui setiap pergantian hari (baik saat aplikasi menyala semalaman maupun setelah dibuka ulang) sehingga Auto-Boost berjalan terus 5 sesi/hari tanpa perlu klik harian.",
+  "releasedAt": "16 Des 2026 21:05 WIB",
   "installerUrl": ""
 }
