@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v3.1.54</title>
+<title>Codeshop Multi-Lapak Workspace v3.1.56</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -6643,6 +6643,76 @@
   tr.pu-row-var-locked input[type="checkbox"] { cursor: not-allowed; }
   .pu-wh-box.holiday { opacity: 0.62; background: #fef2f2; border-color: #fecaca; }
 
+  /* ===== v3.1.56: STOCK GUDANG ACCURATE BINER (0 / 10000) VS MANUAL (1 TOKO) ===== */
+  .pu-acc-mode-bar {
+    display: flex; flex-direction: column; gap: 6px;
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 8px; padding: 7px 9px;
+  }
+  .pu-acc-mode-bar.locked {
+    background: #fffbeb; border-color: #fde68a;
+  }
+  .pu-acc-mode-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .pu-acc-seg {
+    display: inline-flex; background: #e2e8f0; padding: 2px; border-radius: 7px; gap: 2px;
+  }
+  .pu-acc-seg-btn {
+    border: none; background: transparent; color: #475569; font-size: 11px; font-weight: 800;
+    padding: 3.5px 9px; border-radius: 5.5px; cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .pu-acc-seg-btn.active {
+    background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  }
+  .pu-acc-seg-btn.acc.active {
+    background: #2cbeaf; color: #ffffff;
+  }
+  .pu-acc-seg-btn:disabled {
+    opacity: 0.45; cursor: not-allowed;
+  }
+  .pu-acc-action-row {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .pu-acc-apply-btn {
+    height: 27px; padding: 0 11px; border: none; border-radius: 6px;
+    background: #2cbeaf; color: #ffffff; font-size: 11.4px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(44, 190, 175, 0.3); white-space: nowrap;
+  }
+  .pu-acc-apply-btn:hover:not(:disabled) { background: #229e91; }
+  .pu-acc-apply-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+  .pu-acc-log-pills {
+    display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1;
+  }
+  .pu-acc-pill {
+    display: inline-flex; align-items: center; gap: 3px; padding: 2px 7.5px; border-radius: 99px;
+    font-size: 10.6px; font-weight: 800; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+  }
+  .pu-acc-pill.ok { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  .pu-acc-pill.miss { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .pu-acc-pill.info { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pu-acc-pill.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .pu-acc-detail-box {
+    display: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
+    padding: 6px 8px; max-height: 155px; overflow-y: auto; font-size: 10.8px; line-height: 1.45;
+  }
+  .pu-acc-detail-box.open { display: block; }
+  .pu-acc-persku-wrap {
+    margin-top: 4px; border: 1.5px solid #2cbeaf; border-radius: 8px; overflow: hidden; background: #ffffff;
+  }
+  .pu-acc-persku-head {
+    padding: 5px 8px; background: #ecfeff; border-bottom: 1px solid #99f6e4;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: #0f766e;
+  }
+  .pu-acc-persku-scroll { max-height: 215px; overflow: auto; }
+  .pu-wh-acc-hint {
+    font-size: 9.8px; font-weight: 700; color: #0f766e; margin-top: 1px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pu-wh-acc-hint.zero { color: #b91c1c; }
+  .pu-wh-acc-hint.skip { color: #94a3b8; }
+
+
   #liteApiTestModalBackdrop {
     position: fixed; inset: 0; z-index: 1580000;
     background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(2px);
@@ -6832,7 +6902,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.54</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.56</span>
         <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -7568,6 +7638,9 @@
           <input type="text" id="drSearchInput" class="dr-find-input" placeholder="Cari username, kode cabang, isi chat pembeli, balasan AI, atau rangkuman... (Ctrl+F)" oninput="onDrFindInput()">
           <span id="drFindCount" class="dr-find-count">0 cocok</span>
           <button type="button" id="drSearchClear" class="dr-find-clear" title="Hapus pencarian Find" onclick="clearDrFindSearch()">✕</button>
+          <span style="width:1px; height:18px; background:#e2e8f0; margin:0 2px;"></span>
+          <button type="button" id="drBtnExpandAll" class="sa-btn-sec" style="padding:3.5px 10px; font-size:11.4px; font-weight:700;" onclick="toggleExpandAllDailyReport()" title="Buka atau tutup semua percakapan pembeli yang tampil sekaligus">▾ Expand All (0)</button>
+          <button type="button" id="drBtnCopyAllChats" class="sa-btn-sec" style="padding:3.5px 10px; font-size:11.4px; font-weight:700; border-color:#0284c7; color:#0369a1; background:#f0f9ff;" onclick="copyAllDailyReportConversations()" title="Salin seluruh isi percakapan lengkap (pembeli + balasan AI) dari semua baris yang terfilter"><svg class="cs-ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Salin Semua Chat</button>
         </div>
 
         <div id="drMultiStoreBar" class="dr-multistore-bar"></div>
@@ -7735,7 +7808,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.54</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 3.1.56</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -7746,7 +7819,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.54 → Terbaru: v3.1.54</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v3.1.56 → Terbaru: v3.1.56</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -7924,7 +7997,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.54</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v3.1.56</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -7994,7 +8067,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.54</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v3.1.56</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -8401,7 +8474,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.54</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v3.1.56</span>
           <button type="button" onclick="openGhSettingsModal()" title="Pengaturan Sumber Update GitHub" style="border:none; background:transparent; color:#64748b; cursor:pointer; padding:0 2px; font-size:12px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -8691,6 +8764,8 @@
                   <label><input type="checkbox" id="puOptStock" onchange="LiteProductUpdater.onSubOptChange('sales', 'puOptStock', 'puCardStock')"><span>Stok Multigudang</span></label>
                   <button type="button" class="pu-mini-btn teal" onclick="LiteProductUpdater.detectWarehouses(true)"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Deteksi Gudang</button>
                 </div>
+                <div id="puSalesAccBar" class="pu-acc-mode-bar"></div>
+                <div id="puSalesAccPerSkuWrap" style="display:none;"></div>
                 <div id="puWarehouseInputs" class="pu-wh-grid">
                   <div style="font-size:11.2px; color:#64748b;">Klik <b>Deteksi Gudang</b> atau cari produk terlebih dahulu.</div>
                 </div>
@@ -8817,6 +8892,7 @@
                 </div>
               </div>
 
+              <div id="puVarAccBar" class="pu-acc-mode-bar"></div>
               <div id="puMatrixWrap" class="pu-matrix-wrap"></div>
               <input type="file" id="puVarOptImgInput" accept="image/*" style="display:none;" onchange="LiteProductUpdater.handleVarOptImgFile(event)">
             </div>
@@ -22915,6 +22991,70 @@
     renderDailyReport();
   }
 
+  // v3.1.55: Expand All / Collapse All seluruh percakapan yang tampil di Report Harian
+  function toggleExpandAllDailyReport() {
+    const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
+    if (!groups.length) {
+      showToast('Tidak ada percakapan untuk dibuka pada filter ini.');
+      return;
+    }
+    const allExpanded = groups.every((g) => drExpandedGroups.has(g.groupKey));
+    if (allExpanded) {
+      groups.forEach((g) => drExpandedGroups.delete(g.groupKey));
+    } else {
+      groups.forEach((g) => drExpandedGroups.add(g.groupKey));
+    }
+    renderDailyReport();
+    showToast(allExpanded
+      ? `▴ ${groups.length} percakapan dilipat kembali.`
+      : `▾ ${groups.length} percakapan berhasil dibuka semua!`);
+  }
+
+  // v3.1.55: Salin Semua Chat lengkap (seluruh percakapan pembeli + balasan AI yang terfilter)
+  function copyAllDailyReportConversations() {
+    const items = getFilteredReportItems();
+    const groups = groupDailyReportByBuyer(items);
+    if (!groups.length) {
+      showToast('Belum ada percakapan pada filter ini untuk disalin.');
+      return;
+    }
+    const totalTurns = groups.reduce((acc, g) => acc + (g.entries?.length || 0), 0);
+    const lines = [
+      '=== SEMUA PERCAKAPAN REPORT HARIAN AI ===',
+      `Total      : ${groups.length} pembeli (${totalTurns} interaksi)`,
+      `Waktu Salin: ${new Date().toLocaleString('id-ID')}`,
+      ''
+    ];
+    groups.forEach((g, idx) => {
+      const dispCode = getStoreDisplayCode(g.store);
+      const platLabel = isTikTokStore(g.store) ? 'Tokped/TT' : 'Shopee';
+      const typeLbl = formatReportTypeLabel(g.dominantType);
+      const summaryLine = g.aiSummary || g.latest?.summary || g.latest?.shortDetail || '';
+      lines.push(`[${idx + 1}] [${dispCode} • ${platLabel}] ${g.buyerName} | Status: ${typeLbl} | ${g.entries.length} interaksi`);
+      if (summaryLine) lines.push(`Ringkasan: ${summaryLine}`);
+      g.entries.forEach((e, tIdx) => {
+        const tTypeLbl = formatReportTypeLabel(e.type);
+        const engTag = e.aiReply ? ` • AI ${String(e.aiEngine || 'GEMINI').toUpperCase()}` : '';
+        lines.push(`  #${tIdx + 1} (${e.dateKey || ''} ${e.timeStr || ''} • ${tTypeLbl}${engTag})`);
+        if (e.buyerMsg) lines.push(`  Pembeli : ${String(e.buyerMsg).replace(/\r?\n/g, '\n            ')}`);
+        if (e.aiReply) {
+          lines.push(`  AI      : ${String(e.aiReply).replace(/\r?\n/g, '\n            ')}`);
+        } else {
+          lines.push(`  Catatan : ${String(e.summary || e.shortDetail || '(dibaca saja)')}`);
+        }
+      });
+      lines.push('------------------------------------------------------------');
+    });
+    const fullText = lines.join('\n');
+    const ok = writeTextToHostClipboard(fullText);
+    if (ok) {
+      showToast(`✅ Seluruh ${groups.length} percakapan (${totalTurns} interaksi) berhasil disalin ke clipboard!`);
+    } else {
+      showToast('Gagal menyalin otomatis ke clipboard.');
+    }
+  }
+
   // v2.10.5: State filter Platform (ALL / SHOPEE / TIKTOK) & Multi-Pilih Toko di Report Harian
   let drPlatformFilter = 'ALL';
   let drSelectedStores = new Set();
@@ -24112,6 +24252,14 @@
 
     document.getElementById('drStatTotal').innerText = groups.length;
     document.getElementById('drStatSend').innerText = counts.SEND;
+    const expAllBtn = document.getElementById('drBtnExpandAll');
+    if (expAllBtn) {
+      const allExp = groups.length > 0 && groups.every((g) => drExpandedGroups.has(g.groupKey));
+      expAllBtn.innerText = allExp ? `▴ Collapse All (${groups.length})` : `▾ Expand All (${groups.length})`;
+      expAllBtn.disabled = groups.length === 0;
+    }
+    const copyAllBtn = document.getElementById('drBtnCopyAllChats');
+    if (copyAllBtn) copyAllBtn.disabled = groups.length === 0;
     document.getElementById('drStatEscalate').innerText = counts.ESCALATE;
     document.getElementById('drStatKomplain').innerText = counts.KOMPLAIN;
     document.getElementById('drStatSkip').innerText = counts.READ_ONLY;
@@ -24262,10 +24410,9 @@
 
   function copyDailyReportText() {
     const txt = document.getElementById('drTextPreview')?.value || buildDailyReportText(getFilteredReportItems());
-    try {
-      navigator.clipboard.writeText(txt);
+    if (writeTextToHostClipboard(txt)) {
       showToast('Rangkuman Harian berhasil disalin ke clipboard!');
-    } catch (_) {
+    } else {
       showToast('Gagal menyalin otomatis. Blok teks di sebelah kanan lalu Ctrl+C.');
     }
   }
@@ -25489,7 +25636,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '3.1.54'
+        version: '3.1.56'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -26563,7 +26710,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.54', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '3.1.56', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -28272,7 +28419,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.54)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v3.1.56)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -39735,7 +39882,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v3.1.54 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v3.1.56 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -40544,6 +40691,12 @@ ${esc(transTxt)}</div>`
         } catch { return 52; }
       })(),
       warehousesMerged: [],
+      salesStockMode: 'MANUAL', // 'MANUAL' | 'ACCURATE'
+      salesAccDetailOpen: false,
+      salesAccHints: new Map(), // whKey -> { accWh, accQty, binQty, skipped }
+      salesPerItemStocks: new Map(), // itemKey -> Map(whKey -> qty)
+      varStockMode: 'MANUAL', // 'MANUAL' | 'ACCURATE'
+      varAccDetailOpen: false,
       excelQueue: [],
       excelQueueOpen: false,
       photos: [],
@@ -40653,9 +40806,10 @@ ${esc(transTxt)}</div>`
     }
 
     // === SAME-ORIGIN CHROMIUM PARTITION RUNNER (100% HttpOnly Cookies, 0 Webview Menetap) ===
-    async function puSameOriginRun(code, origin, asyncJsBody, timeoutMs = 18000, priority = true) {
+    async function puSameOriginRun(code, origin, asyncJsBody, timeoutMs = 18000, priority = true, pagePath = '/robots.txt') {
       const part = getStorePartition(code);
-      const targetUrl = String(origin).replace(/\/+$/, '') + '/robots.txt';
+      const cleanPath = String(pagePath || '/robots.txt').startsWith('/') ? String(pagePath) : '/' + String(pagePath);
+      const targetUrl = String(origin).replace(/\/+$/, '') + cleanPath;
       return await LiteModeEngine.runEphemeralSameOriginTask(part, targetUrl, asyncJsBody, timeoutMs, { priority: Boolean(priority) });
     }
 
@@ -40979,20 +41133,87 @@ ${esc(transTxt)}</div>`
       return probed;
     }
 
+    // v3.1.55: Generator kandidat pencarian SKU (exact, tanpa -AFFILIATE, tanpa (100)x, dan prefix varian seperti SATO/HLAB/PB230)
+    function buildSkuFallbackPrefixes(rawKw) {
+      const clean = stripAffiliateSuffix(stripSkuMultiplier(rawKw));
+      const prefixes = [];
+      if (!clean || /\s{2,}/.test(clean)) return prefixes;
+      // Split dengan garis miring '/' (format SKU utama: SATO/HLAB/PB230/AA -> SATO/HLAB/PB230)
+      if (clean.includes('/')) {
+        const parts = clean.split('/').map((x) => x.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          const p1 = parts.slice(0, -1).join('/');
+          if (p1.length >= 5 && p1.toLowerCase() !== clean.toLowerCase()) prefixes.push(p1);
+        }
+        if (parts.length >= 4) {
+          const p2 = parts.slice(0, -2).join('/');
+          if (p2.length >= 5 && !prefixes.includes(p2)) prefixes.push(p2);
+        }
+      } else if (clean.includes('-') && !/\s/.test(clean)) {
+        const parts = clean.split('-').map((x) => x.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          const p1 = parts.slice(0, -1).join('-');
+          if (p1.length >= 5 && p1.toLowerCase() !== clean.toLowerCase()) prefixes.push(p1);
+        }
+      }
+      return prefixes;
+    }
+
     async function shopeeSearchAndStockSameOrigin(code, keyword, listType = 'live_all', maxPages = 5, _didWarmup = false) {
-      const safeKw = JSON.stringify(String(keyword || ''));
-      const safeKwBase = JSON.stringify(stripSkuMultiplier(keyword));
+      const part = getStorePartition(code);
+      const jarCk = await LiteModeEngine.liteGetCookies(part, SHOPEE_ORIGIN).catch(() => ({}));
+      const cachedCtx = puState.storeStatus.get(code) || LiteModeEngine?.getSharedSession?.(code) || {};
+      const fallbackSpc = jarCk.SPC_CDS || cachedCtx.spcCds || '';
+      const fallbackCsrf = jarCk.csrftoken || cachedCtx.csrf || '';
+
+      const rawKw = String(keyword || '').trim();
+      const strippedCands = [];
+      const addCand = (s) => {
+        const v = String(s || '').trim();
+        if (v.length >= 3 && v.toLowerCase() !== rawKw.toLowerCase() && !strippedCands.some((x) => x.toLowerCase() === v.toLowerCase())) {
+          strippedCands.push(v);
+        }
+      };
+      if (rawKw) {
+        addCand(stripAffiliateSuffix(rawKw));
+        addCand(stripSkuMultiplier(rawKw));
+        addCand(stripAffiliateSuffix(stripSkuMultiplier(rawKw)));
+      }
+      const prefixCands = buildSkuFallbackPrefixes(rawKw);
+
+      const safeKw = JSON.stringify(rawKw);
+      const safeStripped = JSON.stringify(strippedCands);
+      const safePrefixes = JSON.stringify(prefixCands);
       const safeLt = JSON.stringify(String(listType || 'live_all'));
+      const safeFallbackSpc = JSON.stringify(fallbackSpc);
+      const safeFallbackCsrf = JSON.stringify(fallbackCsrf);
+      const pagePath = _didWarmup ? '/portal/product/list/live/all' : '/robots.txt';
+
       const res = await puSameOriginRun(code, SHOPEE_ORIGIN, `(async () => {
-        const cm = {};
-        (document.cookie || '').split(';').forEach((p) => {
-          const i = p.indexOf('=');
-          if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim();
-        });
-        const spcCds = cm.SPC_CDS || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
-        const csrf = cm.csrftoken || '';
+        const readCm = () => {
+          const m = {};
+          (document.cookie || '').split(';').forEach((p) => {
+            const i = p.indexOf('=');
+            if (i > 0) {
+              const k = p.slice(0, i).trim();
+              const v = p.slice(i + 1).trim();
+              try { m[k] = decodeURIComponent(v); } catch (_) { m[k] = v; }
+            }
+          });
+          return m;
+        };
+        let cm = readCm();
+        if (${_didWarmup ? 'true' : 'false'} && !cm.csrftoken) {
+          for (let w = 0; w < 10; w++) {
+            await new Promise((r) => setTimeout(r, 250));
+            cm = readCm();
+            if (cm.csrftoken) break;
+          }
+        }
+        const spcCds = cm.SPC_CDS || ${safeFallbackSpc} || (self.crypto && self.crypto.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const csrf = cm.csrftoken || ${safeFallbackCsrf} || '';
         const qsBase = 'SPC_CDS=' + encodeURIComponent(spcCds) + '&SPC_CDS_VER=2';
-        const hdrs = { Accept: 'application/json' };
+        const hdrs = { Accept: 'application/json, text/plain, */*' };
         if (csrf) hdrs['x-csrftoken'] = csrf;
 
         // Verify login quickly
@@ -41019,57 +41240,152 @@ ${esc(transTxt)}</div>`
         } catch (_) {}
 
         const kw = ${safeKw};
-        const fetchPages = async (lt) => {
-          const list = [];
+        const ltTarget = ${safeLt};
+        const prodMap = new Map();
+        let lastCode = 0;
+        let lastMsg = '';
+        let sawCsrfFail = false;
+
+        const normSkuCmp = (s) => String(s || '').trim().toLowerCase()
+          .replace(/(\\d+)\\s*[x×*]\\s*(\\d+)/g, '$1x$2')
+          .replace(/\\s*[-_]\\s*affiliate\\b/gi, '-affiliate')
+          .replace(/\\s+/g, ' ');
+        const qCmp = normSkuCmp(kw);
+        const qLooksLikeSku = Boolean(kw) && (/[\\/-]/.test(kw) || /affiliate/i.test(kw) || /^\\(\\d+\\)x/i.test(kw));
+
+        const hasDirectSkuHit = () => {
+          if (!qCmp) return prodMap.size > 0;
+          for (const p of prodMap.values()) {
+            const pSku = normSkuCmp(p.parent_sku || p.sku || '');
+            if (pSku && (pSku === qCmp || pSku.includes(qCmp))) return true;
+            const ml = Array.isArray(p.model_list) ? p.model_list : [];
+            for (const m of ml) {
+              const mSku = normSkuCmp(m?.sku || '');
+              if (mSku && (mSku === qCmp || mSku.includes(qCmp))) return true;
+            }
+          }
+          return false;
+        };
+
+        const addProducts = (arr) => {
+          if (!Array.isArray(arr)) return 0;
+          let added = 0;
+          for (const p of arr) {
+            const pid = String(p?.id || p?.product_id || '');
+            if (pid && !prodMap.has(pid)) {
+              prodMap.set(pid, p);
+              added++;
+            }
+          }
+          return added;
+        };
+
+        const fetchMpskuPages = async (qStr, lt, searchType = '', maxPg = ${Number(maxPages) || 5}) => {
           let cursor = '';
-          let lastCode = 0;
-          let lastMsg = '';
-          for (let page = 0; page < ${Number(maxPages) || 5}; page++) {
-            const url = '/api/v3/opt/mpsku/list/v2/search_product_list?' + qsBase
+          let added = 0;
+          for (let page = 0; page < maxPg; page++) {
+            let url = '/api/v3/opt/mpsku/list/v2/search_product_list?' + qsBase
               + '&page_size=24&list_type=' + encodeURIComponent(lt)
-              + '&keyword=' + encodeURIComponent(kw)
+              + '&keyword=' + encodeURIComponent(qStr)
               + '&cursor=' + encodeURIComponent(cursor);
+            if (searchType) url += '&search_type=' + encodeURIComponent(searchType);
             const r = await fetch(url, { credentials: 'include', headers: hdrs });
-            const j = await r.json().catch(() => null);
-            if (!r.ok || !j) { lastCode = r.status || 500; lastMsg = 'HTTP ' + r.status; break; }
-            if (j.code && j.code !== 0) { lastCode = j.code; lastMsg = j.message || j.user_message || ('code ' + j.code); break; }
+            const text = await r.text();
+            let j = null;
+            try { j = JSON.parse(text); } catch (_) {}
+            if (r.status === 403 || r.status === 401 || /csrf/i.test(text)) {
+              sawCsrfFail = true;
+              lastCode = r.status || 403;
+              lastMsg = 'HTTP ' + (r.status || 403) + ' — ' + (j?.message || j?.user_message || text.slice(0, 80));
+              return { added, csrfError: true };
+            }
+            if (!r.ok || !j) {
+              lastCode = r.status || 500;
+              lastMsg = 'HTTP ' + r.status;
+              break;
+            }
+            if (j.code && j.code !== 0) {
+              lastCode = j.code;
+              lastMsg = j.message || j.user_message || ('code ' + j.code);
+              break;
+            }
             const batch = j?.data?.products || j?.data?.list || j?.data?.product_list || [];
-            if (Array.isArray(batch)) list.push(...batch);
+            added += addProducts(batch);
             const nextCur = j?.data?.page_info?.cursor || '';
             const hasNext = Boolean(j?.data?.page_info?.has_next && nextCur && nextCur !== cursor);
             if (!hasNext || !batch.length) break;
             cursor = String(nextCur);
           }
-          return { list, lastCode, lastMsg };
+          return { added, csrfError: false };
         };
 
-        const kwBase = ${safeKwBase};
-        let out = await fetchPages(${safeLt});
-        if (!out.list.length && kwBase && kwBase.toLowerCase() !== String(kw || '').trim().toLowerCase()) {
-          const baseList = [];
-          let cursor2 = '';
-          for (let page = 0; page < ${Number(maxPages) || 5}; page++) {
-            const url2 = '/api/v3/opt/mpsku/list/v2/search_product_list?' + qsBase
-              + '&page_size=24&list_type=' + encodeURIComponent(${safeLt})
-              + '&keyword=' + encodeURIComponent(kwBase)
-              + '&cursor=' + encodeURIComponent(cursor2);
-            const r2 = await fetch(url2, { credentials: 'include', headers: hdrs });
-            const j2 = await r2.json().catch(() => null);
-            if (!r2.ok || !j2 || (j2.code && j2.code !== 0)) break;
-            const b2 = (j2.data && (j2.data.products || j2.data.list || j2.data.product_list)) || [];
-            if (Array.isArray(b2)) baseList.push(...b2);
-            const nextC2 = (j2.data && j2.data.page_info && j2.data.page_info.cursor) || '';
-            const hasN2 = Boolean(j2.data && j2.data.page_info && j2.data.page_info.has_next && nextC2 && nextC2 !== cursor2);
-            if (!hasN2 || !b2.length) break;
-            cursor2 = String(nextC2);
-          }
-          if (baseList.length) out = { list: baseList, lastCode: 0, lastMsg: '' };
-        }
-        if (!out.list.length && ${safeLt} === 'live_all' && out.lastCode !== 0) {
-          out = await fetchPages('all');
+        const fetchLegacyGetList = async (qStr, lt, searchType) => {
+          try {
+            const url = '/api/v3/mpsku/list/get_product_list?' + qsBase
+              + '&page_number=1&page_size=24&list_type=' + encodeURIComponent(lt)
+              + '&search_type=' + encodeURIComponent(searchType)
+              + '&keyword=' + encodeURIComponent(qStr);
+            const r = await fetch(url, { credentials: 'include', headers: hdrs });
+            if (r.status === 403 || r.status === 401) { sawCsrfFail = true; return; }
+            const j = await r.json().catch(() => null);
+            if (r.ok && j && (!j.code || j.code === 0)) {
+              addProducts(j?.data?.products || j?.data?.list || j?.data?.product_list || []);
+            }
+          } catch (_) {}
+        };
+
+        // 1) Pencarian utama (default)
+        const r1 = await fetchMpskuPages(kw, ltTarget, '');
+        if (r1.csrfError) {
+          return { ok: false, csrfError: true, status: lastCode, reason: lastMsg || 'CSRF validation fail' };
         }
 
-        const pids = out.list.map((p) => String(p.id || p.product_id || '')).filter(Boolean);
+        // 2) Jika pencarian berupa SKU & belum ketemu exact (mis. SKU varian opsi ke-2+ atau SKU-AFFILIATE):
+        //    coba search_type=sku, model_sku, dan get_product_list
+        if (kw && (prodMap.size === 0 || (qLooksLikeSku && !hasDirectSkuHit()))) {
+          await fetchMpskuPages(kw, ltTarget, 'sku', 3);
+          if (!hasDirectSkuHit()) await fetchMpskuPages(kw, ltTarget, 'model_sku', 3);
+          if (!hasDirectSkuHit()) await fetchLegacyGetList(kw, ltTarget, 'model_sku');
+          if (!hasDirectSkuHit()) await fetchLegacyGetList(kw, ltTarget, 'sku');
+        }
+
+        // 3) Fallback kata kunci tanpa -AFFILIATE dan/atau tanpa multiplier (100)x
+        const strippedList = ${safeStripped};
+        if (kw && strippedList.length && (prodMap.size === 0 || !hasDirectSkuHit())) {
+          for (const sk of strippedList) {
+            await fetchMpskuPages(sk, ltTarget, '', 4);
+            if (!hasDirectSkuHit()) await fetchMpskuPages(sk, ltTarget, 'sku', 3);
+            if (hasDirectSkuHit()) break;
+          }
+        }
+
+        // 4) Fallback prefix SKU varian (mis. SATO/HLAB/PB230/AA -> cari SATO/HLAB/PB230 lalu filter di sisi client!)
+        const prefixList = ${safePrefixes};
+        if (kw && prefixList.length && (prodMap.size === 0 || !hasDirectSkuHit())) {
+          for (const pf of prefixList) {
+            await fetchMpskuPages(pf, ltTarget, '', 6);
+            if (!hasDirectSkuHit()) await fetchMpskuPages(pf, ltTarget, 'sku', 4);
+            if (hasDirectSkuHit()) break;
+          }
+        }
+
+        // 5) Fallback list_type='all' jika live_all error/kosong
+        if (prodMap.size === 0 && ltTarget === 'live_all' && lastCode !== 0) {
+          const rAll = await fetchMpskuPages(kw, 'all', '');
+          if (rAll.csrfError) {
+            return { ok: false, csrfError: true, status: lastCode, reason: lastMsg || 'CSRF validation fail' };
+          }
+        }
+
+        if (prodMap.size === 0 && sawCsrfFail) {
+          return { ok: false, csrfError: true, status: lastCode || 403, reason: lastMsg || 'HTTP 403 CSRF validation fail' };
+        }
+        if (prodMap.size === 0 && lastCode !== 0 && lastMsg) {
+          return { ok: false, status: lastCode, reason: 'Shopee Search API gagal (' + lastMsg + ')' };
+        }
+
+        const outList = Array.from(prodMap.values());
+        const pids = outList.map((p) => String(p.id || p.product_id || '')).filter(Boolean);
         const stockMap = {};
         for (let i = 0; i < pids.length; i += 20) {
           const chunk = pids.slice(i, i + 20).join(',');
@@ -41086,13 +41402,13 @@ ${esc(transTxt)}</div>`
           } catch (_) {}
         }
 
-        return { ok: true, shopId, shopName, spcCds, csrf, warehouses, products: out.list, stockMap, errMsg: out.lastMsg };
-      })()`, 24000);
+        return { ok: true, shopId, shopName, spcCds, csrf, warehouses, products: outList, stockMap, errMsg: lastMsg };
+      })()`, _didWarmup ? 32000 : 26000, true, pagePath);
 
       if (!res || !res.ok) {
-        // v3.1.42: Auto-Retry transparan 1x setelah silentWarmupStoreSession bila sesi masih dingin
-        if (!_didWarmup && typeof LiteModeEngine.silentWarmupStoreSession === 'function') {
-          const warm = await LiteModeEngine.silentWarmupStoreSession(code, { priority: true });
+        // v3.1.55: Auto-Warmup CSRF (force: true) & retry di /portal/product/list/live/all agar tidak pernah butuh restart app!
+        if (!_didWarmup && !res?.notLoggedIn && !res?._loginRedirect && typeof LiteModeEngine.silentWarmupStoreSession === 'function') {
+          const warm = await LiteModeEngine.silentWarmupStoreSession(code, { force: true, priority: true });
           if (warm && warm.ok) {
             return await shopeeSearchAndStockSameOrigin(code, keyword, listType, maxPages, true);
           }
@@ -41870,22 +42186,27 @@ ${esc(transTxt)}</div>`
       const origin = ctx.baseUrl || 'https://seller-id.tokopedia.com';
       const rawKw = String(keyword || '').trim();
       const kwVariants = [];
+      const pushKwVar = (v) => {
+        const s = String(v || '').trim();
+        if (s.length >= 3 && !kwVariants.some((x) => x.toLowerCase() === s.toLowerCase())) kwVariants.push(s);
+      };
       if (rawKw) {
         kwVariants.push(rawKw);
-        const baseNoMult = stripSkuMultiplier(rawKw);
-        if (baseNoMult && baseNoMult.toLowerCase() !== rawKw.toLowerCase() && !kwVariants.includes(baseNoMult)) {
-          kwVariants.push(baseNoMult);
-        }
+        pushKwVar(stripAffiliateSuffix(rawKw));
+        pushKwVar(stripSkuMultiplier(rawKw));
+        pushKwVar(stripAffiliateSuffix(stripSkuMultiplier(rawKw)));
         const spaced = rawKw.replace(/(\d+)\s*[xX×*]\s*(\d+)/g, '$1 x $2');
-        if (spaced !== rawKw && !kwVariants.includes(spaced)) kwVariants.push(spaced);
+        pushKwVar(spaced);
         const tight = rawKw.replace(/(\d+)\s*[xX×*]\s*(\d+)/g, '$1x$2');
-        if (tight !== rawKw && !kwVariants.includes(tight)) kwVariants.push(tight);
+        pushKwVar(tight);
       } else {
         kwVariants.push('');
       }
+      const ttsPrefixCands = buildSkuFallbackPrefixes(rawKw);
 
       const safeSellerId = JSON.stringify(String(ctx.sellerId || ''));
       const safeKws = JSON.stringify(kwVariants);
+      const safeTtsPrefixes = JSON.stringify(ttsPrefixCands);
       const safeTabId = Number(tabId) || 2;
       const safeRawKw = JSON.stringify(rawKw);
 
@@ -41968,9 +42289,38 @@ ${esc(transTxt)}</div>`
 
         const kws = ${safeKws};
         const rawKwVal = ${safeRawKw};
+        const normTtsSku = (s) => String(s || '').trim().toLowerCase()
+          .replace(/(\\d+)\\s*[x×*]\\s*(\\d+)/g, '$1x$2')
+          .replace(/\\s*[-_]\\s*affiliate\\b/gi, '-affiliate')
+          .replace(/\\s+/g, ' ');
+        const qTtsCmp = normTtsSku(rawKwVal);
+        const hasTtsDirectSkuHit = () => {
+          if (!qTtsCmp) return prodMap.size > 0;
+          for (const p of prodMap.values()) {
+            const pSku = normTtsSku(p.seller_sku || '');
+            if (pSku && (pSku === qTtsCmp || pSku.includes(qTtsCmp))) return true;
+            const skArr = Array.isArray(p.skus) ? p.skus : [];
+            for (const sk of skArr) {
+              const sSku = normTtsSku(sk?.seller_sku || '');
+              if (sSku && (sSku === qTtsCmp || sSku.includes(qTtsCmp))) return true;
+            }
+          }
+          return false;
+        };
+
         for (let i = 0; i < kws.length; i++) {
           const got = await fetchListVariant(kws[i], rawKwVal ? 4 : 2);
-          if (i === 0 && got > 0 && kws.length === 1) break;
+          if (i === 0 && got > 0 && kws.length === 1 && hasTtsDirectSkuHit()) break;
+          if (hasTtsDirectSkuHit() && !/affiliate/i.test(rawKwVal)) break;
+        }
+
+        // v3.1.55: Fallback prefix SKU varian (mis. SATO/HLAB/PB230/AA -> SATO/HLAB/PB230) bila belum ada exact SKU hit
+        const ttsPrefixes = ${safeTtsPrefixes};
+        if (rawKwVal && ttsPrefixes.length && (prodMap.size === 0 || !hasTtsDirectSkuHit())) {
+          for (const pf of ttsPrefixes) {
+            await fetchListVariant(pf, 5);
+            if (hasTtsDirectSkuHit()) break;
+          }
         }
 
         // Fallback exact Product ID jika input berupa angka panjang
@@ -43360,6 +43710,604 @@ ${esc(transTxt)}</div>`
       await probeAllPlatformStores(true, showMsg);
     }
 
+    // =========================================================================
+    // v3.1.56: STOCK GUDANG IKUT STOCK ACCURATE (BINER 0 / 10000) VS MANUAL
+    // Berlaku khusus 1 per 1 toko (Penjualan Satuan & Penjualan Variasi)
+    // =========================================================================
+    let accSkuIdxCache = { sig: '', byBase: new Map(), byCompact: new Map() };
+
+    function normAccSkuStr(sku) {
+      let s = stripAffiliateSuffix(stripSkuMultiplier(String(sku || '')));
+      s = s.replace(/^[PC][/.]\s*/i, '').trim();
+      s = s.replace(/(\d+)\s*[x×*]\s*(\d+)/gi, '$1x$2').replace(/\s+/g, ' ').trim().toUpperCase();
+      return s;
+    }
+
+    function ensureAccurateSkuIndex() {
+      const items = Array.isArray(saState?.items) ? saState.items : [];
+      const sig = `${items.length}|${saState?.uploadedAt || ''}|${saState?.fileName || ''}`;
+      if (accSkuIdxCache.sig === sig && accSkuIdxCache.byBase.size > 0) return accSkuIdxCache;
+
+      const byBase = new Map();
+      const byCompact = new Map();
+      items.forEach((it) => {
+        const bNorm = normAccSkuStr(it.baseSku);
+        if (bNorm && !byBase.has(bNorm)) byBase.set(bNorm, it);
+        const bComp = bNorm.replace(/[^A-Z0-9]/g, '');
+        if (bComp.length >= 5 && !byCompact.has(bComp)) byCompact.set(bComp, it);
+        (it.rawRows || []).forEach((rr) => {
+          const rNorm = normAccSkuStr(rr.rawSku);
+          if (rNorm && !byBase.has(rNorm)) byBase.set(rNorm, it);
+          const rComp = rNorm.replace(/[^A-Z0-9]/g, '');
+          if (rComp.length >= 5 && !byCompact.has(rComp)) byCompact.set(rComp, it);
+        });
+      });
+      accSkuIdxCache = { sig, byBase, byCompact };
+      return accSkuIdxCache;
+    }
+
+    function lookupAccurateItemBySku(sku) {
+      const norm = normAccSkuStr(sku);
+      if (!norm) return null;
+      const idx = ensureAccurateSkuIndex();
+      if (idx.byBase.has(norm)) return idx.byBase.get(norm);
+      const comp = norm.replace(/[^A-Z0-9]/g, '');
+      if (comp.length >= 5 && idx.byCompact.has(comp)) return idx.byCompact.get(comp);
+      return null;
+    }
+
+    // Mapping resmi gudang Marketplace (Shopee & Tokped/TT) -> 11 Gudang Accurate
+    function resolveAccurateWarehouseForMp(storeCode, mpWhName) {
+      const base = String(getStoreBaseCode(storeCode) || storeCode || '').trim().toUpperCase();
+      const raw = String(mpWhName || '').trim();
+      const low = raw.toLowerCase().replace(/\s+/g, ' ');
+
+      // 1) Eksplisit SKIP untuk gudang bernama "Salah" (T SMD - STOK DI : Salah)
+      if (/^salah$/i.test(low) || /\bstok\s*di\s*:?\s*salah\b/i.test(low)) {
+        return { accWh: '', skip: true, reason: 'Gudang "Salah" (dilewati)' };
+      }
+
+      // 2) Cocokkan PUSAT BARAT & PUSAT TIMUR lebih dulu (karena mengandung kata jakarta/surabaya)
+      if (/pusat\s*barat|aerobiz|jekardah|pusat\s*jakarta/i.test(low)) {
+        return { accWh: 'PUSAT BARAT', skip: false };
+      }
+      if (/pusat\s*timur|sidoarjo|gedangan|pusat\s*surabaya/i.test(low)) {
+        return { accWh: 'PUSAT TIMUR', skip: false };
+      }
+
+      // 3) Cocokkan gudang cabang spesifik dari nama gudang marketplace
+      if (/kaltim\s*nusantara|balikpapan|\bbpn\b/i.test(low)) {
+        return { accWh: 'KALTIM NUSANTARA', skip: false };
+      }
+      if (/samarinda|\bsmd\b/i.test(low)) {
+        return { accWh: 'SAMARINDA', skip: false };
+      }
+      if (/yogyakarta|jogja/i.test(low)) {
+        return { accWh: 'JOGJA', skip: false };
+      }
+      if (/semarang|\bsmg\b/i.test(low)) {
+        return { accWh: 'SEMARANG', skip: false };
+      }
+      if (/medan|\bmdn\b/i.test(low)) {
+        return { accWh: 'MEDAN', skip: false };
+      }
+      if (/makassar|\bmks\b/i.test(low)) {
+        return { accWh: 'MAKASSAR', skip: false };
+      }
+      if (/surabaya\s*barat|cs\s*barat|\bcsb\b/i.test(low)) {
+        return { accWh: 'SURABAYA BARAT', skip: false };
+      }
+      if (/surabaya\s*timur|cs\s*timur|\bcst\b/i.test(low)) {
+        return { accWh: 'SURABAYA TIMUR', skip: false };
+      }
+      if (/mangdu|mangga\s*dua|codeshop\s*jakarta|cs\s*jakarta|\bjakarta\b/i.test(low)) {
+        return { accWh: 'JAKARTA', skip: false };
+      }
+
+      // 4) Default / Single-warehouse mapping berdasarkan kode toko (STOK DEFAULT, Shop Location, Teks Kuantitas, Utama)
+      const storeDefaultAccWh = {
+        BOS: 'JAKARTA',
+        CSJ: 'JAKARTA',
+        JBJ: 'JAKARTA',
+        CSB: 'SURABAYA BARAT',
+        BB: 'SURABAYA BARAT',
+        CST: 'SURABAYA TIMUR',
+        TKS: 'SURABAYA TIMUR',
+        CSMDN: 'MEDAN',
+        MDN: 'MEDAN',
+        CSM: 'MAKASSAR',
+        MKS: 'MAKASSAR',
+        RMP: 'MAKASSAR',
+        CSSMRND: 'SAMARINDA',
+        SMD: 'SAMARINDA',
+        CSBPN: 'KALTIM NUSANTARA',
+        BPN: 'KALTIM NUSANTARA',
+        CSS: 'SEMARANG',
+        SMG: 'SEMARANG',
+        JOG: 'JOGJA',
+        JOGJA: 'JOGJA'
+      };
+      if (storeDefaultAccWh[base]) {
+        return { accWh: storeDefaultAccWh[base], skip: false };
+      }
+      return { accWh: '', skip: true, reason: `Gudang "${raw}" belum terpetakan` };
+    }
+
+    function getAccurateWhQty(accItem, targetAccWh) {
+      if (!accItem || !accItem.qtys || !targetAccWh) return 0;
+      const targetUp = String(targetAccWh).trim().toUpperCase();
+      if (accItem.qtys[targetUp] !== undefined) return Number(accItem.qtys[targetUp]) || 0;
+      for (const [k, v] of Object.entries(accItem.qtys)) {
+        if (String(k).trim().toUpperCase() === targetUp) return Number(v) || 0;
+      }
+      return 0;
+    }
+
+    function toBinaryAccurateStock(qty) {
+      return (Number(qty) || 0) > 0 ? 10000 : 0;
+    }
+
+    function getSalesSingleStoreEligibility() {
+      const checkedRows = puState.rows.filter((r) => puState.checkedItemKeys.has(r.key));
+      const checkedStores = Array.from(new Set(checkedRows.map((r) => r.storeCode).filter(Boolean)));
+      if (checkedStores.length === 1) {
+        return { ok: true, storeCode: checkedStores[0], checkedRows, storeCount: 1 };
+      }
+      if (checkedStores.length > 1) {
+        return { ok: false, storeCode: '', checkedRows, storeCount: checkedStores.length, reason: `${checkedStores.length} toko tercentang (${checkedStores.map(getStoreDisplayCode).join(', ')})` };
+      }
+      const targets = getTargetStores();
+      if (targets.length === 1) {
+        return { ok: true, storeCode: targets[0], checkedRows, storeCount: 1 };
+      }
+      return {
+        ok: false,
+        storeCode: '',
+        checkedRows,
+        storeCount: targets.length,
+        reason: targets.length > 1 ? `${targets.length} toko terpilih di bar atas` : 'belum ada toko terpilih'
+      };
+    }
+
+    function scanSalesAccurateSkus(checkedRows) {
+      const found = [];
+      const missing = [];
+      const seenSku = new Set();
+      (checkedRows || []).forEach((r) => {
+        const rawSku = String(r.sku || r.parentSku || '').trim();
+        const norm = normAccSkuStr(rawSku) || `__EMPTY__::${r.key}`;
+        if (seenSku.has(norm)) return;
+        seenSku.add(norm);
+        const accItem = rawSku ? lookupAccurateItemBySku(rawSku) : null;
+        if (accItem) found.push({ sku: rawSku, accItem, row: r });
+        else missing.push({ sku: rawSku || '(SKU kosong)', row: r });
+      });
+      return { found, missing };
+    }
+
+    function scanVarAccurateSkus() {
+      const o1 = puState.variation.tier1Opts || [];
+      const o2 = puState.variation.hasTier2 ? (puState.variation.tier2Opts || []) : [{ name: '' }];
+      const found = [];
+      const missing = [];
+      o1.forEach((a, i1) => {
+        o2.forEach((b, i2) => {
+          const mk = `${i1}_${i2}`;
+          const cur = puState.variation.matrix.get(mk) || { sku: '' };
+          const rawSku = String(cur.sku || '').trim();
+          const lbl = puState.variation.hasTier2 ? `${a.name || `Opt1.${i1 + 1}`} / ${b.name || `Opt2.${i2 + 1}`}` : (a.name || `Opt1.${i1 + 1}`);
+          const accItem = rawSku ? lookupAccurateItemBySku(rawSku) : null;
+          if (accItem) found.push({ mk, lbl, sku: rawSku, accItem });
+          else missing.push({ mk, lbl, sku: rawSku || '(SKU kosong)' });
+        });
+      });
+      return { found, missing };
+    }
+
+    function getStoreWarehousesForAccurate(storeCode) {
+      const ctx = puState.storeStatus.get(storeCode);
+      const fromCtx = Array.isArray(ctx?.warehouses) ? ctx.warehouses : [];
+      if (fromCtx.length) {
+        return fromCtx.map((w) => ({
+          key: String(w.name || w.id).trim().toLowerCase(),
+          id: String(w.id || ''),
+          name: String(w.name || w.id || 'Gudang').trim(),
+          isHoliday: Boolean(w.isHoliday)
+        }));
+      }
+      const sample = puState.rows.find((r) => r.storeCode === storeCode && Array.isArray(r.whStocks) && r.whStocks.length);
+      if (sample) {
+        return sample.whStocks.map((w) => ({
+          key: String(w.name || w.id).trim().toLowerCase(),
+          id: String(w.id || ''),
+          name: String(w.name || w.id || 'Gudang').trim(),
+          isHoliday: Boolean(w.isHoliday)
+        }));
+      }
+      return puState.warehousesMerged.map((w) => ({
+        key: w.key,
+        id: w.stores?.get(storeCode)?.id || w.key,
+        name: w.name,
+        isHoliday: Boolean(w.isHoliday)
+      }));
+    }
+
+    function renderSalesAccurateBar() {
+      const bar = document.getElementById('puSalesAccBar');
+      if (!bar) return;
+      const elig = getSalesSingleStoreEligibility();
+      const accReady = Array.isArray(saState?.items) && saState.items.length > 0;
+
+      if (!elig.ok && puState.salesStockMode === 'ACCURATE') {
+        puState.salesStockMode = 'MANUAL';
+        puState.salesPerItemStocks.clear();
+        puState.salesAccHints.clear();
+      }
+      const isAcc = puState.salesStockMode === 'ACCURATE' && elig.ok;
+      bar.classList.toggle('locked', !elig.ok);
+
+      let bodyHtml = '';
+      if (!elig.ok) {
+        bodyHtml = `<div style="font-size:10.6px; color:#92400e;">🔒 Opsi <b>Ikut Stock Accurate</b> khusus <b>1 toko</b> dalam satu waktu (${esc(elig.reason)}).</div>`;
+      } else if (isAcc) {
+        const disp = getStoreDisplayCode(elig.storeCode);
+        if (!accReady) {
+          bodyHtml = `<div class="pu-acc-action-row">
+            <span class="pu-acc-pill warn">⚠️ Database Stock Accurate lokal masih kosong (0 SKU)</span>
+            <button type="button" class="pu-mini-btn teal" onclick="toggleStockAccuratePopup()">↻ Sync / Buka Accurate</button>
+          </div>`;
+        } else if (!elig.checkedRows.length) {
+          bodyHtml = `<div style="font-size:10.8px; color:#0f766e;">✓ Toko <b>${esc(disp)}</b> siap • Centang minimal 1 item di tabel kiri untuk mencocokkan SKU ke Stock Accurate (${saState.items.length.toLocaleString('id-ID')} SKU).</div>`;
+        } else {
+          const { found, missing } = scanSalesAccurateSkus(elig.checkedRows);
+          const whs = getStoreWarehousesForAccurate(elig.storeCode);
+          const mapPreview = whs.map((w) => {
+            const m = resolveAccurateWarehouseForMp(elig.storeCode, w.name);
+            if (w.isHoliday) return `${w.name}→Libur(Skip)`;
+            if (m.skip) return `${w.name}→Skip`;
+            return `${w.name}→${saWhShort(m.accWh)}`;
+          }).join(' • ');
+
+          const detailLines = [];
+          if (found.length) {
+            detailLines.push(`<div style="color:#15803d; font-weight:800; margin-bottom:2px;">✓ SKU Ditemukan (${found.length}):</div>`);
+            found.forEach((f) => {
+              detailLines.push(`<div style="padding-left:6px;">• <b>${esc(f.sku)}</b> → <code>${esc(f.accItem.baseSku)}</code> (Total Accurate: ${saFormatNum(f.accItem.total)})</div>`);
+            });
+          }
+          if (missing.length) {
+            detailLines.push(`<div style="color:#b91c1c; font-weight:800; margin-top:4px; margin-bottom:2px;">✕ SKU Tidak Ditemukan (${missing.length} — akan dilewati):</div>`);
+            missing.forEach((m) => {
+              detailLines.push(`<div style="padding-left:6px; color:#991b1b;">• <b>${esc(m.sku)}</b></div>`);
+            });
+          }
+          detailLines.push(`<div style="margin-top:5px; padding-top:4px; border-top:1px dashed #cbd5e1; color:#475569;"><b>Mapping Gudang ${esc(disp)}:</b> ${esc(mapPreview)}</div>`);
+
+          bodyHtml = `<div class="pu-acc-action-row">
+            <button type="button" class="pu-acc-apply-btn" ${found.length === 0 ? 'disabled' : ''} onclick="LiteProductUpdater.applyAccurateStockToSales()" title="Isi stok biner 0 / 10000 dari Stock Accurate (tetap bisa diedit manual setelah di-apply)">⚡ Apply Stock (0 / 10000)</button>
+            <div class="pu-acc-log-pills">
+              <span class="pu-acc-pill ok" onclick="LiteProductUpdater.toggleAccurateDetail('sales')" title="Klik untuk lihat rincian SKU &amp; mapping gudang">✓ ${found.length} SKU ditemukan</span>
+              <span class="pu-acc-pill ${missing.length ? 'miss' : 'info'}" onclick="LiteProductUpdater.toggleAccurateDetail('sales')" title="Klik untuk lihat rincian SKU tidak ditemukan">✕ ${missing.length} tidak ditemukan</span>
+              <span style="font-size:10px; color:#64748b; cursor:pointer;" onclick="LiteProductUpdater.toggleAccurateDetail('sales')">${puState.salesAccDetailOpen ? '▴ Tutup Log' : '▾ Lihat Log'}</span>
+            </div>
+          </div>
+          <div class="pu-acc-detail-box ${puState.salesAccDetailOpen ? 'open' : ''}">${detailLines.join('')}</div>`;
+        }
+      }
+
+      bar.innerHTML = `
+        <div class="pu-acc-mode-top">
+          <span style="font-size:11px; font-weight:800; color:#0f766e;">Sumber Stok${elig.ok ? ` (${esc(getStoreDisplayCode(elig.storeCode))})` : ''}:</span>
+          <div class="pu-acc-seg">
+            <button type="button" class="pu-acc-seg-btn ${!isAcc ? 'active' : ''}" onclick="LiteProductUpdater.setSalesStockMode('MANUAL')">Manual</button>
+            <button type="button" class="pu-acc-seg-btn acc ${isAcc ? 'active' : ''}" ${!elig.ok ? 'disabled' : ''} onclick="LiteProductUpdater.setSalesStockMode('ACCURATE')" title="Ikut Stock Accurate (khusus 1 toko, biner 0 / 10000)">⚡ Ikut Stock Accurate</button>
+          </div>
+        </div>
+        ${bodyHtml}`;
+
+      renderSalesPerSkuStockTable();
+    }
+
+    function setSalesStockMode(mode) {
+      const next = mode === 'ACCURATE' ? 'ACCURATE' : 'MANUAL';
+      if (next === 'ACCURATE') {
+        const elig = getSalesSingleStoreEligibility();
+        if (!elig.ok) {
+          showToast(`🔒 Ikut Stock Accurate hanya berlaku untuk 1 toko (${elig.reason}).`);
+          return;
+        }
+      } else {
+        puState.salesPerItemStocks.clear();
+        puState.salesAccHints.clear();
+      }
+      puState.salesStockMode = next;
+      renderSalesAccurateBar();
+      renderWarehouseInputs();
+    }
+
+    function toggleAccurateDetail(target) {
+      if (target === 'var') {
+        puState.varAccDetailOpen = !puState.varAccDetailOpen;
+        renderVarAccurateBar();
+      } else {
+        puState.salesAccDetailOpen = !puState.salesAccDetailOpen;
+        renderSalesAccurateBar();
+      }
+    }
+
+    function renderSalesPerSkuStockTable() {
+      const wrap = document.getElementById('puSalesAccPerSkuWrap');
+      const whBox = document.getElementById('puWarehouseInputs');
+      if (!wrap) return;
+      if (puState.salesPerItemStocks.size === 0) {
+        wrap.style.display = 'none';
+        wrap.innerHTML = '';
+        if (whBox) whBox.style.display = '';
+        return;
+      }
+      const elig = getSalesSingleStoreEligibility();
+      if (!elig.ok || !elig.checkedRows.length) {
+        puState.salesPerItemStocks.clear();
+        wrap.style.display = 'none';
+        wrap.innerHTML = '';
+        if (whBox) whBox.style.display = '';
+        return;
+      }
+      const whs = getStoreWarehousesForAccurate(elig.storeCode).filter((w) => !w.isHoliday && !resolveAccurateWarehouseForMp(elig.storeCode, w.name).skip);
+      if (whBox) whBox.style.display = 'none';
+      wrap.style.display = 'block';
+
+      const ths = whs.map((w) => {
+        const m = resolveAccurateWarehouseForMp(elig.storeCode, w.name);
+        return `<th title="${esc(w.name)} → Accurate: ${esc(m.accWh || '-')}">${esc(w.name)}</th>`;
+      }).join('');
+
+      const trs = elig.checkedRows.map((r) => {
+        const map = puState.salesPerItemStocks.get(r.key);
+        const skuLbl = r.sku || r.parentSku || '(SKU kosong)';
+        const cells = whs.map((w) => {
+          const val = map && map.has(w.key) ? String(map.get(w.key)) : '';
+          return `<td><input type="number" min="0" step="1" style="width:68px; height:24px;" value="${esc(val)}" placeholder="Skip"
+            oninput="LiteProductUpdater.updateSalesPerSkuCell('${esc(r.key)}', '${esc(w.key)}', this.value)"></td>`;
+        }).join('');
+        const tag = map && map.size > 0
+          ? `<span style="font-size:9.5px; color:#15803d; font-weight:800;">OK</span>`
+          : `<span style="font-size:9.5px; color:#b91c1c; font-weight:800;">Skip</span>`;
+        return `<tr>
+          <td style="font-weight:700; max-width:155px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(skuLbl)} — ${esc(r.title)}">${tag} ${esc(skuLbl)}</td>
+          ${cells}
+        </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `<div class="pu-acc-persku-wrap">
+        <div class="pu-acc-persku-head">
+          <span>📋 Stok Per-SKU (${elig.checkedRows.length} item • bebas edit manual)</span>
+          <button type="button" class="pu-mini-btn" style="height:22px; font-size:10.4px;" onclick="LiteProductUpdater.clearSalesPerSkuTable()">✕ Kembali Input Seragam</button>
+        </div>
+        <div class="pu-acc-persku-scroll">
+          <table class="pu-mx-tbl">
+            <thead><tr><th>SKU</th>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function updateSalesPerSkuCell(itemKey, whKey, val) {
+      if (!puState.salesPerItemStocks.has(itemKey)) puState.salesPerItemStocks.set(itemKey, new Map());
+      const m = puState.salesPerItemStocks.get(itemKey);
+      const raw = String(val ?? '').trim();
+      if (raw === '') {
+        m.delete(whKey);
+      } else {
+        const num = parseInt(raw, 10);
+        if (!isNaN(num) && num >= 0) m.set(whKey, num);
+      }
+      autoCheckOpt('sales', 'puOptStock', 'puCardStock');
+    }
+
+    function clearSalesPerSkuTable() {
+      puState.salesPerItemStocks.clear();
+      renderSalesPerSkuStockTable();
+      renderWarehouseInputs();
+    }
+
+    function applyAccurateStockToSales() {
+      const elig = getSalesSingleStoreEligibility();
+      if (!elig.ok) {
+        showToast(`🔒 Ikut Stock Accurate hanya berlaku untuk 1 toko (${elig.reason}).`);
+        return;
+      }
+      if (!elig.checkedRows.length) {
+        showToast('Centang minimal 1 item di tabel kiri dulu.');
+        return;
+      }
+      if (!Array.isArray(saState?.items) || !saState.items.length) {
+        showToast('Database Stock Accurate masih kosong. Sync Accurate dulu.');
+        return;
+      }
+
+      const whs = getStoreWarehousesForAccurate(elig.storeCode);
+      const uniqueNormSkus = new Set(elig.checkedRows.map((r) => normAccSkuStr(r.sku || r.parentSku || '') || r.key));
+      let appliedSkus = 0;
+      let missedSkus = 0;
+
+      if (uniqueNormSkus.size <= 1) {
+        // 1 SKU unik -> langsung isi kotak input gudang standar agar user bebas edit manual!
+        puState.salesPerItemStocks.clear();
+        puState.salesAccHints.clear();
+        const r0 = elig.checkedRows[0];
+        const accItem = lookupAccurateItemBySku(r0.sku || r0.parentSku || '');
+        if (!accItem) {
+          showToast(`⚠️ SKU "${r0.sku || r0.parentSku || '-'}" tidak ditemukan di Stock Accurate.`);
+          return;
+        }
+        appliedSkus = 1;
+        const appliedMap = new Map();
+        whs.forEach((w) => {
+          if (w.isHoliday) {
+            puState.salesAccHints.set(w.key, { skipped: true, label: 'Libur (Skip)' });
+            return;
+          }
+          const mapRes = resolveAccurateWarehouseForMp(elig.storeCode, w.name);
+          if (mapRes.skip || !mapRes.accWh) {
+            puState.salesAccHints.set(w.key, { skipped: true, label: mapRes.reason || 'Skip' });
+            return;
+          }
+          const accQty = getAccurateWhQty(accItem, mapRes.accWh);
+          const binQty = toBinaryAccurateStock(accQty);
+          appliedMap.set(w.key, binQty);
+          puState.salesAccHints.set(w.key, {
+            skipped: false,
+            accWh: mapRes.accWh,
+            accQty,
+            binQty,
+            label: `${saWhShort(mapRes.accWh)}: ${saFormatNum(accQty)} → ${binQty}`
+          });
+        });
+
+        renderWarehouseInputs();
+        document.querySelectorAll('#puWarehouseInputs input[data-wh-key]').forEach((inp) => {
+          const wk = inp.getAttribute('data-wh-key');
+          if (appliedMap.has(wk)) inp.value = String(appliedMap.get(wk));
+          else inp.value = '';
+        });
+        autoCheckOpt('sales', 'puOptStock', 'puCardStock');
+        renderSalesPerSkuStockTable();
+        showToast(`✅ Stock Accurate diterapkan (${appliedMap.size} gudang, biner 0/10000). Anda tetap bisa edit manual.`);
+      } else {
+        // Multi-SKU berbeda di 1 toko -> isi mini-tabel per-SKU × gudang (semua sel bebas edit manual!)
+        puState.salesPerItemStocks.clear();
+        puState.salesAccHints.clear();
+        elig.checkedRows.forEach((r) => {
+          const accItem = lookupAccurateItemBySku(r.sku || r.parentSku || '');
+          const m = new Map();
+          if (accItem) {
+            appliedSkus++;
+            whs.forEach((w) => {
+              if (w.isHoliday) return;
+              const mapRes = resolveAccurateWarehouseForMp(elig.storeCode, w.name);
+              if (mapRes.skip || !mapRes.accWh) return;
+              const accQty = getAccurateWhQty(accItem, mapRes.accWh);
+              m.set(w.key, toBinaryAccurateStock(accQty));
+            });
+          } else {
+            missedSkus++;
+          }
+          puState.salesPerItemStocks.set(r.key, m);
+        });
+        autoCheckOpt('sales', 'puOptStock', 'puCardStock');
+        renderSalesPerSkuStockTable();
+        showToast(`✅ Apply Stock Per-SKU selesai: ${appliedSkus} item diisi (0/10000)${missedSkus ? `, ${missedSkus} tidak ditemukan (skip)` : ''}. Bebas edit manual.`);
+      }
+    }
+
+    function renderVarAccurateBar() {
+      const bar = document.getElementById('puVarAccBar');
+      if (!bar) return;
+      const lockCode = puState.variation.storeCode || getVariationAvailableStores()[0] || '';
+      const accReady = Array.isArray(saState?.items) && saState.items.length > 0;
+      const isAcc = puState.varStockMode === 'ACCURATE' && Boolean(lockCode);
+      bar.classList.toggle('locked', !lockCode);
+
+      let bodyHtml = '';
+      if (!lockCode) {
+        bodyHtml = `<div style="font-size:10.6px; color:#92400e;">Pilih 1 lapak di dropdown Variasi atas terlebih dahulu.</div>`;
+      } else if (isAcc) {
+        const disp = getStoreDisplayCode(lockCode);
+        if (!accReady) {
+          bodyHtml = `<div class="pu-acc-action-row">
+            <span class="pu-acc-pill warn">⚠️ Database Stock Accurate lokal masih kosong (0 SKU)</span>
+            <button type="button" class="pu-mini-btn teal" onclick="toggleStockAccuratePopup()">↻ Sync / Buka Accurate</button>
+          </div>`;
+        } else {
+          const { found, missing } = scanVarAccurateSkus();
+          const whs = getVariationWarehouses();
+          const mapPreview = whs.map((w) => {
+            const m = resolveAccurateWarehouseForMp(lockCode, w.name);
+            return m.skip ? `${w.name}→Skip` : `${w.name}→${saWhShort(m.accWh)}`;
+          }).join(' • ');
+
+          const detailLines = [];
+          if (found.length) {
+            detailLines.push(`<div style="color:#15803d; font-weight:800; margin-bottom:2px;">✓ SKU Variasi Ditemukan (${found.length}):</div>`);
+            found.forEach((f) => {
+              detailLines.push(`<div style="padding-left:6px;">• [${esc(f.lbl)}] <b>${esc(f.sku)}</b> → <code>${esc(f.accItem.baseSku)}</code> (Total: ${saFormatNum(f.accItem.total)})</div>`);
+            });
+          }
+          if (missing.length) {
+            detailLines.push(`<div style="color:#b91c1c; font-weight:800; margin-top:4px; margin-bottom:2px;">✕ SKU Variasi Tidak Ditemukan (${missing.length} — dilewati):</div>`);
+            missing.forEach((m) => {
+              detailLines.push(`<div style="padding-left:6px; color:#991b1b;">• [${esc(m.lbl)}] <b>${esc(m.sku)}</b></div>`);
+            });
+          }
+          detailLines.push(`<div style="margin-top:5px; padding-top:4px; border-top:1px dashed #cbd5e1; color:#475569;"><b>Mapping Gudang ${esc(disp)}:</b> ${esc(mapPreview)}</div>`);
+
+          bodyHtml = `<div class="pu-acc-action-row">
+            <button type="button" class="pu-acc-apply-btn" ${found.length === 0 ? 'disabled' : ''} onclick="LiteProductUpdater.applyAccurateStockToVariation()" title="Isi otomatis kolom stok matrix variasi (0 / 10000) dari Stock Accurate — tetap bisa diedit manual">⚡ Apply Stock (0 / 10000)</button>
+            <div class="pu-acc-log-pills">
+              <span class="pu-acc-pill ok" onclick="LiteProductUpdater.toggleAccurateDetail('var')" title="Klik untuk lihat rincian SKU variasi">✓ ${found.length} SKU ditemukan</span>
+              <span class="pu-acc-pill ${missing.length ? 'miss' : 'info'}" onclick="LiteProductUpdater.toggleAccurateDetail('var')" title="Klik untuk lihat rincian SKU tidak ditemukan">✕ ${missing.length} tidak ditemukan</span>
+              <span style="font-size:10px; color:#64748b; cursor:pointer;" onclick="LiteProductUpdater.toggleAccurateDetail('var')">${puState.varAccDetailOpen ? '▴ Tutup Log' : '▾ Lihat Log'}</span>
+            </div>
+          </div>
+          <div class="pu-acc-detail-box ${puState.varAccDetailOpen ? 'open' : ''}">${detailLines.join('')}</div>`;
+        }
+      }
+
+      bar.innerHTML = `
+        <div class="pu-acc-mode-top">
+          <span style="font-size:11px; font-weight:800; color:#0f766e;">Stok Gudang Variasi${lockCode ? ` (${esc(getStoreDisplayCode(lockCode))})` : ''}:</span>
+          <div class="pu-acc-seg">
+            <button type="button" class="pu-acc-seg-btn ${!isAcc ? 'active' : ''}" onclick="LiteProductUpdater.setVarStockMode('MANUAL')">Manual</button>
+            <button type="button" class="pu-acc-seg-btn acc ${isAcc ? 'active' : ''}" ${!lockCode ? 'disabled' : ''} onclick="LiteProductUpdater.setVarStockMode('ACCURATE')" title="Isi stok gudang variasi otomatis dari Stock Accurate (biner 0 / 10000)">⚡ Ikut Stock Accurate</button>
+          </div>
+        </div>
+        ${bodyHtml}`;
+    }
+
+    function setVarStockMode(mode) {
+      puState.varStockMode = mode === 'ACCURATE' ? 'ACCURATE' : 'MANUAL';
+      renderVarAccurateBar();
+    }
+
+    function applyAccurateStockToVariation() {
+      const lockCode = puState.variation.storeCode || getVariationAvailableStores()[0] || '';
+      if (!lockCode) {
+        showToast('Pilih 1 lapak di dropdown Variasi terlebih dahulu.');
+        return;
+      }
+      if (!Array.isArray(saState?.items) || !saState.items.length) {
+        showToast('Database Stock Accurate masih kosong. Sync Accurate dulu.');
+        return;
+      }
+      const whs = getVariationWarehouses();
+      const { found, missing } = scanVarAccurateSkus();
+      if (!found.length) {
+        showToast('Tidak ada Kode Variasi (SKU) di matrix yang cocok dengan Stock Accurate.');
+        return;
+      }
+      found.forEach(({ mk, accItem }) => {
+        if (!puState.variation.matrix.has(mk)) puState.variation.matrix.set(mk, { price: '', sku: '', poDays: '', stocks: {} });
+        const row = puState.variation.matrix.get(mk);
+        if (!row.stocks) row.stocks = {};
+        whs.forEach((w) => {
+          if (w.isHoliday) return;
+          const mapRes = resolveAccurateWarehouseForMp(lockCode, w.name);
+          if (mapRes.skip || !mapRes.accWh) return;
+          const accQty = getAccurateWhQty(accItem, mapRes.accWh);
+          row.stocks[w.key] = String(toBinaryAccurateStock(accQty));
+        });
+      });
+      renderVariationMatrix();
+      showToast(`✅ Apply Stock Variasi selesai: ${found.length} SKU diisi (0 / 10000)${missing.length ? `, ${missing.length} tidak ditemukan (skip)` : ''}. Tetap bebas edit manual.`);
+    }
+
+    function refreshAccurateStockPanels() {
+      renderSalesAccurateBar();
+      renderVarAccurateBar();
+    }
+
     function renderWarehouseInputs() {
       const box = document.getElementById('puWarehouseInputs');
       if (!box) return;
@@ -43383,6 +44331,12 @@ ${esc(transTxt)}</div>`
             ${w.isHoliday ? 'disabled' : ''}
             data-wh-key="${esc(w.key)}" data-wh-name="${esc(w.name)}" value="${w.isHoliday ? '' : esc(val)}"
             oninput="LiteProductUpdater.autoCheckOpt('sales', 'puOptStock', 'puCardStock')">
+          ${(() => {
+            const h = puState.salesAccHints?.get(w.key);
+            if (!h) return '';
+            const hCls = h.skipped ? 'skip' : (h.binQty === 0 ? 'zero' : '');
+            return `<div class="pu-wh-acc-hint ${hCls}" title="${esc(h.label)}">${esc(h.label)}</div>`;
+          })()}
         </div>`;
       }).join('');
     }
@@ -43440,7 +44394,7 @@ ${esc(transTxt)}</div>`
       if (!includeAffiliate && isAff && !queryMentionsAff) return false;
       if (!q) return true;
 
-      const normDim = (s) => String(s || '').trim().toLowerCase().replace(/(\d+)\s*[x×*]\s*(\d+)/g, '$1x$2').replace(/\s+/g, ' ');
+      const normDim = (s) => String(s || '').trim().toLowerCase().replace(/(\d+)\s*[x×*]\s*(\d+)/g, '$1x$2').replace(/\s*[-_]\s*affiliate\b/gi, '-affiliate').replace(/\s+/g, ' ');
       const qNorm = normDim(qRaw);
       const qHasMult = SKU_MULTIPLIER_RE.test(qRaw);
 
@@ -43822,6 +44776,8 @@ ${esc(transTxt)}</div>`
         };
         puState.expandedGroups.clear();
         puState.checkedItemKeys.clear();
+        puState.salesPerItemStocks.clear();
+        puState.salesAccHints.clear();
         applyAffiliateFilterToRows(true);
       } catch (err) {
         setStatus(`Gagal mencari: ${String(err?.message || err)}`);
@@ -44105,14 +45061,14 @@ ${esc(transTxt)}</div>`
                   <div class="pu-prod-title" onclick="LiteProductUpdater.toggleItemCheck('${esc(it.key)}')">${esc(it.title)}</div>
                   <div class="pu-badges">
                     <span class="pu-b ${it.isPo ? 'po' : 'ready'}">${it.isPo ? `PO ${it.poDays}h` : 'Ready'}</span>
-                    <span class="pu-b single">Satuan</span>
+                    ${it.isVariant && it.variantName ? `<span class="pu-b var-btn" style="cursor:default;">Varian: ${esc(it.variantName)}</span>` : '<span class="pu-b single">Satuan</span>'}
                     ${it.skuMultiplier > 0 ? `<span class="pu-b mult">×${it.skuMultiplier}</span>` : ''}
                     ${it.isAffiliate ? '<span class="pu-b aff">AFFILIATE</span>' : ''}
                     <span class="pu-b media">Foto ${it.photoCount}/9</span>
                     ${it.hasVideo ? '<span class="pu-b video">Video</span>' : ''}
                     ${renderImportedBadge(it.importedStatus)}
                   </div>
-                  <div class="pu-sku-meta">SKU: <b>${esc(it.sku || '-')}</b> • PID: ${esc(it.productId)}</div>
+                  <div class="pu-sku-meta">SKU: <b>${esc(it.sku || '-')}</b>${it.parentSku && it.parentSku !== it.sku ? ` • Induk: ${esc(it.parentSku)}` : ''} • PID: ${esc(it.productId)}</div>
                 </div>
               </div>
             </td>
@@ -44218,6 +45174,7 @@ ${esc(transTxt)}</div>`
         allChk.indeterminate = sel > 0 && sel < tot;
       }
       updateExecButtonLabel();
+      refreshAccurateStockPanels();
     }
 
     function getVariationLockedStore() {
@@ -44865,6 +45822,7 @@ ${esc(transTxt)}</div>`
       const row = puState.variation.matrix.get(mKey);
       if (field === 'stock' && whKey) row.stocks[whKey] = val;
       else row[field] = val;
+      if (field === 'sku' && puState.varStockMode === 'ACCURATE') renderVarAccurateBar();
     }
 
     function applyBulkToMatrix() {
@@ -44919,6 +45877,7 @@ ${esc(transTxt)}</div>`
         <thead><tr><th>Kombinasi</th><th>Harga</th>${headWh}<th>Kode Variasi</th><th>PO (Hari)</th></tr></thead>
         <tbody>${bodyRows.join('')}</tbody>
       </table>`;
+      renderVarAccurateBar();
     }
 
     function resetVariationForm() {
@@ -45544,6 +46503,13 @@ ${esc(transTxt)}</div>`
         priceNew: parsePriceNum(document.getElementById('puPriceVal')?.value),
         doStock: grpSales && !grpVar && Boolean(document.getElementById('puOptStock')?.checked),
         stockByWhKey: getWarehouseTargetInputs(),
+        stockByItemKey: (() => {
+          const clone = new Map();
+          puState.salesPerItemStocks.forEach((m, k) => {
+            if (m && m.size > 0) clone.set(k, new Map(m));
+          });
+          return clone;
+        })(),
         doPo: grpSales && !grpVar && Boolean(document.getElementById('puOptPo')?.checked),
         poStatus: document.getElementById('puPoStatus')?.value || 'READY',
         poDays: Math.min(30, Math.max(3, parseInt(document.getElementById('puPoDays')?.value || '7', 10) || 7)),
@@ -45650,8 +46616,9 @@ ${esc(transTxt)}</div>`
     }
 
     // v3.1.51: Smart Shopee Stock Updater (Quick Edit endpoint + anti holiday location + auto multi-schema fallback!)
-    async function shopeeUpdateStockSmart(code, productId, selectedRows, stockByWhKey, existingInfo = null) {
-      if (!stockByWhKey || stockByWhKey.size === 0) return 'Skip';
+    async function shopeeUpdateStockSmart(code, productId, selectedRows, stockByWhKey, existingInfo = null, stockByItemKey = null) {
+      const hasPerItem = Boolean(stockByItemKey && stockByItemKey.size > 0);
+      if (!hasPerItem && (!stockByWhKey || stockByWhKey.size === 0)) return 'Skip';
       const info = existingInfo || await shopeeGetProductInfo(code, productId);
       const ctx = puState.storeStatus.get(code) || {};
       const storeWhs = ctx.warehouses || [];
@@ -45662,11 +46629,13 @@ ${esc(transTxt)}</div>`
       const origModels = Array.isArray(info.model_list) ? info.model_list : [];
       if (!origModels.length) throw new Error('Data model_list Shopee kosong.');
 
-      const lookupTargetQty = (lid, whName) => {
+      const rowByModelId = new Map(selectedRows.map((r) => [String(r.modelId), r]));
+      const lookupTargetQty = (lid, whName, mapRef) => {
+        if (!mapRef || mapRef.size === 0) return null;
         const kId = String(lid || '').trim().toLowerCase();
         const kName = String(whName || '').trim().toLowerCase();
-        if (kName && stockByWhKey.has(kName)) return stockByWhKey.get(kName);
-        if (kId && stockByWhKey.has(kId)) return stockByWhKey.get(kId);
+        if (kName && mapRef.has(kName)) return mapRef.get(kName);
+        if (kId && mapRef.has(kId)) return mapRef.get(kId);
         return null;
       };
 
@@ -45679,6 +46648,11 @@ ${esc(transTxt)}</div>`
         const copy = Object.assign({}, m);
 
         if (!isTarget) return copy;
+        const matchedRow = rowByModelId.get(mId) || (origModels.length === 1 ? selectedRows[0] : null);
+        const activeStockMap = hasPerItem
+          ? (matchedRow && stockByItemKey.get(matchedRow.key) ? stockByItemKey.get(matchedRow.key) : new Map())
+          : stockByWhKey;
+        if (!activeStockMap || activeStockMap.size === 0) return copy;
 
         if (hasMultiWh) {
           // Pertahankan HANYA location_id yang valid & tidak Libur
@@ -45688,7 +46662,7 @@ ${esc(transTxt)}</div>`
             if (!lid || lid === 'default' || holidayIds.has(lid)) return;
             const wm = whById.get(lid);
             const curQ = Math.max(0, parseInt(s.sellable_stock ?? s.normal_stock ?? s.stock ?? 0, 10) || 0);
-            const tq = lookupTargetQty(lid, wm?.name || s.warehouse_name || '');
+            const tq = lookupTargetQty(lid, wm?.name || s.warehouse_name || '', activeStockMap);
             if (tq !== null) anyMatched = true;
             nextMap.set(lid, {
               location_id: lid,
@@ -45699,7 +46673,7 @@ ${esc(transTxt)}</div>`
           // Tambahkan gudang aktif toko yang memang diisi user tapi belum ada di origList
           activeLocs.forEach((al) => {
             if (nextMap.has(al.id)) return;
-            const tq = lookupTargetQty(al.id, al.name);
+            const tq = lookupTargetQty(al.id, al.name, activeStockMap);
             if (tq !== null) {
               anyMatched = true;
               nextMap.set(al.id, { location_id: al.id, sellable_stock: tq, normal_stock: tq });
@@ -45709,7 +46683,7 @@ ${esc(transTxt)}</div>`
           copy.stock_setting_list = copy._patchedWhList.map((x) => ({ location_id: x.location_id, sellable_stock: x.sellable_stock }));
         } else {
           // Produk satuan non-multigudang (hanya 1 stok scalar)
-          const firstVal = Array.from(stockByWhKey.values())[0];
+          const firstVal = Array.from(activeStockMap.values())[0];
           if (firstVal !== undefined && firstVal !== null) {
             anyMatched = true;
             copy._scalarStock = Math.max(0, parseInt(firstVal, 10) || 0);
@@ -46105,8 +47079,8 @@ ${esc(transTxt)}</div>`
 
       // Jalur khusus Quick Edit Stok Multigudang (bebas error UpdateProductInfoRequest.ProductInfo!)
       let stockNote = '';
-      if (plan.doStock && !plan.doVariation && plan.stockByWhKey.size > 0) {
-        stockNote = await shopeeUpdateStockSmart(code, productId, selectedRows, plan.stockByWhKey, cachedInfo);
+      if (plan.doStock && !plan.doVariation && (plan.stockByWhKey.size > 0 || (plan.stockByItemKey && plan.stockByItemKey.size > 0))) {
+        stockNote = await shopeeUpdateStockSmart(code, productId, selectedRows, plan.stockByWhKey, cachedInfo, plan.stockByItemKey);
       }
 
       if (quickPricePairs.length && !plan.doVariation) {
@@ -46411,13 +47385,15 @@ ${esc(transTxt)}</div>`
             if (whIdDefault && whIdDefault !== 'default') pe.warehouse_id = whIdDefault;
             priceEdits.push(pe);
           }
-          if (plan.doStock && plan.stockByWhKey.size > 0) {
+          const hasPerItemTts = Boolean(plan.stockByItemKey && plan.stockByItemKey.size > 0);
+          const itemStockMapTts = hasPerItemTts ? (plan.stockByItemKey.get(r.key) || new Map()) : plan.stockByWhKey;
+          if (plan.doStock && itemStockMapTts && itemStockMapTts.size > 0) {
             const freshRow = freshStocks[String(r.modelId)] || {};
             const freshWhs = freshRow.quantities || freshRow.warehouse_stocks || freshRow.stock_infos || [];
             storeWhs.forEach((sw) => {
               const nk = String(sw.name || sw.id).trim().toLowerCase();
-              if (!plan.stockByWhKey.has(nk)) return;
-              const targetQty = plan.stockByWhKey.get(nk);
+              if (!itemStockMapTts.has(nk)) return;
+              const targetQty = itemStockMapTts.get(nk);
               const fw = freshWhs.find((x) => String(x.warehouse_id || x.warehouse?.warehouse_id || x.id) === sw.id);
               if (fw?.is_stock_edit_prohibited) return;
               const curQty = Number(fw?.available_quantity ?? fw?.available_stock ?? fw?.total_quantity ?? fw?.stock ?? r.whStocks.find((x) => x.id === sw.id)?.qty ?? 0);
@@ -46724,6 +47700,14 @@ ${esc(transTxt)}</div>`
       onSearchModeChange,
       onAffiliateToggleChange,
       detectWarehouses,
+      setSalesStockMode,
+      applyAccurateStockToSales,
+      updateSalesPerSkuCell,
+      clearSalesPerSkuTable,
+      setVarStockMode,
+      applyAccurateStockToVariation,
+      toggleAccurateDetail,
+      refreshAccurateStockPanels,
       renderProductTable,
       startInlineEdit,
       cancelInlineEdit,
@@ -63376,7 +64360,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.54) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v3.1.56) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,

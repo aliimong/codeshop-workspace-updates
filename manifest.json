@@ -1,9 +1,9 @@
 {
-  "version": "3.1.54",
+  "version": "3.1.56",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "2f3945e38dd7fa5c888f320b0c829796bb8f860bfa56e9f3156f7713c8f7c9fe",
-  "notes": "v3.1.54 (Penyempurnaan Final Self-Test API Codeshop Lite — Fix Probe Shopee Iklan PAS): Menyelaraskan payload probe [Shopee Iklan] /api/pas/v1/report/get_time_graph/ dan fallback /api/pas/v1/homepage/query/ dengan konfigurasi produksi (agg_interval=12 untuk rentang 7 hari, campaign_type='product_homepage_v2', filter_params='new_cpc_homepage', fallback query_type='product_homepage') agar tidak ditolak code=5 invalid request sehingga seluruh 22/22 API Shopee lolos 100%.",
-  "releasedAt": "16 Des 2026 14:32 WIB",
+  "sha256": "452954cdf55187cf3dea7067bae2f7b76adbeaf3d6056af2d179e827e2dc17bf",
+  "notes": "v3.1.56 (Tahap 2 Revisi — Stok Gudang Ikut Stock Accurate Biner 0 / 10000 vs Manual Khusus 1 Toko): 1) Penambahan opsi Sumber Stok 'Manual' vs 'Ikut Stock Accurate (0 / 10000)' di menu 2. Penjualan (Stok Multigudang) dan 4. Penjualan Variasi (Matrix Variasi) — terkunci otomatis khusus 1 per 1 toko agar pemetaan gudang akurat; 2) Live Scanner SKU otomatis saat 'Ikut Stock Accurate' dipilih: langsung menampilkan log '✓ X SKU ditemukan | ✕ Y tidak ditemukan' di sebelah kanan tombol 'Apply Stock' (bisa diklik untuk melihat rincian SKU & pemetaan gudang), otomatis membersihkan prefix P/ & C/, multiplier (100)x, serta akhiran -AFFILIATE; 3) Aturan Biner ketat 0 / 10000 saat klik 'Apply Stock' (stok Accurate > 0 diset 10000, <= 0 diset 0; gudang Mode Libur, gudang 'Salah' pada T SMD, serta SKU yang tidak ditemukan otomatis di-skip aman), dan semua angka tetap 100% bisa diedit manual setelah di-apply (termasuk mini-tabel per-SKU saat multi-SKU dicentang di 1 toko); 4) Pemetaan lengkap seluruh gudang Shopee & Tokopedia/TikTok (BOS, CSJ, JBJ, COS, CI, CSB, BB, CST, TKS, MDN, MKS, RMP, SMD, BPN, CSS) ke 11 gudang Accurate.",
+  "releasedAt": "16 Des 2026 18:45 WIB",
   "installerUrl": ""
 }
