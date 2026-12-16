@@ -1,9 +1,9 @@
 {
-  "version": "3.1.53",
+  "version": "3.1.54",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "1b854bbb5c595c73486c1bb2d55830585ec95c13bb2d18d1fbe599c9d378a17c",
-  "notes": "v3.1.53 (Perbaikan Akurasi Self-Test API Codeshop Lite Ctrl+Shift+S+A — 100% Sesuai Jalur Produksi): 1) Shopee Order (search_order_list_index) & COS Filter Meta (get_mass_shipment_filter_meta) kini menembak metode POST + payload produksi (bukan GET 404); 2) Auto-Warmup CSRF & SPC_CDS + 403 retry otomatis agar MPSKU Product Search, Detail/Stok Produk, Boost Info (product_id_list), Smart Diagnosis (product_ids), dan CRM Broadcast (header fe-v: V1.2024.03.v1) tidak terkena false alarm 403 csrf validation fail; 3) Shopee Iklan & Tagihan FIFO (PAS) kini memakai endpoint utama /api/pas/v1/report/get_time_graph/ dan timestamp batas hari WIB (00:00:00+07:00 s/d 23:59:59+07:00) agar tidak ditolak code=5 invalid request; 4) Shopee Retur diarahkan ke jalur produksi aktif (search_order_list_index tab=500), Shopee Performa mengecek endpoint auto-discover & fallback Seller Growth, dan Shopee Pelanggaran otomatis mengambil start_dt/end_dt kuartal aktif dari /penalty/seasons; 5) Auto-deteksi & auto-alih cabang sampel Tokopedia/TikTok yang sedang login aktif (0-RAM cookie inspector) plus penyelarasan parameter revList & crmHdr.",
-  "releasedAt": "16 Des 2026 14:20 WIB",
+  "sha256": "2f3945e38dd7fa5c888f320b0c829796bb8f860bfa56e9f3156f7713c8f7c9fe",
+  "notes": "v3.1.54 (Penyempurnaan Final Self-Test API Codeshop Lite — Fix Probe Shopee Iklan PAS): Menyelaraskan payload probe [Shopee Iklan] /api/pas/v1/report/get_time_graph/ dan fallback /api/pas/v1/homepage/query/ dengan konfigurasi produksi (agg_interval=12 untuk rentang 7 hari, campaign_type='product_homepage_v2', filter_params='new_cpc_homepage', fallback query_type='product_homepage') agar tidak ditolak code=5 invalid request sehingga seluruh 22/22 API Shopee lolos 100%.",
+  "releasedAt": "16 Des 2026 14:32 WIB",
   "installerUrl": ""
 }
