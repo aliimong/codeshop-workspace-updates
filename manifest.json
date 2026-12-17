@@ -1,9 +1,9 @@
 {
-  "version": "4.1.1",
+  "version": "4.1.2",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "7987d4fe3cde12ebf7feded4d3014be77268e5a5fc8b838c953416c51e762e45",
-  "notes": "v4.1.1 (Rilis Lengkap Tahap 1–6 + Pusat Pengaturan Terpadu 6-Tab • 0% Ubah API): • Pusat Pengaturan Terpadu (Tombol ⚙ di Toolbar & Sidebar Desk/Lite, Shortcut Ctrl+,): 6 Tab terpusat — (1) Tampilan & Tema: Skin Polos, Monochrome Hitam-Putih (Desk & Lite), Kucing Gendut, Puding Retro, Gulali Gemoy; Wallpaper Kustom Lokal dengan slider Blur (0–20px) & Fade (0–92%); 6 Pilihan Font (Inter, Roboto, Open Sans, Rubik, Poppins, Manrope + Plus Jakarta Sans) & Skala Huruf Dinamis (85%–125%); (2) Navigasi & UX Windows; (3) Notifikasi & Suara; (4) Akun & Browser; (5) Update & GitHub; (6) Data & Backup (.json Export/Import & Reset); • Lengkap seluruh peningkatan Tahap 1–6: Windows Native Input & Klik Kanan, Ergonomi Chatroom (Draf/Auto-Tinggi/Loncat Bawah), Harmonisasi Layer z-index, Quick Jump (Ctrl+K), Panduan Shortcut (F1/?), Clear Search & Debounce, Sticky Sort Tabel, Toast Stack Pause-on-Hover, Skeleton Loading, Validasi Input, & Full Self-Diagnosis 20 Tahap (Ctrl+Shift+S+T).",
-  "releasedAt": "17 Des 2026 09:40 WIB",
+  "sha256": "e9f185860ebe577b850fe272e008eba6bcf5d2c3522e2e9c83840c6df6014a4b",
+  "notes": "v4.1.2 (Rilis Lengkap Tahap 1–6 + Pusat Pengaturan Terpadu 6-Tab • 0% Ubah API): • Pusat Pengaturan Terpadu (Tombol ⚙ di Toolbar & Sidebar Desk/Lite, Shortcut Ctrl+,): 6 Tab terpusat — (1) Tampilan & Tema: Skin Polos, Monochrome Hitam-Putih (Desk & Lite), Kucing Gendut, Puding Retro, Gulali Gemoy; Wallpaper Kustom Lokal dengan slider Blur (0–20px) & Fade (0–92%); 6 Pilihan Font (Inter, Roboto, Open Sans, Rubik, Poppins, Manrope + Plus Jakarta Sans) & Skala Huruf Dinamis (85%–125%); (2) Navigasi & UX Windows; (3) Notifikasi & Suara; (4) Akun & Browser; (5) Update & GitHub; (6) Data & Backup (.json Export/Import & Reset); • Lengkap seluruh peningkatan Tahap 1–6: Windows Native Input & Klik Kanan, Ergonomi Chatroom (Draf/Auto-Tinggi/Loncat Bawah), Harmonisasi Layer z-index, Quick Jump (Ctrl+K), Panduan Shortcut (F1/?), Clear Search & Debounce, Sticky Sort Tabel, Toast Stack Pause-on-Hover, Skeleton Loading, Validasi Input, & Full Self-Diagnosis 20 Tahap (Ctrl+Shift+S+T).",
+  "releasedAt": "17 Des 2026 08:45 WIB",
   "installerUrl": ""
 }
