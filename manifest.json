@@ -1,9 +1,9 @@
 {
-  "version": "4.1.2",
+  "version": "4.1.3",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "e9f185860ebe577b850fe272e008eba6bcf5d2c3522e2e9c83840c6df6014a4b",
-  "notes": "v4.1.2 (Rilis Lengkap Tahap 1–6 + Pusat Pengaturan Terpadu 6-Tab • 0% Ubah API): • Pusat Pengaturan Terpadu (Tombol ⚙ di Toolbar & Sidebar Desk/Lite, Shortcut Ctrl+,): 6 Tab terpusat — (1) Tampilan & Tema: Skin Polos, Monochrome Hitam-Putih (Desk & Lite), Kucing Gendut, Puding Retro, Gulali Gemoy; Wallpaper Kustom Lokal dengan slider Blur (0–20px) & Fade (0–92%); 6 Pilihan Font (Inter, Roboto, Open Sans, Rubik, Poppins, Manrope + Plus Jakarta Sans) & Skala Huruf Dinamis (85%–125%); (2) Navigasi & UX Windows; (3) Notifikasi & Suara; (4) Akun & Browser; (5) Update & GitHub; (6) Data & Backup (.json Export/Import & Reset); • Lengkap seluruh peningkatan Tahap 1–6: Windows Native Input & Klik Kanan, Ergonomi Chatroom (Draf/Auto-Tinggi/Loncat Bawah), Harmonisasi Layer z-index, Quick Jump (Ctrl+K), Panduan Shortcut (F1/?), Clear Search & Debounce, Sticky Sort Tabel, Toast Stack Pause-on-Hover, Skeleton Loading, Validasi Input, & Full Self-Diagnosis 20 Tahap (Ctrl+Shift+S+T).",
-  "releasedAt": "17 Des 2026 08:45 WIB",
+  "sha256": "472f3f4457685a59261314d2aaa1c1ee441155e32e02df1c3aca3704727a1a4f",
+  "notes": "v4.1.3 (Penyempurnaan Display & Pusat Pengaturan — Autofit Wallpaper Penuh, Monochrome Berwarna Logo, Dinamika Ukuran Font & Reset Default Display • 0% Ubah API): • Wallpaper Kustom Lokal kini Force Autofit 100% di seluruh permukaan Codeshop Desk & Lite (sidebar, header, daftar, ruang chat, kartu & tabel) tanpa ada bagian yang bolong, tetap mendukung slider Blur (0–20px) & Fade (0–92%); • Tombol khusus '↺ Reset Default Display' langsung di Tab Tampilan & Tema untuk mengembalikan Tema, Wallpaper, Font & Dinamika Ukuran dalam 1 klik; • Skin Monochrome kini murni via palet UI (tanpa filter grayscale di container) sehingga Logo Lapak serta Logo Shopee / Tokopedia / TikTok tetap tampil berwarna penuh; • Dinamika Ukuran Font (0%–100%): mengatur kontras hirarki besar-kecil antara Header, Sub-Header, dan Isi (Flat 14/13/12.5px • Bawaan 16.5/13.8/12px • Maksimal 24/16/10px) lengkap dengan 4 tombol preset & pratinjau 3 tingkat langsung.",
+  "releasedAt": "17 Des 2026 08:52 WIB",
   "installerUrl": ""
 }

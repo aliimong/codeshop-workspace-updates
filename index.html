@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v4.1.2</title>
+<title>Codeshop Multi-Lapak Workspace v4.1.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -7905,7 +7905,7 @@
 
 
   /* ============================================================================
-     v4.1.2: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v4.1.3: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -7922,63 +7922,157 @@
     color: #ffffff !important;
   }
 
-  /* Lapisan Wallpaper Kustom Lokal (Ruang Chat Lite & Global Workspace) */
-  #csChatWallpaperLayer {
-    position: absolute;
+  /* Lapisan Wallpaper Kustom Lokal — FORCE AUTOFIT 100% SEMUA PERMUKAAN (ZERO BOLONG) */
+  #csGlobalWallpaperLayer,
+  #csLiteWallpaperLayer {
+    position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
     display: none;
   }
-  #csChatWallpaperLayer.active { display: block; }
-  #csChatWallpaperLayer .cs-wp-img {
+  #csGlobalWallpaperLayer.active,
+  #csLiteWallpaperLayer.active { display: block; }
+  #csGlobalWallpaperLayer .cs-wp-img,
+  #csLiteWallpaperLayer .cs-wp-img {
     position: absolute;
-    inset: -24px;
+    inset: -48px;
+    width: calc(100% + 96px);
+    height: calc(100% + 96px);
     background-size: cover;
-    background-position: center;
+    background-position: center center;
     background-repeat: no-repeat;
-    filter: blur(var(--cs-wp-blur, 0px));
-    opacity: var(--cs-wp-opacity, 0.35);
-    transition: filter 0.14s ease, opacity 0.14s ease;
+    transform: scale(1.04);
+    filter: blur(var(--cs-wp-blur, 4px));
+    transition: filter 0.14s ease;
   }
-  .lm-right-content-wrap.has-wp #lmRightContent {
+  #csGlobalWallpaperLayer .cs-wp-veil,
+  #csLiteWallpaperLayer .cs-wp-veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 250, 252, var(--cs-wp-veil-alpha, 0.52));
+    transition: background 0.14s ease;
+  }
+  #csChatWallpaperLayer { display: none !important; }
+
+  /* Pastikan seluruh konten Desk & Lite berada di atas layer wallpaper (z-index: 1) */
+  body.cs-wp-active #sidebar,
+  body.cs-wp-active #taskManagerCol,
+  body.cs-wp-active #workspace,
+  body.cs-wp-active #lmSidebar,
+  body.cs-wp-active #lmTaskManagerCol,
+  body.cs-wp-active #lmWorkspace {
     position: relative;
     z-index: 1;
+  }
+
+  /* Transparansi seragam di SEMUA permukaan (Desk & Lite) agar wallpaper Autofit mengalir penuh tanpa bolong */
+  body.cs-wp-active,
+  body.cs-wp-active #workspace,
+  body.cs-wp-active #lite-mode-root,
+  body.cs-wp-active .lm-body,
+  body.cs-wp-active #webviewStage,
+  body.cs-wp-active #stageOverlay,
+  body.cs-wp-active #stageCover,
+  body.cs-wp-active .cards-scroll,
+  body.cs-wp-active #lmRightContent,
+  body.cs-wp-active .dr-body,
+  body.cs-wp-active .gm-api-main,
+  body.cs-wp-active .gm-sim-col,
+  body.cs-wp-active .gm-side,
+  body.cs-wp-active .pu-right,
+  body.cs-wp-active .lm-ctx-scroll,
+  body.cs-wp-active #taskManagerCol,
+  body.cs-wp-active #lmTaskManagerCol {
     background-color: transparent !important;
     background-image: none !important;
   }
-  .lm-right-content-wrap.has-wp .lm-msg {
-    backdrop-filter: blur(3px);
-  }
-  #csGlobalWallpaperLayer {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    display: none;
-  }
-  #csGlobalWallpaperLayer.active { display: block; }
-  #csGlobalWallpaperLayer .cs-wp-img {
-    position: absolute;
-    inset: -24px;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    filter: blur(var(--cs-wp-blur, 0px));
-    opacity: var(--cs-wp-opacity, 0.25);
-  }
-  body.cs-wp-global #sidebar,
-  body.cs-wp-global #workspace,
-  body.cs-wp-global #lite-mode-root {
-    background-color: rgba(244, 245, 247, 0.72) !important;
-  }
-  body.cs-wp-global #lite-mode-root {
+  body.cs-wp-active #sidebar,
+  body.cs-wp-active #lmSidebar,
+  body.cs-wp-active .lm-header,
+  body.cs-wp-active .lm-panel,
+  body.cs-wp-active .lm-left-top,
+  body.cs-wp-active .lm-list-scroll,
+  body.cs-wp-active .lm-right-strip,
+  body.cs-wp-active .lm-right-footer,
+  body.cs-wp-active .lm-ctx-panel,
+  body.cs-wp-active .lm-ctx-head,
+  body.cs-wp-active .frame-card,
+  body.cs-wp-active .unified-full-view,
+  body.cs-wp-active .uo-top,
+  body.cs-wp-active .pager-bar,
+  body.cs-wp-active #unifiedInboxCol,
+  body.cs-wp-active #unifiedAiLogCol,
+  body.cs-wp-active .ual-head,
+  body.cs-wp-active #dailyReportView,
+  body.cs-wp-active .dr-top,
+  body.cs-wp-active .dr-text-col,
+  body.cs-wp-active #drTextPreview,
+  body.cs-wp-active #geminiEngineView,
+  body.cs-wp-active .gm-top,
+  body.cs-wp-active .tm-head,
+  body.cs-wp-active .pu-store-bar,
+  body.cs-wp-active .pu-split,
+  body.cs-wp-active .pu-left,
+  body.cs-wp-active .pu-search-bar,
+  body.cs-wp-active .pu-subbar,
+  body.cs-wp-active .pu-table-wrap,
+  body.cs-wp-active .pu-footer,
+  body.cs-wp-active .ads-ctrl-bar,
+  body.cs-wp-active .ads-table-card,
+  body.cs-wp-active .ads-table-head,
+  body.cs-wp-active .sv-tbl-card,
+  body.cs-wp-active .cos-wrap,
+  body.cs-wp-active .cos-left,
+  body.cs-wp-active .cos-right,
+  body.cs-wp-active .cos-footer,
+  body.cs-wp-active .bc-composer,
+  body.cs-wp-active .bc-table-card {
+    background-color: rgba(255, 255, 255, var(--cs-wp-panel-alpha, 0.62)) !important;
     background-image: none !important;
   }
+  body.cs-wp-active .lm-chat-row,
+  body.cs-wp-active .lm-ord-row,
+  body.cs-wp-active .lm-card,
+  body.cs-wp-active .lm-ctx-card,
+  body.cs-wp-active .order-card,
+  body.cs-wp-active .ms-card,
+  body.cs-wp-active .ex-card,
+  body.cs-wp-active .dr-row,
+  body.cs-wp-active .dr-group-card,
+  body.cs-wp-active .gm-card,
+  body.cs-wp-active .ads-kpi-card,
+  body.cs-wp-active .ads-chart-card,
+  body.cs-wp-active .pb-kpi-card,
+  body.cs-wp-active .pb-autopilot-card,
+  body.cs-wp-active .pb-hist-card,
+  body.cs-wp-active .sv-kpi-box,
+  body.cs-wp-active .bc-kpi-box,
+  body.cs-wp-active .hlt-hero-score,
+  body.cs-wp-active .hlt-hero-stats,
+  body.cs-wp-active .hlt-hero-prio,
+  body.cs-wp-active .pu-acc,
+  body.cs-wp-active .pu-acc-head,
+  body.cs-wp-active .pu-acc-body,
+  body.cs-wp-active .tm-card,
+  body.cs-wp-active table.pu-tbl tbody tr.pu-row-parent,
+  body.cs-wp-active table.sv-tbl tbody td,
+  body.cs-wp-active table.up-table tbody tr {
+    background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.72)) !important;
+  }
+  body.cs-wp-active .lm-msg:not(.seller):not(.auto):not(.system) {
+    background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.84)) !important;
+    backdrop-filter: blur(3px);
+  }
+  body.cs-wp-active .lm-msg.seller {
+    backdrop-filter: blur(3px);
+  }
 
-  /* SKIN MONOCHROME HITAM-PUTIH MURNI (BERLAKU DI CODESHOP DESK & LITE) */
+  /* SKIN MONOCHROME HITAM-PUTIH MURNI (DESK & LITE) — TANPA GRAYSCALE FILTER
+     SEHINGGA LOGO LAPAK & LOGO SHOPEE / TOKOPEDIA / TIKTOK TETAP BERWARNA ASLI! */
   body.cs-theme-monochrome,
   #lite-mode-root.lm-skin-monochrome {
     --bg: #f4f4f5;
@@ -7996,27 +8090,227 @@
   body.cs-theme-monochrome #sidebar,
   body.cs-theme-monochrome #workspace,
   #lite-mode-root.lm-skin-monochrome {
-    filter: grayscale(100%);
+    background-color: #f4f4f5;
+    color: #09090b;
   }
-  #lite-mode-root.lm-skin-monochrome .lm-header,
+  body.cs-theme-monochrome #sidebar,
   #lite-mode-root.lm-skin-monochrome #lmSidebar,
+  #lite-mode-root.lm-skin-monochrome .lm-header,
   #lite-mode-root.lm-skin-monochrome .lm-panel {
-    background: #ffffff;
-    border-color: #27272a;
+    background-color: #ffffff;
+    border-color: #d4d4d8;
   }
+  /* Seluruh tombol, tab aktif, pill, badge & tombol aksi menjadi hitam-putih bersih */
+  body.cs-theme-monochrome .unified-btn.active,
+  body.cs-theme-monochrome .store-item.active,
+  body.cs-theme-monochrome .local-tool-btn.active,
+  body.cs-theme-monochrome .tool-btn.on,
+  body.cs-theme-monochrome .tool-btn.csv,
+  body.cs-theme-monochrome .btn-terapkan:hover,
+  body.cs-theme-monochrome .dr-btn-primary,
+  body.cs-theme-monochrome .gm-btn-primary,
+  body.cs-theme-monochrome .gm-btn-toggle.on,
+  body.cs-theme-monochrome .tm-btn-push-all,
+  body.cs-theme-monochrome .sa-btn-upload,
+  body.cs-theme-monochrome .sa-btn-sync-acc,
+  #lite-mode-root.lm-skin-monochrome .unified-btn.active,
+  #lite-mode-root.lm-skin-monochrome .store-item.active,
   #lite-mode-root.lm-skin-monochrome .lm-tab-btn.active,
+  #lite-mode-root.lm-skin-monochrome .lm-tab-btn.mkt-tab.active,
+  #lite-mode-root.lm-skin-monochrome .lm-header-btn.primary,
   #lite-mode-root.lm-skin-monochrome .lm-btn-primary,
   #lite-mode-root.lm-skin-monochrome .lm-btn-send,
-  #lite-mode-root.lm-skin-monochrome .store-item.active,
-  #lite-mode-root.lm-skin-monochrome .unified-btn.active {
-    background: #09090b !important;
+  #lite-mode-root.lm-skin-monochrome .lm-btn-copy-sales,
+  #lite-mode-root.lm-skin-monochrome .pu-btn-search,
+  #lite-mode-root.lm-skin-monochrome .pu-btn-exec,
+  #lite-mode-root.lm-skin-monochrome .pu-mini-btn.pri,
+  #lite-mode-root.lm-skin-monochrome .pu-mini-btn.teal,
+  #lite-mode-root.lm-skin-monochrome .ads-type-btn.active,
+  #lite-mode-root.lm-skin-monochrome .ads-sub-btn.active,
+  #lite-mode-root.lm-skin-monochrome .sv-sub-seg button.active,
+  #lite-mode-root.lm-skin-monochrome .cos-btn-orange,
+  #lite-mode-root.lm-skin-monochrome .cos-btn-green,
+  #lite-mode-root.lm-skin-monochrome .cos-btn-teal,
+  #lite-mode-root.lm-skin-monochrome .pb-btn-boost,
+  #lite-mode-root.lm-skin-monochrome .pb-btn-auto.on,
+  #lite-mode-root.lm-skin-monochrome .tm-btn-push-all {
+    background: #111111 !important;
     color: #ffffff !important;
-    border-color: #09090b !important;
+    border-color: #111111 !important;
+    box-shadow: none !important;
   }
-  #lite-mode-root.lm-skin-monochrome .lm-msg.seller {
-    background: #e4e4e7;
-    border-color: #a1a1aa;
+  body.cs-theme-monochrome .local-tool-btn,
+  body.cs-theme-monochrome .btn-force-stop-ai,
+  body.cs-theme-monochrome .tool-btn.ram,
+  body.cs-theme-monochrome .btn-bulk-ops,
+  body.cs-theme-monochrome .btn-free-ram-inline,
+  body.cs-theme-monochrome .cs-help-btn,
+  #lite-mode-root.lm-skin-monochrome .local-tool-btn,
+  #lite-mode-root.lm-skin-monochrome .lm-ram-pill,
+  #lite-mode-root.lm-skin-monochrome .lm-mkt-pill,
+  #lite-mode-root.lm-skin-monochrome .lm-btn-chat-buyer,
+  #lite-mode-root.lm-skin-monochrome .lm-quick-chip,
+  #lite-mode-root.lm-skin-monochrome .cs-help-btn,
+  #lite-mode-root.lm-skin-monochrome .pu-mini-btn.xlsx,
+  #lite-mode-root.lm-skin-monochrome .ads-wallet-pill,
+  #lite-mode-root.lm-skin-monochrome .ads-sub-seg {
+    background: #f4f4f5 !important;
+    color: #18181b !important;
+    border-color: #d4d4d8 !important;
   }
+  body.cs-theme-monochrome .st-badge.chat,
+  body.cs-theme-monochrome .st-badge.ret,
+  body.cs-theme-monochrome .tab-pill,
+  body.cs-theme-monochrome .uc-unread,
+  #lite-mode-root.lm-skin-monochrome .st-badge.chat,
+  #lite-mode-root.lm-skin-monochrome .st-badge.ret,
+  #lite-mode-root.lm-skin-monochrome .lm-tab-pill,
+  #lite-mode-root.lm-skin-monochrome .lm-tag.unread,
+  #lite-mode-root.lm-skin-monochrome .lm-mini-badge,
+  #lite-mode-root.lm-skin-monochrome .unread-grp .lm-grp-cnt,
+  #lite-mode-root.lm-skin-monochrome .lm-live-dot,
+  body.cs-theme-monochrome .st-power-switch.on,
+  #lite-mode-root.lm-skin-monochrome .st-power-switch.on {
+    background: #18181b !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+  body.cs-theme-monochrome .uc-group-hdr.unread-grp,
+  #lite-mode-root.lm-skin-monochrome .lm-group-hdr.unread-grp {
+    background: #e4e4e7 !important;
+    color: #09090b !important;
+    border-left-color: #09090b !important;
+    border-bottom-color: #d4d4d8 !important;
+  }
+  body.cs-theme-monochrome .uc-cell.active,
+  #lite-mode-root.lm-skin-monochrome .lm-chat-row.selected,
+  #lite-mode-root.lm-skin-monochrome .lm-ord-row.selected {
+    background: #e4e4e7 !important;
+    border-left-color: #09090b !important;
+  }
+  body.cs-theme-monochrome .uc-cell.unread,
+  #lite-mode-root.lm-skin-monochrome .lm-chat-row.unread {
+    background: #fafafa;
+  }
+  #lite-mode-root.lm-skin-monochrome .lm-msg.seller,
+  #lite-mode-root.lm-skin-monochrome .lm-msg.seller.tiktok {
+    background: #e4e4e7 !important;
+    border-color: #a1a1aa !important;
+    color: #09090b !important;
+  }
+  #lite-mode-root.lm-skin-monochrome .lm-prod-price,
+  #lite-mode-root.lm-skin-monochrome .cos-count-text,
+  #lite-mode-root.lm-skin-monochrome .cos-sec-title,
+  #lite-mode-root.lm-skin-monochrome .cos-table-head {
+    color: #09090b !important;
+  }
+  #lite-mode-root.lm-skin-monochrome .cos-table-head,
+  #lite-mode-root.lm-skin-monochrome .cos-sec-head,
+  #lite-mode-root.lm-skin-monochrome .cos-green-box,
+  #lite-mode-root.lm-skin-monochrome .ads-status-strip,
+  #lite-mode-root.lm-skin-monochrome .pu-status-inline,
+  #lite-mode-root.lm-skin-monochrome .pu-xlsx-bar {
+    background: #f4f4f5 !important;
+    border-color: #d4d4d8 !important;
+    color: #18181b !important;
+  }
+  #lite-mode-root.lm-skin-monochrome .lm-prod-link,
+  body.cs-theme-monochrome .btn-load-all,
+  body.cs-theme-monochrome .btn-activate-all {
+    background: #f4f4f5 !important;
+    border-color: #a1a1aa !important;
+    color: #18181b !important;
+  }
+  #lite-mode-root.lm-skin-monochrome .pu-store-bar,
+  #lite-mode-root.lm-skin-monochrome .pb-autopilot-card,
+  #lite-mode-root.lm-skin-monochrome .ads-kpi-card.plotted,
+  #lite-mode-root.lm-skin-monochrome .pb-kpi-card,
+  #lite-mode-root.lm-skin-monochrome .ab-kpi-card {
+    border-top-color: #18181b !important;
+    border-left-color: #18181b !important;
+  }
+  body.cs-theme-monochrome .st-dot-single.loaded,
+  #lite-mode-root.lm-skin-monochrome .st-dot-single.loaded,
+  #lite-mode-root.lm-skin-monochrome .lm-mini-dot.loaded {
+    background: #18181b !important;
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.2) !important;
+  }
+  body.cs-theme-monochrome .st-dot-single.login,
+  #lite-mode-root.lm-skin-monochrome .st-dot-single.login,
+  #lite-mode-root.lm-skin-monochrome .lm-mini-dot.login {
+    background: #71717a !important;
+    box-shadow: none !important;
+  }
+  /* Logo Lapak & Logo Platform Shopee / Tokopedia / TikTok TETAP BERWARNA penuh */
+  body.cs-theme-monochrome .st-logo,
+  body.cs-theme-monochrome .st-plat-icon,
+  body.cs-theme-monochrome .uc-plat-icon,
+  #lite-mode-root.lm-skin-monochrome .st-logo,
+  #lite-mode-root.lm-skin-monochrome .st-plat-icon,
+  #lite-mode-root.lm-skin-monochrome .lm-plat-ico,
+  #lite-mode-root.lm-skin-monochrome .lm-mini-plat,
+  #lite-mode-root.lm-skin-monochrome .pu-store-under img,
+  #lite-mode-root.lm-skin-monochrome .dr-store-chip img {
+    filter: none !important;
+  }
+  /* Preset chip untuk Dinamika Ukuran Font */
+  .cs-dyn-presets {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .cs-dyn-preset-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 99px;
+    padding: 3px 9px;
+    font-size: 10.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .cs-dyn-preset-btn:hover {
+    border-color: #2cbeaf;
+    color: #0f766e;
+    background: #f0fdfa;
+  }
+  .cs-dyn-preset-btn.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+  }
+  .cs-dyn-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cs-dyn-pill {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 10.8px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+  }
+  .cs-dyn-pill b { color: #0f766e; }
+  .cs-dyn-preview-box {
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .cs-dyn-prev-h { font-weight: 800; color: #0f172a; line-height: 1.22; letter-spacing: -0.3px; }
+  .cs-dyn-prev-s { font-weight: 700; color: #334155; line-height: 1.32; }
+  .cs-dyn-prev-b { font-weight: 500; color: #475569; line-height: 1.48; }
 
   /* Modal Pusat Pengaturan Terpadu (6 Tab) */
   #csSettingsHubBackdrop {
@@ -8313,7 +8607,7 @@
 </style>
 </head>
 <body>
-<div id="csGlobalWallpaperLayer" aria-hidden="true"><div class="cs-wp-img"></div></div>
+<div id="csGlobalWallpaperLayer" aria-hidden="true"><div class="cs-wp-img"></div><div class="cs-wp-veil"></div></div>
 
 <div id="sidebar">
   <div class="sb-header">
@@ -8390,7 +8684,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.2</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.3</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -9299,7 +9593,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 4.1.2</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 4.1.3</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -9310,7 +9604,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v4.1.2 → Terbaru: v4.1.2</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v4.1.3 → Terbaru: v4.1.3</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -9512,7 +9806,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v4.1.2</span>
+        <span class="cs-hub-ver-pill">v4.1.3</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -9545,10 +9839,15 @@
       <div class="cs-hub-content">
         <!-- TAB 1: TAMPILAN & TEMA -->
         <div class="cs-hub-pane active" data-hub-pane="APPEARANCE">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 11px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:9px;">
+            <span style="font-size:11.8px; font-weight:700; color:#0f766e;">Pengaturan Display — Tema, Wallpaper Autofit Penuh, Font &amp; Dinamika Ukuran</span>
+            <button type="button" id="csHubBtnResetDisplay" class="sa-btn-sec" style="padding:4px 10px; font-size:11.2px; font-weight:800; color:#b91c1c; border-color:#fecaca; background:#ffffff;" onclick="CodeshopSettingsHub.resetDisplayDefaults()">↺ Reset Default Display</button>
+          </div>
+
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Tema &amp; Skin Visual</span>
-              <span style="font-size:10.8px; color:#0f766e; font-weight:700;">Langsung aktif tanpa reload</span>
+              <span style="font-size:10.6px; color:#0f766e; font-weight:700;">Monochrome: Logo Lapak &amp; Shopee/Tokped tetap berwarna</span>
             </div>
             <div class="cs-skin-cards" id="csHubSkinCards">
               <button type="button" class="cs-skin-card" data-skin-id="default" onclick="CodeshopSettingsHub.setSkin('default')">
@@ -9576,11 +9875,8 @@
 
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
-              <span>Wallpaper Kustom Lokal (Blur &amp; Fade)</span>
-              <select id="csHubWpScope" class="pu-select" style="height:26px;" onchange="CodeshopSettingsHub.onAppearanceControlChange()">
-                <option value="CHAT">Target: Ruang Chat Lite</option>
-                <option value="ALL">Target: Ruang Chat + Latar Workspace</option>
-              </select>
+              <span>Wallpaper Kustom Lokal (Force Autofit Semua Permukaan)</span>
+              <span class="cs-hub-val-pill" style="min-width:auto;">Autofit 100% • Tanpa Bolong</span>
             </div>
             <input type="file" id="csHubWpFileInput" accept="image/*" style="display:none;" onchange="CodeshopSettingsHub.onWallpaperFilePick(event)">
             <div class="cs-wp-preview-box">
@@ -9600,24 +9896,42 @@
             </div>
             <div class="cs-hub-slider-row">
               <span style="font-size:11.6px; font-weight:700; color:#334155; min-width:86px;">Fade / Pudar</span>
-              <input type="range" id="csHubWpFade" min="0" max="92" step="2" value="60" oninput="CodeshopSettingsHub.onAppearanceControlChange()">
-              <span id="csHubWpFadeVal" class="cs-hub-val-pill">60%</span>
+              <input type="range" id="csHubWpFade" min="0" max="92" step="2" value="56" oninput="CodeshopSettingsHub.onAppearanceControlChange()">
+              <span id="csHubWpFadeVal" class="cs-hub-val-pill">56%</span>
             </div>
           </div>
 
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
-              <span>Jenis Huruf (6 Pilihan Font) &amp; Skala Dinamis</span>
+              <span>Jenis Huruf (6 Pilihan Font) &amp; Dinamika Ukuran Font</span>
               <button type="button" class="sa-btn-sec" style="padding:3px 8px; font-size:11px;" onclick="CodeshopSettingsHub.resetTypography()">↺ Reset Font</button>
             </div>
             <div class="cs-font-grid" id="csHubFontGrid"></div>
-            <div class="cs-hub-slider-row">
-              <span style="font-size:11.6px; font-weight:700; color:#334155; min-width:96px;">Skala Huruf</span>
-              <input type="range" id="csHubFontScale" min="85" max="125" step="5" value="100" oninput="CodeshopSettingsHub.onAppearanceControlChange()">
-              <span id="csHubFontScaleVal" class="cs-hub-val-pill">100%</span>
+            <div class="cs-hub-sec-sub" style="margin-top:2px;">
+              Atur <b>selisih besar-kecil (kontras hirarki)</b> antara <b>Header</b>, <b>Sub-Header</b>, dan <b>Isi</b>. Semakin tinggi dinamika, Header makin besar menonjol dan Isi makin ringkas padat.
             </div>
-            <div id="csHubFontPreview" style="padding:9px 11px; border-radius:8px; background:#ffffff; border:1px solid #e2e8f0; color:#0f172a; line-height:1.45;">
-              <b>Pratinjau Huruf:</b> Halo Kak! Printer Thermal Codeshop CBT-58I &amp; Label 33x15 Ready Stock di semua cabang. (Rp 1.250.000)
+            <div class="cs-hub-slider-row">
+              <span style="font-size:11.6px; font-weight:700; color:#334155; min-width:118px;">Dinamika Ukuran</span>
+              <input type="range" id="csHubFontDynamics" min="0" max="100" step="5" value="50" oninput="CodeshopSettingsHub.onAppearanceControlChange()">
+              <span id="csHubFontDynamicsVal" class="cs-hub-val-pill" style="min-width:84px;">50% Standar</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="cs-dyn-presets" id="csHubDynPresets">
+                <button type="button" class="cs-dyn-preset-btn" data-dyn="0" onclick="CodeshopSettingsHub.setFontDynamics(0)">Flat (0%)</button>
+                <button type="button" class="cs-dyn-preset-btn" data-dyn="50" onclick="CodeshopSettingsHub.setFontDynamics(50)">Bawaan (50%)</button>
+                <button type="button" class="cs-dyn-preset-btn" data-dyn="75" onclick="CodeshopSettingsHub.setFontDynamics(75)">Tegas (75%)</button>
+                <button type="button" class="cs-dyn-preset-btn" data-dyn="100" onclick="CodeshopSettingsHub.setFontDynamics(100)">Maksimal (100%)</button>
+              </div>
+              <div class="cs-dyn-pills">
+                <span class="cs-dyn-pill">Header: <b id="csDynHeaderPx">16.5px</b></span>
+                <span class="cs-dyn-pill">Sub: <b id="csDynSubPx">13.8px</b></span>
+                <span class="cs-dyn-pill">Isi: <b id="csDynBodyPx">12px</b></span>
+              </div>
+            </div>
+            <div id="csHubFontPreview" class="cs-dyn-preview-box">
+              <div id="csDynPrevHeader" class="cs-dyn-prev-h">Header Utama — Codeshop Workspace</div>
+              <div id="csDynPrevSub" class="cs-dyn-prev-s">Sub-Header — Printer Thermal &amp; Label Barcode</div>
+              <div id="csDynPrevBody" class="cs-dyn-prev-b">Isi Konten: Halo Kak! Printer Thermal Codeshop CBT-58I &amp; Label 33x15 Ready Stock di semua cabang. (Rp 1.250.000)</div>
             </div>
           </div>
         </div>
@@ -9678,7 +9992,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v4.1.2</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v4.1.3</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -9756,7 +10070,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v4.1.2</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v4.1.3</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -9894,7 +10208,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v4.1.2</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v4.1.3</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -9964,7 +10278,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v4.1.2</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v4.1.3</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -10236,6 +10550,7 @@
 </div>
 
 <div id="lite-mode-root" aria-label="Dashboard Mode Lite Pure API">
+  <div id="csLiteWallpaperLayer" aria-hidden="true"><div class="cs-wp-img"></div><div class="cs-wp-veil"></div></div>
   <aside id="lmSidebar" aria-label="Panel Lapak Mode Lite">
     <div class="lm-sb-header lm-sb-full-only">
       <div class="cs-brand-dd" id="liteBrandDd" oncontextmenu="LiteModeEngine.onBrandDropdownContextMenu('liteBrandDd', event)">
@@ -10371,7 +10686,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.2</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.3</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -27687,7 +28002,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '4.1.2'
+        version: '4.1.3'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -28761,7 +29076,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '4.1.2', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '4.1.3', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -30482,7 +30797,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v4.1.2)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v4.1.3)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -31366,14 +31681,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v4.1.2', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v4.1.3', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v4.1.2', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v4.1.3', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -31524,7 +31839,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v4.1.2');
+          const titleHasVer = String(document.title || '').includes('v4.1.3');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -31558,7 +31873,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v4.1.2');
+          showToast('✅ Probe Toast Stack v4.1.3');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -31619,8 +31934,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v4.1.2 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v4.1.2 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v4.1.3 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v4.1.3 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -31633,34 +31948,37 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '4.1.2' && res.vDesk.includes('4.1.2') && res.vLite.includes('4.1.2') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '4.1.3' && res.vDesk.includes('4.1.3') && res.vLite.includes('4.1.3') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
 
-        // 18i. Pusat Pengaturan Terpadu 6-Tab (Tombol ⚙, Ctrl+,, Monochrome, 6 Font & Skala)
-        await _stTestControl('Windows UX (T3–T6)', 'Pusat Pengaturan 6-Tab (⚙, Ctrl+,, Monochrome, 6 Font & Skala)', () => {
+        // 18i. Pusat Pengaturan Terpadu 6-Tab (⚙, Ctrl+,, Autofit Wallpaper, Monochrome Warna Logo, Dinamika Font 24/16/10 & Reset Display)
+        await _stTestControl('Windows UX (T3–T6)', 'Pusat Pengaturan 6-Tab (Wallpaper Autofit, Monochrome Logo, Dinamika Font & Reset)', () => {
           if (!window.CodeshopSettingsHub) return '__NOT_FOUND__';
           const hasBtns = Boolean(
             document.getElementById('btnOpenSettingsDesk') &&
             document.getElementById('btnOpenSettingsLite') &&
-            document.getElementById('btnSidebarSettingsDesk') &&
-            document.getElementById('btnSidebarSettingsLite')
+            document.getElementById('csHubBtnResetDisplay') &&
+            document.getElementById('csGlobalWallpaperLayer') &&
+            document.getElementById('csLiteWallpaperLayer')
           );
           window.dispatchEvent(new KeyboardEvent('keydown', { key: ',', ctrlKey: true, bubbles: true, cancelable: true }));
           const opened = document.getElementById('csSettingsHubBackdrop')?.classList.contains('show');
           const tabCount = document.querySelectorAll('#csSettingsHubBackdrop .cs-hub-tab').length;
           const fontCount = document.querySelectorAll('#csHubFontGrid .cs-font-card').length;
           const skinCount = document.querySelectorAll('#csHubSkinCards .cs-skin-card').length;
+          const dynMax = window.CodeshopSettingsHub.computeFontDynamicsSizes?.(100);
+          const dynOk = Boolean(dynMax && dynMax.header === 24 && dynMax.sub === 16 && dynMax.body === 10);
           window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
           const closed = !document.getElementById('csSettingsHubBackdrop')?.classList.contains('show');
-          return { hasBtns, opened, tabCount, fontCount, skinCount, closed };
+          return { hasBtns, opened, tabCount, fontCount, skinCount, dynOk, closed };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.hasBtns && res.opened && res.tabCount === 6 && res.fontCount >= 7 && res.skinCount === 5 && res.closed),
-          info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, skins=${res?.skinCount}`
+          ok: Boolean(res && res.hasBtns && res.opened && res.tabCount === 6 && res.fontCount >= 7 && res.skinCount === 5 && res.dynOk && res.closed),
+          info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v4.1.2)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v4.1.3)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -42561,7 +42879,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v4.1.2 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v4.1.3 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -67550,7 +67868,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v4.1.2) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v4.1.3) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -68275,7 +68593,7 @@ ${esc(transTxt)}</div>`
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '4.1.2';
+        : '4.1.3';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -69713,7 +70031,7 @@ ${esc(transTxt)}</div>`
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v4.1.2: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v4.1.3: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -69732,10 +70050,9 @@ ${esc(transTxt)}</div>`
     const DEFAULTS = {
       skin: 'default',
       fontId: 'default',
-      fontScale: 100,
-      wpScope: 'CHAT',
+      fontDynamics: 50,
       wpBlur: 4,
-      wpFade: 60,
+      wpFade: 56,
       wpName: '',
       ctxMenu: true,
       unloadGuard: true,
@@ -69750,12 +70067,36 @@ ${esc(transTxt)}</div>`
     let wpDataUrl = '';
     let activeTab = 'APPEARANCE';
 
+    // Hitung ukuran 3 tingkat hirarki (Header / Sub-Header / Isi) dari Dinamika 0%..100%
+    // 0% Flat: 14 / 13 / 12.5  |  50% Bawaan: 16.5 / 13.8 / 12  |  100% Maksimal: 24 / 16 / 10
+    function computeFontDynamicsSizes(dynRaw) {
+      const d = Math.max(0, Math.min(100, Number(dynRaw ?? 50)));
+      let header, sub, body;
+      if (d <= 50) {
+        const t = d / 50;
+        header = 14 + (16.5 - 14) * t;
+        sub = 13 + (13.8 - 13) * t;
+        body = 12.5 + (12 - 12.5) * t;
+      } else {
+        const t = (d - 50) / 50;
+        header = 16.5 + (24 - 16.5) * t;
+        sub = 13.8 + (16 - 13.8) * t;
+        body = 12 + (10 - 12) * t;
+      }
+      const round1 = (v) => Math.round(v * 10) / 10;
+      const label = d <= 10 ? 'Flat' : (d <= 35 ? 'Halus' : (d <= 60 ? 'Standar' : (d <= 85 ? 'Tegas' : 'Maksimal')));
+      return { dyn: d, label, header: round1(header), sub: round1(sub), body: round1(body) };
+    }
+
     function loadPrefs() {
       try {
         const raw = localStorage.getItem(LS_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') prefs = Object.assign({}, DEFAULTS, parsed);
+          if (parsed && typeof parsed === 'object') {
+            prefs = Object.assign({}, DEFAULTS, parsed);
+            if (typeof parsed.fontDynamics !== 'number') prefs.fontDynamics = DEFAULTS.fontDynamics;
+          }
         }
         const legacySkin = localStorage.getItem('CODESHOP_LITE_SKIN_V1');
         if (legacySkin && (!raw || !JSON.parse(raw).skin)) prefs.skin = legacySkin;
@@ -69773,84 +70114,89 @@ ${esc(transTxt)}</div>`
 
     function applyTypography() {
       const f = FONT_CHOICES.find((x) => x.id === prefs.fontId) || FONT_CHOICES[0];
-      const scale = Math.max(85, Math.min(125, Number(prefs.fontScale) || 100)) / 100;
+      const sz = computeFontDynamicsSizes(prefs.fontDynamics);
       let styleEl = document.getElementById('csDynamicTypographyStyle');
       if (!styleEl) {
         styleEl = document.createElement('style');
         styleEl.id = 'csDynamicTypographyStyle';
         document.head.appendChild(styleEl);
       }
-      const px = (base) => `${(base * scale).toFixed(2)}px`;
       const fontRule = f.id !== 'default'
         ? `body, #sidebar, #workspace, #lite-mode-root, button, input, select, textarea { font-family: ${f.stack}; }\n`
         : '';
-      const scaleRule = scale !== 1 ? `
-        body, #lite-mode-root { font-size: ${px(13)}; }
-        .store-item { font-size: ${px(13)}; }
-        .unified-btn { font-size: ${px(12.8)}; }
-        .tab-btn, .lm-tab-btn { font-size: ${px(12.6)}; }
-        .lm-chat-name { font-size: ${px(13.5)}; }
-        .lm-chat-preview { font-size: ${px(12.4)}; }
-        .lm-msg-text { font-size: ${px(14.6)}; }
-        .lm-reply-box { font-size: ${px(14)}; }
-        .lm-ord-buyer-name { font-size: ${px(12.6)}; }
-        .lm-ord-sn-line { font-size: ${px(12)}; }
-        .lm-kv-grid, .lm-fin-grid { font-size: ${px(12.2)}; }
-        table.pu-tbl, table.ads-tbl, table.bc-tbl { font-size: ${px(11.8)}; }
-        table.sa-table { font-size: ${px(12.2)}; }
-        table.sv-tbl tbody td { font-size: ${px(10.9)}; }
-        .dr-buyer { font-size: ${px(13)}; }
-        .dr-detail, .dr-turn-box { font-size: ${px(12)}; }
+      const dynRule = sz.dyn !== 50 ? `
+        /* Tier 1: HEADER (${sz.header}px) */
+        .sb-title, .cs-brand-btn, .lm-title, .co-title, .sa-title, .dr-title, .gm-title,
+        .ord-total-big, .cos-title, .us-empty-title, .st-modal-title, .cs-hub-title, .fu-title,
+        .ads-kpi-val, .ab-kpi-val, .pb-kpi-val, .sv-kpi-box b, .bc-kpi-val, .co-m-val,
+        .dr-stat-val, .ms-box-val, #lmRightTitle {
+          font-size: ${sz.header}px !important;
+          line-height: 1.22 !important;
+        }
+        /* Tier 2: SUB-HEADER (${sz.sub}px) */
+        .unified-btn, .tab-btn, .lm-tab-btn, .store-item, .local-tool-btn,
+        .lm-chat-name, .lm-card-title, .lm-ord-buyer-name, .gm-card-title, .gm-acc-title,
+        .ads-table-head, .cos-sec-title, .pu-acc-head-left, .dr-buyer, .ex-card-title,
+        .bc-comp-title, .cs-hub-sec-title, .gh-modal-title, .tm-title, .st-perf-title,
+        .uc-name {
+          font-size: ${sz.sub}px !important;
+          line-height: 1.3 !important;
+        }
+        /* Tier 3: ISI / KONTEN (${sz.body}px) */
+        .lm-msg-text, .lm-chat-preview, .lm-ord-sn-line, .lm-kv-grid, .lm-fin-grid,
+        .lm-prod-title, .lm-reply-box, .oc-body, .ret-body, .sub-text, .item-sku,
+        .uc-msg, .dr-detail, .dr-turn-box, .dr-reply-preview, .pu-prod-title, .pu-sku-meta,
+        table.pu-tbl, table.ads-tbl, table.bc-tbl, table.sa-table, table.sv-tbl tbody td,
+        table.up-table, .cos-buyer, .cos-status-desc, .cos-resi, .ual-item, .gm-log-item,
+        .pb-prod-title, .cs-hub-row-desc, .cs-hub-sec-sub {
+          font-size: ${sz.body}px !important;
+          line-height: 1.44 !important;
+        }
       ` : '';
-      styleEl.textContent = fontRule + scaleRule;
+      styleEl.textContent = fontRule + dynRule;
 
-      const prev = document.getElementById('csHubFontPreview');
-      if (prev) {
-        prev.style.fontFamily = f.stack;
-        prev.style.fontSize = px(13);
-      }
+      const prevBox = document.getElementById('csHubFontPreview');
+      if (prevBox) prevBox.style.fontFamily = f.stack;
+      const pH = document.getElementById('csDynPrevHeader');
+      const pS = document.getElementById('csDynPrevSub');
+      const pB = document.getElementById('csDynPrevBody');
+      if (pH) pH.style.fontSize = `${sz.header}px`;
+      if (pS) pS.style.fontSize = `${sz.sub}px`;
+      if (pB) pB.style.fontSize = `${sz.body}px`;
     }
 
     function applyWallpaper() {
       const hasWp = Boolean(wpDataUrl);
       const blurPx = Math.max(0, Math.min(20, Number(prefs.wpBlur) || 0));
       const fadePct = Math.max(0, Math.min(92, Number(prefs.wpFade) || 0));
-      const opacity = Math.max(0.06, Math.min(1, (100 - fadePct) / 100));
+      const fRatio = fadePct / 100;
+      const veilAlpha = +(fRatio * 0.88).toFixed(3);
+      const panelAlpha = +(0.34 + fRatio * 0.56).toFixed(3);
+      const cardAlpha = +(0.52 + fRatio * 0.42).toFixed(3);
 
-      const chatLayer = document.getElementById('csChatWallpaperLayer');
-      const chatWrap = document.getElementById('lmRightContentWrap');
-      const globLayer = document.getElementById('csGlobalWallpaperLayer');
-
-      if (chatLayer) {
-        const imgDiv = chatLayer.querySelector('.cs-wp-img');
+      const layers = [
+        document.getElementById('csGlobalWallpaperLayer'),
+        document.getElementById('csLiteWallpaperLayer')
+      ];
+      layers.forEach((layer) => {
+        if (!layer) return;
+        const imgDiv = layer.querySelector('.cs-wp-img');
         if (hasWp) {
           if (imgDiv) imgDiv.style.backgroundImage = `url("${wpDataUrl}")`;
-          chatLayer.style.setProperty('--cs-wp-blur', `${blurPx}px`);
-          chatLayer.style.setProperty('--cs-wp-opacity', String(opacity));
-          chatLayer.classList.add('active');
-          chatWrap?.classList.add('has-wp');
+          layer.style.setProperty('--cs-wp-blur', `${blurPx}px`);
+          layer.style.setProperty('--cs-wp-veil-alpha', String(veilAlpha));
+          layer.classList.add('active');
         } else {
           if (imgDiv) imgDiv.style.backgroundImage = '';
-          chatLayer.classList.remove('active');
-          chatWrap?.classList.remove('has-wp');
+          layer.classList.remove('active');
         }
-      }
+      });
 
-      const useGlobal = hasWp && prefs.wpScope === 'ALL';
-      if (globLayer) {
-        const gImg = globLayer.querySelector('.cs-wp-img');
-        if (useGlobal) {
-          if (gImg) gImg.style.backgroundImage = `url("${wpDataUrl}")`;
-          globLayer.style.setProperty('--cs-wp-blur', `${blurPx}px`);
-          globLayer.style.setProperty('--cs-wp-opacity', String(Math.min(0.85, opacity)));
-          globLayer.classList.add('active');
-          document.body.classList.add('cs-wp-global');
-        } else {
-          if (gImg) gImg.style.backgroundImage = '';
-          globLayer.classList.remove('active');
-          document.body.classList.remove('cs-wp-global');
-        }
-      }
+      document.body.style.setProperty('--cs-wp-panel-alpha', String(panelAlpha));
+      document.body.style.setProperty('--cs-wp-card-alpha', String(cardAlpha));
+      document.body.classList.toggle('cs-wp-active', hasWp);
+      document.body.classList.remove('cs-wp-global');
+      document.getElementById('lmRightContentWrap')?.classList.remove('has-wp');
     }
 
     function applySkin(skinId = prefs.skin, notify = false) {
@@ -69892,8 +70238,6 @@ ${esc(transTxt)}</div>`
         btn.classList.toggle('active', btn.dataset.skinId === prefs.skin);
       });
       renderFontGrid();
-      const sc = document.getElementById('csHubWpScope');
-      if (sc) sc.value = prefs.wpScope || 'CHAT';
       const bl = document.getElementById('csHubWpBlur');
       if (bl) bl.value = String(prefs.wpBlur);
       const blV = document.getElementById('csHubWpBlurVal');
@@ -69916,15 +70260,25 @@ ${esc(transTxt)}</div>`
       }
       if (info) {
         info.textContent = wpDataUrl
-          ? `Wallpaper aktif: ${prefs.wpName || 'Gambar Lokal'} (Blur ${prefs.wpBlur}px • Fade ${prefs.wpFade}%)`
+          ? `Autofit Aktif: ${prefs.wpName || 'Gambar Lokal'} (Blur ${prefs.wpBlur}px • Fade ${prefs.wpFade}%)`
           : 'Belum ada wallpaper lokal terpilih.';
       }
       if (clrBtn) clrBtn.disabled = !wpDataUrl;
 
-      const fs = document.getElementById('csHubFontScale');
-      if (fs) fs.value = String(prefs.fontScale);
-      const fsV = document.getElementById('csHubFontScaleVal');
-      if (fsV) fsV.textContent = `${prefs.fontScale}%`;
+      const sz = computeFontDynamicsSizes(prefs.fontDynamics);
+      const dynInp = document.getElementById('csHubFontDynamics');
+      if (dynInp) dynInp.value = String(sz.dyn);
+      const dynV = document.getElementById('csHubFontDynamicsVal');
+      if (dynV) dynV.textContent = `${sz.dyn}% ${sz.label}`;
+      const elH = document.getElementById('csDynHeaderPx');
+      const elS = document.getElementById('csDynSubPx');
+      const elB = document.getElementById('csDynBodyPx');
+      if (elH) elH.textContent = `${sz.header}px`;
+      if (elS) elS.textContent = `${sz.sub}px`;
+      if (elB) elB.textContent = `${sz.body}px`;
+      document.querySelectorAll('#csHubDynPresets .cs-dyn-preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.dyn) === sz.dyn);
+      });
 
       const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
       setChk('csSetCtxMenu', prefs.ctxMenu);
@@ -69941,7 +70295,7 @@ ${esc(transTxt)}</div>`
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '4.1.2'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '4.1.3'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -69991,20 +70345,43 @@ ${esc(transTxt)}</div>`
       showToast(`🔤 Font diubah ke ${f ? f.label : fontId}`);
     }
 
-    function resetTypography() {
-      prefs.fontId = 'default';
-      prefs.fontScale = 100;
+    function setFontDynamics(val) {
+      prefs.fontDynamics = Math.max(0, Math.min(100, Number(val ?? 50)));
       persistPrefs();
       applyTypography();
       syncHubUi();
-      showToast('↺ Font & skala dikembalikan ke bawaan (100%).');
+      const sz = computeFontDynamicsSizes(prefs.fontDynamics);
+      showToast(`🔠 Dinamika Font ${sz.dyn}% (${sz.label}): Header ${sz.header}px • Sub ${sz.sub}px • Isi ${sz.body}px`);
+    }
+
+    function resetTypography() {
+      prefs.fontId = 'default';
+      prefs.fontDynamics = 50;
+      persistPrefs();
+      applyTypography();
+      syncHubUi();
+      showToast('↺ Font & dinamika ukuran dikembalikan ke bawaan (50% Standar).');
+    }
+
+    function resetDisplayDefaults() {
+      prefs.skin = DEFAULTS.skin;
+      prefs.fontId = DEFAULTS.fontId;
+      prefs.fontDynamics = DEFAULTS.fontDynamics;
+      prefs.wpBlur = DEFAULTS.wpBlur;
+      prefs.wpFade = DEFAULTS.wpFade;
+      prefs.wpName = '';
+      wpDataUrl = '';
+      try { localStorage.removeItem(LS_WP_KEY); } catch (_) {}
+      persistPrefs();
+      applyAll();
+      syncHubUi();
+      showToast('↺ Pengaturan Display (Tema, Wallpaper, Font & Dinamika) dikembalikan ke default.');
     }
 
     function onAppearanceControlChange() {
-      prefs.wpScope = document.getElementById('csHubWpScope')?.value || 'CHAT';
       prefs.wpBlur = Number(document.getElementById('csHubWpBlur')?.value ?? 4);
-      prefs.wpFade = Number(document.getElementById('csHubWpFade')?.value ?? 60);
-      prefs.fontScale = Number(document.getElementById('csHubFontScale')?.value ?? 100);
+      prefs.wpFade = Number(document.getElementById('csHubWpFade')?.value ?? 56);
+      prefs.fontDynamics = Number(document.getElementById('csHubFontDynamics')?.value ?? 50);
       persistPrefs();
       applyTypography();
       applyWallpaper();
@@ -70130,7 +70507,7 @@ ${esc(transTxt)}</div>`
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '4.1.2',
+        version: '4.1.3',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -70143,7 +70520,7 @@ ${esc(transTxt)}</div>`
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v4.1.2_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v4.1.3_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');
@@ -70200,7 +70577,10 @@ ${esc(transTxt)}</div>`
       switchTab,
       setSkin,
       setFont,
+      setFontDynamics,
+      computeFontDynamicsSizes,
       resetTypography,
+      resetDisplayDefaults,
       onAppearanceControlChange,
       onWallpaperFilePick,
       clearWallpaper,
