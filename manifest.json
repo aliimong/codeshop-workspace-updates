@@ -1,9 +1,9 @@
 {
-  "version": "4.1.3",
+  "version": "4.1.4",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "472f3f4457685a59261314d2aaa1c1ee441155e32e02df1c3aca3704727a1a4f",
-  "notes": "v4.1.3 (Penyempurnaan Display & Pusat Pengaturan — Autofit Wallpaper Penuh, Monochrome Berwarna Logo, Dinamika Ukuran Font & Reset Default Display • 0% Ubah API): • Wallpaper Kustom Lokal kini Force Autofit 100% di seluruh permukaan Codeshop Desk & Lite (sidebar, header, daftar, ruang chat, kartu & tabel) tanpa ada bagian yang bolong, tetap mendukung slider Blur (0–20px) & Fade (0–92%); • Tombol khusus '↺ Reset Default Display' langsung di Tab Tampilan & Tema untuk mengembalikan Tema, Wallpaper, Font & Dinamika Ukuran dalam 1 klik; • Skin Monochrome kini murni via palet UI (tanpa filter grayscale di container) sehingga Logo Lapak serta Logo Shopee / Tokopedia / TikTok tetap tampil berwarna penuh; • Dinamika Ukuran Font (0%–100%): mengatur kontras hirarki besar-kecil antara Header, Sub-Header, dan Isi (Flat 14/13/12.5px • Bawaan 16.5/13.8/12px • Maksimal 24/16/10px) lengkap dengan 4 tombol preset & pratinjau 3 tingkat langsung.",
-  "releasedAt": "17 Des 2026 08:52 WIB",
+  "sha256": "dea5a2dd4be8dfc7d02220da786998db151ba06a04fbd4af50d56124f9232099",
+  "notes": "v4.1.4 (Fix Upload Foto TTS, Badge Foto X/9 & Video/No Video Shopee+TTS, Drag & Drop Rearrange Foto, AI Pure API Product Lookup, Anti-Halusinasi & Emoji 😊): • Upload Foto Tokopedia/TikTok diperbaiki total sesuai API asli: membaca web_upload_domain.normal (seller-id.tokopedia.com/top/v1) & app_upload_domain.normal (imagex-ap-singapore-1.bytevcloudapi.com) + Cookie + X-Storage-U + CallbackArgs + parameter image_uri pada /multimedia/image/get (tidak lagi ENOTFOUND imagex-va.tiktokv.com); • Kelola Produk (Shopee & Tokopedia/TikTok) kini menghidrasi data asli get_product_info / local/product/get secara paralel di latar belakang sehingga menampilkan jumlah Foto X/9 yang akurat beserta badge eksplisit Video / No Video; • Foto Produk 9 Slot kini mendukung Drag & Drop untuk mengatur ulang urutan (#1 Cover s.d. #9) serta tombol '📥 Muat Foto Produk' untuk memuat & menyusun ulang foto existing produk; • Aico AI: fallback otomatis menembak Pure API Chat (Shopee & Tokopedia/TikTok) saat kartu produk gagal terbaca di webview DOM; detektor anti-halusinasi memaksa ESCALATE jika tipe perangkat tidak ada di database lokal (plus tambah Xprinter XP-420B = Direct Thermal tanpa ribbon); dan aturan vibes happy 😊 untuk info stok ready/kabar baik (🙏 khusus maaf/kendala).",
+  "releasedAt": "17 Des 2026 14:25 WIB",
   "installerUrl": ""
 }
