@@ -1,9 +1,9 @@
 {
-  "version": "4.1.8",
+  "version": "4.1.9",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4edf1138a4d1a75bc4733b55f6317de0a97f6e21d9ab2cc3bddc280e4f35693b",
-  "notes": "v4.1.8 (Fix Final 100% Berdasar Capture 6/6 Shopee & Tokopedia/TikTok): • Shopee Video: bebas total dari error 'Slot upload video Shopee tidak muncul' (auto-cari produk tanpa video di katalog + XHR video_list stripper di webview uploader tersembunyi + hover/delete fallback), selesai 5x lebih cepat tanpa tunggu transcode 20 detik, dan langsung simpan via { video_list: [], video_task_id: vid } sesuai Capture #179; • Tokopedia/TikTok Variasi Baru: bebas total dari error code=12052248 dengan ID angka bulat positif murni ('300', '302', '303', ..., SKU '501'...) sesuai Capture #93; • Tokopedia/TikTok Imported Goods & Video: sinkron penuh dengan POST comp/get_schema_v2 (isi lengkap map product_property_normal + session_id) dan verifikasi audit-aware (cek get_audit_version=true + hormati respons resmi is_in_audit=true), menuntaskan false-error 'server masih KOSONG' di toko COS; • Shopee Variasi & Foto: selaraskan model_list (gtin_code, confirm_empty_gtin, ssp_id, cssp_id) dan gallery_image_list (category: 1) sesuai Capture #179 & #360.",
-  "releasedAt": "17 Des 2026 17:38 WIB",
+  "sha256": "57ecc396b3c10da496576d24ba89a4166c1db3bd33fa5375359d65bfbad3163d",
+  "notes": "v4.1.9 (Embedded Directory SKU + Conditional Formatting Multi SKU & SUM Otomatis di Semua Device): • Tanam Permanen Directory SKU (1.137 pemetaan Directory Utama + 71 grup Multi SKU) langsung di dalam aplikasi agar otomatis terupdate di semua device; • Stock Accurate (Lokal): tambah kolom 'SKU Mothership' di sebelah kanan 'SKU (Bersih)', filter pill 'Multi SKU', conditional formatting ungu lembut (#f8e1fb/#fde5ff) untuk anggota Multi SKU yang selalu dikelompokkan atas-bawah berdekatan (tidak terpisah saat disortir), plus baris 'SUM <SKU Mothership>' ungu tegas (#ecc7fb) di bawahnya dengan akumulasi TOTAL, 11 gudang, dan sebaran gudang (kolom Nama Barang kosong) — ikut masuk Export CSV; • Pencocokan Stok di Pesanan & Kelola Produk (Set Stock Accurate 0/10.000): kini menggunakan Directory Utama (1-ke-1) & akumulasi SUM Multi SKU otomatis dengan badge indikator Multi SKU / Dir.",
+  "releasedAt": "17 Des 2026 18:25 WIB",
   "installerUrl": ""
 }

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v4.1.8</title>
+<title>Codeshop Multi-Lapak Workspace v4.1.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -659,8 +659,9 @@
   table.sa-table thead th:hover { background: #334155; }
   table.sa-table thead th.left { text-align: left; }
   table.sa-table thead th.sorted, table.sa-table thead th.wh-focus { background: var(--teal); }
-  table.sa-table thead th.col-sku { position: sticky; left: 0; z-index: 15; min-width: 175px; max-width: 215px; }
-  table.sa-table thead th.col-name { position: sticky; left: 175px; z-index: 15; min-width: 260px; }
+  table.sa-table thead th.col-sku { position: sticky; left: 0; z-index: 16; width: 176px; min-width: 176px; max-width: 176px; }
+  table.sa-table thead th.col-msku { position: sticky; left: 176px; z-index: 16; min-width: 168px; max-width: 208px; border-right: 1.5px solid #475569; }
+  table.sa-table thead th.col-name { min-width: 210px; }
 
   table.sa-table tbody tr.sa-row { background: #ffffff; transition: background 0.08s; }
   table.sa-table tbody tr.sa-row:nth-child(even) { background: #fafafa; }
@@ -670,13 +671,59 @@
     position: sticky; left: 0; z-index: 5; background: inherit;
     font-family: "JetBrains Mono", "Consolas", monospace;
     font-size: 11.5px; font-weight: 700; color: var(--text);
-    white-space: nowrap; max-width: 215px; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; width: 176px; min-width: 176px; max-width: 176px; overflow: hidden; text-overflow: ellipsis;
   }
-  table.sa-table tbody tr.sa-row td.col-name {
-    position: sticky; left: 175px; z-index: 5; background: inherit;
-    font-weight: 600; color: #1e293b; max-width: 340px; line-height: 1.32;
+  table.sa-table tbody tr.sa-row td.col-msku {
+    position: sticky; left: 176px; z-index: 5; background: inherit;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11.2px; font-weight: 600; color: #334155;
+    white-space: nowrap; min-width: 168px; max-width: 208px; overflow: hidden; text-overflow: ellipsis;
     border-right: 1.5px solid var(--border);
   }
+  table.sa-table tbody tr.sa-row td.col-name {
+    font-weight: 600; color: #1e293b; min-width: 210px; max-width: 310px; line-height: 1.32;
+  }
+  /* Conditional Formatting Multi SKU (Ungu lembut anggota + Ungu tegas baris SUM) */
+  table.sa-table tbody tr.sa-row.sa-multi-member { background: #f8e1fb; }
+  table.sa-table tbody tr.sa-row.sa-multi-member.alt { background: #fde5ff; }
+  table.sa-table tbody tr.sa-row.sa-multi-member:hover { background: #f3d0fa; }
+  table.sa-table tbody tr.sa-row.sa-multi-member td { border-bottom-color: #e9c4f2; border-right-color: #eed2f6; }
+  table.sa-table tbody tr.sa-row.sa-multi-member td.col-msku { color: #6b21a8; font-weight: 700; border-right-color: #d8a2f0; }
+
+  table.sa-table tbody tr.sa-row.sa-multi-sum { background: #ecc7fb; }
+  table.sa-table tbody tr.sa-row.sa-multi-sum:hover { background: #e3b5f8; }
+  table.sa-table tbody tr.sa-row.sa-multi-sum td {
+    border-top: 1px solid #d8a2f0;
+    border-bottom: 2px solid #c084fc;
+    border-right-color: #dfaff4;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  table.sa-table tbody tr.sa-row.sa-multi-sum td.col-sku {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-size: 11.8px; font-weight: 800; color: #000000; letter-spacing: -0.1px;
+  }
+  table.sa-table tbody tr.sa-row.sa-multi-sum td.col-msku {
+    color: #581c87; font-weight: 800; border-right-color: #c084fc;
+  }
+  table.sa-table tbody tr.sa-row.sa-multi-sum td.col-tot { background: rgba(147, 51, 234, 0.12); }
+  .sa-multi-badge {
+    display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 4px;
+    background: #ede9fe; color: #7c3aed; border: 1px solid #d8b4fe;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-size: 9.5px; font-weight: 800; vertical-align: middle;
+  }
+  .sa-sum-badge {
+    display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 4px;
+    background: #7e22ce; color: #ffffff;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-size: 9.5px; font-weight: 800; vertical-align: middle;
+  }
+  .sa-pill.multi-pill { border-color: #d8b4fe; color: #7e22ce; background: #faf5ff; }
+  .sa-pill.multi-pill:hover { border-color: #9333ea; color: #6b21a8; background: #f3e8ff; }
+  .sa-pill.multi-pill.active { background: #7e22ce; color: #ffffff; border-color: #7e22ce; }
+  .lm-stock-pill.multi-sku { background: #f3e8ff; border-color: #c084fc; color: #6b21a8; }
+  .lm-stock-pill.dir-sku { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
   table.sa-table tbody tr.sa-row td.col-num { text-align: right; white-space: nowrap; min-width: 56px; }
   table.sa-table tbody tr.sa-row td.col-num.wh-focus { background: rgba(15, 118, 110, 0.07); }
   table.sa-table tbody tr.sa-row td.col-tot { text-align: right; font-weight: 800; color: var(--text); background: rgba(15, 23, 42, 0.03); min-width: 68px; }
@@ -7916,7 +7963,7 @@
 
 
   /* ============================================================================
-     v4.1.8: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v4.1.9: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -8695,7 +8742,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.8</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.9</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -9604,7 +9651,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 4.1.8</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 4.1.9</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -9615,7 +9662,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v4.1.8 → Terbaru: v4.1.8</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v4.1.9 → Terbaru: v4.1.9</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -9817,7 +9864,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v4.1.8</span>
+        <span class="cs-hub-ver-pill">v4.1.9</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -10003,7 +10050,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v4.1.8</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v4.1.9</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -10081,7 +10128,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v4.1.8</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v4.1.9</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -10219,7 +10266,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v4.1.8</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v4.1.9</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -10289,7 +10336,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v4.1.8</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v4.1.9</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -10395,6 +10442,7 @@
             <button class="sa-pill" id="saPillLow" onclick="setStockStatusFilter('LOW')">Menipis (1–5)</button>
             <button class="sa-pill" id="saPillEmpty" onclick="setStockStatusFilter('EMPTY')">Kosong (0)</button>
             <button class="sa-pill" id="saPillMerged" onclick="setStockStatusFilter('MERGED')">Gabungan P+C</button>
+            <button class="sa-pill multi-pill" id="saPillMulti" onclick="setStockStatusFilter('MULTI')" title="Tampilkan khusus grup Multi SKU (akumulasi beberapa SKU Accurate ke 1 SKU Mothership)">Multi SKU</button>
             <button class="sa-pill" id="saPillWhSpread" title="Urutkan dari item yang stoknya ready di semua gudang hingga yang paling sedikit" onclick="toggleStockSpreadSort()"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="18"/><line x1="15" y1="22" x2="15" y2="18"/><path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg> Sebaran Gudang</button>
           </div>
         </div>
@@ -10406,7 +10454,8 @@
             <div class="sa-stat-chip">Tampil: <b id="saStatShowing">0</b> / <b id="saStatTotalSku">0</b> SKU</div>
             <div class="sa-stat-chip teal">Total Qty Tampil: <b id="saStatQtySum">0</b></div>
             <div class="sa-stat-chip">SKU Gabungan P+C: <b id="saStatMergedCount">0</b></div>
-            <div class="sa-stat-chip amber">Klik kode SKU untuk salin • Klik baris / badge P+C untuk rincian prefix</div>
+            <div class="sa-stat-chip" style="background:#faf5ff; border-color:#d8b4fe; color:#6b21a8;">Multi SKU: <b id="saStatMultiCount" style="color:#7e22ce;">0</b> grup</div>
+            <div class="sa-stat-chip amber">Klik SKU untuk salin • Ungu = Multi SKU + baris SUM</div>
           </div>
         </div>
       </div>
@@ -10697,7 +10746,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.8</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.9</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -19764,6 +19813,300 @@
     'SURABAYA TIMUR': 'SBY.T'
   };
 
+  /* ===========================================================
+     DIRECTORY SKU EMBEDDED (Directory Utama + Multi SKU — Auto-Sync Semua Device)
+     Sumber: Directory SKU.xlsx (1.137 pemetaan aktif • 71 grup Multi SKU)
+     =========================================================== */
+  const CODESHOP_SKU_DIR_MAIN = [["KSN/XA02/PRO","KSN/XA02/PRO"],["IMN/D2/402/2/16","IMN/D2/402/2/16"],["IMN/D3/504/2/16","IMN/D3/504/2/16"],["KSN/TCP669/SNGL/i3","KSN/TCP669/SNGL/i3"],["KSEN/TCP669/SGL/i5","KSEN/TCP669/SGL/i5"],["KSN/TCP669/DUAL/i3","KSN/TCP669/DUAL/i3"],["KSN/TCP669/DUAL/i5","KSN/TCP669/DUAL/i5"],["KSEN/TCP698DUAL/I5","KSEN/TCP698DUAL/I5"],["KSN/XA/920","KSN/XA/920"],["KSN/XA923","KSN/XA923"],["SUNMI/V2/2/16","SUNMI/V2/2/16"],["SUNMI/V2/PRO","SUNMI/V2/PRO"],["SUNMI/V2S/STD","SUNMI/V2S/STD"],["ARGOX/CP2240","ARGOX/CP2240"],["ARGOX/CP2140/(BK)","ARGOX/CP2140/(BK)"],["ARGOX/CP2140/WH","ARGOX/CP2140/WH"],["ARGOX/OS200","ARGOX/OS200"],["ARGOX/OS214/PLUS","ARGOX/OS214/PLUS"],["BIXOLON/SLP/DX220","BIXOLON/SLP/DX220"],["BIXOLON/XD3/40DK","BIXLON/SLP/XD340DK"],["BP/TR/110","BP/TR/110"],["BP/TD/110D","BP/TD/110D"],["CITIZEN/CLE720","CITIZEN/CL/E720"],["CDS/CB160/BT","CDS/CB160/BT"],["CDS/CB199/BT","CDS/CB199/BT"],["EPS/TML90/USBRS232","EPS/TML90/USBRS232"],["HONEY/1962GHD","HONEY/1962GHD"],["HONEYWEL/OD480D","HONEYWEL/OD480D"],["HONEYWEL/PC42ET/UE","HONEYWEL/PC42ET/UE"],["HONEY/PC45T","HONEY/PC45T"],["HONEYWEL/PD45S","HONEYWEL/PD45S"],["HONEYWEL/PD45S/300","HONEYWEL/PD45S/300"],["HPRT/HT/100/USE","HPRT/HT/100/USE"],["HPRT/XT/300/USE","HPRT/XT/300/USE"],["KSN/DT640/BK","KSN/DT640/BK"],["KSN/DT640/WH","KSN/DT640/WH"],["KSN/DT369/BT","KSN/DT369/BT"],["KSN/DT540/BT","KSN/DT540/BT"],["KASSEN/DT/642","KASSEN/DT/642"],["KASSEN/DT/643","KASSEN/DT/643"],["KSEN/E460","KSEN/E460"],["KSN/S4211","KSN/S4211"],["KSN/WL252/WRIST","KSN/WL252/WRIST"],["KSN/WL252/WRIST","KASSN/WRSTBN/252UE"],["KASSEN/HK/200","KASSEN/HK/200"],["KSN/HK300","KSN/HK300"],["KASSEN/HK/400","KASSEN/HK/400"],["POSTEK/C168","POSTEK/C168"],["POSTEK/G2108","POSTEK/G2108"],["POSTEK/I200","POSTEK/I200"],["POSTEK/IQ200","POSTEK/IQ200"],["POSTEK/TX2/USB","POSTEK/TX2/USB"],["SATO/CG408T","SATO/CG408T"],["P/SATO/CL424NX+","SATO/CL424NX"],["CT4LX+RFID","SATO/CT4/LX/203"],["TSC/DA210/203DPI","TSC/DA210/203DPI"],["TSC/M/682T","TSC/M/682T"],["TSC/MB340","TSC/MB340"],["TSC/MB240T","TSC/MB240T"],["TSC/MB241T","TSC/MB241T"],["TSC/MB340","TSC/MB340T/USE"],["TSC/MB341T/300D","TSC/MB341T/300D"],["TSC/MH261T","TSC/MH261"],["TSC/ML241P/200D","TSC/ML241P/200D"],["TSC/PE200","TSC/PE200"],["TSC/TDP225/BK/USB","TSC/TDP225/BK/USB"],["TSC/TDP225/BK/USB","TSC/TDP225/USBNAVY"],["TSC/TDP225/WH","TSC/TDP225/WH"],["TSC/TDP225/W","TSC/TDP225/W"],["TSC/TE200/203DPI","TSC/TE200/203DPI"],["TSC/TE210/UE","TSC/TE210/UE"],["TSC/TE300/300DPI","TSC/TE300/300DPI"],["TSC/TE310/300DPI","TSC/TE310/300DPI"],["TSC/TH240T","TSC/TH240T/203/DPI"],["TSC/TH340T","TSC/TH340T/300D"],["TSC/TL241/203DPI","TSC/TL241/203DPI"],["TSC/TTP244PRO","TSC/TTP244PRO"],["TSC/TTP/345/300DPI","TSC/TTP/345/300DPI"],["TSC/TTP/384/300DPI","TSC/TTP/384/300DPI"],["TSC/TTP542","TSC/TTP542"],["TSC/MH241T","TSC/MH241T"],["TSC/MH341T","TSC/MH341T"],["ZBR/ZD220","ZBR/ZD220"],["ZBR/ZD230","ZBR/ZD230"],["ZBR/ZD421/203DPI","ZBR/ZD421/203DPI"],["ZBR/ZD421/203DPI","ZBR/ZD421/203DPIBT"],["ZBR/ZD421/300DPI","ZBR/ZD421/300DPI"],["ZBR/ZD421/300DPIBT","ZBR/ZD421/300DPIBT"],["ZEBRA/ZD888","ZEBRA/ZD888"],["ZEBRA/ZT421/203DPI","ZEBRA/ZT421/203DPI"],["ZEBRA/ZT421/300DPI","ZEBRA/ZT421/300DPI"],["ZBR/ZT231/203DPIUE","ZBR/ZT231/203DPIUE"],["ZEBRA/ZT231/300","ZEBRA/ZT231/300"],["ZBR/ZT231/203DPIUE","ZEBRA/ZT231/UE"],["ZT411/203D/USB/LAN","ZT411/203D/USB/LAN"],["ZEBRA/ZT411/300DPI","ZEBRA/ZT411/300DPI"],["ZBR/ZT411/300DPIUE","ZBR/ZT411/300DPIUE"],["TSC/ZENPERT/4D520","TSC/ZENPERT/4D520"],["TSC/ZENPERT/4T520","TSC/ZENPERT/4T520"],["P.PVC.BC.VARUNP.25","BLANKCARD/250PCS"],["(500)xFRG/PVC/81754","FRG/PVC/81754"],["PVC/ULTRP/HICO","PVC/ULTRP/HICO"],["FRG/PVC/82266","FRG/PVC/82266"],["BLANKCARD/BC30","BLANKCARD/BC30"],["RFID/MFARE/ECO/CNF","RFID/MIFARE/ECO"],["RFID/MFARE/ECO/CNF","RFID/MFARE/ECO/CNF"],["RFID/MIFARE/ECO/EL","RFID/MIFARE/ECO/EL"],["MIFARE/REWRITE","RFID/MIFARE/WRITE"],["MIFARE/REWRITANDRO","MIFARE/REWRITANDRO"],["RFID/MIFARE/4K","RFID/MIFARE/4K"],["RFID/MIFARE/4K/CNF","RFID/MIFARE/4K/CNF"],["RFID/MIFARE/LUBANG","RFID/MIFARE/LUBANG"],["RFID/MIFARE/MF1CTB","RFID/MIFARE/MF1CTB"],["NFC/NTAG/AMIIGO","MIFARE/NTAG/504"],["RFID/NFC/NTAG/216","MIFARE/NTAG/888"],["RFID/S50/MIFARE","MIFARE/S50"],["RFID/S50/MIFARE","RFID/S50/MIFARE"],["NFC/NTAG/AMIIGO","NFC/NTAG/AMIIGO"],["NFC/NTAG/AMIIGO","RFID/NFC/NTAG/215"],["RFID/NFC/NTAG/216","RFID/NFC/NTAG/216"],["RFID/PROXIMITY","RFID/PROXIMITY"],["RFID/PROXIMITY/ECO","RFID/PROXIMITY/ECO"],["RFID/PROXI/ECO/CNF","RFID/PROXI/ECO/CNF"],["P.RFID.ISOPROX.1386","RFID/PROXIMITY/HID"],["RFID/PROXIMITY/NUM","RFID/PROX/125RCNU"],["RFID/PROX/WRITER","RFID/PROX/WRITER"],["RFID/PROXIMITY/REW","RFID/PROXIMITY/REW"],["RFID/PROX/WRITE","RFID/PROX/WRITE"],["RFID/PROXIMITY/WRT","RFID/PROXIMITY/WRT"],["RFID/FREQ/DUAL","RFID/FREQ/DUAL"],["RFID/PROX/LUBANG","RFID/PROX/LUBANG"],["RFID/PROXIMITY/NUM","RFID/PROXIMITY/NUM"],["RFID/PROXIMITY/PLS","RFID/PROXIMITY/PLS"],["RFID/PROXIMITY/ECO","RFID/PROX/ECO"],["MIFARE/REWRITANDRO","RFID/MIFAWRITANDRO"],["EXTRA/BUBBLE/WRAP","BUBBLE/WRAP"],["EXTRA/BUBBLE/WRAP","BUBBLE/WRAP/BENING"],["EPS/ERC05/BK","EPS/ERC05/BK"],["EPS/ERC09/BK","EPS/ERC09/BK"],["EPS/ERC27/BK","EPS/ERC27/BK"],["EPS/ERC31/BK","EPS/ERC31/BK"],["EPS/ERC38/BK","EPS/ERC38/BK"],["EPS/ERC38/BK/RED","EPS/ERC38/BK/RED"],["EPS/CRTG/LQ310","EPS/CRTG/LQ310"],["EPS/CRTG/LX310","EPS/CRTG/LX310"],["FUJ/PITA/DL3100","FUJ/PITA/DL3100"],["ERC/38/FULLMARK","ERC/38/FULLMARK"],["KSN/INK/HK100/BK","KSN/INK/HD1000/BK"],["KSN/INK/HK200/BK","KASEN/HD/2000(BK)"],["KSN/INK/HK400/BK","KASEN/HD/4000(BK)"],["KSN/INK/HK100/BK","KSN/INK/HK100/BK"],["KSN/INK/HK200/BK","KSN/INK/HK200/BK"],["KSN/INK/HK300/BK","KSN/INK/HK300/BK"],["KSN/INK/HK400/BK","KSN/INK/HK400/BK"],["P.KASEN.HD.4000(W)","KSN/INK/HK400/WH"],["MARK/ERC/38/BK","MARK/ERC/38/BK"],["MARK/ERC/38/PUR","MARK/ERC/38/PUR"],["MARK/ERC/39/BK","MARK/ERC/39/BK"],["MARK/ERC/39/PUR","MARK/ERC/39/PUR"],["PRITE/ERC/38/BK","PRITE/ERC/38/BK"],["PRITE/ERC/38/PUR","PRITE/ERC/38/PUR"],["PRITE/ERC/39/PUR","PRITE/ERC/39/PUR"],["CDS/CK335/BK","CDS/CK335/BK"],["CDS/CK415/BK","CDS/CK415/BK"],["INTEGRAL/CR1000/BK","INTEGRAL/CR1000/BK"],["KSN/K330/BK","KSN/K330/BK"],["KSN/K330/BKRD","KSN/K330/BKRD"],["KSN/K410","KSN/K410"],["LACI/CR4000","LACI/CR4000"],["LACI/CR4000g2","LACI/CR4000g2"],["LACI/CR4100","LACI/CR4100"],["POSIFLEX/CR4100/G2","POSIFLEX/CR4100/G2"],["LACI.SCRBOX.FT460","P.LACI.SCRBOX.FT460"],["LACI/SCRBOX/FT460P","LACI/SCRBOX/FT460P"],["LACI/SCRBOX/MK410","LACI/SCRBOX/MK410"],["CHAS/AKRILIK","CAS/ACRILIC/TRS"],["CHAS/PLASTIK","CHAS/PLASTIK"],["CHAS/PLASTIK","CASING/SOLID/TRANS"],["CHAS/AKRILIK","CHAS/ACRYLIC"],["HITI/CHIP/BK","HITI/CHIP/BK"],["SPART/CHIP/HITI/CL","SPART/CHIP/HITI/CL"],["PART/CHIP/HITI/CL","PART/CHIP/HITI/CL"],["FRG/CLEAN/86177","FRG/CLEAN/DTC1250E"],["CLEAN.AVANSIA10SET","C.CLEAN.AVANSIA10SET"],["CLEAN/ENTRUST/10","CLEAN/ENTRUST/10"],["CLEAN/ENTRUST5","CLEAN/ENTRUST5"],["EVO/CLEAN/ACL003","EVO/CLEAN/ACL003"],["CLEAN/EVO/ACL03/50","CLEAN/EVO/ACL03/50"],["UNIVERSAL/CLEAN","UNIVERSAL/CLEAN"],["CLEAN/DNP/CXD80","CLEAN/DNP/CXD80"],["EVO/CLEAN/CKP0308","EVO/CLEAN/CKP0308"],["FRG/CLEAN/86177","FRG/CLEAN/86177"],["FRG/CLEAN/89200","FRG/CLEAN/89200"],["CLEAN/FARGOHDP6600","CLEAN/FARGOHDP6600"],["CLEAN/3633-0053","CLEAN/3633-0053"],["FRG/CLEAN/86177","CLEAN/FARGO/1250E"],["SMART/CLEAN","SMART/CLEAN"],["ZBR/CLEAN105909169","ZBR/CLEAN105909169"],["ZBR/CLEAN105912707","ZBR/CLEAN105912707"],["CLEAN/ZEBRA/ZC100","CLEAN/ZEBRA/ZC100"],["ZBR/CLEANZC100/OEM","ZBR/CLEANZC100/OEM"],["ZBR/CLEAN/ZC100OEM","ZBR/CLEAN/ZC100OEM"],["ZBR/CLEAN/ZXP3","ZBR/CLEAN/ZXP3"],["POSIFLEX/PD/2800","POSIFLEX/PD/2800"],["POSIFLEX/PD320","POSIFLEX/PD320"],["EPS/LQ310","EPS/LQ310"],["EPSON.LQ.590II","P.EPSON.LQ.590II"],["EPS/LX310","EPS/LX310"],["EPS/TMU220/A/RS232","EPSONTMU220P/RS232"],["EPS/TMU220/A/USB","EPSON/TMU220/P/USB"],["EPSON/TMU220/B/ETH","EPSON/TMU220/B/ETH"],["EPS/TMU220B/RS232","EPS/TMU220B/RS232"],["EPS/TMU220B/USB","EPS/TMU220B/USB"],["EPS/TMU220D/ETH","EPS/TMU220D/ETH"],["EPSONTMU220D/RS232","EPSONTMU220D/RS232"],["EPSON/TMU220/D/USB","EPSON/TMU220/D/USB"],["EPS/TMU220IIB/ETH","EPS/TMU220IIB/ETH"],["EPS/TMU220IIB/PRLL","EPS/TMU220IIB/PRLL"],["EPS/TMU220IIB/RS2","EPS/TMU220IIB/RS2"],["EPS/TMU220IIB/USB","EPS/TMU220IIB/USB"],["EPS/TMU220IID/ETH","EPS/TMU220IID/ETH"],["EPS/TMU220IID/PAR","EPS/TMU220IID/PARL"],["EPS/TMU220IID/RS","EPS/TMU220IID/RS"],["EPS/TMU220IID/USB","EPS/TMU220IID/USB"],["EPSON/TMU220/B/PAR","EPSON/TMU220/B/PAR"],["EPSON/TMU220/D/PAR","EPSON/TMU220/D/PAR"],["EPS/TMU295/LPT","EPS/TMU295/LPT"],["EPS/TMU295/RS232","EPS/TMU295/RS232"],["FUJITSU.DL3100","P.FUJITSU.DL3100"],["MATRIX/7645/AC/LAN","MATRIX/7645/AC/LAN"],["MATRIX/7645/AC","MATRIX/7645/AC"],["DUP/WITER/RFID","DUP/WITER/RFID"],["HAND/DUP/WRIT/EL","HAND/DUP/WRIT/EL"],["HAND/DUP/WRIT/EL","HAND/DUP/WRIT"],["ECR/CLOVER/JET/100","ECR/CLOVER/JET/100"],["KNA/ECR/KCR181S/BK","KNA/ECR/KCR181S/BK"],["OLY/ECR/CM802SD","OLY/ECR/CM802SD"],["S4S/ECR/NR510RB","ECR/SAM4S/NR510"],["FRG/FILM/84053","FAR/FILM/84053"],["FINGERSPOT/4500SDK","FINGERSPOT/4500SDK"],["FSP/REVO/WFV208V3","FSP/REVO/208V3"],["FSPOT/REVO/A232C","FSPOT/REVO/A232C"],["FSPOT/REVO/W202BNC","FSPOT/REVO/W202BNC"],["FSPOT/REVO/W230N","FSPOT/REVO/W230N"],["FSPOT/REVO/W231N","FSPOT/REVO/W231N"],["FSPOT/REVO/204BNC","FSPOT/REVO/204BNC"],["FSPOT/REVO/206BNC","FSPOT/REVO/206BNC"],["FSP/REVO/WFV208V3","FSP/REVO/WFV208V3"],["FSP/REVO/WFV208BNC","FSP/REVO/WFV208BNC"],["FSPOT/REVO/234NCA","FSPOT/REVO/234NCA"],["FSP/VEGA/W2431M","FSP/VEGA/W2431M"],["FINGERSPOT/W2421M","FINGERSPOT/W2421M"],["FPRINT/HIDU/4500","FPRINT/HIDU/4500"],["SOLUTION/P207","SOLUTION/P207"],["SOLUTION/P208","SOLUTION/P208"],["SOLUTION/X105ID","SOLUTION/X105ID"],["HANDLAB/SAMARK","HANDLAB/SAMARK"],["SATO/HLAB/JFOD/AH","SATO/HLAB/JFOD/AH"],["SATO/HLAB/PB230/AA","SATO/HLAB/PB230/AA"],["SATO/HLAB/PB230/AH","SATO/HLAB/PB230/AH"],["HEADPRINT/ARGOX","HEADPRINT/ARGOX"],["HEAD/CSHOP/CB160BT","HEAD/CSHOP/CB160BT"],["HEAD/CSHOP/CB199BT","HEAD/CSHOP/CB199BT"],["HEAD/FAR/C50/1250","HEAD/FAR/C50/1250"],["HEADPRINT/DIGI","C.HEADPRINT.DIGI"],["HEADPRINT/DIGI","HEADPRINT/DIGI"],["SPART.HEAD.HITI","C.SPART.HEAD.HITI"],["HONEY/PC45T","HEAD/HNEYWEL/PC45t"],["POSTEK/HEADPRINT","POSTEK/HEADPRINT"],["TSC/HEAD/244PRO","TSC/HEAD/244PRO"],["SPART.HEAD.SMART","C.SPART.HEAD.SMART"],["TSC.HEAD.MB240","P.TSC.HEAD.MB240"],["TSCHEAD/TE210TE200","P.TSC.HEAD.PE200"],["TSCHEAD/TA210TA200","TSCHEAD/TA210TA200"],["TSC/HEAD/TDP225W","TSC/HEAD/TDP225W"],["TSCHEAD/TE210TE200","TSCHEAD/TE210TE200"],["TSC/HEAD/TTP244","TSC/HEAD/TTP244"],["TSC/HEAD/TTP244PRO","TSC/HEAD/TTP244PRO"],["ZEBRA.HEAD.GT820","ZEBRA/HEAD/GT820"],["ZEBRP.HEAD.GT820","P.ZEBRA.HEAD.GT820"],["SPART.HEAD.ZC300","C.SPART.HEAD.ZC300"],["ZEBRA/HEAD/ZD220","ZEBRA/HEAD/ZD220"],["ZEBRA/HEAD/ZD230","ZEBRA/HEAD/ZD230"],["ZEBRA/HEAD/ZD420","ZEBRA/HEAD/ZD420"],["ZEBRA/HEAD/ZD888","ZEBRA/HEAD/ZD888"],["ZEBRA/HEAD/ZT230","ZEBRA/HEAD/ZT230"],["P.HEAD.ZT411.203DPI","P.HEAD.ZT411.203DPI"],["HEAD/ZT411/300DPI","HEAD/ZT411/300DPI"],["HEAD/ZD421/203DPI","HEAD/ZD421/203DPI"],["CHAS/AKRILIK","CHAS/AKRILIK"],["SPART/HOLDER/110MM","HOLDER/LBL/BIXOLON"],["SPART/HOLDER/110MM","SPART/HOLDER/110MM"],["CR707/2SISI","ENTRUST/CR707"],["P.DATACARD.CR805","P.ENTRUST.CR805"],["SIGMP/DS2","SIGMP/DS2"],["SIGMP/DS3D/2SISI","SIGMP/DS3D/2SISI"],["SIGMP/EM2S","SIGMP/EM2S"],["PRIMACY2/2SISI/318","PRIMACY2/2SISI/318"],["PRIMACY2/1SISI/318","PRIMACY2/1SISI/318"],["ZENIUS/EXPERT","ZENIUS/EXPERT"],["FRG/DTC1250e","FRG/DTC1250e"],["FRG/DTC1250ID","FRG/DTC1250ID"],["FRG/DTC1500/DUAL","FRG/DTC1500/DUAL"],["FARGO.DTC4500e","P.FARGO.DTC4500e"],["FARGO/DTC4500eDUAL","FARGO/DTC4500eDUAL"],["FARGOHDP5000/DUAL","FARGOHDP5000/DUAL"],["FARGO/HDP5000E/DS","FARGO/HDP5000E/DS"],["P/FARGOHDP5000E","FARGO/HDP5000E/SS"],["FARGOHDP5600/EKTP","FARGOHDP5600/EKTP"],["FARGOHDP6600.2SISI","P.FARGOHDP6600.2SISI"],["FARGOHDP6600.1SISI","P.FARGOHDP6600.1SISI"],["HITI/CS200E","HITI/CS200E"],["HITI/CS200e/2SISI","C.HITI.CS200e.2SISI"],["FLIPPER/HITI/CS200","HITI/2SISI/FLIPPER"],["FLIPPER/HITI/CS200","P.HITI.2SISI.FLIPPER"],["HITI/CS200e/2SISI","HITI/CS200e/2SISI"],["SMART/31S","SMART/31S"],["SMART/51S","SMART/51S"],["SMART-51S-DUAL","PRN/IDP/SMART51S"],["MAGIC/ENDURO/3E","MAGIC/ENDURO/3E"],["MAGIC/PRONTO/NEO","MAGIC/PRONTO/NEO"],["SEAORY/S21","SEAORY/S21"],["ZEBRA/ZC300/DUAL","ZEBRA/ZC300/DUAL"],["ZBR/ZC300/SINGLE","ZBR/ZC300/SINGLE"],["SATO/INKROLL/BLACK","SATO/INKROLL/BLACK"],["SAMARK/ROLL","SAMARK/ROLL"],["PORT/LAN/TMT82","PORT/LAN/TMT82"],["IF/TMU220/ETHERNET","IF/TMU220/ETHERNET"],["KABEL/QW2100","KABEL/QW2100"],["HONEY/KABEL","HONEY/KABEL"],["HONEY/ORI","HONEY/ORI"],["HONEY/SPIRAL","HONEY/SPIRAL"],["HONEY/KABEL/1/5M","HONEY/KABEL/1/5M"],["HONEY.KABEL.HF680","HONEY/KABEL/HF680"],["HONEY.KABEL.HF680","P.HONEY.KABEL.HF680"],["HONEY/KABEL/7120","HONEY/KABEL/7120"],["SPART/KABEL/POWER","SPART/KABEL/POWER"],["KABEL/SYMBOL/ORI","KABEL/SYMBOL/ORI"],["KBL/SCLGC/CS1000U","KBL/SCLGC/CS1000U"],["KABEL/SCANLOGIC","KABEL/SCANLOGIC"],["HANGTAG/30x45/KB","HANGTAG/30x45/KB"],["HANGTAG/60x40/KREN","HANGTAG/60x40/KREN"],["HANGTAG/60x40/OREN","HANGTAG/60x40/OREN"],["HANGTAG/60x40/KK","HANGTAG/60x40/KK"],["HANGTAG/90x38/KNG","HANGTAG/90x38"],["HANGTAG/90x38/HJU","HANGTAG/90x38/HJU"],["HANGTAG/90x38/KNG","HANGTAG/90x38/KNG"],["KY/80x75/500/KBKNG","KY/80x75/500/KBKNG"],["KY/80x75/600/KBKNG","KY/80x75/600/KBKNG"],["KY80x75/600KNG/COA","KY80x75/600KNG/COA"],["KY/80x45/KB/KNG","KY/80x45/KB/KNG"],["PVC/80X45/CONT","PVC/80X45/CONT"],["SATO/16x23/KUNING","SATO/16x23/KUNING"],["SATO/16x23/PUTIH","SATO/16x23/PUTIH"],["SAMARK/12x21/KUNING","STO/12x21/500K"],["SC/100x100/1LN/500","SC/100x100/500"],["SC/100x100/1LN/500","SC/100x100/1LN/500"],["SC/100x120/1LN/500","SC/100x120/1LN/500"],["SC/100x150/250/KB","SC/100x150/250/KB"],["SC/100x150/1LN/250","SC/100x150/1LN/250"],["SC/100x150/1LN/375","SC/100x150/1LN/375"],["SC/100x150/500/KB","SC/100x150/500/KB"],["SC/100x150/1LN/500","SC/100x150/1LN/500"],["SC/100x37/1LN/1.5K","SC/100x37/1LN/1.5K"],["SC/100x40/1LN/1K","SC/100x40/1LN/1K"],["SC/100x50/1LN/1K","SC/100x50/1LN/1K"],["SC/100x50/500/ABU","SC/100x50/500/ABU"],["SC/100x50/500/BRMD","SC/100x50/500/BRMD"],["SC/100x50/500/ORNG","SC/100x50/500/ORNG"],["SC/100x50/500/HJAU","SC/100x50/500/HJAU"],["SC/100x50/500/KUNG","SC/100x50/500/KUNG"],["SC/100x50/500/PINK","SC/100x50/500/PINK"],["SC/100x55/1LN/1K","SC/100x55/1LN/1K"],["SC100x80.1LN.2K.KB","P.SC100x80.1LN.2K.KB"],["SC/102x127/1LN/500","SC/102x127/F/I/500"],["SC/102x127/1LN/500","SC/102x127/1LN/500"],["SC/102x127/1LN/500","SC/102X127/500/KK"],["SC104x50/1LN/2K/KB","SC104x50/1LN/2K/KB"],["SC/104x75/1LN/700","SC/104x75/1LN/700"],["SC/25x15/4LN/10K","SC/25x15/4LN/10K"],["SC/25x45/1LN/2K","SC/25x45/1LN/2K"],["SC/30x20/1LN/2.5K","SC/30x20/1LN/2.5K"],["SC/30x20/3LN/9K","SC/30x20/3LN/9K"],["SC/30x35/2LN/8K/KB","SC/30x35/2LN/8K/KB"],["SC/32X18/3LN/5K","SC/32X18/3LN/5K"],["SC/32x18/KB/BIASA","SC/32x18/KB/BIASA"],["SC/32X18/KB/FULL","SC/32X18/KB/FULL"],["SC/32x18/BIASA","SC/32x18/BIASA"],["SC/32x18/CACAH","SC/32x18/CACAH"],["SC/32X18/KK/FULL","SC/32X18/KK/FULL"],["SC/33x15/2LN/5K","SC/33x15/2LN/5K"],["SC/33x15/2LN/5.5K","SC/33x15/2LN/5.5K"],["SC/33x15/3LN/KB","SC/33x15/3LN/KB"],["SC/33x15/3LN/10K","SC/33x15/3LN/10K"],["SC/33x15/3LN/TGAP","SC/33x15/3LN/TGAP"],["SC/33x15/WARNA","SC/33x15/WARNA"],["SC/33x19/3LN/10K","SC/33x19/3LN/10K"],["SC/33x19/3LN/5K","SC/33x19/3LN/5K"],["SC/33x25/2LN/4K","SC/33x25/2LN/4K"],["SC/33x25/2LN/5K","SC/33x25/2LN/5K"],["SC/33x25/3LN/5K","SC/33x25/3LN/5K"],["SC/35x25/3LN/6.5K","SC/35x25/3LN/6.5K"],["SC/35x38/3LN/3K","SC/35x38/3LN/3K"],["SC/38x28/2LN/5K","SC/38x28/2LN/5K"],["SC/40x20/1LN/2.5K","SC/40x20/1LN/2.5K"],["SC/40x20/2LN/BIASA","SC/40x20/2LN/BIASA"],["SC/40x30/1LN/1K","SC/40x30/1LN/1K"],["SC/40x30/2LN/2K/KB","SC/40x30/2LN/2K/KB"],["SC40x302LN/2.5K/KB","SC40x302LN/2.5K/KB"],["SC/40x30/2LN/2.5K","SC/40x30/2LN/2.5K"],["SC/40x70/2LN/1K","SC/40x70/2LN/1K"],["SC/45x45/2LN/2K","SC/45x45/2LN/2K"],["SC/48x20/2.5K/KNG","SC/48x20/2.5K/KNG"],["SC/50x20/1LN/1K","SC/50x20/1LN/1K"],["SC/50x20/1LN/2.5K","SC/50x20/1LN/2.5K"],["SC/50x20/2LN/2.5K","SC/50x20/2LN/2.5K"],["SC/50x20/2LN/5K/KB","SC/50x20/2LN/5K/KB"],["SC/50x20/2LN/5K","SC/50x20/2LN/5K"],["SC/50x25/1LN/2.5K","SC/50x25/1LN/2.5K"],["SC/50x25/2LN/2.5K","SC/50x25/2LN/2.5K"],["SC/50x25/2LN/4K","SC/50x25/2LN/4K"],["SC/50x28/2LN/2K/DE","SC/50x28/2LN/2K/DE"],["SC/50x30/1LN/1K","SC/50x30/1LN/1K"],["SC/50x30/1LN/1.5K","SC/50x30/1LN/1.5K"],["SC/50x30/2LN/2.5K","SC/50x30/2LN/2.5K"],["SC/50x30/2LN/3K","SC/50x30/2LN/3K"],["SC/50x30/2LN/6K","SC/50x30/2LN/6K"],["SC/50x35/2LN/2.5K","SC/50x35/2LN/2.5K"],["SC/50x60/1LN/1K","SC/50x60/1LN/1K"],["SC/50x60/1LN/500","SC/50x60/1LN/500"],["SC/50x60/2LN/1.5K","SC/50x60/2LN/1.5K"],["SC/52x25/2LN/5K","SC/52x25/2LN/5K"],["SC/55x20/1LN/2K","SC/55x20/1LN/2K"],["SC/55x30/1LN/1.25K","SC/55x30/1LN/1.25K"],["SC/55x40/1LN/1K","SC/55x40/1LN/1K"],["SC/60x30/1LN/1.5K","SC/60x30/1LN/1.5K"],["SC/60x30/1LN/1.8K","SC/60x30/1LN/1.8K"],["SC60x40/1LN1K/KB3i","SC60x40/1LN1K/KB3i"],["SC/60x40/1LN/1K","SC/60x40/1LN/1K"],["SC/60x50/1LN/1K","SC/60x50/1LN/1K"],["SC/60x60/1LN/1K","SC/60x60/1LN/1K"],["SC/65x40/1LN/1.2K","SC/65x40/1LN/1.2K"],["SC/65x40/1LN/1.3K","SC/65x40/1LN/1.3K"],["SC/65x50/1LN/1K","SC/65x50/1LN/1K"],["SC/65x60/1LN/1K","SC/65x60/1LN/1K"],["SC/70x25/1LN/2K","SC/70x25/1LN/2K"],["SC/70x30/1LN/1K","SC/70x30/1LN/1K"],["SC/70x30/1LN/1.5K","SC/70x30/1LN/1.5K"],["SC/70x40/1LN/1K/KB","SC/70x40/1LN/1K/KB"],["SC/70x40/1LN/1K","SC/70x40/1LN/1K"],["SC/70x40/1K/HIJAU","SC/70x40/1K/HIJAU"],["SC/70x40/1K/KUNING","SC/70x40/1K/KUNING"],["SC/70x40/1K/MERAH","SC/70x40/1K/MERAH"],["SC/70x50/1LN/1K","SC/70x50/1LN/1K"],["SC/76x35/1LN/1.25K","SC/76x35/1LN/1.25K"],["SC/80x100/1LN/1K","SC/80x100/1LN/1K"],["SC/80x20/5K","SC/80x20/5K"],["SC/80x30/1LN/1K","SC/80x30/1LN/1K"],["SC/80x33/1LN/2K","SC/80x33/1LN/2K"],["SC/80x50/1LN/1K","SC/80x50/1LN/1K"],["SC/80x80/1LN/500","SC/80x80/1LN/500"],["SC/85x25/1LN/1.25K","SC/85x25/1LN/1.25K"],["SC/85x90/1LN/500","SC/85x90/1LN/500"],["SC/86x51/1LN/1K","SC/86x51/1LN/1K"],["SC/90x50/1LN/500","SC/90x50/1LN/500"],["SC/90x50/1LN/2K","SC/90x50/1LN/2K"],["SC/90x90/1LN/500","SC/90x90/1LN/500"],["SC/30x18/1LN/A4","SC/30x18/1LN/A4"],["SILVER/100x50/500","SILVER/100x50/500"],["SILVER/100x75/500","SILVER/100x75/500"],["SILVER/40x20/1LN","SILVER/40x20/1LN"],["SILVER/40x30/1LN","SILVER/40x30/1LN"],["SILVER/50x20/2LN","SILVER/50x20/2LN"],["SILVER/50x20/VOID","SILVER/50x20/VOID"],["SILVER/60x30/1LN","SILVER/60x30/1LN"],["TH/100x100/1LN/500","TH/100x100/1LN/500"],["TH/100x100/500ECOW","TH/100x100/500ECOW"],["TH/100x120/1LN/500","TH/100x120/1LN/500"],["TH100x150/1LN/FOLD/UNBX","TH100x150/1LN/FOLD"],["TH/100X150/1LN/2K","TH/100X150/1LN/2K"],["TH/100x150/1LN/250","TH/100x150/1LN/250"],["TH/100x150/250/ECO","TH/100x150/250/ECO"],["TH/100x150/1LN/300","TH/100x150/1LN/300"],["TH/100x150/300ECOW","TH/100x150/300ECOW"],["TH/100x150/300/KNG","TH/100x150/300/KNG"],["TH/100x150/300/MRH","TH/100x150/300/MRH"],["TH/100x150/300/ORG","TH/100x150/300/ORG"],["TH/100x150/300/PNK","TH/100x150/300/PNK"],["TH/100x150UNBOXING","TH/100x150UNBOXING"],["TH/5000/FOLD/ECOW","TH/5K/FOLDECOW"],["TH/A6/FOLD/ECO","TH/A6/FOLD/ECO"],["TH/100x150/500/KB","TH/100x150/500/KB"],["TH/100x150/1LN/500","TH/100x150/1LN/500"],["TH/100x150/500/ECO","TH/100x150/500/ECO"],["TH100x150/1LN/UNBX","TH100x150/1LN/UNBX"],["TH100x150/500/FOLD","TH100x150/500/FOLD"],["TH/100x50/1LN/1K","TH/100x50/1LN/1K"],["TH/100x50/1LN/500","TH/100x50/1LN/500"],["TH/100x50/500/MRH","TH/100x50/500/MRH"],["TH/102X127/500/KK","TH/102X127/500/KK"],["TH/102X127/500/KK","TH/102x127/1LN/500"],["TH/275x26MM/GELBIR","TH/275x26MM/GELBIR"],["TH/275x26MM/GELPIN","TH/275x26MM/GELPIN"],["TH/30x20/1LN/800","TH/30x20/1LN/800"],["TH/30x20/1LN/800","TH/30X20/1L/800/2M"],["TH/33x15/1LN/1K","TH/33x15/1LN/1K"],["TH/33x15/1LN/2K","TH/33x15/1LN/2K"],["TH/33x15/2K/2MM","TH/33x15/2K/2MM"],["TH/33x15/2LN/3K","TH/33x15/2LN/3K"],["TH/33x15/2LN/5K","TH/33x15/2LN/5K"],["TH/33x15/3LN/10K","TH/33x15/3LN/10K"],["TH/33x15/3LN/10K","TH/33X15/3L/10K/2M"],["TH/33x18/2LN/5.5K","TH/33x18/2LN/5.5K"],["TH/33x18/2LN/500","TH/33x18/2LN/500"],["TH/33x19/2LN/5K/KK","TH/33x19/2LN/5K/KK"],["TH/33x25/1LN/2K","TH/33x25/1LN/2K"],["TH/38x60/TIMB/PRIN","TH/38x60/TIMB/PRIN"],["TH/40x20/1LN/1K/KK","TH/40x20/1LN/1K/KK"],["TH/40x20/1LN/800","TH/40x20/1LN/800"],["TH/40x20/2LN/2K","TH/40x20/2LN/2K"],["TH/40x30/1LN/1K","TH/40x30/1LN/1K"],["TH/40X30/1L/500","TH/40X30/1L/500"],["TH/40x30/1LN/800","TH/40x30/1LN/800"],["TH/40x40/1LN/500","TH/40x40/1LN/500"],["TH/40x45/450/KK","TH/40x45/450/KK"],["TH/40x45/500/TIMB","TH/40x45/500/TIMB"],["TH/40x58/1LN/500","TH/40x58/1LN/500"],["TH/45x25/1LN/2K","TH/45x25/1LN/2K"],["TH/50x15/1LN/1K","TH/50x15/1LN/1K"],["TH/50x20/1LN/1K","TH/50x20/1LN/1K"],["TH/50x20/1LN/1K/BP","TH/50x20/1LN/1K/BP"],["TH/50X20/1L/1K/CAH","TH/50X20/1L/1K/CAH"],["TH/50x20/1LN/2K","TH/50x20/1LN/2K"],["TH/50x20/2LN/5K","TH/50x20/2LN/5K"],["TH/50x25/1LN/800","TH/50x25/1LN/800"],["TH/50x30/1LN/1K","TH/50x30/1LN/1K"],["TH/50x30/1LN/200","TH/50x30/1LN/200"],["TH/50x35/2LN/2K/KK","TH/50x35/2LN/2K/KK"],["TH/50x40/450/TIMB","TH/50x40/450/TIMB"],["TH/50x50/1K/TIMB","TH/50x50/1K/TIMB"],["TH/50x50/1LN/1K","TH/50x50/1LN/1K"],["TH/50x50/1LN/500","TH/50x50/1LN/500"],["TH/50x60/1LN/500","TH/50x60/1LN/500"],["TH/50x60/1LN/BIRU","TH/50x60/1LN/BIRU"],["TH/55x20/1LN/2K","TH/55x20/1LN/2K"],["TH/55x30/1LN/1K","TH/55x30/1LN/1K"],["TH/55x40/1LN/220BP","TH/55x40/1LN/220BP"],["TH58x40/1LN/500/KK","TH58x40/1LN/500/KK"],["TH/60x30/1LN/500","TH/60x30/1LN/500"],["TH/60x30/500/2MM","TH/60x30/500/2MM"],["TH/60x40/1LN/1K","TH/60x40/1LN/1K"],["TH/60x40/1LN/1.5K","TH/60x40/1LN/1.5K"],["TH/60x40/1LN/TIMB","TH/60x40/1LN/TIMB"],["TH/60x40/1LN/500","TH/60x40/1LN/500"],["TH/60x60/1LN/1K","TH/60x60/1LN/1K"],["TH/60x70/1LN1K","TH/60x70/1LN1K"],["TH/65x40/1LN/1K","TH/65x40/1LN/1K"],["TH/70x30/1LN/1K","TH/70x30/1LN/1K"],["TH/70x30/1LN/400PC","TH/70x30/1LN/400PC"],["TH/70x50/1LN/1K","TH/70x50/1LN/1K"],["TH/70x50/1LN/400","TH/70x50/1LN/400"],["TH/70x50/500","TH/70x50/500"],["TH/74x100/CORELESS","TH/74x100/CORELESS"],["TH/75x50/1LN/1K","TH/75x50/1LN/1K"],["TH/76x100/CORELESS","TH/76x100/CORELESS"],["TH/76x100/1LN/300","TH/76x100/1LN/300"],["TH/76x50/CORELESS","TH/76x50/CORELESS"],["TH/77x94/CORELESS","TH/77x94/CORELESS"],["TH/78x100/300/ECO","TH/78x100/300/ECO"],["TH/78x100/300","TH/78x100/300"],["TH/78x80/500","TH/78x80/500"],["TH/80x100/1LN/1KKB","TH/80x100/1LN/1KKB"],["TH/80x100/1LN/1K","TH/80x100/1LN/1K"],["TH/80x100/1LN/300","TH/80x100/1LN/300"],["TH/80x100/1LN/500","TH/80x100/1LN/500"],["TH/80x120/1LN/300","TH/80x120/1LN/300"],["TH/80x120/1LN/500","TH/80x120/1LN/500"],["TH/80x50/1LN/1K","TH/80x50/1LN/1K"],["TH/80X80/1LN/1K","TH/80X80/1LN/1K"],["TH/90x50/1LN/1K","TH/90x50/1LN/1K"],["TH/33x15/1LN/500BP","TH/33x15/1LN/500BP"],["TH/BP/33X19/1L/420","TH/BP/33X19/1L/420"],["TH/BP/55X20/1L/410","TH/BP/55X20/1L/410"],["TH/55x30/1LN/280BP","TH/55x30/1LN/280BP"],["TH/55x40/1LN/220BP","TH/BP/55X40/1LN220"],["TH/45x45/1LN/BIRU","TH/45x45/1LN/BIRU"],["TH/45x45/1LN/PINK","TH/45x45/1LN/PINK"],["TH/100x45M/1/CONT","TH/100x45M/1/CONT"],["TH/53x10M/CONT","TH/53x10M/CONT"],["TH/53x3M/CONT","TH/53x3M/CONT"],["TH/53x30M/CONT","TH/53x30M/CONT"],["TH/53x5M/CONT","TH/53x5M/CONT"],["TH/74x10M/CONT","TH/74x10M/CONT"],["TH/74x30M/CONT","TH/74x30M/CONT"],["TH/74x5M/CONT","TH/74x5M/CONT"],["TH/YUPO/50x50/1K","TH/YUPO/50x50/1K"],["THYP60x601LN1K1.5i","THYP60x601LN1K1.5i"],["TH/YUPO/90x40/1K","TH/YUPO/90x40/1K"],["30x10/2K/BM/FM/GAP","30x10/2K/TRANS/FM"],["32x18/10K/TRANS/FM","32x18/10K/TRANS/FM"],["30x10/2K/BM/FM/GAP","30x10/2K/TRANS.BM"],["YUPO/100x100/500","YUPO/100x100/500"],["YUPO/100x150/1K/KB","YUPO/100x150/1K/KB"],["YUPO/100x150/500KB","YUPO/100x150/500KB"],["YUPO/100x150/500","YUPO/100x150/500"],["YUPO/100x250/300","YUPO/100x250/300"],["YUPO/100x38/500","YUPO/100x38/500"],["YUPO/100X50/1LN/1K","YUPO/100X50/1LN/1K"],["YUPO/100x50/500","YUPO/100x50/500"],["YUPO/100x55/1K","YUPO/100x55/1K"],["YUPO.100x70.400","P.YUPO.100x70.400"],["YUPO/100x75/1K","YUPO/100x75/1K"],["YP/17X45/3L/3K","YP/17X45/3L/3K"],["YUPO/30x30/2.5K","YUPO/30x30/2.5K"],["YUPO/32x18/3LN/5K","YUPO/32x18/3LN/5K"],["YUPO/33x15/3LN/10K","YUPO/33x15/3LN/10K"],["YUPO/33x25/3LN/5K","YUPO/33x25/3LN/5K"],["YP/35X45/2L/3K","YP/35X45/2L/3K"],["YUPO/40x20/1LN/1K","YUPO/40x20/1LN/1K"],["YUPO/40x30/1LN/1K","YUPO/40x30/1LN/1K"],["YUPO/50x20/1LN/1K","YUPO/50x20/1LN/1K"],["YUPO/50X20/1L/1.5K","YUPO/50X20/1L/1.5K"],["YUPO/50x20/2LN/5K","YUPO/50x20/2LN/5K"],["YUPO/55x25/1.5K","YUPO/55x25/1.5K"],["YP/60X24/1.5K/EMAS","YP/60X24/1.5K/EMAS"],["YUPO/60x30/1K","YUPO/60x30/1K"],["YP/60X40/1L/500","YP/60X40/1L/500"],["YUPO/60x60/1K","YUPO/60x60/1K"],["YUPO.65x35.1K","P.YUPO.65x35.1K"],["YUPO/70x20/1K","YUPO/70x20/1K"],["YUPO/70X30/1LN/1K","YUPO/70X30/1LN/1K"],["YUPO/70x40/1K/KB","YUPO/70x40/1K/KB"],["YUPO/70x40/1K","YUPO/70x40/1K"],["YUPO/70x55/1LN/1K","YUPO/70x55/1LN/1K"],["YUPO/80x12/1.5K","YUPO/80x12/1.5K"],["YUPO/80x50/1K","YUPO/80x50/1K"],["YUPO/80x50/2K","YUPO/80x50/2K"],["YUPO/90X30/1L/1K","YUPO/90X30/1L/1K"],["YUPO/55x24/EMAS","YUPO/55x24/EMAS"],["YUPO/80x12/1.5K","YUPO/80x12/EMAS"],["YUPO/80x24/EMAS","YUPO/80x24/EMAS"],["YUPO/86x10/EMAS","YUPO/86x10/EMAS"],["YUPO/90x16/EMAS/KI","YUPO/90x16/EMAS/KI"],["YUPO/TH/100x50/500","YUPO/TH/100x50/500"],["YUPO/TH/275x26/200","YUPO/TH/275x26/200"],["YUPO/TH/40x30/1K","YUPO/TH/40x30/1K"],["YUPO/TH/40x45/1.5*","YUPO/TH/40x45/1.5*"],["YUPO/TH/50x30/1K","YUPO/TH/50x30/1K"],["YUPO/TH/50x40/1.5*","YUPO/TH/50x40/1.5*"],["YUPO/TH/60x40/1.5*","YUPO/TH/60x40/1.5*"],["YUTHER/70x50/1K","YUTHER/70x50/1K"],["YUPO/TH/78x60/500","YUPO/TH/78x60/500"],["MAXICARD/2746-POLOS","MAXICARD/2746"],["MAXISCAN/MS002","MAXISCAN/MS002"],["MAXISCAN/MS003","MAXISCAN/MS003"],["PROMAXI/MD20","PROMAXI/MD20"],["CNT/TISSOR/T2121","CNT/TISSOR/T2121"],["CASHTEK/ST6204","CASHTEK/ST6204"],["CASHTEK/ST6230","CASHTEK/ST6230"],["CNT/CASHTEK/ST8000","CNT/CASHTEK/ST8000"],["KSN/MC60C","KSN/MC60C"],["KSN/MC20","KSN/MC20"],["KSN/MC30","KSN/MC30"],["KSN/MC40","KSN/MC40"],["KSN/MC50C","KSN/MC50C"],["KOZURE/MC101+","KOZURE/MC101+"],["CNT/KRONOZ/MC505","CNT/KRONOZ/MC505"],["CNT/NEWMARK/AL6300","CNT/NEWMARK/AL6300"],["TISSOR/T1100C","TISSOR/T1100C"],["CNT/TISSOR/T1100L","CNT/TISSOR/T1100L"],["CNT/TISSOR/T1377D","CNT/TISSOR/T1377D"],["CDS/CMT58/BL","CDS/CMT58/BL"],["CDS/CMT58/O","CDS/CMT58/O"],["CDS/CMT808","CDS/CMT808"],["EPS/TM/P20II/BT","EPSON/TM/P20II/BT"],["EPS/TM/P20II/WF","EPSON/TM/P20II/WF"],["KSN/MT200/BT","KSN/MT200/BT"],["KASSEN/MT200P/58mm","KASSEN/MT200P/58mm"],["KASSEN/MT300P/80mm","KASSEN/MT300P/80mm"],["MONITOR/KSSN/TM17","MONITOR/KSSN/TM17"],["ORING/HITI/ORI","ORING/HITI/ORI"],["ORING/HITI/ORI","P.ORING.HITI.ORI"],["7/8X11/4P/F/500/HP","7/8X11/4P/F/500/HP"],["GOP/1/2X11/1P/1K/F","GOP/1/2X11/1P/1K/F"],["GOP/1/2X11/1P/1K/H","GOP/1/2X11/1P/1K/H"],["HIP/1/2X11/1P/2K/F","HIP/1/2X11/1P/2K/F"],["HIP/1/2X11/2P/1K/F","HIP/1/2X11/2P/1K/F"],["HIP/1/2X11/2P/1K/H","HIP/1/2X11/2P/1K/H"],["GOP/1/2X11/2P/500F","GOP/1/2X11/2P/500F"],["GOP/1/2X11/2P/500H","GOP/1/2X11/2P/500H"],["HIP/1/2X11/3P/1K/F","HIP/1/2X11/3P/1K/F"],["HIP/1/2X11/3P/1K/H","HIP/1/2X11/3P/1K/H"],["GOP/1/2X11/3P/500F","GOP/1/2X11/3P/500F"],["GOP/1/2X11/3P/500H","GOP/1/2X11/3P/500H"],["1/2X11/4P/F/500/HP","1/2X11/4P/F/500/HP"],["1/2X11/4P/H/500/HP","1/2X11/4P/H/500/HP"],["GOP/1/2X11/5P/250F","GOP/1/2X11/5P/250F"],["GOP/1/2X11/5P/250H","GOP/1/2X11/5P/250H"],["HIP/1/2X11/5P/500F","HIP/1/2X11/5P/500F"],["HIP/1/2X11/5P/500H","HIP/1/2X11/5P/500H"],["1/2X11/6P/F/250/GP","1/2X11/6P/F/250/GP"],["1/2X11/6P/H/250/GP","1/2X11/6P/H/250/GP"],["1/2X11/6P/F/500/HP","1/2X11/6P/F/500/HP"],["1/2X11/6P/H/500/HP","1/2X11/6P/H/500/HP"],["(10)-NCR/75x60/1PLY","HVS/75X60"],["(10)-NCR/75x65/1PLY","HVS/75X65"],["(10)-NCR/75x60/2PLY","NCR/75X60/2PLY"],["(10)-NCR/75x65/2PLY","NCR/75X65/2PLY"],["(10)-NCR/75x60/3PLY","NCR/75X60/3PLY"],["(10)-NCR/75x65/3PLY","NCR/75X65/3PLY"],["(10)-57x30/CODESHOP","PTH/57X30/CORELESS"],["(10)-57x40/CODESHOP","PTH/57X40/CORELESS"],["(10)-80x40/CODESHOP","PTH/80X40"],["(10)-80x50/CODESHOP","PTH/80X50"],["CDS/PTH/80X80","P.PTH.80x80"],["(10)-BP/80X40/OIL","PTH/80x40/BP/OIL"],["(10)-57x30/CODESHOP","CDS/PTH/57X30"],["(10)-57x30/CODESHOP","CDS/PTH/57X30/LESS"],["(10)-57x30/ECO","CDS/PTH/57X30LESE"],["(10)-57x30/ECOW","CDS/PTH/57X30LESEW"],["CDS/PTH/57X30/CTOM","CDS/PTH/57X30/CTOM"],["(10)-57x40/CODESHOP","CDS/PTH/57X40"],["(10)-57x40/CODESHOP","CDS/PTH/57X40/LESS"],["(10)-57x47/CODESHOP","CDS/PTH/57X47"],["(10)-57x47/CSHOP/BLUE","CDS/PTH/57X47/BL"],["(10)-80x40/CODESHOP","CDS/PTH/80X40"],["DUS-80x50/CODESHOP","CDS/PTH/80X50"],["CDS/PTH/80X70","CDS/PTH/80X70"],["CDS/PTH/80X80","CDS/PTH/80X80"],["(10)-80x50/CODESHOP","CDS/PTH/80X80CPLAS"],["(5)-80x80/ECOW","CDS/PTH/80X80/ECO"],["PTH/80x80/CUSTOM","PTH/80x80/CUSTOM"],["(10)-58x48/JIFAX","JFX/PTH/58X48"],["JFX/PTH/80X80","JFX/PTH/80X80"],["(10)-58x40/KASSILVER","KASSLV/PTH/58X40"],["(10)-57x31/OTANI","OTN/PTH/57X31/LESS"],["(10)-57x40/OTANI/BK","OTN/PTH/57X40/LESS"],["(10)-57x47/OTANI","OTN/PTH/57X47"],["PTH/OTN/57X47/C13","OTN/PTH/57X47/C13"],["(10)-57x31/OTANI","PTH/57x31/OTANI/BL"],["(10)-79x40/OTANI","OTN/PTH/79X40"],["(10)-80x50/OTANI","OTN/PTH/79X50"],["OTN/PTH/80X140","OTN/PTH/80X140"],["(10)-80x50/OTANI","OTN/PTH/80X50/C13"],["OTN/PTH/80X80/C17","OTN/PTH/80X80/C17"],["OTN/PTH80X80C19/48","OTN/PTH80X80C19/48"],["TLSTRUK/PTH/80X80","TLSTRUK/PTH/80X80"],["(10)xTHROL/PTH/110X30M","THROL/PTH/110X30"],["(10)xTHROL/PTH/44X30M","THROL/PTH/44X30"],["(10)-57x30/THERMAROL","THROL/PTH/57X30"],["(10)-57x40/THERMAROL","THROL/PTH/58X40"],["THROL/PTH/80X140","THROL/PTH/80X140"],["BIXOLON/SLP/DX220","BIXLON/SLP/DX220EG"],["BP/T80P","BLUEP/BP/T80P"],["RFID/READ/WRIT/ACS","RFID/READ/WRIT/ACS"],["DUALFREQ/RFID","DUALFREQ/RFID"],["READ/MFAR1356MHR02","READ/MFAR1356MHR02"],["READ/MIFARE/1356MH","READ/MIFARE/1356MH"],["READ/PROXI/125KHZ","READ/PROXI/TAG"],["ALP/PITA131/4M/PUR","ALP/PITA131/4M/PUR"],["TGR/RESIN/110X300","RESIN/110X300"],["RESIN.40x300","RESIN/40x300"],["RESIN.40x300","P.RESIN.40x300"],["CDS/RESIN/110X300","CDS/RESIN/110X300"],["CDS/RESIN/110X74","CDS/RESIN/110X74"],["RESIN.40x300","RESIN/40x300/CS/FO"],["RESIN.40x300","P.RESIN.40x300.CS.FO"],["CDS/RESIN/80X300","CDS/RESIN/80X300"],["RICOH/RESIN110X300","RICOH/RESIN110X300"],["RICOH/RESIN/110X74","RICOH/RESIN/110X74"],["TGR/RESIN/110X74","TGR/RESIN/110X74"],["WAX/102X300/K2","WAX/102X300/K2"],["WAX/110x210/F/O","WAX/110x210/F/O"],["CDS/WAX/110X300","WAX/110x300/F/O"],["CDS/WAX/110X300/K2","WAX/110X300/K2"],["CDS/WAX/110X300RED","WAX/110X300/RED"],["WAX/45X300","WAX/45X300"],["TGR/WAX/55X300","WAX/55X300"],["WAX/55X75","WAX/55X75"],["TGR/WAX/85X100","WAX/85x100/FO"],["TGR/WAX/85X100","WAX/85X100/F/O/DC"],["WAX/110x150CSHOPKK","WAX/110x150CSHOPKK"],["CDS/WAX/110X300","CDS/WAX/110X300"],["CDS/WAX/110X300/K2","CDS/WAX/110X300/K2"],["CDS/WAX/110X300GRN","CDS/WAX/110X300GRN"],["CDS/WAX/110X300RED","CDS/WAX/110X300RED"],["CDS/WAX/110X74/BL","CDS/WAX/110X74/BL"],["CDS/WAX/110X74/K2","CDS/WAX/110X74/K2"],["CDS/WAX/110X74/GRN","CDS/WAX/110X74/GRN"],["CDS/WAX/110X74/RED","CDS/WAX/110X74/RED"],["CDS/WAX/210X300","CDS/WAX/210x300"],["CDS/WAX/85X300","CDS/WAX/85X300"],["CDS/WAX/85X300","P.WAX.85X300.CSSHP"],["CDS/WR/110X300/K2","WR/100X300/K2"],["WR/110x300/BIRU","WR/110x300/BIRU"],["WR/90X300","WR/90X300"],["CDS/WR/110X300","CDS/WR/110X300"],["CDS/WR/110X300/K2","CDS/WR/110X300/K2"],["CDS/WR/110X300/RED","CDS/WR/110X300/RED"],["CDS/WR/110X74","CDS/WR/110X74"],["RICOH/WR/110X300","RICOH/WR/100X300"],["RCOHWR110X300B110A","RCOHWR110X300B110A"],["RCOH/WR110X74B110A","RCOH/WR110X74B110A"],["RICOH/WR/70X300","RICOH/WR/70X300"],["RICOH/WR/90X300","C.WR.90x300.RICOH"],["RICOH/WR/90X300","RICOH/WR/90X300"],["TGR/WR/110X300","TGR/WR/110X300"],["TGR/WR/110X74","TGR/WR/110X74"],["TGR/WR/40X300","TGR/WR/40X300"],["ZBR/WR/110X300/ORI","ZBR/WR/110X300/ORI"],["WAX.85x300.TIGER","WR/85X300/F/O"],["WAX/80x100/B118W","WAX/80x100/B118W"],["WAX/110x210/TIGER","WAX/110x210/TIGER"],["TGR/WAX/110X300/FI","TGR/WAX/100X300/FI"],["TGR/WAX/110X300","TGR/WAX/110X300"],["TGR/WAX/110X74/K2","TGR/WAX/110X74/K2"],["TGR/WAX/55X100","TGR/WAX/55X100"],["TGR/WAX/55X300","TGR/WAX/55X300"],["TGR/WAX/70X300/K2","TGR/WAX/70X300/K2"],["TGR/WAX/75X300","TGR/WAX/75X300"],["TGR/WAX/85X100","TGR/WAX/85X100"],["TGR/WAX/85X100","TGR/WAX/85X100/K2"],["WAX.85x300.TIGER","C.WAX.85x300.TIGER"],["WAX.85x300.TIGER","P.WAX.85x300.TIGER"],["RIBBON/BLCK/SORS21","RIBBON/BLCK/SORS21"],["FRG/RBN/84900","FRG/RBN/84900"],["FRG/FILM/84053","FRG/FILM/84053"],["FRG/RBN/75203056","FRG/RBN/75203056"],["DTC/533000-053","DTC/533000-053"],["DTC/532000-053","DTC/532000-053"],["DC/532000/052","DC/532000/052"],["ENT525900-001-S100","ENT525900-001-S100"],["EVO/NCT223P00404","EVO/NCT223P00404BK"],["EVOLIS/R2011","EVOLIS/R2011"],["EVO/RCTP00308","EVO/RCTP00308"],["EVO/RCT023NAA","EVO/RCT023NAA"],["EVO/RCT011NAA/BK","EVO/RCT011NAA/BK"],["FRG/RBN/45616","FRG/RBN/45616"],["FRG/RBN/84060","FRG/RBN/84060"],["FRG/RBN/45102","FRG/RBN/45102"],["FRG/RBN/70206","FRG/RBN/70206"],["FRG/RBN/45202","FRG/RBN/45202"],["HITI/RBN/BK","HITI/RBN/BK"],["MGC/NOVA/MA1000K","MGC/NOVA/MA1000K"],["ZBR/RBN/800015-101","ZBR/RBN/800015-101"],["ZXP3/800033-801/BK","ZXP3/800033-801/BK"],["ZBR/RBN/800033-301","ZBR/RBN/800033-301"],["ZBR/RBN/800300-301","ZBR/RBN/800300-301"],["SEAORY/SBP100PC2","SEAORY/SBP100PC2"],["SEAORY/S21/BK","SEAORY/S21/BK"],["SMART/659383","SMART/659383"],["DTC535700-001-R092","DTC535700-001-R092"],["ENT525100-001-S100","C.ENT525100-001-S100"],["ENT525100-001-S100","ENT525100-001-S100"],["ENT525100-004-S100","ENT525100-004-S100"],["ENT525100-004-S70","ENT525100-004-S70"],["ENT/513107-001","ENT/513107-001"],["ENT513382-208-R255","ENT513382-208-R255"],["EVO/RCT015NAA","EVO/RCT015NAA"],["PMN/NVAN15/2116803","PMN/NVAN15/2116803"],["SEAORY/S21/COLOR","SEAORY/S21/COLOR"],["SMART/659366","SMART/659366"],["EVO/RCT015P00308","EVO/RCT015P00308"],["FRG/RBN/45106","FRG/RBN/45106"],["FRG/RBN/84511","FRG/RBN/84511"],["FRG/RBN/84051","FRG/RBN/84051"],["FRG/RBN/84051/MLY","FRG/RBN/84051/MLY"],["FRG/RBN/84921","FRG/RBN/84921"],["RIBBON/FAR/084911","RIBBON/FAR/084911"],["FRG/RBN/75202-056","FRG/RBN/75202-056"],["FRG/RBN/84052","FRG/RBN/84052"],["EVO/R5FP00308","EVO/R5FP00308"],["EVO/R3011","EVO/R3011"],["EVO/N5F208P02080","EVO/N5F208P02080"],["EVO/N5F208P03180","EVO/N5F208P03180"],["EVO/R5F202P00308","EVO/R5F202P00308"],["EVO/R5F002S30","EVO/R5F002S30"],["FRG/RBN/45000","FRG/RBN/45000"],["FRG/RBN/45500","FRG/RBN/45500"],["FRG/RBN/70207","FRG/RBN/70207"],["FRG/RBN/70221","FRG/RBN/70221"],["FRG/RBN/45610","FRG/RBN/45610"],["FRG/RBN/45630","FRG/RBN/45630"],["FRG/RBN/45200","FRG/RBN/45200"],["HITI/RBN/YMCKO","HITI/RBN/YMCKO"],["SMART/650634","SMART/650634"],["SMART/650687","SMART/650687"],["ZBR/RBN/800015-440","ZBR/RBN/800015-440"],["ZBR/RBN/800300-250","ZBR/RBN/800300-250"],["PZBR/RBN/800033-840","ZBR/RBN/800033-840"],["ZBR/RBN/800033-340","ZBR/RBN/800033-340"],["FRG/RBN/45611","FRG/RBN/45611"],["ZBR.RBN.800015-448","P.ZBR.RBN.800015-448"],["DTC/534000-002","DTC/534000-002"],["002/MALAY","DTC/534000-002/MLY"],["DTC/534000-002/SIM","DTC/534000-002/SIM"],["DTC/534000-003/MLY","DTC/534000-003/MLY"],["DTC/534000-003/SIM","DTC/534000-003/SIM"],["RT4F010P00308","RT4F010P00308"],["DC/534700/301/R255","DC/534700/301/R255"],["ENTRUST/SR200/1K","ENTRUST/SR200/1K"],["EVO.NCT215P03180.W","C.EVO.NCT215P03180.W"],["RIBBON/FAR/045210","RIBBON/FAR/045210"],["DC/534000006","DC/534000006"],["ZC/800300-350AP","ZC/800300-350AP"],["ZC/800300/550AP","ZC/800300/550AP"],["ZXP7CKO/800077/742","ZXP7CKO/800077/742"],["RTCL009P00308","RTCL009P00308"],["EVO/RCT017NAP/S","EVO/RCT017NAP/S"],["DC/532000/004","DC/532000/004"],["RIBBON/HITI/PUTIH","RIBBON/HITI/PUTIH"],["RIBBON/P330I/PUTIH","RIBBON/P330I/PUTIH"],["FRG/RBN/84500","P.RIBBON.FAR.084500"],["SPART/DC/SPINDLE","SPART/DC/SPINDLE"],["POSTEK/SPINDLE","POSTEK/SPINDLE"],["ZEBRA/SPINDLEZD230","ZEBRA/SPINDLEZD230"],["ZEBRA/SPINDLE","ZEBRA/SPINDLE"],["ZC.800300-309.WHT","P.ZC.800300-309.WHT"],["SCAN/CODE/CR950","SCAN/CODE/CR950"],["CDS/CD202","CDS/CD202"],["CDS/CD205/BT","CDS/CD205/BT"],["CDS/CD207/BT","CDS/CD207/BT"],["CDS/CD680","CDS/CD680"],["CDS/CD707","CDS/CD707"],["CDS/CD9512","CDS/CD9512"],["CDS/CD9516","CDS/CD9516"],["CDS/CD9595","CDS/CD9595"],["CDS/CD9599","CDS/CD9599"],["DATP/GRYPHONGD4520","DATP/GRYPHONGD4520"],["SCAN/MAGELLAN1500i","SCAN/MAGELLAN1500i"],["SCANMAGELAN3410vsi","SCANMAGELAN3410vsi"],["SCANMAGELAN/900i","SCANMAGELAN/900i"],["SCAN/DTLGC/QBT2500","SCAN/DTLGC/QBT2500"],["SCAN/DTLGC/QD2590","SCAN/DTLGC/QD2590"],["SCAN/DTLGC/QD2590","SCN/DLG/QD2590"],["SCAN/DTLGC/QW2420","SCAN/DTLGC/QW2420"],["SCAN/DTLGC/QW2520","SCAN/DTLGC/QW2520"],["HONEYWEL/1250G","HONEYWEL/1250G"],["HONEYWEL/1470G","HONEYWEL/1470G"],["HONEYWEL/1472G","HONEYWEL/1472G"],["HONEYWEL/1950GHD","HONEYWEL/1950GHD"],["HONEY/1950/GSR","HONEY/1950/GSR"],["HONEY.1952 GHD","P.HONEY.1952 GHD"],["HONEYWEL/1960GHD","HONEYWEL/1960GHD"],["HONEYWEL/1960GSR","HONEYWEL/1960GSR"],["SCN/HNY/1991IXR","SCN/HNY/1991IXR"],["HONEYWEL/HF680","HONEYWEL/HF680"],["HONEYWEL/HH360","HONEYWEL/HH360"],["HONEYWEL/HH490/2D","HONEYWEL/HH490/2D"],["HONEYWEL/EDA40","HONEYWEL/EDA40"],["HONEYWEL/EDA52","HONEYWEL/EDA52"],["HONEYWEL/MS7120","HONEYWEL/MS7120"],["HONEYWEL/MS7120/2D","HONEYWEL/MS7120/2D"],["HONEYWEL/MS7190G","HONEYWEL/MS7190G"],["HONEYWEL/OH4502/2D","HONEYWEL/OH4502/2D"],["SCAN/HPRT/N101/USB","SCAN/HPRT/N101/USB"],["SCAN/HPRT/P200/USB","SCAN/HPRT/P200/USB"],["SCAN/IMIN/X1","SCAN/IMIN/X1"],["SCAN/JANZ/DS1001","SCAN/JANZ/DS1001"],["SCAN/KASSEN/A70","SCAN/KASSEN/A70"],["KSN/RS720/BK","SCANKASEN/KO720/BK"],["KSN/RS720/WH","SCANKASEN/KO720/WH"],["KSN/KS601","KSN/KS601"],["KSN/KS603/2D/BT","KSN/KS603/2D/BT"],["KSN/KS605/2D","KSN/KS605/2D"],["KSN/KS606/2D/BT","KSN/KS606/2D/BT"],["KSN/KS69/2D/BT","KSN/KS69/2D/BT"],["KSN/KS96","KSN/KS96"],["KSN/PO700/2D","KSN/PO700/2D"],["SCAN/KASSEN/RF2400","SCAN/KASSEN/RF2400"],["KSN/RF2800","KSN/RF2800"],["KSN/RS720/BK","KSN/RS720/BK"],["KSN/RS720/WH","KSN/RS720/WH"],["SCANKASEN/RS86V","SCANKASEN/RS86V"],["SCAN/KSEN/RF2400/D","SCAN/KSEN/RF2400/D"],["SCAN/IDATP/70","SCAN/IDATP/70"],["SCAN/IDATP/i3","SCAN/IDATP/i3"],["SCAN/IDATP/J15/BT","SCAN/IDATP/J15/BT"],["SCAN/IDATP/J16/BT","SCAN/IDATP/J16/BT"],["SCAN/IDATP/J16/USB","SCAN/IDATP/J16/USB"],["SCAN/IDATP/J7","SCAN/IDATP/J7"],["SCAN/IDATP/K1S","SCAN/IDATP/K1S"],["SCAN/IDATP/K3/PRO","SCAN/IDATA/K3/PRO"],["SCAN/IDATP/K3S","SCAN/IDATP/K3S"],["SCAN/IDATP/T1","SCAN/IDATP/T1"],["NEWLAND/NLS/FR2080","NEWLAND/NLS/FR2080"],["NEWLAND/NLS/FR4080","NEWLAND/NLS/FR4080"],["NEWLAND/HR2081/USB","SCANNEWLAND/HR2081"],["HR2081/USB/BT","HR2081/USB/BT"],["NEWLAND/HR3280/2D","NEWLAND/HR3280/2D"],["NWLAN/HR3280/2D/BT","NWLAN/HR3280/2D/BT"],["NEWLAND/HR4280/HO","NEWLAND/HR4280/HO"],["NEWLAND.NLS.FR4270","P.NEWLAND.NLS.FR4270"],["NEWLAND/PDT/MT67","NEWLAND/PDT/MT67"],["NEWLAND/PDT/MT9055","NEWLAND/PDT/MT9055"],["NEWLAND/PDT/MT93","NEWLAND/PDT/MT93"],["SCAN/CIPH/8000L","SCAN/CIPH/8000L"],["SCANLGC/CS1000","SCANLGC/CS1000"],["SCANLGC/CS32901D","SCANLGC/CS32901D"],["SCANLGC/CS32902D","SCANLGC/CS32902D"],["SCANLGC/CS/6200AT","SCANLGC/CS/6200AT"],["SCANLGC/CS/6600","SCANLGC/CS/6600"],["SCANLGC/CS/700P","SCANLGC/CS/700P"],["SCAN/AUTOID/SEUIC","SCAN/AUTOID/SEUIC"],["SCAN/SUNLUX/XL2610","SCAN/SUNLUX/XL2610"],["SCAN/SUNLUX/XL3610","SCAN/SUNLUX/XL3610"],["SCAN/SUNLUX/XL9610","SCAN/SUNLUX/XL9610"],["SCAN/SUNMI/L2KS","SCAN/SUNMI/L2KS"],["WOAH/RH10S","WOAH/RH10S"],["ZEBRA/DS2208/RS232","ZEBRA/DS2208/RS232"],["ZEBRA/DS1001/USB","ZEBRA/DS1001/USB"],["ZBR/DS2208","ZBR/DS2208"],["ZBR/DS2278","ZBR/DS2278"],["ZBR/DS4608","ZBR/DS4608"],["ZEBRA.DS9308.RS232","P.ZEBRA.DS9308.RS232"],["ZBR/DS9308/2D","ZBR/DS9308/2D"],["ZBR/LI4278","ZBR/LI4278"],["ZBR/LS2208/RS232","ZBR/LS2208/RS232"],["ZBR/LS2208","ZBR/LS2208"],["SCANNER/ZEBRA/TC15","SCANNER/ZEBRA/TC15"],["ZBR/TC21","ZBR/TC21"],["ZBR/TC22","ZBR/TC22"],["SCAN/ZEBRA/TC26","SCAN/ZEBRA/TC26"],["ZBR/TC27","ZBR/TC27"],["SCAN/ZEBRA/TC57","SCAN/ZEBRA/TC57"],["SCAN/KSSN/A40B","SCAN/KSSN/A40B"],["HONEY/EDA51","HONEY/EDA51"],["HONEY/EDA51/TOUCH","HONEY/EDA51/TOUCH"],["SOFT/IPOS/APOTEK","SOFT/IPOS/APOTEK"],["ASUREID/SOLO","ASUREID/SOLO"],["SOFT/FPOS/BENGKEL","SOFT/FPOS/BENGKEL"],["SOFT/IPOS/BENGKEL","SOFT/IPOS/BENGKEL"],["SOFTWARE/BREEZE","SOFTWARE/BREEZE"],["SOFTWARE/CARDPRESO","SOFTWARE/CARDPRESO"],["SOFT/FARGO/IDESIGN","SOFT/FARGO/IDESIGN"],["CARDPRESSO/STD","CARDPRESSO/STD"],["SOFT/IPOS/RESTO","SOFT/IPOS/RESTO"],["SWARE.SWARE.EXCEL","C.SWARE.SWARE.EXCEL"],["SOFT/EPM/LITE","SOFT/EPM/LITE"],["SOFT/EPM/PRO/V3","SOFT/EPM/PRO/V3"],["SOFT/IPOS4/PRO","SOFT/IPOS4"],["SOFT/IPOS4/PRO","SOFT/IPOS4/PRO"],["SOFT/IPOS5/PRO/DON","SOFT/IPOS5/PRO/DON"],["SOFT/IPOS5/PRO","SOFT/IPOS5/PRO"],["SOFT/IPOS5/STD","SOFT/IPOS5/STD"],["SOFT/IPOS5/ULTIM","SOFT/IPOS5/ULTIM"],["STD/TAB/TNPNOTA","STD/TAB/TNPNOTA"],["STD/TAB/PSNDISINI","STD/TAB/PSNDISINI"],["POS/IMIN/1SPRO/432","POS/IMIN/1SPRO/432"],["POS/PSF/3615/DUAL","POS/PSF/3615/DUAL"],["POSIFLEX/RT2015/G2+WIN/OEM","POSIFLEX/RT2015/G2"],["POSIFLEX/XT/7315","POSIFLEX/XT/7315"],["POSIFLEX/XT/8315+WIN/OEM","POSIFLEX/XT/8315"],["ADVAN/POS/011","ADVAN/POS/011"],["SUNMI/D2/MINI","SUNMI/D2/MINI"],["IMIN/D3/506/2/16GB","IMIN/D3/506/2/16GB"],["IMIN/D4/504/216GB","IMIN/D4/504/216GB"],["BP/ECO/80BT","P.BP.ECO.80BT"],["P/CITIZEN/CT/D150/USBLAN","CTZEN/CTD150USBLAN"],["CDS/CBT58I","CDS/CBT58I"],["CDS/CBT58II/BK","CDS/CBT58II/BK"],["CDS/CBT58II/WH","CDS/CBT58II/WH"],["CDS/CBT80","CDS/CBT80"],["EPSON/TMM30III/USB","EPSON/TM/M30IISP/E"],["EPSON/TMM30IISP/UE","EPSON/TMM30IISP/UE"],["EPSON/TM/M30II/SL","EPSON/TM/M30II/SL"],["EPSON/TMM30IISA","EPSON/TMM30IISA"],["EPSON/TMM30III/USB","EPSON/TMM30III/USB"],["EPS/TMM30III/BT","EPS/TMM30III/BT"],["EPSON/TM/P80II/BT","EPSON/TM/P80II/BT"],["EPSON/TM/P80II/WF","P.EPSON.TM.P80II.WF"],["EPS/TMT81III/USBRS","EPS/TMT81III/USB"],["EPS/TMT81III/ETH","EPS/TMT81IIIETH"],["EPS/TMT82IV/USB","EPS/TMT82II/RS232"],["EPSON/TMT82III/ETH","EPSON/TMT82III/ETH"],["EPS/TMT82III/USB","EPS/TMT82III/USB"],["EPSON/TMT82III/ETH","EPS/TMT82III/USBET"],["EPS/TMT82IV/USB","EPS/TMT82IV/USB"],["EPS/TMT82X/RS232","EPS/TMT82X/RS232"],["EPS/TMT82X/USB","EPS/TMT82X/USB"],["EPS/TMT82X/ETH","EPS/TMT82X/ETH"],["EPS/TMT82XII/USBET","EPS/TMT82XII/USBET"],["EPSON/TM/T88VI","EPSON/TM/T88VI"],["EPS/TMT88VII/USE","EPS/TMT88VII/USE"],["FUJITSU/FP/2K","FUJITSU/FP/2K"],["HPRT/TP805L","HPRT/TP805L"],["HPRT/TP809","HPRT/TP809"],["HPRT/TP80BE","HPRT/TP80BE"],["KASSEN/BTP289/USB","KASSEN/BTP289/USB"],["KSN/BTP299","KSN/BTP299"],["KSN/BTP3000/BT","KSN/BTP3000/BT"],["KSN/BTP3050/BT","KSN/BTP3050/BT"],["KSN/BTP3050/UE","KSN/BTP3050/UE"],["KASSEN/BT/P3100/BT","KASSEN/BT/P3100/BT"],["KSN/BTP3100/USE","KSN/BTP3100/USE"],["KSN/BTP3200/BT","KSN/BTP3200/BT"],["KSN/BTP3200/USE","KSN/BTP3200/USE"],["KASSEN/BT/P3250/UB","KASSEN/BT/P3250/BT"],["KASSEN/BT/P3250/UB","KASSEN/BT/P3250/UB"],["KSN/KP3250","KSN/KP3250"],["MATRIX.TMP3250.WI","P.MATRIX.TMP3250.WI"],["MATRIX/TMP58IV/BT","MATRIX/TMP58IV/BT"],["BP/BP/ECO/58","BP/BP/ECO/58"],["BP/ECO/58D","BP/ECO/LITE/58D"],["BP/ECO/80D","BP/ECO80D"],["BP/ECO/80X","BP/ECO80X"],["BP/BP/LITE/58","BP/BP/LITE/58"],["BP/ECO/80","BP/ECO/80"],["BP/Q58D","BP/BP/Q58D"],["CODESOFT/HPM300E","CODESOFT/HPM300E"],["EPS/TMP20/BT","EPS/TMP20/BT"],["KSN/MT200VL/BT","KSN/MT200VL/BT"],["KSN/MT300VL/BT","KSN/MT300VL/BT"],["KSN/PP203/WH","KSN/PP203/WH"],["TIMBDIGI/DS/560","TIMBDIGI/DS/560"],["TIMB/DIGI/DS673DR","TIMB/DIGI/DS673DR"],["TIMB/DIGI/DS/880","TIMB/DIGI/DS/880"],["TIMB/DIGI/SM100P","TIMB/DIGI/SM100P"],["DIGI/SM100N/PLUS","DIGI/SM100P/PLUS"],["TIMB/DIGI/SM320P","TIMB/DIGI/SM320P"],["DIGI/SM100N/PLUS","DIGI/SM100N/PLUS"],["U-TOUCH","TIMB/UTOUCH"],["LAYAR/IMIN/D2","LAYAR/IMIN/D2"],["UCARD/2744-MIFARE","UCARD/2744"],["UCARD/2745-PROXI","UCARD/2745"],["P/UPS/SOCO/NPE1500/U","UPS/PROLINK/1500"],["UPS/PROLINK/1201","UPS/PROLINK/1200"],["UPS/SOCO/NPE0650/U","UPS/PROLINK/650"],["UPS/PRLINK/700/SFC","C.UPS.PROLINK.700"],["UPS/PROLINK/1201","C.UPS.PROLINK.1201"],["UPS/PROLINK/1201","UPS/PROLINK/1201"],["UPS/PRLINK/700/SFC","C.UPS.PRLINK.700.SFC"],["UPS/PRLINK/700/SFC","UPS/PRLINK/700/SFC"],["UPS/SOCO/NPE1000/U","P.UPS.SOCO.NPE1000.U"],["UPS/SOCO/NPE2000L","UPS/SOCO/NPE2000L"],["UPS/SOCO/NPE0650/U","UPS/SOCO/NPE0650/U"],["TH/A6/FOLD/ECO","TH/100x150/1LN/ECO"]];
+  const CODESHOP_SKU_DIR_MULTI = [["BIXOLON/SLP/DX220",["BIXOLON/SLP/DX220","BIXLON/SLP/DX220EG"]],["HONEY/PC45T",["HONEY/PC45T","HEAD/HNEYWEL/PC45t"]],["KSN/WL252/WRIST",["KSN/WL252/WRIST","KASSN/WRSTBN/252UE"]],["TSC/MB340",["TSC/MB340","TSC/MB340T/USE"]],["TSC/TDP225/BK/USB",["TSC/TDP225/BK/USB","TSC/TDP225/USBNAVY"]],["ZBR/ZD421/203DPI",["ZBR/ZD421/203DPI","ZBR/ZD421/203DPIBT"]],["ZBR/ZT231/203DPIUE",["ZBR/ZT231/203DPIUE","ZEBRA/ZT231/UE"]],["RFID/MFARE/ECO/CNF",["RFID/MIFARE/ECO","RFID/MFARE/ECO/CNF"]],["MIFARE/REWRITANDRO",["MIFARE/REWRITANDRO","RFID/MIFAWRITANDRO"]],["NFC/NTAG/AMIIGO",["MIFARE/NTAG/504","NFC/NTAG/AMIIGO","RFID/NFC/NTAG/215"]],["RFID/NFC/NTAG/216",["MIFARE/NTAG/888","RFID/NFC/NTAG/216"]],["RFID/S50/MIFARE",["MIFARE/S50","RFID/S50/MIFARE"]],["RFID/PROXIMITY/ECO",["RFID/PROXIMITY/ECO","RFID/PROX/ECO"]],["RFID/PROXIMITY/NUM",["RFID/PROX/125RCNU","RFID/PROXIMITY/NUM"]],["EXTRA/BUBBLE/WRAP",["BUBBLE/WRAP","BUBBLE/WRAP/BENING"]],["KSN/INK/HK100/BK",["KSN/INK/HD1000/BK","KSN/INK/HK100/BK"]],["KSN/INK/HK200/BK",["KASEN/HD/2000(BK)","KSN/INK/HK200/BK"]],["KSN/INK/HK400/BK",["KASEN/HD/4000(BK)","KSN/INK/HK400/BK"]],["CHAS/AKRILIK",["CAS/ACRILIC/TRS","CHAS/ACRYLIC","CHAS/AKRILIK"]],["CHAS/PLASTIK",["CHAS/PLASTIK","CASING/SOLID/TRANS"]],["FRG/CLEAN/86177",["FRG/CLEAN/DTC1250E","FRG/CLEAN/86177","CLEAN/FARGO/1250E"]],["HAND/DUP/WRIT/EL",["HAND/DUP/WRIT/EL","HAND/DUP/WRIT"]],["FRG/FILM/84053",["FAR/FILM/84053","FRG/FILM/84053"]],["FSP/REVO/WFV208V3",["FSP/REVO/208V3","FSP/REVO/WFV208V3"]],["HEADPRINT/DIGI",["C.HEADPRINT.DIGI","HEADPRINT/DIGI"]],["TSCHEAD/TE210TE200",["P.TSC.HEAD.PE200","TSCHEAD/TE210TE200"]],["SPART/HOLDER/110MM",["HOLDER/LBL/BIXOLON","SPART/HOLDER/110MM"]],["HITI/CS200e/2SISI",["C.HITI.CS200e.2SISI","HITI/CS200e/2SISI"]],["FLIPPER/HITI/CS200",["HITI/2SISI/FLIPPER","P.HITI.2SISI.FLIPPER"]],["HONEY.KABEL.HF680",["HONEY/KABEL/HF680","P.HONEY.KABEL.HF680"]],["HANGTAG/90x38/KNG",["HANGTAG/90x38","HANGTAG/90x38/KNG"]],["SC/100x100/1LN/500",["SC/100x100/500","SC/100x100/1LN/500"]],["SC/102x127/1LN/500",["SC/102x127/F/I/500","SC/102x127/1LN/500","SC/102X127/500/KK"]],["TH/102X127/500/KK",["TH/102X127/500/KK","TH/102x127/1LN/500"]],["TH/30x20/1LN/800",["TH/30x20/1LN/800","TH/30X20/1L/800/2M"]],["TH/33x15/3LN/10K",["TH/33x15/3LN/10K","TH/33X15/3L/10K/2M"]],["TH/55x40/1LN/220BP",["TH/55x40/1LN/220BP","TH/BP/55X40/1LN220"]],["30x10/2K/BM/FM/GAP",["30x10/2K/TRANS/FM","30x10/2K/TRANS.BM"]],["YUPO/80x12/1.5K",["YUPO/80x12/1.5K","YUPO/80x12/EMAS"]],["ORING/HITI/ORI",["ORING/HITI/ORI","P.ORING.HITI.ORI"]],["(10)-57x30/CODESHOP",["PTH/57X30/CORELESS","CDS/PTH/57X30","CDS/PTH/57X30/LESS"]],["(10)-57x40/CODESHOP",["PTH/57X40/CORELESS","CDS/PTH/57X40","CDS/PTH/57X40/LESS"]],["(10)-80x40/CODESHOP",["PTH/80X40","CDS/PTH/80X40"]],["(10)-80x50/CODESHOP",["PTH/80X50","CDS/PTH/80X80CPLAS"]],["CDS/PTH/80X80",["P.PTH.80x80","CDS/PTH/80X80"]],["(10)-57x31/OTANI",["OTN/PTH/57X31/LESS","PTH/57x31/OTANI/BL"]],["(10)-80x50/OTANI",["OTN/PTH/79X50","OTN/PTH/80X50/C13"]],["RESIN.40x300",["RESIN/40x300","P.RESIN.40x300","RESIN/40x300/CS/FO","P.RESIN.40x300.CS.FO"]],["CDS/WAX/110X300",["WAX/110x300/F/O","CDS/WAX/110X300"]],["CDS/WAX/110X300/K2",["WAX/110X300/K2","CDS/WAX/110X300/K2"]],["CDS/WAX/110X300RED",["WAX/110X300/RED","CDS/WAX/110X300RED"]],["TGR/WAX/55X300",["WAX/55X300","TGR/WAX/55X300"]],["TGR/WAX/85X100",["WAX/85x100/FO","WAX/85X100/F/O/DC","TGR/WAX/85X100","TGR/WAX/85X100/K2"]],["CDS/WAX/85X300",["CDS/WAX/85X300","P.WAX.85X300.CSSHP"]],["CDS/WR/110X300/K2",["WR/100X300/K2","CDS/WR/110X300/K2"]],["RICOH/WR/90X300",["C.WR.90x300.RICOH","RICOH/WR/90X300"]],["WAX.85x300.TIGER",["WR/85X300/F/O","C.WAX.85x300.TIGER","P.WAX.85x300.TIGER"]],["ENT525100-001-S100",["C.ENT525100-001-S100","ENT525100-001-S100"]],["SCAN/DTLGC/QD2590",["SCAN/DTLGC/QD2590","SCN/DLG/QD2590"]],["KSN/RS720/BK",["SCANKASEN/KO720/BK","KSN/RS720/BK"]],["KSN/RS720/WH",["SCANKASEN/KO720/WH","KSN/RS720/WH"]],["SOFT/IPOS4/PRO",["SOFT/IPOS4","SOFT/IPOS4/PRO"]],["EPSON/TMM30III/USB",["EPSON/TM/M30IISP/E","EPSON/TMM30III/USB"]],["EPS/TMT82IV/USB",["EPS/TMT82II/RS232","EPS/TMT82IV/USB"]],["EPSON/TMT82III/ETH",["EPSON/TMT82III/ETH","EPS/TMT82III/USBET"]],["KASSEN/BT/P3250/UB",["KASSEN/BT/P3250/BT","KASSEN/BT/P3250/UB"]],["DIGI/SM100N/PLUS",["DIGI/SM100P/PLUS","DIGI/SM100N/PLUS"]],["UPS/PROLINK/1201",["UPS/PROLINK/1200","C.UPS.PROLINK.1201","UPS/PROLINK/1201"]],["UPS/SOCO/NPE0650/U",["UPS/PROLINK/650","UPS/SOCO/NPE0650/U"]],["UPS/PRLINK/700/SFC",["C.UPS.PROLINK.700","C.UPS.PRLINK.700.SFC","UPS/PRLINK/700/SFC"]],["TH/A6/FOLD/ECO",["TH/A6/FOLD/ECO","TH/100x150/1LN/ECO"]]];
+
+  const SkuDirectoryEngine = (() => {
+    const normRaw = (s) => {
+      let t = String(s || '').trim().replace(/\u00a0/g, ' ');
+      t = t.replace(/[-_\s]*affiliate$/i, '').trim();
+      t = t.replace(/(\d+)\s*[x×*]\s*(\d+)/gi, '$1x$2').replace(/\s+/g, ' ').trim().toUpperCase();
+      return t;
+    };
+    const stripPC = (s) => normRaw(s).replace(/^[PC][/.]\s*/i, '').trim();
+    const stripMult = (s) => normRaw(s).replace(/^\(\d+\)\s*[xX*\-_]?\s*/, '').trim();
+    const toCompact = (s) => normRaw(s).replace(/[^A-Z0-9]+/g, '');
+
+    const multiByKey = new Map();
+    const accRawMap = new Map();
+    const accBaseMap = new Map();
+    const msExactMap = new Map();
+    const msNoMultMap = new Map();
+    const msNoPcMap = new Map();
+    const msCompactMap = new Map();
+
+    // 1. Registrasi 71 grup Multi SKU terlebih dahulu
+    CODESHOP_SKU_DIR_MULTI.forEach(([mothership, accList], idx) => {
+      const mKey = normRaw(mothership);
+      if (!mKey || !Array.isArray(accList) || !accList.length) return;
+      const entry = {
+        mothership,
+        mKey,
+        isMulti: true,
+        groupIdx: idx,
+        accurateList: accList.slice(),
+        accurateBaseOrder: accList.map((a) => stripPC(a))
+      };
+      multiByKey.set(mKey, entry);
+      if (!msExactMap.has(mKey)) msExactMap.set(mKey, entry);
+      const mNoMult = stripMult(mothership);
+      if (mNoMult && !msNoMultMap.has(mNoMult)) msNoMultMap.set(mNoMult, entry);
+      const mNoPc = stripPC(mothership);
+      if (mNoPc && !msNoPcMap.has(mNoPc)) msNoPcMap.set(mNoPc, entry);
+      const mComp = toCompact(mNoMult || mothership);
+      if (mComp.length >= 4 && !msCompactMap.has(mComp)) msCompactMap.set(mComp, entry);
+
+      accList.forEach((acc, memberPos) => {
+        const rKey = normRaw(acc);
+        const bKey = stripPC(acc);
+        const info = { mothership, mKey, isMulti: true, groupIdx: idx, memberPos, accurateList: entry.accurateList };
+        if (rKey && !accRawMap.has(rKey)) accRawMap.set(rKey, info);
+        if (bKey && !accBaseMap.has(bKey)) accBaseMap.set(bKey, info);
+      });
+    });
+
+    // 2. Registrasi Directory Utama (1-ke-1 + pastikan anggota Multi SKU juga ter-link)
+    CODESHOP_SKU_DIR_MAIN.forEach(([mothership, acc]) => {
+      const mKey = normRaw(mothership);
+      const rKey = normRaw(acc);
+      const bKey = stripPC(acc);
+      if (!mKey || !rKey) return;
+
+      const existingMulti = multiByKey.get(mKey);
+      if (existingMulti) {
+        const memberPos = existingMulti.accurateList.findIndex((x) => normRaw(x) === rKey || stripPC(x) === bKey);
+        const info = {
+          mothership: existingMulti.mothership,
+          mKey,
+          isMulti: true,
+          groupIdx: existingMulti.groupIdx,
+          memberPos: memberPos >= 0 ? memberPos : existingMulti.accurateList.length,
+          accurateList: existingMulti.accurateList
+        };
+        if (!accRawMap.has(rKey)) accRawMap.set(rKey, info);
+        if (!accBaseMap.has(bKey)) accBaseMap.set(bKey, info);
+        return;
+      }
+
+      let msEntry = msExactMap.get(mKey);
+      if (!msEntry) {
+        msEntry = {
+          mothership,
+          mKey,
+          isMulti: false,
+          groupIdx: -1,
+          accurateList: [acc],
+          accurateBaseOrder: [bKey]
+        };
+        msExactMap.set(mKey, msEntry);
+        const mNoMult = stripMult(mothership);
+        if (mNoMult && !msNoMultMap.has(mNoMult)) msNoMultMap.set(mNoMult, msEntry);
+        const mNoPc = stripPC(mothership);
+        if (mNoPc && !msNoPcMap.has(mNoPc)) msNoPcMap.set(mNoPc, msEntry);
+        const mComp = toCompact(mNoMult || mothership);
+        if (mComp.length >= 4 && !msCompactMap.has(mComp)) msCompactMap.set(mComp, msEntry);
+      } else if (!msEntry.accurateList.some((x) => normRaw(x) === rKey)) {
+        msEntry.accurateList.push(acc);
+        msEntry.accurateBaseOrder.push(bKey);
+      }
+
+      const info = { mothership, mKey, isMulti: false, groupIdx: -1, memberPos: 0, accurateList: msEntry.accurateList };
+      if (!accRawMap.has(rKey)) accRawMap.set(rKey, info);
+      if (!accBaseMap.has(bKey)) accBaseMap.set(bKey, info);
+    });
+
+    function getForAccurateItem(item) {
+      if (!item) return null;
+      // Cek rawRows exact terlebih dahulu (penting untuk SKU yg punya prefix P./C. seperti C.HEADPRINT.DIGI)
+      if (Array.isArray(item.rawRows)) {
+        for (let i = 0; i < item.rawRows.length; i++) {
+          const rk = normRaw(item.rawRows[i]?.rawSku);
+          if (rk && accRawMap.has(rk)) return accRawMap.get(rk);
+        }
+      }
+      const bk = stripPC(item.baseSku);
+      if (bk && accRawMap.has(bk)) return accRawMap.get(bk);
+      if (bk && accBaseMap.has(bk)) return accBaseMap.get(bk);
+      if (Array.isArray(item.rawRows)) {
+        for (let i = 0; i < item.rawRows.length; i++) {
+          const rbk = stripPC(item.rawRows[i]?.rawSku);
+          if (rbk && accBaseMap.has(rbk)) return accBaseMap.get(rbk);
+        }
+      }
+      return null;
+    }
+
+    function lookupMothershipEntry(sku) {
+      const kRaw = normRaw(sku);
+      if (!kRaw || kRaw === '-' || kRaw === 'N/A') return null;
+      if (msExactMap.has(kRaw)) return msExactMap.get(kRaw);
+      const kNoMult = stripMult(sku);
+      if (kNoMult && msExactMap.has(kNoMult)) return msExactMap.get(kNoMult);
+      if (kNoMult && msNoMultMap.has(kNoMult)) return msNoMultMap.get(kNoMult);
+      const kNoPc = stripPC(kNoMult || sku);
+      if (kNoPc && msExactMap.has(kNoPc)) return msExactMap.get(kNoPc);
+      if (kNoPc && msNoPcMap.has(kNoPc)) return msNoPcMap.get(kNoPc);
+      const kComp = toCompact(kNoMult || sku);
+      if (kComp.length >= 5 && msCompactMap.has(kComp)) return msCompactMap.get(kComp);
+      return null;
+    }
+
+    function buildSummedItem(dirEntry, matchedItems, warehouses) {
+      const whList = Array.isArray(warehouses) && warehouses.length
+        ? warehouses
+        : Array.from(new Set(matchedItems.flatMap((it) => Object.keys(it.qtys || {}))));
+      const qtys = {};
+      let total = 0;
+      for (let w = 0; w < whList.length; w++) {
+        const wh = whList[w];
+        let sumWh = 0;
+        for (let m = 0; m < matchedItems.length; m++) {
+          sumWh += Number(matchedItems[m]?.qtys?.[wh] || 0);
+        }
+        qtys[wh] = +sumWh.toFixed(4);
+        total += qtys[wh];
+      }
+      total = +total.toFixed(4);
+      const rawRows = [];
+      matchedItems.forEach((it) => {
+        (it.rawRows || []).forEach((rr) => rawRows.push(rr));
+      });
+      return {
+        baseSku: matchedItems.map((it) => it.baseSku).join(' + '),
+        mothershipSku: dirEntry.mothership,
+        name: matchedItems[0]?.name || '',
+        altNames: [],
+        qtys,
+        total,
+        rawRows,
+        isMerged: rawRows.length > 1,
+        isMultiSku: true,
+        isMultiSumRow: true,
+        multiGroupKey: dirEntry.mKey,
+        multiMemberSkus: matchedItems.map((it) => it.baseSku),
+        multiExpectedCount: dirEntry.accurateList.length,
+        multiFoundCount: matchedItems.length
+      };
+    }
+
+    function findItemsForAccurateList(accList, items) {
+      if (!Array.isArray(accList) || !accList.length || !Array.isArray(items) || !items.length) return [];
+      const rawTargets = new Set(accList.map((a) => normRaw(a)).filter(Boolean));
+      const baseTargets = new Set(accList.map((a) => stripPC(a)).filter(Boolean));
+      const matched = [];
+      const seenBase = new Set();
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        if (!it || !it.baseSku || seenBase.has(it.baseSku)) continue;
+        const ib = stripPC(it.baseSku);
+        let hit = rawTargets.has(ib) || baseTargets.has(ib);
+        if (!hit && Array.isArray(it.rawRows)) {
+          for (let j = 0; j < it.rawRows.length; j++) {
+            const rr = normRaw(it.rawRows[j]?.rawSku);
+            const rrb = stripPC(it.rawRows[j]?.rawSku);
+            if (rawTargets.has(rr) || baseTargets.has(rrb)) { hit = true; break; }
+          }
+        }
+        if (hit) {
+          seenBase.add(it.baseSku);
+          matched.push(it);
+        }
+      }
+      // Urutkan sesuai urutan anggota di Multi SKU sheet
+      matched.sort((a, b) => {
+        const ia = accList.findIndex((x) => stripPC(x) === stripPC(a.baseSku));
+        const ib = accList.findIndex((x) => stripPC(x) === stripPC(b.baseSku));
+        return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+      });
+      return matched;
+    }
+
+    function resolveStockForMarketplaceSku(sku, items, warehouses) {
+      if (!Array.isArray(items) || !items.length) return { hasCache: false, item: null };
+      const rawSku = String(sku || '').trim();
+      if (!rawSku || rawSku === '-' || rawSku === 'N/A') return { hasCache: true, item: null };
+
+      // 1. Cek di Directory Utama & Multi SKU (berdasarkan SKU Mothership)
+      const dirEntry = lookupMothershipEntry(rawSku);
+      if (dirEntry) {
+        const matched = findItemsForAccurateList(dirEntry.accurateList, items);
+        if (matched.length) {
+          if (dirEntry.isMulti || matched.length > 1) {
+            return {
+              hasCache: true,
+              item: buildSummedItem(dirEntry, matched, warehouses),
+              matchType: 'directory_multi',
+              mothershipSku: dirEntry.mothership,
+              matchedItems: matched
+            };
+          }
+          return {
+            hasCache: true,
+            item: matched[0],
+            matchType: 'directory_main',
+            mothershipSku: dirEntry.mothership,
+            matchedItems: matched
+          };
+        }
+      }
+
+      // 2. Fallback: pencocokan langsung ke SKU Accurate (baseSku / rawRows / compact)
+      const kNoMult = stripMult(rawSku);
+      const kBase = stripPC(kNoMult || rawSku);
+      const kRaw = normRaw(kNoMult || rawSku);
+      const kComp = toCompact(kBase);
+
+      let directHit = items.find((it) => stripPC(it.baseSku) === kBase || normRaw(it.baseSku) === kRaw);
+      if (!directHit) {
+        directHit = items.find((it) => Array.isArray(it.rawRows) && it.rawRows.some((r) => normRaw(r.rawSku) === kRaw || stripPC(r.rawSku) === kBase));
+      }
+      if (!directHit && kComp.length >= 4) {
+        directHit = items.find((it) => it._skuCompact === kComp.toLowerCase() || toCompact(it.baseSku) === kComp);
+      }
+      if (directHit) {
+        // Jika SKU Accurate yang cocok ternyata bagian dari grup Multi SKU -> otomatis akumulasikan seluruh grupnya!
+        const accInfo = getForAccurateItem(directHit);
+        if (accInfo && accInfo.isMulti && multiByKey.has(accInfo.mKey)) {
+          const mEntry = multiByKey.get(accInfo.mKey);
+          const groupMatched = findItemsForAccurateList(mEntry.accurateList, items);
+          if (groupMatched.length) {
+            return {
+              hasCache: true,
+              item: buildSummedItem(mEntry, groupMatched, warehouses),
+              matchType: 'directory_multi',
+              mothershipSku: mEntry.mothership,
+              matchedItems: groupMatched
+            };
+          }
+        }
+        return {
+          hasCache: true,
+          item: directHit,
+          matchType: 'direct',
+          mothershipSku: accInfo?.mothership || '',
+          matchedItems: [directHit]
+        };
+      }
+
+      return { hasCache: true, item: null };
+    }
+
+    return {
+      mainCount: CODESHOP_SKU_DIR_MAIN.length,
+      multiCount: CODESHOP_SKU_DIR_MULTI.length,
+      multiByKey,
+      getForAccurateItem,
+      lookupMothershipEntry,
+      buildSummedItem,
+      findItemsForAccurateList,
+      resolveStockForMarketplaceSku
+    };
+  })();
+
   let saState = {
     fileName: '',
     reportTitle: '',
@@ -19805,8 +20148,16 @@
   }
 
   function saBuildSearchIndex(item) {
+    const dirInfo = SkuDirectoryEngine.getForAccurateItem(item);
+    item.mothershipSku = dirInfo ? dirInfo.mothership : '';
+    item.isMultiSku = Boolean(dirInfo && dirInfo.isMulti);
+    item.multiGroupKey = (dirInfo && dirInfo.isMulti) ? dirInfo.mKey : '';
+    item.multiGroupIdx = (dirInfo && dirInfo.isMulti) ? dirInfo.groupIdx : -1;
+    item.multiMemberPos = (dirInfo && dirInfo.isMulti) ? dirInfo.memberPos : 0;
+
     const rawPool = [
       item.baseSku,
+      item.mothershipSku || '',
       item.name,
       ...(item.altNames || []),
       ...(item.rawRows || []).map((r) => r.rawSku)
@@ -19815,6 +20166,7 @@
     item._norm = dimNorm.replace(/[^a-z0-9]+/g, ' ').trim();
     item._compact = dimNorm.replace(/[^a-z0-9]+/g, '');
     item._skuCompact = saNormalizeDim(item.baseSku).replace(/[^a-z0-9]+/g, '');
+    item._mskuCompact = item.mothershipSku ? saNormalizeDim(item.mothershipSku).replace(/[^a-z0-9]+/g, '') : '';
     return item;
   }
 
@@ -20126,7 +20478,7 @@
         rawRowCount: saState.rawRowCount,
         mergedCount: saState.mergedCount,
         warehouses: saState.warehouses,
-        items: saState.items.map(({ _norm, _compact, _skuCompact, ...rest }) => rest)
+        items: saState.items.map(({ _norm, _compact, _skuCompact, _mskuCompact, ...rest }) => rest)
       };
       nodeFs.writeFileSync(stockCachePath, JSON.stringify(cleanPayload), 'utf8');
     } catch (_) {}
@@ -20967,7 +21319,7 @@
 
   function setStockStatusFilter(mode) {
     saStatusFilter = mode;
-    const map = { ALL: 'saPillAll', IN_STOCK: 'saPillInStock', LOW: 'saPillLow', EMPTY: 'saPillEmpty', MERGED: 'saPillMerged' };
+    const map = { ALL: 'saPillAll', IN_STOCK: 'saPillInStock', LOW: 'saPillLow', EMPTY: 'saPillEmpty', MERGED: 'saPillMerged', MULTI: 'saPillMulti' };
     Object.entries(map).forEach(([k, id]) => {
       document.getElementById(id)?.classList.toggle('active', k === mode);
     });
@@ -21001,7 +21353,7 @@
       saSortDir = saSortDir === 'desc' ? 'asc' : 'desc';
     } else {
       saSortKey = key;
-      saSortDir = (key === 'SKU' || key === 'NAME') ? 'asc' : 'desc';
+      saSortDir = (key === 'SKU' || key === 'MOTHERSHIP' || key === 'NAME') ? 'asc' : 'desc';
     }
     applyStockFilterAndRender(true);
   }
@@ -21045,9 +21397,9 @@
     }
 
     let score = 10;
-    if (item._skuCompact === qFullCompact) score += 200;
-    else if (item._skuCompact.startsWith(qFullCompact)) score += 120;
-    else if (item._skuCompact.includes(qFullCompact)) score += 80;
+    if (item._skuCompact === qFullCompact || (item._mskuCompact && item._mskuCompact === qFullCompact)) score += 200;
+    else if (item._skuCompact.startsWith(qFullCompact) || (item._mskuCompact && item._mskuCompact.startsWith(qFullCompact))) score += 120;
+    else if (item._skuCompact.includes(qFullCompact) || (item._mskuCompact && item._mskuCompact.includes(qFullCompact))) score += 80;
     if (fullInCompact) score += 60;
     if (item._norm.includes(qDim)) score += 40;
     return score;
@@ -21082,6 +21434,9 @@
     return Number(item.total || 0);
   }
 
+  let saFilteredRealSkuCount = 0;
+  let saFilteredMultiGroupCount = 0;
+
   function applyStockFilterAndRender(resetScroll = false) {
     const hasData = saState.items.length > 0;
     document.getElementById('saEmptyState').style.display = hasData ? 'none' : 'flex';
@@ -21096,7 +21451,11 @@
       document.getElementById('saStatTotalSku').innerText = '0';
       document.getElementById('saStatQtySum').innerText = '0';
       document.getElementById('saStatMergedCount').innerText = '0';
+      const mcEl = document.getElementById('saStatMultiCount');
+      if (mcEl) mcEl.innerText = '0';
       saFilteredItems = [];
+      saFilteredRealSkuCount = 0;
+      saFilteredMultiGroupCount = 0;
       updateCsvButtonLabel();
       return;
     }
@@ -21109,43 +21468,129 @@
     const qFullCompact = qDim.replace(/[^a-z0-9]+/g, '');
     const qTokens = qDim.split(/\s+/).map((t) => t.replace(/[^a-z0-9]+/g, '')).filter(Boolean);
 
-    const scored = [];
-    let qtySum = 0;
-
+    // 1. Kelompokkan anggota Multi SKU menjadi blok atomik agar SELALU atas-bawah berdekatan + 1 baris SUM di bawahnya
+    const multiBuckets = new Map();
+    const singleItems = [];
     for (let i = 0; i < saState.items.length; i++) {
       const it = saState.items[i];
-      const scopedQty = getQtyForCurrentScope(it);
-
-      if (saStatusFilter === 'IN_STOCK' && !(scopedQty > 0)) continue;
-      if (saStatusFilter === 'LOW' && !(scopedQty > 0 && scopedQty <= 5)) continue;
-      if (saStatusFilter === 'EMPTY' && scopedQty !== 0) continue;
-      if (saStatusFilter === 'MERGED' && !it.isMerged) continue;
-
-      const score = saScoreMatch(it, qDim, qFullCompact, qTokens);
-      if (score <= 0) continue;
-
-      qtySum += scopedQty;
-      scored.push({ it, score });
+      if (it.isMultiSku && it.multiGroupKey) {
+        if (!multiBuckets.has(it.multiGroupKey)) multiBuckets.set(it.multiGroupKey, []);
+        multiBuckets.get(it.multiGroupKey).push(it);
+      } else {
+        singleItems.push(it);
+      }
     }
 
+    const totalMultiGroupsPresent = multiBuckets.size;
+    const blocks = [];
+    let qtySum = 0;
+    let realSkuCount = 0;
+    let shownMultiGroups = 0;
+
+    // 2. Evaluasi setiap blok Multi SKU secara utuh (semua anggota + baris SUM)
+    multiBuckets.forEach((members, gKey) => {
+      members.sort((a, b) => (a.multiMemberPos - b.multiMemberPos) || a.baseSku.localeCompare(b.baseSku));
+      const dirEntry = SkuDirectoryEngine.multiByKey.get(gKey) || {
+        mothership: members[0]?.mothershipSku || gKey,
+        mKey: gKey,
+        isMulti: true,
+        accurateList: members.map((m) => m.baseSku)
+      };
+      const sumRow = SkuDirectoryEngine.buildSummedItem(dirEntry, members, saState.warehouses);
+      sumRow.name = ''; // Kosong sesuai instruksi user, fokus ke akumulasi stok
+      const sumScopedQty = getQtyForCurrentScope(sumRow);
+
+      if (saStatusFilter === 'IN_STOCK' && !(sumScopedQty > 0)) return;
+      if (saStatusFilter === 'LOW' && !(sumScopedQty > 0 && sumScopedQty <= 5)) return;
+      if (saStatusFilter === 'EMPTY' && sumScopedQty !== 0) return;
+      if (saStatusFilter === 'MERGED' && !members.some((m) => m.isMerged)) return;
+
+      let bestScore = 0;
+      if (!qFullCompact) {
+        bestScore = 1;
+      } else {
+        for (let m = 0; m < members.length; m++) {
+          const sc = saScoreMatch(members[m], qDim, qFullCompact, qTokens);
+          if (sc > bestScore) bestScore = sc;
+        }
+        // Cek juga kecocokan langsung pada teks "SUM <Mothership>"
+        const sumPool = saNormalizeDim(`sum ${dirEntry.mothership}`);
+        const sumComp = sumPool.replace(/[^a-z0-9]+/g, '');
+        if (sumComp.includes(qFullCompact)) bestScore = Math.max(bestScore, 190);
+      }
+      if (bestScore <= 0) return;
+
+      qtySum += sumScopedQty;
+      realSkuCount += members.length;
+      shownMultiGroups += 1;
+
+      const blockRows = members.map((m, idx) => Object.assign(m, { _multiRowAlt: idx % 2 === 1 }));
+      blockRows.push(sumRow);
+      blocks.push({
+        isMultiBlock: true,
+        score: bestScore,
+        sortRef: sumRow,
+        skuSortStr: members[0].baseSku,
+        mskuSortStr: dirEntry.mothership || '',
+        nameSortStr: members[0].name || '',
+        rows: blockRows
+      });
+    });
+
+    // 3. Evaluasi item non-Multi (Directory Utama 1-ke-1 & SKU Accurate biasa)
+    if (saStatusFilter !== 'MULTI') {
+      for (let i = 0; i < singleItems.length; i++) {
+        const it = singleItems[i];
+        const scopedQty = getQtyForCurrentScope(it);
+
+        if (saStatusFilter === 'IN_STOCK' && !(scopedQty > 0)) continue;
+        if (saStatusFilter === 'LOW' && !(scopedQty > 0 && scopedQty <= 5)) continue;
+        if (saStatusFilter === 'EMPTY' && scopedQty !== 0) continue;
+        if (saStatusFilter === 'MERGED' && !it.isMerged) continue;
+
+        const score = saScoreMatch(it, qDim, qFullCompact, qTokens);
+        if (score <= 0) continue;
+
+        qtySum += scopedQty;
+        realSkuCount += 1;
+        blocks.push({
+          isMultiBlock: false,
+          score,
+          sortRef: it,
+          skuSortStr: it.baseSku,
+          mskuSortStr: it.mothershipSku || '',
+          nameSortStr: it.name || '',
+          rows: [it]
+        });
+      }
+    }
+
+    // 4. Urutkan blok secara atomik (blok Multi SKU TIDAK PERNAH terpecah!)
     const dirMul = saSortDir === 'asc' ? 1 : -1;
-    scored.sort((a, b) => {
+    blocks.sort((a, b) => {
       if (qFullCompact && b.score !== a.score) return b.score - a.score;
-      const ia = a.it, ib = b.it;
-      if (saSortKey === 'SKU') return ia.baseSku.localeCompare(ib.baseSku) * dirMul;
-      if (saSortKey === 'NAME') return ia.name.localeCompare(ib.name) * dirMul;
+      const ia = a.sortRef, ib = b.sortRef;
+      if (saSortKey === 'SKU') return a.skuSortStr.localeCompare(b.skuSortStr) * dirMul;
+      if (saSortKey === 'MOTHERSHIP') {
+        const ma = a.mskuSortStr || 'zzzzzz';
+        const mb = b.mskuSortStr || 'zzzzzz';
+        if (ma !== mb) return ma.localeCompare(mb) * dirMul;
+        return a.skuSortStr.localeCompare(b.skuSortStr);
+      }
+      if (saSortKey === 'NAME') return a.nameSortStr.localeCompare(b.nameSortStr) * dirMul;
       if (saSortKey === 'WH_COUNT') {
         const ca = saCountReadyWarehouses(ia);
         const cb = saCountReadyWarehouses(ib);
         if (ca !== cb) return (ca - cb) * dirMul;
         if (ia.total !== ib.total) return (ib.total - ia.total);
-        return ia.baseSku.localeCompare(ib.baseSku);
+        return a.skuSortStr.localeCompare(b.skuSortStr);
       }
       const va = saSortKey === 'TOTAL' ? ia.total : (ia.qtys[saSortKey] || 0);
       const vb = saSortKey === 'TOTAL' ? ib.total : (ib.qtys[saSortKey] || 0);
       if (va !== vb) return (va - vb) * dirMul;
-      return ia.baseSku.localeCompare(ib.baseSku);
+      return a.skuSortStr.localeCompare(b.skuSortStr);
     });
+
     const spreadPill = document.getElementById('saPillWhSpread');
     if (spreadPill) {
       spreadPill.classList.toggle('active', saSortKey === 'WH_COUNT');
@@ -21154,13 +21599,21 @@
         : `${csIco('building')} Sebaran Gudang`;
     }
 
-    saFilteredItems = scored.map((s) => s.it);
+    saFilteredItems = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const rArr = blocks[i].rows;
+      for (let j = 0; j < rArr.length; j++) saFilteredItems.push(rArr[j]);
+    }
+    saFilteredRealSkuCount = realSkuCount;
+    saFilteredMultiGroupCount = shownMultiGroups;
     saRenderLimit = 150;
 
-    document.getElementById('saStatShowing').innerText = saFilteredItems.length.toLocaleString('id-ID');
+    document.getElementById('saStatShowing').innerText = realSkuCount.toLocaleString('id-ID');
     document.getElementById('saStatTotalSku').innerText = saState.items.length.toLocaleString('id-ID');
     document.getElementById('saStatQtySum').innerText = saFormatNum(qtySum);
     document.getElementById('saStatMergedCount').innerText = saState.mergedCount.toLocaleString('id-ID');
+    const mcEl = document.getElementById('saStatMultiCount');
+    if (mcEl) mcEl.innerText = totalMultiGroupsPresent.toLocaleString('id-ID');
 
     renderStockAccurate(resetScroll);
     updateCsvButtonLabel();
@@ -21174,6 +21627,7 @@
     const headEl = document.getElementById('saTableHead');
     headEl.innerHTML = `<tr>
       <th class="left col-sku ${saSortKey === 'SKU' ? 'sorted' : ''}" onclick="setStockSort('SKU')">SKU (Bersih)${arrow('SKU')}</th>
+      <th class="left col-msku ${saSortKey === 'MOTHERSHIP' ? 'sorted' : ''}" title="SKU Mothership (Shopee &amp; Tokopedia/TikTok) dari Directory Utama" onclick="setStockSort('MOTHERSHIP')">SKU Mothership${arrow('MOTHERSHIP')}</th>
       <th class="left col-name ${saSortKey === 'NAME' ? 'sorted' : ''}" onclick="setStockSort('NAME')">Nama Barang${arrow('NAME')}</th>
       <th class="${saSortKey === 'WH_COUNT' ? 'sorted' : ''}" title="Jumlah gudang yang memiliki stok (>0)" onclick="setStockSort('WH_COUNT')">Gudang${arrow('WH_COUNT')}</th>
       <th class="${saSortKey === 'TOTAL' ? 'sorted' : ''}" onclick="setStockSort('TOTAL')">TOTAL${arrow('TOTAL')}</th>
@@ -21183,8 +21637,13 @@
     </tr>`;
 
     const bodyEl = document.getElementById('saTableBody');
-    const slice = saFilteredItems.slice(0, saRenderLimit);
-    const colSpanAll = 4 + saState.warehouses.length;
+    // Pastikan batas pagination tidak memotong blok Multi SKU di tengah jalan
+    let effLimit = Math.min(saRenderLimit, saFilteredItems.length);
+    while (effLimit < saFilteredItems.length && effLimit > 0 && saFilteredItems[effLimit - 1].isMultiSku && !saFilteredItems[effLimit - 1].isMultiSumRow) {
+      effLimit++;
+    }
+    const slice = saFilteredItems.slice(0, effLimit);
+    const colSpanAll = 5 + saState.warehouses.length;
 
     if (slice.length === 0) {
       bodyEl.innerHTML = `<tr><td colspan="${colSpanAll}" style="text-align:center; padding:38px; color:#6b7280; font-size:13px;">Tidak ada produk yang cocok dengan pencarian / filter ini.</td></tr>`;
@@ -21192,26 +21651,61 @@
       let htmlRows = '';
       for (let i = 0; i < slice.length; i++) {
         const it = slice[i];
-        const expanded = saExpandedSkus.has(it.baseSku);
-        const skuHtml = saHighlightText(it.baseSku, rawQ);
-        const nameHtml = saHighlightText(it.name, rawQ);
+        const totalWh = saState.warehouses.length;
+        const readyWh = saCountReadyWarehouses(it);
+        const whBadgeCls = readyWh === 0 ? '' : (readyWh === totalWh ? 'all' : (readyWh >= Math.ceil(totalWh / 2) ? 'high' : 'low'));
         const totCls = it.total === 0 ? 'sa-qty-zero' : (it.total <= 5 ? 'sa-qty-low' : 'sa-qty-ok');
 
-        htmlRows += `<tr class="sa-row" data-sku="${esc(it.baseSku)}">
+        // === BARIS SUM MULTI SKU (UNGU TEGAS) ===
+        if (it.isMultiSumRow) {
+          const msDisplay = it.mothershipSku || '';
+          const sumLabel = `SUM ${msDisplay}`;
+          const sumHtml = saHighlightText(sumLabel, rawQ);
+          const mskuHtml = saHighlightText(msDisplay, rawQ);
+          const membersTip = (it.multiMemberSkus || []).join(' + ');
+
+          htmlRows += `<tr class="sa-row sa-multi-sum" data-multi-sum="${esc(msDisplay)}" title="Akumulasi ${it.multiFoundCount} SKU Accurate: ${esc(membersTip)}">
+            <td class="col-sku" title="Klik untuk salin SKU Mothership: ${esc(msDisplay)}">
+              <button class="sa-sku-btn" onclick="copyStockSku(event, '${esc(msDisplay)}')">${sumHtml}</button>
+            </td>
+            <td class="col-msku" title="${esc(msDisplay)} (${it.multiFoundCount}/${it.multiExpectedCount} SKU Accurate)">
+              <button class="sa-sku-btn" onclick="copyStockSku(event, '${esc(msDisplay)}')">${mskuHtml}</button>
+              <span class="sa-sum-badge" title="Akumulasi ${it.multiFoundCount} SKU: ${esc(membersTip)}">${it.multiFoundCount} SKU</span>
+            </td>
+            <td class="col-name"></td>
+            <td class="col-num"><span class="sa-wh-spread-badge ${whBadgeCls}" title="Gabungan tersedia di ${readyWh} dari ${totalWh} gudang">${readyWh}/${totalWh}</span></td>
+            <td class="col-tot"><span class="${totCls}">${saFormatNum(it.total)}</span></td>
+            ${saState.warehouses.map((wh) => {
+              const v = Number(it.qtys[wh] || 0);
+              const cls = v === 0 ? 'sa-qty-zero' : (v <= 5 ? 'sa-qty-low' : 'sa-qty-ok');
+              const focus = saWarehouseFilter === wh ? 'wh-focus' : '';
+              return `<td class="col-num ${focus}"><span class="${cls}">${v === 0 ? '0' : saFormatNum(v)}</span></td>`;
+            }).join('')}
+          </tr>`;
+          continue;
+        }
+
+        const expanded = saExpandedSkus.has(it.baseSku);
+        const skuHtml = saHighlightText(it.baseSku, rawQ);
+        const msSku = it.mothershipSku || '';
+        const mskuHtml = msSku ? saHighlightText(msSku, rawQ) : '<span style="color:#cbd5e1; font-weight:400;">—</span>';
+        const nameHtml = saHighlightText(it.name, rawQ);
+        const rowExtraCls = it.isMultiSku ? (` sa-multi-member${it._multiRowAlt ? ' alt' : ''}`) : '';
+
+        htmlRows += `<tr class="sa-row${rowExtraCls}" data-sku="${esc(it.baseSku)}">
           <td class="col-sku" title="${esc(it.baseSku)}">
             <button class="sa-sku-btn" onclick="copyStockSku(event, '${esc(it.baseSku)}')">${skuHtml}</button>
             ${it.isMerged ? `<span class="sa-pc-badge" title="Akumulasi ${it.rawRows.length} SKU (klik untuk rincian)" onclick="toggleStockDetail(event, '${esc(it.baseSku)}')">P+C</span>` : ''}
+          </td>
+          <td class="col-msku" title="${msSku ? esc(msSku) : 'Belum terdaftar di Directory Utama'}">
+            ${msSku ? `<button class="sa-sku-btn" onclick="copyStockSku(event, '${esc(msSku)}')">${mskuHtml}</button>` : mskuHtml}
+            ${it.isMultiSku ? `<span class="sa-multi-badge" title="Anggota grup Multi SKU ${esc(msSku)}">Multi</span>` : ''}
           </td>
           <td class="col-name" onclick="toggleStockDetail(event, '${esc(it.baseSku)}')" style="cursor:pointer;">
             ${nameHtml}
             ${it.altNames && it.altNames.length ? `<div class="sa-alt-note">Alias: ${esc(it.altNames.join(' / '))}</div>` : ''}
           </td>
-          <td class="col-num">${(() => {
-            const totalWh = saState.warehouses.length;
-            const readyWh = saCountReadyWarehouses(it);
-            const cls = readyWh === 0 ? '' : (readyWh === totalWh ? 'all' : (readyWh >= Math.ceil(totalWh / 2) ? 'high' : 'low'));
-            return `<span class="sa-wh-spread-badge ${cls}" title="Tersedia di ${readyWh} dari ${totalWh} gudang">${readyWh}/${totalWh}</span>`;
-          })()}</td>
+          <td class="col-num"><span class="sa-wh-spread-badge ${whBadgeCls}" title="Tersedia di ${readyWh} dari ${totalWh} gudang">${readyWh}/${totalWh}</span></td>
           <td class="col-tot"><span class="${totCls}">${saFormatNum(it.total)}</span></td>
           ${saState.warehouses.map((wh) => {
             const v = Number(it.qtys[wh] || 0);
@@ -21224,7 +21718,7 @@
         if (expanded) {
           htmlRows += `<tr class="sa-detail-row"><td colspan="${colSpanAll}">
             <div class="sa-detail-box">
-              <div style="font-weight:700; color:#0f172a;">Rincian SKU Asli di Accurate (${it.rawRows.length} baris sumber):</div>
+              <div style="font-weight:700; color:#0f172a;">Rincian SKU Asli di Accurate (${it.rawRows.length} baris sumber)${msSku ? ` • SKU Mothership: <span style="color:#7e22ce;">${esc(msSku)}</span>` : ''}:</div>
               ${it.rawRows.map((rr) => {
                 const nonZeroWhs = saState.warehouses
                   .filter((wh) => Number(rr.qtys[wh] || 0) !== 0)
@@ -21247,13 +21741,14 @@
     const wrap = document.getElementById('saTableWrap');
     if (resetScroll) wrap.scrollTop = 0;
 
-    const showingNow = slice.length;
-    const totalMatch = saFilteredItems.length;
+    const shownRealInSlice = slice.filter((x) => !x.isMultiSumRow).length;
+    const totalMatchReal = saFilteredRealSkuCount;
+    const sumNote = saFilteredMultiGroupCount > 0 ? ` • ${saFilteredMultiGroupCount} baris SUM Multi SKU` : '';
     document.getElementById('saFooterInfo').innerText =
-      `Menampilkan ${showingNow.toLocaleString('id-ID')} dari ${totalMatch.toLocaleString('id-ID')} SKU cocok` +
+      `Menampilkan ${shownRealInSlice.toLocaleString('id-ID')} dari ${totalMatchReal.toLocaleString('id-ID')} SKU cocok${sumNote}` +
       (saWarehouseFilter !== 'ALL' ? ` (Fokus Gudang: ${saWarehouseFilter})` : '');
 
-    const hasMore = showingNow < totalMatch;
+    const hasMore = slice.length < saFilteredItems.length;
     document.getElementById('saBtnLoadMore').style.display = hasMore ? 'inline-block' : 'none';
     document.getElementById('saBtnShowAll').style.display = hasMore ? 'inline-block' : 'none';
   }
@@ -21298,19 +21793,33 @@
       showToast('Belum ada data Stock Accurate untuk diekspor.');
       return;
     }
-    const headers = ['SKU Bersih', 'SKU Asli Accurate', 'Nama Barang', 'Total Stok', ...saState.warehouses];
+    const headers = ['SKU Bersih', 'SKU Mothership', 'Tipe', 'SKU Asli Accurate', 'Nama Barang', 'Total Stok', ...saState.warehouses];
     const rows = [headers];
     saFilteredItems.forEach((it) => {
-      rows.push([
-        it.baseSku,
-        it.rawRows.map((r) => r.rawSku).join(' + '),
-        it.name,
-        it.total,
-        ...saState.warehouses.map((wh) => it.qtys[wh] || 0)
-      ]);
+      if (it.isMultiSumRow) {
+        rows.push([
+          `SUM ${it.mothershipSku || ''}`,
+          it.mothershipSku || '',
+          `SUM Multi (${it.multiFoundCount} SKU)`,
+          (it.multiMemberSkus || []).join(' + '),
+          '',
+          it.total,
+          ...saState.warehouses.map((wh) => it.qtys[wh] || 0)
+        ]);
+      } else {
+        rows.push([
+          it.baseSku,
+          it.mothershipSku || '',
+          it.isMultiSku ? 'Multi SKU' : (it.mothershipSku ? 'Directory Utama' : 'Accurate'),
+          (it.rawRows || []).map((r) => r.rawSku).join(' + '),
+          it.name,
+          it.total,
+          ...saState.warehouses.map((wh) => it.qtys[wh] || 0)
+        ]);
+      }
     });
     downloadCsvRows(rows, `Stock_Accurate_Bersih_${dateTag}.csv`);
-    showToast(`Export CSV Stock Accurate (${saFilteredItems.length} SKU) dimulai.`);
+    showToast(`Export CSV Stock Accurate (${saFilteredRealSkuCount} SKU + ${saFilteredMultiGroupCount} SUM Multi SKU) dimulai.`);
   }
 
 
@@ -24747,7 +25256,7 @@
       return;
     }
 
-    // v4.1.8: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
+    // v4.1.9: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
     const hasUnreadableProdCard = effectiveMsgs.some((m) => /judul produk tidak terbaca/i.test(String(m.text || '')));
     const buyerTextAll = lastTextParts.join(' ');
     const needsApiProductLookup = (linkedProducts.length === 0 || hasUnreadableProdCard) && (
@@ -28078,7 +28587,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '4.1.8'
+        version: '4.1.9'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -29152,7 +29661,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '4.1.8', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '4.1.9', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -30873,7 +31382,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v4.1.8)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v4.1.9)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -31757,14 +32266,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v4.1.8', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v4.1.9', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v4.1.8', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v4.1.9', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -31915,7 +32424,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v4.1.8');
+          const titleHasVer = String(document.title || '').includes('v4.1.9');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -31949,7 +32458,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v4.1.8');
+          showToast('✅ Probe Toast Stack v4.1.9');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -32010,8 +32519,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v4.1.8 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v4.1.8 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v4.1.9 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v4.1.9 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -32024,7 +32533,7 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '4.1.8' && res.vDesk.includes('4.1.8') && res.vLite.includes('4.1.8') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '4.1.9' && res.vDesk.includes('4.1.9') && res.vLite.includes('4.1.9') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
@@ -32054,7 +32563,7 @@
           info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v4.1.8)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v4.1.9)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -37767,31 +38276,7 @@
       if (!saState || !Array.isArray(saState.items) || !saState.items.length) {
         return { hasCache: false, item: null };
       }
-
-      const rawSku = String(sku || '').trim();
-      const normClean = (s) => String(s || '').trim().toUpperCase().replace(/^[PC]\//, '').replace(/\s+/g, '');
-      const compactClean = (s) => saNormalizeDim(String(s || '').replace(/^[PC]\//i, '')).replace(/[^a-z0-9]+/g, '');
-
-      const targetNorm = normClean(rawSku);
-      const targetCompact = compactClean(rawSku);
-
-      if (targetNorm && targetNorm !== '-' && targetNorm !== 'N/A') {
-        // 1. Exact baseSku match (with P/ or C/ stripped)
-        let hit = saState.items.find((it) => normClean(it.baseSku) === targetNorm);
-        if (hit) return { hasCache: true, item: hit, matchType: 'exact' };
-
-        // 2. Exact rawRows rawSku match
-        hit = saState.items.find((it) => Array.isArray(it.rawRows) && it.rawRows.some((r) => normClean(r.rawSku) === targetNorm));
-        if (hit) return { hasCache: true, item: hit, matchType: 'raw' };
-
-        // 3. Compact alphanumeric match (ignores dashes/slashes/spaces)
-        if (targetCompact.length >= 4) {
-          hit = saState.items.find((it) => it._skuCompact === targetCompact || compactClean(it.baseSku) === targetCompact);
-          if (hit) return { hasCache: true, item: hit, matchType: 'compact' };
-        }
-      }
-
-      return { hasCache: true, item: null };
+      return SkuDirectoryEngine.resolveStockForMarketplaceSku(sku, saState.items, saState.warehouses);
     }
 
     function renderAccurateStockStripHtml(sku, itemName, qtyOrdered, storeCode, warehouseName) {
@@ -37825,7 +38310,13 @@
       });
 
       pills.push(`<span class="lm-stock-pill total" title="Total stok gabungan seluruh gudang Accurate">Total: ${esc(saFormatNum(it.total || 0))}</span>`);
-      if (Array.isArray(it.rawRows) && it.rawRows.length > 1) {
+      if (res.matchType === 'directory_multi' || it.isMultiSumRow) {
+        const mems = Array.isArray(it.multiMemberSkus) ? it.multiMemberSkus.join(' + ') : it.baseSku;
+        pills.push(`<span class="lm-stock-pill multi-sku" title="SUM Multi SKU (${esc(res.mothershipSku || it.mothershipSku || '')}): ${esc(mems)}">Multi ${it.multiFoundCount || (it.multiMemberSkus?.length || 2)} SKU</span>`);
+      } else if (res.matchType === 'directory_main' && it.baseSku && String(it.baseSku).toUpperCase() !== String(sku || '').trim().toUpperCase()) {
+        pills.push(`<span class="lm-stock-pill dir-sku" title="Cocok via Directory Utama → SKU Accurate: ${esc(it.baseSku)}">Dir: ${esc(it.baseSku)}</span>`);
+      }
+      if (!it.isMultiSumRow && Array.isArray(it.rawRows) && it.rawRows.length > 1) {
         pills.push(`<span class="lm-stock-pill pc" title="Gabungan prefix: ${esc(it.rawRows.map((r) => r.rawSku).join(', '))}">P+C</span>`);
       }
       return `<div class="lm-stock-strip"><span style="font-weight:700; color:#475569; margin-right:2px;">Accurate:</span>${pills.join('')}</div>`;
@@ -42956,7 +43447,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v4.1.8 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v4.1.9 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -46734,7 +47225,7 @@ ${esc(transTxt)}</div>`
       return detailObj;
     }
 
-    // === TTS PHOTO & VIDEO UPLOAD (v4.1.8: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
+    // === TTS PHOTO & VIDEO UPLOAD (v4.1.9: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg', imgW = 1000, imgH = 1000) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -47535,6 +48026,10 @@ ${esc(transTxt)}</div>`
     }
 
     function lookupAccurateItemBySku(sku) {
+      const items = Array.isArray(saState?.items) ? saState.items : [];
+      if (!items.length) return null;
+      const dirRes = SkuDirectoryEngine.resolveStockForMarketplaceSku(sku, items, saState?.warehouses || []);
+      if (dirRes && dirRes.item) return dirRes.item;
       const norm = normAccSkuStr(sku);
       if (!norm) return null;
       const idx = ensureAccurateSkuIndex();
@@ -47760,7 +48255,7 @@ ${esc(transTxt)}</div>`
           if (found.length) {
             detailLines.push(`<div style="color:#15803d; font-weight:800; margin-bottom:2px;">✓ SKU Ditemukan (${found.length}):</div>`);
             found.forEach((f) => {
-              detailLines.push(`<div style="padding-left:6px;">• <b>${esc(f.sku)}</b> → <code>${esc(f.accItem.baseSku)}</code> (Total Accurate: ${saFormatNum(f.accItem.total)})</div>`);
+              detailLines.push(`<div style="padding-left:6px;">• <b>${esc(f.sku)}</b> → <code>${esc(f.accItem.baseSku)}</code>${f.accItem.isMultiSumRow ? ` <span style="background:#f3e8ff;color:#7e22ce;padding:0 5px;border-radius:4px;font-weight:800;font-size:9.8px;">SUM Multi ${f.accItem.multiFoundCount} SKU</span>` : ''} (Total Accurate: ${saFormatNum(f.accItem.total)})</div>`);
             });
           }
           if (missing.length) {
@@ -48020,7 +48515,7 @@ ${esc(transTxt)}</div>`
           if (found.length) {
             detailLines.push(`<div style="color:#15803d; font-weight:800; margin-bottom:2px;">✓ SKU Variasi Ditemukan (${found.length}):</div>`);
             found.forEach((f) => {
-              detailLines.push(`<div style="padding-left:6px;">• [${esc(f.lbl)}] <b>${esc(f.sku)}</b> → <code>${esc(f.accItem.baseSku)}</code> (Total: ${saFormatNum(f.accItem.total)})</div>`);
+              detailLines.push(`<div style="padding-left:6px;">• [${esc(f.lbl)}] <b>${esc(f.sku)}</b> → <code>${esc(f.accItem.baseSku)}</code>${f.accItem.isMultiSumRow ? ` <span style="background:#f3e8ff;color:#7e22ce;padding:0 5px;border-radius:4px;font-weight:800;font-size:9.8px;">SUM Multi ${f.accItem.multiFoundCount} SKU</span>` : ''} (Total: ${saFormatNum(f.accItem.total)})</div>`);
             });
           }
           if (missing.length) {
@@ -69027,7 +69522,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v4.1.8) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v4.1.9) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -69752,7 +70247,7 @@ ${esc(transTxt)}</div>`
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '4.1.8';
+        : '4.1.9';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -71190,7 +71685,7 @@ ${esc(transTxt)}</div>`
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v4.1.8: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v4.1.9: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -71454,7 +71949,7 @@ ${esc(transTxt)}</div>`
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '4.1.8'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '4.1.9'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -71666,7 +72161,7 @@ ${esc(transTxt)}</div>`
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '4.1.8',
+        version: '4.1.9',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -71679,7 +72174,7 @@ ${esc(transTxt)}</div>`
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v4.1.8_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v4.1.9_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');
