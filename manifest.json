@@ -1,9 +1,9 @@
 {
-  "version": "4.1.9",
+  "version": "4.1.10",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "57ecc396b3c10da496576d24ba89a4166c1db3bd33fa5375359d65bfbad3163d",
-  "notes": "v4.1.9 (Embedded Directory SKU + Conditional Formatting Multi SKU & SUM Otomatis di Semua Device): • Tanam Permanen Directory SKU (1.137 pemetaan Directory Utama + 71 grup Multi SKU) langsung di dalam aplikasi agar otomatis terupdate di semua device; • Stock Accurate (Lokal): tambah kolom 'SKU Mothership' di sebelah kanan 'SKU (Bersih)', filter pill 'Multi SKU', conditional formatting ungu lembut (#f8e1fb/#fde5ff) untuk anggota Multi SKU yang selalu dikelompokkan atas-bawah berdekatan (tidak terpisah saat disortir), plus baris 'SUM <SKU Mothership>' ungu tegas (#ecc7fb) di bawahnya dengan akumulasi TOTAL, 11 gudang, dan sebaran gudang (kolom Nama Barang kosong) — ikut masuk Export CSV; • Pencocokan Stok di Pesanan & Kelola Produk (Set Stock Accurate 0/10.000): kini menggunakan Directory Utama (1-ke-1) & akumulasi SUM Multi SKU otomatis dengan badge indikator Multi SKU / Dir.",
-  "releasedAt": "17 Des 2026 18:25 WIB",
+  "sha256": "b6befd56a8e00c41e42281d6806e49dda5c25b5e2e64ccaf7514a6e023bb6425",
+  "notes": "v4.1.10 (Default SOP Pembalasan Chat AI v2.1 + Hard-Filter Anti-Pembatalan Otomatis di Semua Device): • Tanam Permanen SOP AI Customer Service v2.1 sebagai default System Prompt (dengan auto-migrasi 1x _v4110PromptApplied agar semua device langsung terupdate tanpa copy-paste manual); • Larangan Kata Pembatalan & Hard-Filter: tambah 'batal, pembatalan, dibatalkan, membatalkan, batalin, cansel, btl' ke Blacklist default & Hard-Filter wajib (menjaga kata 'nomor resi/pesanan' tetap aman), lengkap dengan template netral ESCALATE pembatalan pesanan aktif; • Template Baru SOP v2.1: auto-proses kartu pesanan (Dikemas/Perlu Dikirim -> SEND + pengingat unboxing & ulasan), catatan stok label 60x40 SMG + tawaran custom PO label warna/ukuran, dan 3 template jadwal dihubungi tim teknisi di luar jam kerja.",
+  "releasedAt": "22 Des 2026 09:55 WIB",
   "installerUrl": ""
 }
