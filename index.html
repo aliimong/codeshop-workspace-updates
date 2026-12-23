@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v4.1.10</title>
+<title>Codeshop Multi-Lapak Workspace v4.1.11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4647,6 +4647,125 @@
   .lm-tab-btn.mkt-tab.ads.active { background: #eff6ff; color: #1d4ed8; box-shadow: inset 0 0 0 1px #bfdbfe; }
   .lm-tab-btn.mkt-tab.statviol.active { background: #fef2f2; color: #b91c1c; box-shadow: inset 0 0 0 1px #fecaca; }
   .lm-tab-btn.mkt-tab.broadcast.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #99f6e4; }
+  .lm-tab-btn.mkt-tab.sheets.active { background: #ecfdf5; color: #15803d; box-shadow: inset 0 0 0 1px #86efac; }
+
+  /* === v4.1.11: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
+  #lmSheetsStage {
+    flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
+    padding: 8px 12px 10px; gap: 8px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  #lmSheetsStage.active { display: flex; }
+  .sh-topbar {
+    flex-shrink: 0; background: #ffffff; border: 1px solid var(--border);
+    border-top: 3px solid #16a34a; border-radius: 10px; padding: 7px 11px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .sh-sub-pills { display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; padding: 2.5px; border-radius: 8px; }
+  .sh-sub-btn {
+    border: none; background: transparent; color: #475569; font-size: 11.4px; font-weight: 700;
+    padding: 4.5px 11px; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .sh-sub-btn:hover { color: #0f172a; }
+  .sh-sub-btn.active { background: #16a34a; color: #ffffff; box-shadow: 0 1px 3px rgba(22, 163, 74, 0.28); }
+  .sh-ctrl-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sh-status-bar {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
+    border-radius: 8px; padding: 5.5px 11px; font-size: 11.4px; font-weight: 600;
+  }
+  .sh-status-bar.err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .sh-status-bar.loading { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .sh-sheet-card {
+    flex: 1; min-height: 0; background: #ffffff; border: 1px solid var(--border);
+    border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  .sh-grid-wrap { flex: 1; min-height: 0; overflow: auto; background: #ffffff; position: relative; }
+  table.sh-tbl {
+    border-collapse: separate; border-spacing: 0; font-size: 11.6px;
+    font-variant-numeric: tabular-nums; min-width: 100%;
+  }
+  table.sh-tbl td {
+    padding: 4.5px 8px; border-right: 1px solid rgba(15, 23, 42, 0.12);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12); white-space: nowrap;
+    vertical-align: middle; line-height: 1.3; height: 27px;
+  }
+  table.sh-tbl tr:first-child td {
+    position: sticky; top: 0; z-index: 8; text-align: center;
+    border-bottom: 1.5px solid rgba(15, 23, 42, 0.25);
+  }
+  table.sh-tbl td.sh-col-a {
+    position: sticky; left: 0; z-index: 6; min-width: 215px; max-width: 280px;
+    overflow: hidden; text-overflow: ellipsis; border-right: 1.5px solid rgba(15, 23, 42, 0.22);
+    text-align: left;
+  }
+  table.sh-tbl tr:first-child td.sh-col-a { z-index: 12; text-align: center; }
+  table.sh-tbl td.sh-num { text-align: right; min-width: 92px; }
+  table.sh-tbl td.sh-editable { cursor: cell; }
+  table.sh-tbl td.sh-editable:hover { outline: 2px solid #2cbeaf; outline-offset: -2px; }
+  table.sh-tbl td.sh-formula { cursor: default; }
+  table.sh-tbl td.sh-editing { padding: 0 !important; background: #ffffff !important; }
+  .sh-cell-input {
+    width: 100%; min-width: 90px; height: 26px; border: 2px solid #0284c7;
+    padding: 0 6px; font-size: 11.6px; font-weight: 700; text-align: right;
+    color: #0f172a; background: #ffffff; outline: none; font-family: inherit;
+  }
+  .sh-tabs-footer {
+    flex-shrink: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto;
+    padding: 6px 10px; background: #f8fafc; border-top: 1px solid var(--border);
+  }
+  .sh-tab-chip {
+    flex-shrink: 0; border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+    border-radius: 6px; padding: 4px 10px; font-size: 11.2px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .sh-tab-chip:hover { border-color: #16a34a; color: #15803d; background: #f0fdf4; }
+  .sh-tab-chip.active {
+    background: #16a34a; color: #ffffff; border-color: #16a34a;
+    box-shadow: 0 1px 3px rgba(22, 163, 74, 0.28);
+  }
+  .sh-cfg-drawer {
+    display: none; flex-shrink: 0; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-radius: 9px; padding: 9px 12px; gap: 8px; flex-wrap: wrap; align-items: center;
+    font-size: 11.6px;
+  }
+  .sh-cfg-drawer.open { display: flex; }
+
+  /* Modal Kirim Batch 5 Ways dari Performa Toko */
+  #perfSend5WaysModal {
+    position: fixed; inset: 0; z-index: 1530000; background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #perfSend5WaysModal.show { display: flex; }
+  .s5w-modal-box {
+    width: min(760px, 95vw); max-height: 86vh; background: #ffffff; border-radius: 13px;
+    border: 1px solid #cbd5e1; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+    display: flex; flex-direction: column; overflow: hidden; user-select: text;
+  }
+  .s5w-head {
+    padding: 12px 16px; background: #0f172a; color: #ffffff;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .s5w-ctrl {
+    padding: 9px 15px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 11.8px; flex-shrink: 0;
+  }
+  .s5w-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 10px 15px; background: #ffffff;
+  }
+  .s5w-foot {
+    padding: 10px 15px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .s5w-tab-inp {
+    width: 82px; height: 24px; border: 1px solid #cbd5e1; border-radius: 5px;
+    padding: 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    color: #0f172a; background: #ffffff; outline: none;
+  }
+  .s5w-tab-inp:focus { border-color: #16a34a; }
 
   /* === v3.1.42: MENU BARU — STATUS TOKO & PELANGGARAN (PURE API 0-WEBVIEW • REKAP EXCEL 23 & 37 KOLOM • POPUP DETAIL) === */
   #lmStatusViolStage {
@@ -7963,7 +8082,7 @@
 
 
   /* ============================================================================
-     v4.1.10: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v4.1.11: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -8742,7 +8861,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.10</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.11</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -9651,7 +9770,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 4.1.10</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 4.1.11</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -9662,7 +9781,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v4.1.10 → Terbaru: v4.1.10</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v4.1.11 → Terbaru: v4.1.11</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -9864,7 +9983,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v4.1.10</span>
+        <span class="cs-hub-ver-pill">v4.1.11</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -10050,7 +10169,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v4.1.10</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v4.1.11</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -10128,7 +10247,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v4.1.10</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v4.1.11</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -10266,7 +10385,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v4.1.10</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v4.1.11</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -10336,7 +10455,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v4.1.10</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v4.1.11</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -10746,7 +10865,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.10</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v4.1.11</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -10826,6 +10945,9 @@
         </button>
         <button type="button" id="lmTabBroadcastBtn" class="lm-tab-btn mkt-tab broadcast" onclick="LiteModeEngine.switchMainTab('BROADCAST')" title="Auto-Broadcast CRM Multi-Lapak — Shopee, Tokopedia & TikTok Shop (Mode Marketing • Ctrl+Shift+M)">
           <span>Broadcast CRM</span>
+        </button>
+        <button type="button" id="lmTabSheetsBtn" class="lm-tab-btn mkt-tab sheets" onclick="LiteModeEngine.switchMainTab('SPREADSHEET')" title="Spreadsheet 5 Ways 2026 (Read/Write 0-Webview via GAS + Kirim 1-Klik dari Performa Toko • Ctrl+Shift+M)">
+          <span>Spreadsheet</span>
         </button>
       </div>
       <span id="lmMarketingPill" class="lm-mkt-pill" title="Mode Marketing aktif (Tekan Ctrl+Shift+M untuk keluar dari Mode Marketing)" onclick="LiteModeEngine.toggleMarketingMode(false)"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> MARKETING ✕</span>
@@ -11424,6 +11546,7 @@
           <option value="plain_dot">Konversi: 11.56</option>
         </select>
         <button type="button" class="pu-mini-btn pri" style="height:28px;" onclick="LitePerfDashboard.copyActive5Ways()" title="Salin angka mentah vertikal (5 Ways) untuk langsung Ctrl+V ke Spreadsheet">Copy 5 Ways</button>
+        <button type="button" id="perfSend5WaysBtn" class="pu-mini-btn xlsx" style="height:28px; font-weight:800;" onclick="LiteSheetsDashboard.openSendFromPerfModal()" title="Kirim langsung angka 5 Ways semua cabang yang dicentang ke Google Sheets 5 Ways 2026 (1-klik via GAS)">↗ Kirim ke Sheet 5 Ways</button>
         <button type="button" class="pu-mini-btn teal" style="height:28px;" onclick="LitePerfDashboard.copyAllTableTsv()" title="Salin seluruh tabel semua toko (TSV) siap Ctrl+V ke Spreadsheet">Copy Tabel</button>
         <button type="button" id="perfTogglePreviewBtn" class="pu-mini-btn" style="height:28px;" onclick="LitePerfDashboard.togglePreviewBox()">Preview 5 Ways: OFF</button>
         <button type="button" class="pu-mini-btn xlsx" style="height:28px;" onclick="LitePerfDashboard.exportPerfCsv()">CSV</button>
@@ -12049,6 +12172,91 @@
             <button type="button" style="background:transparent; border:1px solid #334155; color:#cbd5e1; border-radius:4px; padding:1px 7px; font-size:10px; cursor:pointer;" onclick="LiteBroadcastDashboard.clearLog()">Bersihkan</button>
           </div>
           <div id="bcLogPanel" class="bc-log-body bc-raw-text" data-keep-emoji="1">[Broadcast CRM] Modul siap. Pilih platform (Shopee / Tokopedia / TikTok Shop) untuk memulai.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === v4.1.11: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
+  <div id="lmSheetsStage" aria-label="Spreadsheet Marketing 5 Ways">
+    <div class="sh-topbar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="sh-sub-pills" role="tablist">
+          <button type="button" class="sh-sub-btn active" id="shSub5WaysBtn" onclick="LiteSheetsDashboard.switchSubmenu('5WAYS')">5 Ways 2026</button>
+        </div>
+        <span id="shTitleMeta" style="font-size:11.6px; font-weight:800; color:#0f172a;">5 Ways 2026</span>
+      </div>
+      <div class="sh-ctrl-right">
+        <input type="text" id="shSearchInput" class="pu-input" style="width:190px; height:28px; font-size:11.6px;" placeholder="Filter baris metrik..." oninput="LiteSheetsDashboard.renderGrid()">
+        <button type="button" id="shRefreshBtn" class="pu-mini-btn pri" style="height:28px; background:#16a34a; border-color:#16a34a;" onclick="LiteSheetsDashboard.loadSheet(null, true)">↻ Muat Ulang</button>
+        <button type="button" class="pu-mini-btn" style="height:28px;" onclick="LiteSheetsDashboard.openOriginalInChrome()" title="Buka file Google Sheets 5 Ways 2026 asli di Chrome">↗ Google Sheets</button>
+        <button type="button" class="pu-mini-btn" style="height:28px;" onclick="LiteSheetsDashboard.toggleConfigDrawer()" title="Atur URL Web App GAS & Token">⚙ GAS</button>
+      </div>
+    </div>
+
+    <div id="shConfigDrawer" class="sh-cfg-drawer">
+      <label style="font-weight:700; color:#334155;">URL GAS:</label>
+      <input type="text" id="shGasUrlInput" class="pu-input" style="flex:1; min-width:260px; height:28px; font-size:11.4px;" placeholder="https://script.google.com/macros/s/.../exec">
+      <label style="font-weight:700; color:#334155;">Token:</label>
+      <input type="text" id="shGasTokenInput" class="pu-input" style="width:220px; height:28px; font-size:11.4px;" placeholder="API_TOKEN">
+      <button type="button" class="pu-mini-btn pri" style="height:28px;" onclick="LiteSheetsDashboard.saveConfig()">Simpan &amp; Tes</button>
+      <button type="button" class="pu-mini-btn" style="height:28px;" onclick="LiteSheetsDashboard.resetConfig()">Reset Default</button>
+    </div>
+
+    <div id="shStatusBar" class="sh-status-bar">
+      <span id="shStatusText">Siap memuat Google Sheets 5 Ways 2026 via GAS (0-Webview)...</span>
+      <span id="shStatusHint" style="font-size:10.8px; opacity:0.88;">Klik 2x sel input untuk edit • Sel rumus terkunci otomatis</span>
+    </div>
+
+    <div class="sh-sheet-card">
+      <div id="shGridWrap" class="sh-grid-wrap">
+        <div style="padding:42px 20px; text-align:center; color:#64748b; font-size:12.6px;">Klik <b>↻ Muat Ulang</b> atau tunggu sinkronisasi awal...</div>
+      </div>
+      <div id="shSheetTabsBar" class="sh-tabs-footer" title="Pilih tab lapak di Google Sheets 5 Ways 2026"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v4.1.11) -->
+  <div id="perfSend5WaysModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendModal()">
+    <div class="s5w-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data 5 Ways ke Google Sheets">
+      <div class="s5w-head">
+        <div>
+          <div style="font-size:14.2px; font-weight:800;">Kirim Data Performa Toko → Google Sheets 5 Ways 2026</div>
+          <div id="s5wSubTitle" style="font-size:11.2px; color:#94a3b8; margin-top:2px;">Batch tulis 1-klik ke tab cabang yang dicentang (sel rumus aman tidak tertimpa)</div>
+        </div>
+        <button type="button" class="pu-mini-btn" style="background:#1e293b; color:#f8fafc; border-color:#334155;" onclick="LiteSheetsDashboard.closeSendModal()">✕ Tutup</button>
+      </div>
+      <div class="s5w-ctrl">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span>Platform: <b id="s5wPlatBadge" style="color:#0f172a;">-</b></span>
+          <span>•</span>
+          <span>Periode: <b id="s5wPeriodBadge" style="color:#0f172a;">-</b></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <label for="s5wMonthSelect" style="font-weight:700; color:#334155;">Kolom Bulan Target:</label>
+          <select id="s5wMonthSelect" class="pu-select" style="height:28px; font-weight:800;">
+            <option value="1">JANUARI (Kol B)</option>
+            <option value="2">FEBRUARI (Kol C)</option>
+            <option value="3">MARET (Kol D)</option>
+            <option value="4">APRIL (Kol E)</option>
+            <option value="5">MEI (Kol F)</option>
+            <option value="6">JUNI (Kol G)</option>
+            <option value="7">JULI (Kol H)</option>
+            <option value="8">AGUSTUS (Kol I)</option>
+            <option value="9">SEPTEMBER (Kol J)</option>
+            <option value="10">OKTOBER (Kol K)</option>
+            <option value="11">NOVEMBER (Kol L)</option>
+            <option value="12">DESEMBER (Kol M)</option>
+          </select>
+        </div>
+      </div>
+      <div id="s5wModalBody" class="s5w-body"></div>
+      <div class="s5w-foot">
+        <span id="s5wModalStatus" style="font-size:11.4px; font-weight:700; color:#475569;">Periksa daftar cabang &amp; bulan target sebelum mengirim.</span>
+        <div style="display:flex; align-items:center; gap:7px;">
+          <button type="button" id="s5wOpenSheetBtn" class="pu-mini-btn" style="height:30px; display:none;" onclick="LiteSheetsDashboard.jumpToSheetsFromModal()">Lihat di Tab Spreadsheet ↗</button>
+          <button type="button" class="pu-mini-btn" style="height:30px;" onclick="LiteSheetsDashboard.closeSendModal()">Tutup</button>
+          <button type="button" id="s5wConfirmBtn" class="pu-mini-btn pri" style="height:30px; padding:0 14px; background:#16a34a; border-color:#16a34a;" onclick="LiteSheetsDashboard.executeSendBatch5Ways()">Kirim Semua ke Sheet 5 Ways</button>
         </div>
       </div>
     </div>
@@ -19751,7 +19959,7 @@
       if (inLite) {
         const st = window.LiteModeEngine.getState();
         const pool = st.marketingMode
-          ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST']
+          ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET']
           : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
         const visible = pool.filter((t) => window.LiteModeEngine.isTabVisible(t));
         if (visible.length) {
@@ -19776,7 +19984,7 @@
       if (inLite) {
         const isMkt = window.LiteModeEngine.isMarketingMode();
         const map = isMkt
-          ? { '1': 'PRODUCT', '2': 'PERF', '3': 'HEALTH', '4': 'STATUS_VIOL', '5': 'ADS', '6': 'BROADCAST' }
+          ? { '1': 'PRODUCT', '2': 'PERF', '3': 'HEALTH', '4': 'STATUS_VIOL', '5': 'ADS', '6': 'BROADCAST', '7': 'SPREADSHEET' }
           : { '1': 'CHAT', '2': 'ORDER', '3': 'COS_ORDER', '4': 'RETURN' };
         const target = map[e.key];
         if (target && window.LiteModeEngine.isTabVisible(target)) {
@@ -25268,7 +25476,7 @@
       return;
     }
 
-    // v4.1.10: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
+    // v4.1.11: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
     const hasUnreadableProdCard = effectiveMsgs.some((m) => /judul produk tidak terbaca/i.test(String(m.text || '')));
     const buyerTextAll = lastTextParts.join(' ');
     const needsApiProductLookup = (linkedProducts.length === 0 || hasUnreadableProdCard) && (
@@ -28599,7 +28807,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '4.1.10'
+        version: '4.1.11'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -29673,7 +29881,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '4.1.10', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '4.1.11', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -31394,7 +31602,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v4.1.10)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v4.1.11)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -32278,14 +32486,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v4.1.10', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v4.1.11', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v4.1.10', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v4.1.11', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -32436,7 +32644,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v4.1.10');
+          const titleHasVer = String(document.title || '').includes('v4.1.11');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -32470,7 +32678,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v4.1.10');
+          showToast('✅ Probe Toast Stack v4.1.11');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -32531,8 +32739,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v4.1.10 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v4.1.10 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v4.1.11 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v4.1.11 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -32545,7 +32753,7 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '4.1.10' && res.vDesk.includes('4.1.10') && res.vLite.includes('4.1.10') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '4.1.11' && res.vDesk.includes('4.1.11') && res.vLite.includes('4.1.11') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
@@ -32575,7 +32783,7 @@
           info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v4.1.10)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v4.1.11)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -40412,6 +40620,7 @@
       { id: 'STATUS_VIOL',  group: 'mkt',   label: 'Status Toko & Pelanggaran', desc: 'Rekap Excel 23/37 kolom, Star+/Power Shop & Detail Pelanggaran' },
       { id: 'ADS',          group: 'mkt',   label: 'Iklan',                 desc: 'Overview Iklan & Saldo semua lapak' },
       { id: 'BROADCAST',    group: 'mkt',   label: 'Broadcast CRM',         desc: 'Auto-Broadcast Chat multi-lapak Shopee, Tokopedia & TikTok Shop' },
+      { id: 'SPREADSHEET',  group: 'mkt',   label: 'Spreadsheet',           desc: 'Google Sheets 5 Ways 2026 (Read/Write 0-Webview + Kirim 1-Klik)' },
       { id: 'TASK_MANAGER', group: 'tools', label: 'Task Manager',          desc: 'Pantau status API & sync per lapak di sidebar' },
       { id: 'STOCK',        group: 'tools', label: 'Stock Accurate',        desc: 'Tombol pop-up cek stok Accurate lokal' },
       { id: 'BUYER_ORDERS', group: 'tools', label: 'Panel Pesanan Pembeli', desc: 'Panel kanan daftar pesanan pembeli di ruang chat' }
@@ -40428,10 +40637,10 @@
     }
 
     function getFirstVisibleLiteTab(forMarketing = Boolean(state.marketingMode)) {
-      const pool = forMarketing ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST'] : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
+      const pool = forMarketing ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET'] : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
       const found = pool.find((t) => isLiteFeatureVisible(t));
       if (found) return found;
-      const anyFound = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST'].find((t) => isLiteFeatureVisible(t));
+      const anyFound = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET'].find((t) => isLiteFeatureVisible(t));
       return anyFound || (forMarketing ? 'PRODUCT' : 'CHAT');
     }
 
@@ -40528,6 +40737,7 @@
       setTabDisplay('lmTabStatusViolBtn', mkt && isLiteFeatureVisible('STATUS_VIOL'), true);
       setTabDisplay('lmTabAdsBtn', mkt && isLiteFeatureVisible('ADS'), true);
       setTabDisplay('lmTabBroadcastBtn', mkt && isLiteFeatureVisible('BROADCAST'), true);
+      setTabDisplay('lmTabSheetsBtn', mkt && isLiteFeatureVisible('SPREADSHEET'), true);
 
       document.getElementById('lmMarketingPill')?.classList.toggle('show', mkt);
 
@@ -40595,7 +40805,7 @@
         if (!cb.checked) nextHidden.add(id);
         else {
           if (['CHAT', 'ORDER', 'RETURN'].includes(id)) opsVisible++;
-          if (['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST'].includes(id)) mktVisible++;
+          if (['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET'].includes(id)) mktVisible++;
         }
       });
       if (!state.marketingMode && opsVisible === 0) {
@@ -40629,7 +40839,7 @@
       try { localStorage.setItem('CODESHOP_LITE_MARKETING_MODE_V1', state.marketingMode ? '1' : '0'); } catch (_) {}
       applyMarketingModeUi();
       if (state.marketingMode) {
-        if (!['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST'].includes(state.tab) || !isLiteFeatureVisible(state.tab)) {
+        if (!['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET'].includes(state.tab) || !isLiteFeatureVisible(state.tab)) {
           switchMainTab(getRememberedLiteTab(true));
         }
         showToast('📣 Mode Marketing AKTIF — Chat, Pesanan & Retur/Batal disembunyikan.');
@@ -40673,6 +40883,10 @@
       }
       if (state.tab === 'BROADCAST') {
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.selectSingleStoreFromSidebar(code);
+        return;
+      }
+      if (state.tab === 'SPREADSHEET') {
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.selectStoreTabFromSidebar(code);
         return;
       }
       const sel = document.getElementById('lmStoreFilter');
@@ -43186,6 +43400,10 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) await window.LiteBroadcastDashboard.scanAllSelected(true);
         return;
       }
+      if (state.tab === 'SPREADSHEET') {
+        if (window.LiteSheetsDashboard) await window.LiteSheetsDashboard.loadSheet(null, true);
+        return;
+      }
       if (state.tab === 'ORDER') {
         await syncOrdersNow(manual);
       } else if (state.tab === 'RETURN') {
@@ -43198,9 +43416,9 @@ ${esc(transTxt)}</div>`
 
     function switchMainTab(tab) {
       if (state.tab === 'CHAT' && state.selectedKey) saveCurrentChatDraft(state.selectedKey);
-      const validTabs = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST'];
+      const validTabs = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET'];
       state.tab = validTabs.includes(tab) ? tab : getFirstVisibleLiteTab();
-      const isMktTab = ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST'].includes(state.tab);
+      const isMktTab = ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET'].includes(state.tab);
       if (isMktTab && !state.marketingMode) {
         state.tab = getFirstVisibleLiteTab(false);
       } else if (!isMktTab && state.marketingMode) {
@@ -43212,7 +43430,7 @@ ${esc(transTxt)}</div>`
       try {
         localStorage.setItem(state.marketingMode ? 'CODESHOP_LITE_LAST_MKT_TAB_V1' : 'CODESHOP_LITE_LAST_TAB_V1', state.tab);
       } catch (_) {}
-      const isCustomStage = state.tab === 'COS_ORDER' || state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'STATUS_VIOL' || state.tab === 'ADS' || state.tab === 'BROADCAST';
+      const isCustomStage = state.tab === 'COS_ORDER' || state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'STATUS_VIOL' || state.tab === 'ADS' || state.tab === 'BROADCAST' || state.tab === 'SPREADSHEET';
 
       if (state.tab !== 'CHAT' && state.selectedKey) {
         // already switched tab; save draft if previous was CHAT handled before state.tab overwrite
@@ -43235,6 +43453,7 @@ ${esc(transTxt)}</div>`
       document.getElementById('lmTabStatusViolBtn')?.classList.toggle('active', state.tab === 'STATUS_VIOL');
       document.getElementById('lmTabAdsBtn')?.classList.toggle('active', state.tab === 'ADS');
       document.getElementById('lmTabBroadcastBtn')?.classList.toggle('active', state.tab === 'BROADCAST');
+      document.getElementById('lmTabSheetsBtn')?.classList.toggle('active', state.tab === 'SPREADSHEET');
 
       const bodyGrid = document.getElementById('lmBodyGrid');
       const toggleListBtn = document.getElementById('lmToggleListBtn');
@@ -43252,6 +43471,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteCosMonitor) window.LiteCosMonitor.activate();
         updateHeaderMetrics();
         return;
@@ -43263,6 +43483,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteProductUpdater) window.LiteProductUpdater.activate();
         updateHeaderMetrics();
         return;
@@ -43273,6 +43494,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LitePerfDashboard) window.LitePerfDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -43283,6 +43505,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteHealthDashboard) window.LiteHealthDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -43293,6 +43516,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -43303,6 +43527,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -43313,7 +43538,19 @@ ${esc(transTxt)}</div>`
         if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.activate();
+        updateHeaderMetrics();
+        return;
+      }
+      if (state.tab === 'SPREADSHEET') {
+        if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
+        if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
+        if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
+        if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
+        if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.activate();
         updateHeaderMetrics();
         return;
       }
@@ -43323,7 +43560,8 @@ ${esc(transTxt)}</div>`
       if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
       if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
       if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
-        if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+      if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+      if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
       updateStatusFilterOptions();
       updateNoticeBar();
       updateHeaderMetrics();
@@ -43459,7 +43697,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v4.1.10 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v4.1.11 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -43991,7 +44229,7 @@ ${esc(transTxt)}</div>`
 
     function getRememberedLiteTab(forMkt = Boolean(state.marketingMode)) {
       const allowed = forMkt
-        ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST']
+        ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET']
         : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
       try {
         const saved = localStorage.getItem(forMkt ? 'CODESHOP_LITE_LAST_MKT_TAB_V1' : 'CODESHOP_LITE_LAST_TAB_V1') || '';
@@ -47237,7 +47475,7 @@ ${esc(transTxt)}</div>`
       return detailObj;
     }
 
-    // === TTS PHOTO & VIDEO UPLOAD (v4.1.10: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
+    // === TTS PHOTO & VIDEO UPLOAD (v4.1.11: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg', imgW = 1000, imgH = 1000) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -60310,7 +60548,43 @@ ${esc(transTxt)}</div>`
       jumpLoginStore,
       setFocusStore,
       sortTable,
-      selectSingleStoreFromSidebar
+      selectSingleStoreFromSidebar,
+      getBatch5WaysSnapshot: () => {
+        const plat = perfState.platform;
+        const defs = getActiveDefs();
+        const checkedSet = perfState.checkedKeys[plat] || new Set();
+        const activeDefs = defs.filter((d) => checkedSet.has(d.key));
+        const useDefs = activeDefs.length ? activeDefs : defs;
+        const targets = getTargetStores();
+        const storesData = targets.map((code) => {
+          const r = perfState.storeResults.get(`${plat}::${code}`);
+          const m = r?.ok ? extractStoreMetrics(plat, r) : null;
+          const metrics = {};
+          if (m) {
+            useDefs.forEach((d) => {
+              const val = Number(m[d.key] ?? 0);
+              metrics[d.key] = Number.isFinite(val) ? (d.rawType === 'percent' ? +val.toFixed(4) : Math.round(val)) : 0;
+            });
+          }
+          return {
+            storeCode: code,
+            baseCode: getStoreBaseCode(code),
+            displayCode: getStoreDisplayCode(code),
+            ok: Boolean(r?.ok && m),
+            err: r?.err || (r?.ok ? '' : 'Belum ambil data'),
+            metrics
+          };
+        });
+        return {
+          platform: plat,
+          startDate: perfState.startDate,
+          endDate: perfState.endDate,
+          datePreset: perfState.datePreset,
+          metricKeys: useDefs.map((d) => d.key),
+          metricDefs: useDefs.map((d) => ({ key: d.key, label: d.label, short: d.short, rawType: d.rawType })),
+          stores: storesData
+        };
+      }
     };
   })();
   window.LitePerfDashboard = LitePerfDashboard;
@@ -68236,6 +68510,652 @@ ${esc(transTxt)}</div>`
   window.LiteBroadcastDashboard = LiteBroadcastDashboard;
 
   // ============================================================================
+  // v4.1.11: MARKETING -> SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW)
+  //          Read/Write per sel (kunci rumus otomatis) + Batch Kirim 1-Klik dari Performa Toko
+  // ============================================================================
+  const LiteSheetsDashboard = (() => {
+    const LS_GAS_URL = 'CODESHOP_5WAYS_GAS_URL_V1';
+    const LS_GAS_TOKEN = 'CODESHOP_5WAYS_GAS_TOKEN_V1';
+    const LS_LAST_SHEET = 'CODESHOP_5WAYS_LAST_SHEET_V1';
+
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwJO0kRbCvMwUsx1In1HB3-z16QgZdlkFr6fKxnP2N4mX0ey6IpteYJaYkoOyIZyWE/exec";
+    const DEFAULT_GAS_TOKEN = "CODESHOP-5WAYS-2026-RAHASIA";
+
+    const MONTH_NAMES = [
+      'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI',
+      'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'
+    ];
+
+    // Pemetaan Kode Toko Workspace -> Nama Tab di Google Sheets 5 Ways 2026 (CI = CSS)
+    const STORE_TAB_MAP = {
+      BOS: 'BOS',
+      CSJ: 'CSJ',
+      JBJ: 'JBJ',
+      TK_JBJ: 'JBJ',
+      COS: 'COS',
+      CSS: 'CI',
+      CI: 'CI',
+      CSB: 'CSB',
+      BB: 'BELI',
+      BELI: 'BELI',
+      CST: 'CST',
+      TKS: 'TKS',
+      TK_TKS: 'TKS',
+      CSMDN: 'MDN',
+      MDN: 'MDN',
+      CSBPN: 'BPN',
+      BPN: 'BPN',
+      CSSMRND: 'SMD',
+      SMD: 'SMD',
+      CSM: 'MKS',
+      MKS: 'MKS',
+      RMP: 'RUMAH',
+      RUMAH: 'RUMAH'
+    };
+
+    const shState = {
+      active: false,
+      submenu: '5WAYS',
+      gasUrl: (() => { try { return localStorage.getItem(LS_GAS_URL) || DEFAULT_GAS_URL; } catch { return DEFAULT_GAS_URL; } })(),
+      gasToken: (() => { try { return localStorage.getItem(LS_GAS_TOKEN) || DEFAULT_GAS_TOKEN; } catch { return DEFAULT_GAS_TOKEN; } })(),
+      spreadsheetName: '5 Ways 2026',
+      spreadsheetUrl: '',
+      sheets: [],
+      activeSheet: (() => { try { return localStorage.getItem(LS_LAST_SHEET) || 'RECAP'; } catch { return 'RECAP'; } })(),
+      cache: new Map(),
+      loading: false,
+      savingCell: false,
+      sendingBatch: false,
+      lastBatchSnap: null
+    };
+
+    function resolveStoreTabName(code) {
+      const raw = String(code || '').trim().toUpperCase();
+      if (STORE_TAB_MAP[raw]) return STORE_TAB_MAP[raw];
+      const base = String(getStoreBaseCode(raw) || raw).trim().toUpperCase();
+      return STORE_TAB_MAP[base] || base;
+    }
+
+    function gasRequestJson(method, urlStr, payloadObj = null, timeoutMs = 45000, maxHops = 6) {
+      return new Promise((resolve, reject) => {
+        let nodeHttps = null;
+        let nodeHttp = null;
+        try {
+          nodeHttps = require('https');
+          nodeHttp = require('http');
+        } catch (_) {}
+
+        if (!nodeHttps) {
+          const opts = { method, redirect: 'follow' };
+          if (method === 'POST' && payloadObj) {
+            opts.headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+            opts.body = JSON.stringify(payloadObj);
+          }
+          fetch(urlStr, opts)
+            .then((r) => r.text())
+            .then((txt) => {
+              try { resolve(JSON.parse(txt)); }
+              catch (_) { reject(new Error('Respons GAS bukan JSON valid. Pastikan Deployment Web App = Anyone.')); }
+            })
+            .catch(reject);
+          return;
+        }
+
+        const sendHop = (curMethod, curUrl, bodyStr, hop) => {
+          if (hop > maxHops) {
+            reject(new Error('Terlalu banyak redirect dari Google Apps Script.'));
+            return;
+          }
+          let u;
+          try { u = new URL(curUrl); } catch (e) { reject(new Error(`URL GAS tidak valid: ${curUrl}`)); return; }
+          const lib = u.protocol === 'http:' ? nodeHttp : nodeHttps;
+          const headers = { 'Accept': 'application/json, text/plain, */*', 'User-Agent': CHROME_UA };
+          if (curMethod === 'POST' && bodyStr) {
+            headers['Content-Type'] = 'application/json; charset=utf-8';
+            headers['Content-Length'] = Buffer.byteLength(bodyStr);
+          }
+          const req = lib.request({
+            hostname: u.hostname,
+            port: u.port || (u.protocol === 'http:' ? 80 : 443),
+            path: u.pathname + u.search,
+            method: curMethod,
+            headers,
+            timeout: timeoutMs
+          }, (res) => {
+            const code = res.statusCode || 0;
+            const loc = res.headers?.location;
+            if ([301, 302, 303, 307, 308].includes(code) && loc) {
+              res.resume();
+              const nextUrl = new URL(loc, curUrl).toString();
+              const nextMethod = (code === 307 || code === 308) ? curMethod : 'GET';
+              sendHop(nextMethod, nextUrl, nextMethod === 'POST' ? bodyStr : null, hop + 1);
+              return;
+            }
+            const chunks = [];
+            res.on('data', (c) => chunks.push(c));
+            res.on('end', () => {
+              const raw = Buffer.concat(chunks).toString('utf8');
+              try {
+                const parsed = JSON.parse(raw);
+                resolve(parsed);
+              } catch (_) {
+                const snippet = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+                reject(new Error(`GAS HTTP ${code} bukan JSON: ${snippet || 'cek izin akses Web App (Anyone)'}`));
+              }
+            });
+          });
+          req.on('timeout', () => req.destroy(new Error(`Koneksi GAS timeout (${Math.round(timeoutMs / 1000)} dtk).`)));
+          req.on('error', reject);
+          if (curMethod === 'POST' && bodyStr) req.write(bodyStr);
+          req.end();
+        };
+
+        sendHop(method, urlStr, payloadObj ? JSON.stringify(payloadObj) : null, 0);
+      });
+    }
+
+    function setStatus(msg, mode = '') {
+      const bar = document.getElementById('shStatusBar');
+      const txt = document.getElementById('shStatusText');
+      if (txt) txt.textContent = msg;
+      if (bar) {
+        bar.classList.remove('err', 'loading');
+        if (mode) bar.classList.add(mode);
+      }
+    }
+
+    function renderSheetTabsBar() {
+      const bar = document.getElementById('shSheetTabsBar');
+      if (!bar) return;
+      if (!shState.sheets.length) {
+        bar.innerHTML = '<span style="font-size:11px; color:#64748b;">Daftar tab akan muncul setelah terhubung ke GAS.</span>';
+        return;
+      }
+      bar.innerHTML = shState.sheets.map((name) => {
+        const act = name === shState.activeSheet ? 'active' : '';
+        return `<button type="button" class="sh-tab-chip ${act}" onclick="LiteSheetsDashboard.loadSheet('${esc(name)}', false)">${esc(name)}</button>`;
+      }).join('');
+    }
+
+    function isLikelyNumericCell(txt) {
+      const t = String(txt || '').trim();
+      if (!t) return false;
+      return /^-?[\d.,]+%?$/.test(t) || /^Rp\s?/i.test(t) || t.startsWith('#');
+    }
+
+    function renderGrid() {
+      const wrap = document.getElementById('shGridWrap');
+      if (!wrap) return;
+      const snap = shState.cache.get(shState.activeSheet);
+      if (!snap || !Array.isArray(snap.displayValues)) {
+        wrap.innerHTML = `<div style="padding:42px 20px; text-align:center; color:#64748b; font-size:12.6px;">Data tab <b>${esc(shState.activeSheet)}</b> belum dimuat. Klik <b>↻ Muat Ulang</b>.</div>`;
+        return;
+      }
+
+      const q = String(document.getElementById('shSearchInput')?.value || '').trim().toLowerCase();
+      const dVals = snap.displayValues;
+      const bgs = snap.backgrounds || [];
+      const fcs = snap.fontColors || [];
+      const fws = snap.fontWeights || [];
+      const fms = snap.formulas || [];
+      const rowCount = dVals.length;
+      const colCount = snap.cols || (dVals[0]?.length || 0);
+
+      let effCols = colCount;
+      while (effCols > 2) {
+        let anyVal = false;
+        for (let r = 0; r < rowCount; r++) {
+          if (String(dVals[r]?.[effCols - 1] || '').trim() !== '') { anyVal = true; break; }
+        }
+        if (anyVal) break;
+        effCols--;
+      }
+
+      let effRows = rowCount;
+      while (effRows > 1) {
+        let anyVal = false;
+        for (let c = 0; c < effCols; c++) {
+          if (String(dVals[effRows - 1]?.[c] || '').trim() !== '') { anyVal = true; break; }
+        }
+        if (anyVal) break;
+        effRows--;
+      }
+
+      let htmlRows = '';
+      let shownRows = 0;
+      for (let r = 0; r < effRows; r++) {
+        const rowArr = dVals[r] || [];
+        if (q && r > 0) {
+          const hay = rowArr.slice(0, effCols).join(' ').toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        shownRows++;
+        let tds = '';
+        for (let c = 0; c < effCols; c++) {
+          const disp = String(rowArr[c] ?? '');
+          const bg = bgs[r]?.[c] || '#ffffff';
+          const fc = fcs[r]?.[c] || '#0f172a';
+          const fw = fws[r]?.[c] === 'bold' ? '700' : '500';
+          const isF = Boolean(fms[r]?.[c]);
+          const isHeaderRow = r === 0;
+          const isColA = c === 0;
+          const canEdit = !isHeaderRow && !isColA && !isF;
+          const numCls = (!isColA && !isHeaderRow && isLikelyNumericCell(disp)) ? ' sh-num' : '';
+          const stateCls = canEdit ? ' sh-editable' : (isF ? ' sh-formula' : '');
+          const tip = isF
+            ? 'Sel rumus (terkunci otomatis agar formula tidak rusak)'
+            : (canEdit ? 'Klik 2x untuk edit nilai langsung ke Google Sheets' : disp);
+          const dblAttr = canEdit ? ` ondblclick="LiteSheetsDashboard.beginCellEdit(this, ${r + 1}, ${c + 1})"` : '';
+          tds += `<td class="${isColA ? 'sh-col-a' : ''}${numCls}${stateCls}" style="background:${esc(bg)}; color:${esc(fc)}; font-weight:${fw};" title="${esc(tip)}"${dblAttr}>${esc(disp)}</td>`;
+        }
+        htmlRows += `<tr>${tds}</tr>`;
+      }
+
+      if (shownRows === 0) {
+        wrap.innerHTML = `<div style="padding:36px 20px; text-align:center; color:#64748b;">Tidak ada baris yang cocok dengan filter "${esc(q)}".</div>`;
+      } else {
+        wrap.innerHTML = `<table class="sh-tbl"><tbody>${htmlRows}</tbody></table>`;
+      }
+    }
+
+    function beginCellEdit(td, row1, col1) {
+      if (shState.savingCell || !td || td.classList.contains('sh-editing')) return;
+      const snap = shState.cache.get(shState.activeSheet);
+      const rawVal = snap?.values?.[row1 - 1]?.[col1 - 1];
+      const dispVal = snap?.displayValues?.[row1 - 1]?.[col1 - 1] ?? '';
+      const initStr = (rawVal !== undefined && rawVal !== null && rawVal !== '') ? String(rawVal) : String(dispVal);
+
+      td.classList.add('sh-editing');
+      td.innerHTML = '';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'sh-cell-input';
+      inp.value = initStr;
+      td.appendChild(inp);
+      inp.focus();
+      inp.select();
+
+      let done = false;
+      const finish = async (commit) => {
+        if (done) return;
+        done = true;
+        const nextVal = inp.value;
+        td.classList.remove('sh-editing');
+        if (!commit || nextVal === initStr) {
+          td.textContent = dispVal;
+          return;
+        }
+        await commitCellEdit(row1, col1, nextVal);
+      };
+
+      inp.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+        else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+      });
+      inp.addEventListener('blur', () => finish(true));
+    }
+
+    async function commitCellEdit(row1, col1, newValue) {
+      shState.savingCell = true;
+      setStatus(`Menyimpan perubahan ke tab "${shState.activeSheet}" (Baris ${row1}, Kolom ${col1})...`, 'loading');
+      try {
+        const res = await gasRequestJson('POST', shState.gasUrl, {
+          token: shState.gasToken,
+          action: 'editCell',
+          sheet: shState.activeSheet,
+          row: row1,
+          col: col1,
+          value: newValue
+        });
+        if (!res || !res.ok) {
+          throw new Error(res?.error || 'Gagal menyimpan sel ke GAS');
+        }
+        shState.cache.set(res.sheetName || shState.activeSheet, res);
+        shState.cache.delete('RECAP');
+        renderGrid();
+        setStatus(`✓ Sel ${res.cell || ''} di tab "${shState.activeSheet}" tersimpan & rumus dihitung ulang (${new Date().toLocaleTimeString('id-ID')}).`);
+        showToast(`✓ Tersimpan di ${shState.activeSheet}!${res.cell || ''}`);
+      } catch (err) {
+        renderGrid();
+        setStatus(`Gagal menyimpan sel: ${err?.message || err}`, 'err');
+        showToast(`Gagal simpan sel: ${err?.message || err}`);
+      } finally {
+        shState.savingCell = false;
+      }
+    }
+
+    async function loadSheet(sheetName = null, force = false) {
+      const target = String(sheetName || shState.activeSheet || 'RECAP').trim();
+      shState.activeSheet = target;
+      try { localStorage.setItem(LS_LAST_SHEET, target); } catch (_) {}
+      renderSheetTabsBar();
+
+      if (!force && shState.cache.has(target)) {
+        const cached = shState.cache.get(target);
+        setStatus(`Tab "${target}" (${cached.rows} baris × ${cached.cols} kolom • dari cache lokal).`);
+        renderGrid();
+        return;
+      }
+
+      if (!shState.gasUrl) {
+        setStatus('URL Web App GAS belum diisi. Klik tombol ⚙ GAS untuk mengatur.', 'err');
+        return;
+      }
+
+      shState.loading = true;
+      const btn = document.getElementById('shRefreshBtn');
+      if (btn) btn.disabled = true;
+      setStatus(`Memuat tab "${target}" dari Google Sheets via GAS...`, 'loading');
+
+      try {
+        const sep = shState.gasUrl.includes('?') ? '&' : '?';
+        const url = `${shState.gasUrl}${sep}action=read&sheet=${encodeURIComponent(target)}&token=${encodeURIComponent(shState.gasToken)}`;
+        const res = await gasRequestJson('GET', url);
+        if (!res || !res.ok) throw new Error(res?.error || 'GAS mengembalikan error.');
+
+        if (res.spreadsheetName) shState.spreadsheetName = res.spreadsheetName;
+        if (res.spreadsheetUrl) shState.spreadsheetUrl = res.spreadsheetUrl;
+        if (Array.isArray(res.sheets) && res.sheets.length) shState.sheets = res.sheets;
+        const actualName = res.sheetName || target;
+        shState.activeSheet = actualName;
+        try { localStorage.setItem(LS_LAST_SHEET, actualName); } catch (_) {}
+
+        shState.cache.set(actualName, res);
+        const titleEl = document.getElementById('shTitleMeta');
+        if (titleEl) titleEl.textContent = `${shState.spreadsheetName} • Tab: ${actualName}`;
+
+        renderSheetTabsBar();
+        renderGrid();
+        setStatus(`✓ Terhubung ke "${shState.spreadsheetName}" • Tab "${actualName}" (${res.rows} baris × ${res.cols} kolom • Sinkron ${new Date().toLocaleTimeString('id-ID')}).`);
+      } catch (err) {
+        setStatus(`Gagal memuat tab "${target}": ${err?.message || err}`, 'err');
+        showToast(`Gagal muat Sheet 5 Ways: ${err?.message || err}`);
+      } finally {
+        shState.loading = false;
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function toggleConfigDrawer(forceOpen = null) {
+      const el = document.getElementById('shConfigDrawer');
+      if (!el) return;
+      const next = typeof forceOpen === 'boolean' ? forceOpen : !el.classList.contains('open');
+      el.classList.toggle('open', next);
+      if (next) {
+        const uInp = document.getElementById('shGasUrlInput');
+        const tInp = document.getElementById('shGasTokenInput');
+        if (uInp) uInp.value = shState.gasUrl || '';
+        if (tInp) tInp.value = shState.gasToken || '';
+      }
+    }
+
+    function saveConfig() {
+      const u = String(document.getElementById('shGasUrlInput')?.value || '').trim();
+      const t = String(document.getElementById('shGasTokenInput')?.value || '').trim();
+      if (!u) { showToast('URL GAS tidak boleh kosong.'); return; }
+      shState.gasUrl = u;
+      shState.gasToken = t;
+      try {
+        localStorage.setItem(LS_GAS_URL, u);
+        localStorage.setItem(LS_GAS_TOKEN, t);
+      } catch (_) {}
+      shState.cache.clear();
+      toggleConfigDrawer(false);
+      loadSheet(shState.activeSheet, true);
+    }
+
+    function resetConfig() {
+      shState.gasUrl = DEFAULT_GAS_URL;
+      shState.gasToken = DEFAULT_GAS_TOKEN;
+      try {
+        localStorage.removeItem(LS_GAS_URL);
+        localStorage.removeItem(LS_GAS_TOKEN);
+      } catch (_) {}
+      shState.cache.clear();
+      toggleConfigDrawer(false);
+      showToast('Konfigurasi GAS dikembalikan ke default.');
+      loadSheet(shState.activeSheet, true);
+    }
+
+    function openOriginalInChrome() {
+      if (!shState.spreadsheetUrl) {
+        showToast('URL Google Sheets belum terbaca — klik Muat Ulang terlebih dahulu.');
+        return;
+      }
+      if (typeof openUrlInChromeSmart === 'function') openUrlInChromeSmart(shState.spreadsheetUrl);
+      else if (typeof shell !== 'undefined' && shell?.openExternal) shell.openExternal(shState.spreadsheetUrl);
+      else window.open(shState.spreadsheetUrl, '_blank');
+    }
+
+    function switchSubmenu(sub) {
+      shState.submenu = sub || '5WAYS';
+      document.getElementById('shSub5WaysBtn')?.classList.toggle('active', shState.submenu === '5WAYS');
+    }
+
+    function selectStoreTabFromSidebar(code) {
+      if (code === 'ALL') {
+        loadSheet('RECAP', false);
+        return;
+      }
+      const tabName = resolveStoreTabName(code);
+      if (shState.sheets.length && !shState.sheets.includes(tabName)) {
+        showToast(`Tab "${tabName}" tidak ditemukan di spreadsheet 5 Ways.`);
+        return;
+      }
+      loadSheet(tabName, false);
+    }
+
+    function detectMonthIndexFromDates(startDate, endDate) {
+      const s = String(endDate || startDate || '').trim();
+      const m = s.match(/^\d{4}-(\d{2})-\d{2}$/);
+      if (m) {
+        const idx = parseInt(m[1], 10);
+        if (idx >= 1 && idx <= 12) return idx;
+      }
+      return new Date().getMonth() + 1;
+    }
+
+    function openSendFromPerfModal() {
+      if (!window.LitePerfDashboard || typeof window.LitePerfDashboard.getBatch5WaysSnapshot !== 'function') {
+        showToast('Modul Performa Toko belum siap.');
+        return;
+      }
+      const snap = window.LitePerfDashboard.getBatch5WaysSnapshot();
+      shState.lastBatchSnap = snap;
+      if (!snap.stores || !snap.stores.length) {
+        showToast('Belum ada cabang yang dicentang di Performa Toko.');
+        return;
+      }
+
+      const modal = document.getElementById('perfSend5WaysModal');
+      const platEl = document.getElementById('s5wPlatBadge');
+      const perEl = document.getElementById('s5wPeriodBadge');
+      const mSel = document.getElementById('s5wMonthSelect');
+      const body = document.getElementById('s5wModalBody');
+      const stEl = document.getElementById('s5wModalStatus');
+      const openBtn = document.getElementById('s5wOpenSheetBtn');
+      const cfmBtn = document.getElementById('s5wConfirmBtn');
+
+      if (platEl) platEl.textContent = snap.platform;
+      if (perEl) perEl.textContent = `${snap.startDate || '-'} s/d ${snap.endDate || '-'}`;
+      if (mSel) mSel.value = String(detectMonthIndexFromDates(snap.startDate, snap.endDate));
+      if (openBtn) openBtn.style.display = 'none';
+
+      const readyCount = snap.stores.filter((s) => s.ok).length;
+      if (cfmBtn) {
+        cfmBtn.disabled = readyCount === 0;
+        cfmBtn.textContent = `Kirim ${readyCount} Cabang ke Sheet 5 Ways`;
+      }
+      if (stEl) {
+        stEl.style.color = readyCount > 0 ? '#0f766e' : '#b91c1c';
+        stEl.textContent = readyCount > 0
+          ? `${readyCount} dari ${snap.stores.length} cabang tercentang siap dikirim (${snap.metricKeys.length} metrik aktif).`
+          : 'Belum ada data cabang yang dimuat. Klik "↻ Ambil Data" di Performa Toko terlebih dahulu.';
+      }
+
+      if (body) {
+        const rowsHtml = snap.stores.map((s, idx) => {
+          const tabDef = resolveStoreTabName(s.storeCode);
+          const gmvTxt = s.ok ? `Rp ${Number(s.metrics.gmv || 0).toLocaleString('id-ID')}` : '-';
+          const ordTxt = s.ok ? Number(s.metrics.orders || 0).toLocaleString('id-ID') : '-';
+          const visTxt = s.ok ? Number(s.metrics.visitors || 0).toLocaleString('id-ID') : '-';
+          const statusBadge = s.ok
+            ? `<span style="background:#dcfce7; color:#166534; padding:1.5px 7px; border-radius:99px; font-size:10.4px; font-weight:800;">Siap (${snap.metricKeys.length} metrik)</span>`
+            : `<span style="background:#fee2e2; color:#b91c1c; padding:1.5px 7px; border-radius:99px; font-size:10.4px; font-weight:800;">${esc(s.err || 'Belum dimuat')}</span>`;
+          return `<tr data-s5w-idx="${idx}">
+            <td style="text-align:center;"><input type="checkbox" class="s5w-row-chk" data-idx="${idx}" ${s.ok ? 'checked' : 'disabled'}></td>
+            <td><b>${esc(s.displayCode)}</b></td>
+            <td><input type="text" class="s5w-tab-inp" data-idx="${idx}" value="${esc(tabDef)}" ${s.ok ? '' : 'disabled'}></td>
+            <td style="text-align:right;">${gmvTxt}</td>
+            <td style="text-align:right;">${ordTxt}</td>
+            <td style="text-align:right;">${visTxt}</td>
+            <td id="s5wRowStatus_${idx}">${statusBadge}</td>
+          </tr>`;
+        }).join('');
+
+        body.innerHTML = `<table class="ads-tbl" style="width:100%;">
+          <thead>
+            <tr>
+              <th style="width:32px; text-align:center;">✓</th>
+              <th>Cabang</th>
+              <th>Tab Sheet Tujuan</th>
+              <th style="text-align:right;">GMV / Penjualan</th>
+              <th style="text-align:right;">Pesanan</th>
+              <th style="text-align:right;">Pengunjung</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>`;
+      }
+
+      if (modal) modal.classList.add('show');
+    }
+
+    function closeSendModal() {
+      document.getElementById('perfSend5WaysModal')?.classList.remove('show');
+    }
+
+    async function executeSendBatch5Ways() {
+      if (shState.sendingBatch || !shState.lastBatchSnap) return;
+      const snap = shState.lastBatchSnap;
+      const mIdx = parseInt(document.getElementById('s5wMonthSelect')?.value || '1', 10) || 1;
+      const mName = MONTH_NAMES[mIdx - 1] || 'JANUARI';
+
+      const selectedPayload = [];
+      const rowIdxMap = new Map();
+      document.querySelectorAll('#s5wModalBody .s5w-row-chk:checked').forEach((cb) => {
+        const idx = parseInt(cb.dataset.idx, 10);
+        const st = snap.stores[idx];
+        if (!st || !st.ok) return;
+        const tabInp = document.querySelector(`#s5wModalBody .s5w-tab-inp[data-idx="${idx}"]`);
+        const tabName = String(tabInp?.value || resolveStoreTabName(st.storeCode)).trim().toUpperCase();
+        selectedPayload.push({
+          storeCode: st.storeCode,
+          tabName,
+          metrics: st.metrics
+        });
+        rowIdxMap.set(`${st.storeCode}::${tabName}`, idx);
+      });
+
+      if (!selectedPayload.length) {
+        showToast('Centang minimal 1 cabang yang datanya sudah siap.');
+        return;
+      }
+
+      shState.sendingBatch = true;
+      const cfmBtn = document.getElementById('s5wConfirmBtn');
+      const stEl = document.getElementById('s5wModalStatus');
+      const openBtn = document.getElementById('s5wOpenSheetBtn');
+      if (cfmBtn) { cfmBtn.disabled = true; cfmBtn.textContent = 'Mengirim ke Google Sheets...'; }
+      if (stEl) { stEl.style.color = '#1d4ed8'; stEl.textContent = `Mengirim ${selectedPayload.length} cabang (${snap.platform} • ${mName}) ke GAS...`; }
+
+      try {
+        const res = await gasRequestJson('POST', shState.gasUrl, {
+          token: shState.gasToken,
+          action: 'batchWrite5Ways',
+          platform: snap.platform,
+          monthIndex: mIdx,
+          monthName: mName,
+          stores: selectedPayload
+        }, 60000);
+
+        if (!res || !res.ok) throw new Error(res?.error || 'GAS menolak permintaan batch write.');
+
+        let okCnt = 0;
+        let errCnt = 0;
+        (res.results || []).forEach((r) => {
+          const key = `${String(r.storeCode || '').toUpperCase()}::${String(r.tabName || '').toUpperCase()}`;
+          const idx = rowIdxMap.get(key);
+          const cellEl = idx !== undefined ? document.getElementById(`s5wRowStatus_${idx}`) : null;
+          if (r.ok) {
+            okCnt++;
+            shState.cache.delete(r.tabName);
+            const skipNote = r.skippedFormula ? ` (${r.skippedFormula} rumus dilewati)` : '';
+            if (cellEl) cellEl.innerHTML = `<span style="background:#dcfce7; color:#166534; padding:1.5px 7px; border-radius:99px; font-size:10.4px; font-weight:800;">✓ ${r.written} sel tersimpan${skipNote}</span>`;
+          } else {
+            errCnt++;
+            if (cellEl) cellEl.innerHTML = `<span style="background:#fee2e2; color:#b91c1c; padding:1.5px 7px; border-radius:99px; font-size:10.4px; font-weight:800;">✕ ${esc(r.error || 'Gagal')}</span>`;
+          }
+        });
+
+        shState.cache.delete('RECAP');
+        if (stEl) {
+          stEl.style.color = errCnt === 0 ? '#15803d' : '#b45309';
+          stEl.textContent = `Selesai: ${okCnt} cabang berhasil (${res.totalWritten || 0} sel tertulis ke kolom ${mName})${errCnt ? ` • ${errCnt} gagal` : ''}.`;
+        }
+        if (openBtn) openBtn.style.display = 'inline-flex';
+        showToast(`✓ ${okCnt} cabang (${res.totalWritten || 0} sel) berhasil dikirim ke Sheet 5 Ways (${mName})!`);
+      } catch (err) {
+        if (stEl) { stEl.style.color = '#b91c1c'; stEl.textContent = `Gagal kirim: ${err?.message || err}`; }
+        showToast(`Gagal kirim ke Sheet 5 Ways: ${err?.message || err}`);
+      } finally {
+        shState.sendingBatch = false;
+        if (cfmBtn) { cfmBtn.disabled = false; cfmBtn.textContent = 'Kirim Ulang ke Sheet 5 Ways'; }
+      }
+    }
+
+    function jumpToSheetsFromModal() {
+      closeSendModal();
+      if (window.LiteModeEngine) {
+        window.LiteModeEngine.switchMainTab('SPREADSHEET');
+      }
+      loadSheet('RECAP', true);
+    }
+
+    function activate() {
+      shState.active = true;
+      document.getElementById('lmSheetsStage')?.classList.add('active');
+      renderSheetTabsBar();
+      loadSheet(shState.activeSheet || 'RECAP', !shState.cache.has(shState.activeSheet || 'RECAP'));
+    }
+
+    function deactivate() {
+      shState.active = false;
+      document.getElementById('lmSheetsStage')?.classList.remove('active');
+    }
+
+    return {
+      activate,
+      deactivate,
+      switchSubmenu,
+      loadSheet,
+      renderGrid,
+      beginCellEdit,
+      toggleConfigDrawer,
+      saveConfig,
+      resetConfig,
+      openOriginalInChrome,
+      selectStoreTabFromSidebar,
+      openSendFromPerfModal,
+      closeSendModal,
+      executeSendBatch5Ways,
+      jumpToSheetsFromModal
+    };
+  })();
+  window.LiteSheetsDashboard = LiteSheetsDashboard;
+
+  // ============================================================================
   // v3.1.45: UNIVERSAL SECTION WIDTH & HEIGHT RESIZER ENGINE
   //          Mengaktifkan tarik lebar (X), tinggi (Y), & sudut (XY) di SEMUA
   //          menu & section (Mode Lite + 6 Menu Marketing + Pesanan COS + Mode Desk + Modal)
@@ -69534,7 +70454,7 @@ ${esc(transTxt)}</div>`
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v4.1.10) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v4.1.11) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -70259,7 +71179,7 @@ ${esc(transTxt)}</div>`
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '4.1.10';
+        : '4.1.11';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -71697,7 +72617,7 @@ ${esc(transTxt)}</div>`
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v4.1.10: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v4.1.11: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -71961,7 +72881,7 @@ ${esc(transTxt)}</div>`
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '4.1.10'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '4.1.11'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -72173,7 +73093,7 @@ ${esc(transTxt)}</div>`
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '4.1.10',
+        version: '4.1.11',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -72186,7 +73106,7 @@ ${esc(transTxt)}</div>`
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v4.1.10_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v4.1.11_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');
