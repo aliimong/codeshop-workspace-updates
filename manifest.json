@@ -1,9 +1,9 @@
 {
-  "version": "4.1.12",
+  "version": "4.1.13",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "3713e36fa8c0e0ce23175171a5fea42f70a04c295196c5582f318851caac3673",
-  "notes": "v4.1.12 (Marketing -> Spreadsheet: Submenu Recap Ads Penuh + Kirim 1-Klik dari Menu Iklan Lintas Tahun 2026/2027+): • Tambah submenu 'Recap Ads' di sebelah kanan '5 Ways 2026' pada menu Marketing -> Spreadsheet, terhubung ke GAS Web App DATA PRODUK ADS secara terpisah (URL & Token tertanam otomatis di semua device, 0-Webview); • Dukungan penuh Merged Cells (colspan/rowspan), warna latar/teks asli, sticky Kolom A & B (TOKO + PLATFORM), serta edit sel langsung dengan kunci sel rumus otomatis; • Tombol '↗ Kirim ke Recap Ads' di menu Iklan: kirim batch 1-klik cabang tercentang ke tab bulanan (2026, 2027+) sesuai Week 1/Week 2, lengkap dengan fitur '⚡ Tarik Pisah Produk + Toko' untuk Shopee, opsi Budget/Sisa Ads W2, dan auto-duplikasi tab bulan baru saat memasuki 2027.",
-  "releasedAt": "23 Des 2026 15:48 WIB",
+  "sha256": "856e14553174dcb6e83f40f057e1b43b0e78a2cdf254f82acd471f1dbe1e12e8",
+  "notes": "v4.1.13 (Update 1 — Mode Marketing: Modul Product Dormant & Zombie SKU): • Tambah tab 'Product Dormant' (Alt+8) di Mode Marketing (Ctrl+Shift+M) terintegrasi Edit Dashboard, Quick Jump (Ctrl+K), dan klik toko sidebar; • Engine live API terverifikasi dari hasil sniff: Shopee (/api/mydata/v4/product/performance/ per bulan level variasi models[] + auto-stop halaman 0 terjual & cross-check katalog aktif mpsku/stock), TikTok Shop (/api/v2/insights/seller/ttp/product/sku/list), dan Tokopedia (/sku/list dengan fallback otomatis ke /product/list); • UI lengkap: multi-cabang, preset 3–24 bulan / custom bulan, ambang batas Dormant (bulan), progress bar + Stop, KPI ringkasan, tabel level variasi + subtotal postingan, filter status (Dormant/Slow/Aktif), edit manual Aksi & Catatan tersimpan di localStorage, serta Copy TSV & Export CSV. (Update 2 v4.1.14 akan menambahkan Export Excel .xlsx 4-Sheet Styled & Resume Cache).",
+  "releasedAt": "23 Des 2026 18:10 WIB",
   "installerUrl": ""
 }
