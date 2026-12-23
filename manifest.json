@@ -1,9 +1,9 @@
 {
-  "version": "4.1.11",
+  "version": "4.1.12",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "f15c985743b18842b9a7c64c2027ad37301973d24c12e7a283d6b4cae46710f7",
-  "notes": "v4.1.11 (Menu Marketing -> Spreadsheet: 5 Ways 2026 Read/Write 0-Webview + Kirim Batch 1-Klik dari Performa Toko): • Tambah tab Marketing -> Spreadsheet dengan submenu '5 Ways 2026' terhubung langsung ke Google Apps Script Web App (0-Webview, bebas CORS, URL & Token tertanam otomatis di semua device); • Read/Write Native: tampilkan warna latar, warna teks, & bold asli tiap tab (RECAP, BOS, CSJ, JBJ, COS, CI, CSB, BELI, CST, TKS, MDN, BPN, SMD, MKS, RUMAH), klik 2x sel input untuk edit langsung, dan kunci sel rumus otomatis; • Kirim 1-Klik dari Performa Toko: tombol '↗ Kirim ke Sheet 5 Ways' mengirim seluruh cabang tercentang sekaligus ke kolom bulan tujuan (termasuk pemetaan CSS -> CI, BB -> BELI, RMP -> RUMAH, CSMDN -> MDN, CSBPN -> BPN, CSSMRND -> SMD, CSM -> MKS).",
-  "releasedAt": "23 Des 2026 15:25 WIB",
+  "sha256": "3713e36fa8c0e0ce23175171a5fea42f70a04c295196c5582f318851caac3673",
+  "notes": "v4.1.12 (Marketing -> Spreadsheet: Submenu Recap Ads Penuh + Kirim 1-Klik dari Menu Iklan Lintas Tahun 2026/2027+): • Tambah submenu 'Recap Ads' di sebelah kanan '5 Ways 2026' pada menu Marketing -> Spreadsheet, terhubung ke GAS Web App DATA PRODUK ADS secara terpisah (URL & Token tertanam otomatis di semua device, 0-Webview); • Dukungan penuh Merged Cells (colspan/rowspan), warna latar/teks asli, sticky Kolom A & B (TOKO + PLATFORM), serta edit sel langsung dengan kunci sel rumus otomatis; • Tombol '↗ Kirim ke Recap Ads' di menu Iklan: kirim batch 1-klik cabang tercentang ke tab bulanan (2026, 2027+) sesuai Week 1/Week 2, lengkap dengan fitur '⚡ Tarik Pisah Produk + Toko' untuk Shopee, opsi Budget/Sisa Ads W2, dan auto-duplikasi tab bulan baru saat memasuki 2027.",
+  "releasedAt": "23 Des 2026 15:48 WIB",
   "installerUrl": ""
 }
