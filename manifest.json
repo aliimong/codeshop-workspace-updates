@@ -1,9 +1,9 @@
 {
-  "version": "4.1.13",
+  "version": "5.1.7",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "856e14553174dcb6e83f40f057e1b43b0e78a2cdf254f82acd471f1dbe1e12e8",
-  "notes": "v4.1.13 (Update 1 — Mode Marketing: Modul Product Dormant & Zombie SKU): • Tambah tab 'Product Dormant' (Alt+8) di Mode Marketing (Ctrl+Shift+M) terintegrasi Edit Dashboard, Quick Jump (Ctrl+K), dan klik toko sidebar; • Engine live API terverifikasi dari hasil sniff: Shopee (/api/mydata/v4/product/performance/ per bulan level variasi models[] + auto-stop halaman 0 terjual & cross-check katalog aktif mpsku/stock), TikTok Shop (/api/v2/insights/seller/ttp/product/sku/list), dan Tokopedia (/sku/list dengan fallback otomatis ke /product/list); • UI lengkap: multi-cabang, preset 3–24 bulan / custom bulan, ambang batas Dormant (bulan), progress bar + Stop, KPI ringkasan, tabel level variasi + subtotal postingan, filter status (Dormant/Slow/Aktif), edit manual Aksi & Catatan tersimpan di localStorage, serta Copy TSV & Export CSV. (Update 2 v4.1.14 akan menambahkan Export Excel .xlsx 4-Sheet Styled & Resume Cache).",
-  "releasedAt": "23 Des 2026 18:10 WIB",
+  "sha256": "ef15094c684318c31b15e6581c0cc971adaf510f25bb61e0a5f5ce026c47a5b3",
+  "notes": "v5.1.7 (Tahap 5/5 Final — Widget Picker, Preset Layout & Export CSV Tabel Eksplorasi): • Tambah tombol '⚙ Widget' di topbar Dashboard Analytics untuk memilih/menyembunyikan 19 widget (14 grafik BI, Target Attainment, Audit 5 Zona ROAS & 3 tabel) secara bebas dan tersimpan otomatis lokal; • Hadirkan 5 Preset Layout 1-klik: Semua (19), Eksekutif Ringkas, Fokus 5 Ways, Fokus Recap Ads, dan Audit & 14 Cabang; • Tambah tombol '⬇ CSV' (UTF-8 BOM siap buka di Excel) pada Matriks 14 Cabang, Ringkasan Bulanan Gabungan, Rincian Toko Recap Ads terfilter, dan tabel bulanan di dalam Drawer Drill-Down 360°; • Integrasi penuh ke Omni-Search (Ctrl+F) — seluruh 5 tahap pengembangan Dashboard Analytics 5 Ways × Recap Ads kini selesai 100%.",
+  "releasedAt": "24 Des 2026 14:40 WIB",
   "installerUrl": ""
 }
