@@ -1,9 +1,9 @@
 {
-  "version": "5.2.0",
+  "version": "5.2.1",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "3e5a32effac6878069696638737eb480a01bc5dc8e3798b3b343ae08e1d2cfdb",
-  "notes": "v5.2.0 (5 Ways Full Collector 10+13+16 Metrik, KPI ALL Cabang 1 Dashboard Excel, & SOP Komplain Unboxing/CCTV): • Performa Toko (5 Ways Collector): Perbaikan Shopee Cancel/Return (/api/mydata/v3/dashboard/key-metrics/ & /api/mydata/dashboard/order-performance/) + tambahan 6 metrik baru Shopee (Produk Dilihat, Kunjungan Toko, Pengunjung Shopee Live, Total Pembeli Atas & Bawah, Chat Masuk → total 16 metrik), 1 metrik baru Tokopedia (Penonton Kartu Produk → total 10 metrik), dan 4 metrik baru TikTok Shop (Penonton Kartu Produk, Tayangan LIVE, Impresi Produk Video, Pesan Masuk → total 13 metrik) dengan auto-fallback token Compass; • Menu KPI Tim IMERS: Tambahan opsi \"ALL — SEMUA CABANG (8 Cabang)\" untuk Collect KPI serentak semua cabang, Dashboard Master Scorecard 8 cabang + input cepat KPI #6 di UI, dan Export 1 File Excel berisi 1 Dashboard lengkap semua cabang dengan rumus live; • Panduan Chat AI (Aico v2.2): Tambahan SOP balasan khusus customer Komplain kontekstual produk (Tahap 1: minta video unboxing; Tahap 2: jika tidak ada video unboxing, tanyakan ketersediaan CCTV sesuai syarat di resi) dengan auto-migrasi prompt.",
-  "releasedAt": "28 Des 2026 15:20 WIB",
+  "sha256": "234d50db3f6cda3146c43a046ec98885ba5fb03b2f96d56cc276d4a4a2bb6482",
+  "notes": "v5.2.1 (KPI Excel 1-Sheet Teks & Angka Bersih Tanpa Screenshot + Semua Fitur v5.2.0): • Export Excel KPI (Mode 1 Cabang & Mode ALL Semua Cabang): 100% teks & angka rapi dalam 1 file 1 sheet tanpa screenshot/gambar bukti, teks ringkas mudah dibaca, rumus Excel live otomatis, dan data sumber per lapak tampil jelas; • Collect KPI 1 Cabang & ALL jauh lebih cepat (pure API + GAS tanpa proses capture screenshot webview); • Mencakup seluruh upgrade v5.2.0: 5 Ways Full Collector (10 Tokopedia, 13 TikTok, 16 Shopee), KPI ALL 8 Cabang, & SOP Komplain Unboxing/CCTV Aico v2.2.",
+  "releasedAt": "28 Des 2026 15:40 WIB",
   "installerUrl": ""
 }
