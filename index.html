@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v5.1.8</title>
+<title>Codeshop Multi-Lapak Workspace v5.1.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4651,7 +4651,7 @@
   .lm-tab-btn.mkt-tab.analytics.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #5eead4; }
   .lm-tab-btn.mkt-tab.kpi.active { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1px #fcd34d; }
 
-  /* === v5.1.8: MARKETING -> MENU KPI (AUTO-COLLECT API + GAS + EXPORT EXCEL BERGAMBAR) === */
+  /* === v5.1.9: MARKETING -> MENU KPI (AUTO-COLLECT API + GAS + EXPORT EXCEL BERGAMBAR) === */
   #lmKpiStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -4787,6 +4787,24 @@
     width: 100%; max-height: 245px; object-fit: contain; object-position: left top;
     border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; cursor: zoom-in; display: block;
   }
+  .kpi-proof-gallery {
+    display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding: 4px 2px 6px;
+    scrollbar-width: thin;
+  }
+  .kpi-proof-thumb-card {
+    flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px; background: #f8fafc;
+    max-width: 340px; transition: border-color 0.14s, box-shadow 0.14s;
+  }
+  .kpi-proof-thumb-card:hover { border-color: #d97706; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14); }
+  .kpi-proof-thumb-lbl {
+    font-size: 10.2px; font-weight: 800; color: #334155; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; padding: 0 2px;
+  }
+  .kpi-proof-thumb-img {
+    height: 165px; width: auto; max-width: 326px; object-fit: contain; object-position: left top;
+    border-radius: 6px; background: #ffffff; border: 1px solid #e2e8f0; cursor: zoom-in; display: block;
+  }
   .kpi-kv-strip {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     background: #f8fafc; border: 1px solid var(--border-soft); border-radius: 8px;
@@ -4814,7 +4832,7 @@
   body.cs-wp-active .kpi-card,
   body.cs-wp-active .kpi-status-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.1.8: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
+  /* === v5.1.9: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
   #lmAnalyticsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -4942,7 +4960,7 @@
   body.cs-wp-active .an-kpi-card,
   body.cs-wp-active .an-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.1.8: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
+  /* === v5.1.9: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
   .an-omni-wrap { position: relative; flex: 1; min-width: 210px; max-width: 390px; }
   .an-omni-input {
     width: 100%; height: 29px; border-radius: 8px; border: 1.5px solid #cbd5e1;
@@ -5071,7 +5089,7 @@
   #lite-mode-root.lm-skin-monochrome .an-dd-btn.filtered { background: #f4f4f5 !important; border-color: #18181b !important; color: #09090b !important; }
   body.cs-wp-active .an-filter-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.1.8: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
+  /* === v5.1.9: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
   .an-view-tabs {
     display: inline-flex; align-items: center; gap: 2px;
     background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px;
@@ -5174,7 +5192,7 @@
   body.cs-wp-active .an-chart-card,
   body.cs-wp-active .an-tgt-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.1.8: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
+  /* === v5.1.9: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
   .an-roadmap.cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   @media (max-width: 1220px) { .an-roadmap.cols-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .an-roadmap.cols-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -5185,7 +5203,7 @@
     padding: 2px 9px; white-space: nowrap;
   }
 
-  /* === v5.1.8: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
+  /* === v5.1.9: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
   .an-zone-grid {
     display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 9px; flex-shrink: 0;
   }
@@ -5210,7 +5228,7 @@
   #lite-mode-root.lm-skin-gulali .an-zone-card { background: #FFF9FC; border-color: #F3B9D4; }
   body.cs-wp-active .an-zone-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.1.8: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
+  /* === v5.1.9: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
   .an-br-prog-wrap {
     display: none; flex-direction: column; gap: 5px;
     padding: 8px 11px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
@@ -5263,7 +5281,7 @@
   .an-drw-kpi small { font-size: 10.2px; color: #64748b; }
   .an-drw-chart-box { width: 100%; height: 295px; position: relative; }
 
-  /* === v5.1.8: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
+  /* === v5.1.9: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
   .an-widget-hidden { display: none !important; }
   .an-csv-btn {
     height: 26px; padding: 0 8.5px; border: 1px solid #bbf7d0; border-radius: 7px;
@@ -5325,7 +5343,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
   }
 
-  /* === v5.1.8: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
+  /* === v5.1.9: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
   #lmSheetsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -8792,7 +8810,7 @@
 
 
   /* ============================================================================
-     v5.1.8: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v5.1.9: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -9571,7 +9589,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.8</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.9</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -10480,7 +10498,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.1.8</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.1.9</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -10491,7 +10509,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.1.8 → Terbaru: v5.1.8</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.1.9 → Terbaru: v5.1.9</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -10693,7 +10711,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v5.1.8</span>
+        <span class="cs-hub-ver-pill">v5.1.9</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -10879,7 +10897,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.1.8</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.1.9</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -10957,7 +10975,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.1.8</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.1.9</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -11095,7 +11113,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.1.8</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.1.9</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -11165,7 +11183,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.1.8</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.1.9</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -11575,7 +11593,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.8</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.9</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -12894,7 +12912,7 @@
     </div>
   </div>
 
-  <!-- === v5.1.8: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
+  <!-- === v5.1.9: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
   <div id="lmSheetsStage" aria-label="Spreadsheet Marketing 5 Ways">
     <div class="sh-topbar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -12935,7 +12953,7 @@
     </div>
   </div>
 
-  <!-- === v5.1.8: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
+  <!-- === v5.1.9: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
   <div id="lmAnalyticsStage" aria-label="Dashboard Analytics 5 Ways & Recap Ads">
     <div class="an-topbar">
       <div class="an-brand-wrap">
@@ -12980,7 +12998,7 @@
 
     <div id="anStatusBar" class="an-status-bar">
       <span id="anStatusText">Dashboard Analytics Komplit (14 Grafik BI, 14 Cabang 5 Ways, Drawer 360°, Widget Picker, Preset Layout &amp; Export CSV) siap digunakan.</span>
-      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.1.8 • Final (5/5)</span>
+      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.1.9 • Final (5/5)</span>
     </div>
 
     <div class="an-scroll" id="anMainScroll">
@@ -13435,7 +13453,7 @@
           <div class="an-card">
             <div class="an-card-head">
               <div>
-                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.1.8)</div>
+                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.1.9)</div>
                 <div class="an-card-sub">Dibangun bertahap (Tahap 4 dibagi 3 rilis: 4A → 4B → 4C) agar stabil &amp; 100% kompatibel auto-updater</div>
               </div>
             </div>
@@ -13464,7 +13482,7 @@
     </div>
   </div>
 
-  <!-- === v5.1.8: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
+  <!-- === v5.1.9: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
   <div id="lmKpiStage" aria-label="Menu KPI Bulanan Tim IMERS">
     <div class="kpi-topbar">
       <div class="kpi-top-l">
@@ -13619,6 +13637,7 @@
           </div>
           <div id="kpi4Body" class="kpi-kv-strip">Belum ditarik.</div>
           <div id="kpi4TableWrap" style="overflow-x:auto;"></div>
+          <div id="kpi4ProofWrap"></div>
         </div>
 
         <!-- KPI #5 -->
@@ -13673,7 +13692,7 @@
     </div>
   </div>
 
-  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.1.8) -->
+  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.1.9) -->
   <div id="anDrawerBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeDrillDrawer()">
     <div class="an-drawer" role="dialog" aria-modal="true" aria-label="Drill-Down 360° Cabang & Toko">
       <div class="an-drawer-head">
@@ -13728,7 +13747,7 @@
     </div>
   </div>
 
-  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.1.8) -->
+  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.1.9) -->
   <div id="anWidgetModalBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeWidgetPicker()">
     <div class="an-wp-modal" role="dialog" aria-modal="true" aria-label="Atur Widget & Preset Layout Dashboard Analytics">
       <div class="an-wp-head">
@@ -13757,7 +13776,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.1.8) -->
+  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.1.9) -->
   <div id="perfSend5WaysModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendModal()">
     <div class="s5w-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data 5 Ways ke Google Sheets">
       <div class="s5w-head">
@@ -13803,7 +13822,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.1.8 • LINTAS TAHUN 2026/2027+) -->
+  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.1.9 • LINTAS TAHUN 2026/2027+) -->
   <div id="adsSendRecapModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendAdsModal()">
     <div class="sra-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data Iklan ke Recap Ads">
       <div class="s5w-head">
@@ -27092,7 +27111,7 @@
       return;
     }
 
-    // v5.1.8: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
+    // v5.1.9: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
     const hasUnreadableProdCard = effectiveMsgs.some((m) => /judul produk tidak terbaca/i.test(String(m.text || '')));
     const buyerTextAll = lastTextParts.join(' ');
     const needsApiProductLookup = (linkedProducts.length === 0 || hasUnreadableProdCard) && (
@@ -30423,7 +30442,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '5.1.8'
+        version: '5.1.9'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -31497,7 +31516,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.1.8', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.1.9', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -33218,7 +33237,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.1.8)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.1.9)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -34102,14 +34121,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v5.1.8', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v5.1.9', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v5.1.8', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v5.1.9', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -34260,7 +34279,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v5.1.8');
+          const titleHasVer = String(document.title || '').includes('v5.1.9');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -34294,7 +34313,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v5.1.8');
+          showToast('✅ Probe Toast Stack v5.1.9');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -34355,8 +34374,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v5.1.8 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.1.8 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v5.1.9 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.1.9 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -34369,7 +34388,7 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '5.1.8' && res.vDesk.includes('5.1.8') && res.vLite.includes('5.1.8') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '5.1.9' && res.vDesk.includes('5.1.9') && res.vLite.includes('5.1.9') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
@@ -34399,7 +34418,7 @@
           info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.1.8)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.1.9)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -45382,7 +45401,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v5.1.8 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v5.1.9 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -49160,7 +49179,7 @@ ${esc(transTxt)}</div>`
       return detailObj;
     }
 
-    // === TTS PHOTO & VIDEO UPLOAD (v5.1.8: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
+    // === TTS PHOTO & VIDEO UPLOAD (v5.1.9: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg', imgW = 1000, imgH = 1000) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -70274,7 +70293,7 @@ ${esc(transTxt)}</div>`
   window.LiteBroadcastDashboard = LiteBroadcastDashboard;
 
   // ============================================================================
-  // v5.1.8: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
+  // v5.1.9: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
   //          Multi-Submenu + Merged Cells + Read/Write + Batch Kirim 1-Klik (Performa Toko & Iklan)
   // ============================================================================
   const LiteSheetsDashboard = (() => {
@@ -71349,7 +71368,7 @@ ${esc(transTxt)}</div>`
   window.LiteSheetsDashboard = LiteSheetsDashboard;
 
   // ============================================================================
-  // v5.1.8: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
+  // v5.1.9: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
   //         7 Grafik Estetik Overview & 5 Ways 2026 + Switcher Tipe Chart per Kartu
   //         + Export PNG 2x + Adaptif 5 Skin Codeshop Lite + Filter Multi-Select + Omni-Search
   // ============================================================================
@@ -71606,7 +71625,7 @@ ${esc(transTxt)}</div>`
 
     function saveAnalyticsCacheToDisk() {
       const payload = {
-        version: '5.1.8',
+        version: '5.1.9',
         lastSyncedAt: anState.lastSyncedAt,
         anomalies: anState.anomalies,
         data: anState.data
@@ -74888,7 +74907,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.LiteAnalyticsDashboard = LiteAnalyticsDashboard;
 
   // ============================================================================
-  // v5.1.8: MARKETING -> MENU KPI BULANAN TIM IMERS
+  // v5.1.9: MARKETING -> MENU KPI BULANAN TIM IMERS
   //         AUTO-COLLECT API (SHOPEE + TTS/TOKOPEDIA + GAS) + RENDER PROOF PNG
   //         + EXPORT EXCEL (.XLSX) BERFORMAT IDENTIK + RUMUS AKTIF + 5 GAMBAR
   // ============================================================================
@@ -74999,13 +75018,13 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       collectedAt: '',
       actualOverrides: {}, // rowNo -> number (when manually tweaked in scorecard)
       data: {
-        kpi1: { ok: false, err: '', shopee: null, tts: null, combinedScore: null, actual: 0, proofPng: '' },
+        kpi1: { ok: false, err: '', shopee: null, tts: null, combinedScore: null, actual: 0, proofPng: '', screenshots: [] },
         kpi2: { ok: false, err: '', target: 0, pencapaian: 0, pct: 0, actual: 0, sheetName: '', ssName: '', a1Range: '', proofPng: '' },
         kpi3: { ok: false, err: '', leads: 0, deals: 0, omset: 0, avg: 0, pct: 0, level: 0, actual: 80, a1Range: '', proofPng: '' },
-        kpi4: { ok: false, err: '', rows: [], totalNew: 0, totalExist: 0, totalAll: 0, pct: 0, actual: 0 },
-        kpi5: { ok: false, err: '', rows: [], totalFive: 0, totalBelow: 0, totalAll: 0, pct: 0, actual: 0, proofPng: '' },
+        kpi4: { ok: false, err: '', rows: [], totalNew: 0, totalExist: 0, totalAll: 0, pct: 0, actual: 0, screenshots: [] },
+        kpi5: { ok: false, err: '', rows: [], totalFive: 0, totalBelow: 0, totalAll: 0, pct: 0, actual: 0, proofPng: '', screenshots: [] },
         kpi6: { nota: 0, lapak: 0, rawPct: 0, actual: 0 },
-        kpi7: { ok: false, err: '', rows: [], sessionsWithOrders: [], totalStreams: 0, totalViewers: 0, totalOrders: 0, totalSales: 0, actual: 0, proofPng: '' }
+        kpi7: { ok: false, err: '', rows: [], sessionsWithOrders: [], totalStreams: 0, totalViewers: 0, totalOrders: 0, totalSales: 0, actual: 0, proofPng: '', screenshotStore: '', screenshots: [] }
       }
     };
 
@@ -75445,7 +75464,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     }
 
     // =========================================================================
-    // 3) CANVAS RENDERERS FOR PROOF PNG IMAGES (HIGH-DPI CLEAN SCREENSHOTS)
+    // 3) CANVAS RENDERERS + AUTO-CAPTURE SCREENSHOT ENGINE (ELECTRON WEBVIEW)
     // =========================================================================
     function renderSheetGridCanvas(grid, caption) {
       if (!grid || !Array.isArray(grid.displayValues) || !grid.displayValues.length) return '';
@@ -75453,18 +75472,18 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         const rows = grid.rows || grid.displayValues.length;
         const cols = grid.cols || (grid.displayValues[0]?.length || 1);
         const colW = Array.from({ length: cols }, (_, c) => {
-          const w = Number(grid.colWidths?.[c] || 95);
-          return Math.max(48, Math.min(260, Math.round(w * 0.92)));
+          const w = Number(grid.colWidths?.[c] || 100);
+          return Math.max(58, Math.min(280, Math.round(w * 0.96)));
         });
         const rowH = Array.from({ length: rows }, (_, r) => {
-          const h = Number(grid.rowHeights?.[r] || 22);
-          return Math.max(20, Math.min(54, Math.round(h * 1.05)));
+          const h = Number(grid.rowHeights?.[r] || 24);
+          return Math.max(24, Math.min(54, Math.round(h * 1.1)));
         });
         const pad = 12;
-        const headH = 26;
+        const headH = 28;
         const totalW = colW.reduce((s, w) => s + w, 0);
         const totalH = rowH.reduce((s, h) => s + h, 0);
-        const scale = totalW > 1100 ? 1.25 : 1.5;
+        const scale = totalW > 1350 ? 1.35 : 1.5;
 
         const cv = document.createElement('canvas');
         cv.width = Math.round((totalW + pad * 2) * scale);
@@ -75479,18 +75498,16 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(pad, pad, totalW, headH - 4);
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 11px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.font = 'bold 11.5px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(caption || 'Google Sheets'), pad + 8, pad + (headH - 4) / 2);
 
-        // Precompute x/y positions
         const colX = [pad];
         for (let c = 0; c < cols; c++) colX.push(colX[c] + colW[c]);
         const rowY = [pad + headH];
         for (let r = 0; r < rows; r++) rowY.push(rowY[r] + rowH[r]);
 
-        // Merge lookup
         const mergeMaster = new Map();
         const mergeCovered = new Set();
         (grid.merges || []).forEach(([r1, c1, r2, c2]) => {
@@ -75517,7 +75534,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
             const bg = grid.backgrounds?.[r]?.[c] || '#ffffff';
             const fg = grid.fontColors?.[r]?.[c] || '#0f172a';
             const fw = grid.fontWeights?.[r]?.[c] === 'bold' ? 'bold' : 'normal';
-            const fz = Math.max(9, Math.min(20, Number(grid.fontSizes?.[r]?.[c] || 10)));
+            const fz = Math.max(9.5, Math.min(20, Number(grid.fontSizes?.[r]?.[c] || 10.5)));
             const al = String(grid.hAligns?.[r]?.[c] || 'left').toLowerCase();
             const txt = String(grid.displayValues?.[r]?.[c] ?? '');
 
@@ -75525,24 +75542,24 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
             ctx.fillRect(x, y, w, h);
 
             ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 0.7;
+            ctx.lineWidth = 0.75;
             ctx.strokeRect(x, y, w, h);
 
             if (txt) {
               ctx.save();
               ctx.beginPath();
-              ctx.rect(x + 2, y + 1, Math.max(1, w - 4), Math.max(1, h - 2));
+              ctx.rect(x + 3, y + 1, Math.max(1, w - 6), Math.max(1, h - 2));
               ctx.clip();
               ctx.fillStyle = fg;
               ctx.font = `${fw} ${fz}px Arial, sans-serif`;
               ctx.textBaseline = 'middle';
-              let tx = x + 5;
+              let tx = x + 6;
               if (al === 'center' || (mg && (c2 - c) >= 2)) {
                 ctx.textAlign = 'center';
                 tx = x + w / 2;
               } else if (al === 'right' || /^[-+]?Rp|^[0-9.,%-]+$/.test(txt.trim())) {
                 ctx.textAlign = 'right';
-                tx = x + w - 5;
+                tx = x + w - 6;
               } else {
                 ctx.textAlign = 'left';
               }
@@ -75558,7 +75575,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     }
 
     function renderKpi1ProofCanvas(branch, sp, tt, combined, actual) {
-      const W = 980, H = 370;
+      // v5.1.9: Widened to 1120x375 + clipped text so Shopee lines NEVER cross card border!
+      const W = 1120, H = 375;
       const cv = document.createElement('canvas');
       cv.width = W; cv.height = H;
       const ctx = cv.getContext('2d');
@@ -75569,19 +75587,17 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, W - 2, H - 2);
 
-      // Header
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, W, 52);
+      ctx.fillRect(0, 0, W, 54);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 18px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`KPI #1 — PERFORMA TOKO ONLINE (${branch.name})`, 18, 32);
+      ctx.fillText(`KPI #1 — PERFORMA TOKO ONLINE (${branch.name})`, 18, 33);
       ctx.fillStyle = '#fbbf24';
       ctx.textAlign = 'right';
       ctx.font = 'bold 20px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`Akumulasi: ${fmtDec(combined, 2)} / 5  (${actual}%)`, W - 18, 33);
+      ctx.fillText(`Akumulasi: ${fmtDec(combined, 2)} / 5  (${actual}%)`, W - 18, 34);
       ctx.textAlign = 'left';
 
-      // Left Card: Shopee
       const drawCard = (x, y, w, h, accent, title, scoreStr, lines) => {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(x, y, w, h);
@@ -75591,8 +75607,13 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         ctx.fillStyle = accent;
         ctx.fillRect(x, y, w, 5);
 
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x + 12, y + 8, w - 24, h - 16);
+        ctx.clip();
+
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 15px Arial, sans-serif';
+        ctx.font = 'bold 14.5px Arial, sans-serif';
         ctx.fillText(title, x + 14, y + 30);
 
         ctx.fillStyle = accent;
@@ -75600,17 +75621,18 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         ctx.fillText(scoreStr, x + 14, y + 76);
 
         ctx.fillStyle = '#334155';
-        ctx.font = '13px Arial, sans-serif';
+        ctx.font = '12.5px Arial, sans-serif';
         lines.forEach((ln, idx) => {
-          ctx.fillText(ln, x + 14, y + 112 + idx * 24);
+          ctx.fillText(ln, x + 14, y + 114 + idx * 25);
         });
+        ctx.restore();
       };
 
       const spLines = sp?.ok ? [
-        `• Performa Produk & Rating (60%): ${fmtDec(sp.p1, 2)}/5 (Rating: ${sp.metrics.rating != null ? fmtDec(sp.metrics.rating, 2) : '-'}, Pelangg. Berat: ${sp.metrics.severeViol})`,
-        `• Pesanan Terselesaikan (20%): ${fmtDec(sp.p2, 2)}/5 (NFR: ${sp.metrics.nfr ?? '-'}%, LSR: ${sp.metrics.lsr ?? '-'}%, Prep: ${sp.metrics.prepTime ?? '-'}h)`,
+        `• Produk & Rating (60%): ${fmtDec(sp.p1, 2)}/5 (Rating ${sp.metrics.rating != null ? fmtDec(sp.metrics.rating, 2) : '-'}, Pelangg. Berat: ${sp.metrics.severeViol})`,
+        `• Pesanan Terselesaikan (20%): ${fmtDec(sp.p2, 2)}/5 (NFR ${sp.metrics.nfr ?? '-'}%, LSR ${sp.metrics.lsr ?? '-'}%, Prep ${sp.metrics.prepTime ?? '-'}h)`,
         `• Pelayanan Pembeli (20%): ${fmtDec(sp.p3, 2)}/5 (Chat Dibalas: ${sp.metrics.crr ?? '-'}%)`,
-        `• Poin Penalti: ${sp.metrics.penaltyPoints}  |  Status: ${sp.metrics.perfRating}`
+        `• Poin Penalti: ${sp.metrics.penaltyPoints}  |  Status Akun: ${sp.metrics.perfRating}`
       ] : [`Gagal / Belum Login: ${sp?.err || '-'}`];
 
       const ttLines = tt?.ok ? [
@@ -75620,39 +75642,43 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         `• Sumber: Experience Score Tokopedia & TikTok Shop`
       ] : [`Gagal / Belum Login: ${tt?.err || '-'}`];
 
-      drawCard(18, 68, 464, 282, '#ee4d2d', `SHOPEE — ${sp?.shopName || branch.primaryShopee} (Pembobotan 60/20/20)`, sp?.ok ? `${fmtDec(sp.score, 2)} / 5` : 'N/A', spLines);
-      drawCard(498, 68, 464, 282, '#16a34a', `TOKOPEDIA & TIKTOK — ${tt?.shopName || getStoreBaseCode(branch.primaryTts)}`, tt?.ok ? `${fmtDec(tt.score, 2)} / 5` : 'N/A', ttLines);
+      drawCard(18, 70, 534, 286, '#ee4d2d', `SHOPEE — ${sp?.shopName || branch.primaryShopee} (Pembobotan 60/20/20)`, sp?.ok ? `${fmtDec(sp.score, 2)} / 5` : 'N/A', spLines);
+      drawCard(568, 70, 534, 286, '#16a34a', `TOKOPEDIA & TIKTOK — ${tt?.shopName || getStoreBaseCode(branch.primaryTts)}`, tt?.ok ? `${fmtDec(tt.score, 2)} / 5` : 'N/A', ttLines);
 
       return cv.toDataURL('image/png');
     }
 
     function renderKpi5ProofCanvas(branch, rows, totalFive, totalBelow, totalAll, pct) {
-      const rowH = 28;
-      const W = 960;
-      const H = Math.max(220, 118 + rows.length * rowH + 42);
+      const rowH = 29;
+      const W = 900;
+      const H = Math.max(240, 120 + rows.length * rowH + 44);
       const cv = document.createElement('canvas');
       cv.width = W; cv.height = H;
       const ctx = cv.getContext('2d');
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(1, 1, W - 2, H - 2);
+
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 0, W, 48);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 16px Arial, sans-serif';
-      ctx.fillText(`KPI #5 — REKAP PENILAIAN BINTANG 5 (${branch.name} • ${MONTHS_ID[kpiState.month - 1]} ${kpiState.year})`, 16, 30);
+      ctx.font = 'bold 15.5px Arial, sans-serif';
+      ctx.fillText(`KPI #5 — AKUMULASI BINTANG 5 (${branch.name} • ${MONTHS_ID[kpiState.month - 1]} ${kpiState.year})`, 16, 30);
       ctx.fillStyle = '#4ade80';
       ctx.textAlign = 'right';
-      ctx.font = 'bold 18px Arial, sans-serif';
+      ctx.font = 'bold 17.5px Arial, sans-serif';
       ctx.fillText(`${fmtInt(totalFive)} / ${fmtInt(totalAll)}  (${fmtDec(pct, 2)}%)`, W - 16, 30);
       ctx.textAlign = 'left';
 
       const cols = [
-        { lbl: 'Lapak / Platform', x: 16, w: 320, align: 'left' },
-        { lbl: 'Bintang 5', x: 336, w: 140, align: 'right' },
-        { lbl: 'Bintang <5', x: 476, w: 140, align: 'right' },
-        { lbl: 'Total Ulasan', x: 616, w: 150, align: 'right' },
-        { lbl: '% Bintang 5', x: 766, w: 174, align: 'right' }
+        { lbl: 'Lapak / Platform', x: 16, w: 300, align: 'left' },
+        { lbl: 'Bintang 5', x: 316, w: 130, align: 'right' },
+        { lbl: 'Bintang <5', x: 446, w: 130, align: 'right' },
+        { lbl: 'Total Ulasan', x: 576, w: 144, align: 'right' },
+        { lbl: '% Bintang 5', x: 720, w: 162, align: 'right' }
       ];
       let y = 60;
       ctx.fillStyle = '#f1f5f9';
@@ -75677,7 +75703,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         cols.forEach((c, ci) => {
           ctx.textAlign = c.align;
           ctx.fillStyle = ci === 2 && r.below > 0 ? '#dc2626' : '#0f172a';
-          ctx.fillText(vals[ci], c.align === 'right' ? c.x + c.w - 8 : c.x + 6, y + 18);
+          ctx.fillText(vals[ci], c.align === 'right' ? c.x + c.w - 8 : c.x + 6, y + 19);
         });
         y += rowH;
       });
@@ -75696,95 +75722,303 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       return cv.toDataURL('image/png');
     }
 
-    function renderKpi7ProofCanvas(branch, totalStreams, totalViewers, totalOrders, totalSales, sessionsWithOrders) {
-      const showSess = (sessionsWithOrders || []).slice(0, 8);
-      const rowH = 30;
-      const W = 980;
-      const H = Math.max(240, 165 + Math.max(1, showSess.length) * rowH + 22);
-      const cv = document.createElement('canvas');
-      cv.width = W; cv.height = H;
-      const ctx = cv.getContext('2d');
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#ee4d2d';
-      ctx.fillRect(0, 0, W, 48);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 16px Arial, sans-serif';
-      ctx.fillText(`KPI #7 — SHOPEE LIVE (${branch.name} • ${MONTHS_ID[kpiState.month - 1]} ${kpiState.year})`, 16, 30);
-      ctx.textAlign = 'right';
-      ctx.font = 'bold 17px Arial, sans-serif';
-      ctx.fillText(totalOrders > 0 ? 'STATUS: ADA PESANAN (ACTUAL 100)' : 'STATUS: 0 PESANAN (ACTUAL 0)', W - 16, 30);
-      ctx.textAlign = 'left';
-
-      // 4 KPI Summary boxes
-      const kpis = [
-        ['Jumlah Streaming', fmtInt(totalStreams)],
-        ['Total Pengunjung', fmtInt(totalViewers)],
-        ['Total Pesanan Live', fmtInt(totalOrders)],
-        ['Total Penjualan Live', fmtRp(totalSales)]
-      ];
-      kpis.forEach(([k, v], i) => {
-        const bx = 16 + i * 240;
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(bx, 60, 226, 56);
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.strokeRect(bx, 60, 226, 56);
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 11px Arial, sans-serif';
-        ctx.fillText(k, bx + 12, 79);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 19px Arial, sans-serif';
-        ctx.fillText(v, bx + 12, 104);
+    // Stamp slim header banner on top of captured Seller Center PNG so every proof is labeled cleanly
+    async function stampScreenshotBanner(rawDataUrl, label, accentHex = '#0f172a') {
+      if (!rawDataUrl || !rawDataUrl.startsWith('data:image')) return '';
+      return await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const barH = 30;
+            const cv = document.createElement('canvas');
+            cv.width = img.naturalWidth;
+            cv.height = img.naturalHeight + barH;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.fillStyle = accentHex;
+            ctx.fillRect(0, 0, cv.width, barH);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(label || 'Screenshot Bukti'), 12, barH / 2);
+            ctx.drawImage(img, 0, barH);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(1, 1, cv.width - 2, cv.height - 2);
+            resolve(cv.toDataURL('image/png'));
+          } catch (_) {
+            resolve(rawDataUrl);
+          }
+        };
+        img.onerror = () => resolve(rawDataUrl);
+        img.src = rawDataUrl;
       });
+    }
 
-      let y = 130;
-      ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(16, y, W - 32, 28);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 12px Arial, sans-serif';
-      ctx.fillText('Toko & Judul Sesi Live (Dengan Pesanan)', 24, y + 18);
-      ctx.fillText('Waktu Mulai', 470, y + 18);
-      ctx.textAlign = 'right';
-      ctx.fillText('Pengunjung', 690, y + 18);
-      ctx.fillText('Pesanan', 790, y + 18);
-      ctx.fillText('Penjualan', W - 24, y + 18);
-      ctx.textAlign = 'left';
-      y += 28;
+    async function invokeWebviewCapturePage(wv, rect) {
+      const arg = (rect && rect.width >= 120 && rect.height >= 100) ? {
+        x: Math.max(0, Math.round(rect.x)),
+        y: Math.max(0, Math.round(rect.y)),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height)
+      } : undefined;
+      return await new Promise((resolve) => {
+        let settled = false;
+        const finish = (img) => {
+          if (settled) return;
+          settled = true;
+          try {
+            if (!img) return resolve('');
+            if (typeof img.isEmpty === 'function' && img.isEmpty()) return resolve('');
+            if (typeof img.toDataURL === 'function') return resolve(img.toDataURL());
+            if (typeof img.toPNG === 'function') {
+              const buf = img.toPNG();
+              if (buf && buf.length) return resolve('data:image/png;base64,' + Buffer.from(buf).toString('base64'));
+            }
+          } catch (_) {}
+          resolve('');
+        };
+        try {
+          const maybeP = arg ? wv.capturePage(arg) : wv.capturePage();
+          if (maybeP && typeof maybeP.then === 'function') {
+            maybeP.then(finish).catch(() => finish(null));
+          } else if (maybeP && typeof maybeP.toDataURL === 'function') {
+            finish(maybeP);
+          } else {
+            finish(null);
+          }
+        } catch (_) {
+          try {
+            if (arg) wv.capturePage(arg, finish);
+            else wv.capturePage(finish);
+          } catch (__) { finish(null); }
+        }
+        setTimeout(() => finish(null), 6500);
+      });
+    }
 
-      if (!showSess.length) {
-        ctx.fillStyle = '#fef2f2';
-        ctx.fillRect(16, y, W - 32, 34);
-        ctx.fillStyle = '#b91c1c';
-        ctx.font = 'bold 13px Arial, sans-serif';
-        ctx.fillText('Tidak ada sesi Shopee Live dengan pesanan (> 0) pada bulan ini.', 26, y + 21);
-      } else {
-        ctx.font = '12px Arial, sans-serif';
-        showSess.forEach((s, idx) => {
-          ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0fdf4';
-          ctx.fillRect(16, y, W - 32, rowH);
-          ctx.strokeStyle = '#e2e8f0';
-          ctx.strokeRect(16, y, W - 32, rowH);
-          ctx.fillStyle = '#0f172a';
-          const lbl = `[${s.store}] ${String(s.title || 'Live').slice(0, 44)}`;
-          ctx.fillText(lbl, 24, y + 19);
-          ctx.fillText(s.startStr || '-', 470, y + 19);
-          ctx.textAlign = 'right';
-          ctx.fillText(fmtInt(s.viewers), 690, y + 19);
-          ctx.fillStyle = '#15803d';
-          ctx.font = 'bold 12px Arial, sans-serif';
-          ctx.fillText(fmtInt(s.orders), 790, y + 19);
-          ctx.fillText(fmtRp(s.sales), W - 24, y + 19);
-          ctx.font = '12px Arial, sans-serif';
-          ctx.textAlign = 'left';
-          y += rowH;
-        });
-      }
-      return cv.toDataURL('image/png');
+    // Hidden in-viewport Electron webview screenshot engine (sits behind opaque #lite-mode-root at z-index:1)
+    async function captureSellerPageScreenshot(storeCode, url, opts = {}) {
+      const part = getStorePartition(storeCode);
+      const vw = opts.width || 1280;
+      const vh = opts.height || 860;
+      const timeoutMs = opts.timeoutMs || 26000;
+      const waitMs = opts.waitMs || 4200;
+      const mode = opts.mode || 'generic'; // 'sp_health' | 'tt_health' | 'sp_comp' | 'tt_crm' | 'sp_rating' | 'tt_rating' | 'sp_live'
+      const monthNameId = MONTHS_ID[kpiState.month - 1];
+      const monthShortId = MONTHS_SHORT[kpiState.month - 1];
+      const targetYear = kpiState.year;
+      const targetMonth = kpiState.month;
+
+      return await new Promise((resolve) => {
+        let done = false;
+        const wv = document.createElement('webview');
+        wv.setAttribute('partition', part);
+        wv.setAttribute('useragent', CHROME_UA);
+        wv.setAttribute('webpreferences', 'contextIsolation=yes, backgroundThrottling=no');
+        // Positioned inside viewport at z-index:1 (completely behind #lite-mode-root z-index:999999) so Chromium GPU paints it cleanly!
+        wv.style.cssText = `position:fixed; left:0; top:0; width:${vw}px; height:${vh}px; z-index:1; opacity:1; visibility:visible; pointer-events:none; background:#ffffff;`;
+
+        let timer = null;
+        const cleanup = (dataUrl) => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          try { if (typeof wv.stop === 'function') wv.stop(); } catch (_) {}
+          try { wv.src = 'about:blank'; } catch (_) {}
+          try { wv.remove(); } catch (_) {}
+          resolve(dataUrl || '');
+        };
+
+        timer = setTimeout(() => cleanup(''), timeoutMs);
+
+        wv.addEventListener('dom-ready', async () => {
+          if (done) return;
+          try {
+            const cur = wv.getURL() || '';
+            const platType = (url.includes('tokopedia') || url.includes('tiktok')) ? 'TIKTOK' : 'SHOPEE';
+            if (isLoginUrl(cur, platType)) {
+              cleanup('');
+              return;
+            }
+            // Wait for SPA data hydration, hide noisy popups/sidebars, and compute clean crop rect
+            const prep = await wv.executeJavaScript(`(async () => {
+              const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+              const mode = ${JSON.stringify(mode)};
+              const vw = ${vw};
+              const vh = ${vh};
+              const maxWait = ${waitMs};
+              const t0 = Date.now();
+
+              // Poll until page has meaningful text & spinners gone
+              while (Date.now() - t0 < maxWait) {
+                const txtLen = (document.body?.innerText || '').trim().length;
+                const spin = document.querySelector('.shopee-loading-spinner, .arco-spin-icon, [class*="loading-mask"], [class*="skeleton-animation"]');
+                if (txtLen > 240 && !spin && (Date.now() - t0) > 1600) break;
+                await sleep(350);
+              }
+              await sleep(750);
+
+              // Close floating modals/tour tooltips/banners
+              try {
+                document.querySelectorAll('.shopee-modal__close, .eds-modal__close, .arco-modal-close-icon, [aria-label="Close"], .driver-close-btn, [class*="guide-close"], [class*="popup-close"]').forEach((b) => {
+                  try { b.click(); } catch (_) {}
+                });
+                const style = document.createElement('style');
+                style.textContent = \`
+                  [class*="chat-widget"], [class*="floating-entry"], [class*="feedback-btn"],
+                  [class*="guide-popover"], [class*="tour-"], .shopee-chat-float, #shopee-mini-chat {
+                    display: none !important; opacity: 0 !important;
+                  }
+                \`;
+                document.head.appendChild(style);
+              } catch (_) {}
+              await sleep(250);
+
+              // Attempt to switch Shopee Datacenter period to target month if applicable (KPI #4 & KPI #7)
+              try {
+                if (mode === 'sp_comp' || mode === 'sp_live') {
+                  const now = new Date();
+                  const isPrevMonth = (${targetYear} !== now.getFullYear() || ${targetMonth} !== (now.getMonth() + 1));
+                  if (isPrevMonth) {
+                    const picker = document.querySelector('.shopee-date-picker, .eds-date-picker, [class*="date-picker"], [class*="DatePicker"]');
+                    if (picker) {
+                      picker.click();
+                      await sleep(450);
+                      const items = Array.from(document.querySelectorAll('li, div, span, button'));
+                      const byMonth = items.find((el) => /^Berdasarkan Bulan$|^By Month$/i.test((el.textContent || '').trim()));
+                      if (byMonth) {
+                        byMonth.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+                        byMonth.click();
+                        await sleep(450);
+                        const mShort = ${JSON.stringify(monthShortId)};
+                        const mFull = ${JSON.stringify(monthNameId)};
+                        const mCells = Array.from(document.querySelectorAll('td, div, span, button')).filter((el) => {
+                          const t = (el.textContent || '').trim();
+                          return t === mShort || t === mFull || t.toLowerCase() === mShort.toLowerCase();
+                        });
+                        if (mCells.length) {
+                          mCells[mCells.length - 1].click();
+                          await sleep(1600);
+                        }
+                      }
+                    }
+                  }
+                }
+              } catch (_) {}
+
+              // Measure main content region (skip left sidebar if visible)
+              let x = 0, y = 0, width = vw, height = vh;
+              try {
+                const sb = document.querySelector('.sidebar-container, .shopee-seller-sidebar, [class*="side-nav"], [class*="LeftNav"], aside, nav[class*="menu"]');
+                if (sb) {
+                  const sr = sb.getBoundingClientRect();
+                  if (sr.left < 40 && sr.right > 140 && sr.right < 320 && sr.height > 300) {
+                    x = Math.round(sr.right);
+                    width = vw - x;
+                  }
+                }
+                const hdr = document.querySelector('header, .shopee-seller-header, [class*="top-header"], [class*="TopBar"]');
+                if (hdr) {
+                  const hr = hdr.getBoundingClientRect();
+                  if (hr.top < 20 && hr.bottom > 36 && hr.bottom < 90) {
+                    y = Math.round(hr.bottom);
+                    height = vh - y;
+                  }
+                }
+              } catch (_) {}
+
+              // Special tight 2-row crop for Rating / Review pages (KPI #5)
+              if (mode === 'sp_rating' || mode === 'tt_rating') {
+                try {
+                  let reviewRows = [];
+                  if (mode === 'sp_rating') {
+                    reviewRows = Array.from(document.querySelectorAll('.rating-item, [class*="rating-card"], [class*="comment-item"], .eds-table__row, table tbody tr'))
+                      .filter((el) => {
+                        const r = el.getBoundingClientRect();
+                        return r.width > 420 && r.height > 48 && r.top > y;
+                      });
+                  } else {
+                    reviewRows = Array.from(document.querySelectorAll('table tbody tr, [class*="review-item"], [class*="ReviewItem"], .arco-table-tr'))
+                      .filter((el) => {
+                        const r = el.getBoundingClientRect();
+                        return r.width > 420 && r.height > 44 && r.top > y && !el.closest('thead');
+                      });
+                  }
+                  if (reviewRows.length >= 2) {
+                    const b2 = reviewRows[1].getBoundingClientRect().bottom + 20;
+                    height = Math.max(280, Math.min(vh - y, Math.round(b2 - y)));
+                  } else if (reviewRows.length === 1) {
+                    const b1 = reviewRows[0].getBoundingClientRect().bottom + 24;
+                    height = Math.max(260, Math.min(vh - y, Math.round(b1 - y)));
+                  } else {
+                    height = Math.min(vh - y, 520);
+                  }
+                } catch (_) {
+                  height = Math.min(vh - y, 520);
+                }
+              } else if (mode === 'sp_comp') {
+                height = Math.min(vh - y, 660);
+              } else if (mode === 'tt_crm') {
+                height = Math.min(vh - y, 620);
+              } else if (mode === 'sp_health' || mode === 'tt_health') {
+                height = Math.min(vh - y, 700);
+              } else if (mode === 'sp_live') {
+                height = Math.min(vh - y, 720);
+              }
+
+              return { ok: true, rect: { x, y, width, height } };
+            })()`, false);
+
+            if (done) return;
+            const rawPng = await invokeWebviewCapturePage(wv, prep?.rect);
+            if (!rawPng) { cleanup(''); return; }
+            const labeled = opts.bannerLabel
+              ? await stampScreenshotBanner(rawPng, opts.bannerLabel, opts.bannerColor || '#0f172a')
+              : rawPng;
+            cleanup(labeled);
+          } catch (_) {
+            cleanup('');
+          }
+        }, { once: true });
+
+        wv.addEventListener('did-fail-load', (ev) => {
+          if (ev && ev.isMainFrame && ev.errorCode !== -3) cleanup('');
+        }, { once: true });
+
+        document.body.appendChild(wv);
+        wv.setAttribute('src', url);
+      });
+    }
+
+    // Run screenshot capture tasks with max concurrency 2 so Electron stays smooth & responsive
+    async function runCaptureQueue(tasks, onStep) {
+      const results = new Array(tasks.length).fill(null);
+      let cursor = 0;
+      let finished = 0;
+      const concurrency = 2;
+      const workers = Array.from({ length: Math.min(concurrency, tasks.length) }, async () => {
+        while (cursor < tasks.length) {
+          const i = cursor++;
+          const t = tasks[i];
+          try {
+            const png = await captureSellerPageScreenshot(t.storeCode, t.url, t.opts);
+            results[i] = { ...t, png };
+          } catch (_) {
+            results[i] = { ...t, png: '' };
+          }
+          finished++;
+          if (onStep) onStep(finished, tasks.length, t);
+        }
+      });
+      await Promise.all(workers);
+      return results;
     }
 
     // =========================================================================
-    // 4) MAIN COLLECTOR ("⚡ Collect KPI")
+    // 4) MAIN COLLECTOR ("⚡ Collect KPI") — API DATA + AUTO-CAPTURE SCREENSHOTS
     // =========================================================================
     async function collectKpi() {
       if (kpiState.collecting) return;
@@ -75796,9 +76030,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const branch = getBranch();
       const range = getMonthRangeUnixWib(kpiState.year, kpiState.month);
       const periodLabel = `${MONTHS_ID[kpiState.month - 1]} ${kpiState.year}`;
-      setKpiStatus(`Memulai Collect KPI cabang ${branch.name} (${periodLabel})...`, 8, '1/5 Menyiapkan');
+      setKpiStatus(`Memulai Collect KPI cabang ${branch.name} (${periodLabel})...`, 6, '1/6 Menyiapkan');
 
-      // Reset statuses to running
       ['kpi1Status', 'kpi2Status', 'kpi3Status', 'kpi4Status', 'kpi5Status', 'kpi7Status'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) { el.className = 'kpi-pill run'; el.textContent = 'Menarik...'; }
@@ -75806,23 +76039,24 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
 
       try {
         // Step 1: KPI #1, #2, #3 in parallel
-        setKpiStatus(`Menarik KPI #1 (Performa ${branch.primaryShopee}), KPI #2 (GAS Data Customer) & KPI #3 (GAS FORMULA 5 WAYS)...`, 22, '2/5 KPI #1–#3');
+        setKpiStatus(`Menarik KPI #1 (Performa ${branch.primaryShopee}), KPI #2 (GAS Data Customer) & KPI #3 (GAS FORMULA 5 WAYS)...`, 16, '2/6 KPI #1–#3');
         const [r1, r2, r3] = await Promise.all([
           fetchKpi1Health(branch),
           fetchKpi2Gas(branch),
           fetchKpi3Gas(branch)
         ]);
+        r1.screenshots = [];
         kpiState.data.kpi1 = r1;
         kpiState.data.kpi2 = r2;
         kpiState.data.kpi3 = r3;
         renderAll();
 
         // Step 2: Shopee Stores Bundle (KPI #4, #5, #7)
-        setKpiStatus(`Menarik data Shopee (${branch.shopeeStores.join(', ')}) untuk KPI #4, #5 & #7...`, 52, '3/5 Shopee API');
+        setKpiStatus(`Menarik data API Shopee (${branch.shopeeStores.join(', ')}) untuk KPI #4, #5 & #7...`, 32, '3/6 Shopee API');
         const spResults = await Promise.all(branch.shopeeStores.map((c) => fetchShopeeStoreBundle(c, range)));
 
         // Step 3: TTS/Tokopedia Stores Bundle (KPI #4, #5)
-        setKpiStatus(`Menarik data TikTok Shop & Tokopedia (${branch.ttsStores.map(getStoreBaseCode).join(', ')}) untuk KPI #4 & #5...`, 78, '4/5 TTS/Tokped API');
+        setKpiStatus(`Menarik data API TikTok Shop & Tokopedia (${branch.ttsStores.map(getStoreBaseCode).join(', ')}) untuk KPI #4 & #5...`, 48, '4/6 TTS/Tokped API');
         const ttResults = await Promise.all(branch.ttsStores.map((c) => fetchTtsStoreBundle(c, range)));
 
         // Aggregate KPI #4 (Buyers Composition: New vs Exist)
@@ -75831,18 +76065,18 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
           if (sr.comp?.ok && Array.isArray(sr.comp.result)) {
             const nb = Number(sr.comp.result.find((x) => x.buyers_type === 'new_buyers')?.buyers || 0);
             const eb = Number(sr.comp.result.find((x) => x.buyers_type === 'existing_buyers')?.buyers || 0);
-            k4Rows.push({ label: `Shopee ${sr.code}`, ok: true, newB: nb, existB: eb, total: nb + eb });
+            k4Rows.push({ label: `Shopee ${sr.code}`, storeCode: sr.code, plat: 'SHOPEE', ok: true, newB: nb, existB: eb, total: nb + eb });
           } else {
-            k4Rows.push({ label: `Shopee ${sr.code}`, ok: false, err: sr.comp?.status === 401 ? 'Perlu Login' : 'Gagal tarik', newB: 0, existB: 0, total: 0 });
+            k4Rows.push({ label: `Shopee ${sr.code}`, storeCode: sr.code, plat: 'SHOPEE', ok: false, err: sr.comp?.status === 401 ? 'Perlu Login' : 'Gagal tarik', newB: 0, existB: 0, total: 0 });
           }
         });
         ttResults.forEach((tr) => {
           const base = getStoreBaseCode(tr.code);
           if (tr.ok) {
-            if (tr.crmTts?.ok) k4Rows.push({ label: `TikTok Shop ${base}`, ok: true, newB: tr.crmTts.newB, existB: tr.crmTts.existB, total: tr.crmTts.newB + tr.crmTts.existB });
-            if (tr.crmTp?.ok)  k4Rows.push({ label: `Tokopedia ${base}`,   ok: true, newB: tr.crmTp.newB,  existB: tr.crmTp.existB,  total: tr.crmTp.newB + tr.crmTp.existB });
+            if (tr.crmTts?.ok) k4Rows.push({ label: `TikTok Shop ${base}`, storeCode: tr.code, plat: 'TTS', ok: true, newB: tr.crmTts.newB, existB: tr.crmTts.existB, total: tr.crmTts.newB + tr.crmTts.existB });
+            if (tr.crmTp?.ok)  k4Rows.push({ label: `Tokopedia ${base}`,   storeCode: tr.code, plat: 'TP',  ok: true, newB: tr.crmTp.newB,  existB: tr.crmTp.existB,  total: tr.crmTp.newB + tr.crmTp.existB });
           } else {
-            k4Rows.push({ label: `TTS/Tokped ${base}`, ok: false, err: tr.err || 'Perlu Login', newB: 0, existB: 0, total: 0 });
+            k4Rows.push({ label: `TTS/Tokped ${base}`, storeCode: tr.code, plat: 'TTS', ok: false, err: tr.err || 'Perlu Login', newB: 0, existB: 0, total: 0 });
           }
         });
         const totNew = k4Rows.reduce((s, r) => s + r.newB, 0);
@@ -75857,7 +76091,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
           totalExist: totExist,
           totalAll: totAll4,
           pct: pct4,
-          actual: Math.min(100, Math.round(pct4))
+          actual: Math.min(100, Math.round(pct4)),
+          screenshots: []
         };
 
         // Aggregate KPI #5 (Ratings: Bintang 5 vs <5)
@@ -75868,9 +76103,9 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
             const five = Number(c.five_star_count || 0);
             const below = Number(c.one_star_count || 0) + Number(c.two_star_count || 0) + Number(c.three_star_count || 0) + Number(c.four_star_count || 0);
             const tot = Number(c.all_count || (five + below));
-            k5Rows.push({ label: `Shopee ${sr.code}`, ok: true, five, below, total: tot });
+            k5Rows.push({ label: `Shopee ${sr.code}`, storeCode: sr.code, plat: 'SHOPEE', ok: true, five, below, total: tot });
           } else {
-            k5Rows.push({ label: `Shopee ${sr.code}`, ok: false, err: sr.rate?.status === 401 ? 'Perlu Login' : 'Gagal tarik', five: 0, below: 0, total: 0 });
+            k5Rows.push({ label: `Shopee ${sr.code}`, storeCode: sr.code, plat: 'SHOPEE', ok: false, err: sr.rate?.status === 401 ? 'Perlu Login' : 'Gagal tarik', five: 0, below: 0, total: 0 });
           }
         });
         ttResults.forEach((tr) => {
@@ -75878,14 +76113,14 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
           if (tr.ok) {
             if (tr.rateTts?.ok) {
               const f = tr.rateTts.five, b = tr.rateTts.below;
-              k5Rows.push({ label: `TikTok Shop ${base}`, ok: true, five: f, below: b, total: f + b });
+              k5Rows.push({ label: `TikTok Shop ${base}`, storeCode: tr.code, plat: 'TTS', ok: true, five: f, below: b, total: f + b });
             }
             if (tr.rateTp?.ok) {
               const f = tr.rateTp.five, b = tr.rateTp.below;
-              k5Rows.push({ label: `Tokopedia ${base}`, ok: true, five: f, below: b, total: f + b });
+              k5Rows.push({ label: `Tokopedia ${base}`, storeCode: tr.code, plat: 'TP', ok: true, five: f, below: b, total: f + b });
             }
           } else {
-            k5Rows.push({ label: `TTS/Tokped ${base}`, ok: false, err: tr.err || 'Perlu Login', five: 0, below: 0, total: 0 });
+            k5Rows.push({ label: `TTS/Tokped ${base}`, storeCode: tr.code, plat: 'TTS', ok: false, err: tr.err || 'Perlu Login', five: 0, below: 0, total: 0 });
           }
         });
         const tot5 = k5Rows.reduce((s, r) => s + r.five, 0);
@@ -75901,7 +76136,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
           totalAll: totAll5,
           pct: pct5,
           actual: Math.min(100, Math.round(pct5)),
-          proofPng: k5Rows.some((r) => r.ok) ? renderKpi5ProofCanvas(branch, k5Rows, tot5, totBelow5, totAll5, pct5) : ''
+          proofPng: k5Rows.some((r) => r.ok) ? renderKpi5ProofCanvas(branch, k5Rows, tot5, totBelow5, totAll5, pct5) : '',
+          screenshots: []
         };
 
         // Aggregate KPI #7 (Shopee Live)
@@ -75936,6 +76172,9 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
             }
           });
         });
+        // Pick the Shopee store that has live orders (highest orders > 0; fallback highest streams or primaryShopee)
+        const bestLiveStoreRow = [...k7Rows].sort((a, b) => (b.orders - a.orders) || (b.streams - a.streams))[0];
+        const liveTargetStore = bestLiveStoreRow?.store || branch.primaryShopee;
         const k7Ok = k7Rows.some((r) => r.ok);
         const k7Actual = totOrders7 > 0 ? 100 : 0;
         kpiState.data.kpi7 = {
@@ -75948,12 +76187,121 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
           totalOrders: totOrders7,
           totalSales: totSales7,
           actual: k7Actual,
-          proofPng: k7Ok ? renderKpi7ProofCanvas(branch, totStreams, totViewers, totOrders7, totSales7, sessionsWithOrders) : ''
+          proofPng: '',
+          screenshotStore: liveTargetStore,
+          screenshots: []
         };
+        renderAll();
+
+        // Step 4: AUTO-CAPTURE SCREENSHOTS VIA ELECTRON WEBVIEW.CAPTUREPAGE()
+        const capTasks = [];
+        // KPI #1: Primary Shopee + Primary TTS only
+        if (r1.shopee?.ok) {
+          capTasks.push({
+            kpi: 'kpi1',
+            label: `Shopee ${branch.primaryShopee} — Performa Toko`,
+            storeCode: branch.primaryShopee,
+            url: `${SHOPEE_ORIGIN}/portal/accounthealth/home`,
+            opts: { mode: 'sp_health', width: 1280, height: 860, bannerLabel: `KPI #1 • Shopee ${branch.primaryShopee} — Kesehatan Toko`, bannerColor: '#ee4d2d' }
+          });
+        }
+        if (r1.tts?.ok) {
+          capTasks.push({
+            kpi: 'kpi1',
+            label: `TTS ${getStoreBaseCode(branch.primaryTts)} — Experience Score`,
+            storeCode: branch.primaryTts,
+            url: `https://seller-id.tokopedia.com/health-center?shop_region=ID`,
+            opts: { mode: 'tt_health', width: 1280, height: 860, bannerLabel: `KPI #1 • Tokopedia & TikTok ${getStoreBaseCode(branch.primaryTts)} — Skor Pengalaman`, bannerColor: '#16a34a' }
+          });
+        }
+        // KPI #4: All logged-in branch stores (Shopee Buyer Composition + TTS CRM + Tokopedia CRM)
+        k4Rows.filter((r) => r.ok).forEach((r) => {
+          if (r.plat === 'SHOPEE') {
+            capTasks.push({
+              kpi: 'kpi4',
+              label: `${r.label} — Pengulangan Pembelian`,
+              storeCode: r.storeCode,
+              url: `${SHOPEE_ORIGIN}/datacenter/sales/composition`,
+              opts: { mode: 'sp_comp', width: 1280, height: 840, bannerLabel: `KPI #4 • ${r.label} — Komposisi Pembeli (${periodLabel})`, bannerColor: '#ee4d2d' }
+            });
+          } else if (r.plat === 'TTS') {
+            capTasks.push({
+              kpi: 'kpi4',
+              label: `${r.label} — CRM Pembeli`,
+              storeCode: r.storeCode,
+              url: `https://seller-id.tokopedia.com/crm?platform_type=1&prev_page_name=home_page_menu&shop_region=ID`,
+              opts: { mode: 'tt_crm', width: 1280, height: 840, bannerLabel: `KPI #4 • ${r.label} — Segmen Pembeli`, bannerColor: '#0f172a' }
+            });
+          } else if (r.plat === 'TP') {
+            capTasks.push({
+              kpi: 'kpi4',
+              label: `${r.label} — CRM Pembeli`,
+              storeCode: r.storeCode,
+              url: `https://seller-id.tokopedia.com/crm?module_name=segments&platform_type=2&prev_page_name=home_page_menu&shop_region=ID`,
+              opts: { mode: 'tt_crm', width: 1280, height: 840, bannerLabel: `KPI #4 • ${r.label} — Segmen Pembeli`, bannerColor: '#16a34a' }
+            });
+          }
+        });
+        // KPI #5: All logged-in branch stores (Shopee Rating + TTS Rating + Tokopedia Rating, cropped to header + 2 review rows)
+        k5Rows.filter((r) => r.ok).forEach((r) => {
+          if (r.plat === 'SHOPEE') {
+            capTasks.push({
+              kpi: 'kpi5',
+              label: `${r.label} — Penilaian Toko`,
+              storeCode: r.storeCode,
+              url: `${SHOPEE_ORIGIN}/portal/settings/shop/rating?pageNumber=1&fromPageNumber=1&cursor=0&pageSize=20&replied=ALL&ratingStar=ALL&ratingStar=5&ratingStar=4&ratingStar=3&ratingStar=2&ratingStar=1&ctimeStart=${range.startMs}&ctimeEnd=${range.endMs}`,
+              opts: { mode: 'sp_rating', width: 1280, height: 820, bannerLabel: `KPI #5 • ${r.label} — Daftar Penilaian (${periodLabel})`, bannerColor: '#ee4d2d' }
+            });
+          } else if (r.plat === 'TTS') {
+            capTasks.push({
+              kpi: 'kpi5',
+              label: `${r.label} — Ulasan Produk`,
+              storeCode: r.storeCode,
+              url: `https://seller-id.tokopedia.com/product/rating?shop_region=ID`,
+              opts: { mode: 'tt_rating', width: 1280, height: 820, bannerLabel: `KPI #5 • ${r.label} — Penilaian Produk`, bannerColor: '#0f172a' }
+            });
+          } else if (r.plat === 'TP') {
+            capTasks.push({
+              kpi: 'kpi5',
+              label: `${r.label} — Ulasan Produk`,
+              storeCode: r.storeCode,
+              url: `https://seller-id.tokopedia.com/product/rating?shop_region=ID&shop_tab=tokopedia`,
+              opts: { mode: 'tt_rating', width: 1280, height: 820, bannerLabel: `KPI #5 • ${r.label} — Penilaian Produk`, bannerColor: '#16a34a' }
+            });
+          }
+        });
+        // KPI #7: Shopee Live screenshot ONLY from the store that has orders (or best live store)
+        if (k7Ok && liveTargetStore) {
+          capTasks.push({
+            kpi: 'kpi7',
+            label: `Shopee ${liveTargetStore} — Shopee Live`,
+            storeCode: liveTargetStore,
+            url: `${SHOPEE_ORIGIN}/datacenter/marketing/livestreaming`,
+            opts: { mode: 'sp_live', width: 1280, height: 840, bannerLabel: `KPI #7 • Shopee ${liveTargetStore} — Shopee Live (${periodLabel})`, bannerColor: '#ee4d2d' }
+          });
+        }
+
+        if (capTasks.length) {
+          setKpiStatus(`Menangkap ${capTasks.length} screenshot bukti Seller Center otomatis (0/${capTasks.length})...`, 56, `5/6 Screenshot 0/${capTasks.length}`);
+          const capOut = await runCaptureQueue(capTasks, (doneCnt, totalCnt, task) => {
+            const p = 56 + Math.round((doneCnt / totalCnt) * 42);
+            setKpiStatus(`Auto-capture bukti (${doneCnt}/${totalCnt}): ${task.label}...`, p, `5/6 Screenshot ${doneCnt}/${totalCnt}`);
+          });
+          capOut.forEach((res) => {
+            if (!res || !res.png) return;
+            if (res.kpi === 'kpi1') kpiState.data.kpi1.screenshots.push({ label: res.label, png: res.png });
+            else if (res.kpi === 'kpi4') kpiState.data.kpi4.screenshots.push({ label: res.label, png: res.png });
+            else if (res.kpi === 'kpi5') kpiState.data.kpi5.screenshots.push({ label: res.label, png: res.png });
+            else if (res.kpi === 'kpi7') {
+              kpiState.data.kpi7.proofPng = res.png;
+              kpiState.data.kpi7.screenshots.push({ label: res.label, png: res.png });
+            }
+          });
+        }
 
         kpiState.collectedAt = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
-        setKpiStatus(`✓ Collect KPI ${branch.name} (${periodLabel}) selesai pukul ${kpiState.collectedAt}! Isi KPI #6 (manual) lalu klik "⬇ Download Excel (.xlsx)".`, 100, 'Selesai ✓');
-        showToast(`✓ Collect KPI ${branch.name} selesai! Siap download Excel.`);
+        setKpiStatus(`✓ Collect KPI ${branch.name} (${periodLabel}) + auto-capture bukti selesai pukul ${kpiState.collectedAt}! Isi KPI #6 (manual) lalu klik "⬇ Download Excel (.xlsx)".`, 100, 'Selesai ✓');
+        showToast(`✓ Collect KPI ${branch.name} & screenshot bukti selesai! Siap download Excel.`);
         renderAll();
       } catch (err) {
         setKpiStatus(`Error Collect KPI: ${err?.message || err}`, 100, 'Error');
@@ -75965,7 +76313,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     }
 
     // =========================================================================
-    // 5) EXCEL (.XLSX) GENERATOR WITH EXACT TEMPLATE STYLING, FORMULAS & 5 PNGs
+    // 5) EXCEL (.XLSX) GENERATOR — v5.1.9 ZERO-SQUISH oneCellAnchor + HORIZONTAL
+    //    PROOF STRIPS + DYNAMIC ROW SPACING + LIVE EXCEL FORMULAS
     // =========================================================================
     function crc32BytesLocal(buf) {
       let crc = 0xFFFFFFFF;
@@ -76025,6 +76374,17 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       return arr;
     }
 
+    // Read real PNG width & height directly from IHDR header (bytes 16..23)
+    function getPngDimensions(bytes) {
+      if (!bytes || bytes.length < 24) return { w: 800, h: 360 };
+      const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
+      if (!isPng) return { w: 800, h: 360 };
+      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const w = dv.getUint32(16, false);
+      const h = dv.getUint32(20, false);
+      return (w > 0 && h > 0) ? { w, h } : { w: 800, h: 360 };
+    }
+
     function xmlEsc(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -76046,19 +76406,40 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function buildKpiXlsxBytes() {
       const branch = getBranch();
       const d = kpiState.data;
+      const EMU_PER_PX = 9525; // 914400 / 96 DPI
+      const DEFAULT_ROW_PX = 20; // 15 pt default row height = 20 px
 
       // Excel serial date for 1st of selected month
       const excelEpoch = Date.UTC(1899, 11, 30);
       const dateSerial = Math.round((Date.UTC(kpiState.year, kpiState.month - 1, 1) - excelEpoch) / 86400000);
 
-      // Prepare proof PNGs
-      const proofDefs = [
-        { key: 'kpi1', png: d.kpi1.proofPng, from: [1, 17], to: [13, 38], name: 'Bukti_KPI1_Performa' },
-        { key: 'kpi2', png: d.kpi2.proofPng, from: [1, 45], to: [13, 47], name: 'Bukti_KPI2_Omset' },
-        { key: 'kpi3', png: d.kpi3.proofPng, from: [1, 52], to: [7, 63],  name: 'Bukti_KPI3_5Ways' },
-        { key: 'kpi5', png: d.kpi5.proofPng, from: [3, 74], to: [16, 78], name: 'Bukti_KPI5_Rating' },
-        { key: 'kpi7', png: d.kpi7.proofPng, from: [2, 89], to: [15, 111], name: 'Bukti_KPI7_Live' }
+      // Column widths matching KPI template
+      const colWidths = [
+        [1, 6], [2, 5.5], [3, 53], [4, 15], [5, 12], [6, 7], [7, 7], [8, 14],
+        [9, 10], [10, 8], [11, 8], [12, 8], [13, 8], [14, 9], [15, 11], [16, 10], [17, 14], [18, 15]
       ];
+      const colWidthMap = new Map(colWidths);
+      const getColPx = (col0) => {
+        const w = colWidthMap.get(col0 + 1) || 8.43;
+        return Math.round(w * 7 + 5);
+      };
+      const getColStartX = (col0) => {
+        let x = 0;
+        for (let c = 0; c < col0; c++) x += getColPx(c);
+        return x;
+      };
+      const pxToColAnchor = (xPx) => {
+        let rem = Math.max(0, Math.round(xPx));
+        let col = 0;
+        while (col < 200) {
+          const cw = getColPx(col);
+          if (rem < cw) return { col, colOff: Math.round(rem * EMU_PER_PX) };
+          rem -= cw;
+          col++;
+        }
+        return { col, colOff: 0 };
+      };
+
       const mediaEntries = [];
       const drawRels = [];
       const drawAnchors = [];
@@ -76073,38 +76454,55 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       </xdr:twoCellAnchor>`);
 
       let imgIdx = 0;
-      proofDefs.forEach((pd) => {
-        const bytes = dataUrlToUint8(pd.png);
-        if (!bytes) return;
-        imgIdx++;
-        const rId = `rId${imgIdx}`;
-        const fname = `image${imgIdx}.png`;
-        mediaEntries.push({ name: `xl/media/${fname}`, content: bytes });
-        drawRels.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${fname}"/>`);
-        drawAnchors.push(`<xdr:twoCellAnchor editAs="oneCell">
-          <xdr:from><xdr:col>${pd.from[0]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${pd.from[1]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>
-          <xdr:to><xdr:col>${pd.to[0]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${pd.to[1]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
-          <xdr:pic>
-            <xdr:nvPicPr><xdr:cNvPr id="${100 + imgIdx}" name="${xmlEsc(pd.name)}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
-            <xdr:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
-            <xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>
-          </xdr:pic>
-          <xdr:clientData/>
-        </xdr:twoCellAnchor>`);
-      });
 
-      // Style index catalog (matching KPI_TEAM_IMERS_CSB_NOVEMBER_2026.xlsx palette & Calibri)
-      // s=0: Default | s=1: Peach Light banner | s=2: B2 Title Date (14b, Peach Light, mmm-yy)
-      // s=3: Header Black Bold Center Border | s=4: Header Indigo Bold Center Border | s=5: Header Indigo Bold Wrap Border
-      // s=6: BaseLine Header (Indigo Bold, Peach Med, Border) | s=7: Data Center Border (10pt) | s=8: Data Left Border (10pt)
-      // s=9: BaseLine Data (10pt Center, Peach Med, Border) | s=10: Yellow Input (11b Indigo Center, Yellow, Border)
-      // s=11: Bobot (11pt Gray Center Border) | s=12: Value (10b Black Center Border)
-      // s=13: Total Row (11b Black Center, Peach Med, Border) | s=14: BaseLine Label (11b Red Center, Peach Light)
-      // s=15: Final Score (14b Black Center, Peach Light, Border, 0.0%)
-      // s=16: Detail Header Yellow Left Border | s=17: Detail Header Yellow Center Border
-      // s=18: Detail Value Indigo Bold White Border | s=19: Detail Rp Yellow Center Border
-      // s=20: Detail Pct Indigo Bold White Border (0%) | s=21: Rumus Label (11b Black, Peach Light)
-      // s=22: Detail Sub Header Indigo Bold Center Border
+      // Place an array of images horizontally using <xdr:oneCellAnchor> — 100% aspect-ratio locked (ZERO gepeng!)
+      // Returns max height in pixels used by the strip
+      function placeImageStrip(startCol0, startRow0, targetH, gapPx, items, opts = {}) {
+        let curX = getColStartX(startCol0);
+        let maxH = 0;
+        items.forEach((item) => {
+          const bytes = dataUrlToUint8(item?.png);
+          if (!bytes) return;
+          const dim = getPngDimensions(bytes);
+          let drawH = targetH;
+          if (opts.autoNaturalScale) {
+            const natH = Math.round(dim.h / opts.autoNaturalScale);
+            drawH = Math.max(opts.minH || 240, Math.min(opts.maxH || 400, natH));
+          }
+          let drawW = Math.max(80, Math.round((dim.w / dim.h) * drawH));
+          if (opts.maxW && drawW > opts.maxW) {
+            const ratio = opts.maxW / drawW;
+            drawW = opts.maxW;
+            drawH = Math.max(120, Math.round(drawH * ratio));
+          }
+
+          imgIdx++;
+          const rId = `rId${imgIdx}`;
+          const fname = `image${imgIdx}.png`;
+          mediaEntries.push({ name: `xl/media/${fname}`, content: bytes });
+          drawRels.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${fname}"/>`);
+
+          const anc = pxToColAnchor(curX);
+          const cx = Math.round(drawW * EMU_PER_PX);
+          const cy = Math.round(drawH * EMU_PER_PX);
+
+          drawAnchors.push(`<xdr:oneCellAnchor>
+            <xdr:from><xdr:col>${anc.col}</xdr:col><xdr:colOff>${anc.colOff}</xdr:colOff><xdr:row>${startRow0}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>
+            <xdr:ext cx="${cx}" cy="${cy}"/>
+            <xdr:pic>
+              <xdr:nvPicPr><xdr:cNvPr id="${100 + imgIdx}" name="${xmlEsc(item.name || ('Bukti_' + imgIdx))}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
+              <xdr:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
+              <xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>
+            </xdr:pic>
+            <xdr:clientData/>
+          </xdr:oneCellAnchor>`);
+
+          curX += drawW + gapPx;
+          if (drawH > maxH) maxH = drawH;
+        });
+        return maxH;
+      }
+
       const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <numFmts count="3">
@@ -76173,7 +76571,6 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   <tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/>
 </styleSheet>`;
 
-      // Build cells map: rowNum -> Map(colNum -> cellXml)
       const colLet = (n) => {
         let s = '';
         while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
@@ -76197,12 +76594,131 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         rowMap.get(r).set(c, xml);
       };
 
-      // Row 2: Banner + Date B2
+      const merges = [
+        'B3:C4', 'D3:N3', 'O3:O4', 'P3:P4', 'Q3:Q4', 'R3:R4', 'D12:O12'
+      ];
+
+      // =======================================================================
+      // DYNAMIC BLOCK LAYOUT & IMAGE PLACEMENT (ZERO OVERLAP, ZERO SQUISHING!)
+      // =======================================================================
+      // Block 1 (KPI #1): Row 15-16 header; Row 18 image strip (Akumulasi + Shopee Primary + TTS Primary)
+      const rK1 = 15;
+      setCell(rK1, 2, 1, 17); setCell(rK1, 3, 'Mempertahankan performa toko online (%)', 16);
+      setCell(rK1, 4, `Sample (${branch.primaryShopee} Shopee + TTS)`, 17);
+      for (let c = 5; c <= 8; c++) setCell(rK1, c, '', 17);
+      setCell(rK1, 9, d.kpi1.actual || 0, 18);
+      setCell(rK1 + 1, 4, 'Value', 4);
+      for (let c = 5; c <= 8; c++) setCell(rK1 + 1, c, '', 4);
+      setCell(rK1 + 1, 9, d.kpi1.combinedScore ? `${fmtDec(d.kpi1.combinedScore, 2)} / 5` : '-', 17);
+      merges.push(`D${rK1}:H${rK1}`, `D${rK1 + 1}:H${rK1 + 1}`);
+
+      const k1Items = [];
+      if (d.kpi1.proofPng) k1Items.push({ png: d.kpi1.proofPng, name: 'KPI1_Akumulasi' });
+      (d.kpi1.screenshots || []).forEach((s, i) => k1Items.push({ png: s.png, name: `KPI1_Bukti_${i + 1}` }));
+      const k1H = placeImageStrip(1, rK1 + 2, 330, 20, k1Items);
+      const rK2 = rK1 + 3 + Math.max(4, Math.ceil((k1H + 26) / DEFAULT_ROW_PX));
+
+      // Block 2 (KPI #2): Target Omset Online (fit aspect ratio, readable!)
+      setCell(rK2, 2, 2, 17); setCell(rK2, 3, 'Mencapai target omset online keseluruhan (%)', 16);
+      setCell(rK2, 4, 'Target', 17); setCell(rK2, 5, '', 17);
+      setCell(rK2, 6, Math.round(d.kpi2.target || 0), 19); setCell(rK2, 7, '', 19); setCell(rK2, 8, '', 19);
+      setCell(rK2, 9, Number(d.kpi2.pct || 0), 18);
+      setCell(rK2 + 1, 4, 'Value', 4); for (let c = 5; c <= 8; c++) setCell(rK2 + 1, c, '', 4);
+      setCell(rK2 + 1, 9, branch.id, 17);
+      merges.push(`D${rK2}:E${rK2}`, `F${rK2}:H${rK2}`, `D${rK2 + 1}:H${rK2 + 1}`);
+
+      const k2H = d.kpi2.proofPng
+        ? placeImageStrip(1, rK2 + 2, 310, 20, [{ png: d.kpi2.proofPng, name: 'KPI2_Target_Omset' }], { autoNaturalScale: 1.35, minH: 250, maxH: 400 })
+        : 0;
+      const rK3 = rK2 + 3 + Math.max(4, Math.ceil((k2H + 28) / DEFAULT_ROW_PX));
+
+      // Block 3 (KPI #3): Konversi 5 Ways (aspect ratio locked!)
+      setCell(rK3, 2, 3, 17); setCell(rK3, 3, 'Tingkat konversi 5 WAYS Leads X Deal (%)', 16);
+      setCell(rK3, 4, 'Satuan %', 17); for (let c = 5; c <= 8; c++) setCell(rK3, c, '', 17);
+      setCell(rK3, 9, Number(d.kpi3.pct || 0), 18);
+      setCell(rK3, 16, 'ACTUAL', 22); setCell(rK3, 17, 'LVL', 22);
+      setCell(rK3 + 1, 4, 'Performance Level', 4); for (let c = 5; c <= 8; c++) setCell(rK3 + 1, c, '', 4);
+      setCell(rK3 + 1, 9, branch.id, 17);
+      setCell(rK3 + 1, 16, d.kpi3.actual || 80, 22); setCell(rK3 + 1, 17, d.kpi3.level || 0, 22);
+      merges.push(`D${rK3}:H${rK3}`, `D${rK3 + 1}:H${rK3 + 1}`);
+
+      const k3H = d.kpi3.proofPng
+        ? placeImageStrip(1, rK3 + 2, 320, 20, [{ png: d.kpi3.proofPng, name: 'KPI3_5Ways' }], { autoNaturalScale: 1.45, minH: 240, maxH: 390 })
+        : 0;
+      const rK4 = rK3 + 3 + Math.max(4, Math.ceil((k3H + 28) / DEFAULT_ROW_PX));
+
+      // Block 4 (KPI #4): Pengulangan Pembelian + Screenshots bukti semua lapak di sebelah kanan kotak rumus
+      setCell(rK4, 2, 4, 17); setCell(rK4, 3, 'Pengulangan pembelian (%)', 16);
+      setCell(rK4, 4, `Sample (MP ${branch.id})`, 17); for (let c = 5; c <= 8; c++) setCell(rK4, c, '', 17);
+      setCell(rK4, 9, 'New', 16);   setCell(rK4, 10, d.kpi4.totalNew || 0, 17);
+      setCell(rK4, 11, 'Exist', 16); setCell(rK4, 12, d.kpi4.totalExist || 0, 17);
+      setCell(rK4, 13, 'Total', 16); setCell(rK4, 14, d.kpi4.totalAll || 0, 17, `J${rK4}+L${rK4}`);
+      setCell(rK4, 15, d.kpi4.totalAll > 0 ? +(d.kpi4.totalExist / d.kpi4.totalAll).toFixed(4) : 0, 20, `IF(N${rK4}>0,L${rK4}/N${rK4},0)`);
+      setCell(rK4 + 2, 3, 'Rumus', 21);
+      setCell(rK4 + 3, 3, '     %  = EXIST / TOTAL (NEW + EXIST)', 21);
+      setCell(rK4 + 4, 3, `     actual = ${d.kpi4.totalExist} / ${d.kpi4.totalAll}`, 1);
+      setCell(rK4 + 5, 3, `            = ${fmtDec(d.kpi4.pct, 2)}%`, 1);
+      merges.push(`D${rK4}:H${rK4}`);
+
+      const k4Items = (d.kpi4.screenshots || []).map((s, i) => ({ png: s.png, name: `KPI4_Bukti_${i + 1}` }));
+      const k4H = placeImageStrip(3, rK4 + 1, 305, 18, k4Items);
+      const rK5 = rK4 + 2 + Math.max(6, Math.ceil((k4H + 28) / DEFAULT_ROW_PX));
+
+      // Block 5 (KPI #5): Penilaian Produk & Ulasan — Akumulasi + Screenshots (2 baris ulasan) di sebelah kanan
+      setCell(rK5, 2, 5, 17); setCell(rK5, 3, 'Penilaian produk dan ulasan (aktifitas)', 16);
+      setCell(rK5, 4, 'Tokopedia, TikTok & Shopee', 17); for (let c = 5; c <= 8; c++) setCell(rK5, c, '', 17);
+      setCell(rK5, 9, 'Bint 5', 16);  setCell(rK5, 10, d.kpi5.totalFive || 0, 17);
+      setCell(rK5, 11, 'Bint <5', 16); setCell(rK5, 12, d.kpi5.totalBelow || 0, 17);
+      setCell(rK5, 13, 'Total', 16);   setCell(rK5, 14, d.kpi5.totalAll || 0, 17, `J${rK5}+L${rK5}`);
+      setCell(rK5, 15, d.kpi5.totalAll > 0 ? +(d.kpi5.totalFive / d.kpi5.totalAll).toFixed(4) : 0, 20, `IF(N${rK5}>0,J${rK5}/N${rK5},0)`);
+      setCell(rK5 + 2, 3, 'Rumus', 21);
+      setCell(rK5 + 3, 3, '     %  = Ulasan bintang 5 / TOTAL Semua Ulasan', 21);
+      setCell(rK5 + 4, 3, `     actual = ${d.kpi5.totalFive} / ${d.kpi5.totalAll}`, 1);
+      setCell(rK5 + 5, 3, `            = ${fmtDec(d.kpi5.pct, 2)}%`, 1);
+      merges.push(`D${rK5}:H${rK5}`);
+
+      const k5Items = [];
+      if (d.kpi5.proofPng) k5Items.push({ png: d.kpi5.proofPng, name: 'KPI5_Akumulasi' });
+      (d.kpi5.screenshots || []).forEach((s, i) => k5Items.push({ png: s.png, name: `KPI5_Review_${i + 1}` }));
+      const k5H = placeImageStrip(3, rK5 + 1, 305, 18, k5Items);
+      const rK6 = rK5 + 2 + Math.max(6, Math.ceil((k5H + 28) / DEFAULT_ROW_PX));
+
+      // Block 6 (KPI #6): Pesanan Terproses (Manual — tetap)
+      const nota6 = Number(d.kpi6.nota || 0);
+      const lapak6 = Number(d.kpi6.lapak || 0);
+      setCell(rK6, 2, 6, 17); setCell(rK6, 3, 'Tingkat PESANAN TERPROSES akumulasi Shopee dan Tokpedia', 16);
+      setCell(rK6, 4, 'Tokopedia & Shopee', 17); for (let c = 5; c <= 8; c++) setCell(rK6, c, '', 17);
+      setCell(rK6, 9, 'Nota Inv', 16); setCell(rK6, 10, nota6, 17);
+      setCell(rK6, 11, 'Lapak', 16);   setCell(rK6, 12, lapak6, 17);
+      setCell(rK6, 13, 'Cap', 16);     setCell(rK6, 14, 100, 17);
+      setCell(rK6, 15, lapak6 > 0 ? +(nota6 / lapak6).toFixed(4) : 0, 20, `IF(L${rK6}>0,J${rK6}/L${rK6},0)`);
+      setCell(rK6 + 2, 3, 'Rumus', 21);
+      setCell(rK6 + 3, 3, '     %  = Jml Pesanan (nota inv) / Jml Pesanan (Lapak)', 21);
+      setCell(rK6 + 4, 3, `     actual = ${nota6} / ${lapak6}`, 1);
+      setCell(rK6 + 5, 3, `            = ${lapak6 > 0 ? fmtDec((nota6 / lapak6) * 100, 2) : '0,00'}%`, 1);
+      merges.push(`D${rK6}:H${rK6}`);
+
+      // Block 7 (KPI #7): Shopee Live — SCREENSHOT SAJA!
+      const rK7 = rK6 + 8;
+      setCell(rK7, 2, 7, 17); setCell(rK7, 3, 'Kenaikan pengunjung saat live(%)', 16);
+      setCell(rK7, 4, d.kpi7.totalOrders > 0 ? `Ada ${d.kpi7.totalOrders} pesanan dari sesi Shopee Live (${d.kpi7.screenshotStore || branch.primaryShopee})` : 'Tidak ada pesanan dari sesi live bulan ini', 16);
+      for (let c = 5; c <= 14; c++) setCell(rK7, c, '', 16);
+      setCell(rK7, 15, d.kpi7.totalOrders || 0, 4);
+      setCell(rK7, 16, d.kpi7.actual || 0, 22, `IF(O${rK7}>0,100,0)`);
+      merges.push(`D${rK7}:N${rK7}`);
+
+      const k7Items = (d.kpi7.screenshots && d.kpi7.screenshots.length)
+        ? d.kpi7.screenshots.map((s, i) => ({ png: s.png, name: `KPI7_Live_${i + 1}` }))
+        : (d.kpi7.proofPng ? [{ png: d.kpi7.proofPng, name: 'KPI7_Live_1' }] : []);
+      placeImageStrip(1, rK7 + 1, 380, 18, k7Items);
+
+      // =======================================================================
+      // TOP SCORECARD (ROWS 2..13) LINKED DYNAMICALLY TO rK1..rK7
+      // =======================================================================
       for (let c = 1; c <= 18; c++) setCell(2, c, '', 1);
       setCell(2, 2, dateSerial, 2);
       setCell(2, 3, `KPI TEAM IMERS — ${branch.name}`, 21);
 
-      // Row 3-4: Header Scorecard
       setCell(3, 2, 'INDICATORS', 3); setCell(3, 3, '', 3); setCell(4, 2, '', 3); setCell(4, 3, '', 3);
       setCell(3, 4, 'Performance Level', 3);
       for (let c = 5; c <= 14; c++) setCell(3, c, '', 3);
@@ -76212,15 +76728,14 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       setCell(3, 17, 'BOBOT', 4);  setCell(4, 17, '', 4);
       setCell(3, 18, 'Value\n(LEVEL X BOBOT)', 5); setCell(4, 18, '', 5);
 
-      // Rows 5..11: 7 KPI Indicators
       const actualFormulas = {
-        1: kpiState.actualOverrides[1] !== undefined ? null : 'I15',
-        2: kpiState.actualOverrides[2] !== undefined ? null : 'ROUND(I44,0)',
-        3: kpiState.actualOverrides[3] !== undefined ? null : '80+MIN(10,MAX(0,INT(I50)))*2',
-        4: kpiState.actualOverrides[4] !== undefined ? null : 'ROUND(O65*100,0)',
-        5: kpiState.actualOverrides[5] !== undefined ? null : 'ROUND(O73*100,0)',
-        6: kpiState.actualOverrides[6] !== undefined ? null : 'MIN(100,ROUND(O80*100,0))',
-        7: kpiState.actualOverrides[7] !== undefined ? null : 'IF(O87>0,100,0)'
+        1: kpiState.actualOverrides[1] !== undefined ? null : `I${rK1}`,
+        2: kpiState.actualOverrides[2] !== undefined ? null : `ROUND(I${rK2},0)`,
+        3: kpiState.actualOverrides[3] !== undefined ? null : `80+MIN(10,MAX(0,INT(I${rK3})))*2`,
+        4: kpiState.actualOverrides[4] !== undefined ? null : `ROUND(O${rK4}*100,0)`,
+        5: kpiState.actualOverrides[5] !== undefined ? null : `ROUND(O${rK5}*100,0)`,
+        6: kpiState.actualOverrides[6] !== undefined ? null : `MIN(100,ROUND(O${rK6}*100,0))`,
+        7: kpiState.actualOverrides[7] !== undefined ? null : `IF(O${rK7}>0,100,0)`
       };
 
       let sumLvl = 0, sumVal = 0;
@@ -76240,7 +76755,6 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         setCell(r, 18, val, 12, `P${r}*Q${r}`);
       });
 
-      // Row 12: TOTAL
       setCell(12, 2, '', 1); setCell(12, 3, '', 1);
       setCell(12, 4, 'TOTAL', 13);
       for (let c = 5; c <= 15; c++) setCell(12, c, '', 13);
@@ -76248,84 +76762,11 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       setCell(12, 17, 100, 13, 'SUM(Q5:Q11)');
       setCell(12, 18, sumVal, 13, 'SUM(R5:R11)');
 
-      // Row 13: BASE LINE & Skor Akhir
       for (let c = 1; c <= 17; c++) setCell(13, c, '', 1);
       setCell(13, 9, 'BASE LINE', 14);
       setCell(13, 18, +(sumVal / 1000).toFixed(4), 15, 'R12/1000');
 
-      // Block 1 (Rows 15-16)
-      setCell(15, 2, 1, 17); setCell(15, 3, 'Mempertahankan performa toko online (%)', 16);
-      setCell(15, 4, `Sample (${branch.primaryShopee} Shopee + TTS)`, 17);
-      for (let c = 5; c <= 8; c++) setCell(15, c, '', 17);
-      setCell(15, 9, d.kpi1.actual || 0, 18);
-      setCell(16, 4, 'Value', 4);
-      for (let c = 5; c <= 8; c++) setCell(16, c, '', 4);
-      setCell(16, 9, d.kpi1.combinedScore ? `${fmtDec(d.kpi1.combinedScore, 2)} / 5` : '-', 17);
-
-      // Block 2 (Rows 44-45, Row 46 tall for image)
-      setCell(44, 2, 2, 17); setCell(44, 3, 'Mencapai target omset online keseluruhan (%)', 16);
-      setCell(44, 4, 'Target', 17); setCell(44, 5, '', 17);
-      setCell(44, 6, Math.round(d.kpi2.target || 0), 19); setCell(44, 7, '', 19); setCell(44, 8, '', 19);
-      setCell(44, 9, Number(d.kpi2.pct || 0), 18);
-      setCell(45, 4, 'Value', 4); for (let c = 5; c <= 8; c++) setCell(45, c, '', 4);
-      setCell(45, 9, branch.id, 17);
-
-      // Block 3 (Rows 50-51)
-      setCell(50, 2, 3, 17); setCell(50, 3, 'Tingkat konversi 5 WAYS Leads X Deal (%)', 16);
-      setCell(50, 4, 'Satuan %', 17); for (let c = 5; c <= 8; c++) setCell(50, c, '', 17);
-      setCell(50, 9, Number(d.kpi3.pct || 0), 18);
-      setCell(50, 16, 'ACTUAL', 22); setCell(50, 17, 'LVL', 22);
-      setCell(51, 4, 'Performance Level', 4); for (let c = 5; c <= 8; c++) setCell(51, c, '', 4);
-      setCell(51, 9, branch.id, 17);
-      setCell(51, 16, d.kpi3.actual || 80, 22); setCell(51, 17, d.kpi3.level || 0, 22);
-
-      // Block 4 (Rows 65-70)
-      setCell(65, 2, 4, 17); setCell(65, 3, 'Pengulangan pembelian (%)', 16);
-      setCell(65, 4, `Sample (MP ${branch.id})`, 17); for (let c = 5; c <= 8; c++) setCell(65, c, '', 17);
-      setCell(65, 9, 'New', 16);   setCell(65, 10, d.kpi4.totalNew || 0, 17);
-      setCell(65, 11, 'Exist', 16); setCell(65, 12, d.kpi4.totalExist || 0, 17);
-      setCell(65, 13, 'Total', 16); setCell(65, 14, d.kpi4.totalAll || 0, 17, 'J65+L65');
-      setCell(65, 15, d.kpi4.totalAll > 0 ? +(d.kpi4.totalExist / d.kpi4.totalAll).toFixed(4) : 0, 20, 'IF(N65>0,L65/N65,0)');
-      setCell(67, 3, 'Rumus', 21);
-      setCell(68, 3, '     %  = EXIST / TOTAL (NEW + EXIST)', 21);
-      setCell(69, 3, `     actual = ${d.kpi4.totalExist} / ${d.kpi4.totalAll}`, 1);
-      setCell(70, 3, `            = ${fmtDec(d.kpi4.pct, 2)}%`, 1);
-
-      // Block 5 (Rows 73-78)
-      setCell(73, 2, 5, 17); setCell(73, 3, 'Penilaian produk dan ulasan (aktifitas)', 16);
-      setCell(73, 4, 'Tokopedia, TikTok & Shopee', 17); for (let c = 5; c <= 8; c++) setCell(73, c, '', 17);
-      setCell(73, 9, 'Bint 5', 16);  setCell(73, 10, d.kpi5.totalFive || 0, 17);
-      setCell(73, 11, 'Bint <5', 16); setCell(73, 12, d.kpi5.totalBelow || 0, 17);
-      setCell(73, 13, 'Total', 16);   setCell(73, 14, d.kpi5.totalAll || 0, 17, 'J73+L73');
-      setCell(73, 15, d.kpi5.totalAll > 0 ? +(d.kpi5.totalFive / d.kpi5.totalAll).toFixed(4) : 0, 20, 'IF(N73>0,J73/N73,0)');
-      setCell(75, 3, 'Rumus', 21);
-      setCell(76, 3, '     %  = Ulasan bintang 5 / TOTAL Semua Ulasan', 21);
-      setCell(77, 3, `     actual = ${d.kpi5.totalFive} / ${d.kpi5.totalAll}`, 1);
-      setCell(78, 3, `            = ${fmtDec(d.kpi5.pct, 2)}%`, 1);
-
-      // Block 6 (Rows 80-85)
-      const nota6 = Number(d.kpi6.nota || 0);
-      const lapak6 = Number(d.kpi6.lapak || 0);
-      setCell(80, 2, 6, 17); setCell(80, 3, 'Tingkat PESANAN TERPROSES akumulasi Shopee dan Tokpedia', 16);
-      setCell(80, 4, 'Tokopedia & Shopee', 17); for (let c = 5; c <= 8; c++) setCell(80, c, '', 17);
-      setCell(80, 9, 'Nota Inv', 16); setCell(80, 10, nota6, 17);
-      setCell(80, 11, 'Lapak', 16);   setCell(80, 12, lapak6, 17);
-      setCell(80, 13, 'Cap', 16);     setCell(80, 14, 100, 17);
-      setCell(80, 15, lapak6 > 0 ? +(nota6 / lapak6).toFixed(4) : 0, 20, 'IF(L80>0,J80/L80,0)');
-      setCell(82, 3, 'Rumus', 21);
-      setCell(83, 3, '     %  = Jml Pesanan (nota inv) / Jml Pesanan (Lapak)', 21);
-      setCell(84, 3, `     actual = ${nota6} / ${lapak6}`, 1);
-      setCell(85, 3, `            = ${lapak6 > 0 ? fmtDec((nota6 / lapak6) * 100, 2) : '0,00'}%`, 1);
-
-      // Block 7 (Row 87)
-      setCell(87, 2, 7, 17); setCell(87, 3, 'Kenaikan pengunjung saat live(%)', 16);
-      setCell(87, 4, d.kpi7.totalOrders > 0 ? `Ada ${d.kpi7.totalOrders} pesanan dari ${d.kpi7.totalStreams} sesi Shopee Live (${fmtRp(d.kpi7.totalSales)})` : 'Tidak ada pesanan dari sesi live bulan ini', 16);
-      for (let c = 5; c <= 14; c++) setCell(87, c, '', 16);
-      setCell(87, 15, d.kpi7.totalOrders || 0, 4);
-      setCell(87, 16, d.kpi7.actual || 0, 22, 'IF(O87>0,100,0)');
-
-      // Row heights
-      const rowHeights = { 2: 20, 3: 18, 4: 18, 13: 20, 46: 290, 77: 165, 79: 110 };
+      const rowHeights = { 2: 20, 3: 18, 4: 18, 13: 20 };
       const sortedRows = Array.from(rowMap.keys()).sort((a, b) => a - b);
       const sheetDataXml = sortedRows.map((r) => {
         const cols = Array.from(rowMap.get(r).keys()).sort((a, b) => a - b);
@@ -76334,16 +76775,6 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         return `<row r="${r}"${htAttr}>${cellsXml}</row>`;
       }).join('');
 
-      const merges = [
-        'B3:C4', 'D3:N3', 'O3:O4', 'P3:P4', 'Q3:Q4', 'R3:R4', 'D12:O12',
-        'D15:H15', 'D16:H16', 'D44:E44', 'F44:H44', 'D45:H45',
-        'D50:H50', 'D51:H51', 'D65:H65', 'D73:H73', 'D80:H80', 'D87:N87'
-      ];
-
-      const colWidths = [
-        [1, 6], [2, 5.5], [3, 53], [4, 15], [5, 12], [6, 7], [7, 7], [8, 14],
-        [9, 10], [10, 8], [11, 8], [12, 8], [13, 8], [14, 9], [15, 11], [16, 10], [17, 14], [18, 15]
-      ];
       const colsXml = colWidths.map(([i, w]) => `<col min="${i}" max="${i}" width="${w}" customWidth="1"/>`).join('');
 
       const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -76628,11 +77059,17 @@ ${drawRels.join('\n')}
       if (scope) scope.textContent = `${MONTHS_SHORT[kpiState.month - 1]}-${String(kpiState.year).slice(-2)}`;
 
       const d = kpiState.data;
-      const proofs = [d.kpi1.proofPng, d.kpi2.proofPng, d.kpi3.proofPng, d.kpi5.proofPng, d.kpi7.proofPng].filter(Boolean).length;
+      const totalProofs =
+        (d.kpi1.proofPng ? 1 : 0) + (d.kpi1.screenshots?.length || 0) +
+        (d.kpi2.proofPng ? 1 : 0) +
+        (d.kpi3.proofPng ? 1 : 0) +
+        (d.kpi4.screenshots?.length || 0) +
+        (d.kpi5.proofPng ? 1 : 0) + (d.kpi5.screenshots?.length || 0) +
+        ((d.kpi7.screenshots?.length || 0) || (d.kpi7.proofPng ? 1 : 0));
       const pBadge = document.getElementById('kpiProofBadge');
       if (pBadge) {
-        pBadge.className = `kpi-pill ${proofs >= 4 ? 'ok' : (proofs > 0 ? 'warn' : 'idle')}`;
-        pBadge.textContent = `${proofs}/5 Gambar Bukti`;
+        pBadge.className = `kpi-pill ${totalProofs >= 6 ? 'ok' : (totalProofs > 0 ? 'warn' : 'idle')}`;
+        pBadge.textContent = `${totalProofs} Gambar Bukti`;
       }
       const cBadge = document.getElementById('kpiCollectBadge');
       if (cBadge) {
@@ -76654,6 +77091,22 @@ ${drawRels.join('\n')}
         : '';
     }
 
+    function renderProofGallery(wrapId, items) {
+      const el = document.getElementById(wrapId);
+      if (!el) return;
+      const valid = (items || []).filter((it) => it && it.png);
+      if (!valid.length) { el.innerHTML = ''; return; }
+      if (valid.length === 1) {
+        renderProofImg(wrapId, valid[0].png, valid[0].label || 'Bukti KPI');
+        return;
+      }
+      el.innerHTML = `<div class="kpi-proof-gallery">${valid.map((it) => `
+        <div class="kpi-proof-thumb-card">
+          <div class="kpi-proof-thumb-lbl" title="${esc(it.label || '')}">${esc(it.label || 'Bukti')}</div>
+          <img src="${it.png}" class="kpi-proof-thumb-img" alt="${esc(it.label || '')}" title="Klik untuk perbesar: ${esc(it.label || '')}" onclick="if(window.openImageZoomLightbox) openImageZoomLightbox(this.src, '${esc(it.label || 'Bukti KPI')}')">
+        </div>`).join('')}</div>`;
+    }
+
     function renderDetails() {
       const d = kpiState.data;
       const b = getBranch();
@@ -76672,7 +77125,10 @@ ${drawRels.join('\n')}
         const b1 = document.getElementById('kpi1Body');
         if (b1 && d.kpi1.err) b1.textContent = d.kpi1.err;
       }
-      renderProofImg('kpi1ProofWrap', d.kpi1.proofPng, `KPI #1 Performa Toko ${b.name}`);
+      const k1G = [];
+      if (d.kpi1.proofPng) k1G.push({ label: `Akumulasi Performa ${b.name}`, png: d.kpi1.proofPng });
+      (d.kpi1.screenshots || []).forEach((s) => k1G.push(s));
+      renderProofGallery('kpi1ProofWrap', k1G);
 
       // KPI #2
       if (d.kpi2.ok) {
@@ -76716,6 +77172,7 @@ ${drawRels.join('\n')}
       } else {
         setPill('kpi4Status', d.kpi4.err ? 'err' : 'idle', d.kpi4.err ? 'Gagal' : 'Menunggu');
       }
+      renderProofGallery('kpi4ProofWrap', d.kpi4.screenshots || []);
 
       // KPI #5
       if (d.kpi5.ok) {
@@ -76731,7 +77188,10 @@ ${drawRels.join('\n')}
       } else {
         setPill('kpi5Status', d.kpi5.err ? 'err' : 'idle', d.kpi5.err ? 'Gagal' : 'Menunggu');
       }
-      renderProofImg('kpi5ProofWrap', d.kpi5.proofPng, `KPI #5 Penilaian Bintang 5 ${b.name}`);
+      const k5G = [];
+      if (d.kpi5.proofPng) k5G.push({ label: `Akumulasi Bintang 5 ${b.name}`, png: d.kpi5.proofPng });
+      (d.kpi5.screenshots || []).forEach((s) => k5G.push(s));
+      renderProofGallery('kpi5ProofWrap', k5G);
 
       // KPI #7
       if (d.kpi7.ok) {
@@ -76741,7 +77201,8 @@ ${drawRels.join('\n')}
       } else {
         setPill('kpi7Status', d.kpi7.err ? 'err' : 'idle', d.kpi7.err ? 'Gagal' : 'Menunggu');
       }
-      renderProofImg('kpi7ProofWrap', d.kpi7.proofPng, `KPI #7 Shopee Live ${b.name}`);
+      const k7G = (d.kpi7.screenshots && d.kpi7.screenshots.length) ? d.kpi7.screenshots : (d.kpi7.proofPng ? [{ label: `Shopee Live ${d.kpi7.screenshotStore || b.primaryShopee}`, png: d.kpi7.proofPng }] : []);
+      renderProofGallery('kpi7ProofWrap', k7G);
     }
 
     function renderAll() {
@@ -78081,7 +78542,7 @@ ${drawRels.join('\n')}
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.1.8) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.1.9) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -78806,7 +79267,7 @@ ${drawRels.join('\n')}
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '5.1.8';
+        : '5.1.9';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -80252,7 +80713,7 @@ ${drawRels.join('\n')}
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v5.1.8: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v5.1.9: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -80516,7 +80977,7 @@ ${drawRels.join('\n')}
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.1.8'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.1.9'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -80728,7 +81189,7 @@ ${drawRels.join('\n')}
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '5.1.8',
+        version: '5.1.9',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -80741,7 +81202,7 @@ ${drawRels.join('\n')}
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v5.1.8_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v5.1.9_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');
