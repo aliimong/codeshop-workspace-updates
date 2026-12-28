@@ -1,9 +1,9 @@
 {
-  "version": "5.1.9",
+  "version": "5.2.0",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "92bcf817832c9a89d6a40234739f586f9226f3f86c22391695c2bcb4a952813e",
-  "notes": "v5.1.9 (Upgrade Menu KPI: Zero-Squish Excel oneCellAnchor + Auto-Capture Screenshot Bukti Seller Center): • Perbaikan total dimensi gambar Excel: seluruh gambar KPI kini memakai <xdr:oneCellAnchor> dengan rasio piksel PNG asli (100% tidak gepeng) + tata letak baris dinamis anti-tumpuk; • Tambah mesin Auto-Capture Screenshot Electron (<webview>.capturePage()) otomatis di belakang layar saat Collect KPI; • KPI #1: Perbaiki teks kartu Shopee agar tidak menabrak border + tambah 2 screenshot bukti satuan (Shopee utama & TTS utama) berjajar ke kanan dengan jarak seragam; • KPI #2 & #3: Tabel Omset (BC) & Konversi 5 Ways kini proporsional fit dan seluruh angka terbaca jelas; • KPI #4: Tambah screenshot bukti Pengulangan Pembelian (Shopee Buyer Composition + CRM TikTok Shop & Tokopedia) untuk semua toko cabang berjajar rapi ke kanan; • KPI #5: Kartu akumulasi proporsional + screenshot bukti Penilaian/Ulasan semua toko cabang berjajar ke kanan dengan auto-crop ringkas (header + 2 baris ulasan); • KPI #7: Output Excel langsung menampilkan screenshot halaman Shopee Live dari toko yang ada pesanan/laku (tanpa kartu rekap buatan).",
-  "releasedAt": "28 Des 2026 11:52 WIB",
+  "sha256": "3e5a32effac6878069696638737eb480a01bc5dc8e3798b3b343ae08e1d2cfdb",
+  "notes": "v5.2.0 (5 Ways Full Collector 10+13+16 Metrik, KPI ALL Cabang 1 Dashboard Excel, & SOP Komplain Unboxing/CCTV): • Performa Toko (5 Ways Collector): Perbaikan Shopee Cancel/Return (/api/mydata/v3/dashboard/key-metrics/ & /api/mydata/dashboard/order-performance/) + tambahan 6 metrik baru Shopee (Produk Dilihat, Kunjungan Toko, Pengunjung Shopee Live, Total Pembeli Atas & Bawah, Chat Masuk → total 16 metrik), 1 metrik baru Tokopedia (Penonton Kartu Produk → total 10 metrik), dan 4 metrik baru TikTok Shop (Penonton Kartu Produk, Tayangan LIVE, Impresi Produk Video, Pesan Masuk → total 13 metrik) dengan auto-fallback token Compass; • Menu KPI Tim IMERS: Tambahan opsi \"ALL — SEMUA CABANG (8 Cabang)\" untuk Collect KPI serentak semua cabang, Dashboard Master Scorecard 8 cabang + input cepat KPI #6 di UI, dan Export 1 File Excel berisi 1 Dashboard lengkap semua cabang dengan rumus live; • Panduan Chat AI (Aico v2.2): Tambahan SOP balasan khusus customer Komplain kontekstual produk (Tahap 1: minta video unboxing; Tahap 2: jika tidak ada video unboxing, tanyakan ketersediaan CCTV sesuai syarat di resi) dengan auto-migrasi prompt.",
+  "releasedAt": "28 Des 2026 15:20 WIB",
   "installerUrl": ""
 }
