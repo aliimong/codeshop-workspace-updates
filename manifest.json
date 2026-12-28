@@ -1,9 +1,9 @@
 {
-  "version": "5.1.7",
+  "version": "5.1.8",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "ef15094c684318c31b15e6581c0cc971adaf510f25bb61e0a5f5ce026c47a5b3",
-  "notes": "v5.1.7 (Tahap 5/5 Final — Widget Picker, Preset Layout & Export CSV Tabel Eksplorasi): • Tambah tombol '⚙ Widget' di topbar Dashboard Analytics untuk memilih/menyembunyikan 19 widget (14 grafik BI, Target Attainment, Audit 5 Zona ROAS & 3 tabel) secara bebas dan tersimpan otomatis lokal; • Hadirkan 5 Preset Layout 1-klik: Semua (19), Eksekutif Ringkas, Fokus 5 Ways, Fokus Recap Ads, dan Audit & 14 Cabang; • Tambah tombol '⬇ CSV' (UTF-8 BOM siap buka di Excel) pada Matriks 14 Cabang, Ringkasan Bulanan Gabungan, Rincian Toko Recap Ads terfilter, dan tabel bulanan di dalam Drawer Drill-Down 360°; • Integrasi penuh ke Omni-Search (Ctrl+F) — seluruh 5 tahap pengembangan Dashboard Analytics 5 Ways × Recap Ads kini selesai 100%.",
-  "releasedAt": "24 Des 2026 14:40 WIB",
+  "sha256": "05bd7ee54d92639e64441c7e03afd97412118cdb61bb2dbc5ca0a126d90c1e4f",
+  "notes": "v5.1.8 (Menu Baru: KPI Bulanan Tim IMERS — Collect API Otomatis + GAS + Export Excel .xlsx Bergambar): • Tambah tab 'KPI' di Mode Marketing (Alt+9) dengan pemetaan 8 cabang (JAKARTA, SURABAYA BARAT, SURABAYA TIMUR, MEDAN, SEMARANG & CI, MAKASSAR, BALIKPAPAN, SAMARINDA); • Tombol '⚡ Collect KPI' menarik data paralel via API backend & Google Apps Script Web App:   - KPI #1: Performa Toko Utama (Shopee Account Health pembobotan 3 pilar 60/20/20 → skala /5 + TTS Experience Score /5 → akumulasi %);   - KPI #2: Target Omset Online dari Google Sheets Data Customer (tab BC <BULAN> <TAHUN> deteksi range dinamis + render gambar bukti);   - KPI #3: Tingkat Konversi 5 Ways dari Google Sheets PROJECT / FORMULA 5 WAYS (konversi FLOOR → Level 0–10 + render gambar bukti);   - KPI #4: Pengulangan Pembelian (New vs Exist gabungan Shopee + TikTok Shop + Tokopedia);   - KPI #5: Penilaian Produk Bintang 5 vs <5 (gabungan Shopee + TikTok Shop + Tokopedia bulan terpilih + gambar bukti);   - KPI #6: Input manual Nota Invoice / Pesanan Lapak dengan hitung otomatis;   - KPI #7: Shopee Live bulanan (ada pesanan > 0 → 100, jika 0 → 0 + gambar bukti sesi live); • Tombol '⬇ Download Excel (.xlsx)' menghasilkan file KPI berformat identik dengan template resmi, rumus Excel live aktif, dan 5 gambar bukti PNG tertanam langsung.",
+  "releasedAt": "28 Des 2026 10:42 WIB",
   "installerUrl": ""
 }

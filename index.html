@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v5.1.7</title>
+<title>Codeshop Multi-Lapak Workspace v5.1.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4649,8 +4649,172 @@
   .lm-tab-btn.mkt-tab.broadcast.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #99f6e4; }
   .lm-tab-btn.mkt-tab.sheets.active { background: #ecfdf5; color: #15803d; box-shadow: inset 0 0 0 1px #86efac; }
   .lm-tab-btn.mkt-tab.analytics.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #5eead4; }
+  .lm-tab-btn.mkt-tab.kpi.active { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1px #fcd34d; }
 
-  /* === v5.1.7: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
+  /* === v5.1.8: MARKETING -> MENU KPI (AUTO-COLLECT API + GAS + EXPORT EXCEL BERGAMBAR) === */
+  #lmKpiStage {
+    flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
+    padding: 8px 12px 10px; gap: 8px;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+  #lmKpiStage.active { display: flex; }
+  .kpi-topbar {
+    flex-shrink: 0; background: #ffffff; border: 1px solid var(--border);
+    border-top: 3px solid #d97706; border-radius: 10px; padding: 8px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .kpi-top-l, .kpi-top-r { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .kpi-title { font-size: 13.8px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px; }
+  .kpi-sel {
+    height: 29px; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 0 9px;
+    font-size: 11.8px; font-weight: 700; color: #0f172a; background: #ffffff; outline: none; cursor: pointer;
+  }
+  .kpi-sel:focus { border-color: #d97706; }
+  .kpi-btn-collect {
+    height: 30px; padding: 0 14px; border: none; border-radius: 8px;
+    background: linear-gradient(135deg, #d97706, #ea580c); color: #ffffff;
+    font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28); transition: filter 0.12s;
+  }
+  .kpi-btn-collect:hover:not(:disabled) { filter: brightness(1.06); }
+  .kpi-btn-collect:disabled { opacity: 0.6; cursor: wait; }
+  .kpi-btn-excel {
+    height: 30px; padding: 0 13px; border: none; border-radius: 8px;
+    background: #15803d; color: #ffffff; font-size: 11.8px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: background 0.12s;
+  }
+  .kpi-btn-excel:hover:not(:disabled) { background: #166534; }
+  .kpi-btn-excel:disabled { opacity: 0.5; cursor: not-allowed; }
+  .kpi-store-badges { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .kpi-st-tag {
+    font-size: 10px; font-weight: 800; padding: 2px 6.5px; border-radius: 99px;
+    background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; white-space: nowrap;
+  }
+  .kpi-st-tag.sp { background: #fff1ee; color: #c2410c; border-color: #fdba74; }
+  .kpi-st-tag.tt { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+  .kpi-st-tag.pri { box-shadow: inset 0 0 0 1px currentColor; }
+
+  .kpi-settings-drawer {
+    display: none; flex-shrink: 0; background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 10px; padding: 10px 13px; flex-direction: column; gap: 8px;
+    font-size: 11.4px; color: #78350f;
+  }
+  .kpi-settings-drawer.open { display: flex; }
+  .kpi-cfg-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px;
+  }
+  @media (max-width: 960px) { .kpi-cfg-grid { grid-template-columns: 1fr; } }
+  .kpi-cfg-row { display: flex; align-items: center; gap: 6px; }
+  .kpi-cfg-lbl { min-width: 128px; font-weight: 800; font-size: 11px; color: #78350f; white-space: nowrap; }
+  .kpi-cfg-inp {
+    flex: 1; height: 27px; border: 1px solid #fcd34d; border-radius: 6px;
+    padding: 0 8px; font-size: 11.2px; color: #0f172a; background: #ffffff; outline: none;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+  }
+  .kpi-cfg-inp:focus { border-color: #d97706; }
+
+  .kpi-status-bar {
+    flex-shrink: 0; background: #ffffff; border: 1px solid var(--border); border-radius: 9px;
+    padding: 7px 12px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .kpi-status-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 11.5px; font-weight: 700; color: #334155;
+  }
+  .kpi-prog-track { width: 100%; height: 6px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+  .kpi-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #d97706, #16a34a); transition: width 0.22s ease; }
+
+  .kpi-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    padding-right: 2px; overscroll-behavior: contain;
+  }
+  .kpi-hero-row {
+    display: grid; grid-template-columns: 230px 1fr; gap: 10px; align-items: stretch; flex-shrink: 0;
+  }
+  @media (max-width: 1050px) { .kpi-hero-row { grid-template-columns: 1fr; } }
+  .kpi-score-card {
+    background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff;
+    border-radius: 11px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  }
+  .kpi-score-big { font-size: 36px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; color: #fbbf24; font-variant-numeric: tabular-nums; }
+  .kpi-score-meta { font-size: 11.2px; color: #cbd5e1; line-height: 1.4; }
+  .kpi-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 11px;
+    padding: 11px 13px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); min-width: 0;
+  }
+  .kpi-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border-soft);
+  }
+  .kpi-card-title { font-size: 12.6px; font-weight: 800; color: #0f172a; }
+  .kpi-card-sub { font-size: 10.6px; color: #64748b; }
+
+  table.kpi-sc-tbl {
+    width: 100%; border-collapse: collapse; font-size: 11.2px; font-variant-numeric: tabular-nums;
+  }
+  table.kpi-sc-tbl th, table.kpi-sc-tbl td {
+    border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; white-space: nowrap;
+  }
+  table.kpi-sc-tbl th { background: #f8fafc; font-weight: 800; color: #1400a8; font-size: 10.6px; }
+  table.kpi-sc-tbl td.kpi-ind-cell { text-align: left; white-space: normal; min-width: 245px; font-weight: 700; color: #0f172a; }
+  table.kpi-sc-tbl .kpi-base-col { background: #f4b084 !important; color: #0f172a !important; font-weight: 800; }
+  table.kpi-sc-tbl .kpi-act-cell { background: #fef08a; color: #1400a8; font-weight: 800; }
+  table.kpi-sc-tbl .kpi-lvl-cell { background: #fef08a; color: #1400a8; font-weight: 800; }
+  table.kpi-sc-tbl .kpi-tot-row td { background: #f4b084; font-weight: 800; color: #0f172a; }
+  .kpi-inline-num {
+    width: 60px; height: 23px; border: 1.5px solid #d97706; border-radius: 5px;
+    text-align: center; font-weight: 800; font-size: 11.4px; color: #1400a8; background: #ffffff; outline: none;
+  }
+
+  .kpi-details-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start;
+  }
+  @media (max-width: 1120px) { .kpi-details-grid { grid-template-columns: 1fr; } }
+  .kpi-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px;
+    font-size: 10.2px; font-weight: 800; border: 1px solid transparent; white-space: nowrap;
+  }
+  .kpi-pill.ok { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  .kpi-pill.warn { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+  .kpi-pill.err { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .kpi-pill.idle { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .kpi-pill.run { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+  .kpi-proof-img {
+    width: 100%; max-height: 245px; object-fit: contain; object-position: left top;
+    border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; cursor: zoom-in; display: block;
+  }
+  .kpi-kv-strip {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #f8fafc; border: 1px solid var(--border-soft); border-radius: 8px;
+    padding: 7px 10px; font-size: 11.4px;
+  }
+  .kpi-manual-box {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 9px 11px;
+    font-size: 11.6px; color: #78350f;
+  }
+  .kpi-manual-box input[type="number"] {
+    width: 96px; height: 28px; border: 1.5px solid #d97706; border-radius: 6px;
+    padding: 0 8px; font-weight: 800; font-size: 12px; color: #0f172a; background: #ffffff; outline: none;
+  }
+  #lite-mode-root.lm-skin-puding .kpi-topbar,
+  #lite-mode-root.lm-skin-puding .kpi-card,
+  #lite-mode-root.lm-skin-puding .kpi-status-bar { background: #FFFDF7; border-color: #E8C5B3; }
+  #lite-mode-root.lm-skin-kucing .kpi-topbar,
+  #lite-mode-root.lm-skin-kucing .kpi-card,
+  #lite-mode-root.lm-skin-kucing .kpi-status-bar { background: #F6F4EE; border-color: #BEB8AD; }
+  #lite-mode-root.lm-skin-gulali .kpi-topbar,
+  #lite-mode-root.lm-skin-gulali .kpi-card,
+  #lite-mode-root.lm-skin-gulali .kpi-status-bar { background: #FFF9FC; border-color: #F3B9D4; }
+  body.cs-wp-active .kpi-topbar,
+  body.cs-wp-active .kpi-card,
+  body.cs-wp-active .kpi-status-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
+
+  /* === v5.1.8: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
   #lmAnalyticsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -4778,7 +4942,7 @@
   body.cs-wp-active .an-kpi-card,
   body.cs-wp-active .an-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.1.7: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
+  /* === v5.1.8: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
   .an-omni-wrap { position: relative; flex: 1; min-width: 210px; max-width: 390px; }
   .an-omni-input {
     width: 100%; height: 29px; border-radius: 8px; border: 1.5px solid #cbd5e1;
@@ -4907,7 +5071,7 @@
   #lite-mode-root.lm-skin-monochrome .an-dd-btn.filtered { background: #f4f4f5 !important; border-color: #18181b !important; color: #09090b !important; }
   body.cs-wp-active .an-filter-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.1.7: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
+  /* === v5.1.8: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
   .an-view-tabs {
     display: inline-flex; align-items: center; gap: 2px;
     background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px;
@@ -5010,7 +5174,7 @@
   body.cs-wp-active .an-chart-card,
   body.cs-wp-active .an-tgt-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.1.7: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
+  /* === v5.1.8: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
   .an-roadmap.cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   @media (max-width: 1220px) { .an-roadmap.cols-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .an-roadmap.cols-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -5021,7 +5185,7 @@
     padding: 2px 9px; white-space: nowrap;
   }
 
-  /* === v5.1.7: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
+  /* === v5.1.8: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
   .an-zone-grid {
     display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 9px; flex-shrink: 0;
   }
@@ -5046,7 +5210,7 @@
   #lite-mode-root.lm-skin-gulali .an-zone-card { background: #FFF9FC; border-color: #F3B9D4; }
   body.cs-wp-active .an-zone-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.1.7: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
+  /* === v5.1.8: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
   .an-br-prog-wrap {
     display: none; flex-direction: column; gap: 5px;
     padding: 8px 11px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
@@ -5099,7 +5263,7 @@
   .an-drw-kpi small { font-size: 10.2px; color: #64748b; }
   .an-drw-chart-box { width: 100%; height: 295px; position: relative; }
 
-  /* === v5.1.7: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
+  /* === v5.1.8: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
   .an-widget-hidden { display: none !important; }
   .an-csv-btn {
     height: 26px; padding: 0 8.5px; border: 1px solid #bbf7d0; border-radius: 7px;
@@ -5161,7 +5325,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
   }
 
-  /* === v5.1.7: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
+  /* === v5.1.8: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
   #lmSheetsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -8628,7 +8792,7 @@
 
 
   /* ============================================================================
-     v5.1.7: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v5.1.8: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -9407,7 +9571,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.7</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.8</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -10316,7 +10480,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.1.7</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.1.8</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -10327,7 +10491,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.1.7 → Terbaru: v5.1.7</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.1.8 → Terbaru: v5.1.8</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -10529,7 +10693,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v5.1.7</span>
+        <span class="cs-hub-ver-pill">v5.1.8</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -10715,7 +10879,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.1.7</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.1.8</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -10793,7 +10957,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.1.7</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.1.8</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -10931,7 +11095,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.1.7</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.1.8</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -11001,7 +11165,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.1.7</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.1.8</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -11411,7 +11575,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.7</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.1.8</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -11497,6 +11661,9 @@
         </button>
         <button type="button" id="lmTabAnalyticsBtn" class="lm-tab-btn mkt-tab analytics" onclick="LiteModeEngine.switchMainTab('DASHBOARD')" title="Dashboard Analytics Interaktif — 5 Ways 2026 × Recap Ads (ECharts Auto-Cache Offline • Alt+8 • Ctrl+Shift+M)">
           <span>Dashboard</span>
+        </button>
+        <button type="button" id="lmTabKpiBtn" class="lm-tab-btn mkt-tab kpi" onclick="LiteModeEngine.switchMainTab('KPI')" title="Collect KPI Bulanan Otomatis (Shopee + TTS/Tokopedia + Google Sheets GAS) &amp; Export Excel (.xlsx) Bergambar (Alt+9 • Ctrl+Shift+M)">
+          <span>KPI</span>
         </button>
       </div>
       <span id="lmMarketingPill" class="lm-mkt-pill" title="Mode Marketing aktif (Tekan Ctrl+Shift+M untuk keluar dari Mode Marketing)" onclick="LiteModeEngine.toggleMarketingMode(false)"><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> MARKETING ✕</span>
@@ -12727,7 +12894,7 @@
     </div>
   </div>
 
-  <!-- === v5.1.7: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
+  <!-- === v5.1.8: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
   <div id="lmSheetsStage" aria-label="Spreadsheet Marketing 5 Ways">
     <div class="sh-topbar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -12768,7 +12935,7 @@
     </div>
   </div>
 
-  <!-- === v5.1.7: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
+  <!-- === v5.1.8: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
   <div id="lmAnalyticsStage" aria-label="Dashboard Analytics 5 Ways & Recap Ads">
     <div class="an-topbar">
       <div class="an-brand-wrap">
@@ -12813,7 +12980,7 @@
 
     <div id="anStatusBar" class="an-status-bar">
       <span id="anStatusText">Dashboard Analytics Komplit (14 Grafik BI, 14 Cabang 5 Ways, Drawer 360°, Widget Picker, Preset Layout &amp; Export CSV) siap digunakan.</span>
-      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.1.7 • Final (5/5)</span>
+      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.1.8 • Final (5/5)</span>
     </div>
 
     <div class="an-scroll" id="anMainScroll">
@@ -13268,7 +13435,7 @@
           <div class="an-card">
             <div class="an-card-head">
               <div>
-                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.1.7)</div>
+                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.1.8)</div>
                 <div class="an-card-sub">Dibangun bertahap (Tahap 4 dibagi 3 rilis: 4A → 4B → 4C) agar stabil &amp; 100% kompatibel auto-updater</div>
               </div>
             </div>
@@ -13297,7 +13464,216 @@
     </div>
   </div>
 
-  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.1.7) -->
+  <!-- === v5.1.8: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
+  <div id="lmKpiStage" aria-label="Menu KPI Bulanan Tim IMERS">
+    <div class="kpi-topbar">
+      <div class="kpi-top-l">
+        <span class="kpi-title">🎯 KPI Tim IMERS</span>
+        <select id="kpiBranchSelect" class="kpi-sel" onchange="LiteKpiDashboard.onBranchChange(this.value)" title="Pilih Cabang target KPI"></select>
+        <select id="kpiMonthSelect" class="kpi-sel" onchange="LiteKpiDashboard.onPeriodChange()" title="Pilih Bulan KPI"></select>
+        <select id="kpiYearSelect" class="kpi-sel" onchange="LiteKpiDashboard.onPeriodChange()" title="Pilih Tahun KPI"></select>
+        <div id="kpiBranchStoresBadges" class="kpi-store-badges"></div>
+      </div>
+      <div class="kpi-top-r">
+        <button type="button" id="kpiCollectBtn" class="kpi-btn-collect" onclick="LiteKpiDashboard.collectKpi()">⚡ Collect KPI</button>
+        <button type="button" id="kpiExportBtn" class="kpi-btn-excel" onclick="LiteKpiDashboard.downloadExcel()">⬇ Download Excel (.xlsx)</button>
+        <button type="button" id="kpiSettingsBtn" class="pu-mini-btn" style="height:30px;" onclick="LiteKpiDashboard.toggleSettings()">⚙ Pengaturan GAS &amp; Sheet</button>
+      </div>
+    </div>
+
+    <div id="kpiSettingsDrawer" class="kpi-settings-drawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <b>⚙ Konfigurasi GAS Web App &amp; ID Spreadsheet Data Customer per Cabang (Tersimpan Lokal)</b>
+        <div style="display:inline-flex; gap:6px;">
+          <button type="button" class="pu-mini-btn" onclick="LiteKpiDashboard.testGasConnection()">🔌 Tes GAS</button>
+          <button type="button" class="pu-mini-btn pri" style="background:#d97706; border-color:#d97706;" onclick="LiteKpiDashboard.saveSettings()">💾 Simpan</button>
+          <button type="button" class="pu-mini-btn" onclick="LiteKpiDashboard.toggleSettings(false)">Tutup</button>
+        </div>
+      </div>
+      <div class="kpi-cfg-grid">
+        <div class="kpi-cfg-row">
+          <span class="kpi-cfg-lbl">GAS Web App URL:</span>
+          <input type="text" id="kpiGasUrlInp" class="kpi-cfg-inp" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="kpi-cfg-row">
+          <span class="kpi-cfg-lbl">GAS Token:</span>
+          <input type="text" id="kpiGasTokenInp" class="kpi-cfg-inp" placeholder="CODESHOP_KPI_2026">
+        </div>
+        <div class="kpi-cfg-row">
+          <span class="kpi-cfg-lbl">Sheet PROJECT (KPI #3):</span>
+          <input type="text" id="kpiProjectSsInp" class="kpi-cfg-inp" placeholder="ID / URL Spreadsheet PROJECT">
+        </div>
+        <div class="kpi-cfg-row">
+          <span class="kpi-cfg-lbl">Tab FORMULA 5 WAYS:</span>
+          <input type="text" id="kpiFormulaTabInp" class="kpi-cfg-inp" placeholder="FORMULA 5 WAYS">
+        </div>
+      </div>
+      <div style="font-size:10.8px; font-weight:800; color:#92400e; margin-top:2px;">Link / ID Spreadsheet "Data Customer" per Cabang (KPI #2 — Tab "BC &lt;BULAN&gt; &lt;TAHUN&gt;"):</div>
+      <div id="kpiBranchSheetInputs" class="kpi-cfg-grid"></div>
+    </div>
+
+    <div class="kpi-status-bar">
+      <div class="kpi-status-top">
+        <span id="kpiStatusText">Pilih Cabang &amp; Bulan, lalu klik "⚡ Collect KPI" untuk menarik semua data KPI otomatis via API backend &amp; Google Sheets GAS.</span>
+        <span id="kpiStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px; color:#64748b;">Siap</span>
+      </div>
+      <div class="kpi-prog-track"><div id="kpiProgFill" class="kpi-prog-fill"></div></div>
+    </div>
+
+    <div class="kpi-scroll">
+      <!-- SCORECARD RINGKAS + TABEL UTAMA (IDENTIK EXCEL B3:R13) -->
+      <div class="kpi-hero-row">
+        <div class="kpi-score-card">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.6px;">Skor Akhir KPI</div>
+            <div id="kpiFinalScoreBig" class="kpi-score-big">0.0%</div>
+          </div>
+          <div id="kpiFinalScoreMeta" class="kpi-score-meta">Cabang: JAKARTA • Periode: Des 2026<br>Total Value: 0 / 1000 • Total Level: 0</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+            <span id="kpiCollectBadge" class="kpi-pill idle">Belum Collect</span>
+            <span id="kpiProofBadge" class="kpi-pill idle">0/5 Gambar Bukti</span>
+          </div>
+        </div>
+
+        <div class="kpi-card" style="padding:9px 11px;">
+          <div class="kpi-card-head" style="padding-bottom:5px;">
+            <div>
+              <div class="kpi-card-title">Scorecard KPI Bulanan (Preview Tabel Excel B3:R13)</div>
+              <div class="kpi-card-sub">Angka Actual dapat disesuaikan manual bila diperlukan • Level &amp; Value otomatis mengikuti matriks skala</div>
+            </div>
+            <span id="kpiScopePill" class="kpi-pill warn">Des-26</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="kpi-sc-tbl">
+              <thead>
+                <tr>
+                  <th rowspan="2">No</th>
+                  <th rowspan="2" style="text-align:left;">INDICATORS</th>
+                  <th colspan="11">Performance Level</th>
+                  <th rowspan="2">ACTUAL</th>
+                  <th rowspan="2">LEVEL</th>
+                  <th rowspan="2">BOBOT</th>
+                  <th rowspan="2">VALUE</th>
+                </tr>
+                <tr>
+                  <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th>
+                  <th class="kpi-base-col" title="BASE LINE">5 ★</th>
+                  <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+                </tr>
+              </thead>
+              <tbody id="kpiScorecardTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 KARTU DETAIL & BUKTI VISUAL PER INDIKATOR -->
+      <div class="kpi-details-grid">
+        <!-- KPI #1 -->
+        <div class="kpi-card" id="kpiCard1">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">1. Mempertahankan Performa Toko Online (%)</div>
+              <div class="kpi-card-sub" id="kpi1Sub">Toko Utama: Shopee (60/20/20 → /5) + TTS Experience Score (/5)</div>
+            </div>
+            <span id="kpi1Status" class="kpi-pill idle">Menunggu</span>
+          </div>
+          <div id="kpi1Body" class="kpi-kv-strip">Klik "Collect KPI" untuk menghitung skor performa toko utama cabang ini.</div>
+          <div id="kpi1ProofWrap"></div>
+        </div>
+
+        <!-- KPI #2 -->
+        <div class="kpi-card" id="kpiCard2">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">2. Mencapai Target Omset Online Keseluruhan (%)</div>
+              <div class="kpi-card-sub" id="kpi2Sub">Google Sheets Data Customer → Tab BC &lt;BULAN&gt; &lt;TAHUN&gt; (Range Dinamis)</div>
+            </div>
+            <span id="kpi2Status" class="kpi-pill idle">Menunggu</span>
+          </div>
+          <div id="kpi2Body" class="kpi-kv-strip">Belum ditarik dari GAS Data Customer.</div>
+          <div id="kpi2ProofWrap"></div>
+        </div>
+
+        <!-- KPI #3 -->
+        <div class="kpi-card" id="kpiCard3">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">3. Tingkat Konversi 5 Ways Leads × Deal (%)</div>
+              <div class="kpi-card-sub" id="kpi3Sub">Google Sheets PROJECT → FORMULA 5 WAYS (Konversi FLOOR → Level 0–10)</div>
+            </div>
+            <span id="kpi3Status" class="kpi-pill idle">Menunggu</span>
+          </div>
+          <div id="kpi3Body" class="kpi-kv-strip">Belum ditarik dari GAS FORMULA 5 WAYS.</div>
+          <div id="kpi3ProofWrap"></div>
+        </div>
+
+        <!-- KPI #4 -->
+        <div class="kpi-card" id="kpiCard4">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">4. Ratio Pengulangan Pembelian (%) — New vs Exist</div>
+              <div class="kpi-card-sub" id="kpi4Sub">Akumulasi Shopee + TikTok Shop + Tokopedia (Exist / (New + Exist))</div>
+            </div>
+            <span id="kpi4Status" class="kpi-pill idle">Menunggu</span>
+          </div>
+          <div id="kpi4Body" class="kpi-kv-strip">Belum ditarik.</div>
+          <div id="kpi4TableWrap" style="overflow-x:auto;"></div>
+        </div>
+
+        <!-- KPI #5 -->
+        <div class="kpi-card" id="kpiCard5">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">5. Penilaian Produk &amp; Ulasan Bintang 5 (%)</div>
+              <div class="kpi-card-sub" id="kpi5Sub">Akumulasi Bintang 5 vs &lt;5 (Shopee + TTS + Tokopedia Bulan Terpilih)</div>
+            </div>
+            <span id="kpi5Status" class="kpi-pill idle">Menunggu</span>
+          </div>
+          <div id="kpi5Body" class="kpi-kv-strip">Belum ditarik.</div>
+          <div id="kpi5TableWrap" style="overflow-x:auto;"></div>
+          <div id="kpi5ProofWrap"></div>
+        </div>
+
+        <!-- KPI #6 -->
+        <div class="kpi-card" id="kpiCard6">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">6. Tingkat Pesanan Terproses Akumulasi (Input Manual)</div>
+              <div class="kpi-card-sub">Rumus: % = Jml Pesanan (Nota Inv) / Jml Pesanan (Lapak) • Maks. 100%</div>
+            </div>
+            <span id="kpi6Status" class="kpi-pill warn">Input Manual</span>
+          </div>
+          <div class="kpi-manual-box">
+            <label style="display:inline-flex; align-items:center; gap:5px; font-weight:700;">
+              Nota Invoice:
+              <input type="number" id="kpi6NotaInp" min="0" step="1" placeholder="mis. 778" oninput="LiteKpiDashboard.onKpi6Input()">
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:5px; font-weight:700;">
+              Pesanan Lapak:
+              <input type="number" id="kpi6LapakInp" min="0" step="1" placeholder="mis. 761" oninput="LiteKpiDashboard.onKpi6Input()">
+            </label>
+            <span id="kpi6CalcText" style="font-weight:800; color:#0f766e;">Hasil: -</span>
+          </div>
+        </div>
+
+        <!-- KPI #7 (Full width) -->
+        <div class="kpi-card" id="kpiCard7" style="grid-column: 1 / -1;">
+          <div class="kpi-card-head">
+            <div>
+              <div class="kpi-card-title">7. Kenaikan Pengunjung Saat Live (%) — Shopee Live</div>
+              <div class="kpi-card-sub" id="kpi7Sub">Aturan: Minimal 1 pesanan dari sesi live bulan ini → 100 (Lvl 10) • Jika 0 pesanan → 0 (Lvl 0)</div>
+            </div>
+            <span id="kpi7Status" class="kpi-pill idle">Menunggu</span>
+          </div>
+          <div id="kpi7Body" class="kpi-kv-strip">Belum ditarik dari Shopee Live Datacenter.</div>
+          <div id="kpi7ProofWrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.1.8) -->
   <div id="anDrawerBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeDrillDrawer()">
     <div class="an-drawer" role="dialog" aria-modal="true" aria-label="Drill-Down 360° Cabang & Toko">
       <div class="an-drawer-head">
@@ -13352,7 +13728,7 @@
     </div>
   </div>
 
-  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.1.7) -->
+  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.1.8) -->
   <div id="anWidgetModalBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeWidgetPicker()">
     <div class="an-wp-modal" role="dialog" aria-modal="true" aria-label="Atur Widget & Preset Layout Dashboard Analytics">
       <div class="an-wp-head">
@@ -13381,7 +13757,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.1.7) -->
+  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.1.8) -->
   <div id="perfSend5WaysModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendModal()">
     <div class="s5w-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data 5 Ways ke Google Sheets">
       <div class="s5w-head">
@@ -13427,7 +13803,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.1.7 • LINTAS TAHUN 2026/2027+) -->
+  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.1.8 • LINTAS TAHUN 2026/2027+) -->
   <div id="adsSendRecapModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendAdsModal()">
     <div class="sra-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data Iklan ke Recap Ads">
       <div class="s5w-head">
@@ -21199,7 +21575,7 @@
       if (inLite) {
         const st = window.LiteModeEngine.getState();
         const pool = st.marketingMode
-          ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD']
+          ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI']
           : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
         const visible = pool.filter((t) => window.LiteModeEngine.isTabVisible(t));
         if (visible.length) {
@@ -21216,7 +21592,7 @@
       return;
     }
 
-    if (e.altKey && !e.ctrlKey && !e.shiftKey && e.key >= '1' && e.key <= '8') {
+    if (e.altKey && !e.ctrlKey && !e.shiftKey && e.key >= '1' && e.key <= '9') {
       if (e.key === '5' && (!inLite || !window.LiteModeEngine.isMarketingMode())) {
         if (isFeatureVisible('STOCK')) { e.preventDefault(); toggleStockAccuratePopup(); }
         return;
@@ -21224,7 +21600,7 @@
       if (inLite) {
         const isMkt = window.LiteModeEngine.isMarketingMode();
         const map = isMkt
-          ? { '1': 'PRODUCT', '2': 'PERF', '3': 'HEALTH', '4': 'STATUS_VIOL', '5': 'ADS', '6': 'BROADCAST', '7': 'SPREADSHEET', '8': 'DASHBOARD' }
+          ? { '1': 'PRODUCT', '2': 'PERF', '3': 'HEALTH', '4': 'STATUS_VIOL', '5': 'ADS', '6': 'BROADCAST', '7': 'SPREADSHEET', '8': 'DASHBOARD', '9': 'KPI' }
           : { '1': 'CHAT', '2': 'ORDER', '3': 'COS_ORDER', '4': 'RETURN' };
         const target = map[e.key];
         if (target && window.LiteModeEngine.isTabVisible(target)) {
@@ -26716,7 +27092,7 @@
       return;
     }
 
-    // v5.1.7: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
+    // v5.1.8: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
     const hasUnreadableProdCard = effectiveMsgs.some((m) => /judul produk tidak terbaca/i.test(String(m.text || '')));
     const buyerTextAll = lastTextParts.join(' ');
     const needsApiProductLookup = (linkedProducts.length === 0 || hasUnreadableProdCard) && (
@@ -30047,7 +30423,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '5.1.7'
+        version: '5.1.8'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -31121,7 +31497,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.1.7', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.1.8', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -32842,7 +33218,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.1.7)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.1.8)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -33726,14 +34102,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v5.1.7', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v5.1.8', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v5.1.7', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v5.1.8', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -33884,7 +34260,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v5.1.7');
+          const titleHasVer = String(document.title || '').includes('v5.1.8');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -33918,7 +34294,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v5.1.7');
+          showToast('✅ Probe Toast Stack v5.1.8');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -33979,8 +34355,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v5.1.7 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.1.7 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v5.1.8 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.1.8 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -33993,7 +34369,7 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '5.1.7' && res.vDesk.includes('5.1.7') && res.vLite.includes('5.1.7') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '5.1.8' && res.vDesk.includes('5.1.8') && res.vLite.includes('5.1.8') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
@@ -34023,7 +34399,7 @@
           info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.1.7)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.1.8)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -41862,6 +42238,7 @@
       { id: 'BROADCAST',    group: 'mkt',   label: 'Broadcast CRM',         desc: 'Auto-Broadcast Chat multi-lapak Shopee, Tokopedia & TikTok Shop' },
       { id: 'SPREADSHEET',  group: 'mkt',   label: 'Spreadsheet',           desc: 'Google Sheets 5 Ways 2026 & Recap Ads (Read/Write 0-Webview + Kirim 1-Klik)' },
       { id: 'DASHBOARD',    group: 'mkt',   label: 'Dashboard Analytics',   desc: 'Dashboard Grafik Interaktif 5 Ways 2026 × Recap Ads (Auto-Cache ECharts Offline)' },
+      { id: 'KPI',          group: 'mkt',   label: 'KPI Bulanan',           desc: 'Auto-Collect KPI Tim IMERS (Shopee + TTS/Tokopedia + GAS) & Export Excel (.xlsx) Bergambar' },
       { id: 'TASK_MANAGER', group: 'tools', label: 'Task Manager',          desc: 'Pantau status API & sync per lapak di sidebar' },
       { id: 'STOCK',        group: 'tools', label: 'Stock Accurate',        desc: 'Tombol pop-up cek stok Accurate lokal' },
       { id: 'BUYER_ORDERS', group: 'tools', label: 'Panel Pesanan Pembeli', desc: 'Panel kanan daftar pesanan pembeli di ruang chat' }
@@ -41878,10 +42255,10 @@
     }
 
     function getFirstVisibleLiteTab(forMarketing = Boolean(state.marketingMode)) {
-      const pool = forMarketing ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD'] : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
+      const pool = forMarketing ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI'] : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
       const found = pool.find((t) => isLiteFeatureVisible(t));
       if (found) return found;
-      const anyFound = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD'].find((t) => isLiteFeatureVisible(t));
+      const anyFound = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI'].find((t) => isLiteFeatureVisible(t));
       return anyFound || (forMarketing ? 'PRODUCT' : 'CHAT');
     }
 
@@ -41983,6 +42360,7 @@
       setTabDisplay('lmTabBroadcastBtn', mkt && isLiteFeatureVisible('BROADCAST'), true);
       setTabDisplay('lmTabSheetsBtn', mkt && isLiteFeatureVisible('SPREADSHEET'), true);
       setTabDisplay('lmTabAnalyticsBtn', mkt && isLiteFeatureVisible('DASHBOARD'), true);
+      setTabDisplay('lmTabKpiBtn', mkt && isLiteFeatureVisible('KPI'), true);
 
       document.getElementById('lmMarketingPill')?.classList.toggle('show', mkt);
 
@@ -42050,7 +42428,7 @@
         if (!cb.checked) nextHidden.add(id);
         else {
           if (['CHAT', 'ORDER', 'RETURN'].includes(id)) opsVisible++;
-          if (['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD'].includes(id)) mktVisible++;
+          if (['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI'].includes(id)) mktVisible++;
         }
       });
       if (!state.marketingMode && opsVisible === 0) {
@@ -42084,7 +42462,7 @@
       try { localStorage.setItem('CODESHOP_LITE_MARKETING_MODE_V1', state.marketingMode ? '1' : '0'); } catch (_) {}
       applyMarketingModeUi();
       if (state.marketingMode) {
-        if (!['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD'].includes(state.tab) || !isLiteFeatureVisible(state.tab)) {
+        if (!['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI'].includes(state.tab) || !isLiteFeatureVisible(state.tab)) {
           switchMainTab(getRememberedLiteTab(true));
         }
         showToast('📣 Mode Marketing AKTIF — Chat, Pesanan & Retur/Batal disembunyikan.');
@@ -42136,6 +42514,10 @@
       }
       if (state.tab === 'DASHBOARD') {
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.selectStoreFromSidebar(code);
+        return;
+      }
+      if (state.tab === 'KPI') {
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.selectBranchFromStoreCode(code);
         return;
       }
       const sel = document.getElementById('lmStoreFilter');
@@ -44657,6 +45039,10 @@ ${esc(transTxt)}</div>`
         if (window.LiteAnalyticsDashboard) await window.LiteAnalyticsDashboard.syncLiveFromGas(true);
         return;
       }
+      if (state.tab === 'KPI') {
+        if (window.LiteKpiDashboard) await window.LiteKpiDashboard.collectKpi();
+        return;
+      }
       if (state.tab === 'ORDER') {
         await syncOrdersNow(manual);
       } else if (state.tab === 'RETURN') {
@@ -44669,9 +45055,9 @@ ${esc(transTxt)}</div>`
 
     function switchMainTab(tab) {
       if (state.tab === 'CHAT' && state.selectedKey) saveCurrentChatDraft(state.selectedKey);
-      const validTabs = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD'];
+      const validTabs = ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN', 'PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI'];
       state.tab = validTabs.includes(tab) ? tab : getFirstVisibleLiteTab();
-      const isMktTab = ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD'].includes(state.tab);
+      const isMktTab = ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI'].includes(state.tab);
       if (isMktTab && !state.marketingMode) {
         state.tab = getFirstVisibleLiteTab(false);
       } else if (!isMktTab && state.marketingMode) {
@@ -44683,7 +45069,7 @@ ${esc(transTxt)}</div>`
       try {
         localStorage.setItem(state.marketingMode ? 'CODESHOP_LITE_LAST_MKT_TAB_V1' : 'CODESHOP_LITE_LAST_TAB_V1', state.tab);
       } catch (_) {}
-      const isCustomStage = state.tab === 'COS_ORDER' || state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'STATUS_VIOL' || state.tab === 'ADS' || state.tab === 'BROADCAST' || state.tab === 'SPREADSHEET' || state.tab === 'DASHBOARD';
+      const isCustomStage = state.tab === 'COS_ORDER' || state.tab === 'PRODUCT' || state.tab === 'PERF' || state.tab === 'HEALTH' || state.tab === 'STATUS_VIOL' || state.tab === 'ADS' || state.tab === 'BROADCAST' || state.tab === 'SPREADSHEET' || state.tab === 'DASHBOARD' || state.tab === 'KPI';
 
       if (state.tab !== 'CHAT' && state.selectedKey) {
         // already switched tab; save draft if previous was CHAT handled before state.tab overwrite
@@ -44708,6 +45094,7 @@ ${esc(transTxt)}</div>`
       document.getElementById('lmTabBroadcastBtn')?.classList.toggle('active', state.tab === 'BROADCAST');
       document.getElementById('lmTabSheetsBtn')?.classList.toggle('active', state.tab === 'SPREADSHEET');
       document.getElementById('lmTabAnalyticsBtn')?.classList.toggle('active', state.tab === 'DASHBOARD');
+      document.getElementById('lmTabKpiBtn')?.classList.toggle('active', state.tab === 'KPI');
 
       const bodyGrid = document.getElementById('lmBodyGrid');
       const toggleListBtn = document.getElementById('lmToggleListBtn');
@@ -44727,6 +45114,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteCosMonitor) window.LiteCosMonitor.activate();
         updateHeaderMetrics();
         return;
@@ -44740,6 +45128,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteProductUpdater) window.LiteProductUpdater.activate();
         updateHeaderMetrics();
         return;
@@ -44752,6 +45141,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LitePerfDashboard) window.LitePerfDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -44764,6 +45154,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteHealthDashboard) window.LiteHealthDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -44776,6 +45167,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -44788,6 +45180,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -44800,6 +45193,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -44812,6 +45206,7 @@ ${esc(transTxt)}</div>`
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.activate();
         updateHeaderMetrics();
         return;
@@ -44824,7 +45219,21 @@ ${esc(transTxt)}</div>`
         if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
         if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
         if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
         if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.activate();
+        updateHeaderMetrics();
+        return;
+      }
+      if (state.tab === 'KPI') {
+        if (window.LiteProductUpdater) window.LiteProductUpdater.deactivate();
+        if (window.LitePerfDashboard) window.LitePerfDashboard.deactivate();
+        if (window.LiteHealthDashboard) window.LiteHealthDashboard.deactivate();
+        if (window.LiteStatusViolationDashboard) window.LiteStatusViolationDashboard.deactivate();
+        if (window.LiteAdsDashboard) window.LiteAdsDashboard.deactivate();
+        if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
+        if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
+        if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.activate();
         updateHeaderMetrics();
         return;
       }
@@ -44837,6 +45246,7 @@ ${esc(transTxt)}</div>`
       if (window.LiteBroadcastDashboard) window.LiteBroadcastDashboard.deactivate();
       if (window.LiteSheetsDashboard) window.LiteSheetsDashboard.deactivate();
       if (window.LiteAnalyticsDashboard) window.LiteAnalyticsDashboard.deactivate();
+        if (window.LiteKpiDashboard) window.LiteKpiDashboard.deactivate();
       updateStatusFilterOptions();
       updateNoticeBar();
       updateHeaderMetrics();
@@ -44972,7 +45382,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v5.1.7 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v5.1.8 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -45504,7 +45914,7 @@ ${esc(transTxt)}</div>`
 
     function getRememberedLiteTab(forMkt = Boolean(state.marketingMode)) {
       const allowed = forMkt
-        ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD']
+        ? ['PRODUCT', 'PERF', 'HEALTH', 'STATUS_VIOL', 'ADS', 'BROADCAST', 'SPREADSHEET', 'DASHBOARD', 'KPI']
         : ['CHAT', 'ORDER', 'COS_ORDER', 'RETURN'];
       try {
         const saved = localStorage.getItem(forMkt ? 'CODESHOP_LITE_LAST_MKT_TAB_V1' : 'CODESHOP_LITE_LAST_TAB_V1') || '';
@@ -48750,7 +49160,7 @@ ${esc(transTxt)}</div>`
       return detailObj;
     }
 
-    // === TTS PHOTO & VIDEO UPLOAD (v5.1.7: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
+    // === TTS PHOTO & VIDEO UPLOAD (v5.1.8: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg', imgW = 1000, imgH = 1000) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -69864,7 +70274,7 @@ ${esc(transTxt)}</div>`
   window.LiteBroadcastDashboard = LiteBroadcastDashboard;
 
   // ============================================================================
-  // v5.1.7: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
+  // v5.1.8: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
   //          Multi-Submenu + Merged Cells + Read/Write + Batch Kirim 1-Klik (Performa Toko & Iklan)
   // ============================================================================
   const LiteSheetsDashboard = (() => {
@@ -70939,7 +71349,7 @@ ${esc(transTxt)}</div>`
   window.LiteSheetsDashboard = LiteSheetsDashboard;
 
   // ============================================================================
-  // v5.1.7: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
+  // v5.1.8: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
   //         7 Grafik Estetik Overview & 5 Ways 2026 + Switcher Tipe Chart per Kartu
   //         + Export PNG 2x + Adaptif 5 Skin Codeshop Lite + Filter Multi-Select + Omni-Search
   // ============================================================================
@@ -71196,7 +71606,7 @@ ${esc(transTxt)}</div>`
 
     function saveAnalyticsCacheToDisk() {
       const payload = {
-        version: '5.1.7',
+        version: '5.1.8',
         lastSyncedAt: anState.lastSyncedAt,
         anomalies: anState.anomalies,
         data: anState.data
@@ -74478,6 +74888,1901 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.LiteAnalyticsDashboard = LiteAnalyticsDashboard;
 
   // ============================================================================
+  // v5.1.8: MARKETING -> MENU KPI BULANAN TIM IMERS
+  //         AUTO-COLLECT API (SHOPEE + TTS/TOKOPEDIA + GAS) + RENDER PROOF PNG
+  //         + EXPORT EXCEL (.XLSX) BERFORMAT IDENTIK + RUMUS AKTIF + 5 GAMBAR
+  // ============================================================================
+  const LiteKpiDashboard = (() => {
+    const SHOPEE_ORIGIN = 'https://seller.shopee.co.id';
+    const TTS_ORIGINS = ['https://seller-id.tokopedia.com', 'https://seller-id.tiktok.com'];
+    const LS_KPI_CFG = 'CODESHOP_KPI_CFG_V1';
+    const LS_KPI_LAST = 'CODESHOP_KPI_LAST_SEL_V1';
+    const LS_KPI_MANUAL = 'CODESHOP_KPI_MANUAL6_V1';
+
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwuI3Vek0C6Lfb5HZnm6eDLWoTpalHYejsD4tlVsj2Kp75QlhMlNalS-WZbeIelF-FduA/exec';
+    const DEFAULT_GAS_TOKEN = 'CODESHOP_KPI_2026';
+    const DEFAULT_PROJECT_SS = '1nJxjbtxjgoXLZfHhZN9Js2c86XFW8RW5OBKLXwf3Jp4';
+    const DEFAULT_FORMULA_TAB = 'FORMULA 5 WAYS';
+
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    const KPI_BRANCHES = [
+      { id: 'JKT', name: 'JAKARTA',        formulaHeader: 'JAKARTA',        primaryShopee: 'BOS',     primaryTts: 'TK_BOS',     shopeeStores: ['BOS', 'CSJ'], ttsStores: ['TK_BOS', 'TK_CSJ', 'TK_JBJ'], defaultCustomerId: '1nOzV1_uDdAFbu5cQ8zh-_gdDJXga4wEW0dnnRPHJXQc' },
+      { id: 'CSB', name: 'SURABAYA BARAT', formulaHeader: 'SURABAYA BARAT', primaryShopee: 'CSB',     primaryTts: 'TK_CSB',     shopeeStores: ['CSB', 'BB'],  ttsStores: ['TK_CSB', 'TK_BB'],            defaultCustomerId: '' },
+      { id: 'CST', name: 'SURABAYA TIMUR', formulaHeader: 'SURABAYA TIMUR', primaryShopee: 'CST',     primaryTts: 'TK_CST',     shopeeStores: ['CST'],        ttsStores: ['TK_CST', 'TK_TKS'],           defaultCustomerId: '' },
+      { id: 'MDN', name: 'MEDAN',          formulaHeader: 'MEDAN',          primaryShopee: 'CSMDN',   primaryTts: 'TK_CSMDN',   shopeeStores: ['CSMDN'],      ttsStores: ['TK_CSMDN'],                   defaultCustomerId: '' },
+      { id: 'SMG', name: 'SEMARANG & CI',  formulaHeader: 'SEMARANG & CI',  primaryShopee: 'CSS',     primaryTts: 'TK_CSS',     shopeeStores: ['CSS'],        ttsStores: ['TK_CSS'],                     defaultCustomerId: '' },
+      { id: 'MKS', name: 'MAKASSAR',       formulaHeader: 'MAKASSAR',       primaryShopee: 'CSM',     primaryTts: 'TK_CSM',     shopeeStores: ['CSM', 'RMP'], ttsStores: ['TK_CSM', 'TK_RMP'],           defaultCustomerId: '' },
+      { id: 'BPN', name: 'BALIKPAPAN',     formulaHeader: 'BALIKPAPAN',     primaryShopee: 'CSBPN',   primaryTts: 'TK_CSBPN',   shopeeStores: ['CSBPN'],      ttsStores: ['TK_CSBPN'],                   defaultCustomerId: '' },
+      { id: 'SMD', name: 'SAMARINDA',      formulaHeader: 'SAMARINDA',      primaryShopee: 'CSSMRND', primaryTts: 'TK_CSSMRND', shopeeStores: ['CSSMRND'],    ttsStores: ['TK_CSSMRND'],                 defaultCustomerId: '' }
+    ];
+
+    const KPI_ROWS_DEF = [
+      { no: 1, title: 'Mempertahankan performa toko online (%) SHOPEE DAN TOKPED',      scale: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100], bobot: 15 },
+      { no: 2, title: 'Mencapai target omset online keseluruhan (%)',                    scale: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100], bobot: 25 },
+      { no: 3, title: 'Tingkat konversi Leads X Deal (%) KESELURUHAN',                   scale: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100], bobot: 10 },
+      { no: 4, title: 'Ratio pelanggan new Vs Old (new : old) SHOPEE DAN TOKPED',        scale: [30, 40, 50, 60, 70, 75, 80, 85, 90, 95, 100], bobot: 10 },
+      { no: 5, title: 'Penilaian produk dan ulasan (aktifitas) BINTANG 5',               scale: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100], bobot: 25 },
+      { no: 6, title: 'Tingkat PESANAN TERPROSES akumulasi Shopee dan Tokpedia',         scale: [80, 82, 84, 86, 88, 95, 96, 97, 98, 99, 100], bobot: 10 },
+      { no: 7, title: 'Kenaikan pengunjung saat live(%)',                                scale: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100], bobot: 5 }
+    ];
+
+    function loadCfg() {
+      const defCustomerSheets = {};
+      KPI_BRANCHES.forEach((b) => { defCustomerSheets[b.id] = b.defaultCustomerId || ''; });
+      const def = {
+        gasUrl: DEFAULT_GAS_URL,
+        gasToken: DEFAULT_GAS_TOKEN,
+        projectSs: DEFAULT_PROJECT_SS,
+        formulaTab: DEFAULT_FORMULA_TAB,
+        customerSheets: defCustomerSheets
+      };
+      try {
+        const raw = JSON.parse(localStorage.getItem(LS_KPI_CFG) || 'null');
+        if (raw && typeof raw === 'object') {
+          return {
+            gasUrl: raw.gasUrl || def.gasUrl,
+            gasToken: raw.gasToken || def.gasToken,
+            projectSs: raw.projectSs || def.projectSs,
+            formulaTab: raw.formulaTab || def.formulaTab,
+            customerSheets: { ...defCustomerSheets, ...(raw.customerSheets || {}) }
+          };
+        }
+      } catch (_) {}
+      return def;
+    }
+
+    function loadLastSel() {
+      const now = new Date();
+      const def = { branchId: 'JKT', month: now.getMonth() + 1, year: now.getFullYear() };
+      try {
+        const raw = JSON.parse(localStorage.getItem(LS_KPI_LAST) || 'null');
+        if (raw && KPI_BRANCHES.some((b) => b.id === raw.branchId)) {
+          return {
+            branchId: raw.branchId,
+            month: Math.max(1, Math.min(12, Number(raw.month) || def.month)),
+            year: Number(raw.year) || def.year
+          };
+        }
+      } catch (_) {}
+      return def;
+    }
+
+    function loadManualKpi6(branchId, year, month) {
+      try {
+        const all = JSON.parse(localStorage.getItem(LS_KPI_MANUAL) || '{}') || {};
+        return all[`${branchId}_${year}_${month}`] || { nota: '', lapak: '' };
+      } catch { return { nota: '', lapak: '' }; }
+    }
+
+    function saveManualKpi6(branchId, year, month, nota, lapak) {
+      try {
+        const all = JSON.parse(localStorage.getItem(LS_KPI_MANUAL) || '{}') || {};
+        all[`${branchId}_${year}_${month}`] = { nota, lapak };
+        localStorage.setItem(LS_KPI_MANUAL, JSON.stringify(all));
+      } catch (_) {}
+    }
+
+    const selInit = loadLastSel();
+    const kpiState = {
+      active: false,
+      initialized: false,
+      collecting: false,
+      cfg: loadCfg(),
+      branchId: selInit.branchId,
+      month: selInit.month,
+      year: selInit.year,
+      collectedAt: '',
+      actualOverrides: {}, // rowNo -> number (when manually tweaked in scorecard)
+      data: {
+        kpi1: { ok: false, err: '', shopee: null, tts: null, combinedScore: null, actual: 0, proofPng: '' },
+        kpi2: { ok: false, err: '', target: 0, pencapaian: 0, pct: 0, actual: 0, sheetName: '', ssName: '', a1Range: '', proofPng: '' },
+        kpi3: { ok: false, err: '', leads: 0, deals: 0, omset: 0, avg: 0, pct: 0, level: 0, actual: 80, a1Range: '', proofPng: '' },
+        kpi4: { ok: false, err: '', rows: [], totalNew: 0, totalExist: 0, totalAll: 0, pct: 0, actual: 0 },
+        kpi5: { ok: false, err: '', rows: [], totalFive: 0, totalBelow: 0, totalAll: 0, pct: 0, actual: 0, proofPng: '' },
+        kpi6: { nota: 0, lapak: 0, rawPct: 0, actual: 0 },
+        kpi7: { ok: false, err: '', rows: [], sessionsWithOrders: [], totalStreams: 0, totalViewers: 0, totalOrders: 0, totalSales: 0, actual: 0, proofPng: '' }
+      }
+    };
+
+    function getBranch(id = kpiState.branchId) {
+      return KPI_BRANCHES.find((b) => b.id === id) || KPI_BRANCHES[0];
+    }
+
+    function fmtInt(n) { return Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+    function fmtRp(n) { return 'Rp' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+    function fmtDec(n, d = 2) { return Number(n || 0).toFixed(d).replace('.', ','); }
+
+    function calcLevel(actual, scale) {
+      const v = Number(actual);
+      if (isNaN(v) || v < scale[0]) return 0;
+      let lvl = 0;
+      for (let i = 0; i < scale.length; i++) {
+        if (v >= scale[i]) lvl = i;
+      }
+      return lvl;
+    }
+
+    function getMonthRangeUnixWib(year, month) {
+      // WIB = UTC+7 -> YYYY-MM-01 00:00:00 WIB = UTC(year, month-1, 1, 0,0,0) - 7h
+      const startMs = Date.UTC(year, month - 1, 1, 0, 0, 0) - 7 * 3600 * 1000;
+      const lastDay = new Date(year, month, 0).getDate();
+      const now = new Date();
+      const isCurMonth = (now.getFullYear() === year && (now.getMonth() + 1) === month);
+      const endDay = isCurMonth ? Math.min(lastDay, now.getDate()) : lastDay;
+      const endMs = Date.UTC(year, month - 1, endDay, 23, 59, 59) - 7 * 3600 * 1000;
+      const endStartOfDayMs = Date.UTC(year, month - 1, endDay, 0, 0, 0) - 7 * 3600 * 1000;
+      return {
+        startSec: Math.floor(startMs / 1000),
+        endSec: Math.floor(endMs / 1000),
+        endDayStartSec: Math.floor(endStartOfDayMs / 1000),
+        startMs,
+        endMs,
+        lastDay,
+        endDay
+      };
+    }
+
+    function setKpiStatus(msg, pct = null, meta = null) {
+      const txtEl = document.getElementById('kpiStatusText');
+      const fillEl = document.getElementById('kpiProgFill');
+      const metaEl = document.getElementById('kpiStatusMeta');
+      if (txtEl && msg != null) txtEl.textContent = msg;
+      if (fillEl && pct !== null) fillEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (metaEl && meta != null) metaEl.textContent = meta;
+    }
+
+    // =========================================================================
+    // 1) SHOPEE ACCOUNT HEALTH WEIGHTING ENGINE (60/20/20 -> SKOR /5 SETARA TTS)
+    // =========================================================================
+    function computeShopeeHealthScore5(metrics) {
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      // Pilar 1: Rating & Performa Produk (60%)
+      const baseRating = (metrics.rating !== null && metrics.rating > 0) ? clamp(metrics.rating, 0, 5) : 4.8;
+      let prodPen = 0;
+      if (metrics.severeViol > 0) prodPen += Math.min(1.5, metrics.severeViol * 0.35);
+      if (metrics.minorViol > 0) prodPen += Math.min(0.5, metrics.minorViol * 0.10);
+      if (metrics.poRate !== null && metrics.poRate > 20) prodPen += Math.min(0.5, ((metrics.poRate - 20) / 5) * 0.05);
+      const p1 = +clamp(baseRating - prodPen, 0, 5).toFixed(2);
+
+      // Pilar 2: Pesanan Terselesaikan / Logistik (20%)
+      const p2Parts = [];
+      if (metrics.nfr !== null) {
+        const v = metrics.nfr;
+        const s = v <= 1 ? 5 : (v <= 10 ? 5 - ((v - 1) / 9) * 1.0 : Math.max(0, 4 - ((v - 10) / 10) * 2));
+        p2Parts.push(clamp(s, 0, 5));
+      }
+      if (metrics.lsr !== null) {
+        const v = metrics.lsr;
+        const s = v <= 1 ? 5 : (v <= 10 ? 5 - ((v - 1) / 9) * 1.0 : Math.max(0, 4 - ((v - 10) / 10) * 2));
+        p2Parts.push(clamp(s, 0, 5));
+      }
+      if (metrics.prepTime !== null) {
+        const v = metrics.prepTime;
+        const s = v <= 1 ? 5 : (v <= 2 ? 5 - (v - 1) * 0.8 : Math.max(0, 4.2 - (v - 2) * 1.5));
+        p2Parts.push(clamp(s, 0, 5));
+      }
+      const p2 = +(p2Parts.length ? (p2Parts.reduce((a, b) => a + b, 0) / p2Parts.length) : 4.5).toFixed(2);
+
+      // Pilar 3: Pelayanan Pembeli (20%)
+      let sCrr = 4.8;
+      if (metrics.crr !== null) {
+        const v = metrics.crr;
+        sCrr = v >= 95 ? 5 : (v >= 70 ? 4 + ((v - 70) / 25) * 1.0 : Math.max(0, (v / 70) * 4));
+      }
+      let p3 = sCrr;
+      if (metrics.chatSat !== null) {
+        const v = metrics.chatSat;
+        const sSat = v >= 90 ? 5 : (v >= 70 ? 4 + ((v - 70) / 20) * 1.0 : Math.max(0, (v / 70) * 4));
+        p3 = sCrr * 0.7 + sSat * 0.3;
+      }
+      p3 = +clamp(p3, 0, 5).toFixed(2);
+
+      const total = +clamp(p1 * 0.6 + p2 * 0.2 + p3 * 0.2, 0, 5).toFixed(2);
+      return { total, p1, p2, p3 };
+    }
+
+    // =========================================================================
+    // 2) SAME-ORIGIN API COLLECTORS (SHOPEE + TTS/TOKOPEDIA + GAS)
+    // =========================================================================
+    async function runShopeeJs(code, jsBody, targetPath = '/robots.txt', timeoutMs = 22000) {
+      const part = getStorePartition(code);
+      const url = SHOPEE_ORIGIN + targetPath;
+      return await LiteModeEngine.runEphemeralSameOriginTask(part, url, jsBody, timeoutMs);
+    }
+
+    async function runTtsJs(code, jsBody, timeoutMs = 26000) {
+      const part = getStorePartition(code);
+      let lastRes = null;
+      for (const origin of TTS_ORIGINS) {
+        const res = await LiteModeEngine.runEphemeralSameOriginTask(part, origin + '/robots.txt', jsBody, timeoutMs);
+        lastRes = res;
+        if (res && res.ok) return res;
+        if (res && !res._loginRedirect && !res._noSeller) return res;
+      }
+      return lastRes || { ok: false, err: 'Gagal menghubungi origin Tokopedia/TikTok' };
+    }
+
+    async function fetchKpi1Health(branch) {
+      // Shopee Primary Store Account Health
+      const spTask = (async () => {
+        try {
+          const r = await runShopeeJs(branch.primaryShopee, `(async () => {
+            const cm = {};
+            (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+            const sc = cm.SPC_CDS || (self.crypto?.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+            const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
+            const hdrs = { Accept: 'application/json, text/plain, */*' };
+            if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+            const getJ = (u) => fetch(u, { credentials: 'include', headers: hdrs }).then(async (x) => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => null) })).catch(() => ({ ok: false, status: 0, j: null }));
+            const [rShop, rOver, rMetrics, rGen] = await Promise.all([
+              getJ('/api/selleraccount/shop_info/?' + qs),
+              getJ('/api/accounthealth/v1/sc/shops/overview?' + qs),
+              getJ('/api/accounthealth/v1/sc/shops/metric_list?' + qs),
+              getJ('/api/v3/general/get_shop_info?' + qs)
+            ]);
+            if (rOver.status === 401 || rOver.status === 403 || rMetrics.status === 401 || rMetrics.status === 403) {
+              return { ok: false, err: 'Perlu Login Shopee ' + ${JSON.stringify(branch.primaryShopee)} };
+            }
+            return {
+              ok: Boolean(rMetrics.j?.data?.metric_list || rOver.j?.data),
+              shopName: rShop.j?.data?.name || ${JSON.stringify(branch.primaryShopee)},
+              overview: rOver.j?.data || {},
+              metricList: rMetrics.j?.data?.metric_list || [],
+              ratingStarGen: rGen.j?.data?.rating_star ?? null
+            };
+          })()`, '/robots.txt', 20000);
+
+          if (!r || !r.ok) return { ok: false, code: branch.primaryShopee, err: r?.err || 'Gagal tarik Account Health Shopee' };
+          const mlById = {};
+          (r.metricList || []).forEach((m) => { mlById[m.metric_id] = m; });
+          const getNum = (id, defZero = false) => {
+            const m = mlById[id];
+            if (!m || m.display_value == null || String(m.display_value).trim() === '') return defZero ? 0 : null;
+            const v = parseFloat(String(m.display_value).replace(',', '.'));
+            return isNaN(v) ? (defZero ? 0 : null) : v;
+          };
+          const metrics = {
+            nfr: getNum(3, false),
+            lsr: getNum(1, false),
+            prepTime: getNum(4, false),
+            severeViol: getNum(52, true),
+            poRate: getNum(12, false),
+            minorViol: getNum(53, true),
+            crr: getNum(11, false),
+            chatSat: getNum(95, false),
+            rating: getNum(22, false) ?? (r.ratingStarGen ? Number(r.ratingStarGen) : null),
+            penaltyPoints: Number(r.overview?.penalty_point ?? 0),
+            perfRating: String(r.overview?.performance_rating || '-')
+          };
+          const scored = computeShopeeHealthScore5(metrics);
+          return { ok: true, code: branch.primaryShopee, shopName: r.shopName, metrics, score: scored.total, p1: scored.p1, p2: scored.p2, p3: scored.p3 };
+        } catch (e) {
+          return { ok: false, code: branch.primaryShopee, err: String(e?.message || e) };
+        }
+      })();
+
+      // TTS Primary Store Experience Score
+      const ttsTask = (async () => {
+        try {
+          const r = await runTtsJs(branch.primaryTts, `(async () => {
+            const cm = {};
+            (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+            const hdrs = { Accept: 'application/json, text/plain, */*', 'x-tt-oec-region': 'ID' };
+            if (cm.csrftoken || cm.csrf_token) hdrs['x-csrftoken'] = cm.csrftoken || cm.csrf_token;
+            const getJ = (u) => fetch(u, { credentials: 'include', headers: hdrs }).then(async (x) => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => null) })).catch(() => ({ ok: false, status: 0, j: null }));
+            const rC = await getJ('/api/v3/seller/common/get?need_verify_account=true&default_region=ID&version=3');
+            if (rC.status === 401 || rC.status === 403) return { ok: false, _loginRedirect: true, err: 'Perlu Login TTS' };
+            const sId = String(rC.j?.data?.seller?.seller_id || rC.j?.data?.account_id || cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '');
+            if (!sId) return { ok: false, _noSeller: true, err: 'oec_seller_id tidak ditemukan' };
+            const q = 'aid=4068&locale=id-ID&language=id&oec_seller_id=' + encodeURIComponent(sId) + '&seller_id=' + encodeURIComponent(sId);
+            const rSes = await getJ('/api/v1/seller/experience-score/score-overview?' + q + '&shop_id=&ses_version=release');
+            const d = rSes.j?.data;
+            if (!d || d.overview?.score === undefined || d.overview?.score === null) return { ok: false, err: 'Experience Score tidak tersedia' };
+            return { ok: true, shopName: rC.j?.data?.seller?.shop_name || ${JSON.stringify(getStoreBaseCode(branch.primaryTts))}, ses: d };
+          })()`, 20000);
+
+          if (!r || !r.ok) return { ok: false, code: branch.primaryTts, err: r?.err || 'Gagal tarik Experience Score TTS' };
+          const score = Number(r.ses?.overview?.score || 0);
+          let p1 = null, p2 = null, p3 = null;
+          (r.ses?.metric?.metricGroups || []).forEach((mg) => {
+            const sc = mg.score != null ? parseFloat(String(mg.score).replace(',', '.')) : null;
+            if (mg.code === '020100' || /produk/i.test(mg.name || '')) p1 = sc;
+            else if (mg.code === '020200' || /logistik|pemenuhan/i.test(mg.name || '')) p2 = sc;
+            else if (mg.code === '020300' || /layanan/i.test(mg.name || '')) p3 = sc;
+          });
+          return { ok: true, code: branch.primaryTts, shopName: r.shopName, score, p1, p2, p3 };
+        } catch (e) {
+          return { ok: false, code: branch.primaryTts, err: String(e?.message || e) };
+        }
+      })();
+
+      const [sp, tt] = await Promise.all([spTask, ttsTask]);
+      const scores = [];
+      if (sp.ok && sp.score > 0) scores.push(sp.score);
+      if (tt.ok && tt.score > 0) scores.push(tt.score);
+      const combined = scores.length ? +(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : 0;
+      const actual = scores.length ? Math.min(100, Math.round((combined / 5) * 100)) : 0;
+      const proofPng = scores.length ? renderKpi1ProofCanvas(branch, sp, tt, combined, actual) : '';
+      return {
+        ok: scores.length > 0,
+        err: !scores.length ? `Shopee: ${sp.err || '-'} | TTS: ${tt.err || '-'}` : '',
+        shopee: sp,
+        tts: tt,
+        combinedScore: combined,
+        actual,
+        proofPng
+      };
+    }
+
+    async function fetchKpi2Gas(branch) {
+      const gasUrl = String(kpiState.cfg.gasUrl || '').trim();
+      const ssId = String(kpiState.cfg.customerSheets?.[branch.id] || '').trim();
+      if (!gasUrl) return { ok: false, err: 'URL GAS Web App belum diisi di Pengaturan.' };
+      if (!ssId) return { ok: false, err: `ID/Link Spreadsheet "Data Customer" cabang ${branch.name} belum diisi di ⚙ Pengaturan GAS & Sheet.` };
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const url = `${gasUrl}${sep}action=kpi2&token=${encodeURIComponent(kpiState.cfg.gasToken)}&spreadsheetId=${encodeURIComponent(ssId)}&month=${kpiState.month}&year=${kpiState.year}`;
+        const res = await window.LiteSheetsDashboard.gasRequestJson('GET', url, null, 45000);
+        if (!res?.ok) return { ok: false, err: res?.error || 'Gagal membaca Data Customer dari GAS' };
+        const pct = Number(res.parsed?.pct || 0);
+        const actual = Math.min(100, Math.max(0, Math.round(pct)));
+        const proofPng = res.grid ? renderSheetGridCanvas(res.grid, `KPI #2 — ${res.spreadsheetName} • ${res.sheetName} (${res.grid.a1Range})`) : '';
+        return {
+          ok: true,
+          err: '',
+          target: Number(res.parsed?.target || 0),
+          pencapaian: Number(res.parsed?.pencapaian || 0),
+          pct,
+          actual,
+          sheetName: res.sheetName || '',
+          ssName: res.spreadsheetName || '',
+          a1Range: res.grid?.a1Range || '',
+          proofPng
+        };
+      } catch (e) {
+        return { ok: false, err: String(e?.message || e) };
+      }
+    }
+
+    async function fetchKpi3Gas(branch) {
+      const gasUrl = String(kpiState.cfg.gasUrl || '').trim();
+      const ssId = String(kpiState.cfg.projectSs || '').trim();
+      if (!gasUrl) return { ok: false, err: 'URL GAS Web App belum diisi di Pengaturan.' };
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const url = `${gasUrl}${sep}action=kpi3&token=${encodeURIComponent(kpiState.cfg.gasToken)}&spreadsheetId=${encodeURIComponent(ssId)}&sheetName=${encodeURIComponent(kpiState.cfg.formulaTab || DEFAULT_FORMULA_TAB)}&branchHeader=${encodeURIComponent(branch.formulaHeader)}`;
+        const res = await window.LiteSheetsDashboard.gasRequestJson('GET', url, null, 45000);
+        if (!res?.ok) return { ok: false, err: res?.error || 'Gagal membaca FORMULA 5 WAYS dari GAS' };
+        const pct = Number(res.parsed?.pct || 0);
+        const level = Math.max(0, Math.min(10, Math.floor(pct)));
+        const actual = 80 + level * 2;
+        const proofPng = res.grid ? renderSheetGridCanvas(res.grid, `KPI #3 — ${res.sheetName} • ${branch.formulaHeader} (${res.grid.a1Range})`) : '';
+        return {
+          ok: true,
+          err: '',
+          leads: Number(res.parsed?.leads || 0),
+          deals: Number(res.parsed?.deals || 0),
+          omset: Number(res.parsed?.omset || 0),
+          avg: Number(res.parsed?.avg || 0),
+          pct,
+          level,
+          actual,
+          a1Range: res.grid?.a1Range || '',
+          proofPng
+        };
+      } catch (e) {
+        return { ok: false, err: String(e?.message || e) };
+      }
+    }
+
+    async function fetchShopeeStoreBundle(code, range) {
+      // Fetches KPI #4 (buyers composition), KPI #5 (shop rating counts), KPI #7 (Shopee Live overview + list)
+      // Tier 1: fast /robots.txt; Tier 2: fallback on real page (/datacenter/sales/composition or /portal/settings/shop/rating) if SAP headers required
+      const makeScript = () => `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const sc = cm.SPC_CDS || (self.crypto?.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+        const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
+        const hdrs = { Accept: 'application/json, text/plain, */*' };
+        if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+        const getJ = (u) => fetch(u, { credentials: 'include', headers: hdrs }).then(async (x) => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => null) })).catch(() => ({ ok: false, status: 0, j: null }));
+
+        const st = ${range.startSec};
+        const enDay = ${range.endDayStartSec};
+        const enFull = ${range.endSec};
+
+        const [rComp, rRate, rLiveOv, rLiveList] = await Promise.all([
+          getJ('/api/mydata/v2/sales/composition/buyers/?' + qs + '&start_time=' + st + '&end_time=' + enDay + '&period=month&order_type=placed'),
+          getJ('/api/v3/settings/search_shop_rating_comments_new/?' + qs + '&time_start=' + st + '&time_end=' + enFull + '&rating_star=5,4,3,2,1&page_number=1&page_size=1&cursor=0&from_page_number=1&language=id'),
+          getJ('/api/mydata/v2/content/live-streaming/overview/?' + qs + '&start_time=' + st + '&end_time=' + enDay + '&period=month'),
+          getJ('/api/mydata/content/live-streaming/list/?' + qs + '&start_time=' + st + '&end_time=' + enDay + '&period=month&title=&sort_by=start_time.asc&page_size=50&page_num=1')
+        ]);
+
+        let liveItems = rLiveList.j?.data?.items || [];
+        const liveTotal = Number(rLiveList.j?.data?.total || liveItems.length);
+        if (liveTotal > liveItems.length && liveItems.length > 0) {
+          const rL2 = await getJ('/api/mydata/content/live-streaming/list/?' + qs + '&start_time=' + st + '&end_time=' + enDay + '&period=month&title=&sort_by=start_time.asc&page_size=50&page_num=2');
+          if (Array.isArray(rL2.j?.data?.items)) liveItems = liveItems.concat(rL2.j.data.items);
+        }
+
+        return {
+          ok: true,
+          comp: { ok: Boolean(rComp.ok && Array.isArray(rComp.j?.result)), status: rComp.status, result: rComp.j?.result || null },
+          rate: { ok: Boolean(rRate.ok && rRate.j?.data?.counts), status: rRate.status, counts: rRate.j?.data?.counts || null },
+          liveOv: { ok: Boolean(rLiveOv.ok && rLiveOv.j?.result), status: rLiveOv.status, result: rLiveOv.j?.result || null },
+          liveList: { ok: Boolean(rLiveList.ok && rLiveList.j?.data), status: rLiveList.status, total: liveTotal, items: liveItems }
+        };
+      })()`;
+
+      let res = await runShopeeJs(code, makeScript(), '/robots.txt', 22000);
+      const needsPageSdk = !res?.ok || (!res.comp?.ok && res.comp?.status !== 401) || (!res.rate?.ok && res.rate?.status !== 401);
+      if (needsPageSdk) {
+        // Fallback on real Shopee page so Shopee's SAP SDK signs fetch headers automatically
+        const res2 = await runShopeeJs(code, `(async () => {
+          await new Promise((r) => setTimeout(r, 1500));
+          return await (${makeScript()});
+        })()`, '/datacenter/sales/composition', 28000);
+        if (res2?.ok) {
+          if (!res?.ok) res = res2;
+          else {
+            if (!res.comp?.ok && res2.comp?.ok) res.comp = res2.comp;
+            if (!res.rate?.ok && res2.rate?.ok) res.rate = res2.rate;
+            if (!res.liveOv?.ok && res2.liveOv?.ok) res.liveOv = res2.liveOv;
+            if (!res.liveList?.ok && res2.liveList?.ok) res.liveList = res2.liveList;
+          }
+        }
+      }
+      if (!res?.rate?.ok) {
+        const res3 = await runShopeeJs(code, `(async () => {
+          await new Promise((r) => setTimeout(r, 1500));
+          const cm = {};
+          (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+          const sc = cm.SPC_CDS || (self.crypto?.randomUUID ? self.crypto.randomUUID() : '12345678-1234-4123-8123-123456789012');
+          const qs = 'SPC_CDS=' + encodeURIComponent(sc) + '&SPC_CDS_VER=2';
+          const hdrs = { Accept: 'application/json, text/plain, */*' };
+          if (cm.csrftoken) hdrs['x-csrftoken'] = cm.csrftoken;
+          const r = await fetch('/api/v3/settings/search_shop_rating_comments_new/?' + qs + '&time_start=${range.startSec}&time_end=${range.endSec}&rating_star=5,4,3,2,1&page_number=1&page_size=1&cursor=0&from_page_number=1&language=id', { credentials: 'include', headers: hdrs });
+          const j = await r.json().catch(() => null);
+          return { ok: Boolean(r.ok && j?.data?.counts), status: r.status, counts: j?.data?.counts || null };
+        })()`, '/portal/settings/shop/rating', 26000);
+        if (res3?.ok && res) res.rate = res3;
+      }
+      return { code, ...(res || { ok: false }) };
+    }
+
+    async function fetchTtsStoreBundle(code, range) {
+      // Fetches KPI #4 (CRM mget_amount TTS 1003/1004 & Tokopedia 3003/3004)
+      // + KPI #5 (TTS review/biz_backend/list 2 calls: [5] & [1,2,3,4]; Tokopedia review_toko/biz_backend/list paginated for target month)
+      const res = await runTtsJs(code, `(async () => {
+        const cm = {};
+        (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+        const csrf = cm.csrftoken || cm.csrf_token || '';
+        const baseH = { Accept: 'application/json, text/plain, */*', 'x-tt-oec-region': 'ID' };
+        if (csrf) baseH['x-csrftoken'] = csrf;
+        const postH = Object.assign({ 'Content-Type': 'application/json' }, baseH);
+        const getJ = (u) => fetch(u, { credentials: 'include', headers: baseH }).then(async (x) => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => null) })).catch(() => ({ ok: false, status: 0, j: null }));
+        const postJ = (u, b) => fetch(u, { method: 'POST', credentials: 'include', headers: postH, body: JSON.stringify(b || {}) }).then(async (x) => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => null) })).catch(() => ({ ok: false, status: 0, j: null }));
+
+        const rC = await getJ('/api/v3/seller/common/get?need_verify_account=true&default_region=ID&version=3');
+        if (rC.status === 401 || rC.status === 403) return { ok: false, _loginRedirect: true, err: 'Perlu Login TTS/Tokopedia' };
+        const sId = String(rC.j?.data?.seller?.seller_id || rC.j?.data?.account_id || cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '');
+        if (!sId) return { ok: false, _noSeller: true, err: 'oec_seller_id tidak ditemukan' };
+
+        const q = 'aid=4068&locale=id-ID&language=id&oec_seller_id=' + encodeURIComponent(sId) + '&seller_id=' + encodeURIComponent(sId);
+
+        const [rCrmTts, rCrmTp, rTts5, rTtsLow] = await Promise.all([
+          getJ('/api/v1/crm/audience/mget_amount?' + q + '&audience_ids=1003&audience_ids=1004&audience_src=1'),
+          getJ('/api/v1/crm/audience/mget_amount?' + q + '&audience_ids=3003&audience_ids=3004&audience_src=1'),
+          postJ('/api/v1/review/biz_backend/list?' + q, { star_level: [5], review_start_time: ${range.startSec}, review_end_time: ${range.endSec}, page: 1, size: 1 }),
+          postJ('/api/v1/review/biz_backend/list?' + q, { star_level: [1, 2, 3, 4], review_start_time: ${range.startSec}, review_end_time: ${range.endSec}, page: 1, size: 1 })
+        ]);
+
+        // Tokopedia reviews: paginate newest-first until review_time < startMs (max 25 pages = 1,250 reviews/month safety cap)
+        const startMs = ${range.startMs};
+        const endMs = ${range.endMs};
+        let tpFive = 0, tpBelow = 0, tpOk = false, tpPages = 0;
+        for (let pg = 1; pg <= 25; pg++) {
+          const rTp = await postJ('/api/v1/review_toko/biz_backend/list?' + q, { star_level: [1, 2, 3, 4, 5], page: pg, size: 50 });
+          if (!rTp.ok || !rTp.j?.data) break;
+          tpOk = true;
+          tpPages = pg;
+          const items = rTp.j.data.list || [];
+          if (!items.length) break;
+          let hitOlder = false;
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            const rt = Number(it.review_time || 0);
+            if (!rt) continue;
+            if (rt > endMs) continue;
+            if (rt < startMs) { hitOlder = true; break; }
+            if (Number(it.star_level) === 5) tpFive++;
+            else tpBelow++;
+          }
+          if (hitOlder || items.length < 50) break;
+        }
+
+        const amtTts = rCrmTts.j?.data?.audience_amount || {};
+        const amtTp = rCrmTp.j?.data?.audience_amount || {};
+        return {
+          ok: true,
+          shopName: rC.j?.data?.seller?.shop_name || ${JSON.stringify(getStoreBaseCode(code))},
+          crmTts: { ok: rCrmTts.ok, newB: Number(amtTts['1003'] || 0), existB: Number(amtTts['1004'] || 0) },
+          crmTp:  { ok: rCrmTp.ok,  newB: Number(amtTp['3003'] || 0),  existB: Number(amtTp['3004'] || 0) },
+          rateTts: {
+            ok: Boolean(rTts5.ok && rTtsLow.ok),
+            five: Number(rTts5.j?.data?.total || 0),
+            below: Number(rTtsLow.j?.data?.total || 0)
+          },
+          rateTp: { ok: tpOk, five: tpFive, below: tpBelow, pages: tpPages }
+        };
+      })()`, 35000);
+      return { code, ...(res || { ok: false }) };
+    }
+
+    // =========================================================================
+    // 3) CANVAS RENDERERS FOR PROOF PNG IMAGES (HIGH-DPI CLEAN SCREENSHOTS)
+    // =========================================================================
+    function renderSheetGridCanvas(grid, caption) {
+      if (!grid || !Array.isArray(grid.displayValues) || !grid.displayValues.length) return '';
+      try {
+        const rows = grid.rows || grid.displayValues.length;
+        const cols = grid.cols || (grid.displayValues[0]?.length || 1);
+        const colW = Array.from({ length: cols }, (_, c) => {
+          const w = Number(grid.colWidths?.[c] || 95);
+          return Math.max(48, Math.min(260, Math.round(w * 0.92)));
+        });
+        const rowH = Array.from({ length: rows }, (_, r) => {
+          const h = Number(grid.rowHeights?.[r] || 22);
+          return Math.max(20, Math.min(54, Math.round(h * 1.05)));
+        });
+        const pad = 12;
+        const headH = 26;
+        const totalW = colW.reduce((s, w) => s + w, 0);
+        const totalH = rowH.reduce((s, h) => s + h, 0);
+        const scale = totalW > 1100 ? 1.25 : 1.5;
+
+        const cv = document.createElement('canvas');
+        cv.width = Math.round((totalW + pad * 2) * scale);
+        cv.height = Math.round((totalH + headH + pad * 2) * scale);
+        const ctx = cv.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, totalW + pad * 2, totalH + headH + pad * 2);
+
+        // Top caption strip
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(pad, pad, totalW, headH - 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(caption || 'Google Sheets'), pad + 8, pad + (headH - 4) / 2);
+
+        // Precompute x/y positions
+        const colX = [pad];
+        for (let c = 0; c < cols; c++) colX.push(colX[c] + colW[c]);
+        const rowY = [pad + headH];
+        for (let r = 0; r < rows; r++) rowY.push(rowY[r] + rowH[r]);
+
+        // Merge lookup
+        const mergeMaster = new Map();
+        const mergeCovered = new Set();
+        (grid.merges || []).forEach(([r1, c1, r2, c2]) => {
+          mergeMaster.set(`${r1}_${c1}`, [r1, c1, r2, c2]);
+          for (let r = r1; r <= r2; r++) {
+            for (let c = c1; c <= c2; c++) {
+              if (r !== r1 || c !== c1) mergeCovered.add(`${r}_${c}`);
+            }
+          }
+        });
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const key = `${r}_${c}`;
+            if (mergeCovered.has(key)) continue;
+            const mg = mergeMaster.get(key);
+            const r2 = mg ? mg[2] : r;
+            const c2 = mg ? mg[3] : c;
+            const x = colX[c];
+            const y = rowY[r];
+            const w = colX[c2 + 1] - x;
+            const h = rowY[r2 + 1] - y;
+
+            const bg = grid.backgrounds?.[r]?.[c] || '#ffffff';
+            const fg = grid.fontColors?.[r]?.[c] || '#0f172a';
+            const fw = grid.fontWeights?.[r]?.[c] === 'bold' ? 'bold' : 'normal';
+            const fz = Math.max(9, Math.min(20, Number(grid.fontSizes?.[r]?.[c] || 10)));
+            const al = String(grid.hAligns?.[r]?.[c] || 'left').toLowerCase();
+            const txt = String(grid.displayValues?.[r]?.[c] ?? '');
+
+            ctx.fillStyle = bg;
+            ctx.fillRect(x, y, w, h);
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 0.7;
+            ctx.strokeRect(x, y, w, h);
+
+            if (txt) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(x + 2, y + 1, Math.max(1, w - 4), Math.max(1, h - 2));
+              ctx.clip();
+              ctx.fillStyle = fg;
+              ctx.font = `${fw} ${fz}px Arial, sans-serif`;
+              ctx.textBaseline = 'middle';
+              let tx = x + 5;
+              if (al === 'center' || (mg && (c2 - c) >= 2)) {
+                ctx.textAlign = 'center';
+                tx = x + w / 2;
+              } else if (al === 'right' || /^[-+]?Rp|^[0-9.,%-]+$/.test(txt.trim())) {
+                ctx.textAlign = 'right';
+                tx = x + w - 5;
+              } else {
+                ctx.textAlign = 'left';
+              }
+              ctx.fillText(txt, tx, y + h / 2);
+              ctx.restore();
+            }
+          }
+        }
+        return cv.toDataURL('image/png');
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function renderKpi1ProofCanvas(branch, sp, tt, combined, actual) {
+      const W = 980, H = 370;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, W - 2, H - 2);
+
+      // Header
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, 52);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`KPI #1 — PERFORMA TOKO ONLINE (${branch.name})`, 18, 32);
+      ctx.fillStyle = '#fbbf24';
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`Akumulasi: ${fmtDec(combined, 2)} / 5  (${actual}%)`, W - 18, 33);
+      ctx.textAlign = 'left';
+
+      // Left Card: Shopee
+      const drawCard = (x, y, w, h, accent, title, scoreStr, lines) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = accent;
+        ctx.fillRect(x, y, w, 5);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px Arial, sans-serif';
+        ctx.fillText(title, x + 14, y + 30);
+
+        ctx.fillStyle = accent;
+        ctx.font = 'bold 34px Arial, sans-serif';
+        ctx.fillText(scoreStr, x + 14, y + 76);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '13px Arial, sans-serif';
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, x + 14, y + 112 + idx * 24);
+        });
+      };
+
+      const spLines = sp?.ok ? [
+        `• Performa Produk & Rating (60%): ${fmtDec(sp.p1, 2)}/5 (Rating: ${sp.metrics.rating != null ? fmtDec(sp.metrics.rating, 2) : '-'}, Pelangg. Berat: ${sp.metrics.severeViol})`,
+        `• Pesanan Terselesaikan (20%): ${fmtDec(sp.p2, 2)}/5 (NFR: ${sp.metrics.nfr ?? '-'}%, LSR: ${sp.metrics.lsr ?? '-'}%, Prep: ${sp.metrics.prepTime ?? '-'}h)`,
+        `• Pelayanan Pembeli (20%): ${fmtDec(sp.p3, 2)}/5 (Chat Dibalas: ${sp.metrics.crr ?? '-'}%)`,
+        `• Poin Penalti: ${sp.metrics.penaltyPoints}  |  Status: ${sp.metrics.perfRating}`
+      ] : [`Gagal / Belum Login: ${sp?.err || '-'}`];
+
+      const ttLines = tt?.ok ? [
+        `• Rating Produk (60%): ${tt.p1 != null ? fmtDec(tt.p1, 1) : '-'}/5`,
+        `• Logistik & Pemenuhan Pesanan (20%): ${tt.p2 != null ? fmtDec(tt.p2, 1) : '-'}/5`,
+        `• Layanan Pembeli (20%): ${tt.p3 != null ? fmtDec(tt.p3, 1) : '-'}/5`,
+        `• Sumber: Experience Score Tokopedia & TikTok Shop`
+      ] : [`Gagal / Belum Login: ${tt?.err || '-'}`];
+
+      drawCard(18, 68, 464, 282, '#ee4d2d', `SHOPEE — ${sp?.shopName || branch.primaryShopee} (Pembobotan 60/20/20)`, sp?.ok ? `${fmtDec(sp.score, 2)} / 5` : 'N/A', spLines);
+      drawCard(498, 68, 464, 282, '#16a34a', `TOKOPEDIA & TIKTOK — ${tt?.shopName || getStoreBaseCode(branch.primaryTts)}`, tt?.ok ? `${fmtDec(tt.score, 2)} / 5` : 'N/A', ttLines);
+
+      return cv.toDataURL('image/png');
+    }
+
+    function renderKpi5ProofCanvas(branch, rows, totalFive, totalBelow, totalAll, pct) {
+      const rowH = 28;
+      const W = 960;
+      const H = Math.max(220, 118 + rows.length * rowH + 42);
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, 48);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px Arial, sans-serif';
+      ctx.fillText(`KPI #5 — REKAP PENILAIAN BINTANG 5 (${branch.name} • ${MONTHS_ID[kpiState.month - 1]} ${kpiState.year})`, 16, 30);
+      ctx.fillStyle = '#4ade80';
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 18px Arial, sans-serif';
+      ctx.fillText(`${fmtInt(totalFive)} / ${fmtInt(totalAll)}  (${fmtDec(pct, 2)}%)`, W - 16, 30);
+      ctx.textAlign = 'left';
+
+      const cols = [
+        { lbl: 'Lapak / Platform', x: 16, w: 320, align: 'left' },
+        { lbl: 'Bintang 5', x: 336, w: 140, align: 'right' },
+        { lbl: 'Bintang <5', x: 476, w: 140, align: 'right' },
+        { lbl: 'Total Ulasan', x: 616, w: 150, align: 'right' },
+        { lbl: '% Bintang 5', x: 766, w: 174, align: 'right' }
+      ];
+      let y = 60;
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(14, y, W - 28, 30);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 12.5px Arial, sans-serif';
+      cols.forEach((c) => {
+        ctx.textAlign = c.align;
+        ctx.fillText(c.lbl, c.align === 'right' ? c.x + c.w - 8 : c.x + 6, y + 19);
+      });
+      y += 30;
+
+      ctx.font = '12.5px Arial, sans-serif';
+      rows.forEach((r, i) => {
+        ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f8fafc';
+        ctx.fillRect(14, y, W - 28, rowH);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(14, y, W - 28, rowH);
+        ctx.fillStyle = '#0f172a';
+        const rowPct = r.total > 0 ? `${fmtDec((r.five / r.total) * 100, 1)}%` : '-';
+        const vals = [r.label, fmtInt(r.five), fmtInt(r.below), fmtInt(r.total), r.ok ? rowPct : (r.err || 'N/A')];
+        cols.forEach((c, ci) => {
+          ctx.textAlign = c.align;
+          ctx.fillStyle = ci === 2 && r.below > 0 ? '#dc2626' : '#0f172a';
+          ctx.fillText(vals[ci], c.align === 'right' ? c.x + c.w - 8 : c.x + 6, y + 18);
+        });
+        y += rowH;
+      });
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(14, y, W - 28, 32);
+      ctx.strokeStyle = '#d97706';
+      ctx.strokeRect(14, y, W - 28, 32);
+      ctx.font = 'bold 13px Arial, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      const tots = ['TOTAL GABUNGAN', fmtInt(totalFive), fmtInt(totalBelow), fmtInt(totalAll), `${fmtDec(pct, 2)}%`];
+      cols.forEach((c, ci) => {
+        ctx.textAlign = c.align;
+        ctx.fillText(tots[ci], c.align === 'right' ? c.x + c.w - 8 : c.x + 6, y + 20);
+      });
+      return cv.toDataURL('image/png');
+    }
+
+    function renderKpi7ProofCanvas(branch, totalStreams, totalViewers, totalOrders, totalSales, sessionsWithOrders) {
+      const showSess = (sessionsWithOrders || []).slice(0, 8);
+      const rowH = 30;
+      const W = 980;
+      const H = Math.max(240, 165 + Math.max(1, showSess.length) * rowH + 22);
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#ee4d2d';
+      ctx.fillRect(0, 0, W, 48);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px Arial, sans-serif';
+      ctx.fillText(`KPI #7 — SHOPEE LIVE (${branch.name} • ${MONTHS_ID[kpiState.month - 1]} ${kpiState.year})`, 16, 30);
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.fillText(totalOrders > 0 ? 'STATUS: ADA PESANAN (ACTUAL 100)' : 'STATUS: 0 PESANAN (ACTUAL 0)', W - 16, 30);
+      ctx.textAlign = 'left';
+
+      // 4 KPI Summary boxes
+      const kpis = [
+        ['Jumlah Streaming', fmtInt(totalStreams)],
+        ['Total Pengunjung', fmtInt(totalViewers)],
+        ['Total Pesanan Live', fmtInt(totalOrders)],
+        ['Total Penjualan Live', fmtRp(totalSales)]
+      ];
+      kpis.forEach(([k, v], i) => {
+        const bx = 16 + i * 240;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(bx, 60, 226, 56);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(bx, 60, 226, 56);
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 11px Arial, sans-serif';
+        ctx.fillText(k, bx + 12, 79);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        ctx.fillText(v, bx + 12, 104);
+      });
+
+      let y = 130;
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(16, y, W - 32, 28);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 12px Arial, sans-serif';
+      ctx.fillText('Toko & Judul Sesi Live (Dengan Pesanan)', 24, y + 18);
+      ctx.fillText('Waktu Mulai', 470, y + 18);
+      ctx.textAlign = 'right';
+      ctx.fillText('Pengunjung', 690, y + 18);
+      ctx.fillText('Pesanan', 790, y + 18);
+      ctx.fillText('Penjualan', W - 24, y + 18);
+      ctx.textAlign = 'left';
+      y += 28;
+
+      if (!showSess.length) {
+        ctx.fillStyle = '#fef2f2';
+        ctx.fillRect(16, y, W - 32, 34);
+        ctx.fillStyle = '#b91c1c';
+        ctx.font = 'bold 13px Arial, sans-serif';
+        ctx.fillText('Tidak ada sesi Shopee Live dengan pesanan (> 0) pada bulan ini.', 26, y + 21);
+      } else {
+        ctx.font = '12px Arial, sans-serif';
+        showSess.forEach((s, idx) => {
+          ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0fdf4';
+          ctx.fillRect(16, y, W - 32, rowH);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeRect(16, y, W - 32, rowH);
+          ctx.fillStyle = '#0f172a';
+          const lbl = `[${s.store}] ${String(s.title || 'Live').slice(0, 44)}`;
+          ctx.fillText(lbl, 24, y + 19);
+          ctx.fillText(s.startStr || '-', 470, y + 19);
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtInt(s.viewers), 690, y + 19);
+          ctx.fillStyle = '#15803d';
+          ctx.font = 'bold 12px Arial, sans-serif';
+          ctx.fillText(fmtInt(s.orders), 790, y + 19);
+          ctx.fillText(fmtRp(s.sales), W - 24, y + 19);
+          ctx.font = '12px Arial, sans-serif';
+          ctx.textAlign = 'left';
+          y += rowH;
+        });
+      }
+      return cv.toDataURL('image/png');
+    }
+
+    // =========================================================================
+    // 4) MAIN COLLECTOR ("⚡ Collect KPI")
+    // =========================================================================
+    async function collectKpi() {
+      if (kpiState.collecting) return;
+      kpiState.collecting = true;
+      kpiState.actualOverrides = {};
+      const btn = document.getElementById('kpiCollectBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Collecting...'; }
+
+      const branch = getBranch();
+      const range = getMonthRangeUnixWib(kpiState.year, kpiState.month);
+      const periodLabel = `${MONTHS_ID[kpiState.month - 1]} ${kpiState.year}`;
+      setKpiStatus(`Memulai Collect KPI cabang ${branch.name} (${periodLabel})...`, 8, '1/5 Menyiapkan');
+
+      // Reset statuses to running
+      ['kpi1Status', 'kpi2Status', 'kpi3Status', 'kpi4Status', 'kpi5Status', 'kpi7Status'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.className = 'kpi-pill run'; el.textContent = 'Menarik...'; }
+      });
+
+      try {
+        // Step 1: KPI #1, #2, #3 in parallel
+        setKpiStatus(`Menarik KPI #1 (Performa ${branch.primaryShopee}), KPI #2 (GAS Data Customer) & KPI #3 (GAS FORMULA 5 WAYS)...`, 22, '2/5 KPI #1–#3');
+        const [r1, r2, r3] = await Promise.all([
+          fetchKpi1Health(branch),
+          fetchKpi2Gas(branch),
+          fetchKpi3Gas(branch)
+        ]);
+        kpiState.data.kpi1 = r1;
+        kpiState.data.kpi2 = r2;
+        kpiState.data.kpi3 = r3;
+        renderAll();
+
+        // Step 2: Shopee Stores Bundle (KPI #4, #5, #7)
+        setKpiStatus(`Menarik data Shopee (${branch.shopeeStores.join(', ')}) untuk KPI #4, #5 & #7...`, 52, '3/5 Shopee API');
+        const spResults = await Promise.all(branch.shopeeStores.map((c) => fetchShopeeStoreBundle(c, range)));
+
+        // Step 3: TTS/Tokopedia Stores Bundle (KPI #4, #5)
+        setKpiStatus(`Menarik data TikTok Shop & Tokopedia (${branch.ttsStores.map(getStoreBaseCode).join(', ')}) untuk KPI #4 & #5...`, 78, '4/5 TTS/Tokped API');
+        const ttResults = await Promise.all(branch.ttsStores.map((c) => fetchTtsStoreBundle(c, range)));
+
+        // Aggregate KPI #4 (Buyers Composition: New vs Exist)
+        const k4Rows = [];
+        spResults.forEach((sr) => {
+          if (sr.comp?.ok && Array.isArray(sr.comp.result)) {
+            const nb = Number(sr.comp.result.find((x) => x.buyers_type === 'new_buyers')?.buyers || 0);
+            const eb = Number(sr.comp.result.find((x) => x.buyers_type === 'existing_buyers')?.buyers || 0);
+            k4Rows.push({ label: `Shopee ${sr.code}`, ok: true, newB: nb, existB: eb, total: nb + eb });
+          } else {
+            k4Rows.push({ label: `Shopee ${sr.code}`, ok: false, err: sr.comp?.status === 401 ? 'Perlu Login' : 'Gagal tarik', newB: 0, existB: 0, total: 0 });
+          }
+        });
+        ttResults.forEach((tr) => {
+          const base = getStoreBaseCode(tr.code);
+          if (tr.ok) {
+            if (tr.crmTts?.ok) k4Rows.push({ label: `TikTok Shop ${base}`, ok: true, newB: tr.crmTts.newB, existB: tr.crmTts.existB, total: tr.crmTts.newB + tr.crmTts.existB });
+            if (tr.crmTp?.ok)  k4Rows.push({ label: `Tokopedia ${base}`,   ok: true, newB: tr.crmTp.newB,  existB: tr.crmTp.existB,  total: tr.crmTp.newB + tr.crmTp.existB });
+          } else {
+            k4Rows.push({ label: `TTS/Tokped ${base}`, ok: false, err: tr.err || 'Perlu Login', newB: 0, existB: 0, total: 0 });
+          }
+        });
+        const totNew = k4Rows.reduce((s, r) => s + r.newB, 0);
+        const totExist = k4Rows.reduce((s, r) => s + r.existB, 0);
+        const totAll4 = totNew + totExist;
+        const pct4 = totAll4 > 0 ? +((totExist / totAll4) * 100).toFixed(2) : 0;
+        kpiState.data.kpi4 = {
+          ok: k4Rows.some((r) => r.ok),
+          err: k4Rows.some((r) => r.ok) ? '' : 'Tidak ada lapak yang berhasil ditarik (cek sesi login).',
+          rows: k4Rows,
+          totalNew: totNew,
+          totalExist: totExist,
+          totalAll: totAll4,
+          pct: pct4,
+          actual: Math.min(100, Math.round(pct4))
+        };
+
+        // Aggregate KPI #5 (Ratings: Bintang 5 vs <5)
+        const k5Rows = [];
+        spResults.forEach((sr) => {
+          if (sr.rate?.ok && sr.rate.counts) {
+            const c = sr.rate.counts;
+            const five = Number(c.five_star_count || 0);
+            const below = Number(c.one_star_count || 0) + Number(c.two_star_count || 0) + Number(c.three_star_count || 0) + Number(c.four_star_count || 0);
+            const tot = Number(c.all_count || (five + below));
+            k5Rows.push({ label: `Shopee ${sr.code}`, ok: true, five, below, total: tot });
+          } else {
+            k5Rows.push({ label: `Shopee ${sr.code}`, ok: false, err: sr.rate?.status === 401 ? 'Perlu Login' : 'Gagal tarik', five: 0, below: 0, total: 0 });
+          }
+        });
+        ttResults.forEach((tr) => {
+          const base = getStoreBaseCode(tr.code);
+          if (tr.ok) {
+            if (tr.rateTts?.ok) {
+              const f = tr.rateTts.five, b = tr.rateTts.below;
+              k5Rows.push({ label: `TikTok Shop ${base}`, ok: true, five: f, below: b, total: f + b });
+            }
+            if (tr.rateTp?.ok) {
+              const f = tr.rateTp.five, b = tr.rateTp.below;
+              k5Rows.push({ label: `Tokopedia ${base}`, ok: true, five: f, below: b, total: f + b });
+            }
+          } else {
+            k5Rows.push({ label: `TTS/Tokped ${base}`, ok: false, err: tr.err || 'Perlu Login', five: 0, below: 0, total: 0 });
+          }
+        });
+        const tot5 = k5Rows.reduce((s, r) => s + r.five, 0);
+        const totBelow5 = k5Rows.reduce((s, r) => s + r.below, 0);
+        const totAll5 = k5Rows.reduce((s, r) => s + r.total, 0);
+        const pct5 = totAll5 > 0 ? +((tot5 / totAll5) * 100).toFixed(2) : 0;
+        kpiState.data.kpi5 = {
+          ok: k5Rows.some((r) => r.ok),
+          err: k5Rows.some((r) => r.ok) ? '' : 'Tidak ada ulasan yang berhasil ditarik.',
+          rows: k5Rows,
+          totalFive: tot5,
+          totalBelow: totBelow5,
+          totalAll: totAll5,
+          pct: pct5,
+          actual: Math.min(100, Math.round(pct5)),
+          proofPng: k5Rows.some((r) => r.ok) ? renderKpi5ProofCanvas(branch, k5Rows, tot5, totBelow5, totAll5, pct5) : ''
+        };
+
+        // Aggregate KPI #7 (Shopee Live)
+        let totStreams = 0, totViewers = 0, totOrders7 = 0, totSales7 = 0;
+        const sessionsWithOrders = [];
+        const k7Rows = [];
+        spResults.forEach((sr) => {
+          const ov = sr.liveOv?.ok ? sr.liveOv.result : null;
+          const items = sr.liveList?.ok ? (sr.liveList.items || []) : [];
+          const stStreams = Number(ov?.live_streaming_cnt || items.length || 0);
+          const stViewers = Number(ov?.viewers?.value || items.reduce((s, x) => s + Number(x.viewers || 0), 0));
+          const stOrders = Number(ov?.orders?.value || items.reduce((s, x) => s + Number(x.orders || 0), 0));
+          const stSales = Number(ov?.sales?.value || items.reduce((s, x) => s + Number(x.sales || 0), 0));
+          totStreams += stStreams;
+          totViewers += stViewers;
+          totOrders7 += stOrders;
+          totSales7 += stSales;
+          k7Rows.push({ store: sr.code, ok: Boolean(sr.liveOv?.ok || sr.liveList?.ok), streams: stStreams, viewers: stViewers, orders: stOrders, sales: stSales });
+          items.forEach((it) => {
+            if (Number(it.orders || 0) > 0) {
+              const dt = it.start_time ? new Date(Number(it.start_time) * 1000) : null;
+              const pad = (x) => String(x).padStart(2, '0');
+              const startStr = dt ? `${pad(dt.getDate())}-${pad(dt.getMonth() + 1)}-${dt.getFullYear()} ${pad(dt.getHours())}:${pad(dt.getMinutes())}` : '-';
+              sessionsWithOrders.push({
+                store: sr.code,
+                title: it.title || 'Shopee Live',
+                startStr,
+                viewers: Number(it.viewers || 0),
+                orders: Number(it.orders || 0),
+                sales: Number(it.sales || 0)
+              });
+            }
+          });
+        });
+        const k7Ok = k7Rows.some((r) => r.ok);
+        const k7Actual = totOrders7 > 0 ? 100 : 0;
+        kpiState.data.kpi7 = {
+          ok: k7Ok,
+          err: k7Ok ? '' : 'Gagal menarik Shopee Live (cek sesi login Shopee).',
+          rows: k7Rows,
+          sessionsWithOrders,
+          totalStreams: totStreams,
+          totalViewers: totViewers,
+          totalOrders: totOrders7,
+          totalSales: totSales7,
+          actual: k7Actual,
+          proofPng: k7Ok ? renderKpi7ProofCanvas(branch, totStreams, totViewers, totOrders7, totSales7, sessionsWithOrders) : ''
+        };
+
+        kpiState.collectedAt = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
+        setKpiStatus(`✓ Collect KPI ${branch.name} (${periodLabel}) selesai pukul ${kpiState.collectedAt}! Isi KPI #6 (manual) lalu klik "⬇ Download Excel (.xlsx)".`, 100, 'Selesai ✓');
+        showToast(`✓ Collect KPI ${branch.name} selesai! Siap download Excel.`);
+        renderAll();
+      } catch (err) {
+        setKpiStatus(`Error Collect KPI: ${err?.message || err}`, 100, 'Error');
+        showToast(`Gagal Collect KPI: ${err?.message || err}`);
+      } finally {
+        kpiState.collecting = false;
+        if (btn) { btn.disabled = false; btn.textContent = '⚡ Collect KPI'; }
+      }
+    }
+
+    // =========================================================================
+    // 5) EXCEL (.XLSX) GENERATOR WITH EXACT TEMPLATE STYLING, FORMULAS & 5 PNGs
+    // =========================================================================
+    function crc32BytesLocal(buf) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < buf.length; i++) {
+        crc ^= buf[i];
+        for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipBytesLocal(entries) {
+      const te = new TextEncoder();
+      const localParts = [], centralParts = [];
+      let offset = 0;
+      entries.forEach(({ name, content }) => {
+        const nameB = te.encode(name);
+        const dataB = content instanceof Uint8Array ? content : te.encode(String(content));
+        const crc = crc32BytesLocal(dataB);
+        const len = dataB.length;
+        const lh = new Uint8Array(30 + nameB.length);
+        const dvL = new DataView(lh.buffer);
+        dvL.setUint32(0, 0x04034b50, true); dvL.setUint16(4, 20, true); dvL.setUint16(6, 0x0800, true);
+        dvL.setUint32(14, crc, true); dvL.setUint32(18, len, true); dvL.setUint32(22, len, true);
+        dvL.setUint16(26, nameB.length, true); lh.set(nameB, 30);
+
+        const ch = new Uint8Array(46 + nameB.length);
+        const dvC = new DataView(ch.buffer);
+        dvC.setUint32(0, 0x02014b50, true); dvC.setUint16(4, 20, true); dvC.setUint16(6, 20, true); dvC.setUint16(8, 0x0800, true);
+        dvC.setUint32(16, crc, true); dvC.setUint32(20, len, true); dvC.setUint32(24, len, true);
+        dvC.setUint16(28, nameB.length, true); dvC.setUint32(42, offset, true); ch.set(nameB, 46);
+
+        localParts.push(lh, dataB);
+        centralParts.push(ch);
+        offset += lh.length + len;
+      });
+      const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const dvE = new DataView(eocd.buffer);
+      dvE.setUint32(0, 0x06054b50, true);
+      dvE.setUint16(8, entries.length, true); dvE.setUint16(10, entries.length, true);
+      dvE.setUint32(12, cdSize, true); dvE.setUint32(16, offset, true);
+
+      const out = new Uint8Array(offset + cdSize + 22);
+      let pos = 0;
+      localParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+      centralParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function dataUrlToUint8(dataUrl) {
+      if (!dataUrl || !dataUrl.includes(',')) return null;
+      const b64 = dataUrl.split(',')[1];
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function xmlEsc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getEffectiveActual(no) {
+      if (kpiState.actualOverrides[no] !== undefined) return Number(kpiState.actualOverrides[no]);
+      const d = kpiState.data;
+      if (no === 1) return d.kpi1.actual || 0;
+      if (no === 2) return d.kpi2.actual || 0;
+      if (no === 3) return d.kpi3.actual || 80;
+      if (no === 4) return d.kpi4.actual || 0;
+      if (no === 5) return d.kpi5.actual || 0;
+      if (no === 6) return d.kpi6.actual || 0;
+      if (no === 7) return d.kpi7.actual || 0;
+      return 0;
+    }
+
+    function buildKpiXlsxBytes() {
+      const branch = getBranch();
+      const d = kpiState.data;
+
+      // Excel serial date for 1st of selected month
+      const excelEpoch = Date.UTC(1899, 11, 30);
+      const dateSerial = Math.round((Date.UTC(kpiState.year, kpiState.month - 1, 1) - excelEpoch) / 86400000);
+
+      // Prepare proof PNGs
+      const proofDefs = [
+        { key: 'kpi1', png: d.kpi1.proofPng, from: [1, 17], to: [13, 38], name: 'Bukti_KPI1_Performa' },
+        { key: 'kpi2', png: d.kpi2.proofPng, from: [1, 45], to: [13, 47], name: 'Bukti_KPI2_Omset' },
+        { key: 'kpi3', png: d.kpi3.proofPng, from: [1, 52], to: [7, 63],  name: 'Bukti_KPI3_5Ways' },
+        { key: 'kpi5', png: d.kpi5.proofPng, from: [3, 74], to: [16, 78], name: 'Bukti_KPI5_Rating' },
+        { key: 'kpi7', png: d.kpi7.proofPng, from: [2, 89], to: [15, 111], name: 'Bukti_KPI7_Live' }
+      ];
+      const mediaEntries = [];
+      const drawRels = [];
+      const drawAnchors = [];
+
+      // Arrow connector I11 -> I13 pointing to BASE LINE
+      drawAnchors.push(`<xdr:twoCellAnchor>
+        <xdr:from><xdr:col>8</xdr:col><xdr:colOff>171450</xdr:colOff><xdr:row>10</xdr:row><xdr:rowOff>180975</xdr:rowOff></xdr:from>
+        <xdr:to><xdr:col>8</xdr:col><xdr:colOff>171450</xdr:colOff><xdr:row>12</xdr:row><xdr:rowOff>57150</xdr:rowOff></xdr:to>
+        <xdr:cxnSp macro=""><xdr:nvCxnSpPr><xdr:cNvPr id="50" name="Arrow BaseLine"/><xdr:cNvCxnSpPr/></xdr:nvCxnSpPr>
+        <xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="257175"/></a:xfrm><a:prstGeom prst="straightConnector1"><a:avLst/></a:prstGeom><a:ln w="19050"><a:solidFill><a:srgbClr val="FF0000"/></a:solidFill><a:tailEnd type="triangle"/></a:ln></xdr:spPr></xdr:cxnSp>
+        <xdr:clientData/>
+      </xdr:twoCellAnchor>`);
+
+      let imgIdx = 0;
+      proofDefs.forEach((pd) => {
+        const bytes = dataUrlToUint8(pd.png);
+        if (!bytes) return;
+        imgIdx++;
+        const rId = `rId${imgIdx}`;
+        const fname = `image${imgIdx}.png`;
+        mediaEntries.push({ name: `xl/media/${fname}`, content: bytes });
+        drawRels.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${fname}"/>`);
+        drawAnchors.push(`<xdr:twoCellAnchor editAs="oneCell">
+          <xdr:from><xdr:col>${pd.from[0]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${pd.from[1]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>
+          <xdr:to><xdr:col>${pd.to[0]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${pd.to[1]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
+          <xdr:pic>
+            <xdr:nvPicPr><xdr:cNvPr id="${100 + imgIdx}" name="${xmlEsc(pd.name)}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
+            <xdr:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
+            <xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>
+          </xdr:pic>
+          <xdr:clientData/>
+        </xdr:twoCellAnchor>`);
+      });
+
+      // Style index catalog (matching KPI_TEAM_IMERS_CSB_NOVEMBER_2026.xlsx palette & Calibri)
+      // s=0: Default | s=1: Peach Light banner | s=2: B2 Title Date (14b, Peach Light, mmm-yy)
+      // s=3: Header Black Bold Center Border | s=4: Header Indigo Bold Center Border | s=5: Header Indigo Bold Wrap Border
+      // s=6: BaseLine Header (Indigo Bold, Peach Med, Border) | s=7: Data Center Border (10pt) | s=8: Data Left Border (10pt)
+      // s=9: BaseLine Data (10pt Center, Peach Med, Border) | s=10: Yellow Input (11b Indigo Center, Yellow, Border)
+      // s=11: Bobot (11pt Gray Center Border) | s=12: Value (10b Black Center Border)
+      // s=13: Total Row (11b Black Center, Peach Med, Border) | s=14: BaseLine Label (11b Red Center, Peach Light)
+      // s=15: Final Score (14b Black Center, Peach Light, Border, 0.0%)
+      // s=16: Detail Header Yellow Left Border | s=17: Detail Header Yellow Center Border
+      // s=18: Detail Value Indigo Bold White Border | s=19: Detail Rp Yellow Center Border
+      // s=20: Detail Pct Indigo Bold White Border (0%) | s=21: Rumus Label (11b Black, Peach Light)
+      // s=22: Detail Sub Header Indigo Bold Center Border
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="3">
+    <numFmt numFmtId="164" formatCode="mmm-yy"/>
+    <numFmt numFmtId="165" formatCode="&quot;Rp&quot;#,##0"/>
+    <numFmt numFmtId="166" formatCode="0.0%"/>
+  </numFmts>
+  <fonts count="10">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FF000000"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF1400A8"/><name val="Calibri"/></font>
+    <font><sz val="10"/><color rgb="FF000000"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF000000"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF1400A8"/><name val="Calibri"/></font>
+    <font><sz val="11"/><color rgb="FF595959"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFF0000"/><name val="Calibri"/></font>
+    <font><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="6">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFBE5D6"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF4B084"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF000000"/></left>
+      <right style="thin"><color rgb="FF000000"/></right>
+      <top style="thin"><color rgb="FF000000"/></top>
+      <bottom style="thin"><color rgb="FF000000"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="23">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="9" fillId="2" borderId="0" xfId="0" applyFill="1"/>
+    <xf numFmtId="164" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>
+    <xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="8" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="166" fontId="1" fillId="2" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="6" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="4" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="9" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>
+    <xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+  <dxfs count="0"/>
+  <tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/>
+</styleSheet>`;
+
+      // Build cells map: rowNum -> Map(colNum -> cellXml)
+      const colLet = (n) => {
+        let s = '';
+        while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+        return s;
+      };
+      const rowMap = new Map();
+      const setCell = (r, c, val, s = 0, formula = null) => {
+        if (!rowMap.has(r)) rowMap.set(r, new Map());
+        const ref = `${colLet(c)}${r}`;
+        let xml = '';
+        if (formula) {
+          const vXml = (val !== null && val !== undefined && !isNaN(Number(val))) ? `<v>${Number(val)}</v>` : '';
+          xml = `<c r="${ref}" s="${s}"><f>${xmlEsc(formula)}</f>${vXml}</c>`;
+        } else if (typeof val === 'number' && !isNaN(val)) {
+          xml = `<c r="${ref}" s="${s}"><v>${val}</v></c>`;
+        } else if (val !== null && val !== undefined && val !== '') {
+          xml = `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${xmlEsc(val)}</t></is></c>`;
+        } else {
+          xml = `<c r="${ref}" s="${s}"/>`;
+        }
+        rowMap.get(r).set(c, xml);
+      };
+
+      // Row 2: Banner + Date B2
+      for (let c = 1; c <= 18; c++) setCell(2, c, '', 1);
+      setCell(2, 2, dateSerial, 2);
+      setCell(2, 3, `KPI TEAM IMERS — ${branch.name}`, 21);
+
+      // Row 3-4: Header Scorecard
+      setCell(3, 2, 'INDICATORS', 3); setCell(3, 3, '', 3); setCell(4, 2, '', 3); setCell(4, 3, '', 3);
+      setCell(3, 4, 'Performance Level', 3);
+      for (let c = 5; c <= 14; c++) setCell(3, c, '', 3);
+      for (let i = 0; i <= 10; i++) setCell(4, 4 + i, i, i === 5 ? 6 : 4);
+      setCell(3, 15, 'ACTUAL', 4); setCell(4, 15, '', 4);
+      setCell(3, 16, 'LEVEL', 4);  setCell(4, 16, '', 4);
+      setCell(3, 17, 'BOBOT', 4);  setCell(4, 17, '', 4);
+      setCell(3, 18, 'Value\n(LEVEL X BOBOT)', 5); setCell(4, 18, '', 5);
+
+      // Rows 5..11: 7 KPI Indicators
+      const actualFormulas = {
+        1: kpiState.actualOverrides[1] !== undefined ? null : 'I15',
+        2: kpiState.actualOverrides[2] !== undefined ? null : 'ROUND(I44,0)',
+        3: kpiState.actualOverrides[3] !== undefined ? null : '80+MIN(10,MAX(0,INT(I50)))*2',
+        4: kpiState.actualOverrides[4] !== undefined ? null : 'ROUND(O65*100,0)',
+        5: kpiState.actualOverrides[5] !== undefined ? null : 'ROUND(O73*100,0)',
+        6: kpiState.actualOverrides[6] !== undefined ? null : 'MIN(100,ROUND(O80*100,0))',
+        7: kpiState.actualOverrides[7] !== undefined ? null : 'IF(O87>0,100,0)'
+      };
+
+      let sumLvl = 0, sumVal = 0;
+      KPI_ROWS_DEF.forEach((def, idx) => {
+        const r = 5 + idx;
+        const act = getEffectiveActual(def.no);
+        const lvl = calcLevel(act, def.scale);
+        const val = lvl * def.bobot;
+        sumLvl += lvl;
+        sumVal += val;
+        setCell(r, 2, def.no, 7);
+        setCell(r, 3, def.title, 8);
+        def.scale.forEach((scVal, si) => setCell(r, 4 + si, scVal, si === 5 ? 9 : 7));
+        setCell(r, 15, act, 10, actualFormulas[def.no]);
+        setCell(r, 16, lvl, 10, `IF(O${r}<D${r},0,MATCH(O${r},D${r}:N${r},1)-1)`);
+        setCell(r, 17, def.bobot, 11);
+        setCell(r, 18, val, 12, `P${r}*Q${r}`);
+      });
+
+      // Row 12: TOTAL
+      setCell(12, 2, '', 1); setCell(12, 3, '', 1);
+      setCell(12, 4, 'TOTAL', 13);
+      for (let c = 5; c <= 15; c++) setCell(12, c, '', 13);
+      setCell(12, 16, sumLvl, 13, 'SUM(P5:P11)');
+      setCell(12, 17, 100, 13, 'SUM(Q5:Q11)');
+      setCell(12, 18, sumVal, 13, 'SUM(R5:R11)');
+
+      // Row 13: BASE LINE & Skor Akhir
+      for (let c = 1; c <= 17; c++) setCell(13, c, '', 1);
+      setCell(13, 9, 'BASE LINE', 14);
+      setCell(13, 18, +(sumVal / 1000).toFixed(4), 15, 'R12/1000');
+
+      // Block 1 (Rows 15-16)
+      setCell(15, 2, 1, 17); setCell(15, 3, 'Mempertahankan performa toko online (%)', 16);
+      setCell(15, 4, `Sample (${branch.primaryShopee} Shopee + TTS)`, 17);
+      for (let c = 5; c <= 8; c++) setCell(15, c, '', 17);
+      setCell(15, 9, d.kpi1.actual || 0, 18);
+      setCell(16, 4, 'Value', 4);
+      for (let c = 5; c <= 8; c++) setCell(16, c, '', 4);
+      setCell(16, 9, d.kpi1.combinedScore ? `${fmtDec(d.kpi1.combinedScore, 2)} / 5` : '-', 17);
+
+      // Block 2 (Rows 44-45, Row 46 tall for image)
+      setCell(44, 2, 2, 17); setCell(44, 3, 'Mencapai target omset online keseluruhan (%)', 16);
+      setCell(44, 4, 'Target', 17); setCell(44, 5, '', 17);
+      setCell(44, 6, Math.round(d.kpi2.target || 0), 19); setCell(44, 7, '', 19); setCell(44, 8, '', 19);
+      setCell(44, 9, Number(d.kpi2.pct || 0), 18);
+      setCell(45, 4, 'Value', 4); for (let c = 5; c <= 8; c++) setCell(45, c, '', 4);
+      setCell(45, 9, branch.id, 17);
+
+      // Block 3 (Rows 50-51)
+      setCell(50, 2, 3, 17); setCell(50, 3, 'Tingkat konversi 5 WAYS Leads X Deal (%)', 16);
+      setCell(50, 4, 'Satuan %', 17); for (let c = 5; c <= 8; c++) setCell(50, c, '', 17);
+      setCell(50, 9, Number(d.kpi3.pct || 0), 18);
+      setCell(50, 16, 'ACTUAL', 22); setCell(50, 17, 'LVL', 22);
+      setCell(51, 4, 'Performance Level', 4); for (let c = 5; c <= 8; c++) setCell(51, c, '', 4);
+      setCell(51, 9, branch.id, 17);
+      setCell(51, 16, d.kpi3.actual || 80, 22); setCell(51, 17, d.kpi3.level || 0, 22);
+
+      // Block 4 (Rows 65-70)
+      setCell(65, 2, 4, 17); setCell(65, 3, 'Pengulangan pembelian (%)', 16);
+      setCell(65, 4, `Sample (MP ${branch.id})`, 17); for (let c = 5; c <= 8; c++) setCell(65, c, '', 17);
+      setCell(65, 9, 'New', 16);   setCell(65, 10, d.kpi4.totalNew || 0, 17);
+      setCell(65, 11, 'Exist', 16); setCell(65, 12, d.kpi4.totalExist || 0, 17);
+      setCell(65, 13, 'Total', 16); setCell(65, 14, d.kpi4.totalAll || 0, 17, 'J65+L65');
+      setCell(65, 15, d.kpi4.totalAll > 0 ? +(d.kpi4.totalExist / d.kpi4.totalAll).toFixed(4) : 0, 20, 'IF(N65>0,L65/N65,0)');
+      setCell(67, 3, 'Rumus', 21);
+      setCell(68, 3, '     %  = EXIST / TOTAL (NEW + EXIST)', 21);
+      setCell(69, 3, `     actual = ${d.kpi4.totalExist} / ${d.kpi4.totalAll}`, 1);
+      setCell(70, 3, `            = ${fmtDec(d.kpi4.pct, 2)}%`, 1);
+
+      // Block 5 (Rows 73-78)
+      setCell(73, 2, 5, 17); setCell(73, 3, 'Penilaian produk dan ulasan (aktifitas)', 16);
+      setCell(73, 4, 'Tokopedia, TikTok & Shopee', 17); for (let c = 5; c <= 8; c++) setCell(73, c, '', 17);
+      setCell(73, 9, 'Bint 5', 16);  setCell(73, 10, d.kpi5.totalFive || 0, 17);
+      setCell(73, 11, 'Bint <5', 16); setCell(73, 12, d.kpi5.totalBelow || 0, 17);
+      setCell(73, 13, 'Total', 16);   setCell(73, 14, d.kpi5.totalAll || 0, 17, 'J73+L73');
+      setCell(73, 15, d.kpi5.totalAll > 0 ? +(d.kpi5.totalFive / d.kpi5.totalAll).toFixed(4) : 0, 20, 'IF(N73>0,J73/N73,0)');
+      setCell(75, 3, 'Rumus', 21);
+      setCell(76, 3, '     %  = Ulasan bintang 5 / TOTAL Semua Ulasan', 21);
+      setCell(77, 3, `     actual = ${d.kpi5.totalFive} / ${d.kpi5.totalAll}`, 1);
+      setCell(78, 3, `            = ${fmtDec(d.kpi5.pct, 2)}%`, 1);
+
+      // Block 6 (Rows 80-85)
+      const nota6 = Number(d.kpi6.nota || 0);
+      const lapak6 = Number(d.kpi6.lapak || 0);
+      setCell(80, 2, 6, 17); setCell(80, 3, 'Tingkat PESANAN TERPROSES akumulasi Shopee dan Tokpedia', 16);
+      setCell(80, 4, 'Tokopedia & Shopee', 17); for (let c = 5; c <= 8; c++) setCell(80, c, '', 17);
+      setCell(80, 9, 'Nota Inv', 16); setCell(80, 10, nota6, 17);
+      setCell(80, 11, 'Lapak', 16);   setCell(80, 12, lapak6, 17);
+      setCell(80, 13, 'Cap', 16);     setCell(80, 14, 100, 17);
+      setCell(80, 15, lapak6 > 0 ? +(nota6 / lapak6).toFixed(4) : 0, 20, 'IF(L80>0,J80/L80,0)');
+      setCell(82, 3, 'Rumus', 21);
+      setCell(83, 3, '     %  = Jml Pesanan (nota inv) / Jml Pesanan (Lapak)', 21);
+      setCell(84, 3, `     actual = ${nota6} / ${lapak6}`, 1);
+      setCell(85, 3, `            = ${lapak6 > 0 ? fmtDec((nota6 / lapak6) * 100, 2) : '0,00'}%`, 1);
+
+      // Block 7 (Row 87)
+      setCell(87, 2, 7, 17); setCell(87, 3, 'Kenaikan pengunjung saat live(%)', 16);
+      setCell(87, 4, d.kpi7.totalOrders > 0 ? `Ada ${d.kpi7.totalOrders} pesanan dari ${d.kpi7.totalStreams} sesi Shopee Live (${fmtRp(d.kpi7.totalSales)})` : 'Tidak ada pesanan dari sesi live bulan ini', 16);
+      for (let c = 5; c <= 14; c++) setCell(87, c, '', 16);
+      setCell(87, 15, d.kpi7.totalOrders || 0, 4);
+      setCell(87, 16, d.kpi7.actual || 0, 22, 'IF(O87>0,100,0)');
+
+      // Row heights
+      const rowHeights = { 2: 20, 3: 18, 4: 18, 13: 20, 46: 290, 77: 165, 79: 110 };
+      const sortedRows = Array.from(rowMap.keys()).sort((a, b) => a - b);
+      const sheetDataXml = sortedRows.map((r) => {
+        const cols = Array.from(rowMap.get(r).keys()).sort((a, b) => a - b);
+        const cellsXml = cols.map((c) => rowMap.get(r).get(c)).join('');
+        const htAttr = rowHeights[r] ? ` ht="${rowHeights[r]}" customHeight="1"` : '';
+        return `<row r="${r}"${htAttr}>${cellsXml}</row>`;
+      }).join('');
+
+      const merges = [
+        'B3:C4', 'D3:N3', 'O3:O4', 'P3:P4', 'Q3:Q4', 'R3:R4', 'D12:O12',
+        'D15:H15', 'D16:H16', 'D44:E44', 'F44:H44', 'D45:H45',
+        'D50:H50', 'D51:H51', 'D65:H65', 'D73:H73', 'D80:H80', 'D87:N87'
+      ];
+
+      const colWidths = [
+        [1, 6], [2, 5.5], [3, 53], [4, 15], [5, 12], [6, 7], [7, 7], [8, 14],
+        [9, 10], [10, 8], [11, 8], [12, 8], [13, 8], [14, 9], [15, 11], [16, 10], [17, 14], [18, 15]
+      ];
+      const colsXml = colWidths.map(([i, w]) => `<col min="${i}" max="${i}" width="${w}" customWidth="1"/>`).join('');
+
+      const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>
+  <sheetFormatPr defaultRowHeight="15"/>
+  <cols>${colsXml}</cols>
+  <sheetData>${sheetDataXml}</sheetData>
+  <mergeCells count="${merges.length}">${merges.map((m) => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+  <pageSetup orientation="portrait"/>
+  <drawing r:id="rId1"/>
+</worksheet>`;
+
+      const drawing1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+${drawAnchors.join('\n')}
+</xdr:wsDr>`;
+
+      const drawingRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+${drawRels.join('\n')}
+</Relationships>`;
+
+      const sheetRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="INDICATORS" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>
+</Types>`;
+
+      const zipEntries = [
+        { name: '[Content_Types].xml', content: contentTypesXml },
+        { name: '_rels/.rels', content: rootRelsXml },
+        { name: 'xl/workbook.xml', content: workbookXml },
+        { name: 'xl/_rels/workbook.xml.rels', content: workbookRelsXml },
+        { name: 'xl/styles.xml', content: stylesXml },
+        { name: 'xl/worksheets/sheet1.xml', content: sheet1Xml },
+        { name: 'xl/worksheets/_rels/sheet1.xml.rels', content: sheetRelsXml },
+        { name: 'xl/drawings/drawing1.xml', content: drawing1Xml },
+        { name: 'xl/drawings/_rels/drawing1.xml.rels', content: drawingRelsXml },
+        ...mediaEntries
+      ];
+
+      return buildZipBytesLocal(zipEntries);
+    }
+
+    function downloadExcel() {
+      try {
+        const branch = getBranch();
+        const bytes = buildKpiXlsxBytes();
+        const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `KPI_TEAM_IMERS_${branch.id}_${MONTHS_ID[kpiState.month - 1].toUpperCase()}_${kpiState.year}.xlsx`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`✓ File Excel "${a.download}" berhasil diunduh!`);
+      } catch (err) {
+        showToast(`Gagal export Excel KPI: ${err?.message || err}`);
+      }
+    }
+
+    // =========================================================================
+    // 6) UI RENDERING & INTERACTIONS
+    // =========================================================================
+    function initControlsOnce() {
+      if (kpiState.initialized) return;
+      kpiState.initialized = true;
+
+      const brSel = document.getElementById('kpiBranchSelect');
+      if (brSel) {
+        brSel.innerHTML = KPI_BRANCHES.map((b) => `<option value="${b.id}">${b.name} (${b.id})</option>`).join('');
+        brSel.value = kpiState.branchId;
+      }
+      const mSel = document.getElementById('kpiMonthSelect');
+      if (mSel) {
+        mSel.innerHTML = MONTHS_ID.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+        mSel.value = String(kpiState.month);
+      }
+      const ySel = document.getElementById('kpiYearSelect');
+      if (ySel) {
+        const curY = new Date().getFullYear();
+        const ys = [curY - 1, curY, curY + 1];
+        ySel.innerHTML = ys.map((y) => `<option value="${y}">${y}</option>`).join('');
+        ySel.value = String(kpiState.year);
+      }
+      populateSettingsInputs();
+      syncManualKpi6Inputs();
+    }
+
+    function populateSettingsInputs() {
+      const cfg = kpiState.cfg;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setV('kpiGasUrlInp', cfg.gasUrl);
+      setV('kpiGasTokenInp', cfg.gasToken);
+      setV('kpiProjectSsInp', cfg.projectSs);
+      setV('kpiFormulaTabInp', cfg.formulaTab);
+
+      const host = document.getElementById('kpiBranchSheetInputs');
+      if (host) {
+        host.innerHTML = KPI_BRANCHES.map((b) => `<div class="kpi-cfg-row">
+          <span class="kpi-cfg-lbl">${esc(b.name)} (${b.id}):</span>
+          <input type="text" id="kpiCustSs_${b.id}" class="kpi-cfg-inp" value="${esc(cfg.customerSheets?.[b.id] || '')}" placeholder="Paste URL / ID Spreadsheet Data Customer ${esc(b.name)}">
+        </div>`).join('');
+      }
+    }
+
+    function toggleSettings(forceOpen = null) {
+      const el = document.getElementById('kpiSettingsDrawer');
+      if (!el) return;
+      const next = forceOpen === null ? !el.classList.contains('open') : Boolean(forceOpen);
+      el.classList.toggle('open', next);
+      if (next) populateSettingsInputs();
+    }
+
+    function saveSettings() {
+      const getV = (id) => String(document.getElementById(id)?.value || '').trim();
+      kpiState.cfg.gasUrl = getV('kpiGasUrlInp') || DEFAULT_GAS_URL;
+      kpiState.cfg.gasToken = getV('kpiGasTokenInp') || DEFAULT_GAS_TOKEN;
+      kpiState.cfg.projectSs = getV('kpiProjectSsInp') || DEFAULT_PROJECT_SS;
+      kpiState.cfg.formulaTab = getV('kpiFormulaTabInp') || DEFAULT_FORMULA_TAB;
+      KPI_BRANCHES.forEach((b) => {
+        kpiState.cfg.customerSheets[b.id] = getV(`kpiCustSs_${b.id}`);
+      });
+      try { localStorage.setItem(LS_KPI_CFG, JSON.stringify(kpiState.cfg)); } catch (_) {}
+      showToast('✓ Pengaturan GAS & Spreadsheet KPI disimpan lokal.');
+      toggleSettings(false);
+    }
+
+    async function testGasConnection() {
+      const urlRaw = String(document.getElementById('kpiGasUrlInp')?.value || kpiState.cfg.gasUrl || '').trim();
+      const tok = String(document.getElementById('kpiGasTokenInp')?.value || kpiState.cfg.gasToken || '').trim();
+      if (!urlRaw) { showToast('Isi URL GAS Web App terlebih dahulu.'); return; }
+      try {
+        const sep = urlRaw.includes('?') ? '&' : '?';
+        const res = await window.LiteSheetsDashboard.gasRequestJson('GET', `${urlRaw}${sep}action=ping&token=${encodeURIComponent(tok)}`, null, 20000);
+        if (res?.ok) showToast(`✓ Koneksi GAS OK! (${res.service || 'Codeshop KPI API'} v${res.version || '1.0'})`);
+        else showToast(`GAS merespons error: ${res?.error || 'unknown'}`);
+      } catch (err) {
+        showToast(`Gagal koneksi GAS: ${err?.message || err}`);
+      }
+    }
+
+    function saveLastSel() {
+      try {
+        localStorage.setItem(LS_KPI_LAST, JSON.stringify({ branchId: kpiState.branchId, month: kpiState.month, year: kpiState.year }));
+      } catch (_) {}
+    }
+
+    function syncManualKpi6Inputs() {
+      const saved = loadManualKpi6(kpiState.branchId, kpiState.year, kpiState.month);
+      const nEl = document.getElementById('kpi6NotaInp');
+      const lEl = document.getElementById('kpi6LapakInp');
+      if (nEl) nEl.value = saved.nota ?? '';
+      if (lEl) lEl.value = saved.lapak ?? '';
+      onKpi6Input(false);
+    }
+
+    function onKpi6Input(doSave = true) {
+      const nota = Number(document.getElementById('kpi6NotaInp')?.value || 0);
+      const lapak = Number(document.getElementById('kpi6LapakInp')?.value || 0);
+      const rawPct = lapak > 0 ? +((nota / lapak) * 100).toFixed(2) : 0;
+      const actual = lapak > 0 ? Math.min(100, Math.round(rawPct)) : 0;
+      kpiState.data.kpi6 = { nota, lapak, rawPct, actual };
+      delete kpiState.actualOverrides[6];
+      if (doSave) saveManualKpi6(kpiState.branchId, kpiState.year, kpiState.month, nota || '', lapak || '');
+      const txt = document.getElementById('kpi6CalcText');
+      if (txt) txt.textContent = lapak > 0 ? `Hasil: ${fmtDec(rawPct, 2)}% → Actual Excel: ${actual}%` : 'Hasil: - (isi Nota & Lapak)';
+      renderScorecard();
+    }
+
+    function onBranchChange(branchId) {
+      if (!KPI_BRANCHES.some((b) => b.id === branchId)) return;
+      kpiState.branchId = branchId;
+      kpiState.actualOverrides = {};
+      saveLastSel();
+      syncManualKpi6Inputs();
+      renderAll();
+    }
+
+    function onPeriodChange() {
+      kpiState.month = Math.max(1, Math.min(12, Number(document.getElementById('kpiMonthSelect')?.value || kpiState.month)));
+      kpiState.year = Number(document.getElementById('kpiYearSelect')?.value || kpiState.year);
+      kpiState.actualOverrides = {};
+      saveLastSel();
+      syncManualKpi6Inputs();
+      renderAll();
+    }
+
+    function selectBranchFromStoreCode(storeCode) {
+      const base = getStoreBaseCode(storeCode);
+      const hit = KPI_BRANCHES.find((b) =>
+        b.shopeeStores.includes(storeCode) || b.shopeeStores.includes(base) ||
+        b.ttsStores.includes(storeCode) || b.ttsStores.includes('TK_' + base)
+      );
+      if (hit) {
+        const sel = document.getElementById('kpiBranchSelect');
+        if (sel) sel.value = hit.id;
+        onBranchChange(hit.id);
+      }
+    }
+
+    function onManualActualOverride(no, rawVal) {
+      const v = parseFloat(String(rawVal || '').replace(',', '.'));
+      if (isNaN(v)) delete kpiState.actualOverrides[no];
+      else kpiState.actualOverrides[no] = Math.max(0, Math.min(100, Math.round(v)));
+      renderScorecard();
+    }
+
+    function renderBranchBadges() {
+      const host = document.getElementById('kpiBranchStoresBadges');
+      if (!host) return;
+      const b = getBranch();
+      host.innerHTML =
+        b.shopeeStores.map((c) => `<span class="kpi-st-tag sp${c === b.primaryShopee ? ' pri' : ''}" title="Shopee ${c}${c === b.primaryShopee ? ' (Utama KPI #1)' : ''}">SP:${c}${c === b.primaryShopee ? '★' : ''}</span>`).join('') +
+        b.ttsStores.map((c) => `<span class="kpi-st-tag tt${c === b.primaryTts ? ' pri' : ''}" title="TTS/Tokped ${getStoreBaseCode(c)}${c === b.primaryTts ? ' (Utama KPI #1)' : ''}">TT:${getStoreBaseCode(c)}${c === b.primaryTts ? '★' : ''}</span>`).join('');
+    }
+
+    function renderScorecard() {
+      const tbody = document.getElementById('kpiScorecardTbody');
+      const branch = getBranch();
+      let sumLvl = 0, sumVal = 0;
+
+      const rowsHtml = KPI_ROWS_DEF.map((def) => {
+        const act = getEffectiveActual(def.no);
+        const lvl = calcLevel(act, def.scale);
+        const val = lvl * def.bobot;
+        sumLvl += lvl;
+        sumVal += val;
+        return `<tr>
+          <td><b>${def.no}</b></td>
+          <td class="kpi-ind-cell">${esc(def.title)}</td>
+          ${def.scale.map((s, si) => `<td class="${si === 5 ? 'kpi-base-col' : ''}">${s}</td>`).join('')}
+          <td class="kpi-act-cell"><input type="number" class="kpi-inline-num" min="0" max="100" value="${act}" onchange="LiteKpiDashboard.onManualActualOverride(${def.no}, this.value)" title="Klik untuk ubah manual bila perlu"></td>
+          <td class="kpi-lvl-cell">${lvl}</td>
+          <td style="color:#64748b; font-weight:700;">${def.bobot}</td>
+          <td style="font-weight:800; color:#0f172a;">${val}</td>
+        </tr>`;
+      }).join('');
+
+      const scorePct = (sumVal / 10).toFixed(1);
+      if (tbody) {
+        tbody.innerHTML = rowsHtml + `<tr class="kpi-tot-row">
+          <td colspan="14" style="text-align:right; padding-right:12px;">TOTAL</td>
+          <td>${sumLvl}</td>
+          <td>100</td>
+          <td>${sumVal}</td>
+        </tr>`;
+      }
+
+      const big = document.getElementById('kpiFinalScoreBig');
+      const meta = document.getElementById('kpiFinalScoreMeta');
+      const scope = document.getElementById('kpiScopePill');
+      if (big) big.textContent = `${scorePct}%`;
+      if (meta) meta.innerHTML = `Cabang: <b>${esc(branch.name)}</b> • Periode: <b>${MONTHS_SHORT[kpiState.month - 1]} ${kpiState.year}</b><br>Total Value: <b>${sumVal} / 1000</b> • Total Level: <b>${sumLvl}</b>`;
+      if (scope) scope.textContent = `${MONTHS_SHORT[kpiState.month - 1]}-${String(kpiState.year).slice(-2)}`;
+
+      const d = kpiState.data;
+      const proofs = [d.kpi1.proofPng, d.kpi2.proofPng, d.kpi3.proofPng, d.kpi5.proofPng, d.kpi7.proofPng].filter(Boolean).length;
+      const pBadge = document.getElementById('kpiProofBadge');
+      if (pBadge) {
+        pBadge.className = `kpi-pill ${proofs >= 4 ? 'ok' : (proofs > 0 ? 'warn' : 'idle')}`;
+        pBadge.textContent = `${proofs}/5 Gambar Bukti`;
+      }
+      const cBadge = document.getElementById('kpiCollectBadge');
+      if (cBadge) {
+        cBadge.className = `kpi-pill ${kpiState.collectedAt ? 'ok' : 'idle'}`;
+        cBadge.textContent = kpiState.collectedAt ? `✓ ${kpiState.collectedAt}` : 'Belum Collect';
+      }
+    }
+
+    function setPill(id, cls, text) {
+      const el = document.getElementById(id);
+      if (el) { el.className = `kpi-pill ${cls}`; el.textContent = text; }
+    }
+
+    function renderProofImg(wrapId, dataUrl, title) {
+      const el = document.getElementById(wrapId);
+      if (!el) return;
+      el.innerHTML = dataUrl
+        ? `<img src="${dataUrl}" class="kpi-proof-img" alt="${esc(title)}" title="Klik untuk perbesar bukti ${esc(title)}" onclick="if(window.openImageZoomLightbox) openImageZoomLightbox(this.src, '${esc(title)}')">`
+        : '';
+    }
+
+    function renderDetails() {
+      const d = kpiState.data;
+      const b = getBranch();
+
+      // KPI #1
+      const s1 = document.getElementById('kpi1Sub');
+      if (s1) s1.textContent = `Toko Utama: Shopee ${b.primaryShopee} (60/20/20 → /5) + TTS ${getStoreBaseCode(b.primaryTts)} Experience Score (/5)`;
+      if (d.kpi1.ok) {
+        setPill('kpi1Status', 'ok', `Actual: ${d.kpi1.actual}% (${fmtDec(d.kpi1.combinedScore, 2)}/5)`);
+        const b1 = document.getElementById('kpi1Body');
+        if (b1) b1.innerHTML = `<span>Shopee <b>${esc(b.primaryShopee)}</b>: <b>${d.kpi1.shopee?.ok ? `${fmtDec(d.kpi1.shopee.score, 2)}/5` : 'N/A'}</b></span> • ` +
+          `<span>TTS <b>${esc(getStoreBaseCode(b.primaryTts))}</b>: <b>${d.kpi1.tts?.ok ? `${fmtDec(d.kpi1.tts.score, 2)}/5` : 'N/A'}</b></span> • ` +
+          `<span style="color:#0f766e;">Akumulasi: <b>${fmtDec(d.kpi1.combinedScore, 2)}/5 → ${d.kpi1.actual}%</b></span>`;
+      } else {
+        setPill('kpi1Status', d.kpi1.err ? 'err' : 'idle', d.kpi1.err ? 'Gagal' : 'Menunggu');
+        const b1 = document.getElementById('kpi1Body');
+        if (b1 && d.kpi1.err) b1.textContent = d.kpi1.err;
+      }
+      renderProofImg('kpi1ProofWrap', d.kpi1.proofPng, `KPI #1 Performa Toko ${b.name}`);
+
+      // KPI #2
+      if (d.kpi2.ok) {
+        setPill('kpi2Status', 'ok', `Actual: ${d.kpi2.actual}% (${fmtDec(d.kpi2.pct, 2)}%)`);
+        const b2 = document.getElementById('kpi2Body');
+        if (b2) b2.innerHTML = `<span>Tab: <b>${esc(d.kpi2.sheetName)}</b> (${esc(d.kpi2.a1Range)})</span> • ` +
+          `<span>Target: <b>${fmtRp(d.kpi2.target)}</b></span> • <span>Pencapaian: <b>${fmtRp(d.kpi2.pencapaian)}</b></span> • ` +
+          `<span style="color:#0f766e;"><b>${fmtDec(d.kpi2.pct, 2)}%</b></span>`;
+      } else {
+        setPill('kpi2Status', d.kpi2.err ? 'warn' : 'idle', d.kpi2.err ? 'Perlu Link Sheet' : 'Menunggu');
+        const b2 = document.getElementById('kpi2Body');
+        if (b2 && d.kpi2.err) b2.textContent = d.kpi2.err;
+      }
+      renderProofImg('kpi2ProofWrap', d.kpi2.proofPng, `KPI #2 Target Omset ${b.name}`);
+
+      // KPI #3
+      if (d.kpi3.ok) {
+        setPill('kpi3Status', 'ok', `${fmtDec(d.kpi3.pct, 2)}% → Lvl ${d.kpi3.level} (${d.kpi3.actual})`);
+        const b3 = document.getElementById('kpi3Body');
+        if (b3) b3.innerHTML = `<span>Blok: <b>${esc(b.formulaHeader)}</b> (${esc(d.kpi3.a1Range)})</span> • ` +
+          `<span>Leads: <b>${fmtInt(d.kpi3.leads)}</b></span> • <span>Deals: <b>${fmtInt(d.kpi3.deals)}</b></span> • ` +
+          `<span style="color:#0f766e;">Konversi: <b>${fmtDec(d.kpi3.pct, 2)}%</b> → FLOOR Lvl <b>${d.kpi3.level}</b> (Actual <b>${d.kpi3.actual}</b>)</span>`;
+      } else {
+        setPill('kpi3Status', d.kpi3.err ? 'err' : 'idle', d.kpi3.err ? 'Gagal' : 'Menunggu');
+        const b3 = document.getElementById('kpi3Body');
+        if (b3 && d.kpi3.err) b3.textContent = d.kpi3.err;
+      }
+      renderProofImg('kpi3ProofWrap', d.kpi3.proofPng, `KPI #3 FORMULA 5 WAYS ${b.name}`);
+
+      // KPI #4
+      if (d.kpi4.ok) {
+        setPill('kpi4Status', 'ok', `Actual: ${d.kpi4.actual}% (${fmtDec(d.kpi4.pct, 2)}%)`);
+        const b4 = document.getElementById('kpi4Body');
+        if (b4) b4.innerHTML = `<span>Pembeli Baru: <b>${fmtInt(d.kpi4.totalNew)}</b></span> • <span>Pembeli Berulang: <b>${fmtInt(d.kpi4.totalExist)}</b></span> • <span>Total: <b>${fmtInt(d.kpi4.totalAll)}</b></span> • <span style="color:#0f766e;"><b>${fmtDec(d.kpi4.pct, 2)}%</b></span>`;
+        const t4 = document.getElementById('kpi4TableWrap');
+        if (t4) {
+          t4.innerHTML = `<table class="ads-tbl" style="width:100%; font-size:11.2px;"><thead><tr><th>Lapak</th><th style="text-align:right;">Baru</th><th style="text-align:right;">Berulang</th><th style="text-align:right;">Total</th><th style="text-align:right;">%</th></tr></thead><tbody>` +
+            d.kpi4.rows.map((r) => `<tr><td><b>${esc(r.label)}</b></td><td style="text-align:right;">${r.ok ? fmtInt(r.newB) : '-'}</td><td style="text-align:right;">${r.ok ? fmtInt(r.existB) : '-'}</td><td style="text-align:right;">${r.ok ? fmtInt(r.total) : '-'}</td><td style="text-align:right; font-weight:700;">${r.ok ? (r.total > 0 ? fmtDec((r.existB / r.total) * 100, 1) + '%' : '0%') : `<span style="color:#dc2626;">${esc(r.err || 'Err')}</span>`}</td></tr>`).join('') +
+            `</tbody></table>`;
+        }
+      } else {
+        setPill('kpi4Status', d.kpi4.err ? 'err' : 'idle', d.kpi4.err ? 'Gagal' : 'Menunggu');
+      }
+
+      // KPI #5
+      if (d.kpi5.ok) {
+        setPill('kpi5Status', 'ok', `Actual: ${d.kpi5.actual}% (${fmtDec(d.kpi5.pct, 2)}%)`);
+        const b5 = document.getElementById('kpi5Body');
+        if (b5) b5.innerHTML = `<span>Bintang 5: <b>${fmtInt(d.kpi5.totalFive)}</b></span> • <span>Bintang &lt;5: <b style="color:#dc2626;">${fmtInt(d.kpi5.totalBelow)}</b></span> • <span>Total: <b>${fmtInt(d.kpi5.totalAll)}</b></span> • <span style="color:#0f766e;"><b>${fmtDec(d.kpi5.pct, 2)}%</b></span>`;
+        const t5 = document.getElementById('kpi5TableWrap');
+        if (t5) {
+          t5.innerHTML = `<table class="ads-tbl" style="width:100%; font-size:11.2px;"><thead><tr><th>Lapak</th><th style="text-align:right;">5★</th><th style="text-align:right;">&lt;5★</th><th style="text-align:right;">Total</th><th style="text-align:right;">% 5★</th></tr></thead><tbody>` +
+            d.kpi5.rows.map((r) => `<tr><td><b>${esc(r.label)}</b></td><td style="text-align:right;">${r.ok ? fmtInt(r.five) : '-'}</td><td style="text-align:right; color:${r.below > 0 ? '#dc2626' : 'inherit'};">${r.ok ? fmtInt(r.below) : '-'}</td><td style="text-align:right;">${r.ok ? fmtInt(r.total) : '-'}</td><td style="text-align:right; font-weight:700;">${r.ok ? (r.total > 0 ? fmtDec((r.five / r.total) * 100, 1) + '%' : '-') : `<span style="color:#dc2626;">${esc(r.err || 'Err')}</span>`}</td></tr>`).join('') +
+            `</tbody></table>`;
+        }
+      } else {
+        setPill('kpi5Status', d.kpi5.err ? 'err' : 'idle', d.kpi5.err ? 'Gagal' : 'Menunggu');
+      }
+      renderProofImg('kpi5ProofWrap', d.kpi5.proofPng, `KPI #5 Penilaian Bintang 5 ${b.name}`);
+
+      // KPI #7
+      if (d.kpi7.ok) {
+        setPill('kpi7Status', d.kpi7.totalOrders > 0 ? 'ok' : 'err', d.kpi7.totalOrders > 0 ? `Ada ${d.kpi7.totalOrders} Pesanan → 100` : '0 Pesanan → 0');
+        const b7 = document.getElementById('kpi7Body');
+        if (b7) b7.innerHTML = `<span>Streaming: <b>${fmtInt(d.kpi7.totalStreams)} sesi</b></span> • <span>Pengunjung: <b>${fmtInt(d.kpi7.totalViewers)}</b></span> • <span>Pesanan Live: <b style="color:${d.kpi7.totalOrders > 0 ? '#15803d' : '#dc2626'};">${fmtInt(d.kpi7.totalOrders)}</b></span> • <span>Penjualan: <b>${fmtRp(d.kpi7.totalSales)}</b></span>`;
+      } else {
+        setPill('kpi7Status', d.kpi7.err ? 'err' : 'idle', d.kpi7.err ? 'Gagal' : 'Menunggu');
+      }
+      renderProofImg('kpi7ProofWrap', d.kpi7.proofPng, `KPI #7 Shopee Live ${b.name}`);
+    }
+
+    function renderAll() {
+      initControlsOnce();
+      renderBranchBadges();
+      renderScorecard();
+      renderDetails();
+    }
+
+    function activate() {
+      kpiState.active = true;
+      document.getElementById('lmKpiStage')?.classList.add('active');
+      renderAll();
+    }
+
+    function deactivate() {
+      kpiState.active = false;
+      document.getElementById('lmKpiStage')?.classList.remove('active');
+    }
+
+    return {
+      activate,
+      deactivate,
+      collectKpi,
+      downloadExcel,
+      toggleSettings,
+      saveSettings,
+      testGasConnection,
+      onBranchChange,
+      onPeriodChange,
+      onKpi6Input,
+      onManualActualOverride,
+      selectBranchFromStoreCode,
+      buildKpiXlsxBytes,
+      getState: () => kpiState
+    };
+  })();
+  window.LiteKpiDashboard = LiteKpiDashboard;
+
+
+  // ============================================================================
   // v3.1.45: UNIVERSAL SECTION WIDTH & HEIGHT RESIZER ENGINE
   //          Mengaktifkan tarik lebar (X), tinggi (Y), & sudut (XY) di SEMUA
   //          menu & section (Mode Lite + 6 Menu Marketing + Pesanan COS + Mode Desk + Modal)
@@ -75776,7 +78081,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.1.7) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.1.8) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -76501,7 +78806,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '5.1.7';
+        : '5.1.8';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -76746,6 +79051,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         if (tab === 'BROADCAST') { window.LiteBroadcastDashboard?.scanAllSelected?.(); return true; }
         if (tab === 'SPREADSHEET') { window.LiteSheetsDashboard?.loadSheet?.(null, true); return true; }
         if (tab === 'DASHBOARD') { window.LiteAnalyticsDashboard?.syncLiveFromGas?.(true); return true; }
+        if (tab === 'KPI') { window.LiteKpiDashboard?.collectKpi?.(); return true; }
         return false;
       }
 
@@ -76848,7 +79154,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         ['ADS', 'Iklan & Tagihan FIFO', 'Marketing', 'bar-chart'],
         ['BROADCAST', 'Broadcast CRM Multi-Lapak', 'Marketing', 'megaphone'],
         ['SPREADSHEET', 'Spreadsheet (5 Ways 2026 & Recap Ads)', 'Alt+7', 'bar-chart'],
-        ['DASHBOARD', 'Dashboard Analytics (5 Ways × Recap Ads)', 'Alt+8', 'trend-up']
+        ['DASHBOARD', 'Dashboard Analytics (5 Ways × Recap Ads)', 'Alt+8', 'trend-up'],
+        ['KPI', 'KPI Bulanan Tim IMERS (Collect API + Export Excel)', 'Alt+9', 'bar-chart']
       ];
       liteMktTabs.forEach(([key, label, sub, icon]) => {
         items.push({
@@ -77945,7 +80252,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v5.1.7: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v5.1.8: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -78209,7 +80516,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.1.7'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.1.8'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -78421,7 +80728,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '5.1.7',
+        version: '5.1.8',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -78434,7 +80741,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v5.1.7_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v5.1.8_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');
