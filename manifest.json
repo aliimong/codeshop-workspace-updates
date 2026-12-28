@@ -1,9 +1,9 @@
 {
-  "version": "5.2.1",
+  "version": "5.2.2",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "234d50db3f6cda3146c43a046ec98885ba5fb03b2f96d56cc276d4a4a2bb6482",
-  "notes": "v5.2.1 (KPI Excel 1-Sheet Teks & Angka Bersih Tanpa Screenshot + Semua Fitur v5.2.0): • Export Excel KPI (Mode 1 Cabang & Mode ALL Semua Cabang): 100% teks & angka rapi dalam 1 file 1 sheet tanpa screenshot/gambar bukti, teks ringkas mudah dibaca, rumus Excel live otomatis, dan data sumber per lapak tampil jelas; • Collect KPI 1 Cabang & ALL jauh lebih cepat (pure API + GAS tanpa proses capture screenshot webview); • Mencakup seluruh upgrade v5.2.0: 5 Ways Full Collector (10 Tokopedia, 13 TikTok, 16 Shopee), KPI ALL 8 Cabang, & SOP Komplain Unboxing/CCTV Aico v2.2.",
-  "releasedAt": "28 Des 2026 15:40 WIB",
+  "sha256": "ae35e8d9a163c074774760ad12c87a8e8e4a1892d510644b8a412d167c3eff36",
+  "notes": "v5.2.2 (KPI 7 Cabang Full Auto #1–#7: DIY Jateng & Kaltim Nusantara + Range KPI #2 Semua Cabang + Auto KPI #6 BB141:CZ167 vs 5 Ways): • Struktur 7 Cabang KPI: Jakarta, Surabaya Barat, Surabaya Timur, DIY Jateng (Semarang + Yogyakarta), Medan, Makassar, & Kaltim Nusantara (Balikpapan + Samarinda); • KPI #2 Target & Pencapaian Omset: Seluruh 7 link Spreadsheet Data Customer + lokasi range & format tab spesifik (termasuk BC GABUNGAN <BULAN> <TAHUN> untuk DIY Jateng dan BC <BULAN> <TAHUN> GABUNG untuk Kaltim Nusantara) sudah tertanam otomatis; • KPI #6 Tingkat Pesanan Terproses: Full otomatis — Pembilang = SUM BB141:CZ167 dari tab BC <BULAN> <TAHUN> tiap cabang (termasuk penjumlahan Semarang+Yogya & Balikpapan+Samarinda), Penyebut = akumulasi baris PESANAN Shopee + Tokopedia + TikTok dari 5 Ways 2026 (tetap bisa override manual); • Export Excel KPI (1 Cabang & ALL 7 Cabang): 1 File 1 Sheet teks & angka bersih tanpa screenshot dengan rumus Excel dinamis 100% akurat.",
+  "releasedAt": "28 Des 2026 16:25 WIB",
   "installerUrl": ""
 }
