@@ -1,9 +1,9 @@
 {
-  "version": "5.2.4",
+  "version": "5.2.5",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "87b3e5c3cd5e7cdfbd4530f8ae1b100e588e8f5071e1e035d5b48c3a5961dfa2",
-  "notes": "v5.2.4 (Fix Status Toko Tokopedia Mall / Power Shop di Kesehatan Toko & Status Pelanggaran + 10 Template Warna Excel KPI via Klik Simbol Spiral): • Fix Tokopedia Mall & Power Shop (Tidak Lagi Reguler Semua / 0 Mall): Kesehatan Toko & Status Pelanggaran kini memakai API resmi Seller Center (POST /api/v1/governance/topchoice/detail + /api/v3/seller/common/get) dengan unwrap .data, reset cache badge lama (V2), anti-downgrade agar GQL lama tidak menimpa Mall/Power Shop menjadi Reguler, plus opsi Manual Pin per toko di modal Atur URL Profil; • 10 Template Warna Excel KPI (.xlsx): Klik simbol spiral/target (◎) di samping teks 'KPI Tim IMERS' untuk membuka dropdown 10 pilihan tema warna Excel (Burnt Peach, Cobalt & Lime, Berry Pop Blue, Lavender Citrus, Serenity Custard, Yale Sky & Naples, Candy Sky, Powder Ice Cream, Sage Matcha & Sand, Slate Executive Gold) — tersimpan otomatis & langsung diterapkan saat Download Excel 1 Cabang maupun ALL 7 Cabang.",
-  "releasedAt": "29 Des 2026 09:42 WIB",
+  "sha256": "020ed7931f1055f50083462519201a2e6b021a3d48904b3ece735b7a8e7e60da",
+  "notes": "v5.2.5 (Fix Akurat 100% Status Toko Tokopedia Mall / Power Shop / Reguler dari Profil Publik + 10 Template Warna Excel KPI): • Koreksi Seluruh 14 Slug Profil Tokopedia Resmi (codeshop-surabaya-barat, codeshop-surabaya-timur, codeshop-jakarta, codeshop-medan, codeshop-makassar, codeshop-kaltim-nusantara, codeshop-samarinda, beli-barcode, rumah-pos, dst.) + auto-bersih slug lama yang salah; • Deteksi Badge Tokopedia 100% Terverifikasi Tanpa Login: Tier 1 GQL ShopInfoCore menggunakan field resmi 'other-goldos' (isOfficial/shopTier=2/badge_os -> Mall, isGold/shopTier=3/Power Merchant Pro -> Power Shop, selainnya -> Reguler) + Tier 2 fallback DOM https://www.tokopedia.com/{slug}/product membaca computed backgroundImage elemen [data-testid='shopTierTypeHeader'] (bebas kontaminasi SPA __cache antar toko); • Sinkronisasi Authoritative ke Kesehatan Toko & Status Toko & Pelanggaran + reset cache lama (V3); • Termasuk 10 Template Warna Excel KPI (.xlsx) via klik simbol spiral/target (◎) di samping teks 'KPI Tim IMERS'.",
+  "releasedAt": "29 Des 2026 10:52 WIB",
   "installerUrl": ""
 }
