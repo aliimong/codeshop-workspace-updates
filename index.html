@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v5.2.3</title>
+<title>Codeshop Multi-Lapak Workspace v5.2.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4651,7 +4651,7 @@
   .lm-tab-btn.mkt-tab.analytics.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #5eead4; }
   .lm-tab-btn.mkt-tab.kpi.active { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1px #fcd34d; }
 
-  /* === v5.2.3: MARKETING -> MENU KPI (PALETTE PLATINUM #EFF1F3 • DUST GREY #DBD3D8 • DESERT SAND #D8B4A0 • BURNT PEACH #D77A61) === */
+  /* === v5.2.4: MARKETING -> MENU KPI (PALETTE PLATINUM #EFF1F3 • DUST GREY #DBD3D8 • DESERT SAND #D8B4A0 • BURNT PEACH #D77A61) === */
   #lmKpiStage {
     --kpi-plat: #EFF1F3;
     --kpi-dust: #DBD3D8;
@@ -4673,6 +4673,49 @@
     box-shadow: 0 1px 3px rgba(45, 34, 32, 0.06);
   }
   .kpi-top-l, .kpi-top-r { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .kpi-tdd { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+  .kpi-theme-trigger {
+    width: 27px; height: 27px; border-radius: 50%; border: 1.5px solid var(--kpi-dust);
+    background: #ffffff; color: var(--kpi-ink); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; font-size: 14px; line-height: 1; transition: all 0.14s ease;
+    box-shadow: 0 1px 2px rgba(45, 34, 32, 0.08);
+  }
+  .kpi-theme-trigger:hover, .kpi-tdd.open .kpi-theme-trigger {
+    border-color: var(--kpi-peach); background: #FAF0EC; color: var(--kpi-peach-dk);
+    transform: rotate(22deg) scale(1.06);
+  }
+  .kpi-tdd-pop {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 1295000;
+    width: 312px; max-width: 92vw; background: #ffffff; border: 1.5px solid var(--kpi-sand);
+    border-radius: 11px; box-shadow: 0 18px 40px rgba(45, 34, 32, 0.24);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  .kpi-tdd.open .kpi-tdd-pop { display: flex; }
+  .kpi-tdd-head {
+    padding: 8px 11px; background: var(--kpi-plat); border-bottom: 1px solid var(--kpi-dust);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11.2px; font-weight: 800; color: var(--kpi-ink);
+  }
+  .kpi-tdd-list {
+    max-height: 356px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px;
+    background: #ffffff; overscroll-behavior: contain;
+  }
+  .kpi-theme-opt {
+    width: 100%; border: 1.5px solid #e2e8f0; background: #ffffff; border-radius: 8px;
+    padding: 6.5px 9px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; text-align: left; transition: all 0.12s;
+  }
+  .kpi-theme-opt:hover { border-color: var(--kpi-peach); background: #FAF5F2; }
+  .kpi-theme-opt.active { border-color: var(--kpi-peach); background: #F9EAE5; box-shadow: inset 3px 0 0 var(--kpi-peach); }
+  .kpi-to-left { display: flex; flex-direction: column; gap: 1.5px; min-width: 0; }
+  .kpi-to-name { font-size: 11.6px; font-weight: 800; color: var(--kpi-ink); display: inline-flex; align-items: center; gap: 5px; }
+  .kpi-to-sub { font-size: 9.8px; color: var(--kpi-ink-soft); font-family: 'JetBrains Mono', Consolas, monospace; }
+  .kpi-to-swatches { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .kpi-to-dot {
+    width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgba(15, 23, 42, 0.18);
+    display: inline-block; flex-shrink: 0;
+  }
   .kpi-title { font-size: 13.8px; font-weight: 800; color: var(--kpi-ink); letter-spacing: -0.2px; }
   .kpi-sel {
     height: 29px; border: 1.5px solid var(--kpi-dust); border-radius: 7px; padding: 0 9px;
@@ -4860,7 +4903,7 @@
     text-align: center; font-weight: 800; font-size: 11.4px; color: var(--kpi-peach-dk); background: #ffffff; outline: none;
   }
 
-  /* v5.2.3: KPI ALL BRANCHES UNIFIED DASHBOARD (PALETTE BARU) */
+  /* v5.2.4: KPI ALL BRANCHES UNIFIED DASHBOARD (PALETTE BARU) */
   .kpi-all-dash { display: flex; flex-direction: column; gap: 10px; }
   .kpi-all-summary-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
   @media (max-width: 1120px) { .kpi-all-summary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -4930,7 +4973,7 @@
   body.cs-wp-active .kpi-saved-bar,
   body.cs-wp-active .kpi-status-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.82)) !important; }
 
-  /* === v5.2.3: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
+  /* === v5.2.4: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
   #lmAnalyticsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -5058,7 +5101,7 @@
   body.cs-wp-active .an-kpi-card,
   body.cs-wp-active .an-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.2.3: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
+  /* === v5.2.4: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
   .an-omni-wrap { position: relative; flex: 1; min-width: 210px; max-width: 390px; }
   .an-omni-input {
     width: 100%; height: 29px; border-radius: 8px; border: 1.5px solid #cbd5e1;
@@ -5187,7 +5230,7 @@
   #lite-mode-root.lm-skin-monochrome .an-dd-btn.filtered { background: #f4f4f5 !important; border-color: #18181b !important; color: #09090b !important; }
   body.cs-wp-active .an-filter-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.2.3: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
+  /* === v5.2.4: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
   .an-view-tabs {
     display: inline-flex; align-items: center; gap: 2px;
     background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px;
@@ -5290,7 +5333,7 @@
   body.cs-wp-active .an-chart-card,
   body.cs-wp-active .an-tgt-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.2.3: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
+  /* === v5.2.4: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
   .an-roadmap.cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   @media (max-width: 1220px) { .an-roadmap.cols-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .an-roadmap.cols-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -5301,7 +5344,7 @@
     padding: 2px 9px; white-space: nowrap;
   }
 
-  /* === v5.2.3: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
+  /* === v5.2.4: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
   .an-zone-grid {
     display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 9px; flex-shrink: 0;
   }
@@ -5326,7 +5369,7 @@
   #lite-mode-root.lm-skin-gulali .an-zone-card { background: #FFF9FC; border-color: #F3B9D4; }
   body.cs-wp-active .an-zone-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.2.3: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
+  /* === v5.2.4: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
   .an-br-prog-wrap {
     display: none; flex-direction: column; gap: 5px;
     padding: 8px 11px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
@@ -5379,7 +5422,7 @@
   .an-drw-kpi small { font-size: 10.2px; color: #64748b; }
   .an-drw-chart-box { width: 100%; height: 295px; position: relative; }
 
-  /* === v5.2.3: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
+  /* === v5.2.4: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
   .an-widget-hidden { display: none !important; }
   .an-csv-btn {
     height: 26px; padding: 0 8.5px; border: 1px solid #bbf7d0; border-radius: 7px;
@@ -5441,7 +5484,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
   }
 
-  /* === v5.2.3: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
+  /* === v5.2.4: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
   #lmSheetsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -8908,7 +8951,7 @@
 
 
   /* ============================================================================
-     v5.2.3: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v5.2.4: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -9687,7 +9730,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.3</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.4</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -10596,7 +10639,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.2.3</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.2.4</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -10607,7 +10650,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.2.3 → Terbaru: v5.2.3</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.2.4 → Terbaru: v5.2.4</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -10809,7 +10852,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v5.2.3</span>
+        <span class="cs-hub-ver-pill">v5.2.4</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -10995,7 +11038,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.2.3</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.2.4</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -11073,7 +11116,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.2.3</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.2.4</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -11211,7 +11254,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.2.3</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.2.4</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -11281,7 +11324,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.2.3</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.2.4</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -11691,7 +11734,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.3</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.4</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -13010,7 +13053,7 @@
     </div>
   </div>
 
-  <!-- === v5.2.3: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
+  <!-- === v5.2.4: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
   <div id="lmSheetsStage" aria-label="Spreadsheet Marketing 5 Ways">
     <div class="sh-topbar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -13051,7 +13094,7 @@
     </div>
   </div>
 
-  <!-- === v5.2.3: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
+  <!-- === v5.2.4: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
   <div id="lmAnalyticsStage" aria-label="Dashboard Analytics 5 Ways & Recap Ads">
     <div class="an-topbar">
       <div class="an-brand-wrap">
@@ -13096,7 +13139,7 @@
 
     <div id="anStatusBar" class="an-status-bar">
       <span id="anStatusText">Dashboard Analytics Komplit (14 Grafik BI, 14 Cabang 5 Ways, Drawer 360°, Widget Picker, Preset Layout &amp; Export CSV) siap digunakan.</span>
-      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.2.3 • Final (5/5)</span>
+      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.2.4 • Final (5/5)</span>
     </div>
 
     <div class="an-scroll" id="anMainScroll">
@@ -13551,7 +13594,7 @@
           <div class="an-card">
             <div class="an-card-head">
               <div>
-                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.2.3)</div>
+                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.2.4)</div>
                 <div class="an-card-sub">Dibangun bertahap (Tahap 4 dibagi 3 rilis: 4A → 4B → 4C) agar stabil &amp; 100% kompatibel auto-updater</div>
               </div>
             </div>
@@ -13580,11 +13623,21 @@
     </div>
   </div>
 
-  <!-- === v5.2.3: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
+  <!-- === v5.2.4: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
   <div id="lmKpiStage" aria-label="Menu KPI Bulanan Tim IMERS">
     <div class="kpi-topbar">
       <div class="kpi-top-l">
-        <span class="kpi-title">🎯 KPI Tim IMERS</span>
+        <div id="kpiThemeDd" class="kpi-tdd">
+          <button type="button" id="kpiThemeTriggerBtn" class="kpi-theme-trigger" onclick="LiteKpiDashboard.toggleThemeDropdown(event)" title="Klik untuk pilih 10 Template Warna Excel (.xlsx)">🎯</button>
+          <span class="kpi-title">KPI Tim IMERS</span>
+          <div id="kpiThemePop" class="kpi-tdd-pop" onclick="event.stopPropagation()">
+            <div class="kpi-tdd-head">
+              <span>Template Warna Excel (.xlsx)</span>
+              <span id="kpiThemeCurName" class="kpi-snap-tag">Burnt Peach</span>
+            </div>
+            <div id="kpiThemeList" class="kpi-tdd-list"></div>
+          </div>
+        </div>
         <select id="kpiBranchSelect" class="kpi-sel" onchange="LiteKpiDashboard.onBranchChange(this.value)" title="Pilih Cabang target KPI"></select>
         <div id="kpiMonthDd" class="kpi-mdd">
           <button type="button" id="kpiMonthBtn" class="kpi-mdd-btn" onclick="LiteKpiDashboard.toggleMonthDropdown(event)" title="Pilih 1 atau beberapa bulan sekaligus untuk diakumulasi">
@@ -13625,7 +13678,7 @@
       </div>
     </div>
 
-    <!-- v5.2.3: BAR RIWAYAT COLLECT KPI TERSIMPAN LOKAL + BANDINGKAN -->
+    <!-- v5.2.4: BAR RIWAYAT COLLECT KPI TERSIMPAN LOKAL + BANDINGKAN -->
     <div class="kpi-saved-bar">
       <div class="kpi-saved-l">
         <span style="font-weight:800; color:#2D2220;">📂 Riwayat Tersimpan:</span>
@@ -13680,7 +13733,7 @@
     </div>
 
     <div class="kpi-scroll">
-      <!-- v5.2.3: DASHBOARD REKAP SEMUA CABANG (MUNCUL SAAT PILIH OPSI ALL) -->
+      <!-- v5.2.4: DASHBOARD REKAP SEMUA CABANG (MUNCUL SAAT PILIH OPSI ALL) -->
       <div id="kpiCompareWrap" class="kpi-cmp-panel"></div>
       <div id="kpiAllDashWrap" class="kpi-all-dash" style="display:none;"></div>
 
@@ -13838,7 +13891,7 @@
     </div>
   </div>
 
-  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.2.3) -->
+  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.2.4) -->
   <div id="anDrawerBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeDrillDrawer()">
     <div class="an-drawer" role="dialog" aria-modal="true" aria-label="Drill-Down 360° Cabang & Toko">
       <div class="an-drawer-head">
@@ -13893,7 +13946,7 @@
     </div>
   </div>
 
-  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.2.3) -->
+  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.2.4) -->
   <div id="anWidgetModalBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeWidgetPicker()">
     <div class="an-wp-modal" role="dialog" aria-modal="true" aria-label="Atur Widget & Preset Layout Dashboard Analytics">
       <div class="an-wp-head">
@@ -13922,7 +13975,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.2.3) -->
+  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.2.4) -->
   <div id="perfSend5WaysModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendModal()">
     <div class="s5w-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data 5 Ways ke Google Sheets">
       <div class="s5w-head">
@@ -13968,7 +14021,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.2.3 • LINTAS TAHUN 2026/2027+) -->
+  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.2.4 • LINTAS TAHUN 2026/2027+) -->
   <div id="adsSendRecapModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendAdsModal()">
     <div class="sra-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data Iklan ke Recap Ads">
       <div class="s5w-head">
@@ -27264,7 +27317,7 @@
       return;
     }
 
-    // v5.2.3: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
+    // v5.2.4: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
     const hasUnreadableProdCard = effectiveMsgs.some((m) => /judul produk tidak terbaca/i.test(String(m.text || '')));
     const buyerTextAll = lastTextParts.join(' ');
     const needsApiProductLookup = (linkedProducts.length === 0 || hasUnreadableProdCard) && (
@@ -30595,7 +30648,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '5.2.3'
+        version: '5.2.4'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -31669,7 +31722,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.2.3', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.2.4', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -33390,7 +33443,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.2.3)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.2.4)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -34274,14 +34327,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v5.2.3', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v5.2.4', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v5.2.3', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v5.2.4', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -34432,7 +34485,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v5.2.3');
+          const titleHasVer = String(document.title || '').includes('v5.2.4');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -34466,7 +34519,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v5.2.3');
+          showToast('✅ Probe Toast Stack v5.2.4');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -34527,8 +34580,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v5.2.3 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.2.3 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v5.2.4 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.2.4 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -34541,7 +34594,7 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '5.2.3' && res.vDesk.includes('5.2.3') && res.vLite.includes('5.2.3') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '5.2.4' && res.vDesk.includes('5.2.4') && res.vLite.includes('5.2.4') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
@@ -34571,7 +34624,7 @@
           info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.2.3)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.2.4)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -45554,7 +45607,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v5.2.3 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v5.2.4 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -49332,7 +49385,7 @@ ${esc(transTxt)}</div>`
       return detailObj;
     }
 
-    // === TTS PHOTO & VIDEO UPLOAD (v5.2.3: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
+    // === TTS PHOTO & VIDEO UPLOAD (v5.2.4: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg', imgW = 1000, imgH = 1000) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -61330,7 +61383,7 @@ ${esc(transTxt)}</div>`
         ? { ok: false, notLoggedIn: true, err: km.err }
         : await tryDirectList(opCandidates, perNonRt, { fetag: 'fetag', order_type: 'placed' });
 
-      // Extra 5 Ways Shopee endpoints (v5.2.3): Traffic Overview, Sales Funnel (Buyers 1 & 2), Shopee Live, Chat Funnel
+      // Extra 5 Ways Shopee endpoints (v5.2.4): Traffic Overview, Sales Funnel (Buyers 1 & 2), Shopee Live, Chat Funnel
       let extra5w = { traffic: null, funnel: null, live: null, chat: null };
       if (km.ok && !km.notLoggedIn) {
         const mkU = (p, qMap) => {
@@ -61354,7 +61407,7 @@ ${esc(transTxt)}</div>`
         };
       }
 
-      // v5.2.3: Same-Origin Chromium HttpOnly Cookie Rescue (juga dijalankan jika op/extra5w gagal karena SAP/HttpOnly!)
+      // v5.2.4: Same-Origin Chromium HttpOnly Cookie Rescue (juga dijalankan jika op/extra5w gagal karena SAP/HttpOnly!)
       const needExtraRescue = !extra5w.funnel || !extra5w.chat || !op.ok;
       if ((!km.ok && !op.ok) || needExtraRescue) {
         const trySameOriginPerf = async () => {
@@ -61593,7 +61646,7 @@ ${esc(transTxt)}</div>`
       };
     }
 
-    // === v5.2.3: ENRICH TOKOPEDIA (Kartu Produk) & TIKTOK (Kartu Produk, Tayangan LIVE, Impresi Video, Pesan Masuk) ===
+    // === v5.2.4: ENRICH TOKOPEDIA (Kartu Produk) & TIKTOK (Kartu Produk, Tayangan LIVE, Impresi Video, Pesan Masuk) ===
     async function enrichCompassExtra5Ways(code, platform, origin, sellerIdHint, startDate, endDate, targetMap) {
       const cfg = COMPASS_CONFIG[platform];
       const [sy, sm, sd] = String(startDate || '').split('-').map(Number);
@@ -62831,7 +62884,8 @@ ${esc(transTxt)}</div>`
   // ============================================================================
   const StoreProfileBadgeResolver = (() => {
     const LS_SLUGS = 'CODESHOP_PROFILE_SLUGS_V1';
-    const LS_CACHE = 'CODESHOP_PROFILE_BADGE_CACHE_V1';
+    const LS_CACHE = 'CODESHOP_PROFILE_BADGE_CACHE_V2'; // v5.2.4: reset stale V1 'Reguler' cache
+    const LS_MANUAL = 'CODESHOP_PROFILE_BADGE_MANUAL_V1';
     const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 jam
 
     const DEFAULT_SLUGS = {
@@ -62868,7 +62922,8 @@ ${esc(transTxt)}</div>`
     };
 
     let customSlugs = { TIKTOK: {}, SHOPEE: {} };
-    let badgeCache = {}; // `${plat}::${baseCode}` -> { ok, level, slug, profileUrl, source, fetchedAt }
+    let manualBadges = { TIKTOK: {}, SHOPEE: {} };
+    let badgeCache = {}; // `${plat}::${baseCode}` -> { ok, level, slug, profileUrl, source, fetchedAt, isManual }
     const inflight = new Map();
     let modalOpen = false;
     let modalPlatform = 'TIKTOK';
@@ -62885,6 +62940,15 @@ ${esc(transTxt)}</div>`
         }
       } catch (_) {}
       try {
+        const m = JSON.parse(localStorage.getItem(LS_MANUAL) || '{}');
+        if (m && typeof m === 'object') {
+          manualBadges = {
+            TIKTOK: Object.assign({}, m.TIKTOK || {}),
+            SHOPEE: Object.assign({}, m.SHOPEE || {})
+          };
+        }
+      } catch (_) {}
+      try {
         const c = JSON.parse(localStorage.getItem(LS_CACHE) || '{}');
         if (c && typeof c === 'object') badgeCache = c;
       } catch (_) {}
@@ -62892,6 +62956,10 @@ ${esc(transTxt)}</div>`
 
     function saveSlugs() {
       try { localStorage.setItem(LS_SLUGS, JSON.stringify(customSlugs)); } catch (_) {}
+    }
+
+    function saveManuals() {
+      try { localStorage.setItem(LS_MANUAL, JSON.stringify(manualBadges)); } catch (_) {}
     }
 
     function saveCache() {
@@ -62949,17 +63017,161 @@ ${esc(transTxt)}</div>`
         if (low.includes('star') || low.includes('preferred')) return 'Star';
         return 'Reguler';
       }
-      // TOKOPEDIA
       if (!s || s === '-' || low === 'reguler' || low === 'regular' || low === 'toko biasa' || low === 'none' || low === 'normal') {
         return 'Reguler';
       }
       if (low.includes('mall') || low.includes('official')) return 'Mall';
-      if (low.includes('power') || low.includes('gold') || low.includes('star shop') || low.includes('pm')) return 'Power Shop';
+      if (low.includes('power') || low.includes('gold') || low.includes('star shop') || low.includes('pm') || low.includes('top choice') || low.includes('topchoice')) return 'Power Shop';
       return 'Reguler';
+    }
+
+    function getBadgeRank(plat, rawLevel) {
+      const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      const lv = normalizeLevel(p, rawLevel);
+      if (p === 'SHOPEE') {
+        if (lv === 'Shopee Mall') return 4;
+        if (lv === 'Star+') return 3;
+        if (lv === 'Star') return 2;
+        return 1;
+      }
+      if (lv === 'Mall') return 3;
+      if (lv === 'Power Shop') return 2;
+      return 1;
+    }
+
+    function pickHigherLevel(plat, lvA, lvB) {
+      const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      const nA = normalizeLevel(p, lvA);
+      const nB = normalizeLevel(p, lvB);
+      return getBadgeRank(p, nB) > getBadgeRank(p, nA) ? nB : nA;
+    }
+
+    function getManualBadge(plat, code) {
+      const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      const v = manualBadges[p]?.[baseKey(code)];
+      return v ? normalizeLevel(p, v) : '';
+    }
+
+    // Unified parser untuk Seller Center API Tokopedia/TikTok (common/get + topchoice/detail + ahr/metrics)
+    function extractTokopediaLevelFromSellerApi(sellerObj, topChoiceRaw, extraBlobs = []) {
+      const tc = (topChoiceRaw?.data && typeof topChoiceRaw.data === 'object') ? topChoiceRaw.data : (topChoiceRaw || {});
+      const sObj = sellerObj || {};
+      let detected = 'Reguler';
+      const upgrade = (lv) => { detected = pickHigherLevel('TIKTOK', detected, lv); };
+
+      const isNeg = (str) => {
+        const l = String(str || '').toLowerCase();
+        return /not_|non_|non-|ineligible|unqualified|inactive|belum|syarat|kualifikasi|target|expired|lost|bukan/.test(l);
+      };
+      const isTruthy = (v) => v === true || v === 1 || v === '1' || String(v || '').toLowerCase() === 'true';
+
+      // 1. Direct TopChoice Badge fields (resmi Tokopedia x TikTok Shop Power Shop / Mall)
+      const badgeObj = tc.badge || {};
+      const badgeTexts = [
+        badgeObj?.description?.title,
+        badgeObj?.description?.sub_title,
+        badgeObj?.description?.content,
+        badgeObj?.title,
+        badgeObj?.name,
+        badgeObj?.key,
+        badgeObj?.badge_name,
+        badgeObj?.badge_type_name,
+        tc.shop_tier_name,
+        tc.tier_name,
+        tc.level_name
+      ].map((x) => String(x || '').toLowerCase()).filter(Boolean);
+
+      badgeTexts.forEach((bt) => {
+        if (isNeg(bt)) return;
+        if (bt.includes('_mall') || bt.includes('mall') || bt.includes('official_store') || bt.includes('official store') || bt.includes('brand_mall')) {
+          upgrade('Mall');
+        } else if ((bt.includes('power') || bt.includes('pm_') || bt.includes('star_shop') || bt.includes('topchoice') || bt.includes('top_choice')) && badgeObj.status !== false && badgeObj.status !== 0) {
+          upgrade('Power Shop');
+        }
+      });
+      if (isTruthy(badgeObj.status) || isTruthy(badgeObj.is_active) || isTruthy(badgeObj.earned) || isTruthy(badgeObj.has_badge)) {
+        upgrade('Power Shop');
+      }
+      if (Number(badgeObj.badge_type) === 2 || Number(badgeObj.type) === 2 || Number(tc.shop_tier) === 2) {
+        upgrade('Mall');
+      }
+
+      // 2. Direct sellerObj fields dari /api/v3/seller/common/get
+      const tags = Array.isArray(sObj.seller_tags) ? sObj.seller_tags.map((x) => Number(x)) : [];
+      if (tags.includes(12) || tags.includes(1001) || tags.includes(2001)) upgrade('Mall');
+      if (isTruthy(sObj.is_mall) || isTruthy(sObj.is_official) || isTruthy(sObj.is_official_shop) || isTruthy(sObj.is_brand_mall) || isTruthy(sObj.is_tokopedia_mall)) {
+        upgrade('Mall');
+      }
+      if (isTruthy(sObj.is_power_shop) || isTruthy(sObj.is_star_shop) || isTruthy(sObj.is_power_merchant)) {
+        upgrade('Power Shop');
+      }
+      [sObj.shop_type, sObj.seller_type, sObj.shop_label, sObj.seller_level, sObj.shop_level, sObj.brand_type, sObj.shop_tag, sObj.mall_type].forEach((val) => {
+        if (typeof val === 'string' && val && !isNeg(val)) {
+          const l = val.toLowerCase();
+          if (l.includes('mall') || l.includes('official')) upgrade('Mall');
+          else if (l.includes('power') || l.includes('star_shop') || l.includes('star shop') || l.includes('gold')) upgrade('Power Shop');
+        }
+      });
+      if (Number(sObj.shop_type) === 2 || Number(sObj.shop_tier) === 2 || isTruthy(sObj.is_mall_seller)) {
+        upgrade('Mall');
+      }
+
+      // 3. Deep recursive scan untuk menangkap field Mall/PowerShop di struktur nested baru
+      const scanObj = (obj, depth) => {
+        if (!obj || typeof obj !== 'object' || depth > 6) return;
+        if (Array.isArray(obj)) {
+          obj.slice(0, 40).forEach((el) => scanObj(el, depth + 1));
+          return;
+        }
+        const inactiveNode = obj.is_active === false || obj.active === false || obj.qualified === false || obj.is_qualified === false || obj.status === false || obj.status === 0 || String(obj.status || '').toUpperCase() === 'INACTIVE';
+        if (inactiveNode && depth > 0) return;
+
+        Object.keys(obj).forEach((k) => {
+          const kl = k.toLowerCase();
+          const v = obj[k];
+          if (v === null || v === undefined) return;
+          if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'string') {
+            const vs = String(v).toLowerCase().trim();
+            if ((kl === 'is_mall' || kl === 'is_official' || kl === 'is_official_shop' || kl === 'is_brand_mall' || kl === 'is_tokopedia_mall' || kl === 'is_mall_seller' || kl === 'mall_flag') && isTruthy(v)) {
+              upgrade('Mall');
+            } else if ((kl === 'mall_status' || kl === 'official_status') && (isTruthy(v) || vs === 'active' || vs === 'verified' || vs === 'mall' || vs === '2')) {
+              upgrade('Mall');
+            } else if ((kl === 'is_power_shop' || kl === 'is_star_shop' || kl === 'is_power_merchant' || kl === 'power_shop_flag') && isTruthy(v)) {
+              upgrade('Power Shop');
+            } else if ((kl === 'power_shop_status' || kl === 'star_shop_status' || kl === 'power_merchant_status') && (isTruthy(v) || vs === 'active' || vs === 'qualified' || vs === 'earned')) {
+              upgrade('Power Shop');
+            } else if ((kl.includes('badge') || kl.includes('tier') || kl.includes('shop_type') || kl.includes('seller_type') || kl.includes('shop_level') || kl.includes('level_name')) && typeof v === 'string' && vs.length <= 56 && !isNeg(vs)) {
+              if (vs.includes('mall') || vs.includes('official')) upgrade('Mall');
+              else if (vs.includes('power shop') || vs.includes('power_shop') || vs.includes('powershop') || vs.includes('power merchant') || vs.includes('star shop') || vs.includes('star_shop')) upgrade('Power Shop');
+            }
+          } else if (typeof v === 'object') {
+            scanObj(v, depth + 1);
+          }
+        });
+      };
+
+      scanObj(sObj, 0);
+      scanObj(tc, 0);
+      (extraBlobs || []).forEach((b) => scanObj(b, 0));
+
+      return { level: detected, isMall: detected === 'Mall', tc };
     }
 
     function getCachedBadge(plat, code, allowExpired = false) {
       const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      const manual = getManualBadge(p, code);
+      if (manual) {
+        const slug = getSlug(p, code);
+        return {
+          ok: true,
+          level: manual,
+          slug,
+          profileUrl: getProfileUrl(p, slug),
+          source: 'Manual Pin',
+          fetchedAt: Date.now(),
+          isManual: true
+        };
+      }
       const k = `${p}::${baseKey(code)}`;
       const entry = badgeCache[k];
       if (!entry || !entry.ok) return null;
@@ -62967,7 +63179,27 @@ ${esc(transTxt)}</div>`
       return entry;
     }
 
-    // === NODE HTTPS HELPER (KHUSUS GRAPHQL PUBLIK TOKOPEDIA — 0 WEBVIEW) ===
+    function recordOfficialBadge(plat, code, rawLevel, source = 'Seller Center API') {
+      const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      if (getManualBadge(p, code)) return;
+      const lv = normalizeLevel(p, rawLevel);
+      const k = `${p}::${baseKey(code)}`;
+      const prev = badgeCache[k];
+      if (prev && prev.ok && (Date.now() - Number(prev.fetchedAt || 0) <= CACHE_TTL_MS) && getBadgeRank(p, lv) < getBadgeRank(p, prev.level)) {
+        return;
+      }
+      const slug = getSlug(p, code);
+      badgeCache[k] = {
+        ok: true,
+        level: lv,
+        slug,
+        profileUrl: getProfileUrl(p, slug),
+        source,
+        fetchedAt: Date.now()
+      };
+      saveCache();
+    }
+
     function nodePostJson(urlStr, headers, bodyObj, timeoutMs = 12000) {
       return new Promise((resolve) => {
         try {
@@ -63009,119 +63241,194 @@ ${esc(transTxt)}</div>`
       });
     }
 
-    // === TOKOPEDIA PROFILE RESOLVER (TIER 1: GQL ShopInfoCore -> TIER 2: DOM tokopedia.com/{slug}) ===
-    async function fetchTokopediaProfileBadge(code, slug) {
-      const profileUrl = getProfileUrl('TIKTOK', slug);
-      // Tier 1: Public GraphQL ShopInfoCore (super cepat, 0 webview)
-      const gqlPayload = [{
-        operationName: 'ShopInfoCore',
-        variables: { id: 0, domain: slug },
-        query: `query ShopInfoCore($id: Int!, $domain: String) {
-          shopInfoByID(input: {shopIDs: [$id], fields: ["core", "gold_os", "active_product"], domain: $domain, source: "shoppage"}) {
-            result {
-              shopCore { shopID name domain }
-              goldOS { isGold isOfficial badge shopTier }
-            }
-            error { message }
-          }
-        }`
-      }];
-      const rGql = await nodePostJson(
-        'https://gql.tokopedia.com/graphql/ShopInfoCore',
-        { 'X-Tkpd-Lite-Service': 'zeus', 'X-Source': 'tokopedia-lite', 'Referer': profileUrl },
-        gqlPayload,
-        12000
-      );
-      const item = Array.isArray(rGql?.json) ? rGql.json[0]?.data?.shopInfoByID?.result?.[0] : rGql?.json?.data?.shopInfoByID?.result?.[0];
-      if (item && (item.shopCore?.shopID || item.shopCore?.name)) {
-        const g = item.goldOS || {};
-        const badgeStr = String(g.badge || '').toLowerCase();
-        const tierNum = Number(g.shopTier ?? 0);
-        const isOfficial = g.isOfficial === 1 || g.isOfficial === true || tierNum === 2 || /official|mall|os_badge/i.test(badgeStr);
-        const isGold = g.isGold === 1 || g.isGold === true || tierNum === 1 || tierNum === 3 || /gold|power|pm_pro|crown/i.test(badgeStr);
-        const level = isOfficial ? 'Mall' : (isGold ? 'Power Shop' : 'Reguler');
-        return {
-          ok: true,
-          level,
-          shopName: item.shopCore?.name || '',
-          slug,
-          profileUrl,
-          source: 'Profil Tokopedia (GQL)',
-          fetchedAt: Date.now()
-        };
-      }
-
-      // Tier 2 Fallback: Buka langsung halaman profil publik tokopedia.com/{slug} via ephemeral webview
+    async function fetchTokopediaSellerCenterBadge(code) {
       const part = getStorePartition(code);
-      const domRes = await LiteModeEngine.runEphemeralSameOriginTask(
-        part,
-        profileUrl,
-        `(async () => {
-          const deadline = Date.now() + 14000;
-          while (Date.now() < deadline) {
-            if (document.querySelector('[data-testid="shopNameHeader"], h1')) break;
-            await new Promise((r) => setTimeout(r, 250));
-          }
-          await new Promise((r) => setTimeout(r, 600));
-          const h1 = document.querySelector('[data-testid="shopNameHeader"]') || document.querySelector('h1');
-          const shopName = h1 ? (h1.textContent || '').trim() : '';
+      const origins = ['https://seller-id.tokopedia.com', 'https://seller-id.tiktok.com'];
+      for (const origin of origins) {
+        const res = await LiteModeEngine.runEphemeralSameOriginTask(
+          part,
+          `${origin}/robots.txt`,
+          `(async () => {
+            const cm = {};
+            (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+            const csrf = cm.csrftoken || cm.csrf_token || '';
+            const baseH = { Accept: 'application/json, text/plain, */*', 'x-tt-oec-region': 'ID' };
+            if (csrf) baseH['x-csrftoken'] = csrf;
+            const postH = Object.assign({ 'Content-Type': 'application/json' }, baseH);
+            const getJ = (u) => fetch(u, { credentials: 'include', headers: baseH }).then((r) => r.ok ? r.json().catch(() => null) : null).catch(() => null);
+            const postJ = (u, b) => fetch(u, { method: 'POST', credentials: 'include', headers: postH, body: JSON.stringify(b || {}) }).then((r) => r.ok ? r.json().catch(() => null) : null).catch(() => null);
 
-          // 1. Cek JSON embedded page state (goldOS / shopTier / isOfficial / isGold)
-          let jsonTier = '';
-          try {
-            const scripts = Array.from(document.querySelectorAll('script')).map((s) => s.textContent || '').filter((t) => t.includes('isOfficial') || t.includes('shopTier') || t.includes('goldOS'));
-            const blob = scripts.join('\n');
-            if (blob) {
-              const mOff = blob.match(/"isOfficial"\s*:\s*(1|true)/);
-              const mTier = blob.match(/"shopTier"\s*:\s*(\d+)/);
-              const mGold = blob.match(/"isGold"\s*:\s*(1|true)/);
-              const tNum = mTier ? Number(mTier[1]) : 0;
-              if (mOff || tNum === 2) jsonTier = 'Mall';
-              else if (mGold || tNum === 1 || tNum === 3) jsonTier = 'Power Shop';
-              else if (mTier) jsonTier = 'Reguler';
-            }
-          } catch (_) {}
-
-          // 2. Cek DOM badge icon persis di samping nama toko
-          let domTier = '';
-          if (h1) {
-            const wrap = h1.closest('[data-testid="pdpShopHeader"], [data-testid="shopHeader"], section, header, div')?.parentElement || h1.parentElement;
-            const imgs = wrap ? Array.from(wrap.querySelectorAll('img, svg')) : [];
-            for (const el of imgs) {
-              const sig = ((el.getAttribute('alt') || '') + ' ' + (el.getAttribute('src') || '') + ' ' + (el.getAttribute('data-testid') || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();
-              if (/official|mall|badge_os|os_badge|purple/i.test(sig)) { domTier = 'Mall'; break; }
-              if (/power|pm_pro|pm-badge|gold_merchant|gold-merchant|crown|shop_badge_pm/i.test(sig)) { domTier = 'Power Shop'; }
-            }
-          }
-
-          if (!shopName && !jsonTier && !domTier) {
-            return { ok: false, reason: 'Header profil Tokopedia tidak ditemukan' };
-          }
-          return {
-            ok: true,
-            shopName,
-            level: domTier || jsonTier || 'Reguler'
-          };
-        })()`,
-        20000,
-        { priority: true }
-      );
-
-      if (domRes && domRes.ok) {
-        return {
-          ok: true,
-          level: normalizeLevel('TIKTOK', domRes.level),
-          shopName: domRes.shopName || '',
-          slug,
-          profileUrl,
-          source: 'Profil Tokopedia (DOM)',
-          fetchedAt: Date.now()
-        };
+            const rCommon = await getJ('/api/v3/seller/common/get?need_verify_account=true&default_region=ID&version=3');
+            const sellerObj = rCommon?.data?.seller || {};
+            const sId = String(sellerObj.seller_id || rCommon?.data?.account_id || cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '');
+            if (!sId) return { ok: false, reason: 'Belum login di origin ini' };
+            const q = 'aid=4068&locale=id-ID&language=id&oec_seller_id=' + encodeURIComponent(sId) + '&seller_id=' + encodeURIComponent(sId);
+            const rTc = await postJ('/api/v1/governance/topchoice/detail?' + q, { language: 'id-ID', region: 'ID', shop_id: sId, app_id: 4068 });
+            return { ok: true, shopName: sellerObj.shop_name || '', sellerObj, topChoice: rTc || {} };
+          })()`,
+          12000,
+          { priority: true }
+        );
+        if (res && res.ok) {
+          const det = extractTokopediaLevelFromSellerApi(res.sellerObj, res.topChoice);
+          return { ok: true, level: det.level, shopName: res.shopName || '', source: 'Seller Center API (TopChoice)' };
+        }
       }
-      return { ok: false, error: domRes?.reason || domRes?._error || rGql?.error || 'Gagal membaca profil Tokopedia' };
+      return { ok: false };
     }
 
-    // === SHOPEE PROFILE RESOLVER (BACA LANGSUNG shopee.co.id/{username} + get_shop_base) ===
+    async function fetchTokopediaProfileBadge(code, slug) {
+      const profileUrl = getProfileUrl('TIKTOK', slug);
+      let bestLevel = 'Reguler';
+      let bestSource = '';
+      let bestName = '';
+      let anyOk = false;
+
+      // Tier 1: Seller Center API resmi (TopChoice Power Shop + Seller Tags Mall)
+      try {
+        const sc = await fetchTokopediaSellerCenterBadge(code);
+        if (sc && sc.ok) {
+          anyOk = true;
+          bestLevel = pickHigherLevel('TIKTOK', bestLevel, sc.level);
+          bestSource = sc.source;
+          bestName = sc.shopName || bestName;
+          if (bestLevel === 'Mall' || bestLevel === 'Power Shop') {
+            return { ok: true, level: bestLevel, shopName: bestName, slug, profileUrl, source: bestSource, fetchedAt: Date.now() };
+          }
+        }
+      } catch (_) {}
+
+      // Tier 2: Public GraphQL ShopInfoCore (hanya return cepat jika ketemu Mall/Power Shop)
+      if (slug) {
+        const gqlPayload = [{
+          operationName: 'ShopInfoCore',
+          variables: { id: 0, domain: slug },
+          query: `query ShopInfoCore($id: Int!, $domain: String) {
+            shopInfoByID(input: {shopIDs: [$id], fields: ["core", "gold_os", "active_product", "other-goldos"], domain: $domain, source: "shoppage"}) {
+              result {
+                shopCore { shopID name domain }
+                goldOS { isGold isOfficial badge shopTier }
+              }
+              error { message }
+            }
+          }`
+        }];
+        const rGql = await nodePostJson(
+          'https://gql.tokopedia.com/graphql/ShopInfoCore',
+          { 'X-Tkpd-Lite-Service': 'zeus', 'X-Source': 'tokopedia-lite', 'Referer': profileUrl },
+          gqlPayload,
+          10000
+        );
+        const item = Array.isArray(rGql?.json) ? rGql.json[0]?.data?.shopInfoByID?.result?.[0] : rGql?.json?.data?.shopInfoByID?.result?.[0];
+        if (item && (item.shopCore?.shopID || item.shopCore?.name)) {
+          anyOk = true;
+          const g = item.goldOS || {};
+          const badgeStr = String(g.badge || '').toLowerCase();
+          const tierNum = Number(g.shopTier ?? 0);
+          const isOfficial = g.isOfficial === 1 || g.isOfficial === true || tierNum === 2 || /official|mall|os_badge/i.test(badgeStr);
+          const isGold = g.isGold === 1 || g.isGold === true || tierNum === 1 || tierNum === 3 || /gold|power|pm_pro|crown/i.test(badgeStr);
+          const gqlLv = isOfficial ? 'Mall' : (isGold ? 'Power Shop' : 'Reguler');
+          if (getBadgeRank('TIKTOK', gqlLv) > getBadgeRank('TIKTOK', bestLevel)) {
+            bestLevel = gqlLv;
+            bestSource = 'Profil Tokopedia (GQL)';
+          } else if (!bestSource) {
+            bestSource = 'Profil Tokopedia (GQL)';
+          }
+          bestName = item.shopCore?.name || bestName;
+          if (bestLevel === 'Mall' || bestLevel === 'Power Shop') {
+            return { ok: true, level: bestLevel, shopName: bestName, slug, profileUrl, source: bestSource, fetchedAt: Date.now() };
+          }
+        }
+      }
+
+      // Tier 3: Halaman profil publik tokopedia.com/{slug} (DOM + embedded JSON)
+      if (slug) {
+        const part = getStorePartition(code);
+        const domRes = await LiteModeEngine.runEphemeralSameOriginTask(
+          part,
+          profileUrl,
+          `(async () => {
+            const deadline = Date.now() + 14000;
+            while (Date.now() < deadline) {
+              if (document.querySelector('[data-testid="shopNameHeader"], h1')) break;
+              await new Promise((r) => setTimeout(r, 250));
+            }
+            await new Promise((r) => setTimeout(r, 900));
+            const h1 = document.querySelector('[data-testid="shopNameHeader"]') || document.querySelector('h1');
+            const shopName = h1 ? (h1.textContent || '').trim() : '';
+
+            let jsonTier = '';
+            try {
+              const parts = Array.from(document.querySelectorAll('script')).map((s) => s.textContent || '').filter((t) => /isOfficial|shopTier|goldOS|shopBadge|badgeType|isMall|isPowerShop|Power Shop|Official Store|Tokopedia Mall/i.test(t));
+              if (window.__cache && typeof window.__cache === 'object') {
+                try { parts.push(JSON.stringify(window.__cache).slice(0, 120000)); } catch (_) {}
+              }
+              const blob = parts.join('\n');
+              if (blob) {
+                const mOff = blob.match(/"(isOfficial|isMall|is_official|is_mall)"\s*:\s*(1|true)/i);
+                const mTier = blob.match(/"shopTier"\s*:\s*(\d+)/);
+                const mGold = blob.match(/"(isGold|isPowerShop|is_power_shop|isPowerMerchant)"\s*:\s*(1|true)/i);
+                const mBadgeTxt = blob.match(/"(badge|badgeTitle|shopBadge|badgeType)"\s*:\s*"([^"]{2,60})"/i);
+                const tNum = mTier ? Number(mTier[1]) : 0;
+                const bTxt = mBadgeTxt ? mBadgeTxt[2].toLowerCase() : '';
+                if (mOff || tNum === 2 || /official|mall|os_badge|badge_os/.test(bTxt)) jsonTier = 'Mall';
+                else if (mGold || tNum === 1 || tNum === 3 || /power|pm_pro|gold|crown|badge_pm/.test(bTxt)) jsonTier = 'Power Shop';
+                else if (mTier) jsonTier = 'Reguler';
+              }
+            } catch (_) {}
+
+            let domTier = '';
+            if (h1) {
+              const wrap = h1.closest('[data-testid="pdpShopHeader"], [data-testid="shopHeader"], [data-testid="shopInfo"], section, header') || h1.parentElement?.parentElement || h1.parentElement;
+              const nodes = wrap ? Array.from(wrap.querySelectorAll('img, svg, span, div, a')) : [];
+              for (const el of nodes) {
+                const txtShort = (el.textContent || '').trim();
+                const sig = (
+                  (txtShort.length <= 28 ? txtShort : '') + ' ' +
+                  (el.getAttribute('alt') || '') + ' ' +
+                  (el.getAttribute('src') || '') + ' ' +
+                  (el.getAttribute('data-testid') || '') + ' ' +
+                  (el.getAttribute('aria-label') || '') + ' ' +
+                  (el.getAttribute('title') || '')
+                ).toLowerCase();
+                if (!sig.trim()) continue;
+                if (/\bofficial\s*store\b|\btokopedia\s*mall\b|\bmall\b|badge[_-]?os|os[_-]?badge|official[_-]?badge|purple[_-]?badge|mall[_-]?icon|icon[_-]?mall/i.test(sig)) {
+                  domTier = 'Mall'; break;
+                }
+                if (/power\s*shop|power\s*merchant|pm[_-]?pro|badge[_-]?pm|pm[_-]?badge|gold[_-]?merchant|shop[_-]?badge[_-]?pm|crown/i.test(sig)) {
+                  domTier = 'Power Shop';
+                }
+              }
+            }
+
+            if (!shopName && !jsonTier && !domTier) {
+              return { ok: false, reason: 'Header profil Tokopedia tidak ditemukan' };
+            }
+            return { ok: true, shopName, level: domTier || jsonTier || 'Reguler' };
+          })()`,
+          20000,
+          { priority: true }
+        );
+
+        if (domRes && domRes.ok) {
+          anyOk = true;
+          const dLv = normalizeLevel('TIKTOK', domRes.level);
+          if (getBadgeRank('TIKTOK', dLv) > getBadgeRank('TIKTOK', bestLevel)) {
+            bestLevel = dLv;
+            bestSource = 'Profil Tokopedia (DOM)';
+          } else if (!bestSource) {
+            bestSource = 'Profil Tokopedia (DOM)';
+          }
+          bestName = domRes.shopName || bestName;
+        }
+      }
+
+      if (anyOk) {
+        return { ok: true, level: bestLevel, shopName: bestName, slug, profileUrl, source: bestSource || 'Tokopedia Resolver', fetchedAt: Date.now() };
+      }
+      return { ok: false, error: 'Gagal membaca status Mall / Power Shop Tokopedia' };
+    }
+
     async function fetchShopeeProfileBadge(code, username) {
       const profileUrl = getProfileUrl('SHOPEE', username);
       const part = getStorePartition(code);
@@ -63150,7 +63457,6 @@ ${esc(transTxt)}</div>`
             }
           } catch (_) {}
 
-          // Coba panggil langsung API publik storefront get_shop_base dari origin shopee.co.id
           let directBase = null;
           try {
             const r = await fetch('/api/v4/shop/get_shop_base?entry_point=ShopByPDP&need_cancel_rate=true&request_source=shop_home_page&version=1&username=' + encodeURIComponent(uname), {
@@ -63179,15 +63485,9 @@ ${esc(transTxt)}</div>`
             if (base.is_official_shop === true || base.is_official_shop === 1) level = 'Shopee Mall';
             else if (base.is_preferred_plus_seller === true || base.is_preferred_plus_seller === 1) level = 'Star+';
             else if (base.is_shopee_verified === true || base.is_shopee_verified === 1) level = 'Star';
-            return {
-              ok: true,
-              level,
-              shopName: base.name || '',
-              sourceTag: 'Profil Shopee (API)'
-            };
+            return { ok: true, level, shopName: base.name || '', sourceTag: 'Profil Shopee (API)' };
           }
 
-          // Fallback baca DOM kartu profil toko (persis badge Star / Star+ / Mall di bawah avatar)
           const card = document.querySelector('.section-seller-overview-horizontal, .section-seller-overview, [class*="seller-overview"]') || document.body;
           const h1 = card.querySelector('h1, .section-seller-overview-horizontal__portrait-name');
           const shopName = h1 ? (h1.textContent || '').trim() : '';
@@ -63203,27 +63503,14 @@ ${esc(transTxt)}</div>`
           if (!shopName && !domTier) {
             return { ok: false, reason: 'Halaman profil Shopee butuh verifikasi / belum termuat' };
           }
-          return {
-            ok: true,
-            level: domTier || 'Reguler',
-            shopName,
-            sourceTag: 'Profil Shopee (DOM)'
-          };
+          return { ok: true, level: domTier || 'Reguler', shopName, sourceTag: 'Profil Shopee (DOM)' };
         })()`,
         22000,
         { priority: true }
       );
 
       if (res && res.ok) {
-        return {
-          ok: true,
-          level: normalizeLevel('SHOPEE', res.level),
-          shopName: res.shopName || '',
-          slug: username,
-          profileUrl,
-          source: res.sourceTag || 'Profil Shopee',
-          fetchedAt: Date.now()
-        };
+        return { ok: true, level: normalizeLevel('SHOPEE', res.level), shopName: res.shopName || '', slug: username, profileUrl, source: res.sourceTag || 'Profil Shopee', fetchedAt: Date.now() };
       }
       return { ok: false, error: res?.reason || res?._error || 'Gagal membaca profil Shopee' };
     }
@@ -63248,13 +63535,21 @@ ${esc(transTxt)}</div>`
       const force = Boolean(opts.force);
       const fallbackUsername = String(opts.fallbackUsername || '').trim();
 
+      const manual = getManualBadge(p, code);
+      if (manual) {
+        const slug = getSlug(p, code, fallbackUsername);
+        const rec = { ok: true, level: manual, slug, profileUrl: getProfileUrl(p, slug), source: 'Manual Pin', fetchedAt: Date.now(), isManual: true };
+        notifyDashboards(p, code, rec);
+        return rec;
+      }
+
       if (!force) {
         const cached = getCachedBadge(p, code, false);
         if (cached) return cached;
       }
 
       const slug = getSlug(p, code, fallbackUsername);
-      if (!slug) {
+      if (!slug && p === 'SHOPEE') {
         return { ok: false, error: 'URL/slug profil toko belum diatur' };
       }
 
@@ -63268,6 +63563,11 @@ ${esc(transTxt)}</div>`
             ? await fetchShopeeProfileBadge(code, slug)
             : await fetchTokopediaProfileBadge(code, slug);
           if (res && res.ok) {
+            const prev = badgeCache[cacheKey];
+            if (!force && prev && prev.ok && getBadgeRank(p, res.level) < getBadgeRank(p, prev.level)) {
+              res.level = prev.level;
+              res.source = prev.source;
+            }
             badgeCache[cacheKey] = res;
             saveCache();
             notifyDashboards(p, code, res);
@@ -63282,14 +63582,18 @@ ${esc(transTxt)}</div>`
       return await promise;
     }
 
-    // === RENDER VISUAL BADGE PILL SERAGAM ===
     function renderBadgePill(plat, rawLevel, code = '') {
       const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      const manual = code ? getManualBadge(p, code) : '';
       const cached = code ? getCachedBadge(p, code, true) : null;
-      const lv = normalizeLevel(p, (cached && cached.ok) ? cached.level : rawLevel);
-      const tip = cached && cached.ok
-        ? `Sumber: ${cached.source} (${cached.profileUrl})`
-        : `Status level toko (${lv})`;
+      const lv = manual
+        ? manual
+        : ((cached && cached.ok) ? pickHigherLevel(p, rawLevel, cached.level) : normalizeLevel(p, rawLevel));
+      const tip = manual
+        ? `Manual Pin: ${manual} (ubah di Atur URL Profil)`
+        : (cached && cached.ok && getBadgeRank(p, cached.level) >= getBadgeRank(p, rawLevel)
+          ? `Sumber: ${cached.source}${cached.profileUrl ? ' (' + cached.profileUrl + ')' : ''}`
+          : `Status level toko (${lv})`);
 
       if (p === 'SHOPEE') {
         if (lv === 'Shopee Mall') return `<span class="spb-pill sp-mall" title="${esc(tip)}"><span class="spb-dot"></span>Shopee Mall</span>`;
@@ -63297,13 +63601,11 @@ ${esc(transTxt)}</div>`
         if (lv === 'Star') return `<span class="spb-pill sp-star" title="${esc(tip)}"><span class="spb-dot"></span>Star</span>`;
         return `<span class="spb-pill reg" title="${esc(tip)}">Reguler</span>`;
       }
-      // TOKOPEDIA
       if (lv === 'Mall') return `<span class="spb-pill tp-mall" title="${esc(tip)}"><span class="spb-dot"></span>Mall</span>`;
       if (lv === 'Power Shop') return `<span class="spb-pill tp-ps" title="${esc(tip)}"><span class="spb-dot"></span>Power Shop</span>`;
       return `<span class="spb-pill reg" title="${esc(tip)}">Reguler</span>`;
     }
 
-    // === REFRESH BATCH DARI TOMBOL TOOLBAR ===
     async function refreshPlatformStores(plat, storeCodes, statusCb = null) {
       const p = plat === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
       const list = Array.isArray(storeCodes) && storeCodes.length
@@ -63312,7 +63614,7 @@ ${esc(transTxt)}</div>`
       if (!list.length) return { ok: 0, fail: 0 };
 
       let ok = 0, fail = 0, done = 0;
-      const conc = p === 'TIKTOK' ? 5 : 3;
+      const conc = p === 'TIKTOK' ? 4 : 3;
       let cursor = 0;
       const workers = Array.from({ length: Math.min(conc, list.length) }, async () => {
         while (cursor < list.length) {
@@ -63336,12 +63638,11 @@ ${esc(transTxt)}</div>`
       }
       const list = stores.filter((c) => getStorePlatform(c) === plat);
       if (!list.length) { showToast('Belum ada toko untuk platform ini.'); return; }
-      showToast(`Mengambil badge dari halaman profil ${list.length} toko ${plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia'}...`);
+      showToast(`Mengambil badge Mall / Power Shop ${list.length} toko ${plat === 'SHOPEE' ? 'Shopee' : 'Tokopedia'}...`);
       const res = await refreshPlatformStores(plat, list);
       showToast(`Badge profil selesai: ${res.ok} sukses${res.fail ? `, ${res.fail} gagal` : ''}.`);
     }
 
-    // === MODAL CONFIG URL PROFIL TOKO ===
     function openConfigModal(originTab) {
       if (originTab === 'HEALTH') {
         modalPlatform = document.getElementById('healthPlatformSelect')?.value === 'TIKTOK' ? 'TIKTOK' : 'SHOPEE';
@@ -63363,6 +63664,26 @@ ${esc(transTxt)}</div>`
       renderModal();
     }
 
+    function setManualBadge(bk, rawVal) {
+      const p = modalPlatform === 'SHOPEE' ? 'SHOPEE' : 'TIKTOK';
+      const val = String(rawVal || '').trim();
+      if (!val) {
+        delete manualBadges[p][bk];
+      } else {
+        manualBadges[p][bk] = normalizeLevel(p, val);
+      }
+      saveManuals();
+      const storeCode = p === 'TIKTOK' ? `TK_${bk}` : bk;
+      const slug = getSlug(p, storeCode);
+      if (val) {
+        notifyDashboards(p, storeCode, {
+          ok: true, level: manualBadges[p][bk], slug, profileUrl: getProfileUrl(p, slug),
+          source: 'Manual Pin', fetchedAt: Date.now(), isManual: true
+        });
+      }
+      renderModal();
+    }
+
     function getAllKnownCodesForModal(plat) {
       const set = new Set();
       stores.filter((c) => getStorePlatform(c) === plat).forEach((c) => set.add(baseKey(c)));
@@ -63381,10 +63702,14 @@ ${esc(transTxt)}</div>`
       if (!body) return;
       const prefix = modalPlatform === 'SHOPEE' ? 'shopee.co.id/' : 'tokopedia.com/';
       const keys = getAllKnownCodesForModal(modalPlatform);
+      const levelOpts = modalPlatform === 'SHOPEE'
+        ? ['', 'Shopee Mall', 'Star+', 'Star', 'Reguler']
+        : ['', 'Mall', 'Power Shop', 'Reguler'];
 
       const rows = keys.map((bk) => {
         const storeCode = modalPlatform === 'TIKTOK' ? `TK_${bk}` : bk;
         const slug = getSlug(modalPlatform, storeCode);
+        const manualVal = manualBadges[modalPlatform]?.[bk] || '';
         const cached = getCachedBadge(modalPlatform, storeCode, true);
         const badgeHtml = cached && cached.ok
           ? renderBadgePill(modalPlatform, cached.level, storeCode)
@@ -63394,16 +63719,21 @@ ${esc(transTxt)}</div>`
           : '-';
 
         return `<tr>
-          <td style="font-weight:800; width:95px;">${esc(bk)}</td>
+          <td style="font-weight:800; width:82px;">${esc(bk)}</td>
           <td>
             <div style="display:flex; align-items:center; gap:5px;">
-              <span style="font-size:10.6px; color:#64748b; white-space:nowrap;">${prefix}</span>
-              <input type="text" class="spb-slug-inp" data-spb-key="${esc(bk)}" value="${esc(slug)}" placeholder="slug-toko atau paste URL lengkap">
+              <span style="font-size:10.4px; color:#64748b; white-space:nowrap;">${prefix}</span>
+              <input type="text" class="spb-slug-inp" data-spb-key="${esc(bk)}" value="${esc(slug)}" placeholder="slug-toko atau URL lengkap">
             </div>
           </td>
-          <td style="width:125px;">${badgeHtml}</td>
-          <td style="font-size:10.5px; color:#64748b; width:175px;">${esc(srcTxt)}</td>
-          <td style="width:74px; text-align:right;">
+          <td style="width:118px;">${badgeHtml}</td>
+          <td style="width:116px;">
+            <select class="pu-select" style="height:25px; font-size:10.6px; width:100%;" onchange="StoreProfileBadgeResolver.setManualBadge('${esc(bk)}', this.value)" title="Auto = deteksi otomatis, atau pilih manual jika ingin dikunci">
+              ${levelOpts.map((o) => `<option value="${esc(o)}" ${manualVal === o ? 'selected' : ''}>${o ? 'Pin: ' + o : 'Auto'}</option>`).join('')}
+            </select>
+          </td>
+          <td style="font-size:10.4px; color:#64748b; width:155px;">${esc(srcTxt)}</td>
+          <td style="width:62px; text-align:right;">
             <button type="button" class="pu-mini-btn" style="height:24px; padding:0 8px; font-size:10.5px;" onclick="StoreProfileBadgeResolver.testSingleFromModal('${esc(bk)}')">Cek</button>
           </td>
         </tr>`;
@@ -63411,9 +63741,10 @@ ${esc(transTxt)}</div>`
 
       body.innerHTML = `<table class="spb-tbl">
         <thead><tr>
-          <th>Kode Toko</th>
+          <th>Toko</th>
           <th>Slug / URL Profil Toko</th>
-          <th>Badge Terdeteksi</th>
+          <th>Badge Aktif</th>
+          <th>Mode Badge</th>
           <th>Sumber &amp; Waktu</th>
           <th style="text-align:right;">Aksi</th>
         </tr></thead>
@@ -63429,8 +63760,6 @@ ${esc(transTxt)}</div>`
         if (!bk) return;
         if (cleaned && cleaned !== DEFAULT_SLUGS[modalPlatform]?.[bk]) {
           customSlugs[modalPlatform][bk] = cleaned;
-        } else if (!cleaned) {
-          delete customSlugs[modalPlatform][bk];
         } else {
           delete customSlugs[modalPlatform][bk];
         }
@@ -63442,16 +63771,18 @@ ${esc(transTxt)}</div>`
       readInputsIntoCustomSlugs();
       renderModal();
       const st = document.getElementById('spbModalStatus');
-      if (st) st.textContent = 'URL profil tersimpan. Klik "Cek Semua Badge Sekarang" untuk menyegarkan badge.';
-      showToast('Daftar URL profil toko berhasil disimpan.');
+      if (st) st.textContent = 'Pengaturan profil & mode badge tersimpan.';
+      showToast('Pengaturan URL profil & badge berhasil disimpan.');
     }
 
     function resetDefaultSlugs() {
-      openConfirmModal('Reset URL Profil', 'Kembalikan daftar URL profil ke default Codeshop?', 'Ya, Reset', () => {
+      openConfirmModal('Reset URL Profil', 'Kembalikan daftar URL profil & manual pin ke default Auto Codeshop?', 'Ya, Reset', () => {
         customSlugs[modalPlatform] = {};
+        manualBadges[modalPlatform] = {};
         saveSlugs();
+        saveManuals();
         renderModal();
-        showToast('URL profil dikembalikan ke default Codeshop.');
+        showToast('URL profil & badge dikembalikan ke default Auto.');
       }, { danger: true });
     }
 
@@ -63459,11 +63790,11 @@ ${esc(transTxt)}</div>`
       readInputsIntoCustomSlugs();
       const storeCode = modalPlatform === 'TIKTOK' ? `TK_${bk}` : bk;
       const st = document.getElementById('spbModalStatus');
-      if (st) st.textContent = `Mengecek halaman profil ${bk}...`;
+      if (st) st.textContent = `Mengecek status Mall / Power Shop ${bk}...`;
       const res = await resolveStoreBadge(modalPlatform, storeCode, { force: true });
       renderModal();
       if (res && res.ok) {
-        if (st) st.textContent = `${bk}: ${res.level} (${res.source} — ${res.profileUrl})`;
+        if (st) st.textContent = `${bk}: ${res.level} (${res.source})`;
       } else {
         if (st) st.textContent = `${bk}: Gagal (${res?.error || 'Tidak ditemukan'})`;
       }
@@ -63478,13 +63809,13 @@ ${esc(transTxt)}</div>`
       if (btn) btn.disabled = true;
       const keys = getAllKnownCodesForModal(modalPlatform);
       const codes = keys.map((bk) => (modalPlatform === 'TIKTOK' ? `TK_${bk}` : bk));
-      if (st) st.textContent = `Mengecek profil 0/${codes.length} toko...`;
+      if (st) st.textContent = `Mengecek 0/${codes.length} toko...`;
       try {
         const res = await refreshPlatformStores(modalPlatform, codes, (done, tot, ok, fail) => {
-          if (st) st.textContent = `Mengecek profil ${done}/${tot} toko (${ok} sukses, ${fail} gagal)...`;
+          if (st) st.textContent = `Mengecek ${done}/${tot} toko (${ok} sukses, ${fail} gagal)...`;
           renderModal();
         });
-        if (st) st.textContent = `Selesai: ${res.ok} badge profil berhasil disinkronkan (${res.fail} gagal).`;
+        if (st) st.textContent = `Selesai: ${res.ok} badge berhasil disinkronkan (${res.fail} gagal).`;
         renderModal();
       } finally {
         modalBusy = false;
@@ -63500,7 +63831,11 @@ ${esc(transTxt)}</div>`
       getSlug,
       getProfileUrl,
       normalizeLevel,
+      getBadgeRank,
+      pickHigherLevel,
+      extractTokopediaLevelFromSellerApi,
       getCachedBadge,
+      recordOfficialBadge,
       resolveStoreBadge,
       renderBadgePill,
       refreshPlatformStores,
@@ -63508,6 +63843,7 @@ ${esc(transTxt)}</div>`
       openConfigModal,
       closeConfigModal,
       switchModalPlatform,
+      setManualBadge,
       saveModalSlugs,
       resetDefaultSlugs,
       testSingleFromModal,
@@ -64157,20 +64493,22 @@ ${esc(transTxt)}</div>`
 
             const cm = {};
             (document.cookie || '').split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) cm[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+            const csrf = cm.csrftoken || cm.csrf_token || '';
             const cSid = cm.oec_seller_id_unified_seller_env || cm.oec_seller_id || '';
-            const sidQs = cSid ? ('&oec_seller_id=' + encodeURIComponent(cSid) + '&seller_id=' + encodeURIComponent(cSid)) : '';
-            const hdrs = { Accept: 'application/json, text/plain, */*', 'X-Tt-Oec-Region': 'ID' };
+            const hdrs = { Accept: 'application/json, text/plain, */*', 'x-tt-oec-region': 'ID' };
+            if (csrf) hdrs['x-csrftoken'] = csrf;
+            const postH = Object.assign({ 'Content-Type': 'application/json' }, hdrs);
             const safeGet = (u) => origFetch(u, { credentials: 'include', headers: hdrs }).then((r) => r.ok ? r.json().catch(() => null) : null).catch(() => null);
+            const safePost = (u, b) => origFetch(u, { method: 'POST', credentials: 'include', headers: postH, body: JSON.stringify(b || {}) }).then((r) => r.ok ? r.json().catch(() => null) : null).catch(() => null);
 
-            const apiPromise = Promise.all([
-              safeGet('/api/v3/seller/common/get?locale=id-ID&aid=4068' + sidQs),
-              safeGet('/api/v1/seller/power_shop/info?locale=id-ID&aid=4068' + sidQs),
-              safeGet('/api/v1/seller/star_shop/info?locale=id-ID&aid=4068' + sidQs),
-              safeGet('/api/v1/seller/badge/list?locale=id-ID&aid=4068' + sidQs),
-              safeGet('/api/v1/shop_health/power_shop/status?locale=id-ID&aid=4068' + sidQs),
-              safeGet('/api/v1/seller/mall/status?locale=id-ID&aid=4068' + sidQs),
-              safeGet('/api/v1/growth/power_shop/overview?locale=id-ID&aid=4068' + sidQs)
-            ]);
+            const apiPromise = (async () => {
+              const rCommon = await safeGet('/api/v3/seller/common/get?need_verify_account=true&default_region=ID&version=3');
+              const sellerObj = rCommon?.data?.seller || {};
+              const sId = String(sellerObj.seller_id || rCommon?.data?.account_id || cSid || '');
+              const commonQ = 'aid=4068&locale=id-ID&language=id' + (sId ? ('&oec_seller_id=' + encodeURIComponent(sId) + '&seller_id=' + encodeURIComponent(sId)) : '');
+              const rTopChoice = sId ? await safePost('/api/v1/governance/topchoice/detail?' + commonQ, { language: 'id-ID', region: 'ID', shop_id: sId, app_id: 4068 }) : null;
+              return { sellerObj, topChoice: rTopChoice || {}, list: [rCommon, rTopChoice].filter(Boolean) };
+            })();
 
             const deadline = Date.now() + 18000;
             while (Date.now() < deadline) {
@@ -64185,8 +64523,10 @@ ${esc(transTxt)}</div>`
               return { ok: false, reason: 'Halaman Health Center belum selesai termuat' };
             }
 
-            const directRes = await apiPromise;
-            directRes.forEach((j, idx) => {
+            const directBundle = await apiPromise;
+            const sellerObjDirect = directBundle?.sellerObj || {};
+            const topChoiceDirect = directBundle?.topChoice || {};
+            (directBundle?.list || []).forEach((j, idx) => {
               if (j && typeof j === 'object') apiBlobs.push({ u: 'direct_' + idx, j });
             });
 
@@ -64306,9 +64646,11 @@ ${esc(transTxt)}</div>`
 
             return {
               ok: true,
-              toko: txt(document.querySelector('[data-uid="unified-nav-bar:profile"] bdi')),
+              toko: txt(document.querySelector('[data-uid="unified-nav-bar:profile"] bdi')) || sellerObjDirect.shop_name || '',
               statusLabel: directTxt(document.querySelector('[data-btm="c73012"] .text-3xl')),
               level: finalLevel,
+              sellerObj: sellerObjDirect,
+              topChoice: topChoiceDirect,
               skorAHR: toInt(txt(document.querySelector('#key-info-ahr [data-btm="c9395"]'))),
               settlementHari: toInt(txt(document.querySelector('#key-info-settlement .text-brand'))),
               policyViolations: policyTotal,
@@ -64326,10 +64668,23 @@ ${esc(transTxt)}</div>`
         if (res?.ok) {
           const onlineInfo = LiteModeEngine.markStoreSessionOnline(code, { baseUrl: origin, shopName: getStoreDisplayCode(code) });
           if (onlineInfo) { hState.storeLogin.set(code, onlineInfo); renderStoreBar(); }
+          let mergedLevel = normalizeStoreLevel('TIKTOK', res.level);
+          if (window.StoreProfileBadgeResolver) {
+            const apiDet = StoreProfileBadgeResolver.extractTokopediaLevelFromSellerApi(res.sellerObj, res.topChoice);
+            mergedLevel = StoreProfileBadgeResolver.pickHigherLevel('TIKTOK', mergedLevel, apiDet.level);
+          }
           try {
             const pb = await badgePromise;
-            if (pb && pb.ok && pb.level) res.level = pb.level;
+            if (pb && pb.ok && pb.level) {
+              mergedLevel = pb.isManual
+                ? pb.level
+                : (window.StoreProfileBadgeResolver ? StoreProfileBadgeResolver.pickHigherLevel('TIKTOK', mergedLevel, pb.level) : pb.level);
+            }
           } catch (_) {}
+          res.level = mergedLevel;
+          if (window.StoreProfileBadgeResolver) {
+            StoreProfileBadgeResolver.recordOfficialBadge('TIKTOK', code, mergedLevel, 'Kesehatan Toko (TopChoice API)');
+          }
           return scoreRecord('TIKTOK', res);
         }
         lastErr = res?.reason || res?._error || lastErr;
@@ -64928,8 +65283,13 @@ ${esc(transTxt)}</div>`
         if (!rec || !rec.ok) return;
         const [kp, kc] = k.split('::');
         if (kp === plat && (k === targetKey || getStoreBaseCode(kc).toUpperCase() === bk)) {
-          rec.level = badgeRec.level;
-          changed = true;
+          const nextLv = badgeRec.isManual
+            ? badgeRec.level
+            : (window.StoreProfileBadgeResolver ? StoreProfileBadgeResolver.pickHigherLevel(plat, rec.level, badgeRec.level) : badgeRec.level);
+          if (nextLv !== rec.level) {
+            rec.level = nextLv;
+            changed = true;
+          }
         }
       });
       if (changed) {
@@ -65857,18 +66217,25 @@ ${esc(transTxt)}</div>`
             else if (mg.code === '020300' || /layanan/i.test(mg.name || '')) sesLayanan = sc;
           });
 
-          // Power Shop / TopChoice Detail + Prioritas Utama Badge dari Halaman Profil Toko Tokopedia
-          const tc = res.topChoice || {};
-          const badgeTitle = String(tc.badge?.description?.title || '').toLowerCase();
-          let isMall = badgeTitle.includes('_mall') || (Array.isArray(res.sellerObj?.seller_tags) && res.sellerObj.seller_tags.includes(12));
-          let levelBulanIni = isMall ? 'Mall' : (tc.badge?.status === true ? 'Power Shop' : 'Reguler');
+          // Power Shop / TopChoice Detail (unwrap .data bila dibungkus) + Anti-Downgrade dengan Badge Profil
+          const detTc = window.StoreProfileBadgeResolver
+            ? StoreProfileBadgeResolver.extractTokopediaLevelFromSellerApi(res.sellerObj, res.topChoice)
+            : { level: 'Reguler', isMall: false, tc: (res.topChoice?.data || res.topChoice || {}) };
+          const tc = detTc.tc || (res.topChoice?.data || res.topChoice || {});
+          let levelBulanIni = detTc.level || 'Reguler';
+          let isMall = (levelBulanIni === 'Mall');
           try {
             const pb = await badgePromise;
             if (pb && pb.ok && pb.level) {
-              levelBulanIni = pb.level;
-              isMall = (pb.level === 'Mall');
+              levelBulanIni = pb.isManual
+                ? pb.level
+                : (window.StoreProfileBadgeResolver ? StoreProfileBadgeResolver.pickHigherLevel('TIKTOK', levelBulanIni, pb.level) : pb.level);
+              isMall = (levelBulanIni === 'Mall');
             }
           } catch (_) {}
+          if (window.StoreProfileBadgeResolver) {
+            StoreProfileBadgeResolver.recordOfficialBadge('TIKTOK', code, levelBulanIni, 'Status & Pelanggaran (TopChoice API)');
+          }
           const resStatus = Number(tc.result?.status ?? 0);
           const kualifikasiBulanDepan = isMall ? 'Mall' : (resStatus === 4 ? 'Memenuhi' : 'Belum Memenuhi');
 
@@ -67157,8 +67524,11 @@ ${esc(transTxt)}</div>`
             rec.statusSeller = badgeRec.level;
             rec.eval = evaluateShopeeRow(rec, kc);
           } else {
-            rec.levelBulanIni = badgeRec.level;
-            if (badgeRec.level === 'Mall') {
+            const nextLv = badgeRec.isManual
+              ? badgeRec.level
+              : (window.StoreProfileBadgeResolver ? StoreProfileBadgeResolver.pickHigherLevel('TIKTOK', rec.levelBulanIni, badgeRec.level) : badgeRec.level);
+            rec.levelBulanIni = nextLv;
+            if (nextLv === 'Mall') {
               rec.kualifikasiBulanDepan = 'Mall';
               rec.psPeriodePenyesuaian = 'Mall';
             }
@@ -70737,7 +71107,7 @@ ${esc(transTxt)}</div>`
   window.LiteBroadcastDashboard = LiteBroadcastDashboard;
 
   // ============================================================================
-  // v5.2.3: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
+  // v5.2.4: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
   //          Multi-Submenu + Merged Cells + Read/Write + Batch Kirim 1-Klik (Performa Toko & Iklan)
   // ============================================================================
   const LiteSheetsDashboard = (() => {
@@ -71812,7 +72182,7 @@ ${esc(transTxt)}</div>`
   window.LiteSheetsDashboard = LiteSheetsDashboard;
 
   // ============================================================================
-  // v5.2.3: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
+  // v5.2.4: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
   //         7 Grafik Estetik Overview & 5 Ways 2026 + Switcher Tipe Chart per Kartu
   //         + Export PNG 2x + Adaptif 5 Skin Codeshop Lite + Filter Multi-Select + Omni-Search
   // ============================================================================
@@ -72069,7 +72439,7 @@ ${esc(transTxt)}</div>`
 
     function saveAnalyticsCacheToDisk() {
       const payload = {
-        version: '5.2.3',
+        version: '5.2.4',
         lastSyncedAt: anState.lastSyncedAt,
         anomalies: anState.anomalies,
         data: anState.data
@@ -75351,7 +75721,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.LiteAnalyticsDashboard = LiteAnalyticsDashboard;
 
   // ============================================================================
-  // v5.2.3: MARKETING -> MENU KPI BULANAN TIM IMERS
+  // v5.2.4: MARKETING -> MENU KPI BULANAN TIM IMERS
   //         AUTO-COLLECT API (SHOPEE + TTS/TOKOPEDIA + GAS) + RENDER PROOF PNG
   //         + EXPORT EXCEL (.XLSX) BERFORMAT IDENTIK + RUMUS AKTIF + 5 GAMBAR
   // ============================================================================
@@ -75362,6 +75732,132 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     const LS_KPI_LAST = 'CODESHOP_KPI_LAST_SEL_V1';
     const LS_KPI_MANUAL = 'CODESHOP_KPI_MANUAL6_V1';
     const LS_KPI_SAVED_SNAPS = 'CODESHOP_KPI_SAVED_SNAPS_V1';
+    const LS_KPI_EXCEL_THEME = 'CODESHOP_KPI_EXCEL_THEME_V1';
+
+    const KPI_EXCEL_THEMES = [
+      {
+        id: 'burnt_peach',
+        name: '1. Burnt Peach',
+        swatches: ['#EFF1F3', '#DBD3D8', '#D8B4A0', '#D77A61'],
+        bannerBg: 'D77A61', bannerTxt: 'FFFFFF', bannerSubTxt: 'EFF1F3',
+        secBg: 'D77A61', secTxt: 'FFFFFF',
+        tblHeadBg: 'DBD3D8', tblHeadTxt: '2D2220',
+        softBg: 'EFF1F3', accentBg: 'D8B4A0', totalBg: 'D8B4A0', totalBorder: 'D77A61',
+        borderThin: 'DBD3D8', borderTotal: 'D8B4A0',
+        ink: '2D2220', accentTxt: 'B8563C', warnTxt: '8E3D28', badgeBg: 'DBD3D8'
+      },
+      {
+        id: 'cobalt_lime',
+        name: '2. Cobalt & Lime',
+        swatches: ['#FFFDF5', '#E7F1A8', '#95B1EE', '#364C84'],
+        bannerBg: '364C84', bannerTxt: 'FFFFFF', bannerSubTxt: 'FFFDF5',
+        secBg: '364C84', secTxt: 'FFFFFF',
+        tblHeadBg: '95B1EE', tblHeadTxt: '1B2748',
+        softBg: 'FFFDF5', accentBg: 'E7F1A8', totalBg: 'E7F1A8', totalBorder: '364C84',
+        borderThin: 'CBD5E8', borderTotal: '95B1EE',
+        ink: '1B2748', accentTxt: '364C84', warnTxt: '364C84', badgeBg: 'D8E3FA'
+      },
+      {
+        id: 'berry_pop',
+        name: '3. Berry Pop Blue',
+        swatches: ['#203F9A', '#4E7CB2', '#94C2DA', '#E84797', '#E7A0CC', '#EFE8E0'],
+        bannerBg: '203F9A', bannerTxt: 'FFFFFF', bannerSubTxt: 'EFE8E0',
+        secBg: 'E84797', secTxt: 'FFFFFF',
+        tblHeadBg: '4E7CB2', tblHeadTxt: 'FFFFFF',
+        softBg: 'EFE8E0', accentBg: 'E7A0CC', totalBg: '94C2DA', totalBorder: '203F9A',
+        borderThin: 'C9D6E2', borderTotal: '4E7CB2',
+        ink: '172554', accentTxt: 'C22777', warnTxt: '9D174D', badgeBg: 'F5D0E6'
+      },
+      {
+        id: 'lavender_citrus',
+        name: '4. Lavender Citrus',
+        swatches: ['#504E76', '#C4C3E3', '#A3B565', '#F1642E', '#FCDD9D', '#FDF8E2'],
+        bannerBg: '504E76', bannerTxt: 'FFFFFF', bannerSubTxt: 'FDF8E2',
+        secBg: 'F1642E', secTxt: 'FFFFFF',
+        tblHeadBg: 'C4C3E3', tblHeadTxt: '2E2C47',
+        softBg: 'FDF8E2', accentBg: 'A3B565', totalBg: 'FCDD9D', totalBorder: 'F1642E',
+        borderThin: 'D6D4E8', borderTotal: 'A3B565',
+        ink: '2E2C47', accentTxt: 'D44C1A', warnTxt: '9A3412', badgeBg: 'E2E1F2'
+      },
+      {
+        id: 'serenity_custard',
+        name: '5. Serenity Custard',
+        swatches: ['#FEFEF2', '#F2D965', '#929FC1'],
+        bannerBg: '929FC1', bannerTxt: 'FFFFFF', bannerSubTxt: 'FEFEF2',
+        secBg: '929FC1', secTxt: 'FFFFFF',
+        tblHeadBg: 'D4DCEC', tblHeadTxt: '28314A',
+        softBg: 'FEFEF2', accentBg: 'F2D965', totalBg: 'F2D965', totalBorder: '929FC1',
+        borderThin: 'D4DCEC', borderTotal: '929FC1',
+        ink: '28314A', accentTxt: '53628A', warnTxt: '7A5C12', badgeBg: 'E7ECF6'
+      },
+      {
+        id: 'yale_naples',
+        name: '6. Yale Sky & Naples',
+        swatches: ['#F6FAFF', '#FFDE70', '#A3C4EB', '#173B64'],
+        bannerBg: '173B64', bannerTxt: 'FFFFFF', bannerSubTxt: 'F6FAFF',
+        secBg: '173B64', secTxt: 'FFFFFF',
+        tblHeadBg: 'A3C4EB', tblHeadTxt: '102947',
+        softBg: 'F6FAFF', accentBg: 'FFDE70', totalBg: 'FFDE70', totalBorder: '173B64',
+        borderThin: 'C5D9F0', borderTotal: 'A3C4EB',
+        ink: '102947', accentTxt: '173B64', warnTxt: '85580A', badgeBg: 'DCEAF9'
+      },
+      {
+        id: 'candy_sky',
+        name: '7. Candy Sky',
+        swatches: ['#F0F9F8', '#F3A2BE', '#007599'],
+        bannerBg: '007599', bannerTxt: 'FFFFFF', bannerSubTxt: 'F0F9F8',
+        secBg: '007599', secTxt: 'FFFFFF',
+        tblHeadBg: 'F3A2BE', tblHeadTxt: '1B3A4B',
+        softBg: 'F0F9F8', accentBg: 'F9CFD9', totalBg: 'F3A2BE', totalBorder: '007599',
+        borderThin: 'CFE3E5', borderTotal: '007599',
+        ink: '0A3747', accentTxt: '007599', warnTxt: '9D2A54', badgeBg: 'DCEFF2'
+      },
+      {
+        id: 'powder_icecream',
+        name: '8. Powder Ice Cream',
+        swatches: ['#E3F1FB', '#C1E4F3', '#A8D0EF', '#99C3E4', '#FFF9E6'],
+        bannerBg: '99C3E4', bannerTxt: '1D3C58', bannerSubTxt: '284E70',
+        secBg: 'A8D0EF', secTxt: '1D3C58',
+        tblHeadBg: 'C1E4F3', tblHeadTxt: '1D3C58',
+        softBg: 'E3F1FB', accentBg: 'FFF9E6', totalBg: 'FFF9E6', totalBorder: '99C3E4',
+        borderThin: 'C1E4F3', borderTotal: '99C3E4',
+        ink: '1D3C58', accentTxt: '2B6291', warnTxt: '7C5E10', badgeBg: 'D5EAF8'
+      },
+      {
+        id: 'sage_matcha',
+        name: '9. Sage Matcha & Sand',
+        swatches: ['#F6F7F2', '#EED3B1', '#B7CEB8', '#3D5A4C'],
+        bannerBg: '3D5A4C', bannerTxt: 'FFFFFF', bannerSubTxt: 'F6F7F2',
+        secBg: '3D5A4C', secTxt: 'FFFFFF',
+        tblHeadBg: 'B7CEB8', tblHeadTxt: '1F3028',
+        softBg: 'F6F7F2', accentBg: 'EED3B1', totalBg: 'EED3B1', totalBorder: '3D5A4C',
+        borderThin: 'D2DDD3', borderTotal: 'B7CEB8',
+        ink: '1F3028', accentTxt: '3D5A4C', warnTxt: '7A4D25', badgeBg: 'DDE8DE'
+      },
+      {
+        id: 'slate_gold',
+        name: '10. Slate Executive Gold',
+        swatches: ['#F8FAFC', '#FEF3C7', '#0F766E', '#0F172A'],
+        bannerBg: '0F172A', bannerTxt: 'FFFFFF', bannerSubTxt: 'CBD5E1',
+        secBg: '0F766E', secTxt: 'FFFFFF',
+        tblHeadBg: '1E293B', tblHeadTxt: 'FFFFFF',
+        softBg: 'F8FAFC', accentBg: 'DCFCE7', totalBg: 'FEF3C7', totalBorder: 'D97706',
+        borderThin: 'CBD5E1', borderTotal: '94A3B8',
+        ink: '0F172A', accentTxt: '0F766E', warnTxt: '92400E', badgeBg: 'E2E8F0'
+      }
+    ];
+
+    function loadExcelThemeId() {
+      try {
+        const id = String(localStorage.getItem(LS_KPI_EXCEL_THEME) || '').trim();
+        if (KPI_EXCEL_THEMES.some((t) => t.id === id)) return id;
+      } catch (_) {}
+      return KPI_EXCEL_THEMES[0].id;
+    }
+
+    function getActiveExcelTheme() {
+      return KPI_EXCEL_THEMES.find((t) => t.id === kpiState.excelThemeId) || KPI_EXCEL_THEMES[0];
+    }
 
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwuI3Vek0C6Lfb5HZnm6eDLWoTpalHYejsD4tlVsj2Kp75QlhMlNalS-WZbeIelF-FduA/exec';
     const DEFAULT_GAS_TOKEN = 'CODESHOP_KPI_2026';
@@ -75620,6 +76116,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       savedSnapshots: loadSavedSnapshotsStore(),
       compareOpen: false,
       compareTargetId: '',
+      excelThemeId: loadExcelThemeId(),
       actualOverrides: {}, // rowNo -> number (when manually tweaked in scorecard)
       allData: {}, // branchId -> { ok, err, data, actualOverrides, collectedAt }
       data: {
@@ -76341,7 +76838,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     }
 
     function renderKpi1ProofCanvas(branch, sp, tt, combined, actual) {
-      // v5.2.3: Widened to 1120x375 + clipped text so Shopee lines NEVER cross card border!
+      // v5.2.4: Widened to 1120x375 + clipped text so Shopee lines NEVER cross card border!
       const W = 1120, H = 375;
       const cv = document.createElement('canvas');
       cv.width = W; cv.height = H;
@@ -77102,9 +77599,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     // =========================================================================
     // SHARED CLEAN STYLESHEET (TEKS & ANGKA — 1 SHEET RAPI TANPA GAMBAR)
     // =========================================================================
-    function buildCleanKpiStylesXml() {
-      // Palette Resmi: Platinum (#EFF1F3), Dust Grey (#DBD3D8), Desert Sand (#D8B4A0), Burnt Peach (#D77A61)
-      // Companion Dark Ink (#2D2220) untuk kontras bacaan maksimal di Excel
+    function buildCleanKpiStylesXml(themeArg = null) {
+      const th = themeArg || getActiveExcelTheme();
       return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <numFmts count="5">
@@ -77115,43 +77611,43 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     <numFmt numFmtId="168" formatCode="0.00"/>
   </numFmts>
   <fonts count="10">
-    <font><sz val="10"/><color rgb="FF2D2220"/><name val="Calibri"/></font>
-    <font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FFEFF1F3"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF2D2220"/><name val="Calibri"/></font>
-    <font><b/><sz val="14"/><color rgb="FFB8563C"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FFB8563C"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FFB8563C"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF2D2220"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF8E3D28"/><name val="Calibri"/></font>
+    <font><sz val="10"/><color rgb="FF${th.ink}"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FF${th.bannerTxt}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.bannerSubTxt}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.secTxt}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.ink}"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FF${th.accentTxt}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.accentTxt}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.tblHeadTxt}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.ink}"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF${th.warnTxt}"/><name val="Calibri"/></font>
   </fonts>
   <fills count="10">
     <fill><patternFill patternType="none"/></fill>
     <fill><patternFill patternType="gray125"/></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFD77A61"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFDBD3D8"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFD77A61"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFEFF1F3"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFD8B4A0"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFD8B4A0"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFEFF1F3"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFDBD3D8"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.bannerBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.tblHeadBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.secBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.softBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.totalBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.accentBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.softBg}"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF${th.badgeBg}"/><bgColor indexed="64"/></patternFill></fill>
   </fills>
   <borders count="3">
     <border><left/><right/><top/><bottom/><diagonal/></border>
     <border>
-      <left style="thin"><color rgb="FFDBD3D8"/></left>
-      <right style="thin"><color rgb="FFDBD3D8"/></right>
-      <top style="thin"><color rgb="FFDBD3D8"/></top>
-      <bottom style="thin"><color rgb="FFDBD3D8"/></bottom>
+      <left style="thin"><color rgb="FF${th.borderThin}"/></left>
+      <right style="thin"><color rgb="FF${th.borderThin}"/></right>
+      <top style="thin"><color rgb="FF${th.borderThin}"/></top>
+      <bottom style="thin"><color rgb="FF${th.borderThin}"/></bottom>
       <diagonal/>
     </border>
     <border>
-      <left style="thin"><color rgb="FFD8B4A0"/></left>
-      <right style="thin"><color rgb="FFD8B4A0"/></right>
-      <top style="medium"><color rgb="FFD77A61"/></top>
-      <bottom style="medium"><color rgb="FF2D2220"/></bottom>
+      <left style="thin"><color rgb="FF${th.borderTotal}"/></left>
+      <right style="thin"><color rgb="FF${th.borderTotal}"/></right>
+      <top style="medium"><color rgb="FF${th.totalBorder}"/></top>
+      <bottom style="medium"><color rgb="FF${th.ink}"/></bottom>
       <diagonal/>
     </border>
   </borders>
@@ -77160,14 +77656,14 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
     <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
     <xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
     <xf numFmtId="0" fontId="5" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="165" fontId="5" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="164" fontId="5" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
     <xf numFmtId="167" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="167" fontId="7" fillId="8" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="167" fontId="6" fillId="8" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="167" fontId="4" fillId="9" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="165" fontId="8" fillId="7" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
@@ -77837,7 +78333,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
           : `KPI_TEAM_IMERS_${branch.id}_${slug}.xlsx`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(`✓ File Excel "${a.download}" berhasil diunduh!`);
+        showToast(`✓ File Excel "${a.download}" (Tema: ${getActiveExcelTheme().name.replace(/^\d+\.\s*/, '')}) berhasil diunduh!`);
       } catch (err) {
         showToast(`Gagal export Excel KPI: ${err?.message || err}`);
       }
@@ -77846,6 +78342,51 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     // =========================================================================
     // 6) MULTI-MONTH PICKER + SAVE LOCAL SNAPSHOTS + BANDINGKAN
     // =========================================================================
+    function renderThemeDropdownUi() {
+      const active = getActiveExcelTheme();
+      const curLbl = document.getElementById('kpiThemeCurName');
+      const trig = document.getElementById('kpiThemeTriggerBtn');
+      const list = document.getElementById('kpiThemeList');
+      if (curLbl) curLbl.textContent = active.name.replace(/^\d+\.\s*/, '');
+      if (trig) {
+        trig.style.borderColor = `#${active.bannerBg}`;
+        trig.style.color = `#${active.bannerBg}`;
+        trig.title = `Template Warna Excel aktif: ${active.name} (Klik untuk ganti dari 10 pilihan)`;
+      }
+      if (list) {
+        list.innerHTML = KPI_EXCEL_THEMES.map((t) => {
+          const isAct = t.id === active.id;
+          const dots = t.swatches.map((hex) => `<span class="kpi-to-dot" style="background:${hex};" title="${hex}"></span>`).join('');
+          return `<button type="button" class="kpi-theme-opt${isAct ? ' active' : ''}" onclick="LiteKpiDashboard.selectExcelTheme('${t.id}')">
+            <span class="kpi-to-left">
+              <span class="kpi-to-name">${esc(t.name)}${isAct ? ' <span style="color:#15803d;">✓</span>' : ''}</span>
+              <span class="kpi-to-sub">${t.swatches.slice(0, 4).join(' · ')}</span>
+            </span>
+            <span class="kpi-to-swatches">${dots}</span>
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function toggleThemeDropdown(ev = null, forceOpen = null) {
+      if (ev) ev.stopPropagation();
+      const tdd = document.getElementById('kpiThemeDd');
+      if (!tdd) return;
+      const next = forceOpen === null ? !tdd.classList.contains('open') : Boolean(forceOpen);
+      tdd.classList.toggle('open', next);
+      if (next) renderThemeDropdownUi();
+    }
+
+    function selectExcelTheme(themeId) {
+      const found = KPI_EXCEL_THEMES.find((t) => t.id === themeId);
+      if (!found) return;
+      kpiState.excelThemeId = found.id;
+      try { localStorage.setItem(LS_KPI_EXCEL_THEME, found.id); } catch (_) {}
+      renderThemeDropdownUi();
+      toggleThemeDropdown(null, false);
+      showToast(`🎨 Template warna Excel diubah ke "${found.name}" — siap Download Excel (.xlsx).`);
+    }
+
     function renderMonthPickerUi() {
       const ms = normalizeMonthsList(kpiState.months);
       kpiState.months = ms;
@@ -78224,13 +78765,18 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
         ySel.innerHTML = ys.map((y) => `<option value="${y}">${y}</option>`).join('');
         ySel.value = String(kpiState.year);
       }
-      // Tutup dropdown multi-bulan saat klik di luar
+      // Tutup dropdown multi-bulan & dropdown template warna saat klik di luar
       document.addEventListener('click', (ev) => {
         const dd = document.getElementById('kpiMonthDd');
         if (dd && dd.classList.contains('open') && !dd.contains(ev.target)) {
           dd.classList.remove('open');
         }
+        const tdd = document.getElementById('kpiThemeDd');
+        if (tdd && tdd.classList.contains('open') && !tdd.contains(ev.target)) {
+          tdd.classList.remove('open');
+        }
       });
+      renderThemeDropdownUi();
       renderMonthPickerUi();
       renderSavedSnapshotsDropdown();
       populateSettingsInputs();
@@ -78817,6 +79363,8 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       testGasConnection,
       onBranchChange,
       onPeriodChange,
+      toggleThemeDropdown,
+      selectExcelTheme,
       toggleMonthDropdown,
       toggleMonth,
       applyMonthPreset,
@@ -80136,7 +80684,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.2.3) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.2.4) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -80861,7 +81409,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '5.2.3';
+        : '5.2.4';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -82307,7 +82855,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v5.2.3: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v5.2.4: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -82571,7 +83119,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.2.3'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.2.4'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -82783,7 +83331,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '5.2.3',
+        version: '5.2.4',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -82796,7 +83344,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v5.2.3_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v5.2.4_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');

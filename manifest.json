@@ -1,9 +1,9 @@
 {
-  "version": "5.2.3",
+  "version": "5.2.4",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "5abe6aee2565005689404792532d89b4ca21c5ed1855d80113877507eed5588d",
-  "notes": "v5.2.3 (KPI Multi-Bulan Akumulasi + Save Local & Bandingkan + Fix KPI #6 Auto + Palette Platinum/Dust Grey/Desert Sand/Burnt Peach): • Pilih Multi-Bulan Sekaligus: Dropdown centang Jan–Des + preset cepat (Bln Ini, Bln Lalu, Q1–Q4, S1–S2, Full Year) — otomatis akumulasi KPI #2, #4, #5, #6, #7 lintas bulan terpilih; • Save Local & Bandingkan: Simpan hasil Collect KPI secara lokal (disk Electron + localStorage), buka instan lewat dropdown Riwayat Tersimpan tanpa tunggu collect ulang, plus panel ⚖ Bandingkan side-by-side (selisih Skor % & KPI #2/#4/#5/#6); • Fix KPI #6 Auto: Kompatibel penuh dengan Codeshop-KPI-GAS-v2.1.js (token CODESHOP_KPI_2026) & Codeshop-5Ways-GAS-v2.1.js (token CODESHOP-5WAYS-2026-RAHASIA), tidak lagi tertimpa localStorage manual lama, serta tampilkan indikator error inline jika GAS belum sinkron; • Tema & Template Excel KPI Baru: Menggunakan palette Platinum (#EFF1F3), Dust Grey (#DBD3D8), Desert Sand (#D8B4A0), & Burnt Peach (#D77A61) pada UI Menu KPI maupun file Excel (.xlsx) 1 Cabang & ALL.",
-  "releasedAt": "29 Des 2026 08:45 WIB",
+  "sha256": "87b3e5c3cd5e7cdfbd4530f8ae1b100e588e8f5071e1e035d5b48c3a5961dfa2",
+  "notes": "v5.2.4 (Fix Status Toko Tokopedia Mall / Power Shop di Kesehatan Toko & Status Pelanggaran + 10 Template Warna Excel KPI via Klik Simbol Spiral): • Fix Tokopedia Mall & Power Shop (Tidak Lagi Reguler Semua / 0 Mall): Kesehatan Toko & Status Pelanggaran kini memakai API resmi Seller Center (POST /api/v1/governance/topchoice/detail + /api/v3/seller/common/get) dengan unwrap .data, reset cache badge lama (V2), anti-downgrade agar GQL lama tidak menimpa Mall/Power Shop menjadi Reguler, plus opsi Manual Pin per toko di modal Atur URL Profil; • 10 Template Warna Excel KPI (.xlsx): Klik simbol spiral/target (◎) di samping teks 'KPI Tim IMERS' untuk membuka dropdown 10 pilihan tema warna Excel (Burnt Peach, Cobalt & Lime, Berry Pop Blue, Lavender Citrus, Serenity Custard, Yale Sky & Naples, Candy Sky, Powder Ice Cream, Sage Matcha & Sand, Slate Executive Gold) — tersimpan otomatis & langsung diterapkan saat Download Excel 1 Cabang maupun ALL 7 Cabang.",
+  "releasedAt": "29 Des 2026 09:42 WIB",
   "installerUrl": ""
 }
