@@ -1,9 +1,9 @@
 {
-  "version": "5.2.5",
+  "version": "5.2.6",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "020ed7931f1055f50083462519201a2e6b021a3d48904b3ece735b7a8e7e60da",
-  "notes": "v5.2.5 (Fix Akurat 100% Status Toko Tokopedia Mall / Power Shop / Reguler dari Profil Publik + 10 Template Warna Excel KPI): • Koreksi Seluruh 14 Slug Profil Tokopedia Resmi (codeshop-surabaya-barat, codeshop-surabaya-timur, codeshop-jakarta, codeshop-medan, codeshop-makassar, codeshop-kaltim-nusantara, codeshop-samarinda, beli-barcode, rumah-pos, dst.) + auto-bersih slug lama yang salah; • Deteksi Badge Tokopedia 100% Terverifikasi Tanpa Login: Tier 1 GQL ShopInfoCore menggunakan field resmi 'other-goldos' (isOfficial/shopTier=2/badge_os -> Mall, isGold/shopTier=3/Power Merchant Pro -> Power Shop, selainnya -> Reguler) + Tier 2 fallback DOM https://www.tokopedia.com/{slug}/product membaca computed backgroundImage elemen [data-testid='shopTierTypeHeader'] (bebas kontaminasi SPA __cache antar toko); • Sinkronisasi Authoritative ke Kesehatan Toko & Status Toko & Pelanggaran + reset cache lama (V3); • Termasuk 10 Template Warna Excel KPI (.xlsx) via klik simbol spiral/target (◎) di samping teks 'KPI Tim IMERS'.",
-  "releasedAt": "29 Des 2026 10:52 WIB",
+  "sha256": "7526ea6556fa8a38dbd4c63ccbf1b68135623a769aeeaf9df187a82b72dc5ad1",
+  "notes": "v5.2.6 (Fix Akurat Toko Reguler Tokopedia Tidak Lagi Terbaca Power Shop): • Perbaikan klasifikasi goldOS Tokopedia: menghapus jebakan field lama isGold=1 dan shopTier=1 dari syarat Power Shop (karena toko Reguler eks-Power Merchant biasa memiliki isGold=1, shopTier=1, namun isGoldBadge=0 dan badge=''); • Aturan terverifikasi 3 tingkat: Mall (isOfficial=1 / shopTier=2 / badge_os.png), Power Shop (isGoldBadge=1 / shopTier=3 / Power Merchant Pro.png), Reguler (selain keduanya); • Reset otomatis cache badge lama ke V4 agar status Reguler langsung ter-update di Kesehatan Toko & Status Pelanggaran.",
+  "releasedAt": "29 Des 2026 13:40 WIB",
   "installerUrl": ""
 }
