@@ -1,9 +1,9 @@
 {
-  "version": "5.2.8",
+  "version": "5.2.9",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "34e8f95ac609da836723ea6cd4c51dbaaf6062de4a9dc878a7fb240e9d779bc6",
-  "notes": "v5.2.8 (Upgrade Notifikasi Chat Realtime Tengah Layar Super Lengkap + Pengaturan Durasi Default 10 Detik): • Fix Isi Pesan & Nama Pembeli Asli: Membaca teks pesan asli (c.preview) bukan '(Pesan masuk baru)', serta auto-resolve nama asli pembeli TTS (get_user_info_workbench) sebelum notif tampil agar tidak muncul 'Pembeli #...'; • Fix Anti-Banjir Chat Lama: Baseline deteksi kini per toko (bukan global), sehingga chat unread lama saat baru buka aplikasi tidak ikut membanjiri layar; • Detail Kartu Notifikasi Lengkap: Badge platform tegas (SHOPEE oranye / TTS hijau), kode + nama lengkap toko, jam pesan masuk (HH:mm:ss WIB), nama asli pembeli, jumlah pesan baru, nomor pesanan + status + nominal otomatis jika ada, serta kotak isi pesan asli hingga 4 baris; • Pengaturan Durasi di Menu Pengaturan Kiri Bawah (Pusat Pengaturan → Notifikasi & Suara): Default 10 detik, bebas diatur 3–60 detik dengan tombol cepat 5s / 10s / 15s / 20s / 30s + tombol Tes Notif.",
-  "releasedAt": "30 Des 2026 16:15 WIB",
+  "sha256": "9ddc7bf4835526a454b5a6fde22241f8c3ee47dff802fbc6e1b595dc18c2fc0f",
+  "notes": "v5.2.9 (Notifikasi Chat Realtime Melayang Permanen di Atas Semua Aplikasi/Desktop/Minimized + Tombol X per Bubble + Mati Total di Mode Marketing): • Fix Daemon WPF (.ps1 file): Script jendela melayang kini ditulis sebagai file .ps1 lokal di %TEMP% (bebas batas 32KB command-line Windows) + Win32 WS_EX_TOOLWINDOW|WS_EX_NOACTIVATE & SetWindowPos(HWND_TOPMOST) sehingga pasti tetap melayang di atas semua aplikasi, Desktop (Win+D), dan saat aplikasi di-minimize tanpa mencuri fokus ketikan; • Tampil Permanen dengan Tombol ✕ di Sebelah Kiri Setiap Bubble: Tidak hilang sendiri; 10 chat masuk = 10 bubble dengan 10 tombol ✕ di sisi kiri masing-masing yang harus ditutup satu per satu agar CS benar-benar aware; • Khusus Codeshop Desk & Codeshop Lite: Notifikasi chat melayang & polling background chat otomatis MATI TOTAL saat masuk Mode Marketing, dan langsung membersihkan overlay aktif; • Pengaturan Kiri Bawah Dirapikan: Opsi durasi detik dihapus karena notifikasi kini permanen.",
+  "releasedAt": "30 Des 2026 16:45 WIB",
   "installerUrl": ""
 }
