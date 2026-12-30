@@ -1,9 +1,9 @@
 {
-  "version": "5.2.7",
+  "version": "5.2.8",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "954d0bdd55471956fe0a37245c60c2880323077f621f32cab9c3d539df2cb812",
-  "notes": "v5.2.7 (3 Atribut Wajib TTS Paksa Tidak + Auto-Startup Windows Maximized + Notifikasi Chat Realtime Melayang Tengah Layar 5 Detik): • 3 Atribut Wajib Produk Tokopedia/TikTok Otomatis Dipaksa Tidak/Tidak ada (terverifikasi sniffer): Imported goods (102254 → 1000059 'Tidak'), Contains batteries or cells? (101610 → 1000325 'Tidak ada'), dan Contains Dangerous Goods? (101734 → 1000059 'Tidak') sesuai schema kategori produk; • Auto-Startup Windows & Auto-Maximize (Tanpa Rebuild .exe): Otomatis mendaftarkan aplikasi ke Registry Startup user Windows setelah update, membuka aplikasi dalam kondisi Maximized & mempertahankan mode terakhir (Desk/Lite), dengan saklar ON/OFF di Pusat Pengaturan (Ctrl+,); • Notifikasi Chat Masuk Realtime Tengah Layar (5 Detik • Tanpa Bunyi): Jendela melayang Always-on-Top di atas SEMUA aplikasi Windows (Chrome, Excel, dll.), tidak mencuri fokus ketikan, tidak bisa di-close selama 5 detik (countdown visual) lalu hilang otomatis; loop deteksi chat tetap aktif di background termasuk saat di tab Pesanan & Mode Marketing, plus tombol Tes Notif di Pusat Pengaturan.",
-  "releasedAt": "30 Des 2026 15:56 WIB",
+  "sha256": "34e8f95ac609da836723ea6cd4c51dbaaf6062de4a9dc878a7fb240e9d779bc6",
+  "notes": "v5.2.8 (Upgrade Notifikasi Chat Realtime Tengah Layar Super Lengkap + Pengaturan Durasi Default 10 Detik): • Fix Isi Pesan & Nama Pembeli Asli: Membaca teks pesan asli (c.preview) bukan '(Pesan masuk baru)', serta auto-resolve nama asli pembeli TTS (get_user_info_workbench) sebelum notif tampil agar tidak muncul 'Pembeli #...'; • Fix Anti-Banjir Chat Lama: Baseline deteksi kini per toko (bukan global), sehingga chat unread lama saat baru buka aplikasi tidak ikut membanjiri layar; • Detail Kartu Notifikasi Lengkap: Badge platform tegas (SHOPEE oranye / TTS hijau), kode + nama lengkap toko, jam pesan masuk (HH:mm:ss WIB), nama asli pembeli, jumlah pesan baru, nomor pesanan + status + nominal otomatis jika ada, serta kotak isi pesan asli hingga 4 baris; • Pengaturan Durasi di Menu Pengaturan Kiri Bawah (Pusat Pengaturan → Notifikasi & Suara): Default 10 detik, bebas diatur 3–60 detik dengan tombol cepat 5s / 10s / 15s / 20s / 30s + tombol Tes Notif.",
+  "releasedAt": "30 Des 2026 16:15 WIB",
   "installerUrl": ""
 }
