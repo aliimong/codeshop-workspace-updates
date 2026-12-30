@@ -1,9 +1,9 @@
 {
-  "version": "5.2.6",
+  "version": "5.2.7",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "7526ea6556fa8a38dbd4c63ccbf1b68135623a769aeeaf9df187a82b72dc5ad1",
-  "notes": "v5.2.6 (Fix Akurat Toko Reguler Tokopedia Tidak Lagi Terbaca Power Shop): • Perbaikan klasifikasi goldOS Tokopedia: menghapus jebakan field lama isGold=1 dan shopTier=1 dari syarat Power Shop (karena toko Reguler eks-Power Merchant biasa memiliki isGold=1, shopTier=1, namun isGoldBadge=0 dan badge=''); • Aturan terverifikasi 3 tingkat: Mall (isOfficial=1 / shopTier=2 / badge_os.png), Power Shop (isGoldBadge=1 / shopTier=3 / Power Merchant Pro.png), Reguler (selain keduanya); • Reset otomatis cache badge lama ke V4 agar status Reguler langsung ter-update di Kesehatan Toko & Status Pelanggaran.",
-  "releasedAt": "29 Des 2026 13:40 WIB",
+  "sha256": "954d0bdd55471956fe0a37245c60c2880323077f621f32cab9c3d539df2cb812",
+  "notes": "v5.2.7 (3 Atribut Wajib TTS Paksa Tidak + Auto-Startup Windows Maximized + Notifikasi Chat Realtime Melayang Tengah Layar 5 Detik): • 3 Atribut Wajib Produk Tokopedia/TikTok Otomatis Dipaksa Tidak/Tidak ada (terverifikasi sniffer): Imported goods (102254 → 1000059 'Tidak'), Contains batteries or cells? (101610 → 1000325 'Tidak ada'), dan Contains Dangerous Goods? (101734 → 1000059 'Tidak') sesuai schema kategori produk; • Auto-Startup Windows & Auto-Maximize (Tanpa Rebuild .exe): Otomatis mendaftarkan aplikasi ke Registry Startup user Windows setelah update, membuka aplikasi dalam kondisi Maximized & mempertahankan mode terakhir (Desk/Lite), dengan saklar ON/OFF di Pusat Pengaturan (Ctrl+,); • Notifikasi Chat Masuk Realtime Tengah Layar (5 Detik • Tanpa Bunyi): Jendela melayang Always-on-Top di atas SEMUA aplikasi Windows (Chrome, Excel, dll.), tidak mencuri fokus ketikan, tidak bisa di-close selama 5 detik (countdown visual) lalu hilang otomatis; loop deteksi chat tetap aktif di background termasuk saat di tab Pesanan & Mode Marketing, plus tombol Tes Notif di Pusat Pengaturan.",
+  "releasedAt": "30 Des 2026 15:56 WIB",
   "installerUrl": ""
 }
