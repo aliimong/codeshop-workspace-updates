@@ -1,9 +1,9 @@
 {
-  "version": "5.2.14",
+  "version": "5.2.15",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "d9a90b76a9c7e4bb1e88d8c28c2f621ec0d38569881192f07444b81c4ea4883a",
-  "notes": "v5.2.14 (Update 3/3 Final — Auto-Hydrate Detail Penuh Berjeda Anti-Timeout + Export Excel .xlsx 2 Sheet Menu Pesanan Codeshop Lite): • Tombol '⬇ Excel (.xlsx)' di Bar Rentang Tanggal Menu Pesanan: Otomatis melengkapi detail penuh setiap invoice di rentang terpilih (3 paralel, jeda aman 260–400ms, auto-retry, tombol Stop) lalu mengunduh file Excel .xlsx rapi; • Sheet 1 ('Detail Pesanan'): Format 1 baris = 1 item SKU (info pesanan sama atas-bawah; Nama Produk, Variasi, SKU, Qty & Nominal per item berbeda), urutan kolom paling kiri: Platform | Lapak | ID Invoice | Jenis Kasus | Status | Alasan Pembatalan/Retur | Waktu Pesan | Waktu Bayar | Gudang | Pembeli | Penerima | No. HP | Alamat | Ekspedisi | Resi | Pembayaran | Produk | Variasi | SKU | Qty | Harga Satuan | Subtotal Item | Subtotal Pesanan | Diskon/Voucher | Biaya/Potongan | Penghasilan Bersih | Catatan Pembeli | Catatan Penjual | Status Lacak Terakhir; • Sheet 2 ('Ringkasan per Lapak'): Rekap otomatis Total Invoice, Pembatalan, Pengembalian, Pengiriman Gagal, Total Baris SKU, Total Qty, Total Nominal Item & Total Penghasilan Bersih per Platform + Lapak beserta baris GRAND TOTAL.",
-  "releasedAt": "31 Des 2026 13:05 WIB",
+  "sha256": "978d7315da8bc6271b1c77f59c870834bfa3891d368a562c22e91a7b557f8c53",
+  "notes": "v5.2.15 (Perbaikan Data Export Excel + Reset & Auto Download Excel + Anti-Notifikasi Chat Startup): • Perbaikan Parser Data Pesanan Shopee: Metode Pembayaran kini memprioritaskan seluruh field teks resmi (payby, payment_method_name, buyer_payment_info.payment_method, payment_channel_name) dan tidak lagi menampilkan angka mentah; Alasan Pembatalan/Retur memprioritaskan teks alasan asli agar tidak tertimpa kode angka cancel_reason; Breakdown Keuangan kini mendukung struktur array seller_income_breakdown.breakdown[] (Diskon, Voucher, Biaya Komisi/Layanan/Transaksi) + lacak resi otomatis menyertakan package_number; • Tombol '↺ Reset' & Checklist 'Auto Download Excel' di Bar Rentang Tanggal Menu Pesanan: Bisa reset hasil parsial & progress setelah Stop di tengah jalan (Stop tidak lagi memaksa download file setengah jadi); checklist Auto Download otomatis melengkapi detail & mengunduh .xlsx begitu Tarik Rentang selesai 100%; • Fix Notifikasi Chat Startup (Desk & Lite): Chat lama yang sudah ter-load saat membuka aplikasi tidak lagi memicu bunyi atau popup notifikasi — notifikasi hanya aktif untuk chat baru yang masuk setelah aplikasi berjalan.",
+  "releasedAt": "31 Des 2026 13:20 WIB",
   "installerUrl": ""
 }
