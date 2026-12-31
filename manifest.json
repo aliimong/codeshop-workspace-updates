@@ -1,9 +1,9 @@
 {
-  "version": "5.2.9",
+  "version": "5.2.10",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "9ddc7bf4835526a454b5a6fde22241f8c3ee47dff802fbc6e1b595dc18c2fc0f",
-  "notes": "v5.2.9 (Notifikasi Chat Realtime Melayang Permanen di Atas Semua Aplikasi/Desktop/Minimized + Tombol X per Bubble + Mati Total di Mode Marketing): • Fix Daemon WPF (.ps1 file): Script jendela melayang kini ditulis sebagai file .ps1 lokal di %TEMP% (bebas batas 32KB command-line Windows) + Win32 WS_EX_TOOLWINDOW|WS_EX_NOACTIVATE & SetWindowPos(HWND_TOPMOST) sehingga pasti tetap melayang di atas semua aplikasi, Desktop (Win+D), dan saat aplikasi di-minimize tanpa mencuri fokus ketikan; • Tampil Permanen dengan Tombol ✕ di Sebelah Kiri Setiap Bubble: Tidak hilang sendiri; 10 chat masuk = 10 bubble dengan 10 tombol ✕ di sisi kiri masing-masing yang harus ditutup satu per satu agar CS benar-benar aware; • Khusus Codeshop Desk & Codeshop Lite: Notifikasi chat melayang & polling background chat otomatis MATI TOTAL saat masuk Mode Marketing, dan langsung membersihkan overlay aktif; • Pengaturan Kiri Bawah Dirapikan: Opsi durasi detik dihapus karena notifikasi kini permanen.",
-  "releasedAt": "30 Des 2026 16:45 WIB",
+  "sha256": "4601562006d982714332f8c0ad24922c54dda707b686484cd8e73bb5e9411d54",
+  "notes": "v5.2.10 (Redesign Notifikasi Chat Minimalis Terang di Pojok Kiri Atas + Fix Auto-Startup Windows): • Posisi & Ukuran Baru: Dipindahkan ke pojok kiri atas layar dan diperkecil menjadi ramping (374px) agar tidak mengganggu area kerja cabang bertransaksi padat; • Desain Clean Minimalis Terang: Frame off-white lembut + header gradien warna platform memudar (Shopee oranye / TTS hijau) + kotak isi garis putus-putus + pill pastel jumlah pesan + deretan pill pesanan (No. Pesanan/Status/Nominal) + tombol ✕ kotak minimalis di sebelah kiri tiap kartu (10 chat = 10 tombol ✕); • Fix Auto-Startup Windows (Set-ItemProperty PowerShell): Mengatasi bug kutip spasi path pada reg.exe sehingga kini pasti bisa diaktifkan/dimatikan di semua laptop CS, dilengkapi indikator status asli Windows di Pusat Pengaturan (default tetap ON setelah update, bisa di-OFF-kan); • Aturan Mode: Default aktif di Codeshop Desk & Codeshop Lite (bisa di-OFF-kan di pengaturan), otomatis mati total saat masuk Mode Marketing.",
+  "releasedAt": "31 Des 2026 08:45 WIB",
   "installerUrl": ""
 }
