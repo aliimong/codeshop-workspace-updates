@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Codeshop Multi-Lapak Workspace v5.2.10</title>
+<title>Codeshop Multi-Lapak Workspace v5.2.14</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3241,6 +3241,54 @@
     font-size: 11.4px; font-weight: 600; background: #ffffff; color: #334155; outline: none;
   }
   .lm-count-badge { margin-left: auto; font-size: 11.4px; font-weight: 700; color: var(--muted); }
+  .lm-range-bar {
+    display: none; flex-direction: column; gap: 6px;
+    padding: 7px 9px; border-radius: 8px;
+    background: #f8fafc; border: 1px solid #e2e8f0;
+  }
+  .lm-range-bar.show { display: flex; }
+  .lm-range-row {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  }
+  .lm-range-date {
+    height: 26px; border: 1px solid #cbd5e1; border-radius: 6px;
+    padding: 0 6px; font-size: 11px; font-weight: 600; color: #0f172a;
+    background: #ffffff; outline: none; flex: 1; min-width: 112px;
+  }
+  .lm-range-date:focus { border-color: var(--teal); }
+  .lm-range-pre {
+    height: 24px; padding: 0 7px; border: 1px solid #cbd5e1; border-radius: 99px;
+    background: #ffffff; color: #475569; font-size: 10.4px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .lm-range-pre:hover { border-color: var(--teal); color: var(--teal); background: #f0fdfa; }
+  .lm-range-pre.active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+  .lm-range-btn {
+    height: 26px; padding: 0 10px; border: 1px solid #0f766e; border-radius: 6px;
+    background: #0f766e; color: #ffffff; font-size: 11px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .lm-range-btn:hover:not(:disabled) { background: #115e59; }
+  .lm-range-btn:disabled { opacity: 0.55; cursor: wait; }
+  .lm-range-btn.excel { background: #15803d; border-color: #15803d; }
+  .lm-range-btn.excel:hover:not(:disabled) { background: #166534; border-color: #166534; }
+  .lm-range-btn.stop { background: #dc2626; border-color: #dc2626; display: none; }
+  .lm-range-btn.stop.show { display: inline-flex; }
+  .lm-range-prog {
+    display: none; flex-direction: column; gap: 3px;
+  }
+  .lm-range-prog.show { display: flex; }
+  .lm-range-prog-txt {
+    font-size: 10.5px; font-weight: 700; color: #0f766e;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lm-range-prog-track {
+    width: 100%; height: 5px; border-radius: 99px; background: #e2e8f0; overflow: hidden;
+  }
+  .lm-range-prog-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #16a34a);
+    transition: width 0.2s ease;
+  }
 
   .lm-list-scroll { flex: 1; overflow-y: auto; min-height: 0; background: #ffffff; }
   .lm-chat-row {
@@ -3454,6 +3502,17 @@
   .lm-remark-box {
     background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
     border-radius: 8px; padding: 9px 12px; font-size: 12.2px; color: #78350f; line-height: 1.45;
+  }
+  .lm-cancel-box {
+    background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626;
+    border-radius: 8px; padding: 9px 12px; font-size: 12.2px; color: #991b1b; line-height: 1.45;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .lm-cancel-box.ret {
+    background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; color: #92400e;
+  }
+  .lm-cancel-box.fail {
+    background: #faf5ff; border-color: #e9d5ff; border-left-color: #7c3aed; color: #6b21a8;
   }
   .lm-note-row {
     display: flex; align-items: center; gap: 6px; margin-top: 8px;
@@ -4651,7 +4710,7 @@
   .lm-tab-btn.mkt-tab.analytics.active { background: #f0fdfa; color: #0f766e; box-shadow: inset 0 0 0 1px #5eead4; }
   .lm-tab-btn.mkt-tab.kpi.active { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1px #fcd34d; }
 
-  /* === v5.2.10: MARKETING -> MENU KPI (PALETTE PLATINUM #EFF1F3 • DUST GREY #DBD3D8 • DESERT SAND #D8B4A0 • BURNT PEACH #D77A61) === */
+  /* === v5.2.14: MARKETING -> MENU KPI (PALETTE PLATINUM #EFF1F3 • DUST GREY #DBD3D8 • DESERT SAND #D8B4A0 • BURNT PEACH #D77A61) === */
   #lmKpiStage {
     --kpi-plat: #EFF1F3;
     --kpi-dust: #DBD3D8;
@@ -4903,7 +4962,7 @@
     text-align: center; font-weight: 800; font-size: 11.4px; color: var(--kpi-peach-dk); background: #ffffff; outline: none;
   }
 
-  /* v5.2.10: KPI ALL BRANCHES UNIFIED DASHBOARD (PALETTE BARU) */
+  /* v5.2.14: KPI ALL BRANCHES UNIFIED DASHBOARD (PALETTE BARU) */
   .kpi-all-dash { display: flex; flex-direction: column; gap: 10px; }
   .kpi-all-summary-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
   @media (max-width: 1120px) { .kpi-all-summary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -4973,7 +5032,7 @@
   body.cs-wp-active .kpi-saved-bar,
   body.cs-wp-active .kpi-status-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.82)) !important; }
 
-  /* === v5.2.10: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
+  /* === v5.2.14: MARKETING -> DASHBOARD ANALYTICS (TAHAP 1: FONDASI DATA, AUTO-CACHE ECHARTS & SPARKLINES) === */
   #lmAnalyticsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -5101,7 +5160,7 @@
   body.cs-wp-active .an-kpi-card,
   body.cs-wp-active .an-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.2.10: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
+  /* === v5.2.14: FILTER MULTI-SELECT KOMPLIT, OMNI-SEARCH & ACTIVE FILTER CHIPS === */
   .an-omni-wrap { position: relative; flex: 1; min-width: 210px; max-width: 390px; }
   .an-omni-input {
     width: 100%; height: 29px; border-radius: 8px; border: 1.5px solid #cbd5e1;
@@ -5230,7 +5289,7 @@
   #lite-mode-root.lm-skin-monochrome .an-dd-btn.filtered { background: #f4f4f5 !important; border-color: #18181b !important; color: #09090b !important; }
   body.cs-wp-active .an-filter-bar { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.76)) !important; }
 
-  /* === v5.2.10: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
+  /* === v5.2.14: TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV) — 7 GRAFIK ESTETIK BI MODERN, TARGET GRID & CHART SWITCHER === */
   .an-view-tabs {
     display: inline-flex; align-items: center; gap: 2px;
     background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px;
@@ -5333,7 +5392,7 @@
   body.cs-wp-active .an-chart-card,
   body.cs-wp-active .an-tgt-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.2.10: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
+  /* === v5.2.14: TAHAP 4A — 4 GRAFIK INTI RECAP ADS + CROSS-FILTER === */
   .an-roadmap.cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   @media (max-width: 1220px) { .an-roadmap.cols-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .an-roadmap.cols-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -5344,7 +5403,7 @@
     padding: 2px 9px; white-space: nowrap;
   }
 
-  /* === v5.2.10: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
+  /* === v5.2.14: TAHAP 4B — AUDIT 5 ZONA ROAS INTERAKTIF & GRAFIK 12–14 === */
   .an-zone-grid {
     display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 9px; flex-shrink: 0;
   }
@@ -5369,7 +5428,7 @@
   #lite-mode-root.lm-skin-gulali .an-zone-card { background: #FFF9FC; border-color: #F3B9D4; }
   body.cs-wp-active .an-zone-card { background-color: rgba(255, 255, 255, var(--cs-wp-card-alpha, 0.78)) !important; }
 
-  /* === v5.2.10: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
+  /* === v5.2.14: TAHAP 4C — SYNC 14 CABANG 5 WAYS & DRAWER DRILL-DOWN 360° === */
   .an-br-prog-wrap {
     display: none; flex-direction: column; gap: 5px;
     padding: 8px 11px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
@@ -5422,7 +5481,7 @@
   .an-drw-kpi small { font-size: 10.2px; color: #64748b; }
   .an-drw-chart-box { width: 100%; height: 295px; position: relative; }
 
-  /* === v5.2.10: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
+  /* === v5.2.14: TAHAP 5 — WIDGET PICKER, PRESET LAYOUT & EXPORT CSV === */
   .an-widget-hidden { display: none !important; }
   .an-csv-btn {
     height: 26px; padding: 0 8.5px; border: 1px solid #bbf7d0; border-radius: 7px;
@@ -5484,7 +5543,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
   }
 
-  /* === v5.2.10: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
+  /* === v5.2.14: MARKETING -> SPREADSHEET (5 WAYS 2026 — GAS WEB APP 0-WEBVIEW) === */
   #lmSheetsStage {
     flex: 1; min-height: 0; display: none; flex-direction: column; overflow: hidden;
     padding: 8px 12px 10px; gap: 8px;
@@ -8951,7 +9010,7 @@
 
 
   /* ============================================================================
-     v5.2.10: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
+     v5.2.14: PUSAT PENGATURAN TERPADU (6 TAB), SKIN MONOCHROME & WALLPAPER LOKAL
      ============================================================================ */
   .cs-set-btn {
     width: 31px;
@@ -9730,7 +9789,7 @@
     <div class="sb-mini-hint">
       <span>● Siap &nbsp;● Login &nbsp;● Muat</span>
       <span style="display:inline-flex; align-items:center; gap:4px;">
-        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.10</span>
+        <span id="appVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.14</span>
         <button type="button" id="btnSidebarSettingsDesk" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
       </span>
     </div>
@@ -10639,7 +10698,7 @@
 
 <div id="updateSlideBanner" role="alert" aria-live="polite">
   <div class="usb-main" onclick="proceedDirectUpdateFromBanner()">
-    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.2.10</div>
+    <div id="usbTitle" class="usb-title">UPDATE AVAILABLE: 5.2.14</div>
     <div id="usbSub" class="usb-sub">Klik untuk langsung update</div>
   </div>
   <button id="usbCloseBtn" class="usb-close" type="button" title="Abaikan (tidak tampil lagi untuk versi ini)" onclick="dismissUpdateSlideBanner(event)">✕</button>
@@ -10650,7 +10709,7 @@
     <div class="fu-head">
       <div class="fu-badge">UPDATE WAJIB</div>
       <h2 id="fuTitle" class="fu-title">Versi Terbaru Tersedia!</h2>
-      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.2.10 → Terbaru: v5.2.10</div>
+      <div id="fuVerRow" class="fu-ver-row">Versi saat ini: v5.2.14 → Terbaru: v5.2.14</div>
     </div>
     <div class="fu-body">
       <div style="font-size:12.6px; color:#475569; line-height:1.45;">
@@ -10852,7 +10911,7 @@
       <div class="cs-hub-title">
         <svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Pusat Pengaturan Codeshop</span>
-        <span class="cs-hub-ver-pill">v5.2.10</span>
+        <span class="cs-hub-ver-pill">v5.2.14</span>
       </div>
       <div style="display:inline-flex; align-items:center; gap:8px;">
         <span style="font-size:11px; color:#94a3b8; font-weight:600;">Shortcut: <b>Ctrl + ,</b></span>
@@ -11044,8 +11103,8 @@
             <div class="cs-hub-sec-title"><span>Notifikasi, Suara &amp; Taskbar</span></div>
             <label class="cs-hub-row" style="cursor:pointer; border-color:#99f6e4; background:#f0fdfa;">
               <div class="cs-hub-row-l">
-                <span class="cs-hub-row-title">Notifikasi Chat Realtime Melayang — Pojok Kiri Atas (Tanpa Bunyi)</span>
-                <span class="cs-hub-row-desc">Desain kartu terang minimalis &amp; ramping di <b>pojok kiri atas</b>, tetap tampil di atas semua aplikasi, Desktop, dan saat minimized dengan tombol <b>✕</b> di kiri tiap kartu. Default aktif di <b>Desk &amp; Lite</b>, otomatis mati di <b>Mode Marketing</b>.</span>
+                <span class="cs-hub-row-title">Notifikasi Chat Realtime Melayang — 2 Baris Pojok Kiri Atas (Tanpa Bunyi)</span>
+                <span class="cs-hub-row-desc">Kartu ramping <b>2 baris</b> (Baris 1: Username • Platform • Lapak | Baris 2: Isi Chat • Jam) dengan drop shadow &amp; fade-blur mulai kartu ke-5. Tetap melayang di atas semua aplikasi, Desktop &amp; saat minimized dengan tombol <b>✕</b> di kiri tiap kartu. Aktif di <b>Desk &amp; Lite</b>, mati di <b>Mode Marketing</b>.</span>
               </div>
               <input type="checkbox" id="csSetChatOverlay5s" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -11059,7 +11118,7 @@
             <label class="cs-hub-row" style="cursor:pointer;">
               <div class="cs-hub-row-l">
                 <span class="cs-hub-row-title">Tampilkan Jumlah Unread di Judul Taskbar Windows</span>
-                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.2.10</b> saat ada chat belum dibaca.</span>
+                <span class="cs-hub-row-desc">Format judul jendela: <b>(N) Codeshop Lite v5.2.14</b> saat ada chat belum dibaca.</span>
               </div>
               <input type="checkbox" id="csSetTaskbarUnread" checked onchange="CodeshopSettingsHub.onToggleChange()">
             </label>
@@ -11138,7 +11197,7 @@
           <div class="cs-hub-sec">
             <div class="cs-hub-sec-title">
               <span>Sumber Auto-Update GitHub</span>
-              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.2.10</span>
+              <span id="csHubVerLabel" class="cs-hub-val-pill">v5.2.14</span>
             </div>
             <div class="gh-field">
               <label for="csHubGhOwner">GitHub Username / Organization (Owner)</label>
@@ -11276,7 +11335,7 @@
         <div class="lat-title">
           <span>⚡ Self-Test Khusus API Codeshop Lite</span>
           <span class="lat-badge-teal">Ctrl + Shift + S + A</span>
-          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.2.10</span>
+          <span class="lat-badge-teal" style="background:rgba(255,255,255,0.1); color:#e2e8f0; border-color:#475569;">v5.2.14</span>
         </div>
         <div style="font-size:11.2px; color:#94a3b8; margin-top:2px;">
           100% Read-Only &amp; Aman (tidak mengirim chat, tidak mengubah stok/harga/variasi, tidak menembak broadcast live)
@@ -11346,7 +11405,7 @@
   <div class="st-modal">
     <div class="st-modal-head">
       <div>
-        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.2.10</span></div>
+        <div class="st-modal-title"><span><svg class="cs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg> Laporan Self-Test Diagnostik</span><span id="stVerTag" style="font-size:11px; background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:99px;">v5.2.14</span></div>
         <div id="stMetaSubtitle" class="st-modal-sub">Shortcut rahasia: Ctrl + Shift + S + T • Aman (tidak mengirim pesan / mengubah data asli)</div>
       </div>
       <button type="button" class="sa-btn-sec" title="Tutup Laporan Self-Test" style="padding:5px 12px; font-size:14px; font-weight:800; background:#1e293b; color:#f8fafc; border-color:#475569;" onclick="closeSelfTestModal()">✕</button>
@@ -11756,7 +11815,7 @@
       <div class="sb-mini-hint">
         <span>● Siap &nbsp;● Login &nbsp;● Sync</span>
         <span style="display:inline-flex; align-items:center; gap:4px;">
-          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.10</span>
+          <span id="lmAppVersionBadge" style="cursor:pointer;" title="Klik untuk cek update dari GitHub" onclick="triggerCheckUpdates()">v5.2.14</span>
           <button type="button" id="btnSidebarSettingsLite" onclick="CodeshopSettingsHub.open()" title="Pusat Pengaturan Codeshop (Ctrl+,)" style="border:none; background:transparent; color:#475569; cursor:pointer; padding:0 2px; font-size:13px; line-height:1;">⚙</button>
         </span>
       </div>
@@ -13075,7 +13134,7 @@
     </div>
   </div>
 
-  <!-- === v5.2.10: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
+  <!-- === v5.2.14: MODE MARKETING — SPREADSHEET (5 WAYS 2026 • GAS WEB APP 0-WEBVIEW) === -->
   <div id="lmSheetsStage" aria-label="Spreadsheet Marketing 5 Ways">
     <div class="sh-topbar">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -13116,7 +13175,7 @@
     </div>
   </div>
 
-  <!-- === v5.2.10: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
+  <!-- === v5.2.14: MODE MARKETING — DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV): 7 GRAFIK ESTETIK OVERVIEW & 5 WAYS + SWITCHER TIPE CHART) === -->
   <div id="lmAnalyticsStage" aria-label="Dashboard Analytics 5 Ways & Recap Ads">
     <div class="an-topbar">
       <div class="an-brand-wrap">
@@ -13161,7 +13220,7 @@
 
     <div id="anStatusBar" class="an-status-bar">
       <span id="anStatusText">Dashboard Analytics Komplit (14 Grafik BI, 14 Cabang 5 Ways, Drawer 360°, Widget Picker, Preset Layout &amp; Export CSV) siap digunakan.</span>
-      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.2.10 • Final (5/5)</span>
+      <span id="anStatusMeta" style="font-family:'JetBrains Mono',Consolas,monospace; font-size:10.8px;">v5.2.14 • Final (5/5)</span>
     </div>
 
     <div class="an-scroll" id="anMainScroll">
@@ -13616,7 +13675,7 @@
           <div class="an-card">
             <div class="an-card-head">
               <div>
-                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.2.10)</div>
+                <div class="an-card-title">Peta Rilis Bertahap Dashboard Analytics (v5.1.1 → v5.2.14)</div>
                 <div class="an-card-sub">Dibangun bertahap (Tahap 4 dibagi 3 rilis: 4A → 4B → 4C) agar stabil &amp; 100% kompatibel auto-updater</div>
               </div>
             </div>
@@ -13645,7 +13704,7 @@
     </div>
   </div>
 
-  <!-- === v5.2.10: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
+  <!-- === v5.2.14: MODE MARKETING — MENU KPI BULANAN (COLLECT API + GAS + EXPORT EXCEL .XLSX) === -->
   <div id="lmKpiStage" aria-label="Menu KPI Bulanan Tim IMERS">
     <div class="kpi-topbar">
       <div class="kpi-top-l">
@@ -13700,7 +13759,7 @@
       </div>
     </div>
 
-    <!-- v5.2.10: BAR RIWAYAT COLLECT KPI TERSIMPAN LOKAL + BANDINGKAN -->
+    <!-- v5.2.14: BAR RIWAYAT COLLECT KPI TERSIMPAN LOKAL + BANDINGKAN -->
     <div class="kpi-saved-bar">
       <div class="kpi-saved-l">
         <span style="font-weight:800; color:#2D2220;">📂 Riwayat Tersimpan:</span>
@@ -13755,7 +13814,7 @@
     </div>
 
     <div class="kpi-scroll">
-      <!-- v5.2.10: DASHBOARD REKAP SEMUA CABANG (MUNCUL SAAT PILIH OPSI ALL) -->
+      <!-- v5.2.14: DASHBOARD REKAP SEMUA CABANG (MUNCUL SAAT PILIH OPSI ALL) -->
       <div id="kpiCompareWrap" class="kpi-cmp-panel"></div>
       <div id="kpiAllDashWrap" class="kpi-all-dash" style="display:none;"></div>
 
@@ -13913,7 +13972,7 @@
     </div>
   </div>
 
-  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.2.10) -->
+  <!-- DRAWER DRILL-DOWN 360° DASHBOARD ANALYTICS (v5.2.14) -->
   <div id="anDrawerBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeDrillDrawer()">
     <div class="an-drawer" role="dialog" aria-modal="true" aria-label="Drill-Down 360° Cabang & Toko">
       <div class="an-drawer-head">
@@ -13968,7 +14027,7 @@
     </div>
   </div>
 
-  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.2.10) -->
+  <!-- MODAL WIDGET PICKER & PRESET LAYOUT DASHBOARD ANALYTICS (v5.2.14) -->
   <div id="anWidgetModalBackdrop" onclick="if(event.target===this) LiteAnalyticsDashboard.closeWidgetPicker()">
     <div class="an-wp-modal" role="dialog" aria-modal="true" aria-label="Atur Widget & Preset Layout Dashboard Analytics">
       <div class="an-wp-head">
@@ -13997,7 +14056,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.2.10) -->
+  <!-- MODAL KIRIM BATCH 5 WAYS DARI PERFORMA TOKO (v5.2.14) -->
   <div id="perfSend5WaysModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendModal()">
     <div class="s5w-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data 5 Ways ke Google Sheets">
       <div class="s5w-head">
@@ -14043,7 +14102,7 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.2.10 • LINTAS TAHUN 2026/2027+) -->
+  <!-- MODAL KIRIM BATCH IKLAN -> RECAP ADS (v5.2.14 • LINTAS TAHUN 2026/2027+) -->
   <div id="adsSendRecapModal" onclick="if(event.target===this) LiteSheetsDashboard.closeSendAdsModal()">
     <div class="sra-modal-box" role="dialog" aria-modal="true" aria-label="Kirim Data Iklan ke Recap Ads">
       <div class="s5w-head">
@@ -14394,6 +14453,26 @@
             <option value="STORE">Per Toko</option>
           </select>
           <span id="lmCountBadge" class="lm-count-badge">0</span>
+        </div>
+        <div id="lmOrderRangeBar" class="lm-range-bar">
+          <div class="lm-range-row">
+            <input type="date" id="lmOrderDateFrom" class="lm-range-date" title="Filter dari tanggal (Waktu Pesan Dibuat)" onchange="LiteModeEngine.onOrderDateRangeChange()">
+            <span style="font-size:10.8px; font-weight:700; color:#64748b;">s/d</span>
+            <input type="date" id="lmOrderDateTo" class="lm-range-date" title="Filter sampai tanggal (Waktu Pesan Dibuat)" onchange="LiteModeEngine.onOrderDateRangeChange()">
+          </div>
+          <div class="lm-range-row">
+            <button type="button" class="lm-range-pre" data-preset="THIS_MONTH" onclick="LiteModeEngine.applyOrderDatePreset('THIS_MONTH')">Bln Ini</button>
+            <button type="button" class="lm-range-pre" data-preset="3M" onclick="LiteModeEngine.applyOrderDatePreset('3M')">3 Bln</button>
+            <button type="button" class="lm-range-pre" data-preset="1Y" onclick="LiteModeEngine.applyOrderDatePreset('1Y')">1 Thn</button>
+            <button type="button" class="lm-range-pre" title="Hapus filter rentang tanggal" onclick="LiteModeEngine.applyOrderDatePreset('CLEAR')">✕</button>
+            <button type="button" id="lmBtnFetchRange" class="lm-range-btn" style="margin-left:auto;" onclick="LiteModeEngine.syncOrdersByDateRange()" title="Tarik seluruh pesanan &amp; retur Shopee + Tokped/TT dalam rentang tanggal (0% lolos)">↻ Tarik Rentang</button>
+            <button type="button" id="lmBtnExportOrderXlsx" class="lm-range-btn excel" onclick="LiteModeEngine.exportOrdersToExcel()" title="Lengkapi detail penuh (berjeda anti-timeout) lalu download Excel .xlsx (2 sheet)">⬇ Excel (.xlsx)</button>
+            <button type="button" id="lmBtnStopRange" class="lm-range-btn stop" onclick="LiteModeEngine.stopOrderRangeFetch()">■ Stop</button>
+          </div>
+          <div id="lmRangeProgWrap" class="lm-range-prog">
+            <div id="lmRangeProgText" class="lm-range-prog-txt">Menyiapkan tarikan rentang...</div>
+            <div class="lm-range-prog-track"><div id="lmRangeProgFill" class="lm-range-prog-fill"></div></div>
+          </div>
         </div>
       </div>
 
@@ -27342,7 +27421,7 @@
       return;
     }
 
-    // v5.2.10: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
+    // v5.2.14: Fallback Pure API Chat bila Webview DOM gagal baca kartu produk / link produk dari pembeli
     const hasUnreadableProdCard = effectiveMsgs.some((m) => /judul produk tidak terbaca/i.test(String(m.text || '')));
     const buyerTextAll = lastTextParts.join(' ');
     const needsApiProductLookup = (linkedProducts.length === 0 || hasUnreadableProdCard) && (
@@ -30673,7 +30752,7 @@
       const gmInfoSafe = JSON.stringify({
         script: { name: script.name, version: script.version || '1.0.0', description: script.description || '' },
         scriptHandler: 'CodeshopTampermonkey',
-        version: '5.2.10'
+        version: '5.2.14'
       });
       const wrapped = `(() => {
         window.__csInjectedUserscripts = window.__csInjectedUserscripts || {};
@@ -31747,7 +31826,7 @@
      MODUL 8: GITHUB UPDATER UI BRIDGE & SLIDE-IN NOTIFICATION
      =========================================================== */
   const STORAGE_DISMISSED_UPDATE_KEY = 'CODESHOP_DISMISSED_UPDATE_VER_V1';
-  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.2.10', isPatched: false };
+  let currentAppVersionInfo = { bundledVersion: '1.8.5', activeVersion: '5.2.14', isPatched: false };
   let pendingBannerUpdate = null; // { version, notes, isPreview }
   let directUpdateRunning = false;
 
@@ -33468,7 +33547,7 @@
       await sleepMs(70);
     };
 
-    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.2.10)...');
+    showToast('🧪 Menjalankan Full Self-Diagnosis & Performance Profiler (v5.2.14)...');
 
     try {
       // === STAGE 1: BENCHMARK ELECTRON IPC, MEMORI, DISK I/O & GITHUB UPDATER ===
@@ -34352,14 +34431,14 @@
         // 17c. Modal Prompt & Confirm Non-Blokir (Pengganti prompt/alert/confirm native)
         await _stTestControl('Windows UX (T1–T2)', 'Modal Prompt & Confirm Non-Blokir (Buka & Tutup Bersih)', () => {
           if (typeof openPromptModal !== 'function' || typeof showConfirmModal !== 'function') return '__NOT_FOUND__';
-          const pPromise = openPromptModal('Uji Prompt v5.2.10', 'Verifikasi modal prompt non-blokir', 'sample_val');
+          const pPromise = openPromptModal('Uji Prompt v5.2.14', 'Verifikasi modal prompt non-blokir', 'sample_val');
           const pOpen = document.getElementById('promptModalBackdrop')?.classList.contains('show');
           const pVal = document.getElementById('promptModalInput')?.value;
           closePromptModal(null);
           const pClosed = !document.getElementById('promptModalBackdrop')?.classList.contains('show');
           Promise.resolve(pPromise).catch(() => {});
 
-          const cPromise = showConfirmModal('Uji Confirm v5.2.10', 'Verifikasi modal konfirmasi non-blokir', 'OK');
+          const cPromise = showConfirmModal('Uji Confirm v5.2.14', 'Verifikasi modal konfirmasi non-blokir', 'OK');
           const cOpen = document.getElementById('confirmModalBackdrop')?.classList.contains('show');
           closeConfirmModal(false);
           const cClosed = !document.getElementById('confirmModalBackdrop')?.classList.contains('show');
@@ -34510,7 +34589,7 @@
         // 18d. Banner Offline, Taskbar Title Dinamis & Guard beforeunload
         await _stTestControl('Windows UX (T3–T6)', 'Banner Offline, Taskbar Title Dinamis & Guard beforeunload', () => {
           if (typeof updateWindowTaskbarTitle === 'function') updateWindowTaskbarTitle();
-          const titleHasVer = String(document.title || '').includes('v5.2.10');
+          const titleHasVer = String(document.title || '').includes('v5.2.14');
           const hasOfflineEl = Boolean(document.getElementById('csOfflineBanner'));
           const hasGuardFn = typeof window.WindowsUxStage3?.getActiveProtectionReason === 'function';
           return { titleHasVer, hasOfflineEl, hasGuardFn, title: document.title };
@@ -34544,7 +34623,7 @@
           const sortableCnt = document.querySelectorAll('th.cs-sortable-th').length;
           const stickyTh = document.querySelector('table.ads-tbl thead th');
           const stickyPos = stickyTh ? window.getComputedStyle(stickyTh).position : '';
-          showToast('✅ Probe Toast Stack v5.2.10');
+          showToast('✅ Probe Toast Stack v5.2.14');
           const cards = document.querySelectorAll('#csToastStack .cs-toast-card');
           const lastCard = cards.length ? cards[cards.length - 1] : null;
           const hasBar = Boolean(lastCard?.querySelector('.cs-toast-bar'));
@@ -34605,8 +34684,8 @@
           info: `addHint=${res?.addHintOk}, ghAutoUrl=${res?.ghSplitOk}, dateGuard=${res?.dateGuardOk}, liteReset=${res?.hasResetFn}`
         }, 40);
 
-        // 18h. Verifikasi Versi v5.2.10 & Kelengkapan 5 Engine Windows UX (Tahap 6)
-        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.2.10 & 5 Engine Windows UX', () => {
+        // 18h. Verifikasi Versi v5.2.14 & Kelengkapan 5 Engine Windows UX (Tahap 6)
+        await _stTestControl('Windows UX (T3–T6)', 'Verifikasi Versi v5.2.14 & 5 Engine Windows UX', () => {
           const vInfo = currentAppVersionInfo?.activeVersion;
           const vDesk = (document.getElementById('appVersionBadge')?.textContent || '').trim();
           const vLite = (document.getElementById('lmAppVersionBadge')?.textContent || '').trim();
@@ -34619,7 +34698,7 @@
           ].filter(Boolean).length;
           return { vInfo, vDesk, vLite, engines };
         }, (phase, _b, res) => phase === 'before' ? 'init' : {
-          ok: Boolean(res && res.vInfo === '5.2.10' && res.vDesk.includes('5.2.10') && res.vLite.includes('5.2.10') && res.engines === 5),
+          ok: Boolean(res && res.vInfo === '5.2.14' && res.vDesk.includes('5.2.14') && res.vLite.includes('5.2.14') && res.engines === 5),
           info: `active=${res?.vInfo}, desk=${res?.vDesk}, lite=${res?.vLite}, engines=${res?.engines}/5`
         }, 30);
 
@@ -34649,7 +34728,7 @@
           info: `btns=${res?.hasBtns}, open/esc=${res?.opened}/${res?.closed}, tabs=${res?.tabCount}, fonts=${res?.fontCount}, dynMax24/16/10=${res?.dynOk}`
         }, 40);
 
-        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.2.10)', cStart, true, '', t0);
+        _stSummarizePageControls('Windows Native UX', 'Tahap 3–6 (Navigasi, Layer, Tabel, Toast, Validasi & v5.2.14)', cStart, true, '', t0);
       }
 
       // === STAGE 19-20: BERSIHKAN WEBVIEW SEMENTARA, PULIHKAN STATE, HITUNG SKOR & DIAGNOSIS BOTTLENECK ===
@@ -35555,6 +35634,12 @@
       syncing: false,
       orderSyncing: false,
       returnSyncing: false,
+      orderDateFrom: '',
+      orderDateTo: '',
+      orderDatePreset: '',
+      orderRangeFetching: false,
+      orderExcelExporting: false,
+      orderRangeAbort: false,
       roomLoopTimer: null,
       orderPollTimer: null,
       accountTimers: new Map(),
@@ -40520,6 +40605,8 @@
         orderId: orderSn || orderId,
         rawOrderId: orderId,
         status: stText,
+        caseType: /kembali|retur|return/i.test(stText) ? 'Pengembalian' : (/gagal/i.test(stText) ? 'Pengiriman Gagal' : (/batal|cancel/i.test(stText) ? 'Pembatalan' : '')),
+        cancelReason: String(raw.cancel_reason || raw.buyer_cancel_reason || raw.reason_text || raw.reason || '').trim(),
         buyerId: String(raw.buyer_user?.user_id || raw.buyer_id || raw.buyer_info?.user_id || ''),
         buyerName: raw.buyer_user?.user_name || raw.buyer_user?.username || raw.buyer_username || raw.buyer_name || raw.buyer_info?.username || raw.buyer_address_name || raw.recipient_address?.name || '-',
         buyerAvatar: resolveAvatarUrl('SHOPEE', raw.buyer_user?.portrait || raw.buyer_user?.avatar || raw.buyer_portrait || raw.buyer_avatar || raw.buyer_info?.portrait || raw.buyer_info?.avatar || ''),
@@ -40621,6 +40708,13 @@
         orderId: String(o.order_sn || ord.orderId),
         rawOrderId: String(o.order_id || ord.rawOrderId || ord.orderId),
         status: ord.status,
+        caseType: ord.caseType || (/kembali|retur|return/i.test(String(ord.status || '')) ? 'Pengembalian' : (/gagal/i.test(String(ord.status || '')) ? 'Pengiriman Gagal' : (/batal|cancel/i.test(String(ord.status || '')) ? 'Pembatalan' : ''))),
+        cancelReason: (() => {
+          const rTxt = String(o.cancel_reason || o.buyer_cancel_reason || o.cancellation_reason || o.reason_text || ord.cancelReason || '').trim();
+          const byTxt = String(o.cancel_by || o.cancel_userid_role || '').trim();
+          if (rTxt && byTxt && !rTxt.toLowerCase().includes(byTxt.toLowerCase())) return `${rTxt} (Oleh: ${byTxt})`;
+          return rTxt || (byTxt ? `Dibatalkan oleh ${byTxt}` : '');
+        })(),
         buyerId: String(o.buyer_user?.user_id || o.buyer_id || ord.buyerId || ''),
         buyerUsername,
         buyerAvatar: resolveAvatarUrl('SHOPEE', o.buyer_user?.portrait || o.buyer_user?.avatar || ord.buyerAvatar || ''),
@@ -40637,6 +40731,8 @@
         payTimeMs,
         shipByMs,
         items,
+        subtotalNum,
+        sellerDiscTotalNum: sellerDiscountNum + sellerVoucherNum,
         earningsFormatted,
         earningsNum,
         adminTotalNum,
@@ -41148,6 +41244,334 @@
       }
       acc.cachedOrders = [];
       throw new Error('Gagal muat pesanan Shopee (timeout)');
+    }
+
+
+    // =========================================================================
+    // A2. v5.2.14 (Update 1/3): SHOPEE FULL-PAGINATION DATE RANGE + RETUR (0% LOLOS)
+    // =========================================================================
+    function liteSleep(ms) {
+      return new Promise((r) => setTimeout(r, Math.max(0, Number(ms) || 0)));
+    }
+
+    function parseYmdToBoundaryMs(ymd, isEnd = false) {
+      const m = String(ymd || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return 0;
+      const y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+      return isEnd
+        ? new Date(y, mo, d, 23, 59, 59, 999).getTime()
+        : new Date(y, mo, d, 0, 0, 0, 0).getTime();
+    }
+
+    function formatDateYmdLocal(d) {
+      const dt = d instanceof Date ? d : new Date(d);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function isCancelOrReturnOrder(o) {
+      const hay = `${o?.status || ''} ${o?.caseType || ''}`.toLowerCase();
+      return /batal|cancel|kembali|retur|return|refund|gagal\s*kirim|failed/.test(hay);
+    }
+
+    function convertShopeeReturnToOrderEntry(acc, ret) {
+      const orderSn = String(ret.orderId || ret.returnId || '').trim();
+      const rawOid = String(ret.rawOrderId || orderSn).trim();
+      const items = (ret.items || []).map((it) => ({
+        name: it.name || 'Produk',
+        variation: it.variation || '',
+        sku: it.sku || '-',
+        qty: Number(it.qty || 1),
+        price: it.price || '-',
+        priceNum: parseRpNumberSmart(it.price || 0),
+        img: it.img || ''
+      }));
+      return {
+        key: `${acc.code}::${orderSn}`,
+        platform: 'SHOPEE',
+        orderChannel: 'Shopee',
+        storeCode: acc.code,
+        storeLabel: acc.label,
+        shopName: acc.shopName,
+        orderId: orderSn,
+        rawOrderId: rawOid,
+        status: ret.caseType === 'Pengembalian' ? `Pengembalian (${ret.status})` : (ret.caseType === 'Pengiriman Gagal' ? `Pengiriman Gagal (${ret.status})` : (ret.status || 'Dibatalkan')),
+        caseType: ret.caseType || 'Pengembalian',
+        cancelReason: String(ret.reason || '').trim(),
+        buyerId: ret.buyerId || '',
+        buyerName: ret.buyerName || '-',
+        buyerAvatar: ret.buyerAvatar || '',
+        totalPrice: ret.refundAmount || '-',
+        courier: ret.returnCourier || '-',
+        trackingNo: ret.returnTrackingNo || '-',
+        warehouse: acc.shopName,
+        remark: ret.buyerNote || '',
+        sellerNote: '',
+        createTimeMs: Number(ret.createTimeMs || 0),
+        shipByMs: 0,
+        detailUrl: rawOid && /^\d+$/.test(rawOid) ? `https://seller.shopee.co.id/portal/sale/order/${rawOid}` : (ret.detailUrl || ''),
+        items,
+        raw: ret.raw || {}
+      };
+    }
+
+    async function liteFetchShopeeJsonWithRetry(partition, url, opts, maxRetries = 3) {
+      let lastRes = null;
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        if (state.orderRangeAbort) return { ok: false, aborted: true, status: 0, data: null };
+        try {
+          const r = await liteFetch(partition, url, opts);
+          lastRes = r;
+          const j = r.ok ? r.json() : null;
+          if (r.status === 429 || r.status === 503 || r.status === 502) {
+            await liteSleep(1200 * (attempt + 1) + Math.floor(Math.random() * 400));
+            continue;
+          }
+          if (r.ok && j) return { ok: true, status: r.status, data: j };
+          if (attempt < maxRetries - 1) await liteSleep(650 * (attempt + 1));
+        } catch (_) {
+          if (attempt < maxRetries - 1) await liteSleep(800 * (attempt + 1));
+        }
+      }
+      return { ok: false, status: lastRes?.status || 0, data: lastRes?.ok ? lastRes.json() : null };
+    }
+
+    async function hydrateShopeeOrderBatch(acc, orderObjs, qs, hdrs) {
+      if (!orderObjs.length) return [];
+      const extractCards = (j) => j?.data?.orders || j?.data?.order_list || j?.data?.list || j?.data?.order_cards || j?.data?.package_list || [];
+      const out = [];
+      for (let i = 0; i < orderObjs.length; i += 20) {
+        if (state.orderRangeAbort) break;
+        const slice = orderObjs.slice(i, i + 20);
+        const ids = slice.map((o) => o.order_id);
+        const cardUrls = [
+          { u: `${SHOPEE_BASE}/api/v3/order/get_simple_order_card_list?${qs}`, b: { orders: slice } },
+          { u: `${SHOPEE_BASE}/api/v3/order/get_order_list_by_order_ids_multi_shop?${qs}`, b: { orders: slice } }
+        ];
+        let rich = [];
+        for (const cu of cardUrls) {
+          const r2 = await liteFetchShopeeJsonWithRetry(acc.partition, cu.u, {
+            method: 'POST', headers: hdrs, timeout: 8000, body: JSON.stringify(cu.b)
+          }, 2);
+          const cand = r2.ok ? extractCards(r2.data).filter(isRichShopeeOrderCard) : [];
+          if (cand.length) {
+            rich = cand;
+            break;
+          }
+        }
+        if (!rich.length && !state.orderRangeAbort) {
+          const hyd = await runLitePool(ids, 4, async (oid) => {
+            if (state.orderRangeAbort) return null;
+            const ro = await liteFetchShopeeJsonWithRetry(acc.partition, `${SHOPEE_BASE}/api/v3/order/get_one_order?${qs}&order_id=${encodeURIComponent(oid)}`, {
+              method: 'GET', headers: hdrs, timeout: 7500
+            }, 2);
+            const jo = ro.data;
+            if (ro.ok && jo && (!jo.code || jo.code === 0) && jo.data && isRichShopeeOrderCard(jo.data)) {
+              return jo.data;
+            }
+            return null;
+          });
+          rich = hyd.filter(Boolean);
+        }
+        out.push(...rich);
+        if (i + 20 < orderObjs.length) await liteSleep(160);
+      }
+      return out;
+    }
+
+    async function fetchShopeeOrdersByRange(acc, tabCode, fromMs, toMs, includeReturns = false, onProgress = null) {
+      let cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+      if (!cookies.SPC_CDS && !cookies.SPC_EC && !acc.shopeeAuth?.spcCds) {
+        try { await ensureShopeeAuth(acc, false); } catch (_) {}
+        cookies = await liteGetCookies(acc.partition, SHOPEE_BASE);
+      }
+      const spcCds = cookies.SPC_CDS || acc.shopeeAuth?.spcCds || genUuidV4();
+      const csrf = cookies.csrftoken || acc.shopeeAuth?.csrf || '';
+      const hintShopId = Number(acc.shopeeAuth?.shopId || getSharedSession(acc.code)?.shopId || 0) || 0;
+
+      const hdrs = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'x-shop-region': 'ID',
+        Referer: `${SHOPEE_BASE}/portal/sale/order`
+      };
+      if (csrf) hdrs['x-csrftoken'] = csrf;
+      const qs = `SPC_CDS=${encodeURIComponent(spcCds)}&SPC_CDS_VER=2`;
+      const reqTab = Number(tabCode) || 100;
+
+      const mergedByOrderId = new Map();
+      const putOrder = (ord) => {
+        if (!ord || !ord.orderId) return;
+        const prev = mergedByOrderId.get(ord.orderId);
+        if (!prev) {
+          mergedByOrderId.set(ord.orderId, ord);
+        } else {
+          // Gabungkan info alasan/kasus jika sudah ada (zero duplikat!)
+          if (!prev.cancelReason && ord.cancelReason) prev.cancelReason = ord.cancelReason;
+          if (!prev.caseType && ord.caseType) prev.caseType = ord.caseType;
+          if ((!prev.items || !prev.items.length) && ord.items?.length) prev.items = ord.items;
+        }
+      };
+
+      // --- STEP A: FULL PAGINATION search_order_list_index (next_page_sentinel + page_size 40) ---
+      let pageNum = 1;
+      let sentinel = '';
+      const PAGE_SIZE = 40;
+      const MAX_PAGES = 120;
+      let apiWorked = false;
+
+      while (pageNum <= MAX_PAGES && !state.orderRangeAbort) {
+        if (onProgress) onProgress(`Shopee ${acc.label}: tarikan halaman ${pageNum} (${mergedByOrderId.size} cocok)...`);
+        const pgObj = {
+          from_page_number: pageNum === 1 ? 1 : pageNum - 1,
+          page_number: pageNum,
+          page_size: PAGE_SIZE
+        };
+        if (sentinel) pgObj.next_page_sentinel = sentinel;
+
+        const r1 = await liteFetchShopeeJsonWithRetry(acc.partition, `${SHOPEE_BASE}/api/v3/order/search_order_list_index?${qs}`, {
+          method: 'POST',
+          headers: hdrs,
+          timeout: 8500,
+          body: JSON.stringify({
+            order_list_tab: reqTab,
+            entity_type: 1,
+            filter: { fulfillment_type: 0, is_drop_off: 0, action_filter: 0 },
+            pagination: pgObj,
+            sort: { sort_type: 3, ascending: false }
+          })
+        }, 3);
+
+        const j1 = r1.data;
+        if (!r1.ok || !j1 || (j1.code && j1.code !== 0)) {
+          break;
+        }
+        apiWorked = true;
+        const rawIdx = j1?.data?.index_list || j1?.data?.order_list || j1?.data?.list || j1?.data?.orders || [];
+        if (!Array.isArray(rawIdx) || !rawIdx.length) break;
+
+        const orderObjs = rawIdx.map((x) => {
+          if (typeof x === 'object' && x) {
+            const oid = Number(x.order_id || x.id || 0);
+            const sid = Number(x.shop_id || hintShopId || 0);
+            return oid ? (sid ? { order_id: oid, shop_id: sid, region_id: x.region_id || 'ID' } : { order_id: oid, region_id: x.region_id || 'ID' }) : null;
+          }
+          const oid = Number(x || 0);
+          return oid ? (hintShopId ? { order_id: oid, shop_id: hintShopId, region_id: 'ID' } : { order_id: oid, region_id: 'ID' }) : null;
+        }).filter(Boolean);
+
+        if (!orderObjs.length) break;
+        const richCards = await hydrateShopeeOrderBatch(acc, orderObjs, qs, hdrs);
+        const normCards = richCards.map((c) => normalizeShopeeOrderCard(acc, c, reqTab));
+
+        let oldestOnPage = Infinity;
+        let newestOnPage = 0;
+        normCards.forEach((o) => {
+          const ts = Number(o.createTimeMs || 0);
+          if (ts > 0) {
+            if (ts < oldestOnPage) oldestOnPage = ts;
+            if (ts > newestOnPage) newestOnPage = ts;
+          }
+          const inFrom = !fromMs || (ts > 0 && ts >= fromMs);
+          const inTo = !toMs || (ts > 0 && ts <= toMs);
+          if (inFrom && inTo) putOrder(o);
+        });
+
+        // Early stop cerdas: karena urutan terbaru -> terlama, jika item TERBARU di halaman ini sudah lebih tua dari fromMs, selesai!
+        if (fromMs && newestOnPage > 0 && newestOnPage < fromMs) break;
+
+        const nextSentinel = String(j1?.data?.pagination?.next_page_sentinel || '');
+        const totalEst = Number(j1?.data?.pagination?.total || j1?.data?.pagination?.totals?.orders || 0);
+        if (rawIdx.length < PAGE_SIZE) break;
+        if (totalEst > 0 && pageNum * PAGE_SIZE >= totalEst) break;
+        if (!nextSentinel && pageNum >= 2 && oldestOnPage === Infinity) break;
+
+        sentinel = nextSentinel;
+        pageNum++;
+        await liteSleep(240);
+      }
+
+      // Fallback ke fetchShopeeOrders standar jika Direct API belum punya cookie lengkap
+      if (!apiWorked && !state.orderRangeAbort) {
+        const fbList = await fetchShopeeOrders(acc, reqTab, true).catch(() => []);
+        fbList.forEach((o) => {
+          const ts = Number(o.createTimeMs || 0);
+          if ((!fromMs || (ts > 0 && ts >= fromMs)) && (!toMs || (ts > 0 && ts <= toMs))) {
+            putOrder(o);
+          }
+        });
+      }
+
+      // --- STEP B: AUTO-CHUNKING 30 HARI UNTUK KASUS RETUR / PENGEMBALIAN / PENGIRIMAN GAGAL ---
+      if (includeReturns && !state.orderRangeAbort && (cookies.SPC_CDS || acc.shopeeAuth?.spcCds)) {
+        const startBound = fromMs || (Date.now() - 365 * 86400 * 1000);
+        const endBound = toMs || Date.now();
+        const CHUNK_MS = 30 * 86400 * 1000;
+        const chunks = [];
+        for (let t = endBound; t >= startBound; t -= CHUNK_MS) {
+          const cStart = Math.max(startBound, t - CHUNK_MS + 1000);
+          chunks.push({ fromSec: Math.floor(cStart / 1000), toSec: Math.floor(t / 1000) });
+          if (cStart <= startBound) break;
+        }
+
+        for (let ci = 0; ci < chunks.length && !state.orderRangeAbort; ci++) {
+          const ch = chunks[ci];
+          let rPage = 1;
+          while (rPage <= 35 && !state.orderRangeAbort) {
+            if (onProgress) {
+              onProgress(`Shopee ${acc.label}: cek Retur/Pengembalian blok ${ci + 1}/${chunks.length} hal ${rPage} (${mergedByOrderId.size} total)...`);
+            }
+            const rRet = await liteFetchShopeeJsonWithRetry(acc.partition, `${SHOPEE_BASE}/api/v4/seller/return/return_list/get_exceptional_case_list?${qs}`, {
+              method: 'POST',
+              headers: hdrs,
+              timeout: 8000,
+              body: JSON.stringify({
+                language: 'id',
+                is_reverse_sorting_order: false,
+                page_number: rPage,
+                page_size: 40,
+                keyword: '',
+                pending_action: null,
+                request_solution: null,
+                forward_logistics_statuses: [],
+                reverse_logistics_statuses: [],
+                return_reasons: [],
+                create_time_range: { lower_value: ch.fromSec, upper_value: ch.toSec },
+                compensation_amount_option: null,
+                seller_request_statuses: [],
+                validation_type_option: null,
+                request_adjusted: null,
+                sorting_field: 1,
+                key_action_due_time_range: {},
+                platform_type: 'sc',
+                case_tab: 0,
+                flow_tab: 1,
+                case_type: 0
+              })
+            }, 3);
+
+            const jr = rRet.data;
+            if (!rRet.ok || !jr || (jr.code && jr.code !== 0)) break;
+            const list = jr?.data?.exceptional_case_list || jr?.data?.return_list || jr?.data?.list || [];
+            if (!Array.isArray(list) || !list.length) break;
+
+            list.forEach((rawCase) => {
+              const normRet = normalizeShopeeReturnCase(acc, rawCase, false);
+              const asOrd = convertShopeeReturnToOrderEntry(acc, normRet);
+              const ts = Number(asOrd.createTimeMs || 0);
+              if ((!fromMs || (ts > 0 && ts >= fromMs)) && (!toMs || (ts > 0 && ts <= toMs))) {
+                putOrder(asOrd);
+              }
+            });
+
+            if (list.length < 40) break;
+            rPage++;
+            await liteSleep(240);
+          }
+          await liteSleep(180);
+        }
+      }
+
+      return Array.from(mergedByOrderId.values()).sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
     }
 
     // =========================================================================
@@ -41975,6 +42399,15 @@
         orderId: id,
         rawOrderId: id,
         status: stText,
+        caseType: /kembali|retur|return/i.test(stText) ? 'Pengembalian' : (/gagal/i.test(stText) ? 'Pengiriman Gagal' : (/batal|cancel/i.test(stText) ? 'Pembatalan' : '')),
+        cancelReason: String(
+          o.cancel_reason ||
+          o.order_status_module?.[0]?.cancel_reason ||
+          o.order_status_module?.[0]?.reverse_reason ||
+          o.cancel_info?.cancel_reason ||
+          o.trade_order_module?.cancel_reason ||
+          ''
+        ).trim(),
         buyerId: String(o.buyer_info_module?.buyer_uid || o.buyer_info_module?.buyer_id || o.buyer_uid || ''),
         buyerName: o.buyer_info_module?.buyer_nickname || '-',
         buyerAvatar: resolveAvatarUrl('TIKTOK', o.buyer_info_module?.buyer_avatar?.thumb_url_list?.[0] || o.buyer_info_module?.buyer_avatar?.url_list?.[0] || o.buyer_info_module?.avatar_url || o.buyer_info_module?.avatar || o.buyer_avatar || ''),
@@ -42120,6 +42553,22 @@
         orderId: String(o.main_order_id || ord.orderId),
         rawOrderId: String(o.main_order_id || ord.rawOrderId || ord.orderId),
         status: ord.status,
+        caseType: ord.caseType || (/kembali|retur|return/i.test(String(ord.status || '')) ? 'Pengembalian' : (/gagal/i.test(String(ord.status || '')) ? 'Pengiriman Gagal' : (/batal|cancel/i.test(String(ord.status || '')) ? 'Pembatalan' : ''))),
+        cancelReason: (() => {
+          const rTxt = String(
+            o.cancel_reason ||
+            o.order_status_module?.[0]?.cancel_reason ||
+            o.order_status_module?.[0]?.reverse_reason ||
+            o.cancel_info?.cancel_reason ||
+            o.trade_order_module?.cancel_reason ||
+            o.reverse_info?.reverse_reason ||
+            ord.cancelReason ||
+            ''
+          ).trim();
+          const byTxt = String(o.cancel_info?.cancel_initiator || o.order_status_module?.[0]?.cancel_initiator || '').trim();
+          if (rTxt && byTxt && !rTxt.toLowerCase().includes(byTxt.toLowerCase())) return `${rTxt} (Oleh: ${byTxt})`;
+          return rTxt || (byTxt ? `Dibatalkan oleh ${byTxt}` : '');
+        })(),
         buyerId: String(bi.buyer_uid || bi.buyer_id || ord.buyerId || ''),
         buyerUsername,
         buyerAvatar: resolveAvatarUrl('TIKTOK', bi.buyer_avatar?.thumb_url_list?.[0] || bi.buyer_avatar?.url_list?.[0] || bi.avatar_url || ord.buyerAvatar || ''),
@@ -42137,6 +42586,9 @@
         payTimeMs,
         shipByMs,
         items,
+        subtotalNum: parseRpNumberSmart(subtotalStr || 0),
+        sellerDiscTotalNum: Math.abs(parseRpNumberSmart(sellerDiscStr || 0)),
+        adminTotalNum: Math.abs(parseRpNumberSmart(sm.commission_fee?.format_price || 0)) + Math.abs(parseRpNumberSmart(sm.service_fee?.format_price || 0)),
         earningsFormatted: earningsStr,
         earningsNum: parseRpNumberSmart(earningsStr),
         finRows,
@@ -42304,6 +42756,345 @@
       throw new Error('Gagal muat pesanan Tokped/TT (timeout)');
     }
 
+
+    // =========================================================================
+    // B2. v5.2.14 (Update 2/3): TIKTOK / TOKOPEDIA FULL-PAGINATION DATE RANGE + RETUR (0% LOLOS)
+    // =========================================================================
+    function convertTikTokReturnToOrderEntry(acc, ret) {
+      const oid = String(ret.orderId || ret.returnId || '').trim();
+      const items = (ret.items || []).map((it) => ({
+        name: it.name || 'Produk',
+        variation: it.variation || '',
+        sku: it.sku || '-',
+        qty: Number(it.qty || 1),
+        price: it.price || '-',
+        priceNum: parseRpNumberSmart(it.price || 0),
+        img: it.img || ''
+      }));
+      const cType = ret.caseType || 'Pengembalian';
+      return {
+        key: `${acc.code}::${oid}`,
+        platform: 'TIKTOK',
+        orderChannel: detectTikTokOrderChannel(ret.raw || {}),
+        storeCode: acc.code,
+        storeLabel: acc.label,
+        shopName: acc.shopName,
+        orderId: oid,
+        rawOrderId: oid,
+        status: cType === 'Pengembalian' ? `Pengembalian (${ret.status})` : (ret.status || 'Dibatalkan'),
+        caseType: cType,
+        cancelReason: String(ret.reason || '').trim(),
+        buyerId: ret.buyerId || '',
+        buyerName: ret.buyerName || '-',
+        buyerAvatar: ret.buyerAvatar || '',
+        totalPrice: ret.refundAmount || '-',
+        courier: ret.returnCourier || '-',
+        trackingNo: ret.returnTrackingNo || '-',
+        warehouse: acc.shopName,
+        remark: ret.buyerNote || '',
+        sellerNote: '',
+        createTimeMs: Number(ret.createTimeMs || 0),
+        shipByMs: 0,
+        detailUrl: oid ? `https://seller-id.tokopedia.com/order/detail?order_no=${encodeURIComponent(oid)}` : (ret.detailUrl || ''),
+        items,
+        raw: ret.raw || {}
+      };
+    }
+
+    async function liteFetchTikTokJsonWithRetry(partition, url, opts, maxRetries = 3) {
+      let lastRes = null;
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        if (state.orderRangeAbort) return { ok: false, aborted: true, status: 0, data: null };
+        try {
+          const r = await liteFetch(partition, url, opts);
+          lastRes = r;
+          const j = r.ok ? r.json() : null;
+          if (r.status === 429 || r.status === 503 || r.status === 502) {
+            await liteSleep(1300 * (attempt + 1) + Math.floor(Math.random() * 450));
+            continue;
+          }
+          if (r.ok && j) return { ok: true, status: r.status, data: j };
+          if (attempt < maxRetries - 1) await liteSleep(700 * (attempt + 1));
+        } catch (_) {
+          if (attempt < maxRetries - 1) await liteSleep(850 * (attempt + 1));
+        }
+      }
+      return { ok: false, status: lastRes?.status || 0, data: lastRes?.ok ? lastRes.json() : null };
+    }
+
+    function buildTikTokSameOriginRangeJs(tabVal, fromMs, toMs, includeReturns) {
+      return `(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const toMs = (t) => {
+          const n = Number(t || 0);
+          if (!n || Number.isNaN(n)) return 0;
+          return n > 1e12 ? n : n * 1000;
+        };
+        const map = {};
+        (document.cookie || '').split(';').forEach((p) => {
+          const i = p.indexOf('=');
+          if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+        });
+        let sellerId = map.oec_seller_id_unified_seller_env || map.oec_seller_id || '';
+        const hdrs = { 'Content-Type': 'application/json', 'x-tt-oec-region': 'ID', 'Accept': 'application/json, text/plain, */*' };
+        if (!sellerId) {
+          try {
+            const rc = await fetch('/api/v3/seller/common/get?locale=id-ID&aid=4068', { credentials: 'include', headers: hdrs });
+            const jc = rc.ok ? await rc.json().catch(() => null) : null;
+            sellerId = String((jc && jc.data && (jc.data.seller?.seller_id || jc.data.oec_seller_id || jc.data.seller_id || jc.data.shop?.shop_id)) || '');
+          } catch (_) {}
+        }
+        const q = 'aid=4068&locale=id-ID&oec_seller_id=' + encodeURIComponent(sellerId) + '&seller_id=' + encodeURIComponent(sellerId);
+        const fromBound = ${Number(fromMs) || 0};
+        const toBound = ${Number(toMs) || 0};
+        const orders = [];
+        const reverses = [];
+        const seenOrd = new Set();
+        const seenRev = new Set();
+
+        // 1. Paginated /api/fulfillment/order/list
+        let offset = 0;
+        const PAGE_SIZE = 50;
+        for (let pg = 0; pg < 60; pg++) {
+          const r = await fetch('/api/fulfillment/order/list?' + q, {
+            method: 'POST', credentials: 'include', headers: hdrs,
+            body: JSON.stringify({
+              search_condition: { condition_list: { search_tab: { value: [${JSON.stringify(String(tabVal))}] } } },
+              sort_info: '6', count: PAGE_SIZE, offset, pagination_type: 0
+            })
+          });
+          if (r.redirected && /login|account|passport/i.test(r.url || '')) {
+            return { ok: false, _loginRedirect: true, cookies: map };
+          }
+          const j = r.ok ? await r.json().catch(() => null) : null;
+          if (!r.ok || !j || (j.code && j.code !== 0)) break;
+          const arr = j?.data?.main_orders || j?.data?.orders || [];
+          if (!Array.isArray(arr) || !arr.length) break;
+
+          let added = 0;
+          let newestTs = 0;
+          for (const o of arr) {
+            const oid = String(o.main_order_id || o.order_id || '');
+            if (!oid || seenOrd.has(oid)) continue;
+            seenOrd.add(oid);
+            added++;
+            const ts = toMs(o.trade_order_module?.create_time || o.create_time || 0);
+            if (ts > newestTs) newestTs = ts;
+            const inF = !fromBound || (ts > 0 && ts >= fromBound);
+            const inT = !toBound || (ts > 0 && ts <= toBound);
+            if (inF && inT) orders.push(o);
+          }
+          if (fromBound && newestTs > 0 && newestTs < fromBound) break;
+          if (arr.length < PAGE_SIZE || added === 0) break;
+          offset += arr.length;
+          await sleep(220);
+        }
+
+        // 2. Paginated /api/fulfillment/reverse/list (Retur / Pengembalian)
+        if (${includeReturns ? 'true' : 'false'}) {
+          let rOff = 0;
+          for (let pg = 0; pg < 35; pg++) {
+            try {
+              const r = await fetch('/api/fulfillment/reverse/list?' + q, {
+                method: 'POST', credentials: 'include', headers: hdrs,
+                body: JSON.stringify({ offset: rOff, size: 50, sort_type: 1 })
+              });
+              const j = r.ok ? await r.json().catch(() => null) : null;
+              if (!r.ok || !j || (j.code && j.code !== 0)) break;
+              const arr = j?.data?.reverse_orders || j?.data?.return_orders || j?.data?.list || [];
+              if (!Array.isArray(arr) || !arr.length) break;
+              let added = 0;
+              let newestTs = 0;
+              for (const x of arr) {
+                const rid = String(x.reverse_order_id || x.return_id || x.main_order_id || '');
+                if (!rid || seenRev.has(rid)) continue;
+                seenRev.add(rid);
+                added++;
+                const ts = toMs(x.create_time || x.reverse_request_time || 0);
+                if (ts > newestTs) newestTs = ts;
+                const inF = !fromBound || (ts > 0 && ts >= fromBound);
+                const inT = !toBound || (ts > 0 && ts <= toBound);
+                if (inF && inT) reverses.push(x);
+              }
+              if (fromBound && newestTs > 0 && newestTs < fromBound) break;
+              if (arr.length < 50 || added === 0) break;
+              rOff += arr.length;
+              await sleep(200);
+            } catch (_) { break; }
+          }
+        }
+        return { ok: true, orders, reverses, cookies: map, sellerId };
+      })()`;
+    }
+
+    async function fetchTikTokOrdersByRange(acc, tabVal, fromMs, toMs, includeReturns = false, onProgress = null) {
+      let cookies = await liteGetCookies(acc.partition, TIKTOK_BASE);
+      let sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || acc.tiktokAuth?.sellerId || '';
+      if (!sellerId && !acc.tiktokAuth) {
+        try { await ensureTikTokAuth(acc, false); } catch (_) {}
+        cookies = await liteGetCookies(acc.partition, TIKTOK_BASE);
+        sellerId = cookies.oec_seller_id_unified_seller_env || cookies.oec_seller_id || acc.tiktokAuth?.sellerId || '';
+      }
+      const activeBase = acc.tiktokAuth?.baseUrl || getSharedSession(acc.code)?.baseUrl || TIKTOK_BASE;
+      const hdrs = Object.assign({ 'Content-Type': 'application/json' }, buildTikTokRestHeaders());
+
+      const mergedByOrderId = new Map();
+      const putOrder = (ord) => {
+        if (!ord || !ord.orderId) return;
+        const prev = mergedByOrderId.get(ord.orderId);
+        if (!prev) {
+          mergedByOrderId.set(ord.orderId, ord);
+        } else {
+          if (!prev.cancelReason && ord.cancelReason) prev.cancelReason = ord.cancelReason;
+          if (!prev.caseType && ord.caseType) prev.caseType = ord.caseType;
+          if (ord.caseType === 'Pengembalian' && prev.caseType !== 'Pengembalian') {
+            prev.caseType = 'Pengembalian';
+          }
+          if ((!prev.items || !prev.items.length) && ord.items?.length) prev.items = ord.items;
+        }
+      };
+
+      let apiWorked = false;
+
+      if (sellerId) {
+        const q = `aid=4068&locale=id-ID&oec_seller_id=${encodeURIComponent(sellerId)}&seller_id=${encodeURIComponent(sellerId)}`;
+
+        // --- STEP A: FULL PAGINATION /api/fulfillment/order/list (50/hal, max 120 hal = 6000 order) ---
+        let offset = 0;
+        let nextCursor = '';
+        const PAGE_SIZE = 50;
+        const MAX_PAGES = 120;
+        const seenOrdIds = new Set();
+
+        for (let pg = 1; pg <= MAX_PAGES && !state.orderRangeAbort; pg++) {
+          if (onProgress) onProgress(`Tokped/TT ${acc.label}: tarikan halaman ${pg} (${mergedByOrderId.size} cocok)...`);
+          const bodyObj = {
+            search_condition: { condition_list: { search_tab: { value: [String(tabVal)] } } },
+            sort_info: '6',
+            count: PAGE_SIZE,
+            offset,
+            pagination_type: nextCursor ? 1 : 0
+          };
+          if (nextCursor) bodyObj.cursor = nextCursor;
+
+          const r = await liteFetchTikTokJsonWithRetry(acc.partition, `${activeBase}/api/fulfillment/order/list?${q}`, {
+            method: 'POST', headers: hdrs, timeout: 8500, body: JSON.stringify(bodyObj)
+          }, 3);
+
+          const j = r.data;
+          if (!r.ok || !j || (j.code && j.code !== 0)) break;
+          apiWorked = true;
+          const arr = j?.data?.main_orders || j?.data?.orders || [];
+          if (!Array.isArray(arr) || !arr.length) break;
+
+          let addedUnique = 0;
+          let newestOnPage = 0;
+          arr.forEach((rawOrd) => {
+            const norm = normalizeTikTokOrder(acc, rawOrd);
+            if (!norm.orderId || seenOrdIds.has(norm.orderId)) return;
+            seenOrdIds.add(norm.orderId);
+            addedUnique++;
+            const ts = Number(norm.createTimeMs || 0);
+            if (ts > newestOnPage) newestOnPage = ts;
+            const inFrom = !fromMs || (ts > 0 && ts >= fromMs);
+            const inTo = !toMs || (ts > 0 && ts <= toMs);
+            if (inFrom && inTo) putOrder(norm);
+          });
+
+          // Early-stop cerdas: karena urut terbaru -> terlama, jika item terbaru di halaman sudah < fromMs, stop!
+          if (fromMs && newestOnPage > 0 && newestOnPage < fromMs) break;
+          if (addedUnique === 0) break;
+
+          const totalEst = Number(j?.data?.total || j?.data?.total_count || 0);
+          const respCursor = String(j?.data?.next_cursor || j?.data?.cursor || '');
+          const hasMoreFlag = j?.data?.has_more;
+          if (hasMoreFlag === false) break;
+          if (arr.length < PAGE_SIZE && !respCursor) break;
+          if (totalEst > 0 && (offset + arr.length) >= totalEst) break;
+
+          offset += arr.length;
+          if (respCursor && respCursor !== nextCursor) nextCursor = respCursor;
+          await liteSleep(240);
+        }
+
+        // --- STEP B: FULL PAGINATION /api/fulfillment/reverse/list (RETUR / PENGEMBALIAN) ---
+        if (includeReturns && !state.orderRangeAbort) {
+          let rOffset = 0;
+          const seenRevIds = new Set();
+          for (let pg = 1; pg <= 60 && !state.orderRangeAbort; pg++) {
+            if (onProgress) onProgress(`Tokped/TT ${acc.label}: cek Retur/Pengembalian hal ${pg} (${mergedByOrderId.size} total)...`);
+            const rRev = await liteFetchTikTokJsonWithRetry(acc.partition, `${activeBase}/api/fulfillment/reverse/list?${q}`, {
+              method: 'POST', headers: hdrs, timeout: 8000,
+              body: JSON.stringify({ offset: rOffset, size: 50, sort_type: 1 })
+            }, 3);
+            const jr = rRev.data;
+            if (!rRev.ok || !jr || (jr.code && jr.code !== 0)) break;
+            const arr = jr?.data?.reverse_orders || jr?.data?.return_orders || jr?.data?.list || [];
+            if (!Array.isArray(arr) || !arr.length) break;
+
+            let addedUnique = 0;
+            let newestOnPage = 0;
+            arr.forEach((rawRev) => {
+              const normRet = normalizeTikTokReturnCase(acc, rawRev, false);
+              const rid = normRet.returnId || normRet.orderId;
+              if (!rid || seenRevIds.has(rid)) return;
+              seenRevIds.add(rid);
+              addedUnique++;
+              const asOrd = convertTikTokReturnToOrderEntry(acc, normRet);
+              const ts = Number(asOrd.createTimeMs || 0);
+              if (ts > newestOnPage) newestOnPage = ts;
+              const inFrom = !fromMs || (ts > 0 && ts >= fromMs);
+              const inTo = !toMs || (ts > 0 && ts <= toMs);
+              if (inFrom && inTo) putOrder(asOrd);
+            });
+
+            if (fromMs && newestOnPage > 0 && newestOnPage < fromMs) break;
+            if (arr.length < 50 || addedUnique === 0) break;
+            rOffset += arr.length;
+            await liteSleep(220);
+          }
+        }
+      }
+
+      // --- FALLBACK: EPHEMERAL SAME-ORIGIN FULL-RANGE RUNNER (HttpOnly Cookies) ---
+      if (!apiWorked && !state.orderRangeAbort) {
+        if (onProgress) onProgress(`Tokped/TT ${acc.label}: memuat rentang via sesi same-origin...`);
+        const tryOrigins = activeBase.includes('tiktok.com')
+          ? ['https://seller-id.tiktok.com', 'https://seller-id.tokopedia.com']
+          : ['https://seller-id.tokopedia.com', 'https://seller-id.tiktok.com'];
+        let sawLoginRedir = false;
+        for (const orig of tryOrigins) {
+          if (state.orderRangeAbort) break;
+          const eph = await runEphemeralSameOriginTask(
+            acc.partition,
+            `${orig}/robots.txt`,
+            buildTikTokSameOriginRangeJs(tabVal, fromMs, toMs, includeReturns),
+            35000
+          );
+          if (eph && eph._loginRedirect) { sawLoginRedir = true; continue; }
+          if (eph && eph.cookies) mergeCookieJar(acc.partition, eph.cookies);
+          if (eph && eph.ok) {
+            if (Array.isArray(eph.orders)) {
+              eph.orders.forEach((rawO) => putOrder(normalizeTikTokOrder(acc, rawO)));
+            }
+            if (Array.isArray(eph.reverses)) {
+              eph.reverses.forEach((rawR) => {
+                const nr = normalizeTikTokReturnCase(acc, rawR, false);
+                putOrder(convertTikTokReturnToOrderEntry(acc, nr));
+              });
+            }
+            apiWorked = true;
+            break;
+          }
+        }
+        if (!apiWorked && sawLoginRedir) {
+          throw new Error('[AUTH_REQUIRED] Belum Login Tokped/TT');
+        }
+      }
+
+      return Array.from(mergedByOrderId.values()).sort((a, b) => (b.createTimeMs || 0) - (a.createTimeMs || 0));
+    }
+
     // =========================================================================
     // C. REALTIME PER-ACCOUNT SYNC ENGINE + UI RENDERING (ZERO-FLICKER DIRTY CHECK)
     // =========================================================================
@@ -42339,8 +43130,7 @@
       const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
       const hh = String(d.getHours()).padStart(2, '0');
       const mm = String(d.getMinutes()).padStart(2, '0');
-      const ss = String(d.getSeconds()).padStart(2, '0');
-      if (sameDay) return `${hh}:${mm}:${ss} WIB`;
+      if (sameDay) return `${hh}:${mm} WIB`;
       const dd = String(d.getDate()).padStart(2, '0');
       const mo = String(d.getMonth() + 1).padStart(2, '0');
       return `${dd}/${mo} ${hh}:${mm} WIB`;
@@ -42581,7 +43371,7 @@
 
       const t = setTimeout(async () => {
         if (!state.active) return;
-        // v5.2.10: Notifikasi chat HANYA aktif di Codeshop Desk & Codeshop Lite (MATI TOTAL di Mode Marketing!)
+        // v5.2.14: Notifikasi chat HANYA aktif di Codeshop Desk & Codeshop Lite (MATI TOTAL di Mode Marketing!)
         if (state.marketingMode) {
           scheduleAccountRealtimeLoop(acc, 15000);
           return;
@@ -43456,6 +44246,8 @@
     }
 
     function updateStatusFilterOptions() {
+      const rangeBar = document.getElementById('lmOrderRangeBar');
+      if (rangeBar) rangeBar.classList.toggle('show', state.tab === 'ORDER');
       const sel = document.getElementById('lmStatusFilter');
       if (!sel) return;
       if (state.tab === 'CHAT') {
@@ -43487,7 +44279,720 @@
 
     function onStatusFilterChange() {
       renderList(true);
-      if (state.tab === 'ORDER') syncOrdersNow(true);
+      if (state.tab === 'ORDER') {
+        if (state.orderDateFrom || state.orderDateTo) {
+          showToast('Filter status diubah. Klik "↻ Tarik Rentang" untuk tarik penuh sesuai rentang tanggal.');
+        } else {
+          syncOrdersNow(true);
+        }
+      }
+    }
+
+    function syncOrderRangePresetBtns() {
+      document.querySelectorAll('#lmOrderRangeBar .lm-range-pre[data-preset]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.preset === state.orderDatePreset);
+      });
+    }
+
+    function onOrderDateRangeChange() {
+      state.orderDateFrom = String(document.getElementById('lmOrderDateFrom')?.value || '').trim();
+      state.orderDateTo = String(document.getElementById('lmOrderDateTo')?.value || '').trim();
+      state.orderDatePreset = '';
+      syncOrderRangePresetBtns();
+      renderList(true);
+    }
+
+    function applyOrderDatePreset(preset) {
+      const elFrom = document.getElementById('lmOrderDateFrom');
+      const elTo = document.getElementById('lmOrderDateTo');
+      const now = new Date();
+      let fromStr = '';
+      let toStr = '';
+      if (preset === 'THIS_MONTH') {
+        fromStr = formatDateYmdLocal(new Date(now.getFullYear(), now.getMonth(), 1));
+        toStr = formatDateYmdLocal(now);
+      } else if (preset === '3M') {
+        const d3 = new Date(now.getFullYear(), now.getMonth() - 3, now.getDate());
+        fromStr = formatDateYmdLocal(d3);
+        toStr = formatDateYmdLocal(now);
+      } else if (preset === '1Y') {
+        fromStr = `${now.getFullYear()}-01-01`;
+        toStr = formatDateYmdLocal(now);
+      } else {
+        preset = '';
+      }
+      state.orderDateFrom = fromStr;
+      state.orderDateTo = toStr;
+      state.orderDatePreset = preset;
+      if (elFrom) elFrom.value = fromStr;
+      if (elTo) elTo.value = toStr;
+      syncOrderRangePresetBtns();
+      renderList(true);
+      if (fromStr && toStr) {
+        showToast(`📅 Rentang diatur: ${fromStr} s/d ${toStr}. Klik "↻ Tarik Rentang" untuk ambil data penuh.`);
+      } else {
+        showToast('Filter rentang tanggal dibersihkan.');
+      }
+    }
+
+    function updateOrderRangeProgress(show, text = '', pct = 0) {
+      const wrap = document.getElementById('lmRangeProgWrap');
+      const txtEl = document.getElementById('lmRangeProgText');
+      const fillEl = document.getElementById('lmRangeProgFill');
+      const fetchBtn = document.getElementById('lmBtnFetchRange');
+      const xlsxBtn = document.getElementById('lmBtnExportOrderXlsx');
+      const stopBtn = document.getElementById('lmBtnStopRange');
+      const isBusy = Boolean(state.orderRangeFetching || state.orderExcelExporting);
+      if (wrap) wrap.classList.toggle('show', Boolean(show));
+      if (txtEl && text) txtEl.textContent = text;
+      if (fillEl) fillEl.style.width = `${Math.max(0, Math.min(100, Math.round(pct)))}%`;
+      if (fetchBtn) fetchBtn.disabled = isBusy;
+      if (xlsxBtn) xlsxBtn.disabled = isBusy;
+      if (stopBtn) stopBtn.classList.toggle('show', isBusy);
+    }
+
+    function stopOrderRangeFetch() {
+      if (!state.orderRangeFetching && !state.orderExcelExporting) return;
+      state.orderRangeAbort = true;
+      const msg = state.orderExcelExporting
+        ? 'Menghentikan penarikan detail — menyusun Excel dari data yang sudah terkumpul...'
+        : 'Menghentikan tarikan rentang...';
+      updateOrderRangeProgress(true, msg, 100);
+      showToast(`⏹ ${msg}`);
+    }
+
+    async function syncOrdersByDateRange() {
+      if (!state.active || state.tab !== 'ORDER') return;
+      if (state.orderRangeFetching || state.orderExcelExporting) return;
+
+      // Jika user belum isi tanggal, otomatis pakai 1 bulan terakhir agar langsung jalan
+      if (!state.orderDateFrom && !state.orderDateTo) {
+        applyOrderDatePreset('THIS_MONTH');
+      }
+      const fromMs = parseYmdToBoundaryMs(state.orderDateFrom, false);
+      const toMs = parseYmdToBoundaryMs(state.orderDateTo, true);
+      if (fromMs && toMs && fromMs > toMs) {
+        showToast('⚠️ Tanggal "Dari" tidak boleh lebih besar dari tanggal "Sampai".');
+        return;
+      }
+
+      const pf = state.platformFilter || 'ALL';
+      const stFilter = document.getElementById('lmStoreFilter')?.value || 'ALL';
+      const statusFilter = document.getElementById('lmStatusFilter')?.value || 'ALL';
+      const shTab = SHOPEE_ORDER_TAB_MAP[statusFilter] || 100;
+      const ttTab = TT_ORDER_TAB_MAP[statusFilter] || '0';
+      const includeReturns = (statusFilter === 'Dibatalkan' || statusFilter === 'ALL');
+
+      const targets = state.accounts.filter((acc) => {
+        if (pf !== 'ALL' && acc.platform !== pf) return false;
+        if (stFilter !== 'ALL' && acc.code !== stFilter) return false;
+        return true;
+      });
+      if (!targets.length) {
+        showToast('⚠️ Tidak ada lapak aktif yang cocok dengan filter saat ini.');
+        return;
+      }
+
+      state.orderRangeFetching = true;
+      state.orderRangeAbort = false;
+      updateOrderRangeProgress(true, `Memulai tarikan rentang untuk ${targets.length} lapak...`, 4);
+
+      const byStore = new Map();
+      state.orders.forEach((o) => {
+        const arr = byStore.get(o.storeCode) || [];
+        arr.push(o);
+        byStore.set(o.storeCode, arr);
+      });
+
+      let doneCount = 0;
+      let shopeePulled = 0;
+      let ttPulled = 0;
+
+      try {
+        await runLitePool(targets, 2, async (acc) => {
+          if (state.orderRangeAbort) return;
+          try {
+            if (acc.platform === 'SHOPEE') {
+              const list = await fetchShopeeOrdersByRange(acc, shTab, fromMs, toMs, includeReturns, (msg) => {
+                const basePct = Math.round((doneCount / targets.length) * 100);
+                updateOrderRangeProgress(true, `[${doneCount + 1}/${targets.length}] ${msg}`, Math.max(6, basePct));
+              });
+              byStore.set(acc.code, list);
+              shopeePulled += list.length;
+              acc.orderStatus = 'ok';
+              acc.authRequired = false;
+              acc.error = '';
+            } else {
+              const list = await fetchTikTokOrdersByRange(acc, ttTab, fromMs, toMs, includeReturns, (msg) => {
+                const basePct = Math.round((doneCount / targets.length) * 100);
+                updateOrderRangeProgress(true, `[${doneCount + 1}/${targets.length}] ${msg}`, Math.max(6, basePct));
+              });
+              byStore.set(acc.code, list);
+              ttPulled += list.length;
+              acc.orderStatus = 'ok';
+              acc.authRequired = false;
+              acc.error = '';
+            }
+          } catch (err) {
+            acc.orderStatus = 'error';
+            acc.error = String(err?.message || err);
+          } finally {
+            doneCount++;
+            flushProgressiveOrders(byStore);
+            const pct = Math.round((doneCount / targets.length) * 100);
+            updateOrderRangeProgress(true, `Selesai ${doneCount}/${targets.length} lapak (${getFilteredList().length} pesanan tampil dalam rentang)...`, pct);
+          }
+        });
+      } finally {
+        const aborted = state.orderRangeAbort;
+        state.orderRangeFetching = false;
+        state.orderRangeAbort = false;
+        updateHeaderMetrics();
+        renderList(true);
+        const visibleCnt = getFilteredList().length;
+        updateOrderRangeProgress(
+          true,
+          aborted
+            ? `Dihentikan: ${visibleCnt} pesanan tampil (${state.orderDateFrom || '...'} s/d ${state.orderDateTo || '...'})`
+            : `Selesai: ${visibleCnt} pesanan tampil dalam rentang (${state.orderDateFrom || '...'} s/d ${state.orderDateTo || '...'})`,
+          100
+        );
+        showToast(aborted
+          ? `⏹ Tarikan dihentikan (${visibleCnt} pesanan tampil).`
+          : `✅ Tarik Rentang penuh selesai: ${visibleCnt} pesanan tampil (Shopee: ${shopeePulled} • Tokped/TT: ${ttPulled}).`);
+      }
+    }
+
+    // =========================================================================
+    // C2. v5.2.14 (Update 3/3 — Final): AUTO-HYDRATE DETAIL BERJEDA + EXPORT EXCEL (.xlsx)
+    //     - Opsi A: Otomatis lengkapi detail penuh berjeda anti-timeout (3 paralel, delay 260ms, auto-retry)
+    //     - Format 1 baris = 1 item SKU (info pesanan sama atas-bawah; item, SKU, qty & nominal berbeda)
+    //     - Kolom paling kiri wajib: Platform | Lapak | ID Invoice
+    //     - 2 Sheet: "Detail Pesanan" + "Ringkasan per Lapak" (pure JS OOXML ZIP Store)
+    // =========================================================================
+    function liteSanitizeXmlStr(v) {
+      return String(v ?? '')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function liteColLetter(idx0) {
+      let n = idx0 + 1;
+      let out = '';
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        out = String.fromCharCode(65 + rem) + out;
+        n = Math.floor((n - 1) / 26);
+      }
+      return out;
+    }
+
+    const LITE_CRC32_TBL = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function liteCrc32(u8) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) c = LITE_CRC32_TBL[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function liteBuildZipStore(entries) {
+      const te = new TextEncoder();
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+      entries.forEach(({ name, content }) => {
+        const nb = te.encode(name);
+        const db = (content instanceof Uint8Array) ? content : te.encode(String(content));
+        const crc = liteCrc32(db);
+        const len = db.length;
+
+        const lh = new Uint8Array(30 + nb.length);
+        const dvL = new DataView(lh.buffer);
+        dvL.setUint32(0, 0x04034b50, true);
+        dvL.setUint16(4, 20, true);
+        dvL.setUint16(6, 0x0800, true);
+        dvL.setUint16(8, 0, true);
+        dvL.setUint32(14, crc, true);
+        dvL.setUint32(18, len, true);
+        dvL.setUint32(22, len, true);
+        dvL.setUint16(26, nb.length, true);
+        lh.set(nb, 30);
+        locals.push(lh, db);
+
+        const ch = new Uint8Array(46 + nb.length);
+        const dvC = new DataView(ch.buffer);
+        dvC.setUint32(0, 0x02014b50, true);
+        dvC.setUint16(4, 20, true);
+        dvC.setUint16(6, 20, true);
+        dvC.setUint16(8, 0x0800, true);
+        dvC.setUint16(10, 0, true);
+        dvC.setUint32(16, crc, true);
+        dvC.setUint32(20, len, true);
+        dvC.setUint32(24, len, true);
+        dvC.setUint16(28, nb.length, true);
+        dvC.setUint32(42, offset, true);
+        ch.set(nb, 46);
+        centrals.push(ch);
+
+        offset += lh.length + db.length;
+      });
+      const cdSize = centrals.reduce((s, a) => s + a.length, 0);
+      const eocd = new Uint8Array(22);
+      const dvE = new DataView(eocd.buffer);
+      dvE.setUint32(0, 0x06054b50, true);
+      dvE.setUint16(8, entries.length, true);
+      dvE.setUint16(10, entries.length, true);
+      dvE.setUint32(12, cdSize, true);
+      dvE.setUint32(16, offset, true);
+
+      const totalLen = offset + cdSize + eocd.length;
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      locals.forEach((p) => { out.set(p, pos); pos += p.length; });
+      centrals.forEach((p) => { out.set(p, pos); pos += p.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function liteBuildMultiSheetXlsxBytes(sheets) {
+      // Style index: 0=Normal text, 1=Header (bold white on dark teal), 2=Number (#,##0), 3=Total text (bold light teal), 4=Total number (bold #,##0 light teal)
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="1">
+    <numFmt numFmtId="164" formatCode="#,##0"/>
+  </numFmts>
+  <fonts count="3">
+    <font><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFCCFBF1"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFE2E8F0"/></left>
+      <right style="thin"><color rgb="FFE2E8F0"/></right>
+      <top style="thin"><color rgb="FFE2E8F0"/></top>
+      <bottom style="thin"><color rgb="FFE2E8F0"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="5">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const files = [];
+      const sheetOverrides = [];
+      const sheetRelNodes = [];
+      const sheetNodes = [];
+
+      sheets.forEach((sh, sIdx) => {
+        const sheetNum = sIdx + 1;
+        const headers = sh.headers || [];
+        const rows = sh.rows || [];
+        const widths = sh.widths || [];
+        const totalRowIdx = typeof sh.totalRowIdx === 'number' ? sh.totalRowIdx : -1;
+
+        const colsXml = widths.length
+          ? `<cols>${widths.map((w, ci) => `<col min="${ci + 1}" max="${ci + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`
+          : '';
+
+        const rowXmlParts = [];
+        // Header row (r=1)
+        const hCells = headers.map((h, ci) => `<c r="${liteColLetter(ci)}1" t="inlineStr" s="1"><is><t>${liteSanitizeXmlStr(h)}</t></is></c>`).join('');
+        rowXmlParts.push(`<row r="1" ht="24" customHeight="1">${hCells}</row>`);
+
+        // Data rows
+        rows.forEach((rowArr, rIdx) => {
+          const rNum = rIdx + 2;
+          const isTot = rIdx === totalRowIdx;
+          const cells = rowArr.map((val, ci) => {
+            const ref = `${liteColLetter(ci)}${rNum}`;
+            if (typeof val === 'number' && Number.isFinite(val)) {
+              return `<c r="${ref}" s="${isTot ? 4 : 2}"><v>${val}</v></c>`;
+            }
+            return `<c r="${ref}" t="inlineStr" s="${isTot ? 3 : 0}"><is><t>${liteSanitizeXmlStr(val)}</t></is></c>`;
+          }).join('');
+          rowXmlParts.push(`<row r="${rNum}">${cells}</row>`);
+        });
+
+        const lastCol = liteColLetter(Math.max(0, headers.length - 1));
+        const lastRow = rows.length + 1;
+        const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
+  <sheetFormatPr defaultRowHeight="19"/>
+  ${colsXml}
+  <sheetData>${rowXmlParts.join('')}</sheetData>
+  <autoFilter ref="A1:${lastCol}${lastRow}"/>
+</worksheet>`;
+
+        files.push({ name: `xl/worksheets/sheet${sheetNum}.xml`, content: sheetXml });
+        sheetOverrides.push(`<Override PartName="/xl/worksheets/sheet${sheetNum}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+        sheetRelNodes.push(`<Relationship Id="rId${sheetNum}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${sheetNum}.xml"/>`);
+        sheetNodes.push(`<sheet name="${liteSanitizeXmlStr(String(sh.name || `Sheet${sheetNum}`).slice(0, 31))}" sheetId="${sheetNum}" r:id="rId${sheetNum}"/>`);
+      });
+
+      const stylesRelId = sheets.length + 1;
+      files.push(
+        {
+          name: '[Content_Types].xml',
+          content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${sheetOverrides.join('')}
+</Types>`
+        },
+        {
+          name: '_rels/.rels',
+          content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`
+        },
+        {
+          name: 'xl/workbook.xml',
+          content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>${sheetNodes.join('')}</sheets>
+</workbook>`
+        },
+        {
+          name: 'xl/_rels/workbook.xml.rels',
+          content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheetRelNodes.join('')}
+  <Relationship Id="rId${stylesRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`
+        },
+        { name: 'xl/styles.xml', content: stylesXml }
+      );
+
+      return liteBuildZipStore(files);
+    }
+
+    async function hydrateOrderDetailSafeForExport(acc, ord) {
+      const cached = state.orderDetailCache.get(ord.key);
+      if (cached && cached.fetchedAt) return cached;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (state.orderRangeAbort) return cached || null;
+        try {
+          const det = acc.platform === 'SHOPEE'
+            ? await fetchShopeeOrderDetail(acc, ord)
+            : await fetchTikTokOrderDetail(acc, ord);
+          if (det) {
+            state.orderDetailCache.set(ord.key, det);
+            return det;
+          }
+        } catch (_) {
+          if (attempt === 0) await liteSleep(700 + Math.floor(Math.random() * 350));
+        }
+      }
+      return cached || null;
+    }
+
+    function extractOrderFinanceNumbers(ord, det, itemsUse) {
+      const calcItemsSubtotal = itemsUse.reduce((s, it) => {
+        const unit = Number(it.priceNum || parseRpNumberSmart(it.price || 0)) || 0;
+        const qty = Math.max(1, Number(it.qty || 1));
+        return s + unit * qty;
+      }, 0);
+      const subtotalNum = Number(det?.subtotalNum || 0) || calcItemsSubtotal || parseRpNumberSmart(ord.totalPrice || 0);
+      let sellerDiscNum = Number(det?.sellerDiscTotalNum || 0);
+      let feeNum = Number(det?.adminTotalNum || 0);
+
+      if ((!sellerDiscNum || !feeNum) && Array.isArray(det?.finRows)) {
+        det.finRows.forEach((fr) => {
+          const kLow = String(fr.k || '').toLowerCase();
+          const val = Math.abs(parseRpNumberSmart(fr.v || 0));
+          if (!val) return;
+          if (!sellerDiscNum && (kLow.includes('diskon') || kLow.includes('voucher toko'))) {
+            sellerDiscNum += val;
+          } else if (!feeNum && (kLow.includes('administrasi') || kLow.includes('komisi') || kLow.includes('layanan') || kLow.includes('transaksi'))) {
+            feeNum += val;
+          }
+        });
+      }
+      const earningsNum = Number(det?.earningsNum || 0) || parseRpNumberSmart(det?.earningsFormatted || ord.totalPrice || 0);
+      return { subtotalNum, sellerDiscNum, feeNum, earningsNum };
+    }
+
+    async function exportOrdersToExcel() {
+      if (!state.active || state.tab !== 'ORDER') return;
+      if (state.orderRangeFetching || state.orderExcelExporting) return;
+
+      const list = getFilteredList();
+      if (!list.length) {
+        showToast('⚠️ Tidak ada pesanan tampil di daftar. Atur rentang tanggal lalu klik "↻ Tarik Rentang" terlebih dahulu.');
+        return;
+      }
+
+      state.orderExcelExporting = true;
+      state.orderRangeAbort = false;
+      const totalOrders = list.length;
+      const needHydrate = list.filter((o) => !state.orderDetailCache.get(o.key)?.fetchedAt);
+      updateOrderRangeProgress(true, `Menyiapkan Export Excel ${totalOrders} invoice (${needHydrate.length} perlu lengkapi detail)...`, 4);
+
+      const accMap = new Map(state.accounts.map((a) => [a.code, a]));
+      let hydDone = 0;
+
+      try {
+        if (needHydrate.length > 0) {
+          // Opsi A: Lengkapi detail penuh berjeda anti-timeout (3 paralel + jeda aman 260ms + auto-retry)
+          await runLitePool(needHydrate, 3, async (ord) => {
+            if (state.orderRangeAbort) return;
+            const acc = accMap.get(ord.storeCode);
+            if (acc) {
+              await hydrateOrderDetailSafeForExport(acc, ord);
+              await liteSleep(260 + Math.floor(Math.random() * 140));
+            }
+            hydDone++;
+            const pct = Math.min(92, Math.round((hydDone / needHydrate.length) * 90) + 2);
+            updateOrderRangeProgress(
+              true,
+              `Melengkapi detail penuh ${hydDone}/${needHydrate.length} invoice (${ord.storeLabel} • ${ord.orderId})...`,
+              pct
+            );
+          });
+        }
+
+        const abortedHydrate = state.orderRangeAbort;
+        updateOrderRangeProgress(true, `Menyusun file Excel (.xlsx) dari ${totalOrders} invoice...`, 95);
+
+        // === SHEET 1: DETAIL PESANAN (1 BARIS = 1 ITEM SKU, KOLOM KIRI: Platform | Lapak | ID Invoice) ===
+        const detailHeaders = [
+          'Platform',
+          'Lapak',
+          'ID Invoice',
+          'Jenis Kasus',
+          'Status',
+          'Alasan Pembatalan / Retur',
+          'Waktu Pesan',
+          'Waktu Bayar',
+          'Gudang',
+          'Username Pembeli',
+          'Nama Penerima',
+          'No. HP',
+          'Alamat Kirim',
+          'Ekspedisi / Opsi',
+          'No. Resi',
+          'Metode Pembayaran',
+          'Nama Produk',
+          'Variasi',
+          'SKU',
+          'Qty',
+          'Harga Satuan',
+          'Subtotal Item',
+          'Subtotal Pesanan',
+          'Diskon / Voucher Penjual',
+          'Biaya / Potongan',
+          'Perkiraan Penghasilan Bersih',
+          'Catatan Pembeli',
+          'Catatan Penjual',
+          'Status Lacak Terakhir'
+        ];
+        const detailWidths = [
+          12, 10, 24, 16, 22, 34, 19, 19, 20, 20, 22, 16, 40, 22, 22, 18,
+          42, 22, 24, 8, 15, 16, 17, 17, 16, 19, 28, 28, 38
+        ];
+
+        const detailRows = [];
+        const summaryMap = new Map();
+
+        list.forEach((ord) => {
+          const det = state.orderDetailCache.get(ord.key) || null;
+          const platLabel = det?.orderChannel || ord.orderChannel || (ord.platform === 'SHOPEE' ? 'Shopee' : 'Tokopedia');
+          const lapakCode = getStoreDisplayCode(ord.storeCode);
+          const caseType = det?.caseType || ord.caseType || (isCancelOrReturnOrder(ord)
+            ? (/kembali|retur|return/i.test(String(ord.status || '')) ? 'Pengembalian' : (/gagal/i.test(String(ord.status || '')) ? 'Pengiriman Gagal' : 'Pembatalan'))
+            : 'Normal');
+          const reasonTxt = String(det?.cancelReason || ord.cancelReason || '-').trim() || '-';
+          const createStr = (det?.createTimeMs || ord.createTimeMs) ? formatFullDateTime(det?.createTimeMs || ord.createTimeMs) : '-';
+          const payStr = det?.payTimeMs ? formatFullDateTime(det.payTimeMs) : '-';
+          const warehouseStr = det?.warehouse || ord.warehouse || ord.shopName || '-';
+          const buyerUser = det?.buyerUsername || ord.buyerName || '-';
+          const recName = det?.recipientName || '-';
+          const recPhone = det?.recipientPhone || '-';
+          const fullAddr = det?.fullAddress || '-';
+          const courierStr = det?.courier || ord.courier || '-';
+          const resiStr = det?.trackingNo || ord.trackingNo || '-';
+          const payMethod = det?.paymentMethod || '-';
+          const remarkStr = det?.remark || ord.remark || '-';
+          const sellerNoteStr = det?.sellerNote ?? ord.sellerNote ?? '-';
+          const lastTrack = (Array.isArray(det?.timeline) && det.timeline.length)
+            ? `${det.timeline[0].timeMs ? `[${formatFullDateTime(det.timeline[0].timeMs)}] ` : ''}${det.timeline[0].desc}`
+            : '-';
+
+          const itemsUse = (det && Array.isArray(det.items) && det.items.length)
+            ? det.items
+            : (Array.isArray(ord.items) && ord.items.length ? ord.items : [{ name: '-', variation: '-', sku: '-', qty: 1, priceNum: parseRpNumberSmart(ord.totalPrice || 0) }]);
+
+          const fin = extractOrderFinanceNumbers(ord, det, itemsUse);
+
+          // Update Ringkasan per Lapak (per invoice agar tidak terhitung ganda)
+          const sumKey = `${platLabel}::${lapakCode}`;
+          if (!summaryMap.has(sumKey)) {
+            summaryMap.set(sumKey, {
+              platform: platLabel,
+              lapak: lapakCode,
+              invoices: 0,
+              cancel: 0,
+              ret: 0,
+              fail: 0,
+              itemRows: 0,
+              totalQty: 0,
+              totalItemNom: 0,
+              totalEarnings: 0
+            });
+          }
+          const sm = summaryMap.get(sumKey);
+          sm.invoices += 1;
+          if (caseType === 'Pembatalan') sm.cancel += 1;
+          else if (caseType === 'Pengembalian') sm.ret += 1;
+          else if (caseType === 'Pengiriman Gagal') sm.fail += 1;
+          sm.totalEarnings += fin.earningsNum;
+
+          // 1 Baris = 1 Item SKU (info pesanan atas-bawah sama, item/SKU/qty/nominal berbeda)
+          itemsUse.forEach((it) => {
+            const qtyNum = Math.max(1, Number(it.qty || 1));
+            const unitNum = Number(it.priceNum || parseRpNumberSmart(it.price || 0)) || 0;
+            const subItemNum = unitNum * qtyNum;
+            sm.itemRows += 1;
+            sm.totalQty += qtyNum;
+            sm.totalItemNom += subItemNum;
+
+            detailRows.push([
+              platLabel,
+              lapakCode,
+              String(ord.orderId || '-'),
+              caseType,
+              String(ord.status || '-'),
+              reasonTxt,
+              createStr,
+              payStr,
+              warehouseStr,
+              buyerUser,
+              recName,
+              recPhone,
+              fullAddr,
+              courierStr,
+              resiStr,
+              payMethod,
+              String(it.name || '-'),
+              String(it.variation || '-'),
+              String(it.sku || '-'),
+              qtyNum,
+              unitNum,
+              subItemNum,
+              fin.subtotalNum,
+              fin.sellerDiscNum,
+              fin.feeNum,
+              fin.earningsNum,
+              remarkStr || '-',
+              sellerNoteStr || '-',
+              lastTrack
+            ]);
+          });
+        });
+
+        // === SHEET 2: RINGKASAN PER LAPAK ===
+        const sumHeaders = [
+          'Platform',
+          'Lapak',
+          'Total Invoice',
+          'Pembatalan',
+          'Pengembalian',
+          'Pengiriman Gagal',
+          'Total Baris SKU',
+          'Total Qty',
+          'Total Nominal Item',
+          'Total Penghasilan Bersih (Est.)'
+        ];
+        const sumWidths = [14, 12, 14, 13, 14, 17, 15, 12, 20, 24];
+        const sumArr = Array.from(summaryMap.values()).sort((a, b) =>
+          a.platform.localeCompare(b.platform) || a.lapak.localeCompare(b.lapak)
+        );
+        const sumRows = sumArr.map((s) => [
+          s.platform, s.lapak, s.invoices, s.cancel, s.ret, s.fail,
+          s.itemRows, s.totalQty, s.totalItemNom, s.totalEarnings
+        ]);
+        const grandRow = sumArr.reduce((acc, s) => {
+          acc[2] += s.invoices;
+          acc[3] += s.cancel;
+          acc[4] += s.ret;
+          acc[5] += s.fail;
+          acc[6] += s.itemRows;
+          acc[7] += s.totalQty;
+          acc[8] += s.totalItemNom;
+          acc[9] += s.totalEarnings;
+          return acc;
+        }, ['TOTAL', `${sumArr.length} Lapak`, 0, 0, 0, 0, 0, 0, 0, 0]);
+        sumRows.push(grandRow);
+
+        const xlsxBytes = liteBuildMultiSheetXlsxBytes([
+          { name: 'Detail Pesanan', headers: detailHeaders, rows: detailRows, widths: detailWidths },
+          { name: 'Ringkasan per Lapak', headers: sumHeaders, rows: sumRows, widths: sumWidths, totalRowIdx: sumRows.length - 1 }
+        ]);
+
+        const stSlug = String(document.getElementById('lmStatusFilter')?.value || 'ALL').replace(/[^a-zA-Z0-9]+/g, '_');
+        const rangeSlug = (state.orderDateFrom || state.orderDateTo)
+          ? `${state.orderDateFrom || 'awal'}_sd_${state.orderDateTo || 'akhir'}`
+          : formatDateYmdLocal(new Date());
+        const fileName = `Rekap_Pesanan_${stSlug}_${rangeSlug}.xlsx`;
+
+        const blob = new Blob([xlsxBytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          try { URL.revokeObjectURL(url); } catch (_) {}
+          try { a.remove(); } catch (_) {}
+        }, 1200);
+
+        updateOrderRangeProgress(
+          true,
+          `✅ Excel terunduh: ${fileName} (${totalOrders} invoice • ${detailRows.length} baris SKU)`,
+          100
+        );
+        showToast(abortedHydrate
+          ? `✅ Excel terunduh (detail sebagian karena dihentikan): ${totalOrders} invoice, ${detailRows.length} baris SKU.`
+          : `✅ Excel terunduh: ${fileName} (${totalOrders} invoice • ${detailRows.length} baris SKU).`);
+      } catch (err) {
+        updateOrderRangeProgress(true, `⚠️ Gagal export Excel: ${err?.message || err}`, 100);
+        showToast(`⚠️ Gagal export Excel: ${err?.message || err}`);
+      } finally {
+        state.orderExcelExporting = false;
+        state.orderRangeAbort = false;
+        updateOrderRangeProgress(true, document.getElementById('lmRangeProgText')?.textContent || '', 100);
+      }
     }
 
     function updateNoticeBar() {
@@ -43573,18 +45078,24 @@
       }
 
       if (state.tab === 'ORDER') {
+        const fromMs = parseYmdToBoundaryMs(state.orderDateFrom, false);
+        const toMs = parseYmdToBoundaryMs(state.orderDateTo, true);
         const list = state.orders.filter((o) => {
           if (pf !== 'ALL' && o.platform !== pf) return false;
           if (st !== 'ALL' && o.storeCode !== st) return false;
           if (fl === 'URGENT_INSTANT') {
             const sla = computeSlaMeta(o, state.orderDetailCache.get(o.key));
             if (!sla.isInstant && !sla.isSameDay && sla.level !== 'urgent') return false;
+          } else if (fl === 'Dibatalkan') {
+            if (!isCancelOrReturnOrder(o)) return false;
           } else if (fl !== 'ALL' && !String(o.status || '').toLowerCase().includes(fl.toLowerCase())) {
             return false;
           }
+          if (fromMs && (!o.createTimeMs || o.createTimeMs < fromMs)) return false;
+          if (toMs && (!o.createTimeMs || o.createTimeMs > toMs)) return false;
           if (q) {
             const skuStr = (o.items || []).map((i) => `${i.name} ${i.sku}`).join(' ');
-            const hay = `${o.orderId} ${o.buyerName} ${o.courier} ${o.trackingNo} ${o.storeCode} ${o.storeLabel} ${skuStr}`.toLowerCase();
+            const hay = `${o.orderId} ${o.buyerName} ${o.courier} ${o.trackingNo} ${o.storeCode} ${o.storeLabel} ${o.cancelReason || ''} ${o.caseType || ''} ${skuStr}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -43641,7 +45152,7 @@
       }
 
       const colSig = Array.from(state.collapsedGroups).sort().join(',');
-      const sig = state.tab + '|' + state.sortMode + '|' + state.selectedKey + '|' + colSig + '|' + items.map((x) =>
+      const sig = state.tab + '|' + state.sortMode + '|' + state.orderDateFrom + '|' + state.orderDateTo + '|' + state.selectedKey + '|' + colSig + '|' + items.map((x) =>
         state.tab === 'CHAT'
           ? `${x.key}:${x.unreadCount}:${x.lastTimeMs}:${x.buyerName}:${x.buyerAvatar}:${x.preview}:${String(state.chatDrafts?.[x.key] || '').trim().slice(0, 40)}`
           : (state.tab === 'ORDER' ? `${x.key}:${x.status}:${x.totalPrice}` : `${x.key}:${x.status}:${x.refundAmount}:${x.dueDateMs}`)
@@ -43659,7 +45170,7 @@
         const qVal = (document.getElementById('lmSearchInput')?.value || '').trim();
         const stVal = document.getElementById('lmStoreFilter')?.value || 'ALL';
         const flVal = document.getElementById('lmStatusFilter')?.value || 'ALL';
-        const hasFilter = Boolean(qVal || state.platformFilter !== 'ALL' || stVal !== 'ALL' || flVal !== 'ALL');
+        const hasFilter = Boolean(qVal || state.platformFilter !== 'ALL' || stVal !== 'ALL' || flVal !== 'ALL' || (state.tab === 'ORDER' && (state.orderDateFrom || state.orderDateTo)));
         const emptyTitle = state.tab === 'CHAT' ? 'Tidak ada percakapan tampil' : (state.tab === 'ORDER' ? 'Tidak ada pesanan tampil' : 'Tidak ada pengajuan retur/batal');
         const emptyDesc = hasFilter
           ? 'Kombinasi pencarian atau filter saat ini tidak cocok dengan data yang tersedia.'
@@ -43737,6 +45248,8 @@
           if (sla.shortBadge && !sla.shortBadge.includes('INSTANT') && !sla.shortBadge.includes('SAME DAY')) {
             badges.push(`<span class="lm-tag ${sla.level === 'urgent' ? 'sla-red' : 'sla-amber'}">${esc(sla.shortBadge)}</span>`);
           }
+          if (o.caseType === 'Pengembalian') badges.push(`<span class="lm-tag case-ret">↩ Pengembalian</span>`);
+          else if (o.caseType === 'Pengiriman Gagal') badges.push(`<span class="lm-tag case-fail">Pengiriman Gagal</span>`);
           if (hasRemark) badges.push(`<span class="lm-tag remark">${csIco('message', 'sm')} Catatan</span>`);
           const prodLine = firstItem
             ? `${firstItem.sku && firstItem.sku !== '-' ? `[${firstItem.sku}] ` : ''}${firstItem.name} (x${firstItem.qty})${o.items.length > 1 ? ` +${o.items.length - 1} lain` : ''}`
@@ -43791,6 +45304,13 @@
       const sellerNoteUse = det?.sellerNote ?? ord.sellerNote ?? '';
       const earningsUse = det?.earningsFormatted || ord.totalPrice || '-';
       const channelUse = det?.orderChannel || ord.orderChannel || (ord.platform === 'SHOPEE' ? 'Shopee' : 'Tokopedia');
+      const caseTypeUse = det?.caseType || ord.caseType || (isCancelOrReturnOrder(ord) ? (/kembali|retur|return/i.test(String(ord.status || '')) ? 'Pengembalian' : (/gagal/i.test(String(ord.status || '')) ? 'Pengiriman Gagal' : 'Pembatalan')) : '');
+      const cancelReasonUse = String(det?.cancelReason || ord.cancelReason || '').trim();
+      const cancelCaseHtml = (caseTypeUse || cancelReasonUse) ? (() => {
+        const boxCls = caseTypeUse === 'Pengembalian' ? 'ret' : (caseTypeUse === 'Pengiriman Gagal' ? 'fail' : '');
+        const badgeCls = caseTypeUse === 'Pengembalian' ? 'case-ret' : (caseTypeUse === 'Pengiriman Gagal' ? 'case-fail' : 'case-cancel');
+        return `<div class="lm-cancel-box ${boxCls}"><div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;"><b>${csIco('alert', 'sm')} ${esc(caseTypeUse || 'Pembatalan / Retur')}</b><span class="lm-tag ${badgeCls}">${esc(ord.status)}</span></div><div><b>Alasan:</b> ${esc(cancelReasonUse || (isLoadingDet ? 'Memuat alasan dari API...' : 'Tidak dicantumkan oleh marketplace'))}</div></div>`;
+      })() : '';
 
       const camp = det?.campaignCheck || null;
       const campUnlocked = state.campaignOverrides.has(ord.key);
@@ -43877,6 +45397,7 @@
         bodyHtml: `
           ${slaHtml}
           ${actionsHtml}
+          ${cancelCaseHtml}
           ${remarkHtml}
           <div class="lm-card">
             <div class="lm-card-title">
@@ -44148,6 +45669,13 @@ ${esc(transTxt)}</div>`
         const sellerNoteUse = det?.sellerNote ?? ord.sellerNote ?? '';
         const earningsUse = det?.earningsFormatted || ord.totalPrice || '-';
         const channelUse = det?.orderChannel || ord.orderChannel || (ord.platform === 'SHOPEE' ? 'Shopee' : 'Tokopedia');
+      const caseTypeUse = det?.caseType || ord.caseType || (isCancelOrReturnOrder(ord) ? (/kembali|retur|return/i.test(String(ord.status || '')) ? 'Pengembalian' : (/gagal/i.test(String(ord.status || '')) ? 'Pengiriman Gagal' : 'Pembatalan')) : '');
+      const cancelReasonUse = String(det?.cancelReason || ord.cancelReason || '').trim();
+      const cancelCaseHtml = (caseTypeUse || cancelReasonUse) ? (() => {
+        const boxCls = caseTypeUse === 'Pengembalian' ? 'ret' : (caseTypeUse === 'Pengiriman Gagal' ? 'fail' : '');
+        const badgeCls = caseTypeUse === 'Pengembalian' ? 'case-ret' : (caseTypeUse === 'Pengiriman Gagal' ? 'case-fail' : 'case-cancel');
+        return `<div class="lm-cancel-box ${boxCls}"><div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;"><b>${csIco('alert', 'sm')} ${esc(caseTypeUse || 'Pembatalan / Retur')}</b><span class="lm-tag ${badgeCls}">${esc(ord.status)}</span></div><div><b>Alasan:</b> ${esc(cancelReasonUse || (isLoadingDet ? 'Memuat alasan dari API...' : 'Tidak dicantumkan oleh marketplace'))}</div></div>`;
+      })() : '';
 
         const camp = det?.campaignCheck || null;
         const campUnlocked = state.campaignOverrides.has(ord.key);
@@ -44220,6 +45748,7 @@ ${esc(transTxt)}</div>`
         contentEl.innerHTML = `
           ${slaHtml}
           ${actionsHtml}
+          ${cancelCaseHtml}
           ${remarkHtml}
           <div class="lm-card">
             <div class="lm-card-title">
@@ -45841,7 +47370,7 @@ ${esc(transTxt)}</div>`
         if (state.active && !state.marketingMode && state.tab === 'ORDER') syncOrdersNow(false);
       }, 15000);
 
-      showToast('⚡ Codeshop Lite v5.2.10 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
+      showToast('⚡ Codeshop Lite v5.2.14 AKTIF! Tekan Ctrl+Shift+M untuk Mode Marketing (Kelola Produk).');
     }
 
     // === KEMBALI KE MODE NORMAL (Ctrl + Shift + N / Tombol Mode Normal) ===
@@ -46361,6 +47890,15 @@ ${esc(transTxt)}</div>`
       if (stSel) stSel.value = 'ALL';
       const flSel = document.getElementById('lmStatusFilter');
       if (flSel) flSel.value = 'ALL';
+      state.orderDateFrom = '';
+      state.orderDateTo = '';
+      state.orderDatePreset = '';
+      const dfEl = document.getElementById('lmOrderDateFrom');
+      const dtEl = document.getElementById('lmOrderDateTo');
+      if (dfEl) dfEl.value = '';
+      if (dtEl) dtEl.value = '';
+      syncOrderRangePresetBtns();
+      updateOrderRangeProgress(false);
       state.platformFilter = 'ALL';
       document.getElementById('lmPfAll')?.classList.toggle('active', true);
       document.getElementById('lmPfShopee')?.classList.toggle('active', false);
@@ -46629,6 +48167,11 @@ ${esc(transTxt)}</div>`
         } catch (_) {}
         return out;
       },
+      onOrderDateRangeChange,
+      applyOrderDatePreset,
+      syncOrdersByDateRange,
+      exportOrdersToExcel,
+      stopOrderRangeFetch,
       stepSelectListItem,
       resetListFilters,
       getAccounts: () => state.accounts,
@@ -49206,7 +50749,7 @@ ${esc(transTxt)}</div>`
       throw lastErr || new Error('Gagal menyimpan perubahan produk Tokopedia/TikTok');
     }
 
-    // Helper mesin permanen v5.2.10: verifikasi & paksa 3 atribut wajib TTS (Impor=Tidak, Baterai=Tidak ada, Berbahaya=Tidak)
+    // Helper mesin permanen v5.2.14: verifikasi & paksa 3 atribut wajib TTS (Impor=Tidak, Baterai=Tidak ada, Berbahaya=Tidak)
     async function ensureTtsImportedGoodsSaved(code, productId, rows = []) {
       const [detail, schemaInfo] = await Promise.all([
         ttsGetProductDetail(code, productId),
@@ -49533,7 +51076,7 @@ ${esc(transTxt)}</div>`
       }
     }
 
-    // === TTS 3 ATRIBUT WAJIB INSPECTOR & ENFORCER (v5.2.10 TERVERIFIKASI SNIFFER) ===
+    // === TTS 3 ATRIBUT WAJIB INSPECTOR & ENFORCER (v5.2.14 TERVERIFIKASI SNIFFER) ===
     // 102254: Imported goods             -> 1000059 ("Tidak")
     // 101610: Contains batteries/cells?  -> 1000325 ("Tidak ada")
     // 101734: Contains Dangerous Goods?  -> 1000059 ("Tidak")
@@ -49718,7 +51261,7 @@ ${esc(transTxt)}</div>`
       return detailObj;
     }
 
-    // === TTS PHOTO & VIDEO UPLOAD (v5.2.10: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
+    // === TTS PHOTO & VIDEO UPLOAD (v5.2.14: Sesuai Grab Asli seller-id.tokopedia.com/top/v1 & imagex-ap-singapore-1.bytevcloudapi.com) ===
     async function ttsUploadImage(code, bytes, filename = 'image.jpg', mime = 'image/jpeg', imgW = 1000, imgH = 1000) {
       if (!nodeCrypto) throw new Error('Modul crypto tidak tersedia untuk SigV4 TTS');
       const ctx = await ensureTtsStoreContext(code);
@@ -61719,7 +63262,7 @@ ${esc(transTxt)}</div>`
         ? { ok: false, notLoggedIn: true, err: km.err }
         : await tryDirectList(opCandidates, perNonRt, { fetag: 'fetag', order_type: 'placed' });
 
-      // Extra 5 Ways Shopee endpoints (v5.2.10): Traffic Overview, Sales Funnel (Buyers 1 & 2), Shopee Live, Chat Funnel
+      // Extra 5 Ways Shopee endpoints (v5.2.14): Traffic Overview, Sales Funnel (Buyers 1 & 2), Shopee Live, Chat Funnel
       let extra5w = { traffic: null, funnel: null, live: null, chat: null };
       if (km.ok && !km.notLoggedIn) {
         const mkU = (p, qMap) => {
@@ -61743,7 +63286,7 @@ ${esc(transTxt)}</div>`
         };
       }
 
-      // v5.2.10: Same-Origin Chromium HttpOnly Cookie Rescue (juga dijalankan jika op/extra5w gagal karena SAP/HttpOnly!)
+      // v5.2.14: Same-Origin Chromium HttpOnly Cookie Rescue (juga dijalankan jika op/extra5w gagal karena SAP/HttpOnly!)
       const needExtraRescue = !extra5w.funnel || !extra5w.chat || !op.ok;
       if ((!km.ok && !op.ok) || needExtraRescue) {
         const trySameOriginPerf = async () => {
@@ -61982,7 +63525,7 @@ ${esc(transTxt)}</div>`
       };
     }
 
-    // === v5.2.10: ENRICH TOKOPEDIA (Kartu Produk) & TIKTOK (Kartu Produk, Tayangan LIVE, Impresi Video, Pesan Masuk) ===
+    // === v5.2.14: ENRICH TOKOPEDIA (Kartu Produk) & TIKTOK (Kartu Produk, Tayangan LIVE, Impresi Video, Pesan Masuk) ===
     async function enrichCompassExtra5Ways(code, platform, origin, sellerIdHint, startDate, endDate, targetMap) {
       const cfg = COMPASS_CONFIG[platform];
       const [sy, sm, sd] = String(startDate || '').split('-').map(Number);
@@ -63220,7 +64763,7 @@ ${esc(transTxt)}</div>`
   // ============================================================================
   const StoreProfileBadgeResolver = (() => {
     const LS_SLUGS = 'CODESHOP_PROFILE_SLUGS_V1';
-    const LS_CACHE = 'CODESHOP_PROFILE_BADGE_CACHE_V4'; // v5.2.10: reset cache V3 & fix Reguler (isGold=1, isGoldBadge=0, shopTier=1, badge='')
+    const LS_CACHE = 'CODESHOP_PROFILE_BADGE_CACHE_V4'; // v5.2.14: reset cache V3 & fix Reguler (isGold=1, isGoldBadge=0, shopTier=1, badge='')
     const LS_MANUAL = 'CODESHOP_PROFILE_BADGE_MANUAL_V1';
     const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 jam
 
@@ -63606,7 +65149,7 @@ ${esc(transTxt)}</div>`
       return 'Reguler';
     }
 
-    // === TOKOPEDIA PUBLIC BADGE RESOLVER v5.2.10 (100% VERIFIED) ===
+    // === TOKOPEDIA PUBLIC BADGE RESOLVER v5.2.14 (100% VERIFIED) ===
     // Tier 1: Public GraphQL ShopInfoCore (fields: ["core", "other-goldos"]) -> 0 Webview, tanpa login
     // Tier 2: Halaman publik https://www.tokopedia.com/{slug}/product -> baca computed backgroundImage [data-testid="shopTierTypeHeader"]
     async function fetchTokopediaProfileBadge(code, slug) {
@@ -71400,7 +72943,7 @@ ${esc(transTxt)}</div>`
   window.LiteBroadcastDashboard = LiteBroadcastDashboard;
 
   // ============================================================================
-  // v5.2.10: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
+  // v5.2.14: MARKETING -> SPREADSHEET (5 WAYS 2026 + RECAP ADS • GAS WEB APP 0-WEBVIEW)
   //          Multi-Submenu + Merged Cells + Read/Write + Batch Kirim 1-Klik (Performa Toko & Iklan)
   // ============================================================================
   const LiteSheetsDashboard = (() => {
@@ -72475,7 +74018,7 @@ ${esc(transTxt)}</div>`
   window.LiteSheetsDashboard = LiteSheetsDashboard;
 
   // ============================================================================
-  // v5.2.10: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
+  // v5.2.14: MARKETING -> DASHBOARD ANALYTICS (TAHAP 5/5 FINAL (Lengkap: Widget Picker + Preset + CSV))
   //         7 Grafik Estetik Overview & 5 Ways 2026 + Switcher Tipe Chart per Kartu
   //         + Export PNG 2x + Adaptif 5 Skin Codeshop Lite + Filter Multi-Select + Omni-Search
   // ============================================================================
@@ -72732,7 +74275,7 @@ ${esc(transTxt)}</div>`
 
     function saveAnalyticsCacheToDisk() {
       const payload = {
-        version: '5.2.10',
+        version: '5.2.14',
         lastSyncedAt: anState.lastSyncedAt,
         anomalies: anState.anomalies,
         data: anState.data
@@ -76014,7 +77557,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.LiteAnalyticsDashboard = LiteAnalyticsDashboard;
 
   // ============================================================================
-  // v5.2.10: MARKETING -> MENU KPI BULANAN TIM IMERS
+  // v5.2.14: MARKETING -> MENU KPI BULANAN TIM IMERS
   //         AUTO-COLLECT API (SHOPEE + TTS/TOKOPEDIA + GAS) + RENDER PROOF PNG
   //         + EXPORT EXCEL (.XLSX) BERFORMAT IDENTIK + RUMUS AKTIF + 5 GAMBAR
   // ============================================================================
@@ -77131,7 +78674,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     }
 
     function renderKpi1ProofCanvas(branch, sp, tt, combined, actual) {
-      // v5.2.10: Widened to 1120x375 + clipped text so Shopee lines NEVER cross card border!
+      // v5.2.14: Widened to 1120x375 + clipped text so Shopee lines NEVER cross card border!
       const W = 1120, H = 375;
       const cv = document.createElement('canvas');
       cv.width = W; cv.height = H;
@@ -80977,7 +82520,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const fail = results.filter((r) => r.status === 'FAIL').length;
       const skip = results.filter((r) => r.status === 'SKIP' || r.status === 'WARN').length;
       const lines = [
-        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.2.10) ===`,
+        `=== LAPORAN SELF-TEST API CODESHOP LITE (v5.2.14) ===`,
         `Waktu        : ${lastRunMeta.startedAt}`,
         `Sample Shopee: ${lastRunMeta.shopeeStore} | Sample Tokped/TT: ${lastRunMeta.ttsStore}`,
         `Ringkasan    : Total=${results.length} | OK=${ok} | TERPENTAL=${fail} | SKIP/WARN=${skip}`,
@@ -81702,7 +83245,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     try {
       const ver = (typeof currentAppVersionInfo !== 'undefined' && currentAppVersionInfo?.activeVersion)
         ? currentAppVersionInfo.activeVersion
-        : '5.2.10';
+        : '5.2.14';
       const inLite = Boolean(window.__csLiteModeActive && window.LiteModeEngine);
       const unread = inLite
         ? Number(window.LiteModeEngine.getUnreadChatCount?.() || 0)
@@ -83148,7 +84691,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.WindowsUxStage5 = WindowsUxStage5;
 
   // ============================================================================
-  // v5.2.10: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
+  // v5.2.14: PUSAT PENGATURAN TERPADU 6-TAB (TEMA, WALLPAPER, 6 FONT, SKALA, UX, BACKUP)
   // ============================================================================
   const CodeshopSettingsHub = (() => {
     const LS_KEY = 'CODESHOP_SETTINGS_HUB_V1';
@@ -83421,7 +84964,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function loadGithubFieldsIntoHub() {
       const verLbl = document.getElementById('csHubVerLabel');
       if (verLbl && typeof currentAppVersionInfo !== 'undefined') {
-        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.2.10'}`;
+        verLbl.textContent = `v${currentAppVersionInfo.activeVersion || '5.2.14'}`;
       }
       if (!ipcRenderer) return;
       try {
@@ -83645,7 +85188,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
     function exportJson() {
       const bundle = {
         app: 'CodeshopWorkspace',
-        version: '5.2.10',
+        version: '5.2.14',
         exportedAt: new Date().toISOString(),
         settingsHub: prefs,
         liteSkin: localStorage.getItem('CODESHOP_LITE_SKIN_V1') || prefs.skin,
@@ -83658,7 +85201,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Codeshop_Settings_v5.2.10_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Codeshop_Settings_v5.2.14_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 File backup pengaturan (.json) berhasil diunduh.');
@@ -83736,7 +85279,7 @@ Klik tombol "↻ Muat" di kanan atas kartu ini.`, left: 'center', top: 'middle',
   window.CodeshopSettingsHub = CodeshopSettingsHub;
 
   // ============================================================================
-  // v5.2.10: CODESHOP WINDOWS SYSTEM BRIDGE (TANPA REBUILD .EXE)
+  // v5.2.14: CODESHOP WINDOWS SYSTEM BRIDGE (TANPA REBUILD .EXE)
   //  1) Auto-Startup Windows via HKCU\...\Run (otomatis aktif setelah update)
   //  2) Auto-Maximize Jendela Electron saat Startup (dalam mode Desk/Lite terakhir)
   //  3) Notifikasi Chat Masuk Realtime — Melayang Tengah Layar Always-on-Top
@@ -83996,9 +85539,7 @@ for ($i = 0; $i -lt 12; $i++) {
       } catch (_) {}
     }
 
-    // --- 3. MODERN LIGHT MINIMALIST TOP-LEFT CHAT NOTIFICATION (WPF .PS1 DAEMON v4) ---
-    // Posisi: Pojok Kiri Atas | Lebar Ramping: 374px | Desain Terang Clean (Bezel Soft + Header Gradien + Dashed Card + Pastel Pill)
-    // Permanen dengan tombol ✕ minimalis di sebelah KIRI setiap kartu (10 chat = 10 tombol ✕)
+    // --- 3. 2-LINE COMPACT POP-UP NOTIFICATION + DROP SHADOW + FADE BLUR AT CARD #5 (WPF .PS1 DAEMON v5) ---
     function buildWpfOverlayPsScript(queueFilePath, scriptFilePath, rendererPid) {
       const safeQueue = queueFilePath.replace(/'/g, "''");
       const safeScript = scriptFilePath.replace(/'/g, "''");
@@ -84045,7 +85586,7 @@ $script:TickCount = 0
         ShowInTaskbar="False"
         ShowActivated="False"
         SizeToContent="Height"
-        Width="374"
+        Width="402"
         WindowStartupLocation="Manual">
   <Window.Resources>
     <Style x:Key="CardCloseBtn" TargetType="Button">
@@ -84056,7 +85597,7 @@ $script:TickCount = 0
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Foreground" Value="#64748B"/>
       <Setter Property="FontFamily" Value="Segoe UI"/>
-      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontSize" Value="10.5"/>
       <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
@@ -84064,7 +85605,7 @@ $script:TickCount = 0
           <ControlTemplate TargetType="Button">
             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
               <Border.Effect>
-                <DropShadowEffect Color="#0F172A" BlurRadius="8" ShadowDepth="1" Opacity="0.10"/>
+                <DropShadowEffect Color="#0F172A" BlurRadius="10" ShadowDepth="2" Opacity="0.14"/>
               </Border.Effect>
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
@@ -84086,23 +85627,23 @@ $script:TickCount = 0
     </Style>
   </Window.Resources>
 
-  <StackPanel Margin="4,4,8,8">
-    <!-- Mini Floating Pill Counter di Pojok Kiri Atas -->
-    <Border HorizontalAlignment="Left" Margin="30,0,0,6" CornerRadius="99" Background="#FAFFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" Padding="9,3.5,10,4">
+  <StackPanel Margin="6,6,10,10">
+    <!-- Mini Floating Counter Pill di Pojok Kiri Atas -->
+    <Border HorizontalAlignment="Left" Margin="32,0,0,7" CornerRadius="99" Background="#FCFFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" Padding="9,3.5,10,4">
       <Border.Effect>
-        <DropShadowEffect Color="#0F172A" BlurRadius="10" ShadowDepth="2" Opacity="0.12"/>
+        <DropShadowEffect Color="#0F172A" BlurRadius="14" ShadowDepth="3" Opacity="0.18"/>
       </Border.Effect>
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <Ellipse Width="7" Height="7" Fill="#22C55E" Margin="0,0,6,0" VerticalAlignment="Center"/>
-        <TextBlock Name="TxtHeader" Text="Chat Masuk" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+        <TextBlock Name="TxtHeader" Text="Chat Masuk" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
         <Border Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="99" Padding="6,0.5,6,1" Margin="6,0,0,0" VerticalAlignment="Center">
           <TextBlock Name="TxtCount" Text="1" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="#0F172A"/>
         </Border>
       </StackPanel>
     </Border>
 
-    <ScrollViewer Name="ItemsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="520">
-      <StackPanel Name="ItemsPanel"/>
+    <ScrollViewer Name="ItemsScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" MaxHeight="448">
+      <StackPanel Name="ItemsPanel" Margin="0,2,0,4"/>
     </ScrollViewer>
   </StackPanel>
 </Window>
@@ -84110,10 +85651,10 @@ $script:TickCount = 0
 
 $reader = New-Object System.Xml.XmlNodeReader $xaml
 $win = [Windows.Markup.XamlReader]::Load($reader)
-$txtHeader   = $win.FindName('TxtHeader')
-$txtCount    = $win.FindName('TxtCount')
-$itemsScroll = $win.FindName('ItemsScroll')
-$itemsPanel  = $win.FindName('ItemsPanel')
+$txtHeader     = $win.FindName('TxtHeader')
+$txtCount      = $win.FindName('TxtCount')
+$itemsScroll   = $win.FindName('ItemsScroll')
+$itemsPanel    = $win.FindName('ItemsPanel')
 $closeBtnStyle = $win.Resources['CardCloseBtn']
 
 $win.Add_SourceInitialized({
@@ -84139,6 +85680,87 @@ function Convert-FromHexColor([string]$hex) {
   return [System.Windows.Media.ColorConverter]::ConvertFromString($hex)
 }
 
+function Build-BottomFadeMask {
+  $mask = New-Object System.Windows.Media.LinearGradientBrush
+  $mask.StartPoint = New-Object System.Windows.Point(0, 0)
+  $mask.EndPoint   = New-Object System.Windows.Point(0, 1)
+  $null = $mask.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FF000000'), 0.00)))
+  $null = $mask.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FF000000'), 0.64)))
+  $null = $mask.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#99000000'), 0.83)))
+  $null = $mask.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#05000000'), 1.00)))
+  return $mask
+}
+
+$script:BottomFadeMaskBrush = Build-BottomFadeMask
+
+function Update-FadeBlurVisuals {
+  $cnt = $itemsPanel.Children.Count
+  if ($cnt -le 4) {
+    $itemsScroll.OpacityMask = $null
+    for ($k = 0; $k -lt $cnt; $k++) {
+      $rowEl = $itemsPanel.Children[$k]
+      $rowEl.Opacity = 1.0
+      $rowEl.Effect = $null
+    }
+    return
+  }
+
+  $rowH = 74.0
+  if ($cnt -gt 0 -and $itemsPanel.Children[0].ActualHeight -gt 40) {
+    $rowH = [double]$itemsPanel.Children[0].ActualHeight + 12.0
+  }
+  $svOff = [double]$itemsScroll.VerticalOffset
+  $maxOff = [double]$itemsScroll.ScrollableHeight
+  $atBottom = ($maxOff -gt 4.0 -and $svOff -ge ($maxOff - 8.0))
+  $firstIdx = [int][Math]::Floor(($svOff + 18.0) / $rowH)
+  if ($firstIdx -lt 0) { $firstIdx = 0 }
+
+  for ($k = 0; $k -lt $cnt; $k++) {
+    $rowEl = $itemsPanel.Children[$k]
+    if ($atBottom) {
+      $rowEl.Opacity = 1.0
+      $rowEl.Effect = $null
+    } else {
+      $rel = $k - $firstIdx
+      if ($rel -le 3) {
+        $rowEl.Opacity = 1.0
+        $rowEl.Effect = $null
+      } elseif ($rel -eq 4) {
+        $blur1 = New-Object System.Windows.Media.Effects.BlurEffect
+        $blur1.Radius = 2.6
+        $rowEl.Effect = $blur1
+        $rowEl.Opacity = 0.72
+      } else {
+        $blur2 = New-Object System.Windows.Media.Effects.BlurEffect
+        $blur2.Radius = 5.4
+        $rowEl.Effect = $blur2
+        $rowEl.Opacity = 0.34
+      }
+    }
+  }
+
+  if ($atBottom) {
+    $itemsScroll.OpacityMask = $null
+  } else {
+    $itemsScroll.OpacityMask = $script:BottomFadeMaskBrush
+  }
+}
+
+$itemsScroll.Add_PreviewMouseWheel({
+  param($s, $e)
+  if ($itemsScroll.ScrollableHeight -gt 0) {
+    $nextOff = $itemsScroll.VerticalOffset - ($e.Delta * 0.45)
+    if ($nextOff -lt 0) { $nextOff = 0 }
+    if ($nextOff -gt $itemsScroll.ScrollableHeight) { $nextOff = $itemsScroll.ScrollableHeight }
+    $itemsScroll.ScrollToVerticalOffset($nextOff)
+    $e.Handled = $true
+  }
+})
+
+$itemsScroll.Add_ScrollChanged({
+  Update-FadeBlurVisuals
+})
+
 function Enforce-AlwaysOnTop {
   if (-not $win.IsVisible) { return }
   if ($win.WindowState -eq 'Minimized') { $win.WindowState = 'Normal' }
@@ -84156,27 +85778,27 @@ function Enforce-AlwaysOnTop {
 
 function Position-TopLeftOverlay {
   $wa = [System.Windows.SystemParameters]::WorkArea
-  $maxScrollH = [Math]::Max(240, [Math]::Round($wa.Height * 0.62))
+  # Tampilkan 4 kartu tajam + 2 kartu fade-blur (maks ~448px)
+  $maxScrollH = [Math]::Min(448, [Math]::Max(260, [Math]::Round($wa.Height * 0.65)))
   $itemsScroll.MaxHeight = $maxScrollH
   $win.UpdateLayout()
-  $win.Left = $wa.Left + 8
-  $win.Top  = $wa.Top  + 8
+  $win.Left = $wa.Left + 6
+  $win.Top  = $wa.Top  + 6
+  Update-FadeBlurVisuals
 }
 
-function Build-HeaderFadeBrush([bool]$isTt) {
+function Build-CardAccentFade([bool]$isTt) {
   $grad = New-Object System.Windows.Media.LinearGradientBrush
   $grad.StartPoint = New-Object System.Windows.Point(0, 0)
   $grad.EndPoint   = New-Object System.Windows.Point(0, 1)
   if ($isTt) {
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#27AE60'), 0.0)))
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#34C77B'), 0.24)))
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#A9EBC8'), 0.56)))
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FFFFFF'), 0.88)))
+    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#22A861'), 0.0)))
+    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#A7F3D0'), 0.35)))
+    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FFFFFF'), 0.92)))
   } else {
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#EE5A36'), 0.0)))
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#F97B5B'), 0.24)))
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FCD2C7'), 0.56)))
-    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FFFFFF'), 0.88)))
+    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#EE4D2D'), 0.0)))
+    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FED7CC'), 0.35)))
+    $null = $grad.GradientStops.Add((New-Object System.Windows.Media.GradientStop((Convert-FromHexColor '#FFFFFF'), 0.92)))
   }
   return $grad
 }
@@ -84185,6 +85807,7 @@ function Render-ChatItems {
   $itemsPanel.Children.Clear()
   $total = $script:Items.Count
   if ($total -le 0) {
+    $itemsScroll.OpacityMask = $null
     $win.Hide()
     return
   }
@@ -84195,15 +85818,13 @@ function Render-ChatItems {
     $it = $script:Items[$i]
     $uid = [string]$it.uid
     $isTt = ([string]$it.platform -match 'TTS|Tokopedia|TikTok')
-    $platLabel = if ($isTt) { 'TTS' } else { 'SHOPEE' }
+    $platText = if ($isTt) { 'TTS' } else { 'SHOPEE' }
+    $platBg   = if ($isTt) { '#16A34A' } else { '#EE4D2D' }
     $storeDisp = ([string]$it.storeLabel).ToUpper()
-    $headerBannerTxt = "$platLabel  •  $storeDisp"
-    $pillBgHex  = if ($isTt) { '#DCFCE7' } else { '#FFEDD5' }
-    $pillFgHex  = if ($isTt) { '#15803D' } else { '#C2410C' }
 
-    # Outer Row: [Tombol X minimalis di KIRI] + [Kartu Referensi Clean di KANAN]
+    # Outer Row: [Tombol X minimalis di KIRI] + [Kartu 2-Baris Pop-Up di KANAN]
     $outerRow = New-Object System.Windows.Controls.Grid
-    $outerRow.Margin = New-Object System.Windows.Thickness(0, 0, 2, 8)
+    $outerRow.Margin = New-Object System.Windows.Thickness(2, 2, 12, 10)
     $oc1 = New-Object System.Windows.Controls.ColumnDefinition
     $oc1.Width = [System.Windows.GridLength]::Auto
     $oc2 = New-Object System.Windows.Controls.ColumnDefinition
@@ -84215,8 +85836,8 @@ function Render-ChatItems {
     $btnClose.Content = '✕'
     $btnClose.Tag = $uid
     $btnClose.Style = $closeBtnStyle
-    $btnClose.Margin = New-Object System.Windows.Thickness(0, 6, 6, 0)
-    $btnClose.VerticalAlignment = 'Top'
+    $btnClose.Margin = New-Object System.Windows.Thickness(0, 0, 6, 0)
+    $btnClose.VerticalAlignment = 'Center'
     $btnClose.ToolTip = 'Tutup notifikasi chat ini'
     $btnClose.Add_Click({
       param($sender, $args)
@@ -84236,202 +85857,165 @@ function Render-ChatItems {
     [System.Windows.Controls.Grid]::SetColumn($btnClose, 0)
     $outerRow.Children.Add($btnClose) | Out-Null
 
-    # Soft Off-White Outer Bezel (seperti frame luar putih/abu lembut di referensi)
+    # Soft Light Bezel dengan DropShadow tegas agar terasa pop-up mengambang
     $bezel = New-Object System.Windows.Controls.Border
     $bezel.Background = Convert-FromHexBrush '#F4F6F9'
     $bezel.BorderBrush = Convert-FromHexBrush '#E2E8F0'
     $bezel.BorderThickness = New-Object System.Windows.Thickness(1)
-    $bezel.CornerRadius = New-Object System.Windows.CornerRadius(14)
-    $bezel.Padding = New-Object System.Windows.Thickness(5)
+    $bezel.CornerRadius = New-Object System.Windows.CornerRadius(12)
+    $bezel.Padding = New-Object System.Windows.Thickness(3.5)
     $shadow = New-Object System.Windows.Media.Effects.DropShadowEffect
     $shadow.Color = Convert-FromHexColor '#0F172A'
-    $shadow.BlurRadius = 14
-    $shadow.ShadowDepth = 3
-    $shadow.Opacity = 0.14
+    $shadow.BlurRadius = 18
+    $shadow.ShadowDepth = 4
+    $shadow.Direction = 270
+    $shadow.Opacity = 0.24
     $bezel.Effect = $shadow
     [System.Windows.Controls.Grid]::SetColumn($bezel, 1)
 
-    # Colored Header-to-White Fade Shell (seperti gradien biru ON BOARDING yang memudar di pinggir kartu)
+    # Colored Fade Accent Shell (Shopee Oranye / TTS Hijau)
     $shell = New-Object System.Windows.Controls.Border
-    $shell.Background = Build-HeaderFadeBrush $isTt
-    $shell.BorderBrush = Convert-FromHexBrush '#E5E7EB'
-    $shell.BorderThickness = New-Object System.Windows.Thickness(0.8)
-    $shell.CornerRadius = New-Object System.Windows.CornerRadius(10)
+    $shell.Background = Build-CardAccentFade $isTt
+    $shell.CornerRadius = New-Object System.Windows.CornerRadius(9)
+    $shell.Padding = New-Object System.Windows.Thickness(2, 3, 2, 2)
 
-    $shellStack = New-Object System.Windows.Controls.StackPanel
-
-    # Top Colored Banner Title (centered uppercase white text)
-    $hdrTxt = New-Object System.Windows.Controls.TextBlock
-    $hdrTxt.Text = $headerBannerTxt
-    $hdrTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-    $hdrTxt.FontSize = 10
-    $hdrTxt.FontWeight = 'Bold'
-    $hdrTxt.Foreground = [System.Windows.Media.Brushes]::White
-    $hdrTxt.HorizontalAlignment = 'Center'
-    $hdrTxt.Margin = New-Object System.Windows.Thickness(8, 4, 8, 4)
-    $shellStack.Children.Add($hdrTxt) | Out-Null
-
-    # Crisp White Inner Surface
-    $innerCard = New-Object System.Windows.Controls.Border
-    $innerCard.Background = [System.Windows.Media.Brushes]::White
-    $innerCard.CornerRadius = New-Object System.Windows.CornerRadius(9)
-    $innerCard.Margin = New-Object System.Windows.Thickness(3, 0, 3, 3)
-    $innerCard.Padding = New-Object System.Windows.Thickness(6)
-
-    $innerStack = New-Object System.Windows.Controls.StackPanel
-
-    # Dashed Box Container (Grid dengan Rectangle StrokeDashArray="3 2.5")
+    # Crisp White Inner Surface + Dashed Border
     $dashGrid = New-Object System.Windows.Controls.Grid
     $dashRect = New-Object System.Windows.Shapes.Rectangle
     $dashRect.RadiusX = 7
     $dashRect.RadiusY = 7
     $dashRect.Stroke = Convert-FromHexBrush '#CBD5E1'
-    $dashRect.StrokeThickness = 1
+    $dashRect.StrokeThickness = 0.9
     $dashArr = New-Object System.Windows.Media.DoubleCollection
-    $dashArr.Add(3.0) | Out-Null
+    $dashArr.Add(2.5) | Out-Null
     $dashArr.Add(2.5) | Out-Null
     $dashRect.StrokeDashArray = $dashArr
     $dashRect.Fill = [System.Windows.Media.Brushes]::White
     $dashGrid.Children.Add($dashRect) | Out-Null
 
-    $dashBody = New-Object System.Windows.Controls.StackPanel
-    $dashBody.Margin = New-Object System.Windows.Thickness(9, 7, 9, 8)
+    $bodyStack = New-Object System.Windows.Controls.StackPanel
+    $bodyStack.Margin = New-Object System.Windows.Thickness(9, 6, 9, 6.5)
 
-    # Row 1 inside dashed box: Buyer Name (left) + Time WIB (right)
+    # === BARIS 1: Username (kiri) + [SHOPEE/TTS] [LAPAK] [Unread>1] (kanan) ===
     $r1 = New-Object System.Windows.Controls.Grid
-    $c1 = New-Object System.Windows.Controls.ColumnDefinition
-    $c1.Width = New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star)
-    $c2 = New-Object System.Windows.Controls.ColumnDefinition
-    $c2.Width = [System.Windows.GridLength]::Auto
-    $r1.ColumnDefinitions.Add($c1)
-    $r1.ColumnDefinitions.Add($c2)
+    $r1c1 = New-Object System.Windows.Controls.ColumnDefinition
+    $r1c1.Width = New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star)
+    $r1c2 = New-Object System.Windows.Controls.ColumnDefinition
+    $r1c2.Width = [System.Windows.GridLength]::Auto
+    $r1.ColumnDefinitions.Add($r1c1)
+    $r1.ColumnDefinitions.Add($r1c2)
 
-    $buyerTxt = New-Object System.Windows.Controls.TextBlock
-    $buyerTxt.Text = ([string]$it.buyerName)
-    $buyerTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-    $buyerTxt.FontSize = 12.6
-    $buyerTxt.FontWeight = 'Bold'
-    $buyerTxt.Foreground = Convert-FromHexBrush '#111827'
-    $buyerTxt.TextTrimming = 'CharacterEllipsis'
-    $buyerTxt.VerticalAlignment = 'Center'
-    $r1.Children.Add($buyerTxt) | Out-Null
+    $userTxt = New-Object System.Windows.Controls.TextBlock
+    $userTxt.Text = ([string]$it.buyerName)
+    $userTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
+    $userTxt.FontSize = 12
+    $userTxt.FontWeight = 'Bold'
+    $userTxt.Foreground = Convert-FromHexBrush '#0F172A'
+    $userTxt.TextTrimming = 'CharacterEllipsis'
+    $userTxt.VerticalAlignment = 'Center'
+    $r1.Children.Add($userTxt) | Out-Null
+
+    $badges = New-Object System.Windows.Controls.StackPanel
+    $badges.Orientation = 'Horizontal'
+    $badges.VerticalAlignment = 'Center'
+    $badges.Margin = New-Object System.Windows.Thickness(6, 0, 0, 0)
+
+    # Platform Pill
+    $pBdg = New-Object System.Windows.Controls.Border
+    $pBdg.Background = Convert-FromHexBrush $platBg
+    $pBdg.CornerRadius = New-Object System.Windows.CornerRadius(4)
+    $pBdg.Padding = New-Object System.Windows.Thickness(5, 1, 5, 1.5)
+    $pTxt = New-Object System.Windows.Controls.TextBlock
+    $pTxt.Text = $platText
+    $pTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
+    $pTxt.FontSize = 8.8
+    $pTxt.FontWeight = 'Bold'
+    $pTxt.Foreground = [System.Windows.Media.Brushes]::White
+    $pBdg.Child = $pTxt
+    $badges.Children.Add($pBdg) | Out-Null
+
+    # Lapak Pill (Kode Singkat: COS / CSJ / JBJ / CSS)
+    $sBdg = New-Object System.Windows.Controls.Border
+    $sBdg.Background = Convert-FromHexBrush '#F1F5F9'
+    $sBdg.BorderBrush = Convert-FromHexBrush '#CBD5E1'
+    $sBdg.BorderThickness = New-Object System.Windows.Thickness(0.8)
+    $sBdg.CornerRadius = New-Object System.Windows.CornerRadius(4)
+    $sBdg.Padding = New-Object System.Windows.Thickness(5, 0.5, 5, 1)
+    $sBdg.Margin = New-Object System.Windows.Thickness(4, 0, 0, 0)
+    $sTxt = New-Object System.Windows.Controls.TextBlock
+    $sTxt.Text = $storeDisp
+    $sTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
+    $sTxt.FontSize = 8.8
+    $sTxt.FontWeight = 'Bold'
+    $sTxt.Foreground = Convert-FromHexBrush '#0F172A'
+    $sBdg.Child = $sTxt
+    $badges.Children.Add($sBdg) | Out-Null
+
+    # Angka kecil unread jika > 1
+    $uCnt = if ($it.unreadCount -and [int]$it.unreadCount -gt 0) { [int]$it.unreadCount } else { 1 }
+    if ($uCnt -gt 1) {
+      $uBdg = New-Object System.Windows.Controls.Border
+      $uBdg.Background = Convert-FromHexBrush '#FEE2E2'
+      $uBdg.BorderBrush = Convert-FromHexBrush '#FCA5A5'
+      $uBdg.BorderThickness = New-Object System.Windows.Thickness(0.8)
+      $uBdg.CornerRadius = New-Object System.Windows.CornerRadius(99)
+      $uBdg.Padding = New-Object System.Windows.Thickness(5, 0.5, 5, 1)
+      $uBdg.Margin = New-Object System.Windows.Thickness(4, 0, 0, 0)
+      $uTxt = New-Object System.Windows.Controls.TextBlock
+      $uTxt.Text = [string]$uCnt
+      $uTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
+      $uTxt.FontSize = 8.8
+      $uTxt.FontWeight = 'Bold'
+      $uTxt.Foreground = Convert-FromHexBrush '#DC2626'
+      $uBdg.Child = $uTxt
+      $badges.Children.Add($uBdg) | Out-Null
+    }
+
+    [System.Windows.Controls.Grid]::SetColumn($badges, 1)
+    $r1.Children.Add($badges) | Out-Null
+    $bodyStack.Children.Add($r1) | Out-Null
+
+    # === BARIS 2: Isi Chat 1 Baris (kiri) + Jam WIB (kanan) ===
+    $r2 = New-Object System.Windows.Controls.Grid
+    $r2.Margin = New-Object System.Windows.Thickness(0, 3.5, 0, 0)
+    $r2c1 = New-Object System.Windows.Controls.ColumnDefinition
+    $r2c1.Width = New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star)
+    $r2c2 = New-Object System.Windows.Controls.ColumnDefinition
+    $r2c2.Width = [System.Windows.GridLength]::Auto
+    $r2.ColumnDefinitions.Add($r2c1)
+    $r2.ColumnDefinitions.Add($r2c2)
+
+    $msgTxt = New-Object System.Windows.Controls.TextBlock
+    $msgTxt.Text = ([string]$it.message)
+    $msgTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
+    $msgTxt.FontSize = 11.2
+    $msgTxt.Foreground = Convert-FromHexBrush '#475569'
+    $msgTxt.TextWrapping = 'NoWrap'
+    $msgTxt.TextTrimming = 'CharacterEllipsis'
+    $msgTxt.VerticalAlignment = 'Center'
+    $r2.Children.Add($msgTxt) | Out-Null
 
     $timeStr = if ($it.timeStr) { [string]$it.timeStr } else { (Get-Date).ToString('HH:mm') + ' WIB' }
     $timeTxt = New-Object System.Windows.Controls.TextBlock
     $timeTxt.Text = $timeStr
     $timeTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-    $timeTxt.FontSize = 10
+    $timeTxt.FontSize = 9.8
     $timeTxt.FontWeight = 'SemiBold'
-    $timeTxt.Foreground = Convert-FromHexBrush '#9CA3AF'
-    $timeTxt.Margin = New-Object System.Windows.Thickness(6, 0, 0, 0)
+    $timeTxt.Foreground = Convert-FromHexBrush '#94A3B8'
+    $timeTxt.Margin = New-Object System.Windows.Thickness(8, 0, 0, 0)
     $timeTxt.VerticalAlignment = 'Center'
     [System.Windows.Controls.Grid]::SetColumn($timeTxt, 1)
-    $r1.Children.Add($timeTxt) | Out-Null
-    $dashBody.Children.Add($r1) | Out-Null
+    $r2.Children.Add($timeTxt) | Out-Null
+    $bodyStack.Children.Add($r2) | Out-Null
 
-    # Row 2 inside dashed box: Real Message Text (clean subtle grey)
-    $msgTxt = New-Object System.Windows.Controls.TextBlock
-    $msgTxt.Text = ([string]$it.message)
-    $msgTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-    $msgTxt.FontSize = 11.4
-    $msgTxt.Foreground = Convert-FromHexBrush '#4B5563'
-    $msgTxt.TextWrapping = 'Wrap'
-    $msgTxt.MaxHeight = 52
-    $msgTxt.TextTrimming = 'CharacterEllipsis'
-    $msgTxt.Margin = New-Object System.Windows.Thickness(0, 4, 0, 0)
-    $dashBody.Children.Add($msgTxt) | Out-Null
-
-    # Row 3 inside dashed box: Shop Full Name (left) + Pastel Status Pill (right, like "In Progress")
-    $r3 = New-Object System.Windows.Controls.Grid
-    $r3.Margin = New-Object System.Windows.Thickness(0, 7, 0, 0)
-    $r3c1 = New-Object System.Windows.Controls.ColumnDefinition
-    $r3c1.Width = New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star)
-    $r3c2 = New-Object System.Windows.Controls.ColumnDefinition
-    $r3c2.Width = [System.Windows.GridLength]::Auto
-    $r3.ColumnDefinitions.Add($r3c1)
-    $r3.ColumnDefinitions.Add($r3c2)
-
-    $shopFull = if ($it.shopName) { [string]$it.shopName } else { $storeDisp }
-    $shopTxt = New-Object System.Windows.Controls.TextBlock
-    $shopTxt.Text = $shopFull
-    $shopTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-    $shopTxt.FontSize = 10.2
-    $shopTxt.FontWeight = 'SemiBold'
-    $shopTxt.Foreground = Convert-FromHexBrush '#6B7280'
-    $shopTxt.TextTrimming = 'CharacterEllipsis'
-    $shopTxt.VerticalAlignment = 'Center'
-    $r3.Children.Add($shopTxt) | Out-Null
-
-    $uCnt = if ($it.unreadCount -and [int]$it.unreadCount -gt 0) { [int]$it.unreadCount } else { 1 }
-    $pillBdg = New-Object System.Windows.Controls.Border
-    $pillBdg.Background = Convert-FromHexBrush $pillBgHex
-    $pillBdg.CornerRadius = New-Object System.Windows.CornerRadius(5)
-    $pillBdg.Padding = New-Object System.Windows.Thickness(7, 2, 7, 2.5)
-    $pillBdg.Margin = New-Object System.Windows.Thickness(6, 0, 0, 0)
-    $pillTxt = New-Object System.Windows.Controls.TextBlock
-    $pillTxt.Text = "$uCnt pesan baru"
-    $pillTxt.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-    $pillTxt.FontSize = 9.8
-    $pillTxt.FontWeight = 'SemiBold'
-    $pillTxt.Foreground = Convert-FromHexBrush $pillFgHex
-    $pillBdg.Child = $pillTxt
-    [System.Windows.Controls.Grid]::SetColumn($pillBdg, 1)
-    $r3.Children.Add($pillBdg) | Out-Null
-
-    $dashBody.Children.Add($r3) | Out-Null
-    $dashGrid.Children.Add($dashBody) | Out-Null
-    $innerStack.Children.Add($dashGrid) | Out-Null
-
-    # Bottom Metadata Pills Row (like "8 Comment | 4 Link | 12 File" — only if order info exists)
-    $ordId = [string]$it.orderId
-    if ($ordId) {
-      $metaWrap = New-Object System.Windows.Controls.WrapPanel
-      $metaWrap.Margin = New-Object System.Windows.Thickness(0, 6, 0, 0)
-
-      $mkMiniPill = {
-        param([string]$boldPart, [string]$softPart)
-        $pb = New-Object System.Windows.Controls.Border
-        $pb.Background = [System.Windows.Media.Brushes]::White
-        $pb.BorderBrush = Convert-FromHexBrush '#E5E7EB'
-        $pb.BorderThickness = New-Object System.Windows.Thickness(1)
-        $pb.CornerRadius = New-Object System.Windows.CornerRadius(6)
-        $pb.Padding = New-Object System.Windows.Thickness(6, 2, 6, 2.5)
-        $pb.Margin = New-Object System.Windows.Thickness(0, 0, 4, 3)
-        $tb = New-Object System.Windows.Controls.TextBlock
-        $tb.FontFamily = New-Object System.Windows.Media.FontFamily('Segoe UI')
-        $tb.FontSize = 9.6
-        if ($boldPart) {
-          $run1 = New-Object System.Windows.Documents.Run($boldPart)
-          $run1.FontWeight = 'Bold'
-          $run1.Foreground = Convert-FromHexBrush '#111827'
-          $null = $tb.Inlines.Add($run1)
-        }
-        if ($softPart) {
-          $run2 = New-Object System.Windows.Documents.Run($softPart)
-          $run2.Foreground = Convert-FromHexBrush '#6B7280'
-          $null = $tb.Inlines.Add($run2)
-        }
-        $pb.Child = $tb
-        return $pb
-      }
-
-      $metaWrap.Children.Add((& $mkMiniPill 'Order ' $ordId)) | Out-Null
-      if ($it.orderStatus) {
-        $metaWrap.Children.Add((& $mkMiniPill '' ([string]$it.orderStatus))) | Out-Null
-      }
-      if ($it.orderTotal) {
-        $metaWrap.Children.Add((& $mkMiniPill ([string]$it.orderTotal) '')) | Out-Null
-      }
-      $innerStack.Children.Add($metaWrap) | Out-Null
-    }
-
-    $innerCard.Child = $innerStack
-    $shellStack.Children.Add($innerCard) | Out-Null
-    $shell.Child = $shellStack
+    $dashGrid.Children.Add($bodyStack) | Out-Null
+    $shell.Child = $dashGrid
     $bezel.Child = $shell
     $outerRow.Children.Add($bezel) | Out-Null
     $itemsPanel.Children.Add($outerRow) | Out-Null
   }
+
+  Update-FadeBlurVisuals
 }
 
 $timer = New-Object System.Windows.Threading.DispatcherTimer
@@ -84469,6 +86053,7 @@ $timer.Add_Tick({
           }
           if ($payload.cmd -eq 'clear') {
             $script:Items.Clear()
+            $itemsScroll.OpacityMask = $null
             $win.Hide()
             return
           }
@@ -84485,6 +86070,7 @@ $timer.Add_Tick({
               $script:Items.Insert(0, $x) | Out-Null
             }
             while ($script:Items.Count -gt 40) { $script:Items.RemoveAt($script:Items.Count - 1) }
+            $itemsScroll.ScrollToTop()
             Render-ChatItems
             Position-TopLeftOverlay
             if (-not $win.IsVisible) { $win.Show() }
@@ -84518,8 +86104,8 @@ $app.Run() | Out-Null
 
       try {
         const pid = Number(process?.pid || Math.floor(Math.random() * 900000));
-        daemonQueueFile = pathMod.join(osMod.tmpdir(), `codeshop-chat-alert-v4-${pid}.json`);
-        daemonScriptFile = pathMod.join(osMod.tmpdir(), `codeshop-chat-alert-v4-${pid}.ps1`);
+        daemonQueueFile = pathMod.join(osMod.tmpdir(), `codeshop-chat-alert-v5-${pid}.json`);
+        daemonScriptFile = pathMod.join(osMod.tmpdir(), `codeshop-chat-alert-v5-${pid}.ps1`);
         const psCode = buildWpfOverlayPsScript(daemonQueueFile, daemonScriptFile, pid);
         fsMod.writeFileSync(daemonScriptFile, '\uFEFF' + psCode, 'utf8');
         const proc = cpMod.spawn(
@@ -84570,6 +86156,47 @@ $app.Run() | Out-Null
       renderInAppFallbackOverlay();
     }
 
+    function updateInAppFadeBlur(scEl) {
+      if (!scEl) return;
+      const rows = scEl.querySelectorAll('.cs-fb-row');
+      const total = rows.length;
+      if (total <= 4) {
+        scEl.style.webkitMaskImage = '';
+        scEl.style.maskImage = '';
+        rows.forEach((r) => { r.style.filter = ''; r.style.opacity = '1'; });
+        return;
+      }
+      const atBottom = scEl.scrollHeight - scEl.clientHeight > 4 && scEl.scrollTop >= (scEl.scrollHeight - scEl.clientHeight - 8);
+      const rowH = rows[0] ? (rows[0].offsetHeight + 10) : 72;
+      const firstIdx = Math.max(0, Math.floor((scEl.scrollTop + 18) / rowH));
+      rows.forEach((r, idx) => {
+        if (atBottom) {
+          r.style.filter = '';
+          r.style.opacity = '1';
+          return;
+        }
+        const rel = idx - firstIdx;
+        if (rel <= 3) {
+          r.style.filter = '';
+          r.style.opacity = '1';
+        } else if (rel === 4) {
+          r.style.filter = 'blur(1.4px)';
+          r.style.opacity = '0.72';
+        } else {
+          r.style.filter = 'blur(3.2px)';
+          r.style.opacity = '0.35';
+        }
+      });
+      if (atBottom) {
+        scEl.style.webkitMaskImage = '';
+        scEl.style.maskImage = '';
+      } else {
+        const g = 'linear-gradient(to bottom, #000 0%, #000 64%, rgba(0,0,0,0.58) 83%, rgba(0,0,0,0.03) 100%)';
+        scEl.style.webkitMaskImage = g;
+        scEl.style.maskImage = g;
+      }
+    }
+
     function renderInAppFallbackOverlay() {
       let host = document.getElementById('csChatAlert5sFallback');
       if (!inAppFallbackItems.length) {
@@ -84579,53 +86206,55 @@ $app.Run() | Out-Null
       if (!host) {
         host = document.createElement('div');
         host.id = 'csChatAlert5sFallback';
-        host.style.cssText = 'position:fixed; top:10px; left:10px; z-index:2147483000; width:362px; max-width:92vw; display:none; flex-direction:column; pointer-events:none;';
+        host.style.cssText = 'position:fixed; top:10px; left:10px; z-index:2147483000; width:382px; max-width:92vw; display:none; flex-direction:column; pointer-events:none;';
         document.body.appendChild(host);
       }
       const cards = inAppFallbackItems.map((it) => {
         const isTt = /TTS|Tokopedia|TikTok/i.test(it.platform || '');
         const grad = isTt
-          ? 'linear-gradient(180deg, #27ae60 0%, #34c77b 22%, #a9ebc8 54%, #ffffff 86%)'
-          : 'linear-gradient(180deg, #ee5a36 0%, #f97b5b 22%, #fcd2c7 54%, #ffffff 86%)';
-        const pillBg = isTt ? '#dcfce7' : '#ffedd5';
-        const pillFg = isTt ? '#15803d' : '#c2410c';
+          ? 'linear-gradient(180deg, #22a861 0%, #a7f3d0 35%, #ffffff 92%)'
+          : 'linear-gradient(180deg, #ee4d2d 0%, #fed7cc 35%, #ffffff 92%)';
+        const platBg = isTt ? '#16a34a' : '#ee4d2d';
         const platTag = isTt ? 'TTS' : 'SHOPEE';
-        const ordPills = it.orderId ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;">
-          <span style="background:#fff; border:1px solid #e5e7eb; border-radius:6px; padding:2px 6px; font-size:9.6px; color:#6b7280;"><b style="color:#111827;">Order</b> ${esc(it.orderId)}</span>
-          ${it.orderStatus ? `<span style="background:#fff; border:1px solid #e5e7eb; border-radius:6px; padding:2px 6px; font-size:9.6px; color:#6b7280;">${esc(it.orderStatus)}</span>` : ''}
-          ${it.orderTotal ? `<span style="background:#fff; border:1px solid #e5e7eb; border-radius:6px; padding:2px 6px; font-size:9.6px; font-weight:700; color:#111827;">${esc(it.orderTotal)}</span>` : ''}
-        </div>` : '';
-        return `<div style="display:flex; align-items:flex-start; gap:6px; margin-bottom:8px; pointer-events:auto;">
-          <button type="button" onclick="window.CodeshopWinSystemBridge?.dismissInAppBubble?.('${esc(it.uid)}')" title="Tutup notifikasi chat ini" style="width:24px; height:24px; margin-top:6px; flex-shrink:0; border-radius:7px; border:1px solid #e2e8f0; background:#ffffff; color:#64748b; font-weight:800; font-size:11px; cursor:pointer; box-shadow:0 2px 6px rgba(15,23,42,0.1);">✕</button>
-          <div style="flex:1; min-width:0; background:#f4f6f9; border:1px solid #e2e8f0; border-radius:14px; padding:5px; box-shadow:0 8px 20px rgba(15,23,42,0.14);">
-            <div style="background:${grad}; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
-              <div style="text-align:center; color:#ffffff; font-size:10px; font-weight:800; padding:4px 8px; letter-spacing:0.4px;">${platTag} • ${esc(String(it.storeLabel || '').toUpperCase())}</div>
-              <div style="background:#ffffff; border-radius:9px; margin:0 3px 3px; padding:6px;">
-                <div style="border:1px dashed #cbd5e1; border-radius:7px; padding:7px 9px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                    <span style="color:#111827; font-size:12.6px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.buyerName)}</span>
-                    <span style="color:#9ca3af; font-size:10px; font-weight:600; flex-shrink:0;">${esc(it.timeStr || '')}</span>
-                  </div>
-                  <div style="color:#4b5563; font-size:11.4px; line-height:1.4; margin-top:4px; word-break:break-word;">${esc(it.message)}</div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px;">
-                    <span style="color:#6b7280; font-size:10.2px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.shopName || it.storeLabel)}</span>
-                    <span style="background:${pillBg}; color:${pillFg}; font-size:9.8px; font-weight:700; padding:2px 7px; border-radius:5px; flex-shrink:0;">${Number(it.unreadCount || 1)} pesan baru</span>
+        const uCnt = Math.max(1, Number(it.unreadCount || 1));
+        const uHtml = uCnt > 1
+          ? `<span style="background:#fee2e2; border:1px solid #fca5a5; color:#dc2626; font-size:8.8px; font-weight:800; padding:0.5px 5px; border-radius:99px; flex-shrink:0;">${uCnt}</span>`
+          : '';
+        return `<div class="cs-fb-row" style="display:flex; align-items:center; gap:6px; margin:2px 8px 10px 2px; pointer-events:auto; transition:opacity 0.14s, filter 0.14s;">
+          <button type="button" onclick="window.CodeshopWinSystemBridge?.dismissInAppBubble?.('${esc(it.uid)}')" title="Tutup notifikasi chat ini" style="width:24px; height:24px; flex-shrink:0; border-radius:7px; border:1px solid #e2e8f0; background:#ffffff; color:#64748b; font-weight:800; font-size:10.5px; cursor:pointer; box-shadow:0 3px 8px rgba(15,23,42,0.14);">✕</button>
+          <div style="flex:1; min-width:0; background:#f4f6f9; border:1px solid #e2e8f0; border-radius:12px; padding:3.5px; box-shadow:0 8px 22px rgba(15,23,42,0.22), 0 2px 6px rgba(15,23,42,0.10);">
+            <div style="background:${grad}; border-radius:9px; padding:3px 2px 2px;">
+              <div style="background:#ffffff; border:1px dashed #cbd5e1; border-radius:7px; padding:6px 9px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span style="color:#0f172a; font-size:12px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.buyerName)}</span>
+                  <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;">
+                    <span style="background:${platBg}; color:#ffffff; font-size:8.8px; font-weight:800; padding:1px 5px; border-radius:4px;">${platTag}</span>
+                    <span style="background:#f1f5f9; border:1px solid #cbd5e1; color:#0f172a; font-size:8.8px; font-weight:800; padding:0.5px 5px; border-radius:4px;">${esc(String(it.storeLabel || '').toUpperCase())}</span>
+                    ${uHtml}
                   </div>
                 </div>
-                ${ordPills}
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:3.5px;">
+                  <span style="color:#475569; font-size:11.2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;">${esc(it.message)}</span>
+                  <span style="color:#94a3b8; font-size:9.8px; font-weight:600; flex-shrink:0;">${esc(it.timeStr || '')}</span>
+                </div>
               </div>
             </div>
           </div>
         </div>`;
       }).join('');
       host.innerHTML = `
-        <div style="display:inline-flex; align-self:flex-start; align-items:center; gap:6px; margin:0 0 6px 30px; padding:3.5px 10px; border-radius:99px; background:rgba(255,255,255,0.97); border:1px solid #e2e8f0; box-shadow:0 4px 12px rgba(15,23,42,0.12); pointer-events:auto;">
+        <div style="display:inline-flex; align-self:flex-start; align-items:center; gap:6px; margin:0 0 7px 32px; padding:3.5px 10px; border-radius:99px; background:rgba(255,255,255,0.98); border:1px solid #e2e8f0; box-shadow:0 5px 14px rgba(15,23,42,0.16); pointer-events:auto;">
           <span style="width:7px; height:7px; border-radius:50%; background:#22c55e;"></span>
-          <span style="font-size:11px; font-weight:800; color:#1e293b;">Chat Masuk</span>
+          <span style="font-size:11px; font-weight:800; color:#0f172a;">${inAppFallbackItems.length > 1 ? 'Chat Masuk Baru' : 'Chat Masuk'}</span>
           <span style="background:#f1f5f9; border:1px solid #e2e8f0; border-radius:99px; padding:0.5px 6px; font-size:10px; font-weight:800; color:#0f172a;">${inAppFallbackItems.length}</span>
         </div>
-        <div style="max-height:62vh; overflow-y:auto; padding-right:2px;">${cards}</div>`;
+        <div id="csFallbackScroll" style="max-height:444px; overflow-y:auto; scrollbar-width:none; padding-bottom:4px; pointer-events:auto;">${cards}</div>`;
       host.style.display = 'flex';
+      const scEl = document.getElementById('csFallbackScroll');
+      if (scEl) {
+        scEl.onscroll = () => updateInAppFadeBlur(scEl);
+        requestAnimationFrame(() => updateInAppFadeBlur(scEl));
+      }
     }
 
     function showInAppFallbackOverlay(items) {
@@ -84662,16 +86291,11 @@ $app.Run() | Out-Null
           chatKey: String(it.chatKey || `${stCode}::${buyerClean}`),
           storeCode: stCode,
           storeLabel: stLbl,
-          shopName: resolveFullShopName(stCode || stLbl, it.shopName || ''),
           platform: isTt ? 'TTS' : 'SHOPEE',
-          platformLabel: isTt ? 'Tokopedia / TikTok Shop' : 'Shopee',
           buyerName: buyerClean,
-          message: msgClean.slice(0, 220),
+          message: msgClean.slice(0, 180),
           timeStr: String(it.timeStr || formatNowTimeWib(it.timeMs || now)),
-          unreadCount: Math.max(1, Number(it.unreadCount || 1)),
-          orderId: String(it.orderId || '').trim().slice(0, 40),
-          orderStatus: String(it.orderStatus || '').trim().slice(0, 40),
-          orderTotal: String(it.orderTotal || '').trim().slice(0, 28)
+          unreadCount: Math.max(1, Number(it.unreadCount || 1))
         });
       });
 
@@ -84697,8 +86321,6 @@ $app.Run() | Out-Null
         if (!m?.chatDomVerified && !list.length) return;
 
         const isReady = deskBaselineStores.has(code);
-        const storeOrders = Array.isArray(m?.orders) ? m.orders : [];
-
         list.forEach((c) => {
           const uNum = Number(c?.unreadNum || 0);
           const bName = String(c?.buyerName || '').trim();
@@ -84711,26 +86333,17 @@ $app.Run() | Out-Null
           if (isReady && uNum > 0) {
             const isNewer = !prev || uNum > (prev.unreadNum || 0) || (msgTxt && msgTxt !== prev.lastMsg) || (tTxt && tTxt !== prev.time);
             if (isNewer) {
-              const bLow = bName.toLowerCase();
-              const matchedOrd = storeOrders.find((o) => {
-                const ob = String(o?.buyerName || o?.buyer || '').toLowerCase();
-                return ob && (ob === bLow || ob.includes(bLow) || bLow.includes(ob));
-              });
               const isTt = getPlatFn(code) === 'TIKTOK';
               incoming.push({
                 chatKey: k,
                 dedupKey: `DESK::${k}::${uNum}::${tTxt}::${msgTxt.slice(0, 24)}`,
                 storeCode: code,
                 storeLabel: getLabelFn(code),
-                shopName: resolveFullShopName(code, m?.shopName || ''),
                 platform: isTt ? 'TTS' : 'SHOPEE',
                 buyerName: bName,
                 message: msgTxt || '(Pesan media / non-teks)',
                 timeStr: tTxt || formatNowTimeWib(),
-                unreadCount: uNum,
-                orderId: String(matchedOrd?.orderSn || matchedOrd?.orderId || '').trim(),
-                orderStatus: String(matchedOrd?.status || matchedOrd?.statusText || '').trim(),
-                orderTotal: String(matchedOrd?.total || matchedOrd?.price || '').trim()
+                unreadCount: uNum
               });
             }
           }
@@ -84747,45 +86360,22 @@ $app.Run() | Out-Null
     }
 
     function testChatOverlay() {
-      const nowStr = formatNowTimeWib();
+      const now = Date.now();
+      const mkT = (minAgo) => formatNowTimeWib(now - minAgo * 60000);
+      // 6 sampel agar langsung terlihat: kartu 1-4 tajam + kartu 5-6 fade-blur di bawah
       const samples = [
-        {
-          chatKey: `TEST_TT_${Date.now()}`,
-          dedupKey: `TEST_TT_${Date.now()}`,
-          storeCode: 'TK_CSS',
-          storeLabel: 'CSS',
-          shopName: 'Codeshop Indonesia',
-          platform: 'TTS',
-          buyerName: 'Budi Santoso',
-          message: 'Halo Kak, printer barcode CB-199BT ready stok dan bisa kirim instan hari ini?',
-          timeStr: nowStr,
-          unreadCount: 2,
-          orderId: '579412883910248192',
-          orderStatus: 'Perlu Dikirim',
-          orderTotal: 'Rp 485.000'
-        },
-        {
-          chatKey: `TEST_SP_${Date.now()}`,
-          dedupKey: `TEST_SP_${Date.now()}`,
-          storeCode: 'COS',
-          storeLabel: 'COS',
-          shopName: 'Codeshop Official Store',
-          platform: 'SHOPEE',
-          buyerName: 'Rina Wijaya',
-          message: 'Min, label thermal 100x150 isi 500 pcs masih ada 20 roll?',
-          timeStr: nowStr,
-          unreadCount: 1,
-          orderId: '261230K9X2M7Q4',
-          orderStatus: 'Dikirim',
-          orderTotal: 'Rp 320.000'
-        }
+        { chatKey: `T6_${now}`, dedupKey: `T6_${now}`, storeCode: 'CSB', storeLabel: 'CSB', platform: 'SHOPEE', buyerName: 'Hendra Wijaya', message: 'Kak, ribbon wax resin 110x300m ready untuk Zebra ZD220?', timeStr: mkT(8), unreadCount: 1 },
+        { chatKey: `T5_${now}`, dedupKey: `T5_${now}`, storeCode: 'TK_CSS', storeLabel: 'CSS', platform: 'TTS', buyerName: 'Siti Rahmawati', message: 'Min mau tanya garansi printer kasir TM-T82X berapa lama?', timeStr: mkT(6), unreadCount: 2 },
+        { chatKey: `T4_${now}`, dedupKey: `T4_${now}`, storeCode: 'JBJ', storeLabel: 'JBJ', platform: 'SHOPEE', buyerName: 'Dimas Pratama', message: 'Kertas thermal 80x80 isi 10 roll bisa kirim sameday hari ini?', timeStr: mkT(4), unreadCount: 1 },
+        { chatKey: `T3_${now}`, dedupKey: `T3_${now}`, storeCode: 'TK_CSJ', storeLabel: 'CSJ', platform: 'TTS', buyerName: 'CV Maju Jaya', message: 'Halo kak bisa terbitkan faktur pajak untuk pembelian 5 unit scanner?', timeStr: mkT(2), unreadCount: 1 },
+        { chatKey: `T2_${now}`, dedupKey: `T2_${now}`, storeCode: 'COS', storeLabel: 'COS', platform: 'SHOPEE', buyerName: 'Rina Wijaya', message: 'Min, label thermal 100x150 isi 500 pcs masih ada 20 roll?', timeStr: mkT(1), unreadCount: 2 },
+        { chatKey: `T1_${now}`, dedupKey: `T1_${now}`, storeCode: 'TK_BOS', storeLabel: 'BOS', platform: 'TTS', buyerName: 'Budi Santoso', message: 'Halo Kak, printer barcode CB-199BT ready stok dan bisa kirim instan?', timeStr: mkT(0), unreadCount: 3 }
       ];
       notifyIncomingChats(samples, { force: true });
     }
 
     function init() {
       if (!isWin) return;
-      // Default Startup ON setelah update, tetapi tetap hormati jika user set OFF di pengaturan
       if (isAutoStartupEnabled()) {
         setTimeout(() => syncWindowsStartupRegistry(true, false), 1200);
       } else {

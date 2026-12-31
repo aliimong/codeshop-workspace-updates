@@ -1,9 +1,9 @@
 {
-  "version": "5.2.10",
+  "version": "5.2.14",
   "minEngineVersion": "1.8.3",
   "entryFile": "index.html",
-  "sha256": "4601562006d982714332f8c0ad24922c54dda707b686484cd8e73bb5e9411d54",
-  "notes": "v5.2.10 (Redesign Notifikasi Chat Minimalis Terang di Pojok Kiri Atas + Fix Auto-Startup Windows): • Posisi & Ukuran Baru: Dipindahkan ke pojok kiri atas layar dan diperkecil menjadi ramping (374px) agar tidak mengganggu area kerja cabang bertransaksi padat; • Desain Clean Minimalis Terang: Frame off-white lembut + header gradien warna platform memudar (Shopee oranye / TTS hijau) + kotak isi garis putus-putus + pill pastel jumlah pesan + deretan pill pesanan (No. Pesanan/Status/Nominal) + tombol ✕ kotak minimalis di sebelah kiri tiap kartu (10 chat = 10 tombol ✕); • Fix Auto-Startup Windows (Set-ItemProperty PowerShell): Mengatasi bug kutip spasi path pada reg.exe sehingga kini pasti bisa diaktifkan/dimatikan di semua laptop CS, dilengkapi indikator status asli Windows di Pusat Pengaturan (default tetap ON setelah update, bisa di-OFF-kan); • Aturan Mode: Default aktif di Codeshop Desk & Codeshop Lite (bisa di-OFF-kan di pengaturan), otomatis mati total saat masuk Mode Marketing.",
-  "releasedAt": "31 Des 2026 08:45 WIB",
+  "sha256": "d9a90b76a9c7e4bb1e88d8c28c2f621ec0d38569881192f07444b81c4ea4883a",
+  "notes": "v5.2.14 (Update 3/3 Final — Auto-Hydrate Detail Penuh Berjeda Anti-Timeout + Export Excel .xlsx 2 Sheet Menu Pesanan Codeshop Lite): • Tombol '⬇ Excel (.xlsx)' di Bar Rentang Tanggal Menu Pesanan: Otomatis melengkapi detail penuh setiap invoice di rentang terpilih (3 paralel, jeda aman 260–400ms, auto-retry, tombol Stop) lalu mengunduh file Excel .xlsx rapi; • Sheet 1 ('Detail Pesanan'): Format 1 baris = 1 item SKU (info pesanan sama atas-bawah; Nama Produk, Variasi, SKU, Qty & Nominal per item berbeda), urutan kolom paling kiri: Platform | Lapak | ID Invoice | Jenis Kasus | Status | Alasan Pembatalan/Retur | Waktu Pesan | Waktu Bayar | Gudang | Pembeli | Penerima | No. HP | Alamat | Ekspedisi | Resi | Pembayaran | Produk | Variasi | SKU | Qty | Harga Satuan | Subtotal Item | Subtotal Pesanan | Diskon/Voucher | Biaya/Potongan | Penghasilan Bersih | Catatan Pembeli | Catatan Penjual | Status Lacak Terakhir; • Sheet 2 ('Ringkasan per Lapak'): Rekap otomatis Total Invoice, Pembatalan, Pengembalian, Pengiriman Gagal, Total Baris SKU, Total Qty, Total Nominal Item & Total Penghasilan Bersih per Platform + Lapak beserta baris GRAND TOTAL.",
+  "releasedAt": "31 Des 2026 13:05 WIB",
   "installerUrl": ""
 }
